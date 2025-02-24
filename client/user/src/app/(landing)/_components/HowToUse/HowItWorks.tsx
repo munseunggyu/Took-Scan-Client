@@ -1,10 +1,47 @@
+'use client'
 import Image from 'next/image'
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 // effect 배열의 데이터 경로는 실제 프로젝트에 맞게 수정해주세요.
 import { effect } from '../../_utils/effect'
 
 const HowItWorks = () => {
   const sliderRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const slider = sliderRef.current
+    if (!slider) return
+    let animationFrame: number
+    let isPaused = false
+
+    // 이벤트 핸들러를 변수에 저장합니다.
+    const handleMouseEnter = () => {
+      isPaused = true
+    }
+    const handleMouseLeave = () => {
+      isPaused = false
+    }
+
+    slider.addEventListener('mouseenter', handleMouseEnter)
+    slider.addEventListener('mouseleave', handleMouseLeave)
+
+    const scroll = () => {
+      if (!isPaused) {
+        slider.scrollLeft += 1
+        // 배열을 2배로 펼쳤으므로 scrollWidth의 절반이 끝 지점입니다.
+        if (slider.scrollLeft >= slider.scrollWidth / 2) {
+          slider.scrollLeft = 0
+        }
+      }
+      animationFrame = requestAnimationFrame(scroll)
+    }
+    animationFrame = requestAnimationFrame(scroll)
+
+    return () => {
+      cancelAnimationFrame(animationFrame)
+      slider.removeEventListener('mouseenter', handleMouseEnter)
+      slider.removeEventListener('mouseleave', handleMouseLeave)
+    }
+  }, [])
 
   return (
     <section
@@ -24,16 +61,16 @@ const HowItWorks = () => {
         </div>
 
         {/*
-          모바일 전용: 카드 4개(단일 배열) 세로로 보여줌
-          - md:hidden: 데스크톱에서는 숨기고 모바일에서만 표시
-          - 'h-[37rem] w-[37rem]' 크기를 동일하게 지정
-        */}
+            모바일 전용: 카드 4개(단일 배열) 세로로 보여줌
+            - md:hidden: 데스크톱에서는 숨기고 모바일에서만 표시
+            - 'h-[37rem] w-[37rem]' 크기를 동일하게 지정
+          */}
         <div className="block py-10 md:hidden">
           <div className="flex flex-col gap-6">
             {effect.map((feature, index) => (
               <div
                 key={index}
-                className="relative flex h-[37rem] w-[37rem] flex-shrink-0 overflow-hidden rounded-2xl bg-[#F2F7FF] p-6 shadow-md"
+                className="relative flex max-h-[35rem] w-full max-w-[35rem] flex-shrink-0 overflow-hidden rounded-2xl bg-[#F2F7FF] px-6 pt-6 shadow-md"
               >
                 <div className="flex flex-col">
                   <h3 className="whitespace-pre-line font-semibold text-black h1">
@@ -42,7 +79,7 @@ const HowItWorks = () => {
                   <p className="mb-4 whitespace-pre-line text-black body2">
                     {feature.desc}
                   </p>
-                  <div className="relative h-[25rem] w-[25rem]">
+                  <div className="relative flex h-[20rem] w-full max-w-[20rem] items-end justify-center md:h-[25rem] md:w-[25rem]">
                     <Image
                       src={feature.img || ''}
                       alt={feature.title}
@@ -57,9 +94,9 @@ const HowItWorks = () => {
         </div>
 
         {/*
-          데스크톱 전용: 슬라이드 구현을 위해 배열을 2번 펼쳐(8개) 가로 스크롤
-          - hidden md:block: 모바일에서는 숨기고 데스크톱부터 표시
-        */}
+            데스크톱 전용: 슬라이드 구현을 위해 배열을 2번 펼쳐(8개) 가로 스크롤
+            - hidden md:block: 모바일에서는 숨기고 데스크톱부터 표시
+          */}
         <div className="hidden overflow-hidden py-10 md:block">
           <div
             ref={sliderRef}
@@ -69,16 +106,16 @@ const HowItWorks = () => {
             {[...effect, ...effect].map((feature, index) => (
               <div
                 key={index}
-                className="relative flex h-[37rem] w-[37rem] flex-shrink-0 overflow-hidden rounded-2xl bg-[#F2F7FF] p-6 shadow-md"
+                className="relative flex max-h-[35rem] w-full max-w-[35rem] flex-shrink-0 overflow-hidden rounded-2xl bg-[#F2F7FF] px-6 pt-6 shadow-md"
               >
-                <div className="flex flex-col">
-                  <h3 className="whitespace-pre-line font-semibold text-black h1">
+                <div className="flex w-full flex-col items-center justify-end">
+                  <h3 className="w-full whitespace-pre-line text-start font-semibold text-black h1">
                     {feature.title}
                   </h3>
-                  <p className="mb-4 whitespace-pre-line text-black body2">
+                  <p className="mb-4 w-full whitespace-pre-line text-start text-black body2">
                     {feature.desc}
                   </p>
-                  <div className="relative h-[25rem] w-[25rem]">
+                  <div className="relative flex h-full max-h-[18rem] w-full max-w-[18rem] items-end justify-center md:h-[28rem] md:w-[25rem]">
                     <Image
                       src={feature.img || ''}
                       alt={feature.title}

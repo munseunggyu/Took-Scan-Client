@@ -36,10 +36,23 @@ const Merit = () => {
     let animationFrame: number
     let isPaused = false
 
+    // 이벤트 핸들러를 별도의 변수에 할당합니다.
+    const handleMouseEnter = () => {
+      isPaused = true
+    }
+    const handleMouseLeave = () => {
+      isPaused = false
+    }
+    const handleTouchStart = () => {
+      isPaused = true
+    }
+    const handleTouchEnd = () => {
+      isPaused = false
+    }
+
     if (window.innerWidth < 768) {
       const scroll = () => {
         if (slider) {
-          // 사용자가 스크롤을 일시정지할 수 있도록 함
           if (!isPaused) {
             slider.scrollLeft += 1
             if (slider.scrollLeft >= slider.scrollWidth / 2) {
@@ -51,36 +64,21 @@ const Merit = () => {
       }
       animationFrame = requestAnimationFrame(scroll)
 
-      // 사용자 상호작용 시 자동 스크롤 일시정지
-      slider.addEventListener('mouseenter', () => {
-        isPaused = true
-      })
-      slider.addEventListener('mouseleave', () => {
-        isPaused = false
-      })
-      slider.addEventListener('touchstart', () => {
-        isPaused = true
-      })
-      slider.addEventListener('touchend', () => {
-        isPaused = false
-      })
+      // 동일한 핸들러를 사용하여 이벤트 리스너를 등록합니다.
+      slider.addEventListener('mouseenter', handleMouseEnter)
+      slider.addEventListener('mouseleave', handleMouseLeave)
+      slider.addEventListener('touchstart', handleTouchStart)
+      slider.addEventListener('touchend', handleTouchEnd)
     }
 
     return () => {
       cancelAnimationFrame(animationFrame)
       if (slider) {
-        slider.removeEventListener('mouseenter', () => {
-          isPaused = true
-        })
-        slider.removeEventListener('mouseleave', () => {
-          isPaused = false
-        })
-        slider.removeEventListener('touchstart', () => {
-          isPaused = true
-        })
-        slider.removeEventListener('touchend', () => {
-          isPaused = false
-        })
+        // 동일한 핸들러 인스턴스를 전달하여 이벤트 리스너를 제거합니다.
+        slider.removeEventListener('mouseenter', handleMouseEnter)
+        slider.removeEventListener('mouseleave', handleMouseLeave)
+        slider.removeEventListener('touchstart', handleTouchStart)
+        slider.removeEventListener('touchend', handleTouchEnd)
       }
     }
   }, [])
@@ -161,8 +159,8 @@ const Merit = () => {
         >
           <div className="flex w-max">
             {features.map((feature) => (
-              <div key={feature.id} className="w-[90vw] flex-shrink-0 p-4">
-                <div className="h-[26rem] w-[21rem] overflow-hidden rounded-lg bg-white p-4 shadow-md">
+              <div key={feature.id} className="flex-shrink-0 p-4">
+                <div className="h-[26rem] w-[21rem] overflow-hidden p-4">
                   <h3 className="mt-4 flex flex-row items-center text-lg font-bold text-blue-primary">
                     <Icon
                       id="barcode-read"
@@ -175,13 +173,13 @@ const Merit = () => {
                   <p className="mt-2 whitespace-pre-line text-gray-600">
                     {feature.desc}
                   </p>
-                  <div className="mt-[2rem] h-full max-h-[16rem] w-full max-w-[20rem] justify-end rounded-lg bg-[#C2DCFF]">
+                  <div className="mt-[2rem] h-full max-h-[16rem] w-full max-w-[20rem] justify-end overflow-hidden rounded-lg bg-[#C2DCFF]">
                     <Image
                       src={feature.image}
                       alt={feature.title}
-                      width={400}
-                      height={600}
-                      className="flex h-full w-full overflow-hidden"
+                      width={900}
+                      height={900}
+                      className="mt-[1.8rem] flex h-full w-full overflow-hidden"
                     />
                   </div>
                 </div>

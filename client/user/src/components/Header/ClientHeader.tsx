@@ -85,7 +85,7 @@ export const ClientHeader = () => {
               md 이상일 때만 표시
           ------------------------ */}
           <nav className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 gap-[1.5rem] text-[0.875rem] md:flex">
-            <Link href="/login" className="text-black hover:underline">
+            <Link href="/price" className="text-black hover:underline">
               가격안내
             </Link>
             <Link href="/apply" className="text-black hover:underline">

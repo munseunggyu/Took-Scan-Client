@@ -9,7 +9,7 @@ export const Footer = () => {
       {/* 로고와 슬로건 */}
       <div className="flex flex-col items-start">
         {/* 로고 */}
-        <div className="h-[60px] w-[60px]">
+        <div>
           <Icon
             id="blueLogo"
             width={150}

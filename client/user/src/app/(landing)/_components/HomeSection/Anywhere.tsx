@@ -5,9 +5,9 @@ const Anywhere = () => {
   return (
     <section
       id="section7"
-      className="min-h-[40rem] w-full bg-white px-[1rem] pt-[9rem] md:px-[9rem]"
+      className="min-h-[40rem] w-full bg-white px-[1rem] pt-[9rem] lg:px-[9rem]"
     >
-      <div className="flex w-full flex-col items-start justify-start md:gap-12 lg:flex-row">
+      <div className="flex w-full flex-col items-start justify-start lg:flex-row lg:gap-12">
         {/* 왼쪽 텍스트 영역 */}
         <div className="flex flex-col">
           <div className="mb-8 flex w-full flex-col justify-start">
@@ -29,7 +29,7 @@ const Anywhere = () => {
         {/* 모바일 */}
         <div className="relative flex h-full w-full justify-end">
           {/* 데스크탑(오른쪽 위) */}
-          <div className="top-15 right-0 z-0 h-[500px] w-[500px] md:absolute">
+          <div className="top-15 right-0 z-0 h-[500px] w-[500px] lg:absolute">
             <Image
               src={MobileGroup}
               alt="데스크탑 화면"
