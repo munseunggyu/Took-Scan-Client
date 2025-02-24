@@ -5,14 +5,16 @@ interface TagProps {
   type: 'default' | 'scanStatus' | 'orderPaymentStatus'
   size: 'sm' | 'md'
   variant: 'primary' | 'secondary'
+  className?: string
   children: React.ReactNode
 }
 
 const Type = {
-  default: ({ children, size, variant }: TagProps) => (
+  default: ({ children, size, variant, className }: TagProps) => (
     <div
       className={clsx(
-        'flex items-center justify-center',
+        className,
+        'flex items-center justify-center whitespace-nowrap',
         variant === 'primary'
           ? 'bg-blue-primary text-white'
           : 'bg-blue-secondary text-blue-primary',
