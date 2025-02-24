@@ -79,9 +79,9 @@ const HowItWorks = () => {
                   <p className="mb-4 whitespace-pre-line text-black body2">
                     {feature.desc}
                   </p>
-                  <div className="relative flex h-[20rem] w-full max-w-[20rem] items-end justify-center md:h-[25rem] md:w-[25rem]">
+                  <div className="relative flex h-[20rem] w-full max-w-[rem] items-end justify-center md:h-[25rem] md:w-[25rem]">
                     <Image
-                      src={feature.img || ''}
+                      src={feature.img as string}
                       alt={feature.title}
                       fill
                       className="object-contain"
@@ -117,7 +117,7 @@ const HowItWorks = () => {
                   </p>
                   <div className="relative flex h-full max-h-[18rem] w-full max-w-[18rem] items-end justify-center md:h-[28rem] md:w-[25rem]">
                     <Image
-                      src={feature.img || ''}
+                      src={feature.img as string}
                       alt={feature.title}
                       fill
                       className="object-contain"

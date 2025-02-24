@@ -26,11 +26,11 @@ const Price = () => {
               <p className="mb-6 text-[1.25rem] text-black">10원 / 1페이지</p>
               <div className="flex flex-col gap-2">
                 <div className="flex h-[2.5rem] w-[9rem] items-center justify-center rounded-3xl bg-blue-secondary px-4 py-2 text-blue-primary md:w-[12.5rem]">
-                  <Icon id="600dpi " className="mr-2 h-6 w-6" />
+                  <Icon id="600dpi" className="mr-2 h-6 w-6" />
                   <span className="text-sm font-medium"> 600 DPI</span>
                 </div>
                 <div className="mb-[3.125rem] flex h-[2.5rem] w-[9rem] items-center justify-center rounded-3xl bg-blue-secondary px-4 py-2 text-blue-primary md:w-[12.5rem]">
-                  <Icon id="price " className="mr-2 h-6 w-6" />
+                  <Icon id="price" className="mr-2 h-6 w-6" />
                   <span className="text-sm font-medium"> 합리적인 가격 </span>
                 </div>
               </div>

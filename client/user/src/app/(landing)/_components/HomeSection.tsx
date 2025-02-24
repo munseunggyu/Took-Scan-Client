@@ -17,8 +17,17 @@ const HomeSection = () => {
   useEffect(() => {
     const slider = sliderRef.current as unknown as HTMLElement
     let animationFrame: number
+    let lastTimestamp = 0
+    const FRAME_RATE = 1000 / 60 // 60fps
 
     const scroll = () => {
+      const now = performance.now()
+      if (now - lastTimestamp < FRAME_RATE) {
+        animationFrame = requestAnimationFrame(scroll)
+        return
+      }
+      lastTimestamp = now
+
       if (slider) {
         slider.scrollLeft += 1
         if (slider.scrollLeft >= slider.scrollWidth / 2) {
