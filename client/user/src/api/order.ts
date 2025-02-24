@@ -1,4 +1,9 @@
-import type { GetOrderListRes, OrderRequest, OrderResponse } from '@/types'
+import type {
+  GetOrderDetailRes,
+  GetOrderListRes,
+  OrderRequest,
+  OrderResponse,
+} from '@/types'
 import { httpInstance } from '@tookscan/config'
 
 // 회원/비회원 주문 API 호출 함수
@@ -36,5 +41,12 @@ export const getOrderList = async (
       direction,
     },
   })
+  return response.json()
+}
+
+export const getOrderDetail = async (
+  orderNumber: number
+): Promise<GetOrderDetailRes> => {
+  const response = await httpInstance.get(`users/orders/${orderNumber}/details`)
   return response.json()
 }
