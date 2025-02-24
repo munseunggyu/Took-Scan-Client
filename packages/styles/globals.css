@@ -1,13 +1,10 @@
 /* Pretendard CDN */
-@import url('https://cdn.jsdelivr.net/npm/pretendard/dist/web/static/pretendard.css'); 
+@import url('https://cdn.jsdelivr.net/npm/pretendard/dist/web/static/pretendard.css');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-
-
-/* 로컬 폰트 경로 수정 및 Safari 대응 */
 @font-face {
   font-family: 'Pretendard';
   src: url('/assets/fonts/PretendardVariable.woff2') format('woff2');

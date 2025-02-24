@@ -8,7 +8,6 @@ export const Confirm = ({ title, children }: ConfirmType) => {
     <div
       role="dialog"
       aria-labelledby="modal-title"
-      aria-model="true"
       className="flex w-full flex-col items-center"
     >
       <h3 id="modal-title" className="h3 px-5 py-6">

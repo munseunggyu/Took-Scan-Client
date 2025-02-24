@@ -1,18 +1,17 @@
 import type { EasyPaymentProvider, PaymentMethod } from '@/types'
-import React from 'react'
 import { easyPayMapping, PaymentMapping } from '../_utils/order'
 
 interface PaymentLabelProps {
   label: string
-  value?: PaymentMethod
-  easyPayment?: EasyPaymentProvider
+  value?: PaymentMethod | ''
+  easyPayment?: EasyPaymentProvider | ''
 }
 
-export const PaymentLabel: React.FC<PaymentLabelProps> = ({
+export const PaymentLabel = ({
   label,
   value,
   easyPayment,
-}) => {
+}: PaymentLabelProps) => {
   if (label !== '결제수단') {
     return <span className="truncate btn2">{value}</span>
   }

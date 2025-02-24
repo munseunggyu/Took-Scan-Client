@@ -4,7 +4,7 @@ import { getOrderList } from '@/api'
 import type { Order } from '@/types'
 import { useQuery } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
-import { OrderCard } from './_components/OrderCard'
+import { OrderCard } from './_components/OrderCard/OrderCard'
 
 const PAGE_SIZE = 12
 
@@ -19,8 +19,8 @@ const OrderHistory = () => {
       getOrderList(currentPage, PAGE_SIZE, keyword, 'createdAt', sortOption),
   })
 
-  const orders = ordersResponse?.data.orders ?? []
-  const pageInfo = ordersResponse?.data.page_info
+  const orders = ordersResponse?.data?.orders || []
+  const pageInfo = ordersResponse?.data?.page_info
   const totalPages = pageInfo?.total_page ?? 0
 
   const pages = useMemo(

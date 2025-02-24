@@ -1,15 +1,19 @@
 'use client'
 
+import { ApplyCompleted } from '@/app/(nonRoot)/profile/order/_components/OrderCard/Modal'
 import { PaymentLabel } from '@/app/(nonRoot)/profile/order/_components/PaymentLabel'
+import { OrderInfo } from '@/components'
 import type { Order } from '@/types'
-import { Button, Confirm, Icon } from '@tookscan/components'
+import { Button, Icon } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
 import { devConsole } from '@tookscan/utils'
+import { useRouter } from 'next/navigation'
 import React from 'react'
-import { orderInfo, steps } from '../_utils/order'
+import { orderInfo, steps } from '../../_utils/order'
 
 export const OrderCard = ({ data }: { data: Order }) => {
-  const { openModal, closeModal } = useModal()
+  const router = useRouter()
+  const { openModal } = useModal()
   const currentStatus = data.order_status
     ? data.order_status.trim().toUpperCase()
     : ''
@@ -20,21 +24,19 @@ export const OrderCard = ({ data }: { data: Order }) => {
     0
   )
 
-  const getVariant = () => {
-    if (
-      data.order_status === 'COMPANY_ARRIVED' ||
-      data.order_status === 'PAYMENT_COMPLETED'
-    ) {
-      return 'primary'
-    } else if (
-      data.order_status === 'ALL_COMPLETED' ||
-      data.order_status === 'APPLY_COMPLETED'
-    ) {
-      return 'tertiary'
-    } else if (data.order_status === 'SCAN_IN_PROGRESS') {
-      return 'disabled'
+  const getVariant = (): 'primary' | 'tertiary' | 'disabled' => {
+    switch (data.order_status) {
+      case 'COMPANY_ARRIVED':
+      case 'PAYMENT_COMPLETED':
+        return 'primary'
+      case 'ALL_COMPLETED':
+      case 'APPLY_COMPLETED':
+        return 'tertiary'
+      case 'SCAN_IN_PROGRESS':
+        return 'disabled'
+      default:
+        return 'disabled'
     }
-    return 'disabled'
   }
 
   const stepForButton = steps.find(
@@ -46,29 +48,15 @@ export const OrderCard = ({ data }: { data: Order }) => {
   const handleCtaClick = () => {
     const status = data.order_status
     if (status === 'APPLY_COMPLETED') {
-      openModal(
-        <Confirm title="송신 주소 조회">
-          <div className="text-center">
-            <h2 className="font-semibold">루원시티 대성베르힐 더 센트로</h2>
-            <Button
-              variant="primary"
-              size="md"
-              className="mt-4 w-full"
-              onClick={() => closeModal()}
-            >
-              확인
-            </Button>
-          </div>
-        </Confirm>
-      )
+      openModal(<ApplyCompleted />)
     } else if (status === 'COMPANY_ARRIVED') {
-      openModal(<></>)
+      // TODO: 결제하기 기능 구현
     } else if (status === 'PAYMENT_COMPLETED') {
-      openModal(<></>)
+      router.push(`/apply/scan?order=${data.order_number}`)
     } else if (status === 'SCAN_IN_PROGRESS') {
       // 동작 없음
     } else if (status === 'ALL_COMPLETED') {
-      openModal(<></>)
+      openModal(<OrderInfo orderId={data.id} />)
     } else {
       devConsole.log('status not matched')
     }
@@ -76,7 +64,7 @@ export const OrderCard = ({ data }: { data: Order }) => {
 
   return (
     <>
-      <div className="mx-auto mt-[12px] w-full max-w-[500px] rounded-[2rem] bg-white p-[24px] shadow md:p-[32px]">
+      <div className="mx-auto mt-[12px] w-full max-w-[31.25rem] rounded-[2rem] bg-white p-[24px] shadow md:p-[32px]">
         {/* 상단 경로(진행단계) */}
         <nav className="mb-4 flex items-center gap-1.5">
           {steps.map((step, idx) => (
@@ -152,7 +140,7 @@ export const OrderCard = ({ data }: { data: Order }) => {
               variant="secondary"
               size="md"
               className="flex-1"
-              onClick={() => openModal(<></>)}
+              onClick={() => openModal(<OrderInfo orderId={data.id} />)}
             >
               주문 상세
             </Button>

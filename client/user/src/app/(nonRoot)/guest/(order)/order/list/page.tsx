@@ -1,6 +1,6 @@
 'use client'
 
-import { OrderDetailBox } from '@tookscan/components'
+import { OrderInfo } from '@/components'
 import Link from 'next/link'
 
 const OrderDetail = () => {
@@ -24,16 +24,7 @@ const OrderDetail = () => {
 
       {/* 상자 */}
       <div className="mx-4 mt-6 w-full max-w-[40rem] rounded-lg bg-white p-6 shadow-md">
-        <OrderDetailBox
-          currentStatus="업체도착"
-          orderDate="2024.12.25 (월) 12:45"
-          customer="홍길동"
-          deliveryInfo="경기도 시흥시 산기대학로 237 TIP, 1203호"
-          productDetails="스캔된 자료 2건"
-          paymentAmount="47,000원"
-          paymentMethod="TOSS / 무통장 입금"
-          isModal={false}
-        />
+        <OrderInfo data={} />
       </div>
     </div>
   )

@@ -1,4 +1,5 @@
 export * from './useAuth'
+export * from './useCopy'
 export * from './useModal'
 export * from './usePhoneAuth'
 export * from './useToast'

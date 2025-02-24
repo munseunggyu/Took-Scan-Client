@@ -26,11 +26,18 @@ export type EasyPaymentProvider =
   | 'PAYCO'
   | 'SSG'
 
+export interface Document {
+  name: string
+  page: number
+  price: number
+  recovery_option: 'DISCARD' | 'RAW' | 'SPRING'
+}
 export interface Order {
   id: number
   order_status: OrderStatus
+  documents: Document[]
   document_description: string
-  order_number: number
+  order_number: string
   order_date: string
   receiver_name: string
   address: string
