@@ -107,7 +107,7 @@ const Merit = () => {
 
         {/* 버튼 및 설명 영역 (데스크탑) */}
         <div className="hidden w-full items-center justify-center md:flex">
-          <div className="flex w-full min-w-[20rem] max-w-[70rem] flex-col rounded-t-xl bg-white p-[1rem] md:px-[2rem] md:pt-[3rem]">
+          <div className="flex w-full min-w-[20rem] max-w-[70rem] flex-col items-center rounded-t-xl bg-white md:px-[2rem] md:pt-[3rem]">
             <div className="flex justify-between">
               {features.map((feature, index) => {
                 const isActive = selectedIndex === index
@@ -141,11 +141,11 @@ const Merit = () => {
             {/* 스크린샷 mockup */}
             <div className="mt-16 flex flex-col">
               <div className="flex-1">
-                <div className="h-full w-full max-w-[60rem] rounded-t-lg bg-[#C2DCFF]">
+                <div className="h-full w-full max-w-[60rem] justify-end rounded-t-lg bg-[#C2DCFF]">
                   <Image
                     src={features[selectedIndex].image || ''}
                     alt="톡스캔 메인화면"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full justify-end object-cover"
                   />
                 </div>
               </div>
@@ -155,14 +155,14 @@ const Merit = () => {
 
         {/* 모바일 슬라이더 */}
         <div
-          className="w-full overflow-hidden md:hidden"
+          className="overflow-hidden rounded-lg bg-white md:hidden"
           ref={sliderRef}
           style={{ scrollBehavior: 'smooth' }}
         >
           <div className="flex w-max">
             {features.map((feature) => (
               <div key={feature.id} className="w-[90vw] flex-shrink-0 p-4">
-                <div className="h-[25rem] overflow-hidden rounded-lg bg-white p-4 shadow-md">
+                <div className="h-[26rem] w-[21rem] overflow-hidden rounded-lg bg-white p-4 shadow-md">
                   <h3 className="mt-4 flex flex-row items-center text-lg font-bold text-blue-primary">
                     <Icon
                       id="barcode-read"
@@ -175,11 +175,15 @@ const Merit = () => {
                   <p className="mt-2 whitespace-pre-line text-gray-600">
                     {feature.desc}
                   </p>
-                  <Image
-                    src={feature.image}
-                    alt={feature.title}
-                    className="h-auto w-full object-cover"
-                  />
+                  <div className="mt-[2rem] h-full max-h-[16rem] w-full max-w-[20rem] justify-end rounded-lg bg-[#C2DCFF]">
+                    <Image
+                      src={feature.image}
+                      alt={feature.title}
+                      width={400}
+                      height={600}
+                      className="flex h-full w-full overflow-hidden"
+                    />
+                  </div>
                 </div>
               </div>
             ))}
