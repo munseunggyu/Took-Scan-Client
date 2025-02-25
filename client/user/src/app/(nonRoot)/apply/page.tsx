@@ -1,8 +1,5 @@
 'use client'
 
-import clsx from 'clsx'
-import { useEffect } from 'react'
-
 import {
   PageInfo,
   Purchase,
@@ -13,6 +10,8 @@ import {
   useApplyContext,
 } from '@/app/(nonRoot)/apply/_contexts/ApplyContext'
 import { Banner, Icon } from '@tookscan/components'
+import clsx from 'clsx'
+import { useEffect } from 'react'
 
 const ApplyContent = () => {
   const { books, ignoreBeforeUnload } = useApplyContext()

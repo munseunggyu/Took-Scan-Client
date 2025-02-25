@@ -1,42 +1,26 @@
 'use client'
 
-import { Button, Icon, Tag } from '@tookscan/components'
-import { useToast } from '@tookscan/hooks'
-import { formatWon } from '@tookscan/utils'
+import { getGuestOrder } from '@/api'
+import { Error, OrderInfo } from '@/components'
+import { useQuery } from '@tanstack/react-query'
+import { Button, Icon } from '@tookscan/components'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { useEffect, useState } from 'react'
 
 const Success = () => {
-  const searchParams = useSearchParams() || ''
+  const searchParams = useSearchParams()
+  const order = searchParams.get('order') || ''
+  const name = searchParams.get('name') || ''
   const router = useRouter()
-  const order = searchParams.get('order')
-  const { showToast } = useToast()
-  const [orderData, setOrderData] = useState<{
-    orderDate?: string
-    delivery_info?: {
-      receiver_name: string
-      address: { address_name: string; address_detail: string }
-    }
-    documents?: {
-      name: string
-      page_prediction: number
-      recovery_option: string
-    }[]
-  } | null>(null)
+  const { data, isLoading } = useQuery({
+    queryKey: ['apply success', name, order],
+    queryFn: () => getGuestOrder(name, order),
+  })
 
-  useEffect(() => {
-    const storedOrder = localStorage.getItem('lastOrder')
-    if (storedOrder) {
-      try {
-        const parsedOrder = JSON.parse(storedOrder)
-        console.log('주문 데이터 로드됨:', parsedOrder)
-        setOrderData(parsedOrder)
-      } catch (error) {
-        console.error('JSON 파싱 오류:', error)
-      }
-    }
-  }, [])
+  if (!order || !name || (!isLoading && !data?.success && data?.error)) {
+    return <Error title="잘못된 접근입니다." />
+  }
+
   return (
     <div className="flex w-[36rem] flex-col items-center gap-12">
       <div className="flex flex-col items-center">
@@ -55,111 +39,8 @@ const Success = () => {
           </div>
         </div>
       </div>
-
-      {/* TODO: 컴포넌트화 하기 */}
       <div className="flex w-full flex-col gap-8 rounded-3xl bg-white p-12">
-        <div className="flex w-full flex-row justify-between border-b pb-6 text-2xl font-semibold">
-          <h2 className="text-black">주문 번호</h2>
-          <p className="flex flex-row text-blue-primary">
-            {order}
-            <button
-              onClick={() => {
-                if (order) {
-                  navigator.clipboard.writeText(order).then(
-                    () => {
-                      showToast(
-                        '주문번호가 복사되었습니다.',
-                        'success',
-                        'done-circle'
-                      )
-                    },
-                    (err) => {
-                      showToast(
-                        '주문번호 복사에 실패했습니다. : ' + err,
-                        'error',
-                        'warning-2'
-                      )
-                    }
-                  )
-                }
-              }}
-            >
-              <Icon id="duplicate" className="ml-2" width={26} height={26} />
-            </button>
-          </p>
-        </div>
-        <div className="flex flex-col gap-6 p-6">
-          <div>
-            <span className="text-blue-primary">신청 완료</span> &gt; 업체 도착
-            &gt; 스캔 진행 &gt; 작업 완료
-          </div>
-          <div className="flex w-full items-center gap-3">
-            <Tag type="default" size="md" variant="secondary">
-              <p className="flex w-14 justify-center">주문일시</p>
-            </Tag>
-            <p>
-              {orderData?.orderDate
-                ? new Date(orderData.orderDate).toLocaleString('ko-KR', {
-                    year: 'numeric',
-                    month: '2-digit',
-                    day: '2-digit',
-                    weekday: 'short',
-                    hour: '2-digit',
-                    minute: '2-digit',
-                  })
-                : '시간 정보 없음'}
-            </p>
-          </div>
-          {orderData?.delivery_info && (
-            <div className="flex w-full items-center gap-3">
-              <Tag type="default" size="md" variant="secondary">
-                <p className="flex w-14 justify-center">받는 이</p>
-              </Tag>
-              <p>{orderData.delivery_info.receiver_name}</p>
-            </div>
-          )}
-          {orderData?.documents && (
-            <div className="flex w-full items-center gap-3">
-              <Tag type="default" size="md" variant="secondary">
-                <p className="flex w-14 justify-center">주문 상품</p>
-              </Tag>
-              <p>
-                {orderData.documents.length > 1
-                  ? `${orderData.documents[0].name} 외 ${orderData.documents.length - 1}건`
-                  : orderData.documents[0].name}
-              </p>
-            </div>
-          )}
-          {orderData?.documents && (
-            <div className="flex w-full items-center gap-3">
-              <Tag type="default" size="md" variant="secondary">
-                <p className="flex w-14 justify-center">예상 견적</p>
-              </Tag>
-              <p>
-                {formatWon(
-                  orderData.documents.reduce(
-                    (total, book) =>
-                      total +
-                      book.page_prediction * 10 +
-                      (book.recovery_option === 'SPRING' ? 4000 : 0),
-                    0
-                  )
-                )}
-              </p>
-            </div>
-          )}
-          {orderData?.delivery_info?.address?.address_name && (
-            <div className="flex w-full items-center gap-3">
-              <Tag type="default" size="md" variant="secondary">
-                <p className="flex w-14 justify-center">배송지</p>
-              </Tag>
-              <p>
-                {orderData.delivery_info.address.address_name}{' '}
-                {orderData.delivery_info.address.address_detail}
-              </p>
-            </div>
-          )}
-        </div>
+        <OrderInfo name={name} orderId={order} />
       </div>
       <div className="flex w-full flex-col gap-3">
         <Button

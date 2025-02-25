@@ -44,7 +44,9 @@ const Purchase = () => {
     onSuccess: (response) => {
       if (response?.success && response.data?.order_number) {
         ignoreBeforeUnload.current = true
-        router.push(`/apply/success?order=${response.data.order_number}`)
+        router.push(
+          `/apply/success?order=${response.data.order_number}&name=${shippingInfo.recipient}`
+        )
       } else {
         throw new Error('올바른 응답이 아닙니다.')
       }
