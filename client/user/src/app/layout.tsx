@@ -1,7 +1,7 @@
 'use server'
 
 import { CommonLayout, Meta, Providers } from '@/app/_components'
-import MaintenancePage from '@/app/maintenance/maintenance'
+import Maintenance from '@/app/_components/Layout/Maintenance'
 import { GoogleTagManagerNoScript } from '@/components'
 import type { LayoutProps } from '@/types/common'
 import '@tookscan/styles/globals.css'
@@ -11,17 +11,7 @@ const RootLayout = async ({ children }: LayoutProps) => {
   const isMaintenanceMode = process.env.NEXT_PUBLIC_MAINTENANCE_MODE === 'true'
 
   if (isMaintenanceMode) {
-    return (
-      <html lang="ko">
-        <Meta />
-        <body>
-          <GoogleTagManagerNoScript />
-          <Providers>
-            <MaintenancePage />
-          </Providers>
-        </body>
-      </html>
-    )
+    return <Maintenance />
   }
   return (
     <html lang="ko">

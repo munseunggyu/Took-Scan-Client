@@ -2,9 +2,11 @@
 
 import { signUpDefault, signUpIDCheck } from '@/api'
 import { sendAuthCode, verifyAuthCode } from '@tookscan/api'
-import { useModal, useToast } from '@tookscan/hooks'
+import { Button } from '@tookscan/components'
+import { useModal } from '@tookscan/hooks'
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import React, { useState } from 'react'
+
 export const useJoinStore = () => {
   const [step, setStep] = useState<number>(1)
   const { openModal, closeModal } = useModal()
@@ -114,11 +116,11 @@ export const useJoinHandlers = (store: {
   setIsValidating: React.Dispatch<React.SetStateAction<boolean>>
   idValidationMessage: string
   setIdValidationMessage: React.Dispatch<React.SetStateAction<string>>
-  openModal: (title: string, content: string) => void
+  openModal: (content: React.ReactNode) => void
   closeModal: () => void
 }) => {
   const router = useRouter()
-  const { showToast } = useToast()
+
   const handleAllAgreementChange = (value?: boolean) => {
     const newValue =
       value ?? !(store.adAgreement && store.emailConsent && store.smsConsent)
@@ -218,7 +220,22 @@ export const useJoinHandlers = (store: {
           timeLeft: 90,
           verificationMessage: '',
         }))
-        showToast('인증 요청에 성공했습니다.', 'success', 'mail-heart')
+        store.openModal(
+          <div className="flex flex-col items-center p-6">
+            <h2 className="text-lg font-bold text-black">인증 요청 성공</h2>
+            <p className="mt-4 text-sm text-gray-600">
+              인증 요청이 성공적으로 처리되었습니다.
+            </p>
+            <Button
+              className="mt-4 w-full"
+              size="lg"
+              variant="primary"
+              onClick={store.closeModal}
+            >
+              확인
+            </Button>
+          </div>
+        )
       } catch (error) {
         const errorMessage =
           error instanceof Error
@@ -229,7 +246,20 @@ export const useJoinHandlers = (store: {
           isSendingAuthCode: false,
           verificationMessage: errorMessage,
         }))
-        showToast('인증 실패했습니다.', 'error', 'mail-heart')
+
+        store.openModal(
+          <div className="p-6 text-center text-red-500">
+            <h2 className="text-lg font-bold">인증 요청 실패</h2>
+            <p className="mt-2">인증 요청에 실패했습니다.</p>
+            <Button
+              onClick={store.closeModal}
+              className="mt-4"
+              variant="primary"
+            >
+              닫기
+            </Button>
+          </div>
+        )
       }
     },
     // 인증 확인
@@ -238,12 +268,32 @@ export const useJoinHandlers = (store: {
       store.setVerificationState((prev) => ({ ...prev, isVerifyingAuth: true }))
 
       try {
-        await verifyAuthCode(
+        const result = await verifyAuthCode(
           store.stepState.phone,
           store.verificationState.verificationCode
         )
+        if (!result.success) {
+          throw new Error(
+            result.error?.message || '인증 코드가 일치하지 않습니다.'
+          )
+        }
 
-        showToast('휴대폰 인증에 성공했습니다.', 'success', 'mail-heart')
+        store.openModal(
+          <div className="flex flex-col items-center p-6">
+            <h2 className="text-lg font-bold text-black">휴대폰 인증 성공</h2>
+            <p className="mt-4 text-sm text-gray-600">
+              휴대폰 인증에 성공했습니다.
+            </p>
+            <Button
+              className="mt-4 w-full"
+              size="lg"
+              variant="primary"
+              onClick={store.closeModal}
+            >
+              확인
+            </Button>
+          </div>
+        )
 
         store.setVerificationState((prev) => ({
           ...prev,
@@ -252,7 +302,29 @@ export const useJoinHandlers = (store: {
           verificationMessage: '인증되었습니다.',
         }))
       } catch (error) {
-        showToast('인증번호가 올바르지 않습니다.', 'error', 'mail-heart')
+        store.openModal(
+          <div className="flex flex-col items-center p-6">
+            <h2 className="text-lg font-bold text-black">인증 실패</h2>
+            <p className="mt-4 text-sm text-gray-600">
+              인증번호가 올바르지 않습니다.
+            </p>
+            <Button
+              className="mt-4 w-full"
+              size="lg"
+              variant="primary"
+              onClick={() => {
+                store.setVerificationState((prev) => ({
+                  ...prev,
+                  verificationCode: '',
+                  verificationMessage: '',
+                }))
+                store.closeModal()
+              }}
+            >
+              다시 입력하기
+            </Button>
+          </div>
+        )
 
         store.setVerificationState((prev) => ({
           ...prev,
@@ -281,7 +353,18 @@ export const useJoinHandlers = (store: {
       store.setIsValidating(true)
 
       if (!store.stepState.id.trim()) {
-        showToast('아이디를 확인해주세요.', 'error', 'mail-heart')
+        store.openModal(
+          <div className="flex flex-col items-center p-6">
+            <h2 className="text-lg font-bold text-black">에러</h2>
+            <p className="mt-4 text-sm text-gray-600">아이디를 확인해주세요.</p>
+            <Button
+              className="mt-4 w-full rounded-md bg-blue-500 px-4 py-2 text-white"
+              onClick={store.closeModal}
+            >
+              확인
+            </Button>
+          </div>
+        )
         store.setIsValidating(false)
         return false
       }
@@ -292,14 +375,53 @@ export const useJoinHandlers = (store: {
         store.setIsValidating(false)
 
         if (response.data?.is_valid) {
-          showToast('사용 가능한 아이디입니다.', 'success', 'mail-heart')
+          store.openModal(
+            <div className="flex flex-col items-center p-6">
+              <h2 className="text-lg font-bold text-black">확인</h2>
+              <p className="mt-4 text-sm text-gray-600">
+                사용 가능한 아이디입니다.
+              </p>
+              <Button
+                className="mt-4 w-full rounded-md bg-blue-500 px-4 py-2 text-white"
+                onClick={store.closeModal}
+              >
+                확인
+              </Button>
+            </div>
+          )
           return true
         } else {
-          showToast('이미 사용 중인 아이디입니다.', 'error', 'mail-heart')
+          store.openModal(
+            <div className="flex flex-col items-center p-6">
+              <h2 className="text-lg font-bold text-black">에러</h2>
+              <p className="mt-4 text-sm text-gray-600">
+                이미 사용 중인 아이디입니다.
+              </p>
+              <Button
+                className="mt-4 w-full rounded-md bg-blue-500 px-4 py-2 text-white"
+                onClick={store.closeModal}
+              >
+                확인
+              </Button>
+            </div>
+          )
           return false
         }
       } catch (error) {
-        showToast('아이디 중복 확인에 실패했습니다.', 'error', 'mail-heart')
+        store.openModal(
+          <div className="flex flex-col items-center p-6">
+            <h2 className="text-lg font-bold text-black">에러</h2>
+            <p className="mt-4 text-sm text-gray-600">
+              아이디 중복 확인에 실패했습니다.
+            </p>
+            <Button
+              className="mt-4 w-full rounded-md bg-blue-500 px-4 py-2 text-white"
+              onClick={store.closeModal}
+            >
+              확인
+            </Button>
+          </div>
+        )
         store.setIsValidating(false)
         return false
       }
@@ -311,15 +433,38 @@ export const useJoinHandlers = (store: {
       const passwordRegex =
         /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,20}$/
       if (!passwordRegex.test(store.stepState.password)) {
-        showToast(
-          '비밀번호는 8자 이상, 20자 이하이며, 영문, 숫자, 특수문자를 포함해야 합니다.',
-          'error',
-          'mail-heart'
+        store.openModal(
+          <div className="flex flex-col items-center p-6">
+            <h2 className="text-lg font-bold text-black">에러</h2>
+            <p className="mt-4 text-sm text-gray-600">
+              비밀번호는 8자 이상, 20자 이하이며, 영문, 숫자, 특수문자를
+              포함해야 합니다.
+            </p>
+            <Button
+              className="mt-4 w-full rounded-md bg-blue-500 px-4 py-2 text-white"
+              onClick={store.closeModal}
+            >
+              확인
+            </Button>
+          </div>
         )
         return
       }
       if (store.stepState.password !== store.stepState.confirmPassword) {
-        showToast('비밀번호와 확인이 일치하지 않습니다.', 'error', 'mail-heart')
+        store.openModal(
+          <div className="flex flex-col items-center p-6">
+            <h2 className="text-lg font-bold text-black">에러</h2>
+            <p className="mt-4 text-sm text-gray-600">
+              비밀번호와 확인이 일치하지 않습니다.
+            </p>
+            <Button
+              className="mt-4 w-full rounded-md bg-blue-500 px-4 py-2 text-white"
+              onClick={store.closeModal}
+            >
+              확인
+            </Button>
+          </div>
+        )
         return
       }
       try {
@@ -334,7 +479,20 @@ export const useJoinHandlers = (store: {
         })
         router.push('/welcome')
       } catch (error: unknown) {
-        showToast('회원가입 실패.', 'error', 'mail-heart')
+        store.openModal(
+          <div className="flex flex-col items-center p-6">
+            <h2 className="text-lg font-bold text-black">회원가입 실패</h2>
+            <p className="mt-4 text-sm text-gray-600">
+              회원가입에 실패했습니다. 다시 시도해주세요.
+            </p>
+            <Button
+              className="mt-4 w-full rounded-md bg-blue-500 px-4 py-2 text-white"
+              onClick={store.closeModal}
+            >
+              확인
+            </Button>
+          </div>
+        )
       }
     },
   }

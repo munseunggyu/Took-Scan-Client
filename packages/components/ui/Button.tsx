@@ -26,7 +26,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      'inline-flex items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-primary disabled:pointer-events-none group'
+      'inline-flex items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-primary disabled:pointer-events-none group whitespace-nowrap'
 
     const variantStyles = {
       primary: 'bg-blue-primary text-white hover:bg-blue-dark hover:text-white',
@@ -39,10 +39,10 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     }
 
     const sizeStyles = {
-      default: 'btn2 mx-auto w-full max-w-[6rem] py-2',
-      lg: 'text-lg py-[1.125rem] px-[1.75rem] mx-auto  sm:w-full',
-      md: 'text-sm py-[0.875rem] px-[1.75rem] mx-auto  sm:w-full',
-      sm: 'text-xs py-[0.625rem] px-[1.25rem] mx-auto  sm:w-full',
+      default: 'btn2 mx-auto py-2',
+      lg: 'text-lg py-[1.125rem] px-[1.75rem] mx-auto  ',
+      md: 'text-sm py-[0.875rem] px-[1.75rem] mx-auto ',
+      sm: 'text-xs py-[0.625rem] px-[1.25rem] mx-auto  ',
     }
 
     const isDisabled = disabled ? 'disabled' : variant

@@ -92,46 +92,33 @@ const ShippingInfo = React.memo(() => {
 
   const handleVerifyAuthCode = async () => {
     setIsVerifyingAuth(true)
+
     try {
-      await verifyAuthCode(shippingInfo.phone, verificationCode)
-      openModal(
-        <div className="flex flex-col items-center p-6">
-          <h2 className="text-lg font-bold text-black">인증 성공</h2>
-          <p className="mt-4 text-sm text-gray-600">
-            휴대폰 인증이 완료되었습니다.
-          </p>
-          <Button
-            className="mt-4 w-full"
-            size="lg"
-            variant="primary"
-            onClick={closeModal}
-          >
-            확인
-          </Button>
-        </div>
+      const response = await verifyAuthCode(
+        shippingInfo.phone,
+        verificationCode
       )
+      if (!response.success) {
+        throw new Error(response.error?.message || '인증에 실패했습니다.')
+      }
+      showToast('휴대폰 인증이 완료되었습니다.', 'success', 'check-circle')
       setIsVerified(true)
-    } catch (error) {
-      openModal(
-        <div className="flex flex-col items-center p-6">
-          <h2 className="text-lg font-bold text-red-500">인증 실패</h2>
-          <p className="mt-4 text-sm text-gray-600">
-            인증번호가 올바르지 않습니다.
-          </p>
-          <Button
-            className="mt-4 w-full"
-            size="lg"
-            variant="primary"
-            onClick={() => {
-              setVerificationCode('') // 인증번호 초기화
-              setIsVerificationValid(false)
-              closeModal()
-            }}
-          >
-            다시 입력하기
-          </Button>
-        </div>
-      )
+    } catch (error: unknown) {
+      let errorMessage = '인증에 실패했습니다.'
+
+      if (error instanceof Error) {
+        errorMessage = error.message
+      } else if (
+        typeof error === 'object' &&
+        error !== null &&
+        'message' in error
+      ) {
+        errorMessage =
+          typeof error.message === 'string' ? error.message : errorMessage
+      }
+
+      showToast(errorMessage, 'error', 'alert-circle')
+      setVerificationCode('')
     } finally {
       setIsVerifyingAuth(false)
     }
@@ -229,9 +216,7 @@ const ShippingInfo = React.memo(() => {
                   setIsSameAsDefault(true)
                   setIsVerified(true) // 인증완료
                 }
-              } catch (error) {
-                console.error('회원 정보를 불러오는 중 오류 발생:', error)
-              }
+              } catch (error) {}
             }
           }}
         />

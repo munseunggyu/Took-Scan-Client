@@ -8,92 +8,82 @@ import { Confirm } from '@tookscan/components'
 import { Button } from '@tookscan/components/ui/Button'
 import { CheckButton } from '@tookscan/components/ui/CheckButton'
 import { InputField } from '@tookscan/components/ui/InputField'
-import clsx from 'clsx'
-import React, { useState } from 'react'
+import { usePhoneAuth } from '@tookscan/hooks'
 import StepIndicator from '../_components/StepIndicator'
 import { useJoinStore } from '../JoinStore'
 
-interface StepOneUIProps {
-  stepState: { name: string; phone: string }
-  verificationState: {
-    isVerified: boolean
-    verificationCode: string
-    timeLeft: number
-    isSendingAuthCode: boolean
-    canEditPhone: boolean
-    verificationMessage: string
-  }
-  agreement: { [termId: number]: boolean }
-  handlers: {
-    handleNameChange: (e: React.ChangeEvent<HTMLInputElement>) => void
-    handlePhoneChange: (e: React.ChangeEvent<HTMLInputElement>) => void
-    handleSendAuthCode: () => Promise<void>
-    handleVerificationCodeChange: (
-      e: React.ChangeEvent<HTMLInputElement>
-    ) => void
-    handleVerifyAuthCode: () => Promise<void>
-    handleAgreementChange: (termId: number, value?: boolean) => void
-  }
-  setStep: React.Dispatch<React.SetStateAction<number>>
+interface StepOneProps {
+  setStep: (step: number) => void
 }
+const StepOneUI = ({ setStep }: StepOneProps) => {
+  const {
+    agreement,
+    setAgreement,
+    adAgreement,
+    setAdAgreement,
+    emailConsent,
+    setEmailConsent,
+    smsConsent,
+    setSmsConsent,
+    openModal,
+    closeModal,
+  } = useJoinStore()
 
-const StepOneUI = ({
-  stepState,
-  verificationState,
-  agreement,
-  handlers,
-  setStep,
-}: StepOneUIProps) => {
-  const { openModal, closeModal } = useJoinStore()
+  const {
+    formValues,
+    setFormValues,
+    sendAuth,
+    verifyAuth,
+    timeLeft,
+    formatTime,
+  } = usePhoneAuth()
 
-  const [showVerification, setShowVerification] = useState(false)
-  const [adAgreement, setAdAgreement] = useState(false)
-  const [emailConsent, setEmailConsent] = useState(false)
-  const [smsConsent, setSmsConsent] = useState(false)
-
-  const isPhoneValid = stepState.phone.length === 11
-
+  // 약관 데이터 조회
   const { data: termsData } = useQuery<Term[]>({
     queryKey: ['signupTerms'],
     queryFn: () => fetchTerms(TermsType.SIGN_UP),
   })
-  const visibleTerms: Term[] =
-    termsData?.filter((term: Term) => term.isVisible) || []
+  const visibleTerms: Term[] = termsData?.filter((term) => term.isVisible) || []
 
+  // 필수 약관 동의 체크
   const allRequiredAgreed = visibleTerms
     .filter((term) => term.isRequired)
     .every((term) => agreement[term.id])
 
-  const isAllChecked =
-    visibleTerms.every((term) => agreement[term.id]) &&
-    adAgreement &&
-    emailConsent &&
-    smsConsent
-
   const isNextButtonEnabled =
-    stepState.name.trim() !== '' &&
-    stepState.phone.trim() !== '' &&
-    verificationState.isVerified &&
+    formValues.username.trim() !== '' &&
+    formValues.phone.trim() !== '' &&
+    formValues.verificationCode.trim() !== '' &&
+    timeLeft > 0 &&
     allRequiredAgreed
 
-  const formattedPhone = stepState.phone.replace(
-    /^(\d{3})(\d{1,4})?(\d{1,4})?$/,
-    (_, p1, p2, p3) => [p1, p2, p3].filter(Boolean).join('-')
-  )
+  const getFormattedPhone = (phone: string) => {
+    const digits = phone.replace(/\D/g, '')
+    if (digits.length === 11) {
+      return digits.replace(/(\d{3})(\d{4})(\d{4})/, '$1-$2-$3')
+    }
+    return digits
+  }
+  const formattedPhone = getFormattedPhone(formValues.phone)
 
-  const formatTime = (time: number) => {
-    const minutes = Math.floor(time / 60)
-    const seconds = time % 60
-    return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`
+  const handleInputChange = (key: keyof typeof formValues, value: string) => {
+    if (key === 'phone') {
+      const digits = value.replace(/\D/g, '').slice(0, 11)
+      setFormValues((prev) => ({ ...prev, phone: digits }))
+    } else if (key === 'verificationCode') {
+      const digits = value.replace(/\D/g, '').slice(0, 6)
+      setFormValues((prev) => ({ ...prev, verificationCode: digits }))
+    } else {
+      setFormValues((prev) => ({ ...prev, [key]: value }))
+    }
   }
 
+  // 약관 전체 동의 토글
   const handleAllAgreementChange = () => {
-    const newState = !isAllChecked
-
+    const newState = !visibleTerms.every((term) => agreement[term.id])
     visibleTerms.forEach((term) => {
-      handlers.handleAgreementChange(term.id, newState)
+      setAgreement((prev) => ({ ...prev, [term.id]: newState }))
     })
-
     setAdAgreement(newState)
     setEmailConsent(newState)
     setSmsConsent(newState)
@@ -114,19 +104,15 @@ const StepOneUI = ({
   const handleConsentChange = (type: 'email' | 'sms') => {
     if (type === 'email') {
       setEmailConsent((prev) => {
-        const newEmailConsent = !prev
-        const newAdAgreement = newEmailConsent || smsConsent
-
-        setAdAgreement(newAdAgreement)
-        return newEmailConsent
+        const newVal = !prev
+        setAdAgreement(newVal || smsConsent)
+        return newVal
       })
     } else {
       setSmsConsent((prev) => {
-        const newSmsConsent = !prev
-        const newAdAgreement = emailConsent || newSmsConsent
-
-        setAdAgreement(newAdAgreement)
-        return newSmsConsent
+        const newVal = !prev
+        setAdAgreement(emailConsent || newVal)
+        return newVal
       })
     }
   }
@@ -144,6 +130,13 @@ const StepOneUI = ({
     )
   }
 
+  const handleNext = async () => {
+    const result = await verifyAuth()
+    if (result.success) {
+      setStep(2)
+    }
+  }
+
   return (
     <div className="mx-auto mt-6 w-full max-w-[30rem] rounded-lg bg-white p-6 shadow-md">
       <StepIndicator currentStep={1} />
@@ -151,82 +144,39 @@ const StepOneUI = ({
         <InputField
           type="simple"
           placeholder="이름"
-          value={stepState.name}
-          onChange={handlers.handleNameChange}
+          value={formValues.username}
+          onChange={(e) => handleInputChange('username', e.target.value)}
         />
         <div className="flex space-x-2">
-          <div
-            className={clsx(
-              'w-full',
-              verificationState.isVerified && 'opacity-50'
-            )}
-          >
-            <InputField
-              type="simple"
-              placeholder="010-1234-5678"
-              value={formattedPhone}
-              onChange={handlers.handlePhoneChange}
-              disabled={
-                !verificationState.canEditPhone || verificationState.isVerified
-              }
-              isSuccess={verificationState.isVerified}
-            />
-          </div>
+          <InputField
+            type="simple"
+            placeholder="전화번호"
+            value={formattedPhone}
+            onChange={(e) => handleInputChange('phone', e.target.value)}
+          />
           <Button
             variant="primary"
-            size="default"
-            onClick={async () => {
-              await handlers.handleSendAuthCode()
-              setShowVerification(true)
-            }}
-            disabled={
-              !isPhoneValid ||
-              verificationState.isSendingAuthCode ||
-              verificationState.isVerified
-            }
+            size="md"
+            onClick={() => sendAuth()}
+            disabled={!formValues.username || !formValues.phone}
             className="px-6"
           >
-            인증받기
+            인증 받기
           </Button>
         </div>
-        {showVerification && (
-          <div className="mt-4 flex items-center space-x-2">
-            <div
-              className={clsx(
-                'w-full',
-                verificationState.isVerified && 'opacity-50'
-              )}
-            >
-              <InputField
-                type="simple"
-                placeholder="인증번호"
-                value={verificationState.verificationCode}
-                onChange={handlers.handleVerificationCodeChange}
-                disabled={verificationState.isVerified}
-                isSuccess={verificationState.isVerified}
-                suffix={
-                  verificationState.isVerified
-                    ? '인증 완료'
-                    : formatTime(verificationState.timeLeft)
-                }
-              />
-            </div>
-            <Button
-              variant="primary"
-              size="md"
-              onClick={handlers.handleVerifyAuthCode}
-              disabled={
-                verificationState.verificationCode.length !== 6 ||
-                verificationState.isVerified
-              }
-              className="px-6"
-            >
-              인증완료
-            </Button>
-          </div>
+        {timeLeft > 0 && (
+          <InputField
+            type="simple"
+            placeholder="인증번호 입력"
+            value={formValues.verificationCode}
+            onChange={(e) =>
+              handleInputChange('verificationCode', e.target.value)
+            }
+            suffix={timeLeft > 0 ? formatTime(timeLeft) : '시간 초과'}
+          />
         )}
       </div>
-      {/*약관동의*/}
+      {/* 약관 동의 섹션 */}
       <div className="mt-4 flex items-center">
         <CheckButton
           size="lg"
@@ -244,7 +194,12 @@ const StepOneUI = ({
           <div key={term.id} className="flex items-center justify-between">
             <div
               className="flex cursor-pointer items-center"
-              onClick={() => handlers.handleAgreementChange(term.id)}
+              onClick={() =>
+                setAgreement((prev) => ({
+                  ...prev,
+                  [term.id]: !prev[term.id],
+                }))
+              }
             >
               <CheckButton
                 size="lg"
@@ -279,7 +234,6 @@ const StepOneUI = ({
           </div>
         ))}
       </div>
-
       <div className="mt-4 flex items-center justify-between">
         <div className="flex items-center">
           <CheckButton
@@ -295,7 +249,6 @@ const StepOneUI = ({
           &gt;
         </button>
       </div>
-
       <div className="mt-2 flex gap-x-4 rounded-md border border-gray-400 p-3">
         <div className="flex items-center gap-x-2">
           <CheckButton
@@ -318,7 +271,7 @@ const StepOneUI = ({
         variant={isNextButtonEnabled ? 'primary' : 'disabled'}
         size="lg"
         disabled={!isNextButtonEnabled}
-        onClick={() => setStep(2)}
+        onClick={handleNext}
         className="mt-4 w-full"
       >
         다음
