@@ -24,7 +24,12 @@ const Success = () => {
   return (
     <div className="flex w-[36rem] flex-col items-center gap-12">
       <div className="flex flex-col items-center">
-        <Icon id="logo" width={150} height={66} className="text-blue-primary" />
+        <Icon
+          id="blueLogo"
+          className="text-blue-primary"
+          width={160}
+          height={66}
+        />
         <h1 className="mt-8 text-2xl font-bold text-blue-primary">
           신청이 완료되었습니다!
         </h1>

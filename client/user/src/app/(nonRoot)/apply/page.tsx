@@ -59,7 +59,12 @@ const ApplyContent = () => {
           ) : (
             <div className="h-full w-full flex-col items-center justify-center">
               <div className="hidden h-full flex-col items-center justify-center lg:flex">
-                <Icon id="logo" className="text-blue-primary" />
+                <Icon
+                  id="blueLogo"
+                  className="text-blue-primary"
+                  width={240}
+                  height={99}
+                />
                 <p className="mt-8 text-2xl font-bold text-blue-primary">
                   Took Scan을 통해 고품질 스캔 파일을 이용해 보세요!
                 </p>

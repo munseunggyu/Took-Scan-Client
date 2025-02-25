@@ -1,8 +1,7 @@
 'use client'
 
-import React from 'react'
+import { Button, Icon } from '@tookscan/components'
 import Link from 'next/link'
-import { Icon, Button } from '@tookscan/components'
 
 const SuccessPage = () => {
   return (
@@ -16,7 +15,12 @@ const SuccessPage = () => {
 
       {/* 로고 */}
       <div className="mb-6">
-        <Icon id="logo" className="text-blue-primary" width={80} height={36} />
+        <Icon
+          id="blueLogo"
+          className="text-blue-primary"
+          width={80}
+          height={33}
+        />
       </div>
 
       {/* 타이틀 */}
