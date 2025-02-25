@@ -16,7 +16,7 @@ const GuestOrderInquiry = () => {
   const router = useRouter()
 
   const { mutate: viewOrderMutate } = useMutation({
-    mutationKey: ['guestOrder'],
+    mutationKey: ['guestOrder', formValues.name, formValues.orderNumber],
     mutationFn: () => getGuestOrder(formValues.name, formValues.orderNumber),
     onSuccess: (data) => {
       if (data.success) {
@@ -31,8 +31,12 @@ const GuestOrderInquiry = () => {
         )
       }
     },
-    onError: (error) => {
-      console.error('조회 실패:', error)
+    onError: () => {
+      showToast(
+        '주문자 명 또는 주문 번호를 다시 확인해주세요',
+        'error',
+        'warning-2'
+      )
     },
   })
 

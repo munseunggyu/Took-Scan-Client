@@ -17,7 +17,7 @@ const OrderDetail = () => {
   const orderNumber = searchParams.get('order') || ''
 
   const { data, isLoading } = useQuery({
-    queryKey: ['guestOrder'],
+    queryKey: ['guestOrder', name, orderNumber],
     queryFn: () => getGuestOrder(name, orderNumber),
   })
 

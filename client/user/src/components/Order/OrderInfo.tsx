@@ -19,7 +19,7 @@ export const OrderInfo = ({
 }) => {
   const copy = useCopy()
   const { data } = useQuery({
-    queryKey: name ? ['guestOrder'] : ['order', orderId],
+    queryKey: name ? ['guestOrder', name, orderId] : ['order', orderId],
     queryFn: () =>
       name
         ? getGuestOrder(name, String(orderId))
