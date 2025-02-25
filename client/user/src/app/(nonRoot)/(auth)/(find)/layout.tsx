@@ -13,7 +13,7 @@ const Layout = ({ children }: LayoutProps) => {
       </div>
 
       {/* 상자 */}
-      <div className="mt-6 flex flex-col gap-8 rounded-2xl bg-white px-12 pb-12 pt-6">
+      <div className="mt-6 flex flex-col gap-8 rounded-2xl bg-white px-12 py-20">
         <TypeToggle />
         {children}
       </div>
