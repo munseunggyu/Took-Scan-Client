@@ -38,7 +38,7 @@ const Success = () => {
     }
   }, [])
   return (
-    <div className="flex min-h-screen w-[36rem] flex-col items-center gap-12">
+    <div className="flex w-[36rem] flex-col items-center gap-12">
       <div className="flex flex-col items-center">
         <Icon id="logo" width={150} height={66} className="text-blue-primary" />
         <h1 className="mt-8 text-2xl font-bold text-blue-primary">

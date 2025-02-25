@@ -9,7 +9,7 @@ import Background from './_assets/image/mainbg.svg'
 const Layout = ({ children }: LayoutProps) => {
   const router = useRouter()
   return (
-    <div>
+    <div className="flex flex-col">
       <div className="relative z-0 h-screen w-full">
         {/* 배경 이미지 */}
         <Image

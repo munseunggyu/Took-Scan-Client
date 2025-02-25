@@ -1,11 +1,12 @@
 import { Footer, Header } from '@/components'
+import type { LayoutProps } from '@/types'
 
-export const CommonLayout = ({ children }: { children: React.ReactNode }) => {
+export const CommonLayout = ({ children }: LayoutProps) => {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen w-screen flex-col">
       <Header />
-      <main className="flex-1 overflow-hidden">{children}</main>
-      <div className="mt-auto">
+      <main className="flex h-full w-full">{children}</main>
+      <div className="flex w-full">
         <Footer />
       </div>
     </div>

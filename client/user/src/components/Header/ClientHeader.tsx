@@ -6,13 +6,13 @@ import { Icon } from '@tookscan/components'
 import { useAuth, useToast } from '@tookscan/hooks'
 import clsx from 'clsx'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { useState } from 'react'
 
 export const ClientHeader = () => {
   const pathname = usePathname()
   // 특정 페이지들일 때만 반투명 적용
-  const isLanding = ['/', '/howToUse', '/pricing'].includes(pathname)
+  const isLanding = ['/'].includes(pathname)
   const isMobile = false
   const textSize = isMobile ? 'text-[12px]' : 'text-[14px]'
   const heightSize = isMobile ? 'h-4' : 'h-[5rem]'
@@ -20,6 +20,7 @@ export const ClientHeader = () => {
 
   const { username, isLogin, refetchAuth } = useAuth()
   const { showToast } = useToast()
+  const router = useRouter()
 
   const { mutate: logoutMutate } = useMutation({
     mutationKey: ['logout'],
@@ -27,35 +28,12 @@ export const ClientHeader = () => {
     onSuccess: () => {
       refetchAuth()
       showToast('로그아웃 되었습니다.', 'success', 'check')
+      router.push('/')
     },
   })
 
   return (
     <div className="z-50 flex">
-      <title>Took Scan</title>
-      <meta
-        name="description"
-        content="비대면으로 간편하고, 안전하게! 북스캔의 새로운 기준을 소개드려요. 한 방에 툭스캔!"
-      />
-      <meta
-        name="keywords"
-        content="북스캔, pdf 스캔, pdf 제작, 셀프 스캔, 비대면 스캔, 비대면 셀프스캔"
-      />
-      <meta name="author" content="툭스캔" />
-      {/* Open Graph */}
-      <meta property="og:type" content="website" />
-      <meta property="og:title" content="툭스캔, 가장 합리적인 비대면 스캔" />
-      <meta
-        property="og:description"
-        content="비대면으로 간편하고, 안전하게! 북스캔의 새로운 기준을 소개드려요. 한 방에 툭스캔!"
-      />
-      <meta property="og:url" content="https://tookscan.com" />
-      <meta property="og:image" content="/images/Logo.png" />
-      <meta property="og:locale" content="ko_KR" />
-      {/* Canonical Link */}
-      <link rel="canonical" href="https://tookscan.com" />
-      <link rel="icon" href="./favicon.png" />
-
       {/* 헤더 높이만큼 공간 확보 */}
       <div className={clsx('fixed flex w-full items-center', heightSize)}>
         {/* 실제 헤더 박스 */}
