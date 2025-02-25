@@ -1,4 +1,5 @@
 import { RestoreIcon } from '@/app/(nonRoot)/apply/_components/Step/RestoreIcon'
+import { formatWon } from '@tookscan/utils'
 import clsx from 'clsx'
 
 interface RestoreProps {
@@ -29,7 +30,7 @@ const Restore = ({ title, price, type, isClicked, onClick }: RestoreProps) => {
         <h3 className="mx-auto flex h-3 whitespace-nowrap font-bold">
           {title}
         </h3>
-        <p className="mt-[0.4rem] flex body2">+{price.toLocaleString()}원</p>
+        <p className="mt-[0.4rem] flex body2">+{formatWon(price)}</p>
       </div>
       <RestoreIcon type={type} isClicked={isClicked} />
     </button>

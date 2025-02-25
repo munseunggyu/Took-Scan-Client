@@ -6,7 +6,7 @@ import { OrderInfo } from '@/components'
 import type { Order } from '@/types'
 import { Button, Icon } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
-import { devConsole } from '@tookscan/utils'
+import { devConsole, formatWon } from '@tookscan/utils'
 import { useRouter } from 'next/navigation'
 import React from 'react'
 import { orderInfo, steps } from '../../_utils/order'
@@ -56,7 +56,8 @@ export const OrderCard = ({ data }: { data: Order }) => {
     } else if (status === 'SCAN_IN_PROGRESS') {
       // 동작 없음
     } else if (status === 'ALL_COMPLETED') {
-      openModal(<OrderInfo orderId={data.id} />)
+      alert('배송 정보 조회')
+      // TODO: 배송 정보 조회 기능 구현
     } else {
       devConsole.log('status not matched')
     }
@@ -129,7 +130,7 @@ export const OrderCard = ({ data }: { data: Order }) => {
           <div className="flex flex-col items-end">
             <div className="text-lg font-bold text-red-500">
               {data.payment_total
-                ? `${data.payment_total.toLocaleString()}원`
+                ? formatWon(data.payment_total)
                 : '최종 견적 금액 확인 중'}
             </div>
           </div>

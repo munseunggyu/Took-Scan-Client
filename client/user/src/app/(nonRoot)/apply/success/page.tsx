@@ -2,6 +2,7 @@
 
 import { Button, Icon, Tag } from '@tookscan/components'
 import { useToast } from '@tookscan/hooks'
+import { formatWon } from '@tookscan/utils'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -135,16 +136,15 @@ const Success = () => {
                 <p className="flex w-14 justify-center">예상 견적</p>
               </Tag>
               <p>
-                {orderData.documents
-                  .reduce(
+                {formatWon(
+                  orderData.documents.reduce(
                     (total, book) =>
                       total +
                       book.page_prediction * 10 +
                       (book.recovery_option === 'SPRING' ? 4000 : 0),
                     0
                   )
-                  .toLocaleString()}
-                원
+                )}
               </p>
             </div>
           )}

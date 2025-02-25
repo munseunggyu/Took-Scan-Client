@@ -54,7 +54,7 @@ export const steps = [
 
 export const orderInfo = (data: {
   document_description: string
-  order_number: number
+  order_number: string
   address: string
   payment_method?: string
 }) => [

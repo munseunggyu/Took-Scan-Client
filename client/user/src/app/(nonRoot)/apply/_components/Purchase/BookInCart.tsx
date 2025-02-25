@@ -2,6 +2,7 @@ import { useApplyContext } from '@/app/(nonRoot)/apply/_contexts/ApplyContext'
 import { calculatePrice } from '@/app/(nonRoot)/apply/_utils/calculateBookPrice'
 import type { Books } from '@/types/book'
 import { Icon, Tag } from '@tookscan/components'
+import { formatWon } from '@tookscan/utils'
 import clsx from 'clsx'
 
 const BookInCart = (book: Books) => {
@@ -42,7 +43,7 @@ const BookInCart = (book: Books) => {
         </Tag>
       </div>
       <h3 className="text-end font-semibold btn2">
-        {calculatePrice(book).toLocaleString()}원
+        {formatWon(calculatePrice(book))}
       </h3>
     </div>
   )
