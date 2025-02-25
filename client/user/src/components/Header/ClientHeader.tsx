@@ -33,12 +33,17 @@ export const ClientHeader = () => {
   })
 
   return (
-    <div className="z-50 flex">
+    <div className="z-50">
       {/* 헤더 높이만큼 공간 확보 */}
       <div className={clsx('flex w-full items-center', heightSize)} />
 
       {/* 실제 헤더 박스 */}
-      <div className={clsx('fixed flex w-full items-center', heightSize)}>
+      <div
+        className={clsx(
+          'fixed top-0 z-50 flex w-full items-center',
+          heightSize
+        )}
+      >
         <div
           className={clsx(
             'fixed w-full px-12',
@@ -137,7 +142,7 @@ export const ClientHeader = () => {
                 {/* 닫기 버튼 */}
                 <button
                   onClick={() => setMenuOpen(false)}
-                  className="z-50 mb-8 flex w-full items-center justify-end p-4"
+                  className="z-40 mb-8 flex w-full items-center justify-end p-4"
                 >
                   <Icon
                     id="close"
