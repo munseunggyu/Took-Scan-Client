@@ -12,9 +12,7 @@ export const Footer = () => {
         <div>
           <Icon
             id="blueLogo"
-            width={150}
-            height={62}
-            className="text-blue-primary"
+            className="h-[33px] w-[80px] text-blue-primary lg:h-[66px] lg:w-[160px]"
           />
         </div>
 
