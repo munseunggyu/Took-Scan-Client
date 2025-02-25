@@ -3,9 +3,7 @@ import clsx from 'clsx'
 
 const Layout = ({ children }: LayoutProps) => {
   return (
-    <div className={clsx('mt-[5rem] min-h-full w-full bg-blue-secondary')}>
-      {children}
-    </div>
+    <div className={clsx('h-full w-full bg-blue-secondary')}>{children}</div>
   )
 }
 

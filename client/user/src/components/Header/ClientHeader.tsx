@@ -35,8 +35,10 @@ export const ClientHeader = () => {
   return (
     <div className="z-50 flex">
       {/* 헤더 높이만큼 공간 확보 */}
+      <div className={clsx('flex w-full items-center', heightSize)} />
+
+      {/* 실제 헤더 박스 */}
       <div className={clsx('fixed flex w-full items-center', heightSize)}>
-        {/* 실제 헤더 박스 */}
         <div
           className={clsx(
             'fixed w-full px-12',
