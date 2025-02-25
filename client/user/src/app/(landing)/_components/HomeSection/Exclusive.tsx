@@ -67,7 +67,7 @@ const Exclusive = () => {
           >
             {[...features2, ...features2].map((feature, index) => (
               <div
-                key={index}
+                key={`${feature.title}-${index}`}
                 className="relative flex h-[20rem] w-full max-w-[20rem] flex-shrink-0 overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#5592FC_0%,#5894FC_50%,#81AEFD_100%)] p-6 shadow-md md:max-w-[30rem]"
               >
                 <div className="flex flex-row">
