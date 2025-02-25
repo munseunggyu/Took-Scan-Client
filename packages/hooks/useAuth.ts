@@ -1,7 +1,6 @@
-import { UserInfoRes } from '@/types'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { userInfo } from '../api'
-import { AccountType } from '../types'
+import { AccountType, UserInfoRes } from '../types'
 
 export interface AuthState {
   isLogin: boolean
