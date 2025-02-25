@@ -97,7 +97,7 @@ const ScanInfo = () => {
         disabled={
           !currentBook.name || !currentBook.pages || !currentBook.restoreOption
         }
-        className="gap-1"
+        className="w-full"
       >
         <Icon id="cart1" width={20} height={20} /> 담기
       </Button>
