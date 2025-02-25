@@ -216,7 +216,13 @@ const ShippingInfo = React.memo(() => {
                   setIsSameAsDefault(true)
                   setIsVerified(true) // 인증완료
                 }
-              } catch (error) {}
+              } catch (error) {
+                let errorMessage = '회원 정보를 불러오는데 실패했습니다.'
+                if (error instanceof Error) {
+                  errorMessage = error.message
+                }
+                showToast(errorMessage, 'error', 'alert-circle')
+              }
             }
           }}
         />
