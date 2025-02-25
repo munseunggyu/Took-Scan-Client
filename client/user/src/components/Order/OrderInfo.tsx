@@ -1,8 +1,8 @@
 'use client'
 
-import { getOrderDetail } from '@/api'
+import { getGuestOrder, getOrderDetail } from '@/api'
 import { PaymentLabel } from '@/app/(nonRoot)/profile/order/_components/PaymentLabel'
-import { steps } from '@/app/(nonRoot)/profile/order/_utils/order'
+import { steps } from '@/utils/order'
 import { useQuery } from '@tanstack/react-query'
 import { Button, Icon, Tag } from '@tookscan/components'
 import { useCopy } from '@tookscan/hooks'
@@ -10,11 +10,20 @@ import { formatWon } from '@tookscan/utils'
 import html2canvas from 'html2canvas'
 import React from 'react'
 
-export const OrderInfo = ({ orderId }: { orderId: number }) => {
+export const OrderInfo = ({
+  orderId,
+  name,
+}: {
+  orderId: number | string
+  name?: string
+}) => {
   const copy = useCopy()
   const { data } = useQuery({
-    queryKey: ['order', orderId],
-    queryFn: () => getOrderDetail(orderId),
+    queryKey: name ? ['guestOrder'] : ['order', orderId],
+    queryFn: () =>
+      name
+        ? getGuestOrder(name, String(orderId))
+        : getOrderDetail(Number(orderId)),
   })
 
   const orderData = data?.data
@@ -148,13 +157,18 @@ export const OrderInfo = ({ orderId }: { orderId: number }) => {
             </div>
           ))}
         </div>
-
-        {/* 이미지 저장 버튼 */}
-        <div className="mt-6 flex space-x-4">
-          <Button variant="primary" size="default" onClick={handleSaveImage}>
-            이미지 저장
-          </Button>
-        </div>
+      </div>
+      {/* 이미지 저장 버튼 */}
+      <div className="mt-6 flex space-x-4">
+        <Button
+          variant="secondary"
+          size="md"
+          onClick={handleSaveImage}
+          className="w-full"
+        >
+          <Icon id="save" width={24} height={24} />
+          이미지 저장
+        </Button>
       </div>
     </div>
   )

@@ -1,3 +1,5 @@
+'use client'
+
 import { useMutation } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { sendAuthCode, verifyAuthCode } from '../api'

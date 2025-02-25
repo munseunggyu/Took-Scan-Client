@@ -4,7 +4,7 @@ import { getOrderList } from '@/api'
 import type { Order } from '@/types'
 import { useQuery } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
-import { OrderCard } from './_components/OrderCard/OrderCard'
+import { OrderCard } from './_components/OrderCard'
 
 const PAGE_SIZE = 12
 

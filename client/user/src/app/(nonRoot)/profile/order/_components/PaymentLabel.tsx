@@ -1,5 +1,5 @@
 import type { EasyPaymentProvider, PaymentMethod } from '@/types'
-import { easyPayMapping, PaymentMapping } from '../_utils/order'
+import { easyPayMapping, PaymentMapping } from '@/utils'
 
 interface PaymentLabelProps {
   label: string
