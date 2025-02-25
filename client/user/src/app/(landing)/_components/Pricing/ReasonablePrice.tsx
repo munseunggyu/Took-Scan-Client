@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import PriceDocument from '../../_assets/image/Pricing/priceDocument.svg'
+import PriceDocument from '../../_assets/image/pricing/priceDocument.svg'
 
 const ReasonablePrice = () => {
   return (
