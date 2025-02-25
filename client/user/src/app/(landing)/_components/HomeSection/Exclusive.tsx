@@ -1,11 +1,45 @@
 'use client'
 import Image from 'next/image'
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 
 import { features2 } from '../../_utils/onlyTookscan'
 
 const Exclusive = () => {
   const sliderRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const slider = sliderRef.current
+    if (!slider) return
+    let animationFrame: number
+    let isPaused = false
+
+    const handleMouseEnter = () => {
+      isPaused = true
+    }
+    const handleMouseLeave = () => {
+      isPaused = false
+    }
+
+    slider.addEventListener('mouseenter', handleMouseEnter)
+    slider.addEventListener('mouseleave', handleMouseLeave)
+
+    const scroll = () => {
+      if (!isPaused) {
+        slider.scrollLeft += 1
+        if (slider.scrollLeft >= slider.scrollWidth / 2) {
+          slider.scrollLeft = 0
+        }
+      }
+      animationFrame = requestAnimationFrame(scroll)
+    }
+    animationFrame = requestAnimationFrame(scroll)
+
+    return () => {
+      cancelAnimationFrame(animationFrame)
+      slider.removeEventListener('mouseenter', handleMouseEnter)
+      slider.removeEventListener('mouseleave', handleMouseLeave)
+    }
+  }, [])
 
   return (
     <section
@@ -25,12 +59,11 @@ const Exclusive = () => {
           </p>
         </div>
 
-        {/* 슬라이드 카드 영역 */}
         <div className="flex w-full items-center justify-center overflow-hidden py-10">
           <div
             ref={sliderRef}
             className="hide-scrollbar flex w-full gap-6 overflow-x-scroll"
-            style={{ scrollBehavior: 'smooth' }}
+            style={{ scrollBehavior: 'smooth', whiteSpace: 'nowrap' }}
           >
             {[...features2, ...features2].map((feature, index) => (
               <div
@@ -40,7 +73,6 @@ const Exclusive = () => {
                 <div className="flex flex-row">
                   <div className="z-10 flex flex-col justify-end">
                     <div>
-                      {/* 태그 디자인 */}
                       <div className="mb-3 flex flex-row flex-wrap gap-2">
                         {feature.tag.split('|').map((tagItem, i) => (
                           <span
@@ -51,7 +83,6 @@ const Exclusive = () => {
                           </span>
                         ))}
                       </div>
-                      {/* 제목 & 설명 */}
                       <h3 className="whitespace-pre-line font-semibold text-white h1">
                         {feature.title}
                       </h3>
@@ -60,7 +91,6 @@ const Exclusive = () => {
                       </p>
                     </div>
                   </div>
-                  {/* 이미지 */}
                   <div className="absolute right-[-1.8rem] top-1/2 z-0 h-[13rem] w-[13rem] -translate-y-1/2 md:h-[18rem] md:w-[18rem]">
                     <Image
                       src={feature.img || ''}
