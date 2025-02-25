@@ -167,35 +167,40 @@ async function proxyRequest(
 // HTTP 메서드별 프록시 핸들러 (GET, POST, PUT, DELETE, PATCH)
 export async function GET(
   request: Request,
-  { params }: { params: { slug: string[] } }
+  { params }: { params: Record<string, string | string[]> }
 ) {
-  return proxyRequest(request, params.slug)
+  const slug = Array.isArray(params.slug) ? params.slug : [params.slug]
+  return proxyRequest(request, slug)
 }
 
 export async function POST(
   request: Request,
-  { params }: { params: { slug: string[] } }
+  { params }: { params: Record<string, string | string[]> }
 ) {
-  return proxyRequest(request, params.slug)
+  const slug = Array.isArray(params.slug) ? params.slug : [params.slug]
+  return proxyRequest(request, slug)
 }
 
 export async function PUT(
   request: Request,
-  { params }: { params: { slug: string[] } }
+  { params }: { params: Record<string, string | string[]> }
 ) {
-  return proxyRequest(request, params.slug)
+  const slug = Array.isArray(params.slug) ? params.slug : [params.slug]
+  return proxyRequest(request, slug)
 }
 
 export async function DELETE(
   request: Request,
-  { params }: { params: { slug: string[] } }
+  { params }: { params: Record<string, string | string[]> }
 ) {
-  return proxyRequest(request, params.slug)
+  const slug = Array.isArray(params.slug) ? params.slug : [params.slug]
+  return proxyRequest(request, slug)
 }
 
 export async function PATCH(
   request: Request,
-  { params }: { params: { slug: string[] } }
+  { params }: { params: Record<string, string | string[]> }
 ) {
-  return proxyRequest(request, params.slug)
+  const slug = Array.isArray(params.slug) ? params.slug : [params.slug]
+  return proxyRequest(request, slug)
 }
