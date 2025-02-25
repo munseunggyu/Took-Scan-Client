@@ -44,9 +44,20 @@ export const OrderInfo = ({
   const orderDetails = [
     { label: '주문 일시', value: orderData.order_date },
     { label: '주문자 명', value: orderData.receiver_name },
-    { label: '배송 정보', value: orderData.address },
+    ...(orderData.receiver_name !== ''
+      ? [{ label: '배송 정보', value: orderData.address }]
+      : []),
     { label: '주문 상품', value: orderData.document_description },
-    { label: '상세 정보', value: '' },
+    {
+      label: '상세 정보',
+      value:
+        orderData.order_status === 'APPLY_COMPLETED' ? (
+          <span className="text-xs text-error">
+            * 아래 제시된 견적은 예상 금액이며, 최종 결제 금액과는 다를 수
+            있습니다.
+          </span>
+        ) : null,
+    },
   ]
 
   const payment = [
@@ -83,9 +94,9 @@ export const OrderInfo = ({
   }
 
   return (
-    <div className="flex w-full flex-col p-4">
+    <div className="flex w-full flex-col gap-6 p-4">
       {/* 주문번호 */}
-      <div className="mb-4 flex items-center justify-between">
+      <div className="flex items-center justify-between">
         <h2 className="font-bold h2">주문번호</h2>
         <div className="flex flex-row gap-2">
           <span className="font-bold text-blue-primary h2">
@@ -102,44 +113,56 @@ export const OrderInfo = ({
         </div>
       </div>
 
-      {/* 주문 상세 정보 */}
-      <div className="detail-box mt-6 rounded-lg border border-gray-300 bg-white p-6">
-        {/* 진행 상태 네비게이션 */}
-        <nav className="mb-4 flex items-center gap-1.5">
-          {steps.map((step, idx) => (
-            <React.Fragment key={step.value}>
-              <span
-                className={
-                  idx <= currentStepIndex
-                    ? 'font-semibold text-blue-500'
-                    : 'text-gray-500'
-                }
-              >
-                {step.label}
-              </span>
-              {idx < steps.length - 1 && (
-                <span className="text-gray-400"> &gt; </span>
-              )}
-            </React.Fragment>
-          ))}
-        </nav>
+      <hr className="border-t border-gray-200" />
 
-        {/* 주문 정보 */}
-        {orderDetails.map((detail, idx) => (
-          <div key={idx} className="mb-6 flex items-center gap-4">
-            <Tag className="w-20" size="md" variant="secondary" type="default">
-              {detail.label}
-            </Tag>
-            <p className="body2">{detail.value}</p>
-          </div>
-        ))}
+      {/* 주문 상세 정보 */}
+      <div className="detail-box flex flex-col gap-6">
+        <div className="flex flex-col gap-6">
+          {/* 진행 상태 네비게이션 */}
+          <nav className="mb-4 flex items-center gap-1.5">
+            {steps.map((step, idx) => (
+              <React.Fragment key={step.value}>
+                <span
+                  className={
+                    idx <= currentStepIndex
+                      ? 'font-semibold text-blue-500'
+                      : 'text-gray-500'
+                  }
+                >
+                  {step.label}
+                </span>
+                {idx < steps.length - 1 && (
+                  <span className="text-gray-400"> &gt; </span>
+                )}
+              </React.Fragment>
+            ))}
+          </nav>
+
+          {/* 주문 정보 */}
+
+          {orderDetails.map((detail, idx) => (
+            <div key={idx} className="flex items-center gap-4">
+              <Tag
+                className="w-20"
+                size="md"
+                variant="secondary"
+                type="default"
+              >
+                {detail.label}
+              </Tag>
+              <p className="body2">{detail.value}</p>
+            </div>
+          ))}
+        </div>
 
         {/* 상세 정보 */}
         <div>
-          <div className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-blue-secondary p-6">
+          <div className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-secondary p-6">
             {orderData.documents.map((item, idx) => (
               <div key={idx} className="flex w-full justify-between">
-                <p className="caption1">{item.name}</p>
+                <p className="caption1">
+                  {idx + 1}. {item.name}
+                </p>
                 <p className="text-blue-primary caption1">
                   {formatWon(item.price)}
                 </p>
@@ -159,7 +182,7 @@ export const OrderInfo = ({
         </div>
       </div>
       {/* 이미지 저장 버튼 */}
-      <div className="mt-6 flex space-x-4">
+      <div className="flex space-x-4">
         <Button
           variant="secondary"
           size="md"
