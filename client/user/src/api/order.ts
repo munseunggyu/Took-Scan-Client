@@ -45,7 +45,7 @@ export const getOrderList = async (
 }
 
 export const getOrderDetail = async (
-  orderNumber: string
+  orderNumber: number
 ): Promise<GetOrderDetailRes> => {
   const response = await httpInstance.get(`users/orders/${orderNumber}/details`)
   return response.json()
