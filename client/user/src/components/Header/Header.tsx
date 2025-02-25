@@ -12,7 +12,7 @@ export type AuthResult = {
 export const Header = () => {
   // return <ClientHeader initialAuth={authInfo} /> // TODO: 성능 개선을 위해 auth 함수로 대체
   return (
-    <div className="z-50 flex">
+    <div className="z-50">
       <title>Took Scan</title>
       <meta
         name="description"
