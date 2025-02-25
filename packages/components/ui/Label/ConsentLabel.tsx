@@ -31,7 +31,11 @@ export const ConsentLabel = ({
           consentStatus ? 'text-blue-primary' : 'text-black-600'
         )}
       >
-        <CheckButton size={size} isChecked={consentStatus} onClick={onClick} />
+        <CheckButton
+          size={size}
+          isChecked={consentStatus}
+          onClick={onClick ?? (() => {})}
+        />
         <p>{content}</p>
       </div>
       {moreContent && (
