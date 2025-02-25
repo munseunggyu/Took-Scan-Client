@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import ScannerImg from '../../_assets/image/pricing/scannerImg.svg'
+import ScannerImg from '../../_assets/image/pricing/scanner.svg'
 import { TableData } from '../../_utils/table'
 import { FeatureBox } from '../FeatureBox'
 
