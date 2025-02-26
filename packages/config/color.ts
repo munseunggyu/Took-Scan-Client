@@ -6,6 +6,7 @@ export const colors = {
     pale: '#9EC8FF',
     light: '#6FA4FF',
     dark: '#416AD7',
+    pressed: 'DDEAFF',
     disable: '#ECEEF0',
     muted: '#61769C',
   },

@@ -771,5 +771,34 @@ export const SpriteSheet = (
     <symbol id="place" fill="currentColor" viewBox="0 0 24 24">
       <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
     </symbol>
+
+    <symbol id="delete" viewBox="0 0 18 18" fill="none">
+      <g id="Group">
+        <path
+          id="Vector"
+          d="M4.5 6V15.375C4.5 15.9963 5.00368 16.5 5.625 16.5H12.375C12.9963 16.5 13.5 15.9963 13.5 15.375V6H4.5Z"
+          fill="#FF5E47"
+        />
+        <path
+          id="Vector_2"
+          opacity="0.3"
+          fillRule="evenodd"
+          clipRule="evenodd"
+          d="M10.5 3.375V3C10.5 2.58579 10.1642 2.25 9.75 2.25H8.25C7.83579 2.25 7.5 2.58579 7.5 3V3.375H4.125C3.91789 3.375 3.75 3.54289 3.75 3.75V4.125C3.75 4.33211 3.91789 4.5 4.125 4.5H13.875C14.0821 4.5 14.25 4.33211 14.25 4.125V3.75C14.25 3.54289 14.0821 3.375 13.875 3.375H10.5Z"
+          fill="#FF5E47"
+        />
+      </g>
+    </symbol>
+
+    <symbol id="backArrow" viewBox="0 0 10 18" fill="none">
+      <path
+        id="Vector 472"
+        d="M8.7832 1.43359L1.2168 9L8.7832 16.5664"
+        stroke="black"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </symbol>
   </svg>
 )
