@@ -170,7 +170,7 @@ export const ClientHeader = () => {
                   <div className="w-4/5 border-t border-white/30"></div>
 
                   <Link
-                    href="/pricing"
+                    href="/price"
                     className="w-full py-4 text-center hover:underline"
                     onClick={() => setMenuOpen(false)}
                   >

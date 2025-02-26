@@ -8,7 +8,7 @@ export default function Layout({ children }: LayoutProps) {
       <Suspense fallback={<div>Loading...</div>}>
         <Banner type={1} />
 
-        <div className="flex h-full flex-col items-center py-20">
+        <div className="flex h-full flex-col items-center px-[1rem] py-20">
           {children}
         </div>
       </Suspense>

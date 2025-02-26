@@ -2,7 +2,7 @@
 
 import { getGuestOrder } from '@/api'
 import { useMutation } from '@tanstack/react-query'
-import { Button, InputField } from '@tookscan/components'
+import { Button, Icon, InputField } from '@tookscan/components'
 import { useToast } from '@tookscan/hooks'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
@@ -41,7 +41,7 @@ const GuestOrderInquiry = () => {
   })
 
   return (
-    <div className="flex w-full max-w-[32rem] flex-col items-center gap-12">
+    <div className="flex w-full max-w-[32rem] flex-col gap-12">
       {/* 타이틀 */}
       <div className="mx-auto w-full gap-3 text-left">
         <div className="font-bold text-blue-primary h3">비회원 주문조회</div>
@@ -55,14 +55,14 @@ const GuestOrderInquiry = () => {
       </div>
 
       {/* 상자 */}
-      <div className="w-full rounded-lg bg-white p-6 shadow-md">
+      <div className="w-full max-w-[28rem] rounded-lg bg-white px-[3.12rem] pb-[3.12rem] pt-[1.5rem] shadow-md">
         {/* 상자 제목 */}
-        <div className="text-center text-lg font-bold text-blue-primary">
+        <div className="p-[1.12rem] text-center font-bold text-blue-primary h2">
           비회원 주문조회
         </div>
         <hr className="mt-2 h-[2px] w-full bg-blue-500" /> {/* 디바이더 */}
         {/* 입력 필드 */}
-        <div className="mt-6 space-y-4">
+        <div className="mt-8 space-y-4">
           <InputField
             type="simple"
             placeholder="주문자 명"
@@ -82,15 +82,22 @@ const GuestOrderInquiry = () => {
         </div>
         {/* 조회 버튼 */}
         <Button
-          className="mt-6 w-full"
+          className="mt-8 w-full"
           variant="primary"
-          size="lg"
+          size="md"
           onClick={() => {
             viewOrderMutate()
           }}
         >
           조회
         </Button>
+        <div className="mt-[2rem] flex w-full items-center justify-center">
+          <div className="flex w-fit flex-row rounded-md bg-blue-secondary px-[1rem] py-[0.5rem] text-[0.75rem] text-blue-primary">
+            {' '}
+            <Icon id="sad" width={17} height={16} />
+            주문 번호를 잊었어요
+          </div>
+        </div>
       </div>
     </div>
   )
