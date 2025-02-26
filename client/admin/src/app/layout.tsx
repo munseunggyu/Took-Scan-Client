@@ -1,0 +1,27 @@
+'use server'
+
+import { CommonLayout, Maintenance, Providers } from '@/app/_components'
+import type { LayoutProps } from '@/types/common'
+import { generateMetadata } from '@/utils'
+import '@tookscan/styles/globals.css'
+import '@tookscan/styles/reset.css'
+
+export { generateMetadata }
+
+export default async function RootLayout({ children }: LayoutProps) {
+  const isMaintenanceMode = process.env.NEXT_PUBLIC_MAINTENANCE_MODE === 'true'
+
+  if (isMaintenanceMode) {
+    return <Maintenance />
+  }
+
+  return (
+    <html lang="ko">
+      <body>
+        <Providers>
+          <CommonLayout>{children}</CommonLayout>
+        </Providers>
+      </body>
+    </html>
+  )
+}
