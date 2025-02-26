@@ -12,10 +12,15 @@ const SocialLogin = () => {
         throw new Error('NEXT_PUBLIC_API_URL 환경 변수가 설정되지 않았습니다.')
       })()
 
+  const redirect_uri = '/'
+
   return (
     <div className="mx-auto flex w-full max-w-[25rem] flex-col space-y-2">
       {/* 카카오 로그인 버튼 */}
-      <Link className="w-full" href={`${OAUTH_BASE_URL}/kakao`}>
+      <Link
+        className="w-full"
+        href={`${OAUTH_BASE_URL}/kakao?redirect_uri=${redirect_uri}`}
+      >
         <Image
           src={KakaoIcon}
           alt="카카오 로그인"
@@ -25,7 +30,10 @@ const SocialLogin = () => {
         />
       </Link>
       {/* 구글 로그인 버튼 */}
-      <Link className="w-full" href={`${OAUTH_BASE_URL}/google`}>
+      <Link
+        className="w-full"
+        href={`${OAUTH_BASE_URL}/google?redirect_uri=${redirect_uri}`}
+      >
         <Image
           src={GoogleIcon}
           alt="구글 로그인"
