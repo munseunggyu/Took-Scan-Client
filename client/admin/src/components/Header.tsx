@@ -6,7 +6,7 @@ interface HeaderProps {
   onBack?: () => void
 }
 
-export const AdminHeader = ({ title, category, onBack }: HeaderProps) => {
+export const Header = ({ title, category, onBack }: HeaderProps) => {
   return (
     <div className="flex h-[6.25rem] items-center rounded-lg bg-white py-5 pl-6 shadow">
       {/* 뒤로가기 버튼이 있는 경우 */}
