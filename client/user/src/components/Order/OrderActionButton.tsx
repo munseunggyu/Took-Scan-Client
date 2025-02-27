@@ -1,6 +1,6 @@
 'use client'
 
-import { ApplyCompleted, OrderInfo } from '@/components'
+import { OrderInfo } from '@/components'
 import type { Order } from '@/types'
 import { steps } from '@/utils/order'
 import { Button, Icon } from '@tookscan/components'
@@ -17,15 +17,15 @@ export const OrderActionButton = ({
 }) => {
   const { openModal } = useModal()
   const router = useRouter()
-  const getVariant = (): 'primary' | 'tertiary' | 'disabled' => {
+  const getVariant = () => {
     switch (data.order_status) {
-      case 'COMPANY_ARRIVED':
+      case 'SCAN_IN_PROGRESS':
       case 'PAYMENT_COMPLETED':
+      case 'PAYMENT_WAITING':
         return 'primary'
       case 'ALL_COMPLETED':
-      case 'APPLY_COMPLETED':
         return 'tertiary'
-      case 'SCAN_IN_PROGRESS':
+      case 'APPLY_COMPLETED':
         return 'disabled'
       default:
         return 'disabled'
@@ -41,13 +41,13 @@ export const OrderActionButton = ({
   const handleCtaClick = () => {
     const status = data.order_status
     if (status === 'APPLY_COMPLETED') {
-      openModal(<ApplyCompleted />)
-    } else if (status === 'COMPANY_ARRIVED') {
-      // TODO: 결제하기 기능 구현
+      // 동작 없음
+    } else if (status === 'PAYMENT_WAITING') {
+      // TODO: 결제 페이지로 이동
     } else if (status === 'PAYMENT_COMPLETED') {
       router.push(`/apply/scan?order=${data.order_number}`)
     } else if (status === 'SCAN_IN_PROGRESS') {
-      // 동작 없음
+      // TODO: 스캔 기능 구현
     } else if (status === 'ALL_COMPLETED') {
       alert('배송 정보 조회')
       // TODO: 배송 정보 조회 기능 구현

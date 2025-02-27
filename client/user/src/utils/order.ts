@@ -23,12 +23,12 @@ export const steps = [
   {
     label: '신청 완료',
     value: 'APPLY_COMPLETED',
-    cta: '송신 주소 조회',
+    cta: '배송 조회',
     ctaIcon: null,
   },
   {
-    label: '업체 도착',
-    value: 'COMPANY_ARRIVED',
+    label: '결제 대기',
+    value: 'PAYMENT_WAITING',
     cta: '결제',
     ctaIcon: 'wallet2',
   },

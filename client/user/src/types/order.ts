@@ -1,6 +1,6 @@
 export type OrderStatus =
   | 'APPLY_COMPLETED'
-  | 'COMPANY_ARRIVED'
+  | 'PAYMENT_WAITING'
   | 'PAYMENT_COMPLETED'
   | 'SCAN_IN_PROGRESS'
   | 'ALL_COMPLETED'
