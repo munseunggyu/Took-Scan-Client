@@ -1,24 +1,22 @@
 'use client'
 
-import { Icon } from '@tookscan/components'
-
 interface HeaderProps {
   title: string
   category?: string
   onBack?: () => void
 }
 
-export const Header = ({ title, category, onBack }: HeaderProps) => {
+export const AdminHeader = ({ title, category, onBack }: HeaderProps) => {
   return (
     <div className="flex h-[6.25rem] items-center rounded-lg bg-white py-5 pl-6 shadow">
       {/* 뒤로가기 버튼이 있는 경우 */}
       {onBack ? (
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-0.5">
           <button
             onClick={onBack}
             className="rounded-lg px-2 py-1 text-lg font-bold transition hover:bg-gray-100"
           >
-            <Icon id="backArrow" width={10} height={18} />
+            &lt;
           </button>
           <h1 className="text-lg font-bold">{title}</h1>
         </div>

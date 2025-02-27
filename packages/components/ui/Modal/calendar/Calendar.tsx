@@ -63,7 +63,7 @@ export const CalendarModal = ({
 
       <div className="mt-4 w-[20rem]">
         <button
-          className="w-full rounded bg-blue-500 py-3 text-white disabled:opacity-50"
+          className="bg-blue-primary w-full rounded py-3 text-white disabled:opacity-50"
           onClick={() => selectedDate && onSelectDate(selectedDate)}
           disabled={!selectedDate}
         >

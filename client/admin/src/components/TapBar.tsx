@@ -40,7 +40,7 @@ export const TapBar = ({ tabs, onChange, selectedIndex }: TapBarProps) => {
         ))}
 
         <div
-          className="absolute bottom-0 h-1 bg-blue-500 transition-all duration-300 ease-in-out"
+          className="absolute bottom-0 h-1 bg-blue-primary transition-all duration-300 ease-in-out"
           style={{
             width: `${underlineWidth}px`,
             left: `${underlineLeft}px`,
