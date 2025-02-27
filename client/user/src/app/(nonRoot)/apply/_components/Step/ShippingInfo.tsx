@@ -15,13 +15,21 @@ import { useAuth, useModal, useToast } from '@tookscan/hooks'
 import clsx from 'clsx'
 import React, { useEffect, useState } from 'react'
 
+const formatPhone = (phone: string): string => {
+  const digits = phone.replace(/\D/g, '')
+  if (digits.length === 11) {
+    return digits.replace(/(\d{3})(\d{4})(\d{4})/, '$1-$2-$3')
+  }
+  return phone
+}
+
 const ShippingInfo = React.memo(() => {
   const { books, shippingInfo, setShippingInfo } = useApplyContext()
   const { showToast } = useToast()
   const { openModal, closeModal } = useModal()
   const { isLogin } = useAuth()
   const [isSameAsDefault, setIsSameAsDefault] = useState(false)
-  const [isVerified, setIsVerified] = useState(false) // 인증여부
+  const [isVerified, setIsVerified] = useState(false) // 인증 여부
   const [verificationCode, setVerificationCode] = useState('')
   const [showVerificationInput, setShowVerificationInput] = useState(false)
   const [isSendingAuthCode, setIsSendingAuthCode] = useState(false)
@@ -40,7 +48,7 @@ const ShippingInfo = React.memo(() => {
     if (data) {
       setShippingInfo({
         recipient: data.name || '',
-        phone: data.phone_number || '',
+        phone: formatPhone(data.phone_number || ''),
         email: data.email || '',
         address: data.address?.address_name || '',
         addressDetail: data.address?.address_detail || '',
@@ -61,7 +69,7 @@ const ShippingInfo = React.memo(() => {
     if (data) {
       const isSame =
         shippingInfo.recipient === (data.name || '') &&
-        shippingInfo.phone === (data.phone_number || '') &&
+        shippingInfo.phone === formatPhone(data.phone_number || '') &&
         shippingInfo.email === (data.email || '') &&
         shippingInfo.address === (data.address?.address_name || '') &&
         shippingInfo.addressDetail === (data.address?.address_detail || '')
@@ -84,7 +92,7 @@ const ShippingInfo = React.memo(() => {
   const handleSendAuthCode = async () => {
     setIsSendingAuthCode(true)
     await sendAuthCode(shippingInfo.recipient, shippingInfo.phone)
-    showToast('인증번호가 전송되었습니다', 'success', 'message-circle')
+    showToast('인증번호가 전송되었습니다', 'success', 'check')
     setShowVerificationInput(true)
     setTimeLeft(90)
     setIsSendingAuthCode(false)
@@ -101,7 +109,7 @@ const ShippingInfo = React.memo(() => {
       if (!response.success) {
         throw new Error(response.error?.message || '인증에 실패했습니다.')
       }
-      showToast('휴대폰 인증이 완료되었습니다.', 'success', 'check-circle')
+      showToast('휴대폰 인증이 완료되었습니다.', 'success', 'check')
       setIsVerified(true)
     } catch (error: unknown) {
       let errorMessage = '인증에 실패했습니다.'
@@ -117,15 +125,25 @@ const ShippingInfo = React.memo(() => {
           typeof error.message === 'string' ? error.message : errorMessage
       }
 
-      showToast(errorMessage, 'error', 'alert-circle')
+      showToast(errorMessage, 'error', 'warning-2')
       setVerificationCode('')
     } finally {
       setIsVerifyingAuth(false)
     }
   }
+
   useEffect(() => {
     setIsPhoneValid(shippingInfo.phone.replace(/\D/g, '').length === 11)
   }, [shippingInfo.phone])
+
+  useEffect(() => {
+    if (data && shippingInfo.phone === formatPhone(data.phone_number || '')) {
+      setShowVerificationInput(false)
+      setIsVerified(true)
+      setVerificationCode('')
+      setIsVerificationValid(false)
+    }
+  }, [shippingInfo.phone, data])
 
   const handleInputChange = (
     key: keyof typeof shippingInfo,
@@ -143,11 +161,10 @@ const ShippingInfo = React.memo(() => {
 
       setIsPhoneValid(isValid)
 
-      // 전화번호 변경 시 인증 취소 및 인증 버튼 표시
       if (isVerified || showVerificationInput) {
         setIsVerified(false)
-        setShowVerificationInput(true)
-        setVerificationCode('') // 입력했던 인증번호도 초기화
+        setShowVerificationInput(false)
+        setVerificationCode('')
         setIsVerificationValid(false)
       }
     }
@@ -201,7 +218,7 @@ const ShippingInfo = React.memo(() => {
                 if (data !== null) {
                   setShippingInfo({
                     recipient: data?.name || '',
-                    phone: data?.phone_number || '',
+                    phone: formatPhone(data?.phone_number || ''),
                     email: data?.email || '',
                     address: data?.address?.address_name || '',
                     addressDetail: data?.address?.address_detail || '',
@@ -214,14 +231,14 @@ const ShippingInfo = React.memo(() => {
                     request: '',
                   })
                   setIsSameAsDefault(true)
-                  setIsVerified(true) // 인증완료
+                  setIsVerified(true) // 인증 완료
                 }
               } catch (error) {
                 let errorMessage = '회원 정보를 불러오는데 실패했습니다.'
                 if (error instanceof Error) {
                   errorMessage = error.message
                 }
-                showToast(errorMessage, 'error', 'alert-circle')
+                showToast(errorMessage, 'error', 'warning-2')
               }
             }
           }}
@@ -238,13 +255,17 @@ const ShippingInfo = React.memo(() => {
           placeholder="이지은"
         />
       </Section>
-      {/*전화번호 입력 및 인증*/}
+      {/* 전화번호 입력 및 인증 */}
       <Section>
         <TitleLabel size="lg" type="required" title="전화번호" />
         <div
           className={clsx(
             'flex gap-2',
-            isVerified ? 'opacity-50' : 'text-black opacity-100'
+            isSameAsDefault
+              ? 'text-black'
+              : isVerified
+                ? 'opacity-50'
+                : 'text-black opacity-100'
           )}
         >
           <InputField
@@ -253,23 +274,29 @@ const ShippingInfo = React.memo(() => {
             onChange={(e) => {
               const input = e.target as HTMLInputElement
               const rawValue = input.value.replace(/\D/g, '')
-
               setIsPhoneValid(rawValue.length >= 11)
-
               if (rawValue.length > 11) {
                 input.value = rawValue.slice(0, 11)
               }
-
               const formattedValue = rawValue
                 .slice(0, 11)
                 .replace(/^(\d{3})(\d{1,4})?(\d{1,4})?$/, (_, p1, p2, p3) =>
                   [p1, p2, p3].filter(Boolean).join('-')
                 )
-
               setShippingInfo((prev) => ({ ...prev, phone: formattedValue }))
-
-              if (isVerified) {
+              if (
+                data &&
+                formattedValue === formatPhone(data.phone_number || '')
+              ) {
+                setIsVerified(true)
+                setShowVerificationInput(false)
+                setVerificationCode('')
+                setIsVerificationValid(false)
+              } else {
                 setIsVerified(false)
+                setShowVerificationInput(false)
+                setVerificationCode('')
+                setIsVerificationValid(false)
               }
             }}
             placeholder="010-1234-5678"
@@ -291,7 +318,7 @@ const ShippingInfo = React.memo(() => {
           </Button>
         </div>
       </Section>
-      {/*비회원일 때 인증번호 입력 필드 표시*/}
+      {/* 비회원일 때 인증번호 입력 필드 표시 */}
       {showVerificationInput && (
         <Section>
           <TitleLabel size="lg" type="required" title="인증번호" />
@@ -302,7 +329,6 @@ const ShippingInfo = React.memo(() => {
               onChange={(e) => {
                 const input = e.target as HTMLInputElement
                 let rawValue = input.value.replace(/\D/g, '')
-
                 if (rawValue.length > 6) {
                   rawValue = rawValue.slice(0, 6)
                 }
@@ -354,7 +380,7 @@ const ShippingInfo = React.memo(() => {
                 showToast(
                   '테스트 메일 전송에 실패했습니다.',
                   'error',
-                  'mail-heart'
+                  'warning-2'
                 )
               }
             }}

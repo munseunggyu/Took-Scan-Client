@@ -20,6 +20,13 @@ const formatPhone = (phone: string) => {
   return raw
 }
 
+const formatPartialPhone = (raw: string) => {
+  if (!raw) return ''
+  if (raw.length <= 3) return raw
+  if (raw.length <= 7) return `${raw.slice(0, 3)}-${raw.slice(3)}`
+  return `${raw.slice(0, 3)}-${raw.slice(3, 7)}-${raw.slice(7)}`
+}
+
 const EditInfoPage = () => {
   const [formInfo, setFormInfo] = useState({
     recipient: '',
@@ -31,7 +38,16 @@ const EditInfoPage = () => {
     emailConsent: false,
     smsConsent: false,
   })
-
+  const [initialFormInfo, setInitialFormInfo] = useState({
+    recipient: '',
+    id: '',
+    phone: '',
+    email: '',
+    address: '',
+    addressDetail: '',
+    emailConsent: false,
+    smsConsent: false,
+  })
   const [state, setState] = useState({
     isIdChecked: false,
     isVerified: false,
@@ -44,14 +60,12 @@ const EditInfoPage = () => {
     isValidating: false,
     isVerifyingAuth: false,
   })
-
   const updateState = <K extends keyof typeof state>(
     key: K,
     value: (typeof state)[K]
   ) => {
     setState((prev) => ({ ...prev, [key]: value }))
   }
-
   const { showToast } = useToast()
   const { openModal, closeModal } = useModal()
 
@@ -59,7 +73,7 @@ const EditInfoPage = () => {
     const fetchUserData = async () => {
       const data = await getUserDetail()
       if (data) {
-        setFormInfo({
+        const fetchedInfo = {
           recipient: data.name || '',
           id: data.serial_id || '',
           phone: formatPhone(data.phone_number || ''),
@@ -68,7 +82,9 @@ const EditInfoPage = () => {
           addressDetail: data.address?.address_detail || '',
           emailConsent: data.is_receive_email,
           smsConsent: data.is_receive_sms,
-        })
+        }
+        setFormInfo(fetchedInfo)
+        setInitialFormInfo(fetchedInfo)
         updateState('isIdChecked', true)
         updateState('isVerified', true)
         updateState(
@@ -83,7 +99,6 @@ const EditInfoPage = () => {
   const handleInputChange = (key: keyof typeof formInfo, value: string) => {
     setFormInfo((prev) => ({ ...prev, [key]: value }))
     updateState('isUpdating', true)
-
     if (key === 'id') {
       updateState('isIdChecked', false)
     }
@@ -93,30 +108,28 @@ const EditInfoPage = () => {
     }
   }
 
-  // 인증번호 전송
   const handleSendAuthCode = async () => {
     updateState('isSendingAuthCode', true)
     await sendAuthCode(formInfo.recipient, formInfo.phone)
     showToast('인증번호가 전송되었습니다.', 'success')
     updateState('showVerificationInput', true)
+    updateState('isSendingAuthCode', false)
   }
 
-  // 인증번호 확인
   const handleVerifyAuthCode = async () => {
     try {
       await verifyAuthCode(formInfo.phone, state.verificationCode)
       updateState('isVerified', true)
       updateState('isVerificationValid', false)
+      updateState('showVerificationInput', false)
+      updateState('verificationCode', '')
       showToast('휴대폰 인증이 완료되었습니다.', 'success')
     } catch (error) {
       showToast('인증번호가 올바르지 않습니다.', 'error')
+      updateState('verificationCode', '')
     }
   }
 
-  const isChangeButtonEnabled =
-    state.isUpdating && state.isIdChecked && state.isVerified
-
-  // 정보 수정 요청
   const handleUpdateInfo = async () => {
     if (!state.isIdChecked) {
       showToast('아이디 중복 확인을 해주세요.', 'error')
@@ -131,7 +144,7 @@ const EditInfoPage = () => {
       return
     }
     await updateUserDetail({
-      phone_number: formInfo.phone,
+      phone_number: formInfo.phone.replace(/\D/g, ''),
       email: formInfo.email,
       address: {
         address_name: formInfo.address,
@@ -149,9 +162,19 @@ const EditInfoPage = () => {
     updateState('isUpdating', false)
   }
 
+  const hasNonPhoneChanges =
+    formInfo.email !== initialFormInfo.email ||
+    formInfo.address !== initialFormInfo.address ||
+    formInfo.addressDetail !== initialFormInfo.addressDetail ||
+    formInfo.emailConsent !== initialFormInfo.emailConsent ||
+    formInfo.smsConsent !== initialFormInfo.smsConsent
+  const isPhoneChanged = formInfo.phone !== initialFormInfo.phone
+  const isChangeButtonEnabled =
+    state.isIdChecked &&
+    (hasNonPhoneChanges || (isPhoneChanged && state.isVerified))
+
   return (
     <div className="mx-auto flex w-full flex-col gap-4">
-      {/* 이름 */}
       <Section>
         <TitleLabel size="lg" type="required" title="이름" />
         <div className="cursor-not-allowed opacity-50">
@@ -165,7 +188,6 @@ const EditInfoPage = () => {
           />
         </div>
       </Section>
-      {/* 아이디 */}
       <Section>
         <TitleLabel size="lg" type="required" title="아이디" />
         <div className="cursor-not-allowed opacity-50">
@@ -179,7 +201,6 @@ const EditInfoPage = () => {
           />
         </div>
       </Section>
-      {/* 전화번호 */}
       <Section>
         <TitleLabel size="lg" type="required" title="전화번호" />
         <div className="flex gap-2">
@@ -191,16 +212,17 @@ const EditInfoPage = () => {
               const input = e.target as HTMLInputElement
               let rawValue = input.value.replace(/\D/g, '')
               if (rawValue.length > 11) {
-                input.value = rawValue.slice(0, 11)
                 rawValue = rawValue.slice(0, 11)
               }
-              const formattedValue =
-                rawValue.length === 11
-                  ? rawValue.replace(/^(\d{3})(\d{4})(\d{4})$/, '$1-$2-$3')
-                  : rawValue
+              const formattedValue = formatPartialPhone(rawValue)
               input.value = formattedValue
-              handleInputChange('phone', rawValue.slice(0, 11))
-              updateState('isVerified', false)
+              handleInputChange('phone', formattedValue)
+              if (formattedValue === initialFormInfo.phone) {
+                updateState('isVerified', true)
+              } else {
+                updateState('isVerified', false)
+                updateState('showVerificationInput', false)
+              }
               updateState('isPhoneValid', rawValue.length === 11)
             }}
             placeholder="010-1234-5678"
@@ -209,7 +231,10 @@ const EditInfoPage = () => {
             size="md"
             onClick={handleSendAuthCode}
             disabled={
-              !state.isPhoneValid || state.isSendingAuthCode || state.isVerified
+              !state.isPhoneValid ||
+              state.isSendingAuthCode ||
+              state.isVerified ||
+              formInfo.phone === initialFormInfo.phone
             }
           >
             인증받기
@@ -233,7 +258,6 @@ const EditInfoPage = () => {
                   }))
                 }
                 placeholder="인증번호"
-                disabled={!state.isVerificationValid}
               />
               <Button
                 size="md"
@@ -246,8 +270,6 @@ const EditInfoPage = () => {
           </Section>
         )}
       </Section>
-
-      {/* 이메일 */}
       <Section>
         <TitleLabel
           size="lg"
@@ -278,7 +300,7 @@ const EditInfoPage = () => {
                 showToast(
                   '테스트 메일 전송에 실패했습니다.',
                   'error',
-                  'mail-heart'
+                  'warning-2'
                 )
               }
             }}
@@ -340,7 +362,6 @@ const EditInfoPage = () => {
         </Section>
       </div>
       <div className="mt-4 border-t border-gray-300" />
-
       <Section>
         <TitleLabel
           size="sm"
@@ -370,7 +391,6 @@ const EditInfoPage = () => {
           <span className="self-center">SMS 수신 동의 (선택)</span>
         </div>
       </Section>
-
       <Button
         size="lg"
         variant={isChangeButtonEnabled ? 'primary' : 'disabled'}

@@ -342,7 +342,7 @@ const Purchase = () => {
           }
         }}
       >
-        {pageIndex === 2 ? '결제하기' : '다음'}
+        {pageIndex === 2 ? '신청하기' : '다음'}
       </Button>
     </div>
   )
