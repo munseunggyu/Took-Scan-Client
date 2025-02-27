@@ -1,6 +1,7 @@
 import {
   CommonSpriteSheet,
   ModalSheet,
+  PathSheet,
   QueryProvider,
   SpriteSheet,
   ToastSheet,
@@ -13,7 +14,7 @@ export const Providers = ({ children }: { children: React.ReactNode }) => {
       {CommonSpriteSheet}
       <ModalSheet />
       <ToastSheet />
-
+      <PathSheet />
       {children}
     </QueryProvider>
   )

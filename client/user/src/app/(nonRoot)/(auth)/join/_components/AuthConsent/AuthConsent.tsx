@@ -7,7 +7,6 @@ import { TermsType } from '@/types'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { Button, CheckButton, InputField } from '@tookscan/components'
 import { usePhoneAuth, useToast } from '@tookscan/hooks'
-import { devConsole } from '@tookscan/utils'
 import { useRouter, useSearchParams } from 'next/navigation'
 
 export const AuthConsent = () => {
@@ -24,6 +23,7 @@ export const AuthConsent = () => {
   const searchParams = useSearchParams()
   const isEasyLogin = searchParams.get('provider') === 'easy'
   const { showToast } = useToast()
+  const router = useRouter()
 
   const { data: termsData, isLoading } = useQuery<Term[]>({
     queryKey: ['signupTerms'],
@@ -43,8 +43,6 @@ export const AuthConsent = () => {
   const visibleTerms: Term[] = termsData?.filter((term) => term.isVisible) || []
 
   if (isLoading) return <div>Loading...</div> // TODO: Skeleton UI 적용
-
-  devConsole.log('agreement:', agreement)
 
   const additionalTerm: Term = {
     id: 0,
@@ -214,15 +212,15 @@ export const AuthConsent = () => {
                 signUpMutate()
                   .then((res) => {
                     if (res.success) {
-                      const router = useRouter()
                       router.push('/join/success')
                     } else {
                       showToast(res.error.message, 'error', 'warning-2')
                     }
                   })
-                  .catch((error) =>
-                    showToast(error.error.message, 'error', 'warning-2')
-                  )
+                  .catch((error) => {
+                    console.log('왜왜 에러야: ', error)
+                    showToast(error?.error?.message, 'error', 'warning-2')
+                  })
               } else if (result.success) {
                 setUserInfo({
                   ...userInfo,
