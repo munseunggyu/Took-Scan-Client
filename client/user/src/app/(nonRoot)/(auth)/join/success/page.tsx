@@ -5,7 +5,7 @@ import Link from 'next/link'
 
 const SuccessPage = () => {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-blue-secondary text-center">
+    <div className="flex w-full flex-col items-center justify-center bg-blue-secondary py-36 text-center">
       {/* 원 3개 */}
       <div className="mb-6 flex items-center justify-center space-x-3">
         <div className="h-4 w-4 rounded-full bg-gray-300"></div>
@@ -30,17 +30,17 @@ const SuccessPage = () => {
       <p className="text-[16px] text-black-700">TOOK로 가볍게 스캔해보세요!</p>
 
       {/* 버튼 */}
-      <div className="mt-8 flex flex-col items-center space-y-4">
+      <div className="mt-8 flex w-full flex-col items-center space-y-4">
         {/* 로그인 버튼 */}
-        <Link href="/signin" className="w-full">
-          <Button className="w-64" variant="primary" size="lg">
+        <Link href="/login" className="w-full max-w-96">
+          <Button className="w-full" variant="primary" size="md">
             로그인
           </Button>
         </Link>
 
         {/* 홈으로 버튼 */}
-        <Link href="/" className="w-full">
-          <Button className="w-64" variant="secondary" size="lg">
+        <Link href="/" className="w-full max-w-96">
+          <Button className="w-full" variant="tertiary" size="md">
             홈으로
           </Button>
         </Link>
