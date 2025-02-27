@@ -1,6 +1,6 @@
 'use client'
 
-import { SuccessField } from '@/app/(nonRoot)/(auth)/(find)/_components/SuccessField'
+import { SuccessField } from '@/app/(nonRoot)/auth/(find)/_components/SuccessField'
 import { findPassword } from '@tookscan/api'
 import { Button, Confirm, InputField } from '@tookscan/components'
 import { useModal, usePhoneAuth } from '@tookscan/hooks'
@@ -134,7 +134,7 @@ const FindPwPage = () => {
                                   size="md"
                                   onClick={() => {
                                     closeModal()
-                                    router.push('/login')
+                                    router.push('/auth/login')
                                   }}
                                 >
                                   로그인

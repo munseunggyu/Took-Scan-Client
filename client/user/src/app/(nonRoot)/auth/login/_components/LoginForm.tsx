@@ -1,6 +1,6 @@
 'use client'
 
-import { FormHeader } from '@/app/(nonRoot)/(auth)/_components'
+import { FormHeader } from '@/app/(nonRoot)/auth/_components'
 import { useMutation } from '@tanstack/react-query'
 import { login } from '@tookscan/api'
 import { Button, ConsentLabel, InputField } from '@tookscan/components'

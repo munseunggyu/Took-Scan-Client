@@ -1,4 +1,4 @@
-import { JoinProvider } from '@/app/(nonRoot)/(auth)/join/_context/JoinContext'
+import { JoinProvider } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
 import type { LayoutProps } from '@/types'
 import { Suspense } from 'react'
 

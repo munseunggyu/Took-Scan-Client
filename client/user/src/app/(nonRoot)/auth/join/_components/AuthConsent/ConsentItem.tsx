@@ -1,5 +1,5 @@
-import type { AgreementState } from '@/app/(nonRoot)/(auth)/join/_context/JoinContext'
-import { useJoinContext } from '@/app/(nonRoot)/(auth)/join/_context/JoinContext'
+import type { AgreementState } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
+import { useJoinContext } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
 import type { Term } from '@/types'
 import { Button, CheckButton, Confirm } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'

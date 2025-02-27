@@ -1,6 +1,6 @@
 'use server'
 
-import { JoinForm } from '@/app/(nonRoot)/(auth)/join/_components'
+import { JoinForm } from '@/app/(nonRoot)/auth/join/_components'
 
 const Page = async () => {
   return (

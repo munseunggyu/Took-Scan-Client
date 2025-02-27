@@ -34,7 +34,7 @@ const Onboarding = () => {
               variant="primary"
               size="md"
               className="mb-[1rem] mt-[4.5rem] w-64"
-              onClick={() => router.push('/login')}
+              onClick={() => router.push('/auth/login')}
             >
               로그인
             </Button>

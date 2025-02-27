@@ -13,7 +13,7 @@ export async function middleware(req: NextRequest) {
     protectedRoutes.some((route) => req.nextUrl.pathname.startsWith(route)) &&
     !accessToken
   ) {
-    return NextResponse.redirect(new URL('/login', req.url))
+    return NextResponse.redirect(new URL('/auth/login', req.url))
   }
 
   // Access Token이 있으면 유효성 검사
@@ -67,8 +67,7 @@ export async function middleware(req: NextRequest) {
           console.error('❌ Token reissue failed:', reissueError)
         }
       }
-      // 재발급 실패 시 /login으로 리디렉션
-      return NextResponse.redirect(new URL('/login', req.url))
+      return NextResponse.redirect(new URL('/auth/login', req.url))
     }
   }
 

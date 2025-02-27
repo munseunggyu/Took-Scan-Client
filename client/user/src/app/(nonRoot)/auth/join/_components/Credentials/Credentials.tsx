@@ -1,7 +1,7 @@
 'use client'
 
 import { signUpDefault, signUpIDCheck } from '@/api'
-import { useJoinContext } from '@/app/(nonRoot)/(auth)/join/_context/JoinContext'
+import { useJoinContext } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
 import { useMutation } from '@tanstack/react-query'
 import { Button, InputField } from '@tookscan/components'
 import { useToast } from '@tookscan/hooks'

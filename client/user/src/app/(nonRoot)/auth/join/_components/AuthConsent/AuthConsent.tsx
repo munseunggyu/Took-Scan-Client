@@ -1,9 +1,9 @@
 'use client'
 
 import { fetchTerms, signUpOAuth } from '@/api'
-import { ConsentItem } from '@/app/(nonRoot)/(auth)/join/_components/AuthConsent/ConsentItem'
-import type { AgreementState } from '@/app/(nonRoot)/(auth)/join/_context/JoinContext'
-import { useJoinContext } from '@/app/(nonRoot)/(auth)/join/_context/JoinContext'
+import { ConsentItem } from '@/app/(nonRoot)/auth/join/_components/AuthConsent/ConsentItem'
+import type { AgreementState } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
+import { useJoinContext } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
 import type { Term } from '@/types'
 import { TermsType } from '@/types'
 import { useMutation, useQuery } from '@tanstack/react-query'

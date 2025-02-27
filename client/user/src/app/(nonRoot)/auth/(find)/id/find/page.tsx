@@ -1,6 +1,6 @@
 'use client'
 
-import { SuccessField } from '@/app/(nonRoot)/(auth)/(find)/_components/SuccessField'
+import { SuccessField } from '@/app/(nonRoot)/auth/(find)/_components/SuccessField'
 import GoogleCircle from '@/assets/images/login/GoogleCircle.svg'
 import KakaoCircle from '@/assets/images/login/KakaoCircle.svg'
 import { useMutation } from '@tanstack/react-query'
@@ -66,7 +66,7 @@ const FindIdPage = () => {
                     variant="primary"
                     size="md"
                     onClick={() => {
-                      router.push('/login')
+                      router.push('/auth/login')
                       closeModal()
                     }}
                     className="flex-1"
@@ -79,7 +79,7 @@ const FindIdPage = () => {
                   variant="primary"
                   size="md"
                   onClick={() => {
-                    router.push('/login')
+                    router.push('/auth/login')
                     closeModal()
                   }}
                   className="flex w-full"

@@ -63,7 +63,7 @@ async function proxyRequest(
           '❌ Maximum token refresh attempts reached. Logging out...'
         )
         // 로그인 페이지로 리디렉트
-        return NextResponse.redirect(new URL('/login', request.url))
+        return NextResponse.redirect(new URL('/auth/login', request.url))
       }
 
       devConsole.log(
@@ -128,7 +128,7 @@ async function proxyRequest(
         devConsole.log(
           '❌ Refresh Token expired or reissue failed. Logging out...'
         )
-        return NextResponse.redirect(new URL('/login', request.url))
+        return NextResponse.redirect(new URL('/auth/login', request.url))
       }
     } else if (error) {
       backendResponse = error

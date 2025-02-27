@@ -94,7 +94,7 @@ export const ClientHeader = () => {
             {!isLogin ? (
               <>
                 <Link
-                  href="/login"
+                  href="/auth/login"
                   className="flex items-center text-black hover:underline"
                 >
                   로그인
@@ -161,7 +161,7 @@ export const ClientHeader = () => {
                 {/* 메뉴 리스트 */}
                 <div className="flex flex-col items-center gap-6 text-white">
                   <Link
-                    href="/login"
+                    href="/auth/login"
                     className="w-full py-4 text-center hover:underline"
                     onClick={() => setMenuOpen(false)}
                   >

@@ -1,12 +1,12 @@
 'use client'
 
-import { FormHeader } from '@/app/(nonRoot)/(auth)/_components'
+import { FormHeader } from '@/app/(nonRoot)/auth/_components'
 import {
   AuthConsent,
   Credentials,
   StepIndicator,
-} from '@/app/(nonRoot)/(auth)/join/_components'
-import { useJoinContext } from '@/app/(nonRoot)/(auth)/join/_context/JoinContext'
+} from '@/app/(nonRoot)/auth/join/_components'
+import { useJoinContext } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
 import { useSearchParams } from 'next/navigation'
 
 export const JoinForm = () => {

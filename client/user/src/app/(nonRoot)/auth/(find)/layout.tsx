@@ -1,4 +1,4 @@
-import { TypeToggle } from '@/app/(nonRoot)/(auth)/(find)/_components/TypeToggle'
+import { TypeToggle } from '@/app/(nonRoot)/auth/(find)/_components/TypeToggle'
 import type { LayoutProps } from '@/types'
 const Layout = ({ children }: LayoutProps) => {
   return (

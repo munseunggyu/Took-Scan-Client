@@ -32,7 +32,7 @@ const SuccessPage = () => {
       {/* 버튼 */}
       <div className="mt-8 flex w-full flex-col items-center space-y-4">
         {/* 로그인 버튼 */}
-        <Link href="/login" className="w-full max-w-96">
+        <Link href="/auth/login" className="w-full max-w-96">
           <Button className="w-full" variant="primary" size="md">
             로그인
           </Button>
