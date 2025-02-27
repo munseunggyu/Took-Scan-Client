@@ -66,8 +66,8 @@ const FindIdPage = () => {
                     variant="primary"
                     size="md"
                     onClick={() => {
-                      closeModal()
                       router.push('/login')
+                      closeModal()
                     }}
                     className="flex-1"
                   >
@@ -78,7 +78,10 @@ const FindIdPage = () => {
                 <Button
                   variant="primary"
                   size="md"
-                  onClick={closeModal}
+                  onClick={() => {
+                    router.push('/login')
+                    closeModal()
+                  }}
                   className="flex w-full"
                 >
                   로그인
@@ -111,7 +114,7 @@ const FindIdPage = () => {
   })
 
   return (
-    <>
+    <div className="flex w-full flex-col gap-8">
       {/* 입력 필드 */}
       <div className="flex flex-col gap-4">
         <InputField
@@ -171,7 +174,7 @@ const FindIdPage = () => {
       >
         아이디찾기
       </Button>
-    </>
+    </div>
   )
 }
 

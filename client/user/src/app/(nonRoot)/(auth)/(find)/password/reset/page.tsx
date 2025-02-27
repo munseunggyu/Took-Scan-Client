@@ -23,7 +23,7 @@ const FindPwPage = () => {
   const router = useRouter()
 
   return (
-    <>
+    <div className="flex w-full flex-col gap-8">
       {/* 1단계: 아이디 입력 */}
       {step === 1 && (
         <div className="flex flex-col gap-6">
@@ -187,7 +187,7 @@ const FindPwPage = () => {
           </div>
         </div>
       )}
-    </>
+    </div>
   )
 }
 

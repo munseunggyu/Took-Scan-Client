@@ -1,3 +1,5 @@
+'use client'
+
 import { fetchTerms, signUpOAuth } from '@/api'
 import { ConsentItem } from '@/app/(nonRoot)/(auth)/join/_components/AuthConsent/ConsentItem'
 import type { AgreementState } from '@/app/(nonRoot)/(auth)/join/_context/JoinContext'
@@ -7,9 +9,9 @@ import { TermsType } from '@/types'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { Button, CheckButton, InputField } from '@tookscan/components'
 import { usePhoneAuth, useToast } from '@tookscan/hooks'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useRouter } from 'next/navigation'
 
-export const AuthConsent = () => {
+export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
   const { agreement, setAgreement, setStep, userInfo, setUserInfo } =
     useJoinContext()
   const {
@@ -20,8 +22,7 @@ export const AuthConsent = () => {
     timeLeft,
     formatTime,
   } = usePhoneAuth()
-  const searchParams = useSearchParams()
-  const isEasyLogin = searchParams.get('provider') === 'easy'
+
   const { showToast } = useToast()
   const router = useRouter()
 

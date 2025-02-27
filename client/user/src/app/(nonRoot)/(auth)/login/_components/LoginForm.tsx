@@ -1,5 +1,6 @@
 'use client'
 
+import { FormHeader } from '@/app/(nonRoot)/(auth)/_components'
 import { useMutation } from '@tanstack/react-query'
 import { login } from '@tookscan/api'
 import { Button, ConsentLabel, InputField } from '@tookscan/components'
@@ -52,11 +53,9 @@ export const LoginForm = () => {
   })
 
   return (
-    <div className="m-4 mx-auto flex w-full max-w-[30rem] flex-col gap-8 rounded-lg bg-white p-8 shadow-md">
+    <div className="flex w-full flex-col gap-4">
       {/* 로그인 헤더 */}
-      <div className="w-full max-w-[25rem] border-b-2 border-blue-primary py-4 text-center text-lg font-semibold text-blue-primary">
-        로그인
-      </div>
+      <FormHeader title="로그인" />
 
       {/* 입력 영역 */}
       <div className="flex flex-col gap-4">
@@ -75,20 +74,6 @@ export const LoginForm = () => {
               }
             />
           </div>
-          {/* 자동 로그인 */}
-          {/* <div className="flex-1 space-x-1"> // TODO: 자동 로그인 기능은 추후 구현 예정
-            <ConsentLabel
-              content="자동 로그인"
-              consentStatus={authPreference.autoLogin}
-              size="lg"
-              onClick={() =>
-                setAuthPreference((prev) => ({
-                  ...prev,
-                  autoLogin: !prev.autoLogin,
-                }))
-              }
-            />
-          </div> */}
         </div>
 
         {/* 아이디, 비밀번호 입력 필드 */}
@@ -144,12 +129,12 @@ export const LoginForm = () => {
       <SocialLogin />
 
       {/* 회원가입 안내 영역 */}
-      <div className="mx-auto w-full p-4 text-center">
+      <div className="w-full text-center">
         <div className="text-sm font-semibold">아직 계정이 없으신가요?</div>
         <div className="mt-2 text-xs text-black-600">
           회원가입을 통해 툭스캔의 모든 서비스를 이용할 수 있습니다.
         </div>
-        <Link href="/join">
+        <Link href="/join" className="w-full">
           <Button className="mt-4 w-full" variant="secondary" size="md">
             회원가입
           </Button>
