@@ -132,8 +132,7 @@ async function proxyRequest(
       }
     } else if (error) {
       backendResponse = error
-      return NextResponse.json(error, { status: error.status }) // TODO : 에러 처리
-      // return NextResponse.json(error)
+      return NextResponse.json(error, { status: error.status })
     }
 
     return NextResponse.json({ error: '네트워크 오류 발생' }, { status: 500 })
