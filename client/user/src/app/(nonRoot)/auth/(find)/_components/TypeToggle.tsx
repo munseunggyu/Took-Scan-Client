@@ -6,8 +6,8 @@ import { usePathname } from 'next/navigation'
 
 export const TypeToggle = () => {
   const pathname = usePathname()
-  const ID_FIND = '/id/find'
-  const PASSWORD_RESET = '/password/reset'
+  const ID_FIND = '/auth/id/find'
+  const PASSWORD_RESET = '/auth/password/reset'
   const style = {
     basic: 'border-b-2 pb-2 text-center flex-1',
     active: 'border-blue-primary text-blue-primary',
@@ -26,7 +26,7 @@ export const TypeToggle = () => {
         아이디 찾기
       </Link>
       <Link
-        href="/password/reset"
+        href="/auth/password/reset"
         className={clsx(
           style.basic,
           pathname.startsWith(PASSWORD_RESET) ? style.active : style.inactive

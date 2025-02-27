@@ -104,7 +104,7 @@ export const LoginForm = () => {
 
         {/* 아이디/비밀번호 찾기 링크 */}
         <div className="mt-6 flex w-full justify-end text-xs text-gray-500">
-          <Link href="/id/find">아이디 · 비밀번호 찾기</Link>
+          <Link href="/auth/id/find">아이디 · 비밀번호 찾기</Link>
         </div>
       </div>
 
@@ -135,7 +135,7 @@ export const LoginForm = () => {
         <div className="mt-2 text-xs text-black-600">
           회원가입을 통해 툭스캔의 모든 서비스를 이용할 수 있습니다.
         </div>
-        <Link href="/join" className="w-full">
+        <Link href="/auth/join" className="w-full">
           <Button className="mt-4 w-full" variant="secondary" size="md">
             회원가입
           </Button>

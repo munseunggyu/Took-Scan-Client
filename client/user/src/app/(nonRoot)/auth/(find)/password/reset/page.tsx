@@ -162,7 +162,7 @@ const FindPwPage = () => {
                                 size="md"
                                 onClick={() => {
                                   closeModal()
-                                  router.push('/join')
+                                  router.push('/auth/join')
                                 }}
                                 className="flex-1"
                               >

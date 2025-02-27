@@ -107,7 +107,7 @@ export const ClientHeader = () => {
                   비회원 주문조회
                 </Link>
                 <Link
-                  href="/join"
+                  href="/auth/join"
                   className="hidden text-black hover:underline md:flex"
                 >
                   회원가입

@@ -8,18 +8,16 @@ const SuccessPage = () => {
     <div className="flex w-full flex-col items-center justify-center bg-blue-secondary py-12 text-center lg:py-36">
       {/* 원 3개 */}
       <div className="mb-6 flex items-center justify-center space-x-3">
-        <div className="h-4 w-4 rounded-full bg-gray-300"></div>
-        <div className="h-4 w-4 rounded-full bg-blue-primary"></div>
-        <div className="h-4 w-4 rounded-full bg-gray-300"></div>
+        <div className="h-4 w-4 rounded-full bg-gray-300" />
+        <div className="h-4 w-4 rounded-full bg-blue-primary" />
+        <div className="h-4 w-4 rounded-full bg-gray-300" />
       </div>
 
       {/* 로고 */}
       <div className="mb-6">
         <Icon
           id="blueLogo"
-          className="text-blue-primary"
-          width={80}
-          height={33}
+          className="h-[66px] w-40 text-blue-primary lg:h-[99px] lg:w-60"
         />
       </div>
 
