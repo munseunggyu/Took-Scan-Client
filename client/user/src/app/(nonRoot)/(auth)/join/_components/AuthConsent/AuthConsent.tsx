@@ -1,13 +1,14 @@
-import { fetchTerms } from '@/api'
+import { fetchTerms, signUpOAuth } from '@/api'
 import { ConsentItem } from '@/app/(nonRoot)/(auth)/join/_components/AuthConsent/ConsentItem'
 import type { AgreementState } from '@/app/(nonRoot)/(auth)/join/_context/JoinContext'
 import { useJoinContext } from '@/app/(nonRoot)/(auth)/join/_context/JoinContext'
 import type { Term } from '@/types'
 import { TermsType } from '@/types'
-import { useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { Button, CheckButton, InputField } from '@tookscan/components'
-import { usePhoneAuth } from '@tookscan/hooks'
+import { usePhoneAuth, useToast } from '@tookscan/hooks'
 import { devConsole } from '@tookscan/utils'
+import { useRouter, useSearchParams } from 'next/navigation'
 
 export const AuthConsent = () => {
   const { agreement, setAgreement, setStep, userInfo, setUserInfo } =
@@ -20,10 +21,24 @@ export const AuthConsent = () => {
     timeLeft,
     formatTime,
   } = usePhoneAuth()
+  const searchParams = useSearchParams()
+  const isEasyLogin = searchParams.get('provider') === 'easy'
+  const { showToast } = useToast()
 
   const { data: termsData, isLoading } = useQuery<Term[]>({
     queryKey: ['signupTerms'],
     queryFn: () => fetchTerms(TermsType.SIGN_UP),
+  })
+
+  const { mutateAsync: signUpMutate } = useMutation({
+    mutationKey: ['signUpOAuth'],
+    mutationFn: () =>
+      signUpOAuth({
+        name: formValues.username,
+        phone_number: formValues.phone,
+        is_receive_email: agreement.email.checked || false,
+        is_receive_sms: agreement.sms.checked || false,
+      }),
   })
   const visibleTerms: Term[] = termsData?.filter((term) => term.isVisible) || []
 
@@ -195,20 +210,37 @@ export const AuthConsent = () => {
         onClick={() =>
           verifyAuth()
             .then((result) => {
-              if (result.success) {
+              if (result.success && isEasyLogin) {
+                signUpMutate()
+                  .then((res) => {
+                    if (res.success) {
+                      const router = useRouter()
+                      router.push('/join/success')
+                    } else {
+                      showToast(res.error.message, 'error', 'warning-2')
+                    }
+                  })
+                  .catch((error) =>
+                    showToast(error.error.message, 'error', 'warning-2')
+                  )
+              } else if (result.success) {
                 setUserInfo({
                   ...userInfo,
                   phone: formValues.phone,
                   username: formValues.username,
                 })
                 setStep(2)
+              } else if (result.error) {
+                showToast(result.error.message, 'error', 'warning-2')
               }
             })
-            .catch((error) => devConsole.error('인증 실패:', error))
+            .catch((error) =>
+              showToast(error.error.message, 'error', 'warning-2')
+            )
         }
         className="mt-4 w-full"
       >
-        다음
+        {isEasyLogin ? '가입 하기' : '다음'}
       </Button>
     </div>
   )

@@ -31,7 +31,6 @@ export const Credentials = () => {
         serial_id: userInfo.serialId,
         password: userInfo.password,
         phone_number: userInfo.phone,
-        marketing_allowed: false,
         is_receive_email: agreement.email.checked || false,
         is_receive_sms: agreement.sms.checked || false,
       }),

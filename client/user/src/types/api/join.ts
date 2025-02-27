@@ -5,7 +5,6 @@ export interface SignUpDefaultRequest {
   serial_id: string
   password: string
   phone_number: string
-  marketing_allowed: boolean
   is_receive_email: boolean
   is_receive_sms: boolean
 }
@@ -13,7 +12,8 @@ export interface SignUpDefaultRequest {
 export interface SignUpOAuthRequest {
   name: string
   phone_number: string
-  marketing_allowed: boolean
+  is_receive_email: boolean
+  is_receive_sms: boolean
 }
 
 export type SignUpRes = Common<null>
