@@ -4,7 +4,7 @@ import { FormHeader } from '@/app/(nonRoot)/auth/_components'
 import { useMutation } from '@tanstack/react-query'
 import { login } from '@tookscan/api'
 import { Button, ConsentLabel, InputField } from '@tookscan/components'
-import { useAuth } from '@tookscan/hooks'
+import { useAuth, useLastPath } from '@tookscan/hooks'
 import type { ErrorRes, LoginRes } from '@tookscan/types'
 import { deleteCookie, devConsole, getCookie, setCookie } from '@tookscan/utils'
 import Link from 'next/link'
@@ -14,6 +14,7 @@ import SocialLogin from './SocialLogin'
 
 export const LoginForm = () => {
   const router = useRouter()
+  const { lastPath } = useLastPath()
   const [authPreference, setAuthPreference] = useState({
     saveId: false,
     autoLogin: false,
@@ -44,7 +45,7 @@ export const LoginForm = () => {
           deleteCookie('serial_id')
         }
         refetchAuth()
-        router.push('/apply')
+        router.push(`${lastPath} || '/apply'`)
       }
     },
     onError: (err) => {

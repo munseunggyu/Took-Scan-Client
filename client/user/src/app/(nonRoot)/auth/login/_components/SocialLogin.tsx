@@ -3,6 +3,7 @@
 import GoogleIcon from '@/assets/images/signup/Google.svg'
 import KakaoIcon from '@/assets/images/signup/Kakao.svg'
 import { useLastPath } from '@tookscan/hooks'
+import { devConsole } from '@tookscan/utils'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -21,7 +22,8 @@ const SocialLogin = () => {
       {/* 카카오 로그인 버튼 */}
       <Link
         className="w-full"
-        href={`${OAUTH_BASE_URL}/kakao?redirect_uri=${lastPath}`}
+        href={`${OAUTH_BASE_URL}/kakao?redirect-path=${lastPath}`}
+        onClick={() => devConsole.log('lastPath=', lastPath)}
       >
         <Image
           src={KakaoIcon}
@@ -34,7 +36,8 @@ const SocialLogin = () => {
       {/* 구글 로그인 버튼 */}
       <Link
         className="w-full"
-        href={`${OAUTH_BASE_URL}/google?redirect_uri=${lastPath}`}
+        href={`${OAUTH_BASE_URL}/google?redirect-path=${lastPath}`}
+        onClick={() => devConsole.log('lastPath=', lastPath)}
       >
         <Image
           src={GoogleIcon}

@@ -9,10 +9,10 @@ export const PathSheet = () => {
 
   const pathname = usePathname()
   useEffect(() => {
-    if (pathname && pathname !== '/auth/login') {
+    if (pathname && !pathname.startsWith('/auth')) {
       setLastPath(pathname)
     }
-  }, [pathname])
+  }, [pathname, setLastPath])
 
   return null
 }
