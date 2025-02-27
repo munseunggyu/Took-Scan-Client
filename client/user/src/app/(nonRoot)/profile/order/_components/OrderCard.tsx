@@ -1,11 +1,11 @@
 'use client'
 
 import { PaymentLabel } from '@/app/(nonRoot)/profile/order/_components/PaymentLabel'
+import { StepNav } from '@/components'
 import { OrderActionButton } from '@/components/Order/OrderActionButton'
 import type { Order } from '@/types'
+import { orderInfo, steps } from '@/utils/order'
 import { formatWon } from '@tookscan/utils'
-import React from 'react'
-import { orderInfo, steps } from '../../../../../utils/order'
 
 export const OrderCard = ({ data }: { data: Order }) => {
   const currentStatus = data.order_status
@@ -23,24 +23,7 @@ export const OrderCard = ({ data }: { data: Order }) => {
     <>
       <div className="mx-auto mt-[12px] w-full max-w-[31.25rem] rounded-[2rem] bg-white p-[24px] shadow md:p-[32px]">
         {/* 상단 경로(진행단계) */}
-        <nav className="mb-4 flex items-center gap-1.5">
-          {steps.map((step, idx) => (
-            <React.Fragment key={step.value}>
-              <span
-                className={
-                  idx <= currentStepIndex
-                    ? 'font-semibold text-blue-500'
-                    : 'text-gray-500'
-                }
-              >
-                {step.label}
-              </span>
-              {idx < steps.length - 1 && (
-                <span className="text-gray-400"> &gt; </span>
-              )}
-            </React.Fragment>
-          ))}
-        </nav>
+        <StepNav currentStepIndex={currentStepIndex} />
 
         {/* 제목 */}
         <div className="mb-4">
@@ -84,7 +67,7 @@ export const OrderCard = ({ data }: { data: Order }) => {
         {/* 가격 & 버튼 영역 */}
         <div className="flex flex-col justify-between">
           <div className="flex flex-col items-end">
-            <div className="text-lg font-bold text-red-500">
+            <div className="mb-4 text-lg font-bold text-red-500">
               {data.payment_total
                 ? formatWon(data.payment_total)
                 : '최종 견적 금액 확인 중'}

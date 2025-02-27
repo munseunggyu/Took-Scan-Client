@@ -2,13 +2,13 @@
 
 import { getGuestOrder, getOrderDetail } from '@/api'
 import { PaymentLabel } from '@/app/(nonRoot)/profile/order/_components/PaymentLabel'
+import { StepNav } from '@/components/Order/StepNav'
 import { steps } from '@/utils/order'
 import { useQuery } from '@tanstack/react-query'
 import { Button, Icon, Tag } from '@tookscan/components'
 import { useCopy } from '@tookscan/hooks'
 import { formatWon } from '@tookscan/utils'
 import html2canvas from 'html2canvas'
-import React from 'react'
 
 export const OrderInfo = ({
   orderId,
@@ -119,24 +119,7 @@ export const OrderInfo = ({
       <div className="detail-box flex flex-col gap-6">
         <div className="flex flex-col gap-6">
           {/* 진행 상태 네비게이션 */}
-          <nav className="mb-4 flex items-center gap-1.5">
-            {steps.map((step, idx) => (
-              <React.Fragment key={step.value}>
-                <span
-                  className={
-                    idx <= currentStepIndex
-                      ? 'font-semibold text-blue-500'
-                      : 'text-gray-500'
-                  }
-                >
-                  {step.label}
-                </span>
-                {idx < steps.length - 1 && (
-                  <span className="text-gray-400"> &gt; </span>
-                )}
-              </React.Fragment>
-            ))}
-          </nav>
+          <StepNav currentStepIndex={currentStepIndex} />
 
           {/* 주문 정보 */}
 
