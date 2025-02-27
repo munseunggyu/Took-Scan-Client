@@ -1,0 +1,76 @@
+/* 캘린더 컨테이너: 고정된 width는 유지하고, height는 내용에 따라 auto로 늘어나게 함 */
+.calendar-square {
+  width: 20rem; /* 원하는 가로 크기 */
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.calendar-square .react-calendar__viewContainer {
+  flex: 1;
+}
+
+/* flex column으로 월 구성*/
+.calendar-square .react-calendar__month-view {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 요일 헤더 */
+.calendar-square .react-calendar__month-view__weekdays {
+  margin: 0;
+  padding: 0.5rem 0;
+}
+
+/* 기본 7열로 구성, 필요 시 1열 자동 추가 */
+.calendar-square .react-calendar__month-view__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-auto-rows: auto;
+  gap: 0;
+}
+
+/* react-calendar 기본 스타일 커스텀 */
+.react-calendar__tile {
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  box-sizing: border-box;
+}
+
+/*  정사각형 유지 */
+.custom-tile {
+  width: 100%;
+  /*  1:1 비율 설정 */
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 오늘 날짜 */
+.today-tile {
+  background-color: #ddeaff !important;
+  color: black !important;
+  border-radius: 50% !important;
+}
+
+/* 선택한 날짜  */
+.selected-tile {
+  background-color: #5592fc !important;
+  color: white !important;
+  border-radius: 50% !important;
+}
+
+.calendar-square .react-calendar__month-view .custom-tile:hover,
+.calendar-square .react-calendar__month-view .custom-tile:focus {
+  border-radius: 50% !important;
+}
+
+/* 연도(달), 사각형에 끝만 라운드 처리..가 안되네? */
+.calendar-square .react-calendar__year-view .react-calendar__tile--active {
+  background-color: #5592fc !important;
+  color: white !important;
+  border-radius: 0.075rem !important;
+}
