@@ -15,7 +15,7 @@ const Service = () => {
     >
       <div className="flex w-full flex-col md:flex-row">
         <div className="flex w-full flex-col">
-          <div className="px-[1rem] py-[7rem] sm:p-[7rem]">
+          <div className="flex flex-col justify-center px-[1rem] py-[7rem] sm:p-[7rem]">
             <div className="mb-[0.25rem] text-[1.255rem] text-blue-primary">
               서비스 소개
             </div>
@@ -55,12 +55,12 @@ const Service = () => {
             </div>
 
             <Button
-              className="z-10 mt-[2rem] w-full"
+              className="z-10 mt-[2rem] w-full max-w-96"
               variant="primary"
               size="md"
               onClick={() => router.push('/apply')}
             >
-              신청하러가기
+              신청하러 가기
             </Button>
           </div>
         </div>

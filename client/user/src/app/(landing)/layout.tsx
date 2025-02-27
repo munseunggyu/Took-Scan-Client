@@ -37,12 +37,12 @@ const Layout = ({ children }: LayoutProps) => {
               </div>
             </div>
             <Button
-              className="z-10 w-full flex-1"
+              className="z-10 w-full max-w-96 flex-1"
               variant="primary"
               size="md"
               onClick={() => router.push('/apply')}
             >
-              신청하러가기
+              신청하러 가기
             </Button>
           </div>
         </div>

@@ -30,7 +30,7 @@ const Apply = () => {
           className="inline-flex items-center rounded-full border border-white px-6 py-2 text-sm font-medium text-white transition hover:bg-white hover:text-black"
           onClick={() => router.push('/apply')}
         >
-          신청하러가기
+          신청하러 가기
           <svg
             xmlns="http://www.w3.org/2000/svg"
             className="ml-2 h-4 w-4"
