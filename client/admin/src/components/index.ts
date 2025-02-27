@@ -1,4 +1,5 @@
 export * from './Header'
-export * from './headerSupplementary'
 export * from './Pagination'
+export * from './SearchBar'
+export * from './SelectBar'
 export * from './TapBar'
