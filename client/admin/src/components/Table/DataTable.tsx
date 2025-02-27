@@ -1,12 +1,17 @@
 'use client'
 
-import type { ColumnDef } from '@tanstack/react-table'
+import type { ColumnDef, Header, SortingState } from '@tanstack/react-table'
 import {
   flexRender,
   getCoreRowModel,
+  getSortedRowModel,
   useReactTable,
 } from '@tanstack/react-table'
 import React from 'react'
+
+// 예: #sort 아이콘(스프라이트) 사용한다고 가정
+// 실제로는 import하거나 <symbol> 정의 등을 통해 사용 가능
+// import SortIcon from 'path/to/SortIcon.svg' // 예시
 
 export interface DataTableProps<T> {
   data: T[]
@@ -14,18 +19,36 @@ export interface DataTableProps<T> {
 }
 
 export const DataTable = <T,>({ data, columns }: DataTableProps<T>) => {
-  // columnSizing 상태 정의
   const [columnSizing, setColumnSizing] = React.useState({})
+  const [sorting, setSorting] = React.useState<SortingState>([])
 
   const table = useReactTable({
     data,
     columns,
-    // 여기서 columnSizing 설정을 넘겨주고, onColumnSizingChange로 업데이트
-    state: { columnSizing },
+
+    state: { sorting, columnSizing },
+    onSortingChange: setSorting,
     onColumnSizingChange: setColumnSizing,
-    columnResizeMode: 'onChange', // 'onEnd'로 변경 가능
+    columnResizeMode: 'onChange',
     getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
   })
+
+  // 정렬 아이콘 클릭 시 desc → asc → none 순서로 변경하는 함수
+  const handleSortCycle = (header: Header<T, unknown>) => {
+    const isSorted = header.column.getIsSorted() // 'asc' | 'desc' | false
+    // desc -> asc -> none 순으로
+    if (isSorted === 'desc') {
+      // desc -> asc
+      header.column.toggleSorting(false) // 인자로 false 넣으면 asc
+    } else if (isSorted === 'asc') {
+      // asc -> none
+      header.column.clearSorting()
+    } else {
+      // none -> desc
+      header.column.toggleSorting(true) // 인자로 true 넣으면 desc
+    }
+  }
 
   return (
     <div className="w-full overflow-x-auto px-4">
@@ -34,30 +57,49 @@ export const DataTable = <T,>({ data, columns }: DataTableProps<T>) => {
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id} className="h-[3.75rem]">
               {headerGroup.headers.map((header) => {
-                // 현재 헤더가 리사이즈 가능한지 여부
                 const canResize = header.column.getCanResize()
+                // 정렬 가능 여부 (enableSorting: true 일 때만 true)
+                const canSort = header.column.getCanSort()
+                // 현재 정렬 상태: 'asc' | 'desc' | false
+
                 const isFirstHeader = header.index === 0
                 const isLastHeader =
                   header.index === headerGroup.headers.length - 1
+
                 return (
                   <th
                     key={header.id}
-                    // clsx 대신 Tailwind 조건부 클래스를 직접 작성
                     className={[
-                      'relative table-cell border border-gray-100 bg-blue-secondary p-2 text-left align-middle text-blue-primary btn2',
+                      'relative border border-gray-100 bg-blue-secondary p-2 text-left align-middle text-blue-primary',
                       isFirstHeader ? 'rounded-tl-xl' : '',
                       isLastHeader ? 'rounded-tr-xl' : '',
+                      // 정렬 가능 컬럼이면 마우스 포인터
+                      canSort ? 'cursor-pointer' : '',
                     ]
                       .filter(Boolean)
                       .join(' ')}
                     style={{ width: header.getSize() }}
                   >
-                    {header.isPlaceholder
-                      ? null
-                      : flexRender(
+                    {header.isPlaceholder ? null : (
+                      <div className="inline-flex items-center">
+                        {/* 헤더 텍스트 */}
+                        {flexRender(
                           header.column.columnDef.header,
                           header.getContext()
                         )}
+
+                        {/* 정렬 가능 컬럼이면, 아이콘 표시 */}
+                        {canSort && (
+                          <svg
+                            className="ml-1 h-4 w-4"
+                            onClick={() => handleSortCycle(header)}
+                          >
+                            {/* 임시로 #sort라는 symbol 아이콘을 쓴다고 가정 */}
+                            <use xlinkHref="#sort" />
+                          </svg>
+                        )}
+                      </div>
+                    )}
 
                     {/* 열 리사이즈 핸들러 */}
                     {canResize && (
@@ -65,7 +107,6 @@ export const DataTable = <T,>({ data, columns }: DataTableProps<T>) => {
                         onMouseDown={header.getResizeHandler()}
                         onTouchStart={header.getResizeHandler()}
                         className="absolute right-0 top-0 h-full w-1 cursor-col-resize select-none bg-transparent"
-                        // 필요하면 마우스 표시 등을 위해 더 스타일링 가능
                       />
                     )}
                   </th>
@@ -75,34 +116,40 @@ export const DataTable = <T,>({ data, columns }: DataTableProps<T>) => {
           ))}
         </thead>
         <tbody>
-          {table.getRowModel().rows.map((row) => (
-            <tr key={row.id} className="h-[3.5rem] p-[1rem]">
-              {row.getVisibleCells().map((cell, cellIndex) => {
-                const isLastRow =
-                  row.index === table.getRowModel().rows.length - 1
-                const isFirstCell = cellIndex === 0
-                const isLastCell =
-                  cellIndex === row.getVisibleCells().length - 1
-                return (
-                  <td
-                    key={cell.id}
-                    className={[
-                      'table-cell border border-gray-100 p-2 align-middle caption1',
-                      // 마지막 행의 첫 번째 셀 -> 왼쪽 아래 모서리 둥글게
-                      isLastRow && isFirstCell ? 'rounded-bl-xl' : '',
-                      // 마지막 행의 마지막 셀 -> 오른쪽 아래 모서리 둥글게
-                      isLastRow && isLastCell ? 'rounded-br-xl' : '',
-                    ]
-                      .filter(Boolean)
-                      .join(' ')}
-                    style={{ width: cell.column.getSize() }}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </td>
-                )
-              })}
-            </tr>
-          ))}
+          {table.getRowModel().rows.map((row) => {
+            const isLastRow = row.index === table.getRowModel().rows.length - 1
+
+            return (
+              <tr key={row.id} className="h-[3.5rem]">
+                {row.getVisibleCells().map((cell, cellIndex) => {
+                  const isFirstCell = cellIndex === 0
+                  const isLastCell =
+                    cellIndex === row.getVisibleCells().length - 1
+
+                  return (
+                    <td
+                      key={cell.id}
+                      className={[
+                        'border border-gray-100 p-2 align-middle caption1',
+                        // 마지막 행의 첫 번째 셀 -> 왼쪽 아래 모서리 둥글게
+                        isLastRow && isFirstCell ? 'rounded-bl-xl' : '',
+                        // 마지막 행의 마지막 셀 -> 오른쪽 아래 모서리 둥글게
+                        isLastRow && isLastCell ? 'rounded-br-xl' : '',
+                      ]
+                        .filter(Boolean)
+                        .join(' ')}
+                      style={{ width: cell.column.getSize() }}
+                    >
+                      {flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext()
+                      )}
+                    </td>
+                  )
+                })}
+              </tr>
+            )
+          })}
         </tbody>
       </table>
     </div>

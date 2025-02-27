@@ -1,3 +1,4 @@
+import type { OrderStatus } from '../../../../../../packages/types/order'
 import { CompanyDeliverColumns } from '../../Columns/CompanyDeliverColumns'
 import { DataTable } from '../DataTable'
 
@@ -6,7 +7,7 @@ interface CompanyDeliver {
   name: string
   phone: string
   quantity: number
-  status: string
+  status: OrderStatus
   price: number
   orderDate: string
   buttonText: string

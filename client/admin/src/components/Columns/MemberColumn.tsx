@@ -20,6 +20,7 @@ interface Option {
 export const MemberColumns: ColumnDef<Option>[] = [
   {
     accessorKey: 'isChecked',
+    enableSorting: false,
     header: ({ table }) => (
       <CheckButton
         isChecked={table.getIsAllPageRowsSelected()}
@@ -39,48 +40,57 @@ export const MemberColumns: ColumnDef<Option>[] = [
   {
     accessorKey: 'id',
     header: '아이디',
+    enableSorting: false,
     cell: ({ row }) => <div>{row.getValue('id')}</div>,
   },
   {
     accessorKey: 'name',
     header: '이름',
+    enableSorting: false,
     cell: ({ row }) => <div>{row.getValue('name')}</div>,
   },
 
   {
     accessorKey: 'group',
     header: '그룹',
+    enableSorting: false,
     cell: ({ row }) => <div>{row.getValue('group')}</div>,
   },
 
   {
     accessorKey: 'phone',
     header: '전화번호',
+    enableSorting: false,
     cell: ({ row }) => <div>{row.getValue('phone')}</div>,
   },
   {
     accessorKey: 'email',
     header: '이메일',
+    enableSorting: false,
     cell: ({ row }) => <div>{row.getValue('email')}</div>,
   },
   {
     accessorKey: 'joinDate',
     header: '가입일',
+    enableSorting: false,
     cell: ({ row }) => <div>{row.getValue('joinDate')}</div>,
   },
   {
     accessorKey: 'totalCharge',
     header: '누적 주문금액',
+    enableSorting: false,
     cell: ({ row }) => <div>{row.getValue('totalCharge')}</div>,
   },
   {
     accessorKey: 'orderCount',
     header: '주문횟수',
+    enableSorting: false,
     cell: ({ row }) => <div>{row.getValue('orderCount')}</div>,
   },
   {
     accessorKey: 'memo',
     header: '메모',
+    enableSorting: false,
     cell: ({ row }) => (
       <div className="flex justify-between">
         {row.getValue('memo')}
@@ -88,5 +98,4 @@ export const MemberColumns: ColumnDef<Option>[] = [
       </div>
     ),
   },
-  
 ]

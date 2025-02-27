@@ -1,9 +1,10 @@
+import type { OrderStatus } from '../../../../../../packages/types/order' // OrderStatus 타입 import
 import { WaybillColumns } from '../../Columns/WaybillColumns'
 import { DataTable } from '../DataTable'
 
 interface Waybill {
   orderId: string
-  status: string
+  status: OrderStatus
   price: number
   name: string
   phone: string
@@ -11,7 +12,6 @@ interface Waybill {
   waybill: number
   isChecked: boolean
 }
-
 interface WaybillTableProps {
   data: Waybill[]
 }

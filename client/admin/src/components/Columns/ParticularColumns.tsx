@@ -2,6 +2,7 @@
 
 import type { ColumnDef } from '@tanstack/react-table'
 import { CheckButton } from '@tookscan/components/ui/CheckButton'
+import React from 'react'
 
 interface Option {
   bookId: string
@@ -17,6 +18,7 @@ interface Option {
 export const ParticularColumns: ColumnDef<Option>[] = [
   {
     accessorKey: 'isChecked',
+    enableSorting: false,
     header: ({ table }) => (
       <CheckButton
         isChecked={table.getIsAllPageRowsSelected()}
@@ -47,6 +49,7 @@ export const ParticularColumns: ColumnDef<Option>[] = [
   {
     accessorKey: 'recoveryOption',
     header: '복구옵션',
+    enableSorting: false,
     cell: ({ row }) => (
       <div className="flex w-fit items-center justify-center rounded-lg bg-blue-secondary p-[0.5rem] text-blue-primary">
         {row.getValue('recoveryOption')}
@@ -67,6 +70,7 @@ export const ParticularColumns: ColumnDef<Option>[] = [
   {
     accessorKey: 'scan',
     header: '스캔결과',
+    enableSorting: false,
     cell: ({ row }) => (
       <div className="text-red-500">{row.getValue('scan')}</div>
     ),
@@ -74,10 +78,29 @@ export const ParticularColumns: ColumnDef<Option>[] = [
   {
     accessorKey: 'scanButton',
     header: '스캔버튼',
-    cell: ({ row }) => (
-      <button className="rounded bg-blue-500 px-3 py-1 text-white">
-        {row.getValue('scanButton')}
-      </button>
-    ),
+    enableSorting: false,
+    cell: ({ row }) => {
+      // 이 버튼을 클릭했는지 여부를 로컬 상태로 관리
+      const [isClicked, setIsClicked] = React.useState(false)
+
+      // 클릭 시 색상을 토글
+      const handleClick = () => {
+        setIsClicked((prev) => !prev)
+      }
+
+      return (
+        <button
+          onClick={handleClick}
+          className={[
+            'rounded px-[1.25rem] py-[0.62rem]',
+            isClicked
+              ? 'bg-gray-200 text-gray-500'
+              : 'bg-blue-primary text-white',
+          ].join(' ')}
+        >
+          {row.getValue('scanButton')}
+        </button>
+      )
+    },
   },
 ]
