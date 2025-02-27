@@ -369,7 +369,7 @@ const EditInfoPage = () => {
           title="광고 및 이벤트 목적의 개인정보 수집 및 이용 동의"
           description="툭스캔 서비스와 관련된 이벤트 안내, 고객 혜택 등 다양한 정보를 제공합니다."
         />
-        <div className="mt-2 flex gap-4">
+        <div className="mt-2 flex gap-1">
           <CheckButton
             size="lg"
             isChecked={formInfo.emailConsent}
@@ -380,7 +380,9 @@ const EditInfoPage = () => {
               }))
             }
           />
-          <span className="self-center">E-Mail 수신 동의 (선택)</span>
+          <span className="self-center whitespace-nowrap text-sm">
+            E-Mail 수신 동의 (선택)
+          </span>
           <CheckButton
             size="lg"
             isChecked={formInfo.smsConsent}
@@ -388,7 +390,9 @@ const EditInfoPage = () => {
               setFormInfo((prev) => ({ ...prev, smsConsent: !prev.smsConsent }))
             }
           />
-          <span className="self-center">SMS 수신 동의 (선택)</span>
+          <span className="self-center whitespace-nowrap text-sm">
+            SMS 수신 동의 (선택)
+          </span>
         </div>
       </Section>
       <Button
