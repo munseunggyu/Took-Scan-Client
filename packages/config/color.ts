@@ -10,6 +10,11 @@ export const colors = {
     disable: '#ECEEF0',
     muted: '#61769C',
   },
+  toss: {
+    primary: '#1F4EF5',
+    secondary: '#4880EE',
+    tertiary: '#83B4F9',
+  },
   black: {
     50: '#F9F9FA',
     100: '#ECEEF0',
