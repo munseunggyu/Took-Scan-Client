@@ -1,11 +1,52 @@
+'use client'
+import { Header } from '@/components'
 import type { LayoutProps } from '@/types'
+import { usePathname } from 'next/navigation'
 import { Sidebar } from './Sidebar'
 
 export const CommonLayout = ({ children }: LayoutProps) => {
+  const pathname = usePathname()
+
+  let headerTitle = ''
+  let headerCategory: string | undefined = undefined
+
+  if (pathname.startsWith('/orders')) {
+    headerCategory = '주문관리'
+    if (pathname === '/orders/arrival') {
+      headerTitle = '업체 도착 확인'
+    } else if (pathname === '/orders/list') {
+      headerTitle = '주문 목록'
+    } else {
+      headerTitle = '주문관리'
+    }
+  } else if (pathname.startsWith('/delivery')) {
+    headerCategory = '배송관리'
+    if (pathname === '/delivery/restoration') {
+      headerTitle = '복원작업'
+    } else if (pathname === '/delivery/tracking') {
+      headerTitle = '운송장 등록'
+    } else {
+      headerTitle = '배송관리'
+    }
+  } else if (pathname === '/') {
+    headerTitle = '홈'
+  } else if (pathname.startsWith('/customers')) {
+    headerTitle = '고객관리'
+  } else if (pathname.startsWith('/policy')) {
+    headerTitle = '약관관리'
+  } else if (pathname.startsWith('/system')) {
+    headerTitle = '시스템 설정'
+  } else {
+    headerTitle = 'Admin'
+  }
+
   return (
-    <div className="min-h-screen w-full flex-col bg-white">
+    <div className="flex min-h-screen w-full flex-row bg-blue-secondary">
       <Sidebar />
-      <main className="h-full w-full">{children}</main>
+      <main className="flex-1 p-6">
+        <Header title={headerTitle} category={headerCategory} />
+        {children}
+      </main>
     </div>
   )
 }
