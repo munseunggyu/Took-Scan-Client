@@ -111,7 +111,7 @@ const EditInfoPage = () => {
   const handleSendAuthCode = async () => {
     updateState('isSendingAuthCode', true)
     await sendAuthCode(formInfo.recipient, formInfo.phone)
-    showToast('인증번호가 전송되었습니다.', 'success')
+    showToast('인증번호가 전송되었습니다.', 'success', 'check')
     updateState('showVerificationInput', true)
     updateState('isSendingAuthCode', false)
   }
@@ -123,24 +123,24 @@ const EditInfoPage = () => {
       updateState('isVerificationValid', false)
       updateState('showVerificationInput', false)
       updateState('verificationCode', '')
-      showToast('휴대폰 인증이 완료되었습니다.', 'success')
+      showToast('휴대폰 인증이 완료되었습니다.', 'success', 'check')
     } catch (error) {
-      showToast('인증번호가 올바르지 않습니다.', 'error')
+      showToast('인증번호가 올바르지 않습니다.', 'error', 'warning-2')
       updateState('verificationCode', '')
     }
   }
 
   const handleUpdateInfo = async () => {
     if (!state.isIdChecked) {
-      showToast('아이디 중복 확인을 해주세요.', 'error')
+      showToast('아이디 중복 확인을 해주세요.', 'error', 'warning-2')
       return
     }
     if (!state.isVerified) {
-      showToast('휴대폰 인증을 완료해주세요.', 'error')
+      showToast('휴대폰 인증을 완료해주세요.', 'error', 'warning-2')
       return
     }
     if (!formInfo.email) {
-      showToast('이메일을 입력해주세요.', 'error')
+      showToast('이메일을 입력해주세요.', 'error', 'warning-2')
       return
     }
     await updateUserDetail({
@@ -158,7 +158,7 @@ const EditInfoPage = () => {
       is_receive_email: formInfo.emailConsent,
       is_receive_sms: formInfo.smsConsent,
     })
-    showToast('정보가 업데이트되었습니다.', 'success')
+    showToast('정보가 업데이트되었습니다.', 'success', 'check')
     updateState('isUpdating', false)
   }
 

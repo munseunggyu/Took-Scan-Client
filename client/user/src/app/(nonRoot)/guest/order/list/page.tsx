@@ -22,7 +22,7 @@ const OrderDetail = () => {
   })
 
   if (!isLoading && (!data || (!data.success && data.error))) {
-    showToast('잘못된 접근입니다.', 'error', 'error')
+    showToast('잘못된 접근입니다.', 'error', 'warning-2')
     router.push('/guest/order/check')
   }
   return (
