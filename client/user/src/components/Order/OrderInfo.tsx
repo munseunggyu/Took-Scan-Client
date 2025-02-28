@@ -140,7 +140,7 @@ export const OrderInfo = ({
 
         {/* 상세 정보 */}
         <div>
-          <div className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-secondary p-6">
+          <div className="flex w-full flex-col items-center justify-center gap-2 rounded-lg bg-blue-secondary p-6">
             {orderData.documents.map((item, idx) => (
               <div key={idx} className="flex w-full justify-between">
                 <p className="caption1">

@@ -219,7 +219,6 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
                     }
                   })
                   .catch((error) => {
-                    console.log('왜왜 에러야: ', error)
                     showToast(error?.error?.message, 'error', 'warning-2')
                   })
               } else if (result.success) {

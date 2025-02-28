@@ -1,6 +1,6 @@
 'use client'
 
-import { OrderInfo } from '@/components'
+import { CheckoutPage, OrderInfo } from '@/components'
 import type { Order } from '@/types'
 import { steps } from '@/utils/order'
 import { Button, Icon } from '@tookscan/components'
@@ -43,7 +43,12 @@ export const OrderActionButton = ({
     if (status === 'APPLY_COMPLETED') {
       // 동작 없음
     } else if (status === 'PAYMENT_WAITING') {
-      // TODO: 결제 페이지로 이동
+      openModal(
+        <CheckoutPage
+          data={data}
+          lastPath={guest ? '/guest/order/check' : '/profile/order'}
+        />
+      )
     } else if (status === 'PAYMENT_COMPLETED') {
       router.push(`/apply/scan?order=${data.order_number}`)
     } else if (status === 'SCAN_IN_PROGRESS') {

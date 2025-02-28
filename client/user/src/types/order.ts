@@ -32,6 +32,12 @@ export interface Document {
   price: number
   recovery_option: 'DISCARD' | 'RAW' | 'SPRING'
 }
+
+export interface CustomerInfo {
+  name: string
+  email: string
+  phone_number: number
+}
 export interface Order {
   id: number
   order_status: OrderStatus
@@ -44,4 +50,5 @@ export interface Order {
   payment_method?: PaymentMethod
   easy_payment_provider?: EasyPaymentProvider
   payment_total?: number
+  user_info: CustomerInfo
 }
