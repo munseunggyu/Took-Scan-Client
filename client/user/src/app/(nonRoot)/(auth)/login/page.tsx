@@ -1,6 +1,6 @@
 'use server'
 
-import { LoginForm } from './_components/LoginForm'
+import { LoginForm } from '@/app/(nonRoot)/auth/login/_components/LoginForm'
 
 const LoginPage = () => {
   return (
