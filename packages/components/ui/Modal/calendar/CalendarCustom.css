@@ -66,7 +66,6 @@
   border-radius: 50% !important;
 }
 
-/* 연도(달) 뷰의 선택된 타일 약간의 라운드 처리..가 안되네? */
 .calendar-square .react-calendar__year-view .react-calendar__tile--active {
   background-color: #5592fc !important;
   color: white !important;
