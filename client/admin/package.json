@@ -16,6 +16,7 @@
     "@shared/prettier": "workspace:*",
     "@shared/tailwind": "workspace:*",
     "@shared/typescript": "workspace:*",
+    "@tanstack/react-table": "^8.21.2",
     "@tookscan/api": "workspace:*",
     "@tookscan/components": "workspace:*",
     "@tookscan/config": "workspace:*",

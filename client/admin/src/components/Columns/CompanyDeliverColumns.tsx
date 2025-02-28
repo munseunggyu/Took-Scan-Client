@@ -1,10 +1,10 @@
 'use client'
 
 import type { ColumnDef } from '@tanstack/react-table'
+import { OrderStatusTag } from '@tookscan/components'
 import { CheckButton } from '@tookscan/components/ui/CheckButton'
+import type { OrderStatus } from '@tookscan/types'
 import React from 'react'
-import { OrderStatusTag } from '../../../../../packages/components/ui/Tag/OrderPaymentsTag' // 태그 컴포넌트 import
-import type { OrderStatus } from '../../../../../packages/types/order'
 
 interface Option {
   orderId: string
