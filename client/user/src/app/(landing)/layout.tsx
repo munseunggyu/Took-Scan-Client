@@ -31,7 +31,7 @@ const Layout = ({ children }: LayoutProps) => {
               className="transform"
             />
             <div className="z-10 flex w-full flex-col items-center justify-center">
-              <div className="font-bold text-white title1">기벼운 대학생활</div>
+              <div className="font-bold text-white title1">가벼운 대학생활</div>
               <div className="font-bold text-white title1">
                 툭스캔으로 시작하자!
               </div>
