@@ -6,7 +6,7 @@ export const colors = {
     pale: '#9EC8FF',
     light: '#6FA4FF',
     dark: '#416AD7',
-    pressed: 'DDEAFF',
+    pressed: '#DDEAFF',
     disable: '#ECEEF0',
     muted: '#61769C',
   },
@@ -44,6 +44,6 @@ export const colors = {
     normal: '#3C3F44',
     alternative: '#838A94',
     disable: '#CFD3DA',
-    assistive: 'ADB3BE',
+    assistive: '#ADB3BE',
   },
 }
