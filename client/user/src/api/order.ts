@@ -1,4 +1,5 @@
 import type {
+  DeliveryRes,
   GetOrderDetailRes,
   GetOrderListRes,
   OrderRequest,
@@ -67,5 +68,15 @@ export const getGuestOrder = async (
 
 export const startScan = async (order: number): Promise<StartScanRes> => {
   const response = await httpInstance.patch(`users/orders/${order}/scan`)
+  return response.json()
+}
+
+export const getDeliveryTracking = async (
+  orderId: number,
+  isLogin: boolean
+): Promise<DeliveryRes> => {
+  const response = await httpInstance.get(
+    `${isLogin ? 'users' : 'guests'}/orders/${orderId}/delivery`
+  )
   return response.json()
 }

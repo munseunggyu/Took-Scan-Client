@@ -42,3 +42,32 @@ export type GetOrderListRes = Common<{
 export type GetOrderDetailRes = Common<Order>
 
 export type StartScanRes = Common<null>
+
+export type DeliveryRes = Common<{
+  tracking_number: string
+  carrier_name: string
+  delivery_status:
+    | 'SCAN_COMPLETED'
+    | 'POST_WAITING'
+    | 'POST_PREPARING'
+    | 'POST_INPROGRESS'
+    | 'POST_COMPLETED'
+    | 'UNKNOWN'
+  events: {
+    time: string
+    status: {
+      code:
+        | 'UNKNOWN'
+        | 'INFORMATION_RECEIVED'
+        | 'AT_PICKUP'
+        | 'IN_TRANSIT'
+        | 'OUT_FOR_DELIVERY'
+        | 'ATTEMPT_FAIL'
+        | 'DELIVERED'
+        | 'AVAILABLE_FOR_PICKUP'
+        | 'EXCEPTION'
+      name: string
+    }
+    description: string
+  }[]
+}>

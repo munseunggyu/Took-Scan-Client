@@ -21,12 +21,7 @@ const ScanLoadingPage = () => {
   const orderId = Number(searchParams.get('id')) || 0
 
   const { data, isLoading } = useQuery({
-    queryKey:
-      isLogin === null
-        ? []
-        : isLogin
-          ? ['order', orderId]
-          : ['guestOrder', name, orderNumber],
+    queryKey: isLogin ? ['order', orderId] : ['guestOrder', name, orderNumber],
     queryFn: () =>
       isLogin ? getOrderDetail(orderId) : getGuestOrder(name, orderNumber),
     enabled: isLogin !== null,
@@ -67,11 +62,13 @@ const ScanLoadingPage = () => {
         </p>
       </div>
       <div className="mt-8 flex w-full max-w-[30rem] flex-col items-center space-y-4">
-        <Link href="/profile" className="w-full">
-          <Button className="w-full" variant="primary" size="md">
-            마이페이지
-          </Button>
-        </Link>
+        {isLogin && (
+          <Link href="/profile" className="w-full">
+            <Button className="w-full" variant="primary" size="md">
+              마이페이지
+            </Button>
+          </Link>
+        )}
         <Link href="/" className="w-full">
           <Button className="w-full" variant="tertiary" size="md">
             홈으로

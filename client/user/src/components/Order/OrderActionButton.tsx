@@ -7,6 +7,7 @@ import { Button, Icon } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
 import { devConsole } from '@tookscan/utils'
 import { useRouter } from 'next/navigation'
+import { DeliveryTracking } from './'
 
 export const OrderActionButton = ({
   data,
@@ -58,8 +59,7 @@ export const OrderActionButton = ({
         `/apply/scan/progress?order=${encodeURIComponent(data.order_number)}&name=${encodeURIComponent(data.receiver_name)}&id=${data.id}`
       )
     } else if (status === 'ALL_COMPLETED') {
-      alert('배송 정보 조회')
-      // TODO: 배송 정보 조회 기능 구현
+      openModal(<DeliveryTracking orderData={data} isLogin={!guest} />)
     } else {
       devConsole.log('status not matched')
     }
