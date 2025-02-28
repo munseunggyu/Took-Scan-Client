@@ -189,7 +189,7 @@ const Purchase = () => {
     const currentY = e.touches[0].clientY
     const deltaY = currentY - touchStartY
 
-    if (deltaY < -100) {
+    if (deltaY < 0) {
       // 위로 드래그하면 책 리스트 펼치기
       setIsDropdownOpen(true)
       setTranslateY(0)
