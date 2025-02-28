@@ -86,11 +86,11 @@ const Merit = () => {
   return (
     <section
       id="section4"
-      className="flex w-full items-center justify-center bg-[#262932] px-[1rem] md:px-[9rem]"
+      className="flex w-full items-center justify-center bg-[#262932] px-[1rem] pb-[4rem] pt-[4rem] md:px-[9rem] md:pb-0"
     >
       <div className="flex w-full flex-col">
         {/* 히어로 영역 */}
-        <div className="mb-16 pt-[9rem] text-start md:p-0">
+        <div className="mb-16 text-start md:p-0">
           <div className="text-black-400 h1">톡스캔을 이용하면,</div>
           <div className="text-blue-primary title1">
             더 나은 품질과 시간 절약까지!
