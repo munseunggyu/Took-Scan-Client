@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import Calendar from 'react-calendar'
+import { Calendar as ReactCalendar } from 'react-calendar'
+
 import 'react-calendar/dist/Calendar.css'
 import './CalendarCustom.css'
 
@@ -35,7 +36,6 @@ const getTileClassName = (date: Date, selectedDate: string): string => {
 
 export const CalendarModal = ({
   onSelectDate,
-  onClose,
   initialDate = '',
 }: CalendarModalProps) => {
   const [selectedDate, setSelectedDate] = useState<string>(initialDate)
@@ -46,7 +46,7 @@ export const CalendarModal = ({
       aria-labelledby="calendar-modal"
       className="flex flex-col items-center justify-center bg-transparent p-0"
     >
-      <Calendar
+      <ReactCalendar
         locale="ko-KR"
         formatShortWeekday={(_, date) => {
           const days = ['일', '월', '화', '수', '목', '금', '토']
