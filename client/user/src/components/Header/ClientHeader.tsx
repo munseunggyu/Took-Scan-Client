@@ -7,7 +7,7 @@ import { useAuth, useToast } from '@tookscan/hooks'
 import clsx from 'clsx'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export const ClientHeader = () => {
   const pathname = usePathname()
@@ -32,6 +32,18 @@ export const ClientHeader = () => {
     },
   })
 
+  // 🌟 창 크기 변경 시 menuOpen 상태를 유지하도록 수정
+  useEffect(() => {
+    const handleResize = () => {
+      if (menuOpen) {
+        setMenuOpen(true) // 창 크기가 바뀌어도 닫히지 않도록 설정 유지
+      }
+    }
+
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [menuOpen])
+
   return (
     <div className="z-50">
       {/* 헤더 높이만큼 공간 확보 */}
@@ -52,7 +64,7 @@ export const ClientHeader = () => {
       >
         <div
           className={clsx(
-            'fixed w-full px-12',
+            'fixed w-full px-[0.8rem] md:px-[1.5rem]',
             // 상대 위치로 설정해줘야 자식 absolute가 가운데 배치 가능
             'relative flex items-center justify-between',
             heightSize,
@@ -139,7 +151,7 @@ export const ClientHeader = () => {
           </div>
 
           {menuOpen && (
-            <div className="fixed inset-0 z-40 md:hidden">
+            <div className="z-99999 fixed inset-0">
               {/* 배경 (클릭 시 메뉴 닫힘) */}
               <div
                 className="h-screen w-full bg-black/80 backdrop-blur-sm"

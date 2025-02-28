@@ -76,7 +76,7 @@ const ApplyContent = () => {
 
       {/* 모바일/태블릿 (lg 미만)에서는 Purchase를 화면 아래에 고정 */}
       {books.length > 0 && (
-        <div className="fixed bottom-0 left-0 right-0 z-50 block lg:hidden">
+        <div className="fixed bottom-0 left-0 right-0 z-30 block lg:hidden">
           <Purchase />
         </div>
       )}

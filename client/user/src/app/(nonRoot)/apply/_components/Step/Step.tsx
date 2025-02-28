@@ -14,7 +14,7 @@ const StepSheet = () => {
   return StepComponent ? (
     <div
       className={clsx(
-        'mx-auto flex w-full max-w-[60rem] flex-col gap-12 rounded-3xl bg-white p-12'
+        'mx-auto flex w-full max-w-[60rem] flex-col gap-12 rounded-3xl bg-white p-6 md:p-12'
       )}
     >
       <StepComponent />

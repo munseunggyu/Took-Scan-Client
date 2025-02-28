@@ -1,7 +1,6 @@
 'use client'
 import Image from 'next/image'
 import { useEffect, useRef } from 'react'
-
 import { features2 } from '../../_utils/onlyTookscan'
 
 const Exclusive = () => {
@@ -13,12 +12,8 @@ const Exclusive = () => {
     let animationFrame: number
     let isPaused = false
 
-    const handleMouseEnter = () => {
-      isPaused = true
-    }
-    const handleMouseLeave = () => {
-      isPaused = false
-    }
+    const handleMouseEnter = () => (isPaused = true)
+    const handleMouseLeave = () => (isPaused = false)
 
     slider.addEventListener('mouseenter', handleMouseEnter)
     slider.addEventListener('mouseleave', handleMouseLeave)
@@ -27,11 +22,12 @@ const Exclusive = () => {
       if (!isPaused) {
         slider.scrollLeft += 1
         if (slider.scrollLeft >= slider.scrollWidth / 2) {
-          slider.scrollLeft = 0
+          slider.scrollLeft = 0 // 절반 이상 가면 처음으로 이동
         }
       }
       animationFrame = requestAnimationFrame(scroll)
     }
+
     animationFrame = requestAnimationFrame(scroll)
 
     return () => {

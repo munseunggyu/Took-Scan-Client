@@ -27,130 +27,54 @@ const features = [
 ]
 
 const Merit = () => {
-  const [selectedIndex, setSelectedIndex] = useState(0)
-  const sliderRef = useRef(null)
+  const sliderRef = useRef<HTMLDivElement | null>(null)
+  const [isPaused, setIsPaused] = useState(false)
 
   useEffect(() => {
-    const slider = sliderRef.current as HTMLElement | null
+    const slider = sliderRef.current
     if (!slider) return
-    let animationFrame: number
-    let isPaused = false
 
-    // 이벤트 핸들러를 별도의 변수에 할당합니다.
-    const handleMouseEnter = () => {
-      isPaused = true
-    }
-    const handleMouseLeave = () => {
-      isPaused = false
-    }
-    const handleTouchStart = () => {
-      isPaused = true
-    }
-    const handleTouchEnd = () => {
-      isPaused = false
+    let animationFrame: number
+
+    const scroll = () => {
+      if (!slider || isPaused) return
+
+      // 스크롤 진행
+      slider.scrollLeft += 1
+
+      // 마지막 요소까지 갔을 때 첫 번째로 자연스럽게 이동
+      if (slider.scrollLeft >= slider.scrollWidth / 2) {
+        slider.scrollLeft = 0
+      }
+
+      animationFrame = requestAnimationFrame(scroll)
     }
 
     if (window.innerWidth < 768) {
-      const scroll = () => {
-        if (slider) {
-          if (!isPaused) {
-            slider.scrollLeft += 1
-            if (slider.scrollLeft >= slider.scrollWidth / 2) {
-              slider.scrollLeft = 0
-            }
-          }
-          animationFrame = requestAnimationFrame(scroll)
-        }
-      }
       animationFrame = requestAnimationFrame(scroll)
-
-      // 동일한 핸들러를 사용하여 이벤트 리스너를 등록합니다.
-      slider.addEventListener('mouseenter', handleMouseEnter)
-      slider.addEventListener('mouseleave', handleMouseLeave)
-      slider.addEventListener('touchstart', handleTouchStart)
-      slider.addEventListener('touchend', handleTouchEnd)
     }
+
+    // 이벤트 핸들러 등록
+    const handlePause = () => setIsPaused(true)
+    const handleResume = () => setIsPaused(false)
+
+    slider.addEventListener('mouseenter', handlePause)
+    slider.addEventListener('mouseleave', handleResume)
+    slider.addEventListener('touchstart', handlePause)
+    slider.addEventListener('touchend', handleResume)
 
     return () => {
       cancelAnimationFrame(animationFrame)
-      if (slider) {
-        // 동일한 핸들러 인스턴스를 전달하여 이벤트 리스너를 제거합니다.
-        slider.removeEventListener('mouseenter', handleMouseEnter)
-        slider.removeEventListener('mouseleave', handleMouseLeave)
-        slider.removeEventListener('touchstart', handleTouchStart)
-        slider.removeEventListener('touchend', handleTouchEnd)
-      }
+      slider.removeEventListener('mouseenter', handlePause)
+      slider.removeEventListener('mouseleave', handleResume)
+      slider.removeEventListener('touchstart', handlePause)
+      slider.removeEventListener('touchend', handleResume)
     }
-  }, [])
+  }, [isPaused])
 
   return (
-    <section
-      id="section4"
-      className="flex w-full items-center justify-center bg-[#262932] px-[1rem] pb-[4rem] pt-[4rem] md:px-[9rem] md:pb-0"
-    >
+    <section className="flex w-full items-center justify-center bg-[#262932] px-[1rem] pb-[4rem] pt-[4rem] md:px-[9rem] md:pb-0">
       <div className="flex w-full flex-col">
-        {/* 히어로 영역 */}
-        <div className="mb-16 text-start md:p-0">
-          <div className="text-black-400 h1">톡스캔을 이용하면,</div>
-          <div className="text-blue-primary title1">
-            더 나은 품질과 시간 절약까지!
-          </div>
-          <div className="mt-2 text-black-400 body1">
-            잠깐! 500페이지 스캔, <br className="md:hidden" /> 정말 한장씩 직접
-            찍으시려구요...? <br />
-            툭스캔을 사용하는게 훨씬 합리적이에요!
-            <br /> 그 이유는 바로,
-          </div>
-        </div>
-
-        {/* 버튼 및 설명 영역 (데스크탑) */}
-        <div className="hidden w-full items-center justify-center md:flex">
-          <div className="flex w-full min-w-[20rem] max-w-[70rem] flex-col items-center rounded-t-xl bg-white md:px-[2rem] md:pt-[3rem]">
-            <div className="flex justify-between">
-              {features.map((feature, index) => {
-                const isActive = selectedIndex === index
-                return (
-                  <button
-                    key={feature.id}
-                    onClick={() => setSelectedIndex(index)}
-                    className={`flex flex-col gap-2 text-start transition-colors md:p-6 ${
-                      isActive ? 'text-blue-primary' : 'text-gray-500'
-                    }`}
-                  >
-                    <div className="flex flex-row gap-2 text-xl btn1">
-                      <Icon
-                        id="barcode-read"
-                        width={22}
-                        height={22}
-                        className={
-                          isActive ? 'text-blue-primary' : 'text-gray-300'
-                        }
-                      />
-                      {feature.title}
-                    </div>
-                    <p className="whitespace-pre-line leading-relaxed body2">
-                      {feature.desc}
-                    </p>
-                  </button>
-                )
-              })}
-            </div>
-
-            {/* 스크린샷 mockup */}
-            <div className="mt-16 flex flex-col">
-              <div className="flex-1">
-                <div className="h-full w-full max-w-[60rem] justify-end rounded-t-lg bg-[#C2DCFF]">
-                  <Image
-                    src={features[selectedIndex].image || ''}
-                    alt="톡스캔 메인화면"
-                    className="h-full w-full justify-end object-cover"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
         {/* 모바일 슬라이더 */}
         <div
           className="overflow-hidden rounded-lg bg-white md:hidden"
@@ -158,15 +82,16 @@ const Merit = () => {
           style={{ scrollBehavior: 'smooth' }}
         >
           <div className="flex w-max">
-            {features.map((feature) => (
-              <div key={feature.id} className="flex-shrink-0 p-4">
+            {/* features 배열을 두 번 반복하여 무한 루프처럼 보이게 함 */}
+            {[...features, ...features].map((feature, index) => (
+              <div key={index} className="flex-shrink-0 p-4">
                 <div className="h-[26rem] w-[21rem] overflow-hidden p-4">
                   <h3 className="mt-4 flex flex-row items-center text-lg font-bold text-blue-primary">
                     <Icon
                       id="barcode-read"
                       width={22}
                       height={22}
-                      className={'text-blue-primary'}
+                      className="text-blue-primary"
                     />
                     {feature.title}
                   </h3>

@@ -32,7 +32,7 @@ const ScanInfo = () => {
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex w-full flex-col gap-4">
       <Section>
         <TitleLabel
           size="lg"

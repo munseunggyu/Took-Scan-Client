@@ -2,7 +2,7 @@
 
 import { getGuestOrder } from '@/api'
 import { useMutation } from '@tanstack/react-query'
-import { Button, Icon, InputField } from '@tookscan/components'
+import { Button, InputField } from '@tookscan/components'
 import { useToast } from '@tookscan/hooks'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
@@ -91,13 +91,13 @@ const GuestOrderInquiry = () => {
         >
           조회
         </Button>
-        <div className="mt-[2rem] flex w-full items-center justify-center">
+        {/* <div className="mt-[2rem] flex w-full items-center justify-center">
           <div className="flex w-fit flex-row rounded-md bg-blue-secondary px-[1rem] py-[0.5rem] text-[0.75rem] text-blue-primary">
             {' '}
             <Icon id="sad" width={17} height={16} />
             주문 번호를 잊었어요
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   )

@@ -189,30 +189,32 @@ const Purchase = () => {
     const currentY = e.touches[0].clientY
     const deltaY = currentY - touchStartY
 
-    // 아래로 당길 때만 translateY 증가
-    if (deltaY < 0) {
+    if (deltaY < -100) {
+      // 위로 드래그하면 책 리스트 펼치기
+      setIsDropdownOpen(true)
       setTranslateY(0)
     } else {
+      // 아래로 드래그 시 translateY 증가
       setTranslateY(Math.min(deltaY, 300))
     }
   }
 
   const handleTouchEnd = () => {
-    // 150px 이상 내렸으면 시트 닫기
     if (translateY > 150) {
+      // 150px 이상 내리면 책 리스트 닫히고 Bottom Sheet 닫힘
       setIsDropdownOpen(false)
     }
     setTranslateY(0)
+
     setTouchStartY(null)
   }
 
   return (
     <div
-      // z-40으로 설정하여 주소 모달(z-50)보다 아래에 위치
       className={clsx(
         'z-40 flex w-full flex-col gap-6 rounded-t-3xl bg-white',
-        // 패딩 줄임: px-4, py-4
-        'px-4 py-4',
+
+        'px-4 py-2',
         'lg:static lg:shadow-none',
         // 모바일에서 그림자
         'shadow-[0_-2px_12px_rgba(0,0,0,0.1)]',
@@ -228,13 +230,13 @@ const Purchase = () => {
       }}
     >
       {/* 드래그 바 (시각적) - 상단에 작은 막대 표시 */}
-      <div className="mx-auto mb-1 mt-2 h-1 w-10 rounded-full bg-gray-300 lg:hidden" />
+      <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-gray-300 lg:hidden" />
 
       {/* 상단 영역: 총 금액, 드롭다운 토글 버튼 */}
       <div
         className={clsx(
           'flex items-center justify-between border-b border-black-800',
-          'px-2 py-4 font-bold'
+          'px-2 py-2 font-bold'
         )}
       >
         <h2 className="h3">예상 총 금액</h2>
