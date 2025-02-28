@@ -72,7 +72,7 @@ const ProfileLayout = ({ children }: LayoutProps) => {
           </aside>
 
           {/* 콘텐츠 영역 */}
-          <div className="mt-8 flex w-full max-w-lg">{children}</div>
+          <div className="mt-8 flex w-full max-w-xl">{children}</div>
         </div>
       </main>
     </div>

@@ -40,3 +40,5 @@ export type GetOrderListRes = Common<{
 }>
 
 export type GetOrderDetailRes = Common<Order>
+
+export type StartScanRes = Common<null>

@@ -10,7 +10,7 @@ interface OrderLayoutProps {
 export default function OrderLayout({ children, modal }: OrderLayoutProps) {
   return (
     <>
-      <div>{children}</div>
+      <div className="flex w-full">{children}</div>
       {modal}
     </>
   )

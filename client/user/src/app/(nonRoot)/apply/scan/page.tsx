@@ -1,16 +1,53 @@
 'use client'
 
+import { getGuestOrder, startScan } from '@/api'
+import { Error } from '@/components'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { Button } from '@tookscan/components'
 import { Accordion } from '@tookscan/components/ui/Accordion'
+import { useToast } from '@tookscan/hooks'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { useState } from 'react'
 
-
 const ScanAgreePage = () => {
+  const searchParams = useSearchParams()
+  const router = useRouter()
+  const order = searchParams.get('order') || ''
+  const name = searchParams.get('name') || ''
+  const { showToast } = useToast()
+
   // 로컬 상태로 terms 항목 관리
   const [terms, setTerms] = useState({
     terms1: false,
     terms2: false,
   })
+
+  const { data, isLoading } = useQuery({
+    queryKey: ['order', order],
+    queryFn: () => getGuestOrder(name, order),
+  })
+
+  const { mutate: scanMutate } = useMutation({
+    mutationKey: ['startScan', order],
+    mutationFn: () => startScan(data?.data.id || 0),
+    onSuccess: (res) => {
+      if (res.success)
+        router.push(
+          `/apply/scan/progress?order=${order}&name=${name}&id=${data?.data.id}`
+        )
+    },
+    onError: (error) => {
+      showToast(
+        error.message || '스캔을 시작할 수 없습니다.',
+        'error',
+        'warning-2'
+      )
+    },
+  })
+
+  if (data?.data.order_status !== 'PAYMENT_COMPLETED' && !isLoading) {
+    return <Error title="잘못된 접근입니다." />
+  }
 
   // "전체 동의" 클릭 시 토글
   const handleToggleAll = () => {
@@ -30,7 +67,7 @@ const ScanAgreePage = () => {
       <div className="flex flex-col items-center">
         <div className="text-blue-primary title2">스캔을 시작해주세요!</div>
         <div className="mb-[3.12rem] mt-[0.75rem] btn1">
-          안녕하세요 <span className="text-blue-primary">민경훈</span>님,
+          안녕하세요 <span className="text-blue-primary">{name}</span>님,
           의뢰해주신 스캔 준비를 완료했어요.
           <br />
           아래 약관을 동의해주시면 바로 작업을 시작할게요!
@@ -55,7 +92,7 @@ const ScanAgreePage = () => {
 
             {/* 필수 항목 1 */}
             <Accordion
-              title="[민경훈 님]의 원격 스캐너 사용을 위해 본인임을 확인해주세요"
+              title={`${name}님의 원격 스캐너 사용을 위해 본인임을 확인해주세요`}
               contents={`원격 셀프 스캔 서비스인 툭스캔의 스캐너와 스캔 과정은 서비스 이용자 본인의 사용을 
 목적으로 제공되며, 타인의 복제 행위 및 배포 행위와 무관함을 확인합니다.`}
               isCheck={terms.terms1}
@@ -77,8 +114,8 @@ const ScanAgreePage = () => {
             className="mx-auto w-full max-w-[30rem]"
             variant="primary"
             size="md"
-            // 전체 동의되지 않았다면 비활성화
             disabled={!allAccepted}
+            onClick={() => scanMutate()}
           >
             스캔하기
           </Button>

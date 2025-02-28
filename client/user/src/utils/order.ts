@@ -42,7 +42,7 @@ export const steps = [
     label: '스캔 중',
     value: 'SCAN_IN_PROGRESS',
     cta: '스캔 중',
-    ctaIcon: null,
+    ctaIcon: 'waiting',
   },
   {
     label: '작업 완료',

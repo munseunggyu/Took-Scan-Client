@@ -50,9 +50,13 @@ export const OrderActionButton = ({
         />
       )
     } else if (status === 'PAYMENT_COMPLETED') {
-      router.push(`/apply/scan?order=${data.order_number}`)
+      router.push(
+        `/apply/scan?order=${encodeURIComponent(data.order_number)}&name=${encodeURIComponent(data.receiver_name)}&id=${data.id}`
+      )
     } else if (status === 'SCAN_IN_PROGRESS') {
-      // TODO: 스캔 기능 구현
+      router.push(
+        `/apply/scan/progress?order=${encodeURIComponent(data.order_number)}&name=${encodeURIComponent(data.receiver_name)}&id=${data.id}`
+      )
     } else if (status === 'ALL_COMPLETED') {
       alert('배송 정보 조회')
       // TODO: 배송 정보 조회 기능 구현

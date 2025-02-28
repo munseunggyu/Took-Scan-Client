@@ -21,7 +21,7 @@ const GuestOrderInquiry = () => {
     onSuccess: (data) => {
       if (data.success) {
         router.push(
-          `/guest/order/list?order=${formValues.orderNumber}&name=${formValues.name}`
+          `/guest/order/list?order=${formValues.orderNumber}&name=${formValues.name}&id=${data.data.id}`
         )
       } else if (!data.success && data.error) {
         showToast(

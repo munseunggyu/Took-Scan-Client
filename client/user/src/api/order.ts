@@ -3,6 +3,7 @@ import type {
   GetOrderListRes,
   OrderRequest,
   OrderResponse,
+  StartScanRes,
 } from '@/types'
 import { httpInstance } from '@tookscan/config'
 
@@ -61,5 +62,10 @@ export const getGuestOrder = async (
       'order-number': orderNumber,
     },
   })
+  return response.json()
+}
+
+export const startScan = async (order: number): Promise<StartScanRes> => {
+  const response = await httpInstance.patch(`users/orders/${order}/scan`)
   return response.json()
 }

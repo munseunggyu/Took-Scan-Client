@@ -3,6 +3,7 @@
 import { getOrderList } from '@/api'
 import type { Order } from '@/types'
 import { useQuery } from '@tanstack/react-query'
+import { Icon } from '@tookscan/components'
 import { useMemo, useState } from 'react'
 import { OrderCard } from './_components/OrderCard'
 
@@ -13,7 +14,7 @@ const OrderHistory = () => {
   const [currentPage, setCurrentPage] = useState(1)
   const keyword = ''
 
-  const { data: ordersResponse } = useQuery({
+  const { data: ordersResponse, isLoading } = useQuery({
     queryKey: ['orderList', sortOption, currentPage],
     queryFn: () =>
       getOrderList(currentPage, PAGE_SIZE, keyword, 'createdAt', sortOption),
@@ -52,8 +53,14 @@ const OrderHistory = () => {
       </div>
 
       {/* 주문 카드들 */}
-      <div className="space-y-4">
-        {orders.map((order: Order) => (
+      <div className="w-full space-y-4">
+        {orders.length === 0 && !isLoading && (
+          <div className="flex w-full flex-row items-center gap-3 rounded-3xl bg-white p-[24px] shadow md:p-[32px]">
+            <Icon id="clipboard-list" width={24} height={24} />
+            주문 내역이 없습니다.
+          </div>
+        )}
+        {orders?.map((order: Order) => (
           <OrderCard key={order.id} data={order} />
         ))}
       </div>

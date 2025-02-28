@@ -20,8 +20,8 @@ export const OrderCard = ({ data }: { data: Order }) => {
   )
 
   return (
-    <>
-      <div className="mx-auto mt-[12px] w-full max-w-[31.25rem] rounded-[2rem] bg-white p-[24px] shadow md:p-[32px]">
+    <div className="flex w-full">
+      <div className="w-full rounded-3xl bg-white p-[24px] shadow md:p-[32px]">
         {/* 상단 경로(진행단계) */}
         <StepNav currentStepIndex={currentStepIndex} />
 
@@ -78,6 +78,6 @@ export const OrderCard = ({ data }: { data: Order }) => {
           <OrderActionButton data={data} />
         </div>
       </div>
-    </>
+    </div>
   )
 }

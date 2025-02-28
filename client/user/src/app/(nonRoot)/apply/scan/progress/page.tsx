@@ -1,15 +1,41 @@
 'use client'
 
+import { getGuestOrder, getOrderDetail } from '@/api'
 import scanLoadingImage from '@/assets/images/scanLoading.svg'
 import scanAnimation from '@/assets/Loading.json'
+import { Error } from '@/components'
+import { useQuery } from '@tanstack/react-query'
 import { Button } from '@tookscan/components'
+import { useAuth } from '@tookscan/hooks'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import Link from 'next/link'
-
+import { useSearchParams } from 'next/navigation'
 const Lottie = dynamic(() => import('lottie-react'), { ssr: false })
 
 const ScanLoadingPage = () => {
+  const { isLogin } = useAuth()
+  const searchParams = useSearchParams()
+  const orderNumber = searchParams.get('order') || ''
+  const name = searchParams.get('name') || ''
+  const orderId = Number(searchParams.get('id')) || 0
+
+  const { data, isLoading } = useQuery({
+    queryKey:
+      isLogin === null
+        ? []
+        : isLogin
+          ? ['order', orderId]
+          : ['guestOrder', name, orderNumber],
+    queryFn: () =>
+      isLogin ? getOrderDetail(orderId) : getGuestOrder(name, orderNumber),
+    enabled: isLogin !== null,
+  })
+
+  if (isLoading) return <p></p>
+  if (!isLoading && data?.data.order_status !== 'SCAN_IN_PROGRESS')
+    return <Error title="잘못된 접근입니다." />
+
   return (
     <div className="flex w-full flex-col items-center justify-center p-8">
       <h2 className="font-bold text-blue-primary title2">
@@ -47,7 +73,7 @@ const ScanLoadingPage = () => {
           </Button>
         </Link>
         <Link href="/" className="w-full">
-          <Button className="w-full" variant="primary" size="md">
+          <Button className="w-full" variant="tertiary" size="md">
             홈으로
           </Button>
         </Link>
