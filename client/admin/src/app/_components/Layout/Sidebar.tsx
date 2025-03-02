@@ -3,6 +3,8 @@ import { Icon } from '@tookscan/components'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
+// TODO: 메뉴 아이템에 따라 아이콘 색상 변경, 지금 아이콘이 안보이고 있음
+// TODO: 헤더에 현재 페이지 출력 필요, 주무노간리/배송관리는 보이지만, 하위 페이지 이름이 안보임
 const menuItems = [
   { name: '홈', path: '/', hasSubmenu: false },
   { name: '고객관리', path: '/customers', hasSubmenu: false },
