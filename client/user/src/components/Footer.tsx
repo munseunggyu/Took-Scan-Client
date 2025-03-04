@@ -60,7 +60,7 @@ export const Footer = () => {
 
         <p className="text-[10px] text-black/55 lg:text-[14px]">
           <Link href="/privacy" className="hover:text-blue-500 hover:underline">
-            이용약관|개인정보 처리방침
+            이용 약관 | 개인정보 처리방침
           </Link>
         </p>
 

@@ -20,6 +20,7 @@ const PrivacyLayout = ({ children }: LayoutProps) => {
     { label: '서비스 부정이용자 처리방안', link: '/privacy/misuse' },
     { label: '서비스 이용과정에서 수집되는 정보', link: '/privacy/usage' },
     { label: '개인정보의 수집 방법', link: '/privacy/methods' },
+    { label: '툭스캔 환불 규정', link: '/privacy/refund' },
   ]
 
   const handleButtonClick = (link: string) => {
