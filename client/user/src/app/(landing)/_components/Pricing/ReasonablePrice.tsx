@@ -10,7 +10,8 @@ const ReasonablePrice = () => {
         {/* 상단 타이틀 */}
         <h2 className="mb-8 text-2xl font-bold sm:text-3xl">
           툭스캔은 업계 최저 가격으로
-          <br className="hidden sm:block" /> 합리적인 스캔을 제공해요
+          <br className="hidden sm:block" />
+          합리적인 스캔을 제공해요
         </h2>
 
         {/* 흰색 박스 */}

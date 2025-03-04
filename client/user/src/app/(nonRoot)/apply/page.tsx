@@ -111,7 +111,7 @@ const ApplyContent = () => {
                   height={99}
                 />
                 <p className="mt-8 text-2xl font-bold text-blue-primary">
-                  Took Scan을 통해 고품질 스캔 파일을 이용해 보세요!
+                  툭스캔을 통해 고품질 스캔 파일을 이용해 보세요!
                 </p>
               </div>
             </div>

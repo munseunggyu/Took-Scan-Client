@@ -6,9 +6,10 @@ import { StepNav } from '@/components/Order/StepNav'
 import { steps } from '@/utils/order'
 import { useQuery } from '@tanstack/react-query'
 import { Button, Icon, Tag } from '@tookscan/components'
-import { useCopy } from '@tookscan/hooks'
+import { useCopy, useToast } from '@tookscan/hooks'
 import { formatWon } from '@tookscan/utils'
-import html2canvas from 'html2canvas'
+import domtoimage from 'dom-to-image'
+import { useRef } from 'react'
 
 export const OrderInfo = ({
   orderId,
@@ -18,6 +19,9 @@ export const OrderInfo = ({
   name?: string
 }) => {
   const copy = useCopy()
+  const orderInfoRef = useRef<HTMLDivElement>(null)
+  const { showToast } = useToast()
+
   const { data } = useQuery({
     queryKey: name ? ['guestOrder', name, orderId] : ['order', orderId],
     queryFn: () =>
@@ -28,7 +32,7 @@ export const OrderInfo = ({
 
   const orderData = data?.data
 
-  if (!orderData) return <p>Loading...</p>
+  if (!orderData) return <p></p>
 
   const currentStatus = orderData.order_status
     ? orderData.order_status.trim().toUpperCase()
@@ -76,25 +80,52 @@ export const OrderInfo = ({
 
   const handleSaveImage = async () => {
     try {
-      const element = document.querySelector('.detail-box')
+      window.scrollTo(0, 0)
+
+      const element = orderInfoRef.current
+
       if (!element) {
-        alert('주문 상세 정보를 찾을 수 없습니다. 페이지를 새로고침해주세요.')
+        showToast(
+          '주문 상세 정보를 찾을 수 없습니다. 페이지를 새로고침해주세요.',
+          'error',
+          'warning-2'
+        )
+        return
+      }
+      if (!orderInfoRef.current) {
+        showToast('주문 상세 정보를 찾을 수 없습니다.', 'error', 'warning-2')
         return
       }
 
-      const canvas = await html2canvas(element as HTMLElement)
+      const scale = 3
+      const width = element.offsetWidth
+      const height = element.offsetHeight
+
+      const blob = await domtoimage.toBlob(element, {
+        width: width * scale,
+        height: height * scale,
+        style: {
+          transform: `scale(${scale})`,
+          transformOrigin: 'top left',
+          backgroundColor: 'white',
+        },
+      })
+
       const link = document.createElement('a')
-      link.href = canvas.toDataURL('image/png')
+      link.href = URL.createObjectURL(blob)
       link.download = `TookScan_주문_${orderData.document_description}.png`
       link.click()
     } catch (error) {
-      console.error('이미지 저장 중 오류 발생:', error)
-      alert('이미지 저장 중 문제가 발생했습니다. 잠시 후 다시 시도해주세요.')
+      showToast(
+        '이미지 저장 중 문제가 발생했습니다. 잠시 후 다시 시도해주세요.',
+        'error',
+        'warning-2'
+      )
     }
   }
 
   return (
-    <div className="flex w-full flex-col gap-6 p-4">
+    <div className="flex w-full flex-col gap-6 p-4" ref={orderInfoRef}>
       {/* 주문번호 */}
       <div className="flex items-center justify-between">
         <h2 className="font-bold h2">주문번호</h2>
@@ -126,7 +157,7 @@ export const OrderInfo = ({
           {orderDetails.map((detail, idx) => (
             <div key={idx} className="flex items-center gap-4">
               <Tag
-                className="w-20"
+                className="flex w-20 items-center justify-center py-1 leading-none"
                 size="md"
                 variant="secondary"
                 type="default"
@@ -155,7 +186,10 @@ export const OrderInfo = ({
 
           {/* 결제 정보 */}
           {payment.map((detail, idx) => (
-            <div key={idx} className="mt-4 flex items-center justify-end gap-4">
+            <div
+              key={idx}
+              className="mt-4 flex items-center justify-end gap-4 pb-2"
+            >
               <span className="flex h-full btn1">{detail.label}</span>
               <span className="flex h-full items-center justify-center text-blue-primary h3">
                 {detail.value}
@@ -164,7 +198,6 @@ export const OrderInfo = ({
           ))}
         </div>
       </div>
-      {/* 이미지 저장 버튼 */}
       <div className="flex space-x-4">
         <Button
           variant="secondary"

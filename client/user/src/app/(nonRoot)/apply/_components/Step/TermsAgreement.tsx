@@ -32,7 +32,6 @@ const TermsAgreement = () => {
         }
 
         return hasChanged ? newTerms : prev
-
       })
     }
   }, [visibleTerms, setTerms])

@@ -4,6 +4,7 @@ import { getGuestOrder } from '@/api'
 import { Error, OrderInfo } from '@/components'
 import { useQuery } from '@tanstack/react-query'
 import { Button, Icon } from '@tookscan/components'
+import { useAuth } from '@tookscan/hooks'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 
@@ -12,6 +13,7 @@ const Success = () => {
   const order = searchParams.get('order') || ''
   const name = searchParams.get('name') || ''
   const router = useRouter()
+  const { isLogin } = useAuth()
   const { data, isLoading } = useQuery({
     queryKey: ['apply success', name, order],
     queryFn: () => getGuestOrder(name, order),
@@ -34,11 +36,14 @@ const Success = () => {
           신청이 완료되었습니다!
         </h1>
         <div className="mt-4 flex flex-col items-center text-lg font-semibold text-black">
-          Took Scan을 이용해 주셔서 감사합니다. <br />
+          툭스캔을 이용해 주셔서 감사합니다. <br />
           <div>
             신청 내역은{' '}
-            <Link href={'/profile'} className="text-blue-primary">
-              마이페이지
+            <Link
+              href={isLogin ? '/profile' : '/guest/order'}
+              className="text-blue-primary"
+            >
+              {isLogin ? '마이페이지' : '비회원 주문 조회'}
             </Link>
             에서 볼 수 있어요!
           </div>
@@ -52,9 +57,9 @@ const Success = () => {
           className="flex w-full"
           variant="primary"
           size="lg"
-          onClick={() => router.push('/profile')}
+          onClick={() => router.push(isLogin ? '/profile' : '/guest/order')}
         >
-          마이페이지
+          {isLogin ? '마이페이지' : '비회원 주문 조회'}
         </Button>
         <Link href="/">
           <Button className="flex w-full" variant="tertiary" size="lg">

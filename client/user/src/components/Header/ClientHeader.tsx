@@ -91,9 +91,14 @@ export const ClientHeader = () => {
             <Link href="/apply" className="text-black hover:underline">
               스캔하기
             </Link>
-            <Link href="/profile/order" className="text-black hover:underline">
-              주문조회
-            </Link>
+            {isLogin && (
+              <Link
+                href="/profile/order"
+                className="text-black hover:underline"
+              >
+                주문조회
+              </Link>
+            )}
           </nav>
 
           {/* ------------------------

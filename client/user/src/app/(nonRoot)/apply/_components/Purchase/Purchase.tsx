@@ -5,6 +5,7 @@ import clsx from 'clsx'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
+import { fetchTerms } from '@/api'
 import { postOrder } from '@/api/order'
 import { BookInCart } from '@/app/(nonRoot)/apply/_components'
 import { useApplyContext } from '@/app/(nonRoot)/apply/_contexts/ApplyContext'
@@ -12,10 +13,14 @@ import {
   calculateTotalPrice,
   hasNonDropBooks,
 } from '@/app/(nonRoot)/apply/_utils/calculateBookPrice'
+import orderCheck from '@/assets/images/order/orderCheck.svg'
+import type { Term } from '@/types'
+import { TermsType } from '@/types'
 import type { OrderRequest, OrderResponse } from '@/types/api/order'
-
+import { useQuery } from '@tanstack/react-query'
 import { Button } from '@tookscan/components'
 import { useAuth, useModal } from '@tookscan/hooks'
+import Image from 'next/image'
 
 interface PurchaseProps {
   handleNextPage: () => void
@@ -23,11 +28,18 @@ interface PurchaseProps {
 }
 
 const Purchase = ({ handleNextPage }: PurchaseProps) => {
-  const { books, pageIndex, terms, ignoreBeforeUnload, shippingInfo } =
-    useApplyContext()
+  const {
+    books,
+    pageIndex,
+    terms,
+    setTerms,
+    ignoreBeforeUnload,
+    shippingInfo,
+  } = useApplyContext()
   const { isLogin } = useAuth()
   const router = useRouter()
   const { openModal, closeModal } = useModal()
+  const [isTermsLoaded, setIsTermsLoaded] = useState(false)
 
   const [transitionState, setTransitionState] = useState<
     'entering' | 'entered' | 'exiting'
@@ -48,6 +60,27 @@ const Purchase = ({ handleNextPage }: PurchaseProps) => {
   // Bottom Sheet 드래그 상태 (모바일)
   // const [touchStartY, setTouchStartY] = useState<number | null>(null)
   // const [translateY, setTranslateY] = useState(0)
+
+  // 약관 데이터 불러오기
+  const { data: termsData } = useQuery<Term[], Error>({
+    queryKey: ['scanTerms'],
+    queryFn: () => fetchTerms(TermsType.SCAN),
+  })
+
+  // 약관 데이터가 로드될 때 적용
+  useEffect(() => {
+    if (termsData) {
+      const requiredTerms = termsData
+        .filter((term: Term) => term.isRequired)
+        .reduce((acc: Record<number, boolean>, term: Term) => {
+          acc[term.id] = false
+          return acc
+        }, {})
+
+      setTerms((prev) => ({ ...prev, ...requiredTerms }))
+      setIsTermsLoaded(true)
+    }
+  }, [termsData, setTerms])
 
   // react-query 뮤테이션
   const orderMutation = useMutation<OrderResponse, unknown, OrderRequest>({
@@ -161,16 +194,14 @@ const Purchase = ({ handleNextPage }: PurchaseProps) => {
 
   // 버튼 비활성화 로직
   const isButtonDisabled = () => {
+    if (!isTermsLoaded) return true
     if (books.length === 0) return true
 
-    // pageIndex === 2인데, 약관 동의 X
     if (pageIndex === 2) {
-      // 필수 약관 동적 체크
-      const requiredTerms = Object.values(terms).filter(
-        (value) => value === false
+      const requiredTermsAccepted = (termsData ?? []).every(
+        (term) => !term.isRequired || terms[term.id]
       )
-
-      if (requiredTerms.length > 0) return true
+      return !requiredTermsAccepted
     }
 
     if (pageIndex === 1) {
@@ -178,13 +209,25 @@ const Purchase = ({ handleNextPage }: PurchaseProps) => {
         return !(
           shippingInfo.recipient &&
           shippingInfo.phone &&
+          shippingInfo.email &&
+          isValidEmail(shippingInfo.email) &&
           shippingInfo.address &&
           shippingInfo.addressDetail
         )
       }
-      return !(shippingInfo.recipient && shippingInfo.phone)
+      return !(
+        shippingInfo.recipient &&
+        shippingInfo.phone &&
+        shippingInfo.email &&
+        isValidEmail(shippingInfo.email)
+      )
     }
+
     return false
+  }
+
+  const isValidEmail = (email: string): boolean => {
+    return /\S+@\S+\.\S+/.test(email)
   }
 
   // =======================
@@ -323,31 +366,42 @@ const Purchase = ({ handleNextPage }: PurchaseProps) => {
             handleNextPage()
           } else if (pageIndex === 2) {
             openModal(
-              <div className="flex w-full flex-col">
-                <div className="pt-6 text-center text-lg font-bold text-black">
-                  스캔 신청
-                </div>
-                <div className="mt-4 h-[1px] w-full bg-gray-300" />
-                <p className="px-6 py-8">스캔신청을 하시겠습니까?</p>
-                <div className="flex gap-2">
+              <div className="flex w-full flex-col items-center p-6">
+                <h2 className="text-lg font-bold text-gray-900">신청하기</h2>
+
+                <Image
+                  src={orderCheck}
+                  alt="orderCheck"
+                  width={72}
+                  height={72}
+                />
+
+                <p className="mt-4 text-center text-lg font-semibold text-gray-900">
+                  해당 주문을 신청할까요?
+                </p>
+                <p className="mt-2 text-center text-sm text-gray-500">
+                  주문목록을 확인하고, 신청해주세요.
+                </p>
+
+                <div className="mt-6 flex w-full gap-3">
                   <Button
                     variant="secondary"
                     size="lg"
                     onClick={closeModal}
                     className="flex-1"
                   >
-                    취소
+                    닫기
                   </Button>
                   <Button
                     variant="primary"
                     size="lg"
-                    className="w-full flex-1"
+                    className="flex-1"
                     onClick={async () => {
                       closeModal()
                       apply()
                     }}
                   >
-                    신청
+                    신청하기
                   </Button>
                 </div>
               </div>

@@ -3,9 +3,7 @@ import { Suspense } from 'react'
 const layout = ({ children }: LayoutProps) => {
   return (
     <div className="flex w-full justify-center px-36 py-20">
-      <Suspense fallback={<div>Loading page content...</div>}>
-        {children}
-      </Suspense>
+      <Suspense fallback={<div></div>}>{children}</Suspense>
     </div>
   )
 }

@@ -1,6 +1,6 @@
 const ApplyBanner = () => {
   return (
-    <div className="bg-blue-primary flex w-full items-start justify-start text-white lg:h-[12.5rem]">
+    <div className="apply-banner bg-blue-primary flex w-full items-start justify-start text-white lg:h-[12.5rem]">
       <div className="flex h-full w-full items-center justify-between p-[2rem] lg:px-[9rem] lg:py-[2.38rem]">
         <div className="flex flex-col justify-center text-left">
           <p className="h2 font-bold leading-[1.5]">신청하기</p>

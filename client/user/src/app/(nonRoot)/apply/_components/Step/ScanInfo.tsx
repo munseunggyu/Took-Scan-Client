@@ -93,6 +93,19 @@ const ScanInfo = () => {
         onClick={() => {
           setBooks((prev) => [...prev, { ...currentBook, id: uuidv4() }])
           handleReset()
+
+          setTimeout(() => {
+            const bannerElement = document.querySelector(
+              '.apply-banner'
+            ) as HTMLElement | null
+
+            if (bannerElement) {
+              window.scrollTo({
+                top: bannerElement.offsetTop + bannerElement.offsetHeight,
+                behavior: 'smooth',
+              })
+            }
+          }, 100)
         }}
         disabled={
           !currentBook.name || !currentBook.pages || !currentBook.restoreOption

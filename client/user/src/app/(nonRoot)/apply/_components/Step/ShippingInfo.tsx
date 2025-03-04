@@ -37,6 +37,7 @@ const ShippingInfo = React.memo(() => {
   const [isPhoneValid, setIsPhoneValid] = useState(false)
   const [isVerificationValid, setIsVerificationValid] = useState(false)
   const [timeLeft, setTimeLeft] = useState(90)
+  const [isTestEmailSent, setIsTestEmailSent] = useState(false)
 
   const { data } = useQuery({
     queryKey: ['userSummaries'],
@@ -144,6 +145,15 @@ const ShippingInfo = React.memo(() => {
       setIsVerificationValid(false)
     }
   }, [shippingInfo.phone, data])
+
+  useEffect(() => {
+    if (isTestEmailSent) {
+      const timer = setTimeout(() => {
+        setIsTestEmailSent(false)
+      }, 3000)
+      return () => clearTimeout(timer)
+    }
+  }, [isTestEmailSent, shippingInfo.email])
 
   const handleInputChange = (
     key: keyof typeof shippingInfo,
@@ -333,7 +343,7 @@ const ShippingInfo = React.memo(() => {
               }}
               placeholder="인증번호"
               disabled={isVerified}
-              suffix={isVerified ? '인증 완료' : formattedTime}
+              suffix={isVerified ? '' : formattedTime}
             />
 
             <Button
@@ -358,13 +368,17 @@ const ShippingInfo = React.memo(() => {
           <InputField
             type="simple"
             value={shippingInfo.email}
-            onChange={(e) => handleInputChange('email', e.target.value)}
+            onChange={(e) => {
+              handleInputChange('email', e.target.value)
+              setIsTestEmailSent(false)
+            }}
             placeholder="support@tookscan.com"
           />
           <Button
             size="md"
             className="whitespace-nowrap px-6 py-3"
             onClick={async () => {
+              setIsTestEmailSent(true)
               try {
                 await testEmail(shippingInfo.email)
                 showToast(
@@ -380,6 +394,7 @@ const ShippingInfo = React.memo(() => {
                 )
               }
             }}
+            disabled={!shippingInfo.email || isTestEmailSent}
           >
             테스트 메일 발송
           </Button>
