@@ -70,39 +70,39 @@ const PrivacyLayout = ({ children }: LayoutProps) => {
   return (
     <div className="bg-blue-secondary">
       <Banner type={1} />
-      <div className="flex flex-col items-center justify-center">
-        <div className="w-full px-4 py-[6.25rem] md:px-8">
-          <div className="my-[3.5rem] w-full">
-            <div className="text-start">
+      <div className="flex flex-col items-center justify-center py-24">
+        <div className="flex w-full max-w-[65rem] flex-col gap-12 px-4">
+          <div className="w-full">
+            <div className="flex w-full flex-col gap-3 text-start">
               <h1 className="text-blue-primary">이용약관 | 개인정보처리방침</h1>
-              <h1 className="text-title2 mt-[0.8rem] font-semibold text-black">
+              <h1 className="text-title2 font-semibold text-black">
                 약관을 확인해주세요
               </h1>
-            </div>
-            <div
-              ref={scrollRef}
-              className="hide-scrollbar w-full cursor-grab overflow-x-auto active:cursor-grabbing"
-              onMouseDown={handleMouseDown}
-              onMouseMove={handleMouseMove}
-              onMouseUp={handleMouseUp}
-              onMouseLeave={handleMouseUp}
-              onTouchStart={handleTouchStart}
-              onTouchMove={handleTouchMove}
-              onTouchEnd={handleTouchEnd}
-            >
-              <div className="mx-auto my-[1.5rem] flex w-max gap-[0.5rem] whitespace-nowrap">
-                {menuItems.map((item, index) => (
-                  <Tab
-                    key={index}
-                    item={item}
-                    pathname={pathname}
-                    handleButtonClick={handleButtonClick}
-                  />
-                ))}
+              <div
+                ref={scrollRef}
+                className="hide-scrollbar w-full cursor-grab overflow-x-auto active:cursor-grabbing"
+                onMouseDown={handleMouseDown}
+                onMouseMove={handleMouseMove}
+                onMouseUp={handleMouseUp}
+                onMouseLeave={handleMouseUp}
+                onTouchStart={handleTouchStart}
+                onTouchMove={handleTouchMove}
+                onTouchEnd={handleTouchEnd}
+              >
+                <div className="mx-auto flex w-max gap-[0.5rem] whitespace-nowrap">
+                  {menuItems.map((item, index) => (
+                    <Tab
+                      key={index}
+                      item={item}
+                      pathname={pathname}
+                      handleButtonClick={handleButtonClick}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
           </div>
-          <div className="mx-auto w-full max-w-[65rem] rounded-md bg-white p-6 shadow-md md:p-12">
+          <div className="w-full rounded-3xl bg-white p-4 md:p-12">
             {children}
           </div>
         </div>
