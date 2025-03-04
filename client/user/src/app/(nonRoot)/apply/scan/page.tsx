@@ -45,7 +45,12 @@ const ScanAgreePage = () => {
     },
   })
 
-  if (data?.data.order_status !== 'PAYMENT_COMPLETED' && !isLoading) {
+  if (isLoading) return <div></div>
+
+  if (
+    (data?.data.order_status !== 'PAYMENT_COMPLETED' || !data.success) &&
+    !isLoading
+  ) {
     return <Error title="잘못된 접근입니다." />
   }
 

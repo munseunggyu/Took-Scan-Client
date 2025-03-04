@@ -9,7 +9,7 @@ export default function SuccessModal() {
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
-      onClick={() => router.push('/profile/order')}
+      onClick={() => router.replace('/profile/order')}
     >
       <div
         className="w-full max-w-md rounded-lg bg-white p-6"

@@ -77,7 +77,7 @@ export default function SuccessPage() {
           size="md"
           variant="primary"
           onClick={() =>
-            router.push(
+            router.replace(
               `/apply/scan?order=${encodeURIComponent(requestData.order)}&name=${name}&id=${orderId}`
             )
           }
@@ -89,7 +89,7 @@ export default function SuccessPage() {
           className="w-full"
           size="md"
           variant="secondary"
-          onClick={() => router.push(route)}
+          onClick={() => router.replace(route)}
         >
           확인
         </Button>
