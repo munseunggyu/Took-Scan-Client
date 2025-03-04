@@ -1,15 +1,19 @@
 'use client'
 
-import { loadTossPayments } from '@/api'
-import { useQuery } from '@tanstack/react-query'
 import { Button, Icon } from '@tookscan/components'
 import { formatWon } from '@tookscan/utils'
-import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import {
+  useParams,
+  usePathname,
+  useRouter,
+  useSearchParams,
+} from 'next/navigation'
 
 export default function SuccessPage() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const pathname = usePathname()
+  const { name, orderId } = useParams<{ name: string; orderId: string }>()
 
   const route = pathname.startsWith('/profile/order')
     ? '/profile/order'
@@ -23,33 +27,33 @@ export default function SuccessPage() {
     paymentKey: searchParams.get('paymentKey') || '',
   }
 
-  const { data, isLoading, isError } = useQuery({
-    queryKey: ['Toss Payment', requestData.order],
-    queryFn: () => loadTossPayments(requestData),
-  })
-  if (isLoading) return <div>Loading...</div>
-  if (data && data.success === false) {
-    router.push(
-      `${route}/fail?message=${encodeURIComponent(data.error.message)}`
-    )
-    return null
-  } else if (isError && data) {
-    router.push(
-      `${route}/fail?message=${encodeURIComponent(data.error.message)}`
-    )
-    return null
-  } else if (isError) {
-    console.log('req:', requestData)
+  // const { data, isLoading, isError } = useQuery({
+  //   queryKey: ['Toss Payment', requestData.order],
+  //   queryFn: () => loadTossPayments(requestData),
+  // })
+  // if (isLoading) return <div>Loading...</div>
+  // if (data && data.success === false) {
+  //   router.push(
+  //     `${route}/fail?message=${encodeURIComponent(data.error.message)}`
+  //   )
+  //   return null
+  // } else if (isError && data) {
+  //   router.push(
+  //     `${route}/fail?message=${encodeURIComponent(data.error.message)}`
+  //   )
+  //   return null
+  // } else if (isError) {
+  //   console.log('req:', requestData)
 
-    console.log('서버 에러입니다. 관리자에게 문의주세요', data)
-    router.push(
-      `${route}/fail?message=${encodeURIComponent('서버 에러입니다. 관리자에게 문의주세요')}`
-    )
-    return null
-  }
+  //   console.log('서버 에러입니다. 관리자에게 문의주세요', data)
+  //   router.push(
+  //     `${route}/fail?message=${encodeURIComponent('서버 에러입니다. 관리자에게 문의주세요')}`
+  //   )
+  //   return null
+  // }
 
   return (
-    <div className="result wrapper">
+    <div className="result wrapper flex flex-col gap-6">
       <div className="flex flex-col items-center justify-center gap-4">
         <Icon id="check" className="text-success-dark" width={48} height={48} />
         <h2 className="text-2xl font-bold">결제가 완료되었습니다!</h2>
@@ -66,15 +70,30 @@ export default function SuccessPage() {
           </div>
         </div>
       </div>
-      <hr className="border-t-1 my-6" />
-      <Button
-        className="w-full"
-        size="md"
-        variant="primary"
-        onClick={() => router.push(route)}
-      >
-        확인
-      </Button>
+      <hr className="border-t-1" />
+      <div className="flex flex-col gap-3">
+        <Button
+          className="w-full"
+          size="md"
+          variant="primary"
+          onClick={() =>
+            router.push(
+              `/apply/scan?order=${encodeURIComponent(requestData.order)}&name=${name}&id=${orderId}`
+            )
+          }
+        >
+          스캔
+        </Button>
+
+        <Button
+          className="w-full"
+          size="md"
+          variant="secondary"
+          onClick={() => router.push(route)}
+        >
+          확인
+        </Button>
+      </div>
     </div>
   )
 }

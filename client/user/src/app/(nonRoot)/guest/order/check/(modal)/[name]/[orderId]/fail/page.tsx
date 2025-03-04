@@ -11,7 +11,10 @@ export default function SuccessModal() {
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
       onClick={() => router.push('/guest/order/check')}
     >
-      <div className="w-full max-w-md rounded-lg bg-white p-6">
+      <div
+        className="w-full max-w-md rounded-lg bg-white p-6"
+        onClick={(e) => e.stopPropagation()}
+      >
         <FailPage />
       </div>
     </div>

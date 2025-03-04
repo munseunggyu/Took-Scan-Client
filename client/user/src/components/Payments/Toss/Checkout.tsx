@@ -94,7 +94,7 @@ export function CheckoutPage({ lastPath, data }: CheckoutPageProps) {
 
         {/* 결제하기 버튼 */}
         <button
-          className="bg-toss-secondary w-full rounded-2xl py-4 text-white btn1"
+          className="w-full rounded-2xl bg-toss-secondary py-4 text-white btn1"
           disabled={!ready}
           onClick={async () => {
             try {
@@ -104,8 +104,12 @@ export function CheckoutPage({ lastPath, data }: CheckoutPageProps) {
               await widgets?.requestPayment({
                 orderId: data.order_number,
                 orderName: data.document_description,
-                successUrl: window.location.origin + `${lastPath}/success`,
-                failUrl: window.location.origin + `${lastPath}/fail`,
+                successUrl:
+                  window.location.origin +
+                  `${lastPath}/${encodeURIComponent(data.receiver_name)}/${data.id}/success`,
+                failUrl:
+                  window.location.origin +
+                  `${lastPath}/${encodeURIComponent(data.receiver_name)}/${data.id}/fail`,
                 customerEmail: orderData?.data.user_info.email ?? '',
                 customerName: orderData?.data.user_info.name ?? '',
                 customerMobilePhone: String(
