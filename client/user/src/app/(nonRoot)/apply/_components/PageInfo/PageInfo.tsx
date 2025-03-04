@@ -17,12 +17,9 @@ const stepDetails: Record<number, { title: string; description: string }> = {
   },
 }
 
-const PageInfo = () => {
-  const { pageIndex, setPageIndex } = useApplyContext()
-  const handleGoBack = () => {
-    if (pageIndex === 1 || pageIndex === 2)
-      setPageIndex((prev: number) => prev - 1)
-  }
+const PageInfo = ({ handlePrevPage }: { handlePrevPage: () => void }) => {
+  const { pageIndex } = useApplyContext()
+
   return (
     <div className={clsx('mx-auto flex w-full flex-col justify-start gap-6')}>
       <div className={clsx('flex flex-row gap-4')}>
@@ -39,20 +36,20 @@ const PageInfo = () => {
         ))}
       </div>
       <div className="gap-2">
-        <h2 className={clsx('h2 font-semibold text-blue-primary')}>
+        <h2 className={clsx('font-semibold text-blue-primary h2')}>
           STEP {pageIndex + 1}.
         </h2>
-        <h2 className={clsx('title2 font-bold')}>
+        <h2 className={clsx('font-bold title2')}>
           {stepDetails[pageIndex].title || '잘못된 단계입니다.'}
         </h2>
       </div>
-      <p className="body1 text-black-800">
+      <p className="text-black-800 body1">
         {stepDetails[pageIndex].description || '잘못된 단계입니다.'}
       </p>
       {pageIndex !== 0 && (
         <button
-          className={clsx('btn2 flex text-blue-primary')}
-          onClick={handleGoBack}
+          className={clsx('flex text-blue-primary btn2')}
+          onClick={handlePrevPage}
         >
           &lt; 이전으로
         </button>

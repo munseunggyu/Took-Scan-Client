@@ -3,8 +3,7 @@
 import { useMutation } from '@tanstack/react-query'
 import clsx from 'clsx'
 import { useRouter } from 'next/navigation'
-// import type { TouchEvent } from 'react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { postOrder } from '@/api/order'
 import { BookInCart } from '@/app/(nonRoot)/apply/_components'
@@ -18,18 +17,30 @@ import type { OrderRequest, OrderResponse } from '@/types/api/order'
 import { Button } from '@tookscan/components'
 import { useAuth, useModal } from '@tookscan/hooks'
 
-const Purchase = () => {
-  const {
-    books,
-    pageIndex,
-    setPageIndex,
-    terms,
-    ignoreBeforeUnload,
-    shippingInfo,
-  } = useApplyContext()
+interface PurchaseProps {
+  handleNextPage: () => void
+  handlePrevPage: () => void
+}
+
+const Purchase = ({ handleNextPage }: PurchaseProps) => {
+  const { books, pageIndex, terms, ignoreBeforeUnload, shippingInfo } =
+    useApplyContext()
   const { isLogin } = useAuth()
   const router = useRouter()
   const { openModal, closeModal } = useModal()
+
+  const [transitionState, setTransitionState] = useState<
+    'entering' | 'entered' | 'exiting'
+  >('entered')
+
+  useEffect(() => {
+    if (transitionState === 'exiting') return
+
+    setTransitionState('entering')
+    const timeout = setTimeout(() => setTransitionState('entered'), 100)
+
+    return () => clearTimeout(timeout)
+  }, [pageIndex])
 
   // 책 리스트 펼침/접힘 상태 (모바일에서만 사용)
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
@@ -213,13 +224,13 @@ const Purchase = () => {
     <div
       className={clsx(
         'z-40 flex w-full flex-col gap-6 rounded-t-3xl bg-white',
-
-        'p-[1.5rem]',
+        'p-4',
         'lg:static lg:shadow-none',
         // 모바일에서 그림자
         'shadow-[0_-2px_12px_rgba(0,0,0,0.1)]',
         // 터치 스크롤 해제
-        '[touch-action:none]'
+        '[touch-action:none]',
+        'overflow-hidden rounded-b-3xl'
       )}
       // onTouchStart={handleTouchStart}
       // onTouchMove={handleTouchMove}
@@ -235,8 +246,8 @@ const Purchase = () => {
       {/* 상단 영역: 총 금액, 드롭다운 토글 버튼 */}
       <div
         className={clsx(
-          'flex items-center justify-between border-b border-black-800',
-          'px-2 py-2 font-bold'
+          'flex items-center justify-between border-b border-black-200',
+          'px-2 py-4 font-bold'
         )}
       >
         <h2 className="h3">예상 총 금액</h2>
@@ -303,13 +314,13 @@ const Purchase = () => {
 
       {/* 하단 버튼: 사이즈 md로 줄이기 */}
       <Button
-        size="md"
+        size="lg"
         className="mt-2 w-full"
         variant="primary"
         disabled={isButtonDisabled()}
         onClick={() => {
           if (pageIndex === 0 || pageIndex === 1) {
-            setPageIndex((prev: number) => prev + 1)
+            handleNextPage()
           } else if (pageIndex === 2) {
             openModal(
               <div className="flex w-full flex-col">

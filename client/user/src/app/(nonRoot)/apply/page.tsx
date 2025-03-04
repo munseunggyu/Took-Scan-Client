@@ -11,10 +11,44 @@ import {
 } from '@/app/(nonRoot)/apply/_contexts/ApplyContext'
 import { Banner, Icon } from '@tookscan/components'
 import clsx from 'clsx'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 const ApplyContent = () => {
-  const { books, ignoreBeforeUnload } = useApplyContext()
+  const { books, ignoreBeforeUnload, pageIndex, setPageIndex } =
+    useApplyContext()
+
+  const [transitionState, setTransitionState] = useState<
+    'entering' | 'entered' | 'exiting'
+  >('entered')
+
+  const handleNextPage = () => {
+    if (transitionState !== 'entered') return
+
+    setTransitionState('exiting')
+
+    setTimeout(() => {
+      setPageIndex((prev) => prev + 1)
+      setTransitionState('entering')
+    }, 400)
+  }
+
+  const handlePrevPage = () => {
+    if (transitionState !== 'entered') return
+
+    setTransitionState('exiting')
+
+    setTimeout(() => {
+      if (pageIndex === 1 || pageIndex === 2) setPageIndex((prev) => prev - 1)
+      setTransitionState('entering')
+    }, 400)
+  }
+
+  useEffect(() => {
+    if (transitionState !== 'exiting') {
+      setTransitionState('entering')
+      setTimeout(() => setTransitionState('entered'), 100)
+    }
+  }, [pageIndex])
 
   useEffect(() => {
     const handleBeforeUnload = (event: BeforeUnloadEvent) => {
@@ -30,7 +64,7 @@ const ApplyContent = () => {
   }, [books, ignoreBeforeUnload])
 
   return (
-    <div className="flex w-full flex-col items-center">
+    <div className="flex w-full flex-col">
       {/* 상단 배너 */}
       <Banner type={3} />
 
@@ -38,23 +72,34 @@ const ApplyContent = () => {
       <div
         className={clsx(
           'flex w-full max-w-[1440px] flex-col items-center gap-6',
-          'px-4 sm:px-8 md:px-12 lg:px-36',
+          'px-4 sm:px-8 md:px-12 lg:px-[9rem]',
           'py-10 sm:py-16 md:py-20'
         )}
       >
         {/* 단계 안내 (PageInfo) */}
-        <PageInfo />
+        <PageInfo handlePrevPage={handlePrevPage} />
 
         {/* 데스크톱(LG 이상)에서 row 레이아웃 */}
         <div className="flex w-full flex-col items-start gap-12 lg:flex-row">
-          {/* 왼쪽 영역 (StepSheet) */}
-          <StepSheet />
+          <div
+            className={clsx(
+              'w-full transition-all duration-300',
+              transitionState === 'entering' && 'translate-x-0 opacity-100',
+              transitionState === 'exiting' && '-translate-x-10 opacity-0'
+            )}
+          >
+            {/* 왼쪽 영역 (StepSheet) */}
+            <StepSheet />
+          </div>
 
           {/* books가 있을 때만 Purchase 보여주고, 없으면 안내문구 */}
           {books.length > 0 ? (
             // 데스크톱 전용 (lg 이상): Purchase 바로 표시
             <div className="hidden w-full lg:block">
-              <Purchase />
+              <Purchase
+                handleNextPage={handleNextPage}
+                handlePrevPage={handlePrevPage}
+              />
             </div>
           ) : (
             <div className="h-full w-full flex-col items-center justify-center">
@@ -77,7 +122,10 @@ const ApplyContent = () => {
       {/* 모바일/태블릿 (lg 미만)에서는 Purchase를 화면 아래에 고정 */}
       {books.length > 0 && (
         <div className="fixed bottom-0 left-0 right-0 z-30 block lg:hidden">
-          <Purchase />
+          <Purchase
+            handleNextPage={handleNextPage}
+            handlePrevPage={handlePrevPage}
+          />
         </div>
       )}
     </div>

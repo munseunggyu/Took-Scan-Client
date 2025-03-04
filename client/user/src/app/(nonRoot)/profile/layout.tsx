@@ -2,21 +2,25 @@
 
 import type { LayoutProps } from '@/types/common'
 import { Banner } from '@tookscan/components'
+import { useAuth } from '@tookscan/hooks'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 
 import type { MenuItem } from '@tookscan/components'
 import { Tab } from '@tookscan/components'
 
-const profileItems: MenuItem[] = [
-  { label: '주문 내역 조회', link: '/profile/order' },
-  { label: '개인정보 수정', link: '/profile/edit/info' },
-  { label: '비밀번호 변경', link: '/profile/edit/password' },
-]
-
 const ProfileLayout = ({ children }: LayoutProps) => {
   const pathname = usePathname()
   const router = useRouter()
+  const { provider } = useAuth()
+
+  const profileItems: MenuItem[] = [
+    { label: '주문 내역 조회', link: '/profile/order' },
+    { label: '개인정보 수정', link: '/profile/edit/info' },
+    ...(provider === 'DEFAULT'
+      ? [{ label: '비밀번호 변경', link: '/profile/edit/password' }]
+      : []),
+  ]
 
   const handleButtonClick = (link: string) => {
     router.push(link)

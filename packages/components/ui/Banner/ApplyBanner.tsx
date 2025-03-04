@@ -5,7 +5,7 @@ const ApplyBanner = () => {
         <div className="flex flex-col justify-center text-left">
           <p className="h2 font-bold leading-[1.5]">신청하기</p>
           <p className="caption1 mt-2 leading-[1.5] opacity-50">
-            툭은 안전하고 편리한 스캔서비스를 제공합니다. <br />
+            툭스캔은 안전하고 편리한 스캔서비스를 제공합니다. <br />
             지금 스캔 신청하기를 통해 빠르게 견적을 확인해보세요.
           </p>
         </div>

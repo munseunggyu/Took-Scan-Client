@@ -1,5 +1,6 @@
 import { AccountType } from '../'
 import type { Common } from '../api'
+import type { Provider } from '../common'
 
 export type LoginRes = Common<{
   access_token: string
@@ -9,6 +10,7 @@ export type LoginRes = Common<{
 export type UserInfoRes = Common<{
   account_type: AccountType
   name: string
+  provider: Provider
 }>
 
 export type SendAuthCodeRes = Common<{
@@ -18,7 +20,7 @@ export type SendAuthCodeRes = Common<{
 export type VerifyAuthCodeRes = Common<{}>
 
 export type FindSerialIdRes = Common<{
-  provider: 'DEFAULT' | 'KAKAO' | 'GOOGLE'
+  provider: Provider
   serial_id: string
 }>
 

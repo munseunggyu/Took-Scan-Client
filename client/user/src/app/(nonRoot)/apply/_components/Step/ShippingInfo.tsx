@@ -184,11 +184,7 @@ const ShippingInfo = React.memo(() => {
         <h2 className="text-2xl text-blue-primary">{books.length}권</h2>
       </div>
       <hr className="border-[1px]" />
-      <div
-        className={
-          !isLogin ? 'pointer-events-none cursor-not-allowed text-gray-400' : ''
-        }
-      >
+      {isLogin && (
         <ConsentLabel
           content="회원정보와 동일"
           consentStatus={isSameAsDefault}
@@ -243,7 +239,7 @@ const ShippingInfo = React.memo(() => {
             }
           }}
         />
-      </div>
+      )}
       <Section>
         <TitleLabel size="lg" type="required" title="받는 이" />
         <InputField

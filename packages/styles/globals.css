@@ -42,3 +42,25 @@ body {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
+
+/* 페이지 전환 애니메이션 */
+.transition-page {
+  transition:
+    transform 0.4s ease-in-out,
+    opacity 0.4s ease-in-out;
+}
+
+.entering {
+  opacity: 0;
+  transform: translateX(100%);
+}
+
+.entered {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.exiting {
+  opacity: 0;
+  transform: translateX(-100%);
+}

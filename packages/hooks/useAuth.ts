@@ -8,6 +8,7 @@ export interface AuthState {
   accountType: AccountType
   isLoading: boolean
   error: unknown
+  provider: 'KAKAO' | 'GOOGLE' | 'DEFAULT'
 }
 
 export const useAuth = () => {
@@ -35,5 +36,6 @@ export const useAuth = () => {
     refetchAuth,
     isLoading,
     error,
+    provider: data?.data.provider || 'DEFAULT',
   }
 }

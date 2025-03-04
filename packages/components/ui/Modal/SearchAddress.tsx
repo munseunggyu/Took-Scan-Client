@@ -1,7 +1,6 @@
 'use client'
 
 import { useInfiniteQuery } from '@tanstack/react-query'
-import clsx from 'clsx'
 import { debounce } from 'lodash'
 import { ChangeEvent, useEffect, useRef, useState } from 'react'
 import { Icon } from '../'
@@ -19,25 +18,34 @@ export const SearchAddress = ({ onChange, closeModal }: SearchAddressProps) => {
   const [keyword, setKeyword] = useState<string>('')
   const [center, setCenter] = useState({ lat: 0, lng: 0 })
 
-  // 검색어 입력 시 자동으로 주소 검색
   const { data, hasNextPage, fetchNextPage } = useInfiniteQuery({
     queryKey: ['search address', keyword, center.lat, center.lng],
     queryFn: ({ pageParam = 1 }) =>
       searchAddress(keyword, center.lat, center.lng, pageParam, 10),
     enabled: !!keyword,
-    getNextPageParam: (lastPage, allPages) => {
-      if (!lastPage || lastPage.keywordResults.length === 0) {
-        return undefined
-      }
-      return allPages.length + 1
-    },
+    getNextPageParam: (lastPage, allPages) => allPages.length + 1,
     initialPageParam: 1,
   })
 
-  // 페이지 로드 시 현재 위치 가져오기
+  const uniqueResults = (() => {
+    const allResults =
+      data?.pages?.flatMap((page) => [
+        ...(page.keywordResults || []),
+        ...(page.addressResults || []),
+      ]) || []
+
+    const map = new Map<string, (typeof allResults)[0]>()
+    allResults.forEach((item) => {
+      const key = item.road_address_name || item.address_name
+      if (!map.has(key)) {
+        map.set(key, item)
+      }
+    })
+    return Array.from(map.values())
+  })()
+
   useEffect(() => {
     if (inputRef.current) inputRef.current.focus()
-
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
@@ -51,7 +59,6 @@ export const SearchAddress = ({ onChange, closeModal }: SearchAddressProps) => {
     }
   }, [])
 
-  // 무한 스크롤 처리
   useEffect(() => {
     if (!loadMoreRef.current) return
 
@@ -63,19 +70,16 @@ export const SearchAddress = ({ onChange, closeModal }: SearchAddressProps) => {
       },
       { root: null, rootMargin: '0px', threshold: 0.1 }
     )
-
     observer.observe(loadMoreRef.current)
-
     return () => {
       if (loadMoreRef.current) observer.unobserve(loadMoreRef.current)
     }
   }, [fetchNextPage, hasNextPage])
 
-  // 검색어 입력 디바운스 처리
-  const debouncedSetKeyword = debounce(
-    (value: string) => setKeyword(value),
-    500
-  )
+  const debouncedSetKeyword = debounce((value: string) => {
+    console.log(`🔍 입력한 검색어: ${value}`)
+    setKeyword(value)
+  }, 500)
 
   return (
     <div className="z-50 flex h-96 w-full flex-col">
@@ -95,55 +99,62 @@ export const SearchAddress = ({ onChange, closeModal }: SearchAddressProps) => {
         />
       </div>
 
-      <div
-        className={clsx(
-          'bg-blue-secondary text-blue-primary border-blue-secondary mt-2 flex w-full flex-row items-center justify-start rounded-t-lg border-2 px-4 py-1 font-semibold'
-        )}
-      >
+      <div className="bg-blue-secondary text-blue-primary border-blue-secondary mt-2 flex w-full flex-row items-center justify-start rounded-t-lg border-2 px-4 py-1 font-semibold">
         검색 결과
       </div>
 
       <div className="hide-scrollbar border-blue-secondary relative flex h-full w-full flex-col overflow-y-scroll rounded-b-lg border-2">
-        {data?.pages && data.pages.length > 0 ? (
-          data.pages.map((page, pageIndex) => (
-            <div key={pageIndex}>
-              {page.keywordResults.map((doc, docIndex) => (
-                <button
-                  key={docIndex}
-                  className="hover:bg-blue-secondary w-full border-b border-gray-200 p-3 text-left"
-                  onClick={() => {
-                    const addressValue =
-                      doc.road_address_name || doc.address_name
-                    onChange({
-                      target: { name: 'address', value: addressValue },
-                    } as ChangeEvent<HTMLInputElement>)
-                    closeModal()
-                  }}
-                >
-                  <div className="flex w-full cursor-pointer flex-row items-center justify-start p-1 py-4">
-                    <Icon
-                      id="place"
-                      width={24}
-                      height={24}
-                      className="text-blue-primary mx-2"
-                    />
-                    <div className="flex w-full flex-col items-start justify-center">
-                      <p className="font-semibold text-black">
-                        {doc.place_name}
-                      </p>
-                      <p className="text-sm text-zinc-500">
-                        {doc.road_address_name || doc.address_name}
-                      </p>
-                    </div>
-                  </div>
-                </button>
-              ))}
-            </div>
+        {uniqueResults.length > 0 ? (
+          uniqueResults.map((doc, docIndex) => (
+            <button
+              key={docIndex}
+              className="hover:bg-blue-secondary w-full border-b border-gray-200 p-3 text-left"
+              onClick={() => {
+                const addressValue =
+                  (doc as any).road_address_name || (doc as any).address_name
+                onChange({
+                  target: { name: 'address', value: addressValue },
+                } as ChangeEvent<HTMLInputElement>)
+                closeModal()
+              }}
+            >
+              <div className="flex w-full cursor-pointer flex-row items-center justify-start p-1 py-4">
+                <Icon
+                  id="place"
+                  width={24}
+                  height={24}
+                  className="text-blue-primary mx-2"
+                />
+                <div className="flex w-full flex-col items-start justify-center">
+                  <p className="font-semibold text-black">
+                    {(doc as any).place_name || (doc as any).address_name}
+                  </p>
+                  <p className="text-sm text-zinc-500">
+                    {(doc as any).road_address_name ||
+                      (doc as any).address_name}
+                  </p>
+                </div>
+              </div>
+            </button>
           ))
         ) : (
-          <p className="py-4 text-center text-gray-500">
-            검색 결과가 없습니다.
-          </p>
+          <div className="flex flex-col items-center justify-center py-4">
+            <p className="text-gray-500">검색 결과가 없습니다.</p>
+            {keyword && (
+              <button
+                onClick={() => {
+                  onChange({
+                    target: { name: 'address', value: keyword },
+                  } as ChangeEvent<HTMLInputElement>)
+                  closeModal()
+                }}
+                className="mt-4 flex items-center gap-2 rounded-md bg-blue-500 px-4 py-2 text-white"
+              >
+                <Icon id="edit" width={20} height={20} />"{keyword}" 직접
+                입력하기
+              </button>
+            )}
+          </div>
         )}
         <div ref={loadMoreRef} className="text-center" />
       </div>

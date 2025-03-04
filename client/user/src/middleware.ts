@@ -9,6 +9,15 @@ export async function middleware(req: NextRequest) {
   const refreshToken = req.cookies.get('refresh_token')?.value
   const protectedRoutes = ['/profile']
 
+  // 로그인 시 /auth/login, /join/success 페이지로 접근 금지
+  if (
+    accessToken &&
+    (req.nextUrl.pathname.startsWith('/auth') ||
+      req.nextUrl.pathname.startsWith('/join/success'))
+  ) {
+    return NextResponse.redirect(new URL('/', req.url))
+  }
+
   if (
     protectedRoutes.some((route) => req.nextUrl.pathname.startsWith(route)) &&
     !accessToken
@@ -75,5 +84,5 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/profile/:path*'],
+  matcher: ['/profile/:path*', '/auth/:path*', '/join/success'],
 }
