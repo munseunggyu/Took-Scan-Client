@@ -36,8 +36,10 @@ export const SearchAddress = ({ onChange, closeModal }: SearchAddressProps) => {
 
     const map = new Map<string, (typeof allResults)[0]>()
     allResults.forEach((item) => {
-      const key = item.road_address_name || item.address_name
-      if (!map.has(key)) {
+      const key = (
+        'road_address_name' in item ? item.road_address_name : item.address_name
+      ) as string
+      if (key && !map.has(key)) {
         map.set(key, item)
       }
     })

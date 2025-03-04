@@ -1,5 +1,5 @@
 import { AutoRedirect } from '@tookscan/components'
 
-export const Auth = () => {
+export default function AuthPage() {
   return <AutoRedirect to="/auth/login" />
 }
