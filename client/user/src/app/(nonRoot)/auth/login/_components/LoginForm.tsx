@@ -45,7 +45,7 @@ export const LoginForm = () => {
           deleteCookie('serial_id')
         }
         refetchAuth()
-        router.push(`${lastPath} || '/apply'`)
+        router.push(`${lastPath || '/apply'}`)
       }
     },
     onError: (err) => {
