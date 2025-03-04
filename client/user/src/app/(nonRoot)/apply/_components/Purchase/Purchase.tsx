@@ -267,7 +267,8 @@ const Purchase = ({ handleNextPage }: PurchaseProps) => {
     <div
       className={clsx(
         'z-40 flex w-full flex-col gap-6 rounded-t-3xl bg-white',
-        'p-4',
+
+        'p-8',
         'lg:static lg:shadow-none',
         // 모바일에서 그림자
         'shadow-[0_-2px_12px_rgba(0,0,0,0.1)]',
@@ -290,7 +291,7 @@ const Purchase = ({ handleNextPage }: PurchaseProps) => {
       <div
         className={clsx(
           'flex items-center justify-between border-b border-black-200',
-          'px-2 py-4 font-bold'
+          'pb-6 font-bold'
         )}
       >
         <h2 className="h3">예상 총 금액</h2>
@@ -329,7 +330,7 @@ const Purchase = ({ handleNextPage }: PurchaseProps) => {
         className={clsx(
           'w-full rounded-xl bg-blue-secondary',
           // 패딩 줄임
-          'p-4',
+          'p-8',
           'lg:block',
           isDropdownOpen ? 'block' : 'hidden'
         )}
