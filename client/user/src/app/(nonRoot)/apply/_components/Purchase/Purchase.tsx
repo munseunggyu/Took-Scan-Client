@@ -3,7 +3,7 @@
 import { useMutation } from '@tanstack/react-query'
 import clsx from 'clsx'
 import { useRouter } from 'next/navigation'
-import type { TouchEvent } from 'react'
+// import type { TouchEvent } from 'react'
 import { useState } from 'react'
 
 import { postOrder } from '@/api/order'
@@ -35,8 +35,8 @@ const Purchase = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
 
   // Bottom Sheet 드래그 상태 (모바일)
-  const [touchStartY, setTouchStartY] = useState<number | null>(null)
-  const [translateY, setTranslateY] = useState(0)
+  // const [touchStartY, setTouchStartY] = useState<number | null>(null)
+  // const [translateY, setTranslateY] = useState(0)
 
   // react-query 뮤테이션
   const orderMutation = useMutation<OrderResponse, unknown, OrderRequest>({
@@ -179,55 +179,55 @@ const Purchase = () => {
   // =======================
   // 터치 드래그 이벤트
   // =======================
-  const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
-    setTouchStartY(e.touches[0].clientY)
-  }
+  // const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+  //   setTouchStartY(e.touches[0].clientY)
+  // }
 
-  const handleTouchMove = (e: TouchEvent<HTMLDivElement>) => {
-    if (!touchStartY) return
+  // const handleTouchMove = (e: TouchEvent<HTMLDivElement>) => {
+  //   if (!touchStartY) return
 
-    const currentY = e.touches[0].clientY
-    const deltaY = currentY - touchStartY
+  //   const currentY = e.touches[0].clientY
+  //   const deltaY = currentY - touchStartY
 
-    if (deltaY < 0) {
-      // 위로 드래그하면 책 리스트 펼치기
-      setIsDropdownOpen(true)
-      setTranslateY(0)
-    } else {
-      // 아래로 드래그 시 translateY 증가
-      setTranslateY(Math.min(deltaY, 300))
-    }
-  }
+  //   if (deltaY < 0) {
+  //     // 위로 드래그하면 책 리스트 펼치기
+  //     setIsDropdownOpen(true)
+  //     setTranslateY(0)
+  //   } else {
+  //     // 아래로 드래그 시 translateY 증가
+  //     setTranslateY(Math.min(deltaY, 300))
+  //   }
+  // }
 
-  const handleTouchEnd = () => {
-    if (translateY > 150) {
-      // 150px 이상 내리면 책 리스트 닫히고 Bottom Sheet 닫힘
-      setIsDropdownOpen(false)
-    }
-    setTranslateY(0)
+  // const handleTouchEnd = () => {
+  //   if (translateY > 150) {
+  //     // 150px 이상 내리면 책 리스트 닫히고 Bottom Sheet 닫힘
+  //     setIsDropdownOpen(false)
+  //   }
+  //   setTranslateY(0)
 
-    setTouchStartY(null)
-  }
+  //   setTouchStartY(null)
+  // }
 
   return (
     <div
       className={clsx(
         'z-40 flex w-full flex-col gap-6 rounded-t-3xl bg-white',
 
-        'px-4 py-2',
+        'p-[1.5rem]',
         'lg:static lg:shadow-none',
         // 모바일에서 그림자
         'shadow-[0_-2px_12px_rgba(0,0,0,0.1)]',
         // 터치 스크롤 해제
         '[touch-action:none]'
       )}
-      onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
-      onTouchEnd={handleTouchEnd}
-      style={{
-        transform: `translateY(${translateY}px)`,
-        transition: touchStartY ? 'none' : 'transform 0.2s ease-out',
-      }}
+      // onTouchStart={handleTouchStart}
+      // onTouchMove={handleTouchMove}
+      // onTouchEnd={handleTouchEnd}
+      // style={{
+      //   transform: `translateY(${translateY}px)`,
+      //   transition: touchStartY ? 'none' : 'transform 0.2s ease-out',
+      // }}
     >
       {/* 드래그 바 (시각적) - 상단에 작은 막대 표시 */}
       <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-gray-300 lg:hidden" />
