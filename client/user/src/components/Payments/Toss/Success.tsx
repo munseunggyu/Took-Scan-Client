@@ -36,12 +36,12 @@ export default function SuccessPage() {
   if (isLoading) return <div>Loading...</div>
   if (data && data.success === false) {
     router.push(
-      `${route}/fail?message=${encodeURIComponent(data.error.message)}`
+      `${route}/${name}/${orderId}fail?message=${encodeURIComponent(data.error.message)}`
     )
     return null
   } else if (isError && data) {
     router.push(
-      `${route}/fail?message=${encodeURIComponent(data.error.message)}`
+      `${route}/${name}/${orderId}/fail?message=${encodeURIComponent(data.error.message)}`
     )
     return null
   } else if (isError) {
@@ -49,7 +49,7 @@ export default function SuccessPage() {
 
     console.log('서버 에러입니다. 관리자에게 문의주세요', data)
     router.push(
-      `${route}/fail?message=${encodeURIComponent('서버 에러입니다. 관리자에게 문의주세요')}`
+      `${route}/${name}/${orderId}/fail?message=${encodeURIComponent('서버 에러입니다. 관리자에게 문의주세요')}`
     )
     return null
   }
@@ -84,7 +84,8 @@ export default function SuccessPage() {
             )
           }
         >
-          스캔
+          <Icon id="barcode-read" className="mr-2" width={16} height={16} />
+          스캔 하기
         </Button>
 
         <Button

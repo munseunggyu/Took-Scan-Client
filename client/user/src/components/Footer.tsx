@@ -64,6 +64,12 @@ export const Footer = () => {
           </Link>
         </p>
 
+        <p className="text-[10px] text-black/55 lg:text-[14px]">
+          <Link href="/" className="hover:text-blue-500 hover:underline">
+            상호명 | 툭스캔
+          </Link>
+        </p>
+
         {/* 공백 */}
         <div className="h-[12px]" />
 

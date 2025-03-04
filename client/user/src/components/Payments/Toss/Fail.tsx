@@ -11,7 +11,7 @@ export default function FailPage() {
     ? '/profile/order'
     : pathname.startsWith('/guest/order/list')
       ? '/guest/order/check'
-      : '/'
+      : ''
 
   return (
     <div className="result wrapper">
@@ -28,7 +28,7 @@ export default function FailPage() {
         className="w-full"
         size="md"
         variant="primary"
-        onClick={() => router.push(`${route}}`)}
+        onClick={() => router.push(route)}
       >
         돌아가기
       </Button>

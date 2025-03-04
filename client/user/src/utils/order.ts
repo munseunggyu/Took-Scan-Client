@@ -35,7 +35,7 @@ export const steps = [
   {
     label: '결제 완료',
     value: 'PAYMENT_COMPLETED',
-    cta: '스캔',
+    cta: '스캔 하기',
     ctaIcon: 'barcode-read',
   },
   {
