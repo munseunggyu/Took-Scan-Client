@@ -44,25 +44,26 @@ const HowItWorks = () => {
   return (
     <section
       id="section3"
-      className="bg-white px-[1rem] py-[6.25rem] text-black md:px-[9rem]"
+      className="flex w-full items-center justify-center bg-white px-[1rem] py-[4rem] text-black lg:py-[6.25rem]"
     >
-      <div className="mx-auto max-w-screen-xl">
+      <div className="w-full max-w-[72rem] items-center justify-center px-4">
         <div className="mb-8">
           <span className="text-[1.25rem] font-semibold text-blue-500">
             서비스 소개
           </span>
           <h2 className="mt-2 title1">
             불필요한 시간은 줄이고 <br />
-            안전하게 이용할 수 있는 스캔서비스, 이렇게 사용하세요!
+            안전하게 이용 가능한 툭스캔,
+            <br /> 이렇게 사용하세요!
           </h2>
         </div>
 
-        <div className="block py-10 md:hidden">
+        <div className="block py-10 lg:hidden">
           <div className="flex flex-col gap-6">
             {effect.map((feature, index) => (
               <div
                 key={index}
-                className="relative flex max-h-[35rem] w-full max-w-[35rem] flex-shrink-0 overflow-hidden rounded-2xl bg-[#F2F7FF] px-6 pt-6 shadow-md"
+                className="relative flex max-h-[35rem] w-full max-w-[33rem] flex-shrink-0 overflow-hidden rounded-2xl bg-[#F2F7FF] px-[1.5rem] pt-[1.5rem] text-start shadow-md"
               >
                 <div className="flex flex-col">
                   <h3 className="whitespace-pre-line font-semibold text-black h1">
@@ -71,7 +72,7 @@ const HowItWorks = () => {
                   <p className="mb-4 whitespace-pre-line text-black body2">
                     {feature.desc}
                   </p>
-                  <div className="relative flex h-[20rem] w-full max-w-[rem] items-end justify-center md:h-[25rem] md:w-[25rem]">
+                  <div className="items-ce relative flex h-[20rem] w-full max-w-[20rem] justify-center lg:h-[25rem] lg:w-[25rem]">
                     <Image
                       src={feature.img as string}
                       alt={feature.title}
@@ -85,25 +86,25 @@ const HowItWorks = () => {
           </div>
         </div>
 
-        <div className="hidden overflow-hidden py-10 md:block">
+        <div className="hidden overflow-hidden py-10 lg:block">
           <div
             ref={sliderRef}
-            className="hide-scrollbar flex w-full flex-col gap-6 md:flex-row md:overflow-x-scroll"
+            className="hide-scrollbar flex w-full flex-col gap-6 lg:flex-row lg:overflow-x-scroll"
             style={{ scrollBehavior: 'smooth', whiteSpace: 'nowrap' }}
           >
             {[...effect, ...effect].map((feature, index) => (
               <div
                 key={index}
-                className="relative flex max-h-[35rem] w-full max-w-[35rem] flex-shrink-0 overflow-hidden rounded-2xl bg-[#F2F7FF] px-6 pt-6 shadow-md"
+                className="relative flex max-h-[35rem] w-full max-w-[35rem] flex-shrink-0 overflow-hidden rounded-2xl bg-[#F2F7FF] px-6 pt-8 shadow-md"
               >
-                <div className="flex w-full flex-col items-center justify-end">
+                <div className="flex w-full flex-col items-center">
                   <h3 className="w-full whitespace-pre-line text-start font-semibold text-black h1">
                     {feature.title}
                   </h3>
                   <p className="mb-4 w-full whitespace-pre-line text-start text-black body2">
                     {feature.desc}
                   </p>
-                  <div className="relative flex h-full max-h-[18rem] w-full max-w-[18rem] items-end justify-center md:h-[28rem] md:w-[25rem]">
+                  <div className="relative mt-[1rem] flex h-full max-h-[18rem] w-full max-w-[18rem] items-end justify-end lg:h-[30rem] lg:w-[25rem]">
                     <Image
                       src={feature.img as string}
                       alt={feature.title}
