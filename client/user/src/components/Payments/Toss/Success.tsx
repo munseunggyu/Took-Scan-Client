@@ -1,5 +1,7 @@
 'use client'
 
+import { loadTossPayments } from '@/api'
+import { useQuery } from '@tanstack/react-query'
 import { Button, Icon } from '@tookscan/components'
 import { formatWon } from '@tookscan/utils'
 import {
@@ -27,30 +29,30 @@ export default function SuccessPage() {
     paymentKey: searchParams.get('paymentKey') || '',
   }
 
-  // const { data, isLoading, isError } = useQuery({
-  //   queryKey: ['Toss Payment', requestData.order],
-  //   queryFn: () => loadTossPayments(requestData),
-  // })
-  // if (isLoading) return <div>Loading...</div>
-  // if (data && data.success === false) {
-  //   router.push(
-  //     `${route}/fail?message=${encodeURIComponent(data.error.message)}`
-  //   )
-  //   return null
-  // } else if (isError && data) {
-  //   router.push(
-  //     `${route}/fail?message=${encodeURIComponent(data.error.message)}`
-  //   )
-  //   return null
-  // } else if (isError) {
-  //   console.log('req:', requestData)
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ['Toss Payment', requestData.order],
+    queryFn: () => loadTossPayments(requestData),
+  })
+  if (isLoading) return <div>Loading...</div>
+  if (data && data.success === false) {
+    router.push(
+      `${route}/fail?message=${encodeURIComponent(data.error.message)}`
+    )
+    return null
+  } else if (isError && data) {
+    router.push(
+      `${route}/fail?message=${encodeURIComponent(data.error.message)}`
+    )
+    return null
+  } else if (isError) {
+    console.log('req:', requestData)
 
-  //   console.log('서버 에러입니다. 관리자에게 문의주세요', data)
-  //   router.push(
-  //     `${route}/fail?message=${encodeURIComponent('서버 에러입니다. 관리자에게 문의주세요')}`
-  //   )
-  //   return null
-  // }
+    console.log('서버 에러입니다. 관리자에게 문의주세요', data)
+    router.push(
+      `${route}/fail?message=${encodeURIComponent('서버 에러입니다. 관리자에게 문의주세요')}`
+    )
+    return null
+  }
 
   return (
     <div className="result wrapper flex flex-col gap-6">
