@@ -10,7 +10,7 @@ const Apply = () => {
   return (
     <section
       id="section8"
-      className="relative w-full bg-[#111827] py-16 text-white"
+      className="relative h-[25rem] w-full items-center justify-center bg-[#111827] py-16 text-white"
     >
       <Image
         src={EngBg}
@@ -18,7 +18,7 @@ const Apply = () => {
         className="absolute top-0 z-0 h-full w-full"
       />
 
-      <div className="relative mx-auto flex max-w-screen-xl flex-col items-center justify-center px-4">
+      <div className="relative mx-auto flex h-full max-w-screen-xl flex-col items-center justify-center px-4">
         <h2 className="mb-3 text-base font-semibold text-gray-300">
           한방에 툭스캔!
         </h2>

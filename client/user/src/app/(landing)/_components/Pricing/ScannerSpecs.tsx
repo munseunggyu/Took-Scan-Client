@@ -7,7 +7,7 @@ const ScannerSpecs = () => {
   return (
     <section
       id="section3"
-      className="w-full bg-white px-[1rem] py-[5rem] text-black md:px-[9rem]"
+      className="w-full bg-white px-[1rem] py-[4rem] text-black md:px-[9rem] md:py-[6.25rem]"
     >
       <div className="w-full items-center justify-center">
         {/* 상단 소개 영역 */}

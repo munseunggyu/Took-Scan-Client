@@ -5,9 +5,9 @@ const Anywhere = () => {
   return (
     <section
       id="section7"
-      className="min-h-[40rem] w-full bg-white px-[1rem] pt-[9rem] lg:px-[9rem]"
+      className="flex min-h-[50rem] w-full items-center justify-center bg-white px-[1rem] pt-[9rem] lg:px-[9rem]"
     >
-      <div className="flex w-full flex-col items-start justify-start lg:flex-row lg:gap-12">
+      <div className="flex w-full max-w-[72rem] flex-col items-start justify-start lg:flex-row lg:gap-12">
         {/* 왼쪽 텍스트 영역 */}
         <div className="flex flex-col">
           <div className="mb-8 flex w-full flex-col justify-start">

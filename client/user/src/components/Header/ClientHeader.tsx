@@ -6,13 +6,10 @@ import { Icon } from '@tookscan/components'
 import { useAuth, useToast } from '@tookscan/hooks'
 import clsx from 'clsx'
 import Link from 'next/link'
-import { usePathname, useRouter } from 'next/navigation'
+import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
 export const ClientHeader = () => {
-  const pathname = usePathname()
-  // 특정 페이지들일 때만 반투명 적용
-  const isLanding = ['/'].includes(pathname)
   const isMobile = false
   const textSize = isMobile ? 'text-[12px]' : 'text-[14px]'
   const heightSize = isMobile ? 'h-4' : 'h-[5rem]'
@@ -50,7 +47,7 @@ export const ClientHeader = () => {
       <div
         className={clsx(
           'flex w-full items-center',
-          isLanding ? 'bg-blue-muted' : 'bg-white',
+
           heightSize
         )}
       />
@@ -58,17 +55,17 @@ export const ClientHeader = () => {
       {/* 실제 헤더 박스 */}
       <div
         className={clsx(
-          'fixed top-0 z-50 flex w-full items-center',
+          'fixed left-0 top-0 z-50 w-full bg-white shadow-md will-change-transform',
           heightSize
         )}
       >
         <div
           className={clsx(
-            'fixed w-full px-[0.8rem] md:px-[1.5rem]',
+            'fixed w-full px-[0.8rem] lg:px-[1.5rem]',
             // 상대 위치로 설정해줘야 자식 absolute가 가운데 배치 가능
-            'relative flex items-center justify-between',
+            'relative flex w-full items-center justify-between',
             heightSize,
-            isLanding ? 'bg-white/10 backdrop-blur-sm' : 'bg-white text-black'
+            'bg-white text-black'
           )}
         >
           {/* ------------------------
@@ -87,7 +84,7 @@ export const ClientHeader = () => {
               2) 중앙(absolute): 네비게이션
               md 이상일 때만 표시
           ------------------------ */}
-          <nav className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 gap-[1.5rem] text-[0.875rem] md:flex">
+          <nav className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 gap-[1.5rem] text-[0.875rem] btn1 lg:flex">
             <Link href="/price" className="text-black hover:underline">
               가격안내
             </Link>
@@ -102,7 +99,7 @@ export const ClientHeader = () => {
           {/* ------------------------
               3) 오른쪽: 로그인 / 로그아웃
           ------------------------ */}
-          <div className={clsx('flex gap-4', textSize)}>
+          <div className={clsx('flex w-fit items-center gap-4', textSize)}>
             {!isLogin ? (
               <>
                 <Link
@@ -111,20 +108,20 @@ export const ClientHeader = () => {
                 >
                   로그인
                 </Link>
-                <span className="hidden text-black md:flex">|</span>
+                <span className="hidden text-black lg:flex">|</span>
                 <Link
                   href="/guest/order/check"
-                  className="hidden text-black hover:underline md:flex"
+                  className="hidden text-black hover:underline lg:flex"
                 >
                   비회원 주문조회
                 </Link>
                 <Link
                   href="/auth/join"
-                  className="hidden text-black hover:underline md:flex"
+                  className="hidden text-black hover:underline lg:flex"
                 >
                   회원가입
                 </Link>
-                <button className="md:hidden" onClick={() => setMenuOpen(true)}>
+                <button className="lg:hidden" onClick={() => setMenuOpen(true)}>
                   <Icon
                     id="menu"
                     width={28}
@@ -134,27 +131,38 @@ export const ClientHeader = () => {
                 </button>
               </>
             ) : (
-              <>
+              <div className="flex flex-row items-center gap-2">
                 <span className="text-blue-primary">{username}</span>
-                <span className="text-black">|</span>
-                <Link href="/profile" className="text-black hover:underline">
+                <span className="hidden text-black lg:flex">|</span>
+                <Link
+                  href="/profile"
+                  className="hidden text-black hover:underline lg:flex"
+                >
                   마이페이지
                 </Link>
                 <button
-                  className="text-black hover:underline"
+                  className="hidden text-black hover:underline lg:flex"
                   onClick={() => logoutMutate()}
                 >
                   로그아웃
                 </button>
-              </>
+                <button className="lg:hidden" onClick={() => setMenuOpen(true)}>
+                  <Icon
+                    id="menu"
+                    width={28}
+                    height={28}
+                    className="text-black"
+                  />
+                </button>
+              </div>
             )}
           </div>
 
           {menuOpen && (
-            <div className="z-99999 fixed inset-0">
+            <div className="z-99999 inset-0 w-full">
               {/* 배경 (클릭 시 메뉴 닫힘) */}
               <div
-                className="h-screen w-full bg-black/80 backdrop-blur-sm"
+                className="h-screen w-full bg-white"
                 onClick={() => setMenuOpen(false)}
               >
                 {/* 닫기 버튼 */}
@@ -166,47 +174,106 @@ export const ClientHeader = () => {
                     id="close"
                     width={30}
                     height={30}
-                    className="text-white"
+                    className="text-black"
                   />
                 </button>
 
                 {/* 메뉴 리스트 */}
-                <div className="flex flex-col items-center gap-6 text-white">
-                  <Link
-                    href="/auth/login"
-                    className="w-full py-4 text-center hover:underline"
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    로그인
-                  </Link>
-                  <div className="w-4/5 border-t border-white/30"></div>
+                {!isLogin ? (
+                  <div className="flex flex-col items-center gap-6 text-black">
+                    <Link
+                      href="/auth/login"
+                      className="w-full py-4 text-center hover:underline"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      로그인
+                    </Link>
+                    <div className="w-4/5 border-t border-gray-400"></div>
+                    <Link
+                      href="/guest/order/check"
+                      className="w-full py-4 text-center hover:underline"
+                    >
+                      비회원 주문조회
+                    </Link>
+                    <div className="w-4/5 border-t border-gray-400"></div>
+                    <Link
+                      href="/auth/join"
+                      className="w-full py-4 text-center hover:underline"
+                    >
+                      회원가입
+                    </Link>
+                    <div className="w-4/5 border-t border-gray-400"></div>
 
-                  <Link
-                    href="/price"
-                    className="w-full py-4 text-center hover:underline"
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    가격안내
-                  </Link>
-                  <div className="w-4/5 border-t border-white/30"></div>
+                    <Link
+                      href="/price"
+                      className="w-full py-4 text-center hover:underline"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      가격안내
+                    </Link>
+                    <div className="w-4/5 border-t border-gray-400"></div>
 
-                  <Link
-                    href="/apply"
-                    className="w-full py-4 text-center hover:underline"
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    스캔하기
-                  </Link>
-                  <div className="w-4/5 border-t border-white/30"></div>
+                    <Link
+                      href="/apply"
+                      className="w-full py-4 text-center hover:underline"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      스캔하기
+                    </Link>
+                    <div className="w-4/5 border-t border-gray-400"></div>
 
-                  <Link
-                    href="/profile/order"
-                    className="w-full py-4 text-center hover:underline"
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    주문조회
-                  </Link>
-                </div>
+                    <Link
+                      href="/profile/order"
+                      className="w-full py-4 text-center hover:underline"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      주문조회
+                    </Link>
+                  </div>
+                ) : (
+                  <div className="flex flex-col items-center gap-6 text-black">
+                    <Link
+                      href="/profile"
+                      className="w-full py-4 text-center hover:underline"
+                    >
+                      마이페이지
+                    </Link>
+                    <div className="w-4/5 border-t border-gray-400"></div>
+                    <button
+                      className="w-full py-4 text-center hover:underline"
+                      onClick={() => logoutMutate()}
+                    >
+                      로그아웃
+                    </button>
+                    <div className="w-4/5 border-t border-gray-400"></div>
+
+                    <Link
+                      href="/price"
+                      className="w-full py-4 text-center hover:underline"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      가격안내
+                    </Link>
+                    <div className="w-4/5 border-t border-gray-400"></div>
+
+                    <Link
+                      href="/apply"
+                      className="w-full py-4 text-center hover:underline"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      스캔하기
+                    </Link>
+                    <div className="w-4/5 border-t border-gray-400"></div>
+
+                    <Link
+                      href="/profile/order"
+                      className="w-full py-4 text-center hover:underline"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      주문조회
+                    </Link>
+                  </div>
+                )}
               </div>
             </div>
           )}

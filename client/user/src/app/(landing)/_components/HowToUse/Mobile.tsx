@@ -5,11 +5,11 @@ const Mobile = () => {
   return (
     <section
       id="section2"
-      className="flex w-full items-center justify-center bg-[#262932] px-[1rem] py-[5rem] md:px-[9rem] md:py-[6.25rem]"
+      className="flex w-full items-center justify-center bg-[#262932] px-[1rem] py-[4rem] lg:py-[6.25rem]"
     >
-      <div className="mx-auto flex max-w-screen-xl flex-col gap-8 md:flex-row md:items-center">
+      <div className="flex w-full max-w-[72rem] flex-col gap-8 lg:flex-row lg:items-center">
         {/* 왼쪽: 모바일 화면 mockup */}
-        <div className="flex justify-center md:w-1/2">
+        <div className="flex justify-center lg:w-1/2">
           <div className="relative h-[480px] w-[240px] sm:h-[550px] sm:w-[275px]">
             <Image
               src={MobileMock}

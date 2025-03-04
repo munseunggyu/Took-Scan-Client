@@ -46,7 +46,7 @@ const HowItWorks = () => {
       id="section3"
       className="bg-white px-[1rem] py-[6.25rem] text-black md:px-[9rem]"
     >
-      <div className="mx-auto max-w-screen-xl px-4">
+      <div className="mx-auto max-w-screen-xl">
         <div className="mb-8">
           <span className="text-[1.25rem] font-semibold text-blue-500">
             서비스 소개

@@ -23,7 +23,7 @@ export const Card = ({
 }: CardProps) => {
   return (
     <div
-      className={`flex max-h-[23rem] min-h-[25rem] max-w-[23rem] flex-1 flex-col overflow-hidden rounded-xl bg-[#F2F7FF] shadow-sm md:flex-col ${containerClassName}`}
+      className={`flex max-h-[25rem] min-h-[25rem] max-w-[23rem] flex-1 flex-col overflow-hidden rounded-xl bg-[#F2F7FF] shadow-sm lg:flex-col ${containerClassName}`}
     >
       <div className="p-6">
         <h3 className="mb-2 btn1">{title}</h3>

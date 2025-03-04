@@ -14,8 +14,8 @@ const Hero = () => {
         height={400}
         className="absolute left-0 top-0 z-0 rotate-[-15deg] object-cover"
       />
-      <div className="relative z-10 flex w-full flex-col items-center justify-center gap-[1.5rem] md:flex-row md:gap-[4rem]">
-        <div className="text-center title1 md:text-start">
+      <div className="relative z-10 flex w-full flex-col items-center justify-center gap-[1.5rem] lg:flex-row lg:gap-[4rem]">
+        <div className="text-center title1 lg:text-start">
           <div className="text-white">국내 최고의</div>
           <div className="text-blue-primary">비대면 셀프스캔</div>
           <div className="text-white">툭스캔을 소개드려요!</div>

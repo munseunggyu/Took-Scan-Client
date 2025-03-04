@@ -40,9 +40,9 @@ const Exclusive = () => {
   return (
     <section
       id="section6"
-      className="flex justify-center bg-white px-[1rem] md:px-[9rem] md:py-[5rem]"
+      className="flex w-full items-center justify-center bg-white px-[1rem] py-[4rem] lg:py-[6.25rem]"
     >
-      <div className="w-full max-w-screen-xl">
+      <div className="w-full max-w-[72rem] items-center justify-center overflow-hidden">
         <div className="mb-8 w-full">
           <span className="text-[1.25rem] font-semibold text-blue-500">
             서비스 소개
@@ -55,16 +55,16 @@ const Exclusive = () => {
           </p>
         </div>
 
-        <div className="flex w-full items-center justify-center overflow-hidden py-10">
+        <div className="flex items-center justify-center overflow-hidden py-10">
           <div
             ref={sliderRef}
-            className="hide-scrollbar flex w-full gap-6 overflow-x-scroll"
+            className="hide-scrollbar flex gap-6 overflow-x-scroll"
             style={{ scrollBehavior: 'smooth', whiteSpace: 'nowrap' }}
           >
             {[...features2, ...features2].map((feature, index) => (
               <div
                 key={`${feature.title}-${index}`}
-                className="relative flex h-[20rem] w-full max-w-[20rem] flex-shrink-0 overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#5592FC_0%,#5894FC_50%,#81AEFD_100%)] p-6 shadow-md md:max-w-[30rem]"
+                className="relative h-[20rem] w-[20rem] flex-none overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#5592FC_0%,#5894FC_50%,#93BBFF_100%)] p-6 shadow-md lg:w-[30rem]"
               >
                 <div className="flex flex-row">
                   <div className="z-10 flex flex-col justify-end">
@@ -87,7 +87,7 @@ const Exclusive = () => {
                       </p>
                     </div>
                   </div>
-                  <div className="absolute right-[-1.8rem] top-1/2 z-0 h-[13rem] w-[13rem] -translate-y-1/2 md:h-[18rem] md:w-[18rem]">
+                  <div className="absolute right-[-1.8rem] top-1/2 z-0 h-[13rem] w-[13rem] -translate-y-1/2 lg:h-[18rem] lg:w-[18rem]">
                     <Image
                       src={feature.img || ''}
                       alt={feature.alt || 'default alt text'}
