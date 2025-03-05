@@ -41,9 +41,9 @@ export const CommonLayout = ({ children }: LayoutProps) => {
   }
 
   return (
-    <div className="flex min-h-screen w-full flex-row bg-blue-secondary">
+    <div className="flex max-h-screen w-full flex-row overflow-hidden bg-blue-secondary">
       <Sidebar />
-      <main className="flex-1 p-6">
+      <main className="flex flex-1 flex-col gap-4 overflow-auto bg-red-200 p-6">
         <Header title={headerTitle} category={headerCategory} />
         {children}
       </main>
