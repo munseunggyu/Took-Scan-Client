@@ -14,7 +14,7 @@ const Type = {
     <div
       className={clsx(
         className,
-        'flex items-center justify-center whitespace-nowrap',
+        'flex items-center justify-center gap-2 whitespace-nowrap',
         variant === 'primary'
           ? 'bg-blue-primary text-white'
           : 'bg-blue-secondary text-blue-primary',
@@ -50,11 +50,16 @@ const Type = {
   ),
 }
 
-export const Tag = ({ type, size, variant, children }: TagProps) => {
+export const Tag = ({ type, size, variant, className, children }: TagProps) => {
   const TagComponent = Type[type as keyof typeof Type]
 
   return (
-    <TagComponent size={size} variant={variant} type={type}>
+    <TagComponent
+      size={size}
+      variant={variant}
+      type={type}
+      className={className}
+    >
       {children}
     </TagComponent>
   )

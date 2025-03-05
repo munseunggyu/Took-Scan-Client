@@ -1,12 +1,14 @@
-'use client'
+'use server'
 
-const Root = () => {
+import { Statics, WorkStatus } from '@/app/(afterLogin)/_components'
+
+const Home = async () => {
   return (
-    <div className="space-y-6 bg-black p-6">
-      <h1 className="text-xl font-bold text-white">Admin</h1>
-      <p className="text-gray-400">Admin page</p>
+    <div className="flex flex-col gap-4">
+      <WorkStatus />
+      <Statics />
     </div>
   )
 }
 
-export default Root
+export default Home
