@@ -1,6 +1,7 @@
 'use server'
 
 import { Maintenance, Providers } from '@/app/_components'
+import Common from '@/app/_components/Layout/Common'
 import type { LayoutProps } from '@/types/common'
 import { generateMetadata } from '@/utils'
 import '@tookscan/styles/globals.css'
@@ -18,7 +19,9 @@ export default async function RootLayout({ children }: LayoutProps) {
   return (
     <html lang="ko">
       <body>
-        <Providers>{children}</Providers>
+        <Providers>
+          <Common>{children}</Common>
+        </Providers>
       </body>
     </html>
   )
