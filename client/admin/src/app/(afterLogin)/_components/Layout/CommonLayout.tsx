@@ -1,4 +1,5 @@
 'use client'
+
 import { Header } from '@/components'
 import type { LayoutProps } from '@/types'
 import { usePathname } from 'next/navigation'
@@ -32,6 +33,11 @@ export const CommonLayout = ({ children }: LayoutProps) => {
     headerTitle = '홈'
   } else if (pathname.startsWith('/customers')) {
     headerTitle = '고객관리'
+    if (pathname === '/customers/customersList') {
+      headerTitle = '사용자 목록'
+    } else if (pathname === '/customers/Kakao') {
+      headerTitle = '카카오톡 보내기'
+    }
   } else if (pathname.startsWith('/policy')) {
     headerTitle = '약관관리'
   } else if (pathname.startsWith('/system')) {
@@ -43,7 +49,7 @@ export const CommonLayout = ({ children }: LayoutProps) => {
   return (
     <div className="flex max-h-screen w-full flex-row overflow-hidden bg-blue-secondary">
       <Sidebar />
-      <main className="flex flex-1 flex-col gap-4 overflow-auto bg-red-200 p-6">
+      <main className="flex flex-1 flex-col gap-4 overflow-auto bg-blue-secondary p-6">
         <Header title={headerTitle} category={headerCategory} />
         {children}
       </main>

@@ -1,4 +1,5 @@
 'use client'
+import { Icon } from '@tookscan/components'
 
 interface HeaderProps {
   title: string
@@ -16,7 +17,7 @@ export const Header = ({ title, category, onBack }: HeaderProps) => {
             onClick={onBack}
             className="rounded-lg px-2 py-1 text-lg font-bold transition hover:bg-gray-100"
           >
-            &lt;
+            <Icon id="backArrow" width={14} height={14} />
           </button>
           <h1 className="text-lg font-bold">{title}</h1>
         </div>

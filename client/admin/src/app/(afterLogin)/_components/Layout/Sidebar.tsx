@@ -2,12 +2,19 @@
 import { Icon } from '@tookscan/components'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useRef, useState } from 'react'
 
-// TODO: 메뉴 아이템에 따라 아이콘 색상 변경, 지금 아이콘이 안보이고 있음
-// TODO: 헤더에 현재 페이지 출력 필요, 주무노간리/배송관리는 보이지만, 하위 페이지 이름이 안보임
 const menuItems = [
   { name: '홈', path: '/', hasSubmenu: false },
-  { name: '고객관리', path: '/customers', hasSubmenu: false },
+  {
+    name: '고객관리',
+    path: '/customers',
+    hasSubmenu: true,
+    subItems: [
+      { name: '사용자 목록', path: '/customers/customersList' },
+      { name: '카카오톡 보내기', path: '/customers/sendKakao' },
+    ],
+  },
   {
     name: '주문관리',
     path: '/orders',
@@ -32,6 +39,9 @@ const menuItems = [
 
 export const Sidebar = () => {
   const pathname = usePathname()
+  const [sidebarWidth, setSidebarWidth] = useState(240)
+  const sidebarRef = useRef<HTMLDivElement>(null)
+  const handleRef = useRef<HTMLDivElement>(null)
 
   const isMenuActive = (menuPath: string) => {
     return menuPath === '/'
@@ -39,8 +49,32 @@ export const Sidebar = () => {
       : pathname.startsWith(menuPath)
   }
 
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+    e.preventDefault()
+    const startX = e.clientX
+    const startWidth = sidebarWidth
+
+    const handleMouseMove = (ev: MouseEvent) => {
+      const newWidth = startWidth + (ev.clientX - startX)
+      setSidebarWidth(Math.max(80, Math.min(newWidth, 220)))
+    }
+    const handleMouseUp = () => {
+      window.removeEventListener('mousemove', handleMouseMove)
+      window.removeEventListener('mouseup', handleMouseUp)
+    }
+    window.addEventListener('mousemove', handleMouseMove)
+    window.addEventListener('mouseup', handleMouseUp)
+  }
+
+  // 사이드바가 좁아지면(150px 미만) collapsed 상태로 전환
+  const isCollapsed = sidebarWidth < 150
+
   return (
-    <aside className="flex h-screen w-[240px] flex-col bg-white px-6 py-8 shadow-md">
+    <aside
+      ref={sidebarRef}
+      className="relative flex h-screen flex-col bg-white px-4 py-8 shadow-md"
+      style={{ width: sidebarWidth }}
+    >
       <nav className="mt-[7rem] space-y-8">
         {menuItems.map((menu) => {
           const active = isMenuActive(menu.path)
@@ -53,7 +87,7 @@ export const Sidebar = () => {
                       ? menu.subItems[0].path
                       : menu.path
                   }
-                  className={`flex items-center gap-3 rounded-md py-2 font-bold ${
+                  className={`flex ${isCollapsed ? 'flex-col items-center' : 'items-center'} gap-3 rounded-md py-2 font-bold ${
                     active ? 'text-blue-primary' : 'text-text-assistive'
                   }`}
                 >
@@ -64,14 +98,17 @@ export const Sidebar = () => {
                   >
                     <Icon id="sideMenu" width={18} height={18} />
                   </span>
-                  <span className="ml-2">{menu.name}</span>
+                  {isCollapsed ? (
+                    <span className="mt-1 text-[10px]">{menu.name}</span>
+                  ) : (
+                    <span className="ml-2">{menu.name}</span>
+                  )}
                 </Link>
-                {active && (
-                  <div className="absolute right-0 top-0 h-full w-1 bg-blue-primary"></div>
+                {!isCollapsed && active && (
+                  <div className="absolute -right-4 top-0 h-full w-1 bg-blue-primary"></div>
                 )}
               </div>
-
-              {menu.hasSubmenu && active && (
+              {menu.hasSubmenu && active && !isCollapsed && (
                 <div className="mt-1 space-y-3 pl-10">
                   {menu.subItems?.map((sub) => (
                     <Link
@@ -92,6 +129,11 @@ export const Sidebar = () => {
           )
         })}
       </nav>
+      <div
+        ref={handleRef}
+        className="absolute right-0 top-0 h-full w-2 cursor-ew-resize select-none"
+        onMouseDown={handleMouseDown}
+      ></div>
     </aside>
   )
 }
