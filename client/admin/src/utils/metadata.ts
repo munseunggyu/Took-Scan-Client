@@ -2,7 +2,7 @@ import { colors } from '@tookscan/config'
 
 export async function generateMetadata() {
   return {
-    title: 'Took Scan',
+    title: 'Took Scan Dashboard',
 
     icons: {
       icon: '/images/favicon.png',
