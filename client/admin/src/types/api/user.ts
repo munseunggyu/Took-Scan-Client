@@ -17,8 +17,7 @@ export type UserSummariesResponse = Common<{
 }>
 
 export type UserDetailRes = Common<{
-  
-  serial_id?: string
+  serial_id: string
   name: string
   provider: 'DEFAULT' | 'KAKAO' | 'GOOGLE'
   phone_number: string
@@ -33,10 +32,34 @@ export type UserDetailRes = Common<{
     longitude: number
     latitude: number
   }
-  memo:string
- 
+  memo: string
 }>
-
+export type UserListRes = Common<{
+  users: {
+    id: number
+    serial_id: string
+    name: string
+    phone_number: string
+    email: string
+    sign_in_date: string 
+    total_order_amount: number
+    total_order_count: number
+    memo?: string
+    group_infos: {
+      total_count: number
+      groups: {
+        id: number
+        name: string
+      }[]
+    }
+  }[]
+  page_info: {
+    current_page: number
+    page_size: number
+    total_pages: number
+    total_items: number
+  }
+}>
 export interface UserDetailFetchRequest {
   phone_number: string
   email?: string

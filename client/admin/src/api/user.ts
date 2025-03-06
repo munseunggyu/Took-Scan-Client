@@ -1,10 +1,100 @@
 import { httpInstance } from '@tookscan/config'
-import type { UserDetailRes } from '@/types'
+import type { UserListRes } from '@/types'
 
-export const getUserDetail = async (): Promise<
-  UserDetailRes['data'] | null
-> => {
-  const response = await httpInstance.get('users/{id}/details')
-  const result: UserDetailRes = await response.json()
-  return result?.data ?? null
+interface MappedUser {
+  id: string
+  name: string
+  phone: string
+  email: string
+  group: string
+  joinDate: string
+  totalCharge: number
+  orderCount: number
+  memo: string
+}
+
+// interface DetailUSer {
+// serial_id: string
+//   name: string
+//   provider: 'DEFAULT' | 'KAKAO' | 'GOOGLE'
+//   phone_number: string
+//   email: string
+//   address: {
+//     address_name: string
+//     region_1depth_name: string
+//     region_2depth_name: string
+//     region_3depth_name: string
+//     region_4depth_name?: string
+//     address_detail: string
+//     longitude: number
+//     latitude: number
+//     memo: string
+//   }
+
+// export const getUserDetail = async (id: string): Promise<UserDetailRes> => {
+//   try {
+//     const response = await httpInstance.get(`users/${id}/details`)
+//     const result: UserDetailRes = await response.json()
+
+//     if (result && result.data) {
+//       return {
+//         serial_id: result.data.serial_id,
+//         provider: result.data.provider,
+//         name: result.data.name,
+//         phone: result.data.phone_number,
+//         email: result.data.email,
+
+//         memo: result.data.memo ?? '',
+//       }
+//     }
+//     return null
+//   } catch (error) {
+//     console.error('Error fetching user details:', error)
+//     return null
+//   }
+// }
+
+export const getUserOverview = async (
+  searchType?: string,
+  search?: string,
+  groupId?: number,
+  startDate?: string,
+  endDate?: string,
+  page: number = 1,
+  size: number = 10
+): Promise<MappedUser[]> => {
+  try {
+    const response = await httpInstance.get('admins/users/overviews', {
+      searchParams: {
+        'search-type': searchType || '',
+        search: search || '',
+        'group-id': groupId || '',
+        ...(startDate && { 'start-date': startDate }),
+        ...(endDate && { 'end-date': endDate }),
+        page: page,
+        size: size,
+      },
+    })
+    const result: UserListRes = await response.json()
+
+    if (result && result.data && result.data.users) {
+      const mappedUsers: MappedUser[] = result.data.users.map((user) => ({
+        id: user.serial_id,
+        name: user.name,
+        phone: user.phone_number,
+        email: user.email,
+        group:
+          user.group_infos?.groups?.map((group) => group.name).join(', ') || '',
+        joinDate: user.sign_in_date, // Assumes the date is already formatted as "yyyy.MM.dd"
+        totalCharge: user.total_order_amount,
+        orderCount: user.total_order_count,
+        memo: user.memo ?? '',
+      }))
+      return mappedUsers
+    }
+    return []
+  } catch (error) {
+    console.error('Error fetching user details:', error)
+    return []
+  }
 }

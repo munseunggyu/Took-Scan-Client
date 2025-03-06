@@ -1,4 +1,5 @@
 export interface Common<T> {
+  name: string
   success: boolean
   data: T
   error: {

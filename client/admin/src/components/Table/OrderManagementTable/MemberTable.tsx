@@ -9,8 +9,8 @@ interface Member {
   phone: string
   email: string
   joinDate: string
-  totalCharge: string
-  orderCount: string
+  totalCharge: number
+  orderCount: number
   memo: string
   isChecked: boolean
 }

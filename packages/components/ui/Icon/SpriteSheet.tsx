@@ -245,7 +245,7 @@ export const SpriteSheet = (
       />
     </symbol>
     <symbol width="27" height="26" viewBox="0 0 27 26" fill="none" id="pencil">
-      <circle opacity="0.1" cx="13.5" cy="13" r="13" fill="#5592FC" />
+      <circle opacity="0.1" cx="13.5" cy="13" r="13" fill="currentColor" />
       <path
         fillRule="evenodd"
         clipRule="evenodd"
