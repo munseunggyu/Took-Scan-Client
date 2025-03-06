@@ -310,7 +310,7 @@ const ConsumerListPage = () => {
       <SearchBar onSearch={() => {}} />
       <div className="flex flex-row gap-4">
         {/* 왼쪽 그룹 목록 */}
-        <div className="w-full min-w-[10.25rem] rounded-md bg-white p-4">
+        <div className="w-full min-w-[10.25rem] max-w-[15rem] rounded-md bg-white p-4">
           <h2 className="mb-2 text-lg font-semibold">그룹</h2>
           <ul>
             {groups.map((group) => (
