@@ -1,6 +1,8 @@
-import type { Term } from "@/types"
-import { CheckButton, Icon } from "@tookscan/components"
-import clsx from "clsx"
+import type { Term } from "@/types";
+import { useSortable } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+import { CheckButton, Icon } from "@tookscan/components";
+import clsx from "clsx";
 
 interface Props {
   term: Term
@@ -20,18 +22,29 @@ const TermItem = ({term, isEditMode, handleUpdateTermsData}: Props) => {
     textColor: 'text-text-alternative',
     boxBorder: 'border-none'
   }
+  const { attributes, listeners, setNodeRef, transform, transition } =
+  useSortable({ id: term.id });
+
+const style = {
+  transform: CSS.Transform.toString(transform),
+  transition,
+};
+
   return (
-    <div className="flex gap-x-12 p-6 ">
+    <div className="flex gap-x-12 p-6 " ref={setNodeRef} style={style}>
       <div className="flex">
         {
           isEditMode && (
-            <button className="mr-6 flex">
+            <button className="mr-6 flex"
+            {...listeners}
+            {...attributes}
+            >
               <Icon id="git2" width={24} height={24} />
             </button>
           )
         }
         <div className="btn1 text-nowrap text-blue-primary">
-          문항 1.
+          문항 {term.index + 1}.
         </div>
       </div>
       <div className="w-full">
