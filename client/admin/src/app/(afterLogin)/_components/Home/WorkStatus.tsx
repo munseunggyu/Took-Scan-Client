@@ -1,22 +1,57 @@
+'use client'
+
+import { orderBriefs } from '@/api/order'
 import { DashBox } from '@/app/(afterLogin)/_components/Home/DashBox'
 import { WorkStatusButton } from '@/app/(afterLogin)/_components/Home/WorkStatusButton'
+import type { OrderBriefsRes } from '@/types/api'
+import { useQuery } from '@tanstack/react-query'
 import { Icon, Tag } from '@tookscan/components'
-const workStatusList = [
-  { label: '전체', iconId: 'layout-4-blocks' },
-  { label: '신청 완료', iconId: 'clipboard-check' },
-  { label: '업체 도착', iconId: 'sending-mail' },
-  { label: '결제 대기', iconId: 'wallet' },
-  { label: '결제 완료', iconId: 'svg' },
-  { label: '스캔 대기', iconId: 'incoming-box' },
-  { label: '스캔 중', iconId: 'barcode-read' },
-  { label: '복원 작업', iconId: 'reply-all' },
-  { label: '발송 대기', iconId: 'box2' },
-  { label: '작업 완료', iconId: 'done-circle' },
-  { label: '취소 접수', iconId: 'error-circle' },
-  { label: 'A/S 접수', iconId: 'tools' },
+
+const workStatusList = ({ data }: OrderBriefsRes) => [
+  { label: '전체', iconId: 'layout-4-blocks', alert: data?.total_count },
+  {
+    label: '신청 완료',
+    iconId: 'clipboard-check',
+    alert: data?.apply_completed_count,
+  },
+  {
+    label: '업체 도착',
+    iconId: 'sending-mail',
+    alert: data?.company_arrived_count,
+  },
+  { label: '결제 대기', iconId: 'wallet', alert: data?.payment_waiting_count },
+  { label: '결제 완료', iconId: 'svg', alert: data?.payment_completed_count },
+  {
+    label: '스캔 대기',
+    iconId: 'incoming-box',
+    alert: data?.scan_waiting_count,
+  },
+  {
+    label: '스캔 중',
+    iconId: 'barcode-read',
+    alert: data?.scan_in_progress_count,
+  },
+  {
+    label: '복원 작업',
+    iconId: 'reply-all',
+    alert: data?.recovery_in_progress_count,
+  },
+  { label: '발송 대기', iconId: 'box2', alert: data?.post_waiting_count },
+  {
+    label: '작업 완료',
+    iconId: 'done-circle',
+    alert: data?.all_completed_count,
+  },
+  { label: '취소 접수', iconId: 'error-circle', alert: data?.cancel_count },
+  { label: 'A/S 접수', iconId: 'tools', alert: data?.as_count },
 ]
 
 export const WorkStatus = () => {
+  const { data } = useQuery({
+    queryKey: ['orderBriefs'],
+    queryFn: orderBriefs,
+  })
+
   return (
     <DashBox title="작업 상태">
       <div className="flex flex-col gap-12">
@@ -28,13 +63,17 @@ export const WorkStatus = () => {
         >
           <Icon id="mail-box" width={26} height={26} /> 작업 상태
         </Tag>
-
         <div className="flex flex-wrap gap-x-8 gap-y-4">
-          {workStatusList.map((status) => (
-            <WorkStatusButton key={status.iconId} iconId={status.iconId}>
-              {status.label}
-            </WorkStatusButton>
-          ))}
+          {data &&
+            workStatusList(data).map((status) => (
+              <WorkStatusButton
+                key={status.iconId}
+                iconId={status.iconId}
+                alert={status.alert}
+              >
+                {status.label}
+              </WorkStatusButton>
+            ))}
         </div>
       </div>
     </DashBox>

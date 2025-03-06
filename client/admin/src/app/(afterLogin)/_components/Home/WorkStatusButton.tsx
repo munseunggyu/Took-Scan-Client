@@ -1,5 +1,3 @@
-'use server'
-
 import { Icon, Tag } from '@tookscan/components'
 import clsx from 'clsx'
 
@@ -9,7 +7,7 @@ interface WorkStatusButtonProps {
   children: React.ReactNode
 }
 
-export const WorkStatusButton = async ({
+export const WorkStatusButton = ({
   iconId,
   alert = 0,
   children,

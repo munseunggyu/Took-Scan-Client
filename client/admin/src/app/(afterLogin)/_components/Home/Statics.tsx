@@ -12,7 +12,7 @@ const Page = ({ children }: LayoutProps) => {
 export const Statics = () => {
   return (
     <DashBox title="통계">
-      <div className="flex w-full flex-row gap-12">
+      <div className="flex w-full flex-col gap-12 xl:flex-row">
         <Page>
           <div>
             <Tag
