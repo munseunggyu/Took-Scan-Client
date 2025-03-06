@@ -2,7 +2,8 @@ import { colors } from '@tookscan/config'
 
 export async function generateMetadata() {
   return {
-    title: 'Took Scan Dashboard',
+    title: '툭스캔 대시보드',
+    description: '툭스캔 관리를 위한 대시보드입니다.',
 
     icons: {
       icon: '/images/favicon.png',
