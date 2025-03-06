@@ -24,8 +24,10 @@
     "@tookscan/styles": "workspace:*",
     "@tookscan/types": "workspace:*",
     "@tookscan/utils": "workspace:*",
+    "apexcharts": "^4.5.0",
     "html2canvas": "^1.4.1",
     "lodash": "^4.17.21",
+    "react-apexcharts": "^1.7.0",
     "react-calendar": "^5.1.0",
     "react-fullpage": "^0.1.19",
     "uuid": "^11.0.5"
