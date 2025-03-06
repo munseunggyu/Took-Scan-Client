@@ -1,0 +1,18 @@
+// 추후 client/user/src/types/api/overviews.ts 와 병합할 것
+
+import type { Common } from '@tookscan/types'
+
+export enum TermsType {
+  SIGN_UP = 'SIGN_UP',
+  SCAN = 'SCAN',
+}
+
+export interface Term {
+  id: number
+  type: TermsType
+  title: string
+  content: string
+  isRequired: boolean
+  isVisible: boolean
+}
+export type TermsResponse = Common<{ terms: Term[] }>
