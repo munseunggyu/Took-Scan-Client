@@ -24,7 +24,7 @@ export const WorkStatus = () => {
           type="default"
           size="md"
           variant="secondary"
-          className="flex items-center justify-center font-bold"
+          className="items-center justify-center font-bold"
         >
           <Icon id="mail-box" width={26} height={26} /> 작업 상태
         </Tag>

@@ -1,18 +1,42 @@
+'use client'
+
 import { DashBox } from '@/app/(afterLogin)/_components/Home/DashBox'
+import type { LayoutProps } from '@/types'
 import { Icon, Tag } from '@tookscan/components'
+import { AnalysisTable, VisitChart } from './'
+
+const Page = ({ children }: LayoutProps) => {
+  return <div className="flex flex-1 flex-col gap-6">{children}</div>
+}
 
 export const Statics = () => {
   return (
-    <DashBox title="작업 상태">
-      <div className="flex flex-col gap-12">
-        <Tag
-          type="default"
-          size="md"
-          variant="secondary"
-          className="flex w-80 items-center justify-center font-bold"
-        >
-          <Icon id="mail-box" width={26} height={26} /> 작업 상태
-        </Tag>
+    <DashBox title="통계">
+      <div className="flex w-full flex-row gap-12">
+        <Page>
+          <div>
+            <Tag
+              type="default"
+              size="md"
+              variant="secondary"
+              className="flex items-center justify-center font-bold"
+            >
+              <Icon id="binocular" width={26} height={26} /> 방문자
+            </Tag>
+            <VisitChart />
+          </div>
+        </Page>
+        <Page>
+          <Tag
+            type="default"
+            size="md"
+            variant="secondary"
+            className="flex items-center justify-center font-bold"
+          >
+            <Icon id="chart-bar1" width={26} height={26} /> 분석
+          </Tag>
+          <AnalysisTable />
+        </Page>
       </div>
     </DashBox>
   )

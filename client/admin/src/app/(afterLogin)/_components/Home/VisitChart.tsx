@@ -1,7 +1,9 @@
+'use client'
+
 import type { ApexOptions } from 'apexcharts'
 import Chart from 'react-apexcharts'
 
-const VisitChart = ({
+export const VisitChart = ({
   visitData = [
     { date: '2025-02-01', visitors: 30, pageViews: 25 },
     { date: '2025-02-02', visitors: 28, pageViews: 22 },
@@ -49,8 +51,6 @@ const VisitChart = ({
 
   const options: ApexOptions = {
     chart: {
-      height: 280,
-      type: 'area',
       zoom: {
         autoScaleYaxis: true,
       },
@@ -70,6 +70,7 @@ const VisitChart = ({
         opacityTo: 0.9,
         stops: [0, 90, 100],
       },
+      colors: ['#5592FC', '#7B00FF'],
     },
     xaxis: {
       type: 'datetime',
@@ -94,7 +95,5 @@ const VisitChart = ({
       ]),
     },
   ]
-  return <Chart options={options} series={series} type="area" height={280} />
+  return <Chart options={options} series={series} type="area" />
 }
-
-export default VisitChart

@@ -14,7 +14,7 @@ const Type = {
     <div
       className={clsx(
         className,
-        'flex items-center justify-center gap-2 whitespace-nowrap',
+        'flex max-w-max items-center justify-center gap-2 whitespace-nowrap',
         variant === 'primary'
           ? 'bg-blue-primary text-white'
           : 'bg-blue-secondary text-blue-primary',
@@ -26,6 +26,7 @@ const Type = {
       {children}
     </div>
   ),
+
   scanStatus: ({ children, size, variant }: TagProps) => (
     <div
       className={clsx(
