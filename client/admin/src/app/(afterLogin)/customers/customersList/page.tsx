@@ -75,7 +75,7 @@ const ConsumerListPage = () => {
 
   /**
    * 그룹 목록 불러오기
-   * getGroupsBriefs는 이제 Group[]를 바로 반환합니다.
+   * Group[]를 바로 반환
    */
   const fetchGroups = async () => {
     try {
