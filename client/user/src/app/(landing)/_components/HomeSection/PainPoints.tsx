@@ -1,6 +1,9 @@
 import HeavyBag from '../../_assets/image/home/HeavyBag.svg'
+import HeavyBagMobile from '../../_assets/image/home/HeavyBagMobile.svg'
 import LongTime from '../../_assets/image/home/LongTime.svg'
+import LongTimeMobile from '../../_assets/image/home/LongTimeMobile.svg'
 import MemojiThinking from '../../_assets/image/home/MemojiThinking.svg'
+import MemojiThinkingMobile from '../../_assets/image/home/MemojiThinkingMobile.svg'
 import { Card } from '../../_components/Card'
 
 const PainPoints = () => {
@@ -24,13 +27,14 @@ const PainPoints = () => {
           </p>
         </div>
 
-        <div className="flex w-full flex-col flex-wrap items-center justify-between gap-4 lg:flex-row lg:justify-center">
+        <div className="flex w-full flex-col flex-wrap items-center justify-between gap-4 lg:flex-row lg:flex-nowrap lg:items-start lg:justify-center">
           <Card
             title="너무 무거워요!"
             description={
               '매일 2~3권 수업... 모든 책들 들고 다니기엔 가방이 너무 무거워요!'
             }
             imgSrc={HeavyBag}
+            mobileImgSrc={HeavyBagMobile}
             alt="무거운 가방"
             imgWidth={100}
             imgHeight={100}
@@ -43,6 +47,7 @@ const PainPoints = () => {
               '아이패드로 직접 찍어봤지만...\n 500페이지 촬영은 너무 오래 걸려서 1시간이나 써버렸어요!'
             }
             imgSrc={LongTime}
+            mobileImgSrc={LongTimeMobile}
             alt="오래 걸리는 작업"
             imgWidth={600}
             imgHeight={180}
@@ -55,6 +60,7 @@ const PainPoints = () => {
               '비대면 업체는 스캔 품질이 아쉬워요... \n 가격도, 품질도 만족스러운 곳... 정말 없을까요?'
             }
             imgSrc={MemojiThinking}
+            mobileImgSrc={MemojiThinkingMobile}
             alt="고민하는 사람"
             imgWidth={250}
             imgHeight={200}

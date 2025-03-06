@@ -128,7 +128,7 @@ export const OrderInfo = ({
     <div className="flex w-full flex-col gap-6 p-4" ref={orderInfoRef}>
       {/* 주문번호 */}
       <div className="flex items-center justify-between">
-        <h2 className="font-bold h2">주문번호</h2>
+        <h2 className="whitespace-nowrap font-bold h2">주문번호</h2>
         <div className="flex flex-row gap-2">
           <span className="font-bold text-blue-primary h2">
             {orderData.order_number}
@@ -151,13 +151,12 @@ export const OrderInfo = ({
         <div className="flex flex-col gap-6">
           {/* 진행 상태 네비게이션 */}
           <StepNav currentStepIndex={currentStepIndex} />
-
           {/* 주문 정보 */}
 
           {orderDetails.map((detail, idx) => (
             <div key={idx} className="flex items-center gap-4">
               <Tag
-                className="flex w-20 items-center justify-center py-1 leading-none"
+                className="flex w-20 min-w-[3rem] flex-shrink-0 items-center justify-center whitespace-nowrap py-1 leading-none"
                 size="md"
                 variant="secondary"
                 type="default"
@@ -171,13 +170,13 @@ export const OrderInfo = ({
 
         {/* 상세 정보 */}
         <div>
-          <div className="flex w-full flex-col items-center justify-center gap-2 rounded-lg bg-blue-secondary p-6">
+          <div className="flex w-full flex-col items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-blue-secondary p-6">
             {orderData.documents.map((item, idx) => (
               <div key={idx} className="flex w-full justify-between">
                 <p className="caption1">
                   {idx + 1}. {item.name}
                 </p>
-                <p className="text-blue-primary caption1">
+                <p className="whitespace-nowrap text-blue-primary caption1">
                   {formatWon(item.price)}
                 </p>
               </div>
@@ -191,7 +190,7 @@ export const OrderInfo = ({
               className="mt-4 flex items-center justify-end gap-4 pb-2"
             >
               <span className="flex h-full btn1">{detail.label}</span>
-              <span className="flex h-full items-center justify-center text-blue-primary h3">
+              <span className="flex h-full items-center justify-center whitespace-nowrap text-blue-primary h3">
                 {detail.value}
               </span>
             </div>

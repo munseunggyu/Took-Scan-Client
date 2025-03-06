@@ -9,7 +9,7 @@ import {
   SearchAddress,
   TitleLabel,
 } from '@tookscan/components'
-import { useModal, useToast } from '@tookscan/hooks'
+import { useAuth, useModal, useToast } from '@tookscan/hooks'
 import { useEffect, useState } from 'react'
 
 const formatPhone = (phone: string) => {
@@ -28,6 +28,7 @@ const formatPartialPhone = (raw: string) => {
 }
 
 const EditInfoPage = () => {
+  const { provider } = useAuth()
   const [formInfo, setFormInfo] = useState({
     recipient: '',
     id: '',
@@ -188,19 +189,21 @@ const EditInfoPage = () => {
           />
         </div>
       </Section>
-      <Section>
-        <TitleLabel size="lg" type="required" title="아이디" />
-        <div className="cursor-not-allowed opacity-50">
-          <InputField
-            type="simple"
-            name="id"
-            value={formInfo.id}
-            disabled={true}
-            onChange={() => {}}
-            placeholder="아이디값"
-          />
-        </div>
-      </Section>
+      {provider === 'DEFAULT' && (
+        <Section>
+          <TitleLabel size="lg" type="required" title="아이디" />
+          <div className="cursor-not-allowed opacity-50">
+            <InputField
+              type="simple"
+              name="id"
+              value={formInfo.id}
+              disabled={true}
+              onChange={() => {}}
+              placeholder="아이디값"
+            />
+          </div>
+        </Section>
+      )}
       <Section>
         <TitleLabel size="lg" type="required" title="전화번호" />
         <div className="flex gap-2">
