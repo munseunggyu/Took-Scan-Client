@@ -14,12 +14,12 @@ import {
   hasNonDropBooks,
 } from '@/app/(nonRoot)/apply/_utils/calculateBookPrice'
 import orderCheck from '@/assets/images/order/orderCheck.svg'
-import type { Term } from '@/types'
-import { TermsType } from '@/types'
+
 import type { OrderRequest, OrderResponse } from '@/types/api/order'
 import { useQuery } from '@tanstack/react-query'
 import { Button } from '@tookscan/components'
 import { useAuth, useModal } from '@tookscan/hooks'
+import { TermsType, type Term } from '@tookscan/types'
 import Image from 'next/image'
 import { formatWon } from '@tookscan/utils'
 
@@ -72,7 +72,7 @@ const Purchase = ({ handleNextPage }: PurchaseProps) => {
   useEffect(() => {
     if (termsData) {
       const requiredTerms = termsData
-        .filter((term: Term) => term.isRequired)
+        .filter((term: Term) => term.is_required)
         .reduce((acc: Record<number, boolean>, term: Term) => {
           acc[term.id] = false
           return acc
@@ -200,7 +200,7 @@ const Purchase = ({ handleNextPage }: PurchaseProps) => {
 
     if (pageIndex === 2) {
       const requiredTermsAccepted = (termsData ?? []).every(
-        (term) => !term.isRequired || terms[term.id]
+        (term) => !term.is_required || terms[term.id]
       )
       return !requiredTermsAccepted
     }

@@ -1,8 +1,8 @@
 import type { AgreementState } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
 import { useJoinContext } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
-import type { Term } from '@/types'
 import { Button, CheckButton, Confirm } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
+import type { Term } from '@tookscan/types'
 
 interface ConsentItemProps {
   term: Term
@@ -59,7 +59,7 @@ export const ConsentItem = ({ term, isChecked, onClick }: ConsentItemProps) => {
         }
       >
         <span className="ml-1.5 w-full text-left text-black-600">
-          {term.isRequired ? '[필수]' : '[선택]'} {term.title}
+          {term.is_required ? '[필수]' : '[선택]'} {term.title}
         </span>
         <span className="text-gray-600">&gt;</span>
       </button>

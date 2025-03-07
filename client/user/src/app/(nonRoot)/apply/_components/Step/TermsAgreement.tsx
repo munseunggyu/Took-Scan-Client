@@ -1,9 +1,8 @@
 import { fetchTerms } from '@/api'
 import { useApplyContext } from '@/app/(nonRoot)/apply/_contexts/ApplyContext'
-import type { Term } from '@/types'
-import { TermsType } from '@/types'
 import { useQuery } from '@tanstack/react-query'
 import { Accordion, TitleLabel } from '@tookscan/components'
+import { TermsType, type Term } from '@tookscan/types'
 import { useEffect, useMemo } from 'react'
 
 const TermsAgreement = () => {
@@ -15,7 +14,7 @@ const TermsAgreement = () => {
   })
 
   const visibleTerms: Term[] = useMemo(() => {
-    return termsData?.filter((term: Term) => term.isVisible) || []
+    return termsData?.filter((term: Term) => term.is_visible) || []
   }, [termsData])
 
   useEffect(() => {
@@ -74,7 +73,7 @@ const TermsAgreement = () => {
         {visibleTerms.map((term) => (
           <Accordion
             key={term.id}
-            title={`[${term.isRequired ? '필수' : '선택'}] ${term.title}`}
+            title={`[${term.is_required ? '필수' : '선택'}] ${term.title}`}
             contents={term.content}
             isCheck={terms[term.id] ?? false}
             onClick={() =>

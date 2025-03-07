@@ -4,11 +4,10 @@ import { fetchTerms, signUpOAuth } from '@/api'
 import { ConsentItem } from '@/app/(nonRoot)/auth/join/_components/AuthConsent/ConsentItem'
 import type { AgreementState } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
 import { useJoinContext } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
-import type { Term } from '@/types'
-import { TermsType } from '@/types'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { Button, CheckButton, InputField } from '@tookscan/components'
 import { usePhoneAuth, useToast } from '@tookscan/hooks'
+import { TermsType, type Term } from '@tookscan/types'
 import { useRouter } from 'next/navigation'
 
 export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
@@ -41,17 +40,18 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
         is_receive_sms: agreement.sms.checked || false,
       }),
   })
-  const visibleTerms: Term[] = termsData?.filter((term) => term.isVisible) || []
+  const visibleTerms: Term[] =
+    termsData?.filter((term) => term.is_visible) || []
 
   if (isLoading) return <div>Loading...</div> // TODO: Skeleton UI 적용
 
   const additionalTerm: Term = {
     id: 0,
     title: '개인정보 처리방침',
-    isRequired: false,
+    is_required: false,
     content: '개인정보 처리방침 내용',
     type: TermsType.SIGN_UP,
-    isVisible: true,
+    is_visible: true,
   }
 
   const optionalTerms = ['email', 'sms'] as const
@@ -74,7 +74,7 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
     formValues.verificationCode.trim() !== '' &&
     timeLeft > 0 &&
     visibleTerms
-      .filter((term) => term.isRequired)
+      .filter((term) => term.is_required)
       .every((term) => agreement[term.id]?.checked ?? false)
 
   return (
@@ -137,7 +137,7 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
 
               allTerms.forEach((term) => {
                 updated[term.id] = {
-                  required: term.isRequired,
+                  required: term.is_required,
                   checked: shouldCheckAll,
                 }
               })
