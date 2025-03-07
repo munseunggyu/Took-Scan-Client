@@ -1822,11 +1822,11 @@ export const CommonSpriteSheet = (
     </symbol>
     <symbol id="trash" viewBox="0 0 26 26">
       <path
-        fill="#5592FC"
+        fill="currentColor"
         d="M6.5 8.668V22.21c0 .897.728 1.625 1.625 1.625h9.75c.898 0 1.625-.728 1.625-1.625V8.668h-13z"
       />
       <path
-        fill="#5592FC"
+        fill="currentColor"
         fillRule="evenodd"
         d="M15.167 4.875v-.542c0-.598-.485-1.083-1.084-1.083h-2.166c-.599 0-1.084.485-1.084 1.083v.542H5.958a.542.542 0 0 0-.541.542v.541c0 .3.242.542.541.542h14.084a.542.542 0 0 0 .541-.542v-.541a.54.54 0 0 0-.541-.542h-4.875z"
         clipRule="evenodd"
@@ -1835,7 +1835,7 @@ export const CommonSpriteSheet = (
     </symbol>
     <symbol id="unlock" viewBox="0 0 26 26">
       <path
-        fill="#5592FC"
+        fill="currentColor"
         fillRule="evenodd"
         d="M16.93 4.939L15.675 6.82A3.25 3.25 0 0 0 9.75 8.667v2.166h9.75c1.197 0 2.167.97 2.167 2.167v6.5c0 1.197-.97 2.167-2.167 2.167h-13A2.167 2.167 0 0 1 4.333 19.5V13c0-1.197.97-2.167 2.167-2.167h1.083V8.667a5.417 5.417 0 0 1 9.347-3.728z"
         clipRule="evenodd"
