@@ -31,23 +31,26 @@ export const AnalysisTable = () => {
           <th className="px-4 py-2 text-right">매출액</th>
         </tr>
       </thead>
-      <tbody className="divide-y divide-[#E2E8F0]">
-        {data?.data?.statistics?.map((item, index) => (
-          <tr key={index}>
-            <td className="px-4 py-2">{item.year_month}</td>
-            <td className="px-4 py-2 text-center text-purple-700">
-              {item.page_view_count}
-            </td>
-            <td className="px-4 py-2 text-center text-blue-primary">
-              {item.visitant_count}
-            </td>
-            <td className="px-4 py-2 text-center">{item.sign_up_count}</td>
-            <td className="px-4 py-2 text-center">{item.order_count}</td>
-            <td className="px-4 py-2 text-right text-success-dark">
-              {formatWon(item.sales)}
-            </td>
-          </tr>
-        ))}
+      <tbody className="divide-y divide-blue-100">
+        {data?.data?.statistics
+          ?.slice()
+          .reverse()
+          .map((item, index) => (
+            <tr key={index}>
+              <td className="px-4 py-2">{item.year_month}</td>
+              <td className="px-4 py-2 text-center text-purple-700">
+                {item.page_view_count}
+              </td>
+              <td className="px-4 py-2 text-center text-blue-primary">
+                {item.visitant_count}
+              </td>
+              <td className="px-4 py-2 text-center">{item.sign_up_count}</td>
+              <td className="px-4 py-2 text-center">{item.order_count}</td>
+              <td className="px-4 py-2 text-right text-success-dark">
+                {formatWon(item.sales)}
+              </td>
+            </tr>
+          ))}
       </tbody>
     </table>
   )
