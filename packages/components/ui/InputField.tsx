@@ -6,11 +6,12 @@ import { InputType } from 'zlib'
 import { HelperLabel, Icon } from '../../components'
 
 interface InputFieldProps {
-  type: 'simple' | 'number' | 'search' | 'password'
+  type?: 'simple' | 'number' | 'search' | 'password'
   value?: string | number | undefined
-  inputRef?: React.RefObject<HTMLInputElement>
+  defaultValue?: string | number | undefined
+  inputRef?: React.RefObject<HTMLInputElement | null>
   name?: string
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void
   suffix?: string
   placeholder?: string
   helperText?: string
@@ -20,8 +21,9 @@ interface InputFieldProps {
 }
 
 export const InputField = ({
-  type,
+  type = 'simple',
   value,
+  defaultValue,
   inputRef,
   name,
   onChange,
@@ -76,6 +78,7 @@ export const InputField = ({
           type={getInputType(type, isPasswordVisible)}
           placeholder={placeholder}
           name={name}
+          defaultValue={defaultValue}
           className="text-black-800 w-full bg-transparent outline-none"
         />
         {suffix && <p className="text-black-400">{suffix}</p>}

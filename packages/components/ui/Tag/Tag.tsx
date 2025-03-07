@@ -2,11 +2,11 @@ import clsx from 'clsx'
 import React from 'react'
 
 interface TagProps {
-  type: 'default' | 'scanStatus' | 'orderPaymentStatus'
-  size: 'sm' | 'md'
-  variant: 'primary' | 'secondary'
+  type?: 'default' | 'scanStatus' | 'orderPaymentStatus'
+  size?: 'sm' | 'md'
+  variant?: 'primary' | 'secondary'
   className?: string
-  children: React.ReactNode
+  children?: React.ReactNode
 }
 
 const Type = {
@@ -51,7 +51,13 @@ const Type = {
   ),
 }
 
-export const Tag = ({ type, size, variant, className, children }: TagProps) => {
+export const Tag = ({
+  type = 'default',
+  size = 'md',
+  variant = 'primary',
+  className = '',
+  children,
+}: TagProps) => {
   const TagComponent = Type[type as keyof typeof Type]
 
   return (

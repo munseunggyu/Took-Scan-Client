@@ -1,17 +1,17 @@
 import clsx from 'clsx'
 
 interface TitleLabelProps {
-  size: 'lg' | 'sm'
-  type: 'default' | 'required' | 'disabled'
-  title: string
+  size?: 'lg' | 'sm'
+  type?: 'default' | 'required' | 'disabled'
+  title?: string
   description?: string
 }
 
 export const TitleLabel = ({
-  size,
-  type,
-  title,
-  description,
+  size = 'lg',
+  type = 'default',
+  title = '',
+  description = '',
 }: TitleLabelProps) => {
   return (
     <div
