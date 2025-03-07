@@ -164,10 +164,10 @@ export const ClientHeader = () => {
           </div>
 
           {menuOpen && (
-            <div className="z-99999 inset-0 w-full">
+            <div className="z-99999 fixed left-0 top-0 h-screen w-screen">
               {/* 배경 (클릭 시 메뉴 닫힘) */}
               <div
-                className="h-screen w-full bg-white"
+                className="h-full w-full bg-white"
                 onClick={() => setMenuOpen(false)}
               >
                 {/* 닫기 버튼 */}
@@ -185,7 +185,7 @@ export const ClientHeader = () => {
 
                 {/* 메뉴 리스트 */}
                 {!isLogin ? (
-                  <div className="flex flex-col items-center gap-6 text-black">
+                  <div className="flex flex-col items-center justify-center gap-6 text-black">
                     <Link
                       href="/auth/login"
                       className="w-full py-4 text-center hover:underline"

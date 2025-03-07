@@ -40,17 +40,15 @@ const ReasonablePrice = () => {
                 <div className="group relative ml-1 inline-block">
                   <Icon id="infoCircle" width={16} height={16} />
                   <div className="absolute bottom-full left-1/2 hidden w-fit -translate-x-1/2 -translate-y-1 whitespace-nowrap rounded bg-gray-800 p-2 text-xs font-normal text-white group-hover:block">
-                    OCR은 이미지 속 텍스트를 추출하여 Ctrl + F 검색이 가능하도록
+                    OCR은 이미지 속 텍스트를 추출하여{' '}
+                    <br className="md:hidden" /> Ctrl + F 검색이 가능하도록{' '}
+                    <br className="md:hidden" />
                     변환하는 기술입니다.
                   </div>
                 </div>
               </div>
               <div className="text-lg text-blue-600">무료</div>
             </div>
-          </div>
-
-          <div className="my-4 text-center text-sm text-gray-500">
-            기본재단비 1,000원
           </div>
 
           {/* 구분선 */}
@@ -76,24 +74,14 @@ const ReasonablePrice = () => {
                 <div className="group relative ml-1 inline-block">
                   <Icon id="infoCircle" width={16} height={16} />
                   <div className="absolute bottom-full left-1/2 hidden w-fit -translate-x-1/2 -translate-y-1 whitespace-nowrap rounded bg-gray-800 p-2 text-xs text-white group-hover:block">
-                    400페이지를 초과하는 경우, 페이지당 10원이 추가됩니다.
+                    400페이지를 초과하는 경우,
+                    <br className="md:hidden" /> 페이지당 10원이 추가됩니다.
                   </div>
                 </div>
               </span>
               <span className="text-black">3,000원</span>
             </div>
-            <div className="flex justify-between py-2 text-lg font-medium">
-              <span className="flex items-center text-black">
-                떡 제본
-                <div className="group relative ml-1 inline-block">
-                  <Icon id="infoCircle" width={16} height={16} />
-                  <div className="absolute bottom-full left-1/2 hidden w-fit -translate-x-1/2 -translate-y-1 whitespace-nowrap rounded bg-gray-800 p-2 text-xs text-white group-hover:block">
-                    500페이지를 초과하거나, 양장본인 도서는 이용이 불가합니다.
-                  </div>
-                </div>
-              </span>
-              <span className="text-black">4,000원</span>
-            </div>
+
             <div className="border-t border-gray-200"></div>
             <div className="flex justify-between py-2 text-lg font-medium">
               <span className="flex items-center text-black">
@@ -101,12 +89,12 @@ const ReasonablePrice = () => {
                 <div className="group relative ml-1 inline-block">
                   <Icon id="infoCircle" width={16} height={16} />
                   <div className="absolute bottom-full left-1/2 hidden w-fit -translate-x-1/2 -translate-y-1 whitespace-nowrap rounded bg-gray-800 p-2 text-xs text-white group-hover:block">
-                    반환 배송비는 책의 무게와 배송되는 지역에 따라 차이가 있을
+                    반환 배송비는 책의 무게와 <br className="md:hidden" />  배송되는 지역에 따라  차이가 있을
                     수 있습니다.
                   </div>
                 </div>
               </span>
-              <span className="text-black">2,500원</span>
+              <span className="text-black">3,000원</span>
             </div>
           </div>
         </div>

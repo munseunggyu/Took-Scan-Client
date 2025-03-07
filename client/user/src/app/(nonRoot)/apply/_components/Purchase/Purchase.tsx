@@ -346,10 +346,10 @@ const Purchase = ({ handleNextPage }: PurchaseProps) => {
           <p className="font-semibold btn2">배송비</p>
           <p>
             {hasNonDropBooks(books) ? (
-              '2,500원'
+              '3000원'
             ) : (
               <span className="text-blue-primary caption1">
-                <del className="text-black caption1">2,500원</del> 0원
+                <del className="text-black caption1">3,000원</del> 0원
               </span>
             )}
           </p>
