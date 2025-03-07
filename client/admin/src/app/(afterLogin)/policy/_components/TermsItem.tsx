@@ -3,23 +3,31 @@ import { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { CheckButton, Icon } from '@tookscan/components'
 import clsx from 'clsx'
+import type { Dispatch, SetStateAction } from 'react'
+import { useUpdateTerms } from '../_hooks'
 
 interface Props {
   term: Term
   isEditMode: boolean
-  handleUpdateTermsData: ({
-    id,
-    name,
-    value,
-  }: {
-    id: number
-    name: string
-    value: string | boolean
-  }) => void
+  termsData: Term[] | null
+  setTermsData: Dispatch<SetStateAction<Term[] | null>>
+  index: number
 }
 
-const TermItem = ({ term, isEditMode, handleUpdateTermsData }: Props) => {
+const TermItem = ({
+  term,
+  isEditMode,
+  termsData,
+  setTermsData,
+  index,
+}: Props) => {
   const { id, is_visible, is_required, title, content } = term
+
+  const { handleUpdateTermsData, handleDisabledTerm } = useUpdateTerms({
+    termsData,
+    setTermsData,
+  })
+
   const editModeColor = isEditMode
     ? {
         border_b: 'border-b-[0.5px] border-b-text-assistive',
@@ -50,7 +58,7 @@ const TermItem = ({ term, isEditMode, handleUpdateTermsData }: Props) => {
           </button>
         )}
         <div className="text-nowrap text-blue-primary btn1">
-          문항 {term.sort_order}.
+          문항 {index + 1}.
         </div>
       </div>
       <div className="w-full">
@@ -113,10 +121,9 @@ const TermItem = ({ term, isEditMode, handleUpdateTermsData }: Props) => {
                 size="sm"
                 isChecked={is_visible}
                 onClick={() => {
-                  handleUpdateTermsData({
-                    id: id,
-                    name: 'is_visible',
-                    value: !is_visible,
+                  handleDisabledTerm({
+                    id,
+                    is_visible,
                   })
                 }}
               />
