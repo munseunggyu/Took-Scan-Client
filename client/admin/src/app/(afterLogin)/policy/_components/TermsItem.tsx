@@ -44,7 +44,7 @@ const style = {
           )
         }
         <div className="btn1 text-nowrap text-blue-primary">
-          문항 {term.index + 1}.
+          문항 {term.sort_order}.
         </div>
       </div>
       <div className="w-full">

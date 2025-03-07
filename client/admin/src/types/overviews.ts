@@ -14,6 +14,6 @@ export interface Term {
   content: string
   isRequired: boolean
   isVisible: boolean
-  index: number
+  sort_order: number
 }
 export type TermsResponse = Common<{ terms: Term[] }>

@@ -57,7 +57,7 @@ const TermsContainer = ({type, isEditMode}: Props) => {
         
         const updatedTerms = newItems.map((item, idx) => ({
           ...item,
-          index: idx,
+          sort_order: idx + 1,
         }));
 
         return updatedTerms;
@@ -72,9 +72,8 @@ const TermsContainer = ({type, isEditMode}: Props) => {
 
   useEffect(() => {
     if(data && data.success) {
-      setTermsData(data.data.terms.map((item, idx) => ({
+      setTermsData(data.data.terms.map((item) => ({
         ...item,
-        index: idx
       })))
     }
   }, [data])
