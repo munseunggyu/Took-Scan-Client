@@ -226,14 +226,6 @@ export const ClientHeader = () => {
                       스캔하기
                     </Link>
                     <div className="w-4/5 border-t border-gray-400"></div>
-
-                    <Link
-                      href="/profile/order"
-                      className="w-full py-4 text-center hover:underline"
-                      onClick={() => setMenuOpen(false)}
-                    >
-                      주문조회
-                    </Link>
                   </div>
                 ) : (
                   <div className="flex flex-col items-center gap-6 text-black">
