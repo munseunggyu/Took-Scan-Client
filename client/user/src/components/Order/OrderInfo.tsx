@@ -6,7 +6,7 @@ import { StepNav } from '@/components/Order/StepNav'
 import { steps } from '@/utils/order'
 import { useQuery } from '@tanstack/react-query'
 import { Button, Icon, Tag } from '@tookscan/components'
-import { useCopy, useToast } from '@tookscan/hooks'
+import { useCopy, useModal, useToast } from '@tookscan/hooks'
 import { formatWon } from '@tookscan/utils'
 import domtoimage from 'dom-to-image'
 import { useRef } from 'react'
@@ -21,6 +21,7 @@ export const OrderInfo = ({
   const copy = useCopy()
   const orderInfoRef = useRef<HTMLDivElement>(null)
   const { showToast } = useToast()
+  const { closeModal } = useModal()
 
   const { data } = useQuery({
     queryKey: name ? ['guestOrder', name, orderId] : ['order', orderId],
@@ -125,7 +126,11 @@ export const OrderInfo = ({
   }
 
   return (
-    <div className="flex w-full flex-col gap-6 p-4" ref={orderInfoRef}>
+    <div
+      className="flex w-full flex-col gap-6 overflow-y-auto p-4"
+      style={{ maxHeight: 'calc(100vh - 4rem)' }}
+      ref={orderInfoRef}
+    >
       {/* 주문번호 */}
       <div className="flex items-center justify-between">
         <h2 className="whitespace-nowrap font-bold h2">주문번호</h2>
@@ -197,15 +202,23 @@ export const OrderInfo = ({
           ))}
         </div>
       </div>
-      <div className="flex space-x-4">
+      <div className="flex flex-col gap-4 lg:flex-row">
         <Button
           variant="secondary"
           size="md"
           onClick={handleSaveImage}
-          className="w-full"
+          className="w-full flex-1"
         >
           <Icon id="save" width={24} height={24} />
           이미지 저장
+        </Button>
+        <Button
+          variant="secondary"
+          size="md"
+          onClick={closeModal}
+          className="w-full flex-1"
+        >
+          닫기
         </Button>
       </div>
     </div>
