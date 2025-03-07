@@ -99,9 +99,23 @@ export const useUpdateTerms = ({
       return updatedTerms
     })
   }
+
+  const handleDeleteTerm = (id: number) => {
+    setTermsData((prev) => {
+      if (!prev) return prev
+      return prev
+        .filter((term) => term.id !== id)
+        .map((term, index) => ({
+          ...term,
+          sort_order: index + 1,
+        }))
+    })
+  }
+
   return {
     termsData,
     handleUpdateTermsData,
     handleDisabledTerm,
+    handleDeleteTerm,
   }
 }

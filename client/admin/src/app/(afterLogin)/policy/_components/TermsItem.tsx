@@ -23,10 +23,11 @@ const TermItem = ({
 }: Props) => {
   const { id, is_visible, is_required, title, content } = term
 
-  const { handleUpdateTermsData, handleDisabledTerm } = useUpdateTerms({
-    termsData,
-    setTermsData,
-  })
+  const { handleUpdateTermsData, handleDisabledTerm, handleDeleteTerm } =
+    useUpdateTerms({
+      termsData,
+      setTermsData,
+    })
 
   const editModeColor = isEditMode
     ? {
@@ -129,7 +130,10 @@ const TermItem = ({
               />
               <span>약관사용</span>
             </div>
-            <button className="ml-auto flex items-center text-error">
+            <button
+              className="ml-auto flex items-center text-error"
+              onClick={() => handleDeleteTerm(id)}
+            >
               삭제
               <Icon
                 className="relative top-[-2px] text-error"
