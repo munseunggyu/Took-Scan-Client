@@ -453,17 +453,18 @@ const ShippingInfo = React.memo(() => {
               placeholder="아파트 동/호수 등 상세 주소"
             />
           </Section>
+
+          <Section>
+            <TitleLabel size="lg" type="default" title="요청사항" />
+            <InputField
+              type="simple"
+              value={shippingInfo.request}
+              onChange={(e) => handleInputChange('request', e.target.value)}
+              placeholder="배송 시 요청사항을 입력해주세요."
+            />
+          </Section>
         </div>
       )}
-      <Section>
-        <TitleLabel size="lg" type="default" title="요청사항" />
-        <InputField
-          type="simple"
-          value={shippingInfo.request}
-          onChange={(e) => handleInputChange('request', e.target.value)}
-          placeholder="배송 시 요청사항을 입력해주세요."
-        />
-      </Section>
     </div>
   )
 })
