@@ -17,8 +17,6 @@ export const AnalysisTable = () => {
     queryFn: () => staticSummary(sDate, eDate),
   })
 
-  if (isLoading) return <div>Loading...</div>
-
   // 정렬: asc이면 원본 순서, desc이면 reverse
   const sortedStatistics = data?.data?.statistics
     ? sortOrder === 'asc'
@@ -69,6 +67,13 @@ export const AnalysisTable = () => {
             </td>
           </tr>
         ))}
+        {sortedStatistics.length === 0 && !isLoading && (
+          <tr>
+            <td colSpan={6} className="px-4 py-4 text-center text-gray-500">
+              데이터가 없습니다.
+            </td>
+          </tr>
+        )}
       </tbody>
     </table>
   )
