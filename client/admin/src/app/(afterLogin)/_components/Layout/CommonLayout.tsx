@@ -3,6 +3,7 @@
 import { Header } from '@/components'
 import type { LayoutProps } from '@/types'
 import { usePathname } from 'next/navigation'
+import { Suspense } from 'react'
 import { Sidebar } from './Sidebar'
 
 export const CommonLayout = ({ children }: LayoutProps) => {
@@ -47,12 +48,14 @@ export const CommonLayout = ({ children }: LayoutProps) => {
   }
 
   return (
-    <div className="flex max-h-screen w-full flex-row overflow-hidden bg-blue-secondary">
-      <Sidebar />
-      <main className="flex flex-1 flex-col gap-4 overflow-auto px-12 py-16">
-        <Header title={headerTitle} category={headerCategory} />
-        {children}
-      </main>
-    </div>
+    <Suspense fallback={<div>Loading...</div>}>
+      <div className="flex max-h-screen w-full flex-row overflow-hidden bg-blue-secondary">
+        <Sidebar />
+        <main className="flex flex-1 flex-col gap-4 overflow-auto px-12 py-16">
+          <Header title={headerTitle} category={headerCategory} />
+          {children}
+        </main>
+      </div>
+    </Suspense>
   )
 }

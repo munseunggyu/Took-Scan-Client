@@ -1,5 +1,6 @@
-import type { Term, TermsResponse, TermsType } from '@/types/'
+import type { TermsResponse } from '@/types'
 import { httpInstance } from '@tookscan/config'
+import type { Term, TermsType } from '@tookscan/types'
 
 export const fetchTerms = async (type: TermsType): Promise<Term[]> => {
   const response = await httpInstance

@@ -1,7 +1,12 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 'use client'
 
 import type { ApexOptions } from 'apexcharts'
-import Chart from 'react-apexcharts'
+import dynamic from 'next/dynamic'
+import { useEffect, useRef, useState } from 'react'
+const Chart = dynamic(() => import('react-apexcharts'), {
+  ssr: false,
+})
 
 export const VisitChart = ({
   visitData = [
@@ -42,6 +47,17 @@ export const VisitChart = ({
     { date: '2025-03-07', visitors: 2, pageViews: 2 },
   ],
 }) => {
+  const [isClient, setIsClient] = useState(false)
+  const chartRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    // setIsClient(true)
+  }, [])
+
+  if (!isClient) {
+    return null // 서버에서는 렌더링하지 않음
+  }
+
   const today = new Date()
   const maxDate = new Date(today)
   maxDate.setDate(today.getDate() + 4)
@@ -95,5 +111,9 @@ export const VisitChart = ({
       ]),
     },
   ]
-  return <Chart options={options} series={series} type="area" />
+  return (
+    <div ref={chartRef}>
+      <Chart options={options} series={series} type="area" />
+    </div>
+  )
 }
