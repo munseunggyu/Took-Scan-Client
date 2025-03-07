@@ -5,6 +5,7 @@ import type { Provider } from '../common'
 export type LoginRes = Common<{
   access_token: string
   refresh_token: string
+  account_type: AccountType
 }>
 
 export type UserInfoRes = Common<{

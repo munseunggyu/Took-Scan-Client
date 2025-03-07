@@ -4,7 +4,6 @@ import { useMutation } from '@tanstack/react-query'
 import { login } from '@tookscan/api'
 import { Button, InputField } from '@tookscan/components'
 import type { ErrorRes, LoginRes } from '@tookscan/types'
-import { devConsole } from '@tookscan/utils'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
@@ -15,6 +14,7 @@ const LoginForm = () => {
   })
 
   const router = useRouter()
+
   const { mutate: loginMutate } = useMutation<LoginRes, ErrorRes>({
     mutationFn: () => login(formValues.id, formValues.password),
     onSuccess: (data: LoginRes) => {
@@ -23,7 +23,7 @@ const LoginForm = () => {
       }
     },
     onError: (err) => {
-      devConsole.log('로그인 실패:', err)
+      alert(err.error)
     },
   })
 

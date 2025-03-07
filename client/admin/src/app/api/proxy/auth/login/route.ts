@@ -36,14 +36,30 @@ export async function POST(request: Request) {
     // ✅ 백엔드 응답을 LoginRes 타입으로 파싱
     const data: LoginRes = await backendResponse.json()
 
+    if (data.data?.account_type !== 'ADMIN') {
+      return NextResponse.json(
+        {
+          error: {
+            message: '접근 권한이 없습니다.',
+            code: '40300',
+          },
+        },
+        { status: 403 }
+      )
+    }
+
     // ✅ 백엔드 응답에서 Access Token과 Refresh Token 추출
     const accessToken = data?.data?.access_token
     const refreshToken = data?.data?.refresh_token
 
     if (!accessToken || !refreshToken) {
-      // 토큰이 없으면 400 에러 반환
       return NextResponse.json(
-        { error: '토큰이 포함되지 않은 응답입니다.' },
+        {
+          error: {
+            message: '토큰이 존재하지 않습니다.',
+            code: '40013',
+          },
+        },
         { status: 400 }
       )
     }

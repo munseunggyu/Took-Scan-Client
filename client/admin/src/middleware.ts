@@ -5,12 +5,16 @@ import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 
 export async function middleware(req: NextRequest) {
+  if (req.nextUrl.pathname.startsWith('/auth')) {
+    return NextResponse.next()
+  }
+
   const accessToken = req.cookies.get('access_token')?.value
   const refreshToken = req.cookies.get('refresh_token')?.value
 
   // 1) 토큰 자체가 없으면 바로 로그인 페이지로
   if (!accessToken) {
-    return NextResponse.redirect(new URL('/login', req.url))
+    return NextResponse.redirect(new URL('/auth/login', req.url))
   }
 
   // 2) 토큰 검증 & 관리자 권한 체크
@@ -26,7 +30,7 @@ export async function middleware(req: NextRequest) {
 
     // 관리자 권한이 없으면 여기서 바로 리다이렉트(재발급 시도 X)
     if (!isValidAdmin) {
-      return NextResponse.redirect(new URL('/login', req.url))
+      return NextResponse.redirect(new URL('/auth/login', req.url))
     }
   } catch (error) {
     // ─────────────────────────────────────────────────────────
@@ -67,7 +71,7 @@ export async function middleware(req: NextRequest) {
     }
 
     // 리프레시 토큰이 없거나, 재발급 실패하면 로그인 페이지로
-    return NextResponse.redirect(new URL('/login', req.url))
+    return NextResponse.redirect(new URL('/auth/login', req.url))
   }
 
   // 모든 검증을 통과하면 정상 진행
@@ -76,5 +80,5 @@ export async function middleware(req: NextRequest) {
 
 export const config = {
   // (1) matcher에서 `/admin/:path*`로 보호할 경로만 지정
-  matcher: ['/admin/:path*'],
+  matcher: ['/'],
 }

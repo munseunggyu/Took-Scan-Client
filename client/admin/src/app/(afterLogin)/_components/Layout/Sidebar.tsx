@@ -1,7 +1,8 @@
 'use client'
-import adminLogin from '@/assets/images/adminLogin.svg'
+
+import { useMutation } from '@tanstack/react-query'
+import { logout } from '@tookscan/api'
 import { Icon } from '@tookscan/components'
-import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
@@ -40,6 +41,13 @@ const menuItems = [
 
 export const Sidebar = () => {
   const pathname = usePathname()
+
+  const { mutate: logoutMutate } = useMutation({
+    mutationFn: logout,
+    onError: (err) => {
+      alert(err.message)
+    },
+  })
 
   const isMenuActive = (menuPath: string) => {
     return menuPath === '/'
@@ -102,10 +110,10 @@ export const Sidebar = () => {
       </nav>
 
       <div className="mt-auto flex flex-col pb-6">
-        <Link href="/">
-          <div className="flex items-center gap-3 rounded-md py-2 font-bold text-blue-primary">
-            <Image src={adminLogin} alt="Admin Login" width={18} height={18} />
-            <span>로그인</span>
+        <Link href="/auth/login" onClick={() => logoutMutate()}>
+          <div className="flex items-center gap-3 rounded-md py-2 font-bold text-error">
+            <Icon id="user" width={16} height={16} />
+            <span>로그아웃</span>
           </div>
         </Link>
       </div>
