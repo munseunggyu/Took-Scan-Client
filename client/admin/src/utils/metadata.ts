@@ -18,7 +18,6 @@ export async function generateMetadata() {
       images: ['/images/tookscan-thumbnail.png'],
       locale: 'ko_KR',
     },
-
     robots: {
       index: false,
       follow: false,
