@@ -41,7 +41,7 @@ export const Accordion = ({
       {contents && (
         <div
           className={`overflow-hidden transition-[max-height] duration-300 ${
-            isOpen ? 'max-h-40' : 'max-h-0'
+            isOpen ? '' : 'max-h-0'
           }`}
         >
           <div className="px-16 pb-4">
