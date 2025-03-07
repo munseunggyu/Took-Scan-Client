@@ -21,6 +21,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Button } from '@tookscan/components'
 import { useAuth, useModal } from '@tookscan/hooks'
 import Image from 'next/image'
+import { formatWon } from '@tookscan/utils'
 
 interface PurchaseProps {
   handleNextPage: () => void
@@ -346,10 +347,11 @@ const Purchase = ({ handleNextPage }: PurchaseProps) => {
           <p className="font-semibold btn2">배송비</p>
           <p>
             {hasNonDropBooks(books) ? (
-              '3000원'
+              formatWon(3000)
             ) : (
               <span className="text-blue-primary caption1">
-                <del className="text-black caption1">3,000원</del> 0원
+                <del className="text-black caption1">{formatWon(3000)}</del>{' '}
+                {formatWon(0)}
               </span>
             )}
           </p>

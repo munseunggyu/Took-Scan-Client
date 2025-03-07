@@ -1,4 +1,5 @@
 import { Icon } from '@tookscan/components'
+import { formatWon } from '@tookscan/utils'
 
 const ReasonablePrice = () => {
   return (
@@ -79,7 +80,7 @@ const ReasonablePrice = () => {
                   </div>
                 </div>
               </span>
-              <span className="text-black">3,000원</span>
+              <span className="text-black">{formatWon(3000)}</span>
             </div>
 
             <div className="border-t border-gray-200"></div>
@@ -89,12 +90,12 @@ const ReasonablePrice = () => {
                 <div className="group relative ml-1 inline-block">
                   <Icon id="infoCircle" width={16} height={16} />
                   <div className="absolute bottom-full left-1/2 hidden w-fit -translate-x-1/2 -translate-y-1 whitespace-nowrap rounded bg-gray-800 p-2 text-xs text-white group-hover:block">
-                    반환 배송비는 책의 무게와 <br className="md:hidden" />  배송되는 지역에 따라  차이가 있을
-                    수 있습니다.
+                    반환 배송비는 책의 무게와 <br className="md:hidden" />{' '}
+                    배송되는 지역에 따라 차이가 있을 수 있습니다.
                   </div>
                 </div>
               </span>
-              <span className="text-black">3,000원</span>
+              <span className="text-black">{formatWon(3000)}</span>
             </div>
           </div>
         </div>
