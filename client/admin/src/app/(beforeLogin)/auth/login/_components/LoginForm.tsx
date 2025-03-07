@@ -23,7 +23,8 @@ const LoginForm = () => {
       }
     },
     onError: (err) => {
-      alert(err.error)
+      if (err.error) alert(err.error.message)
+      else alert('로그인에 실패했습니다.')
     },
   })
 
