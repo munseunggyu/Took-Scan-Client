@@ -1,12 +1,14 @@
 'use client'
 
+import UserDetailModal from '@/app/_components/UserDetailModal'
 import type { ColumnDef } from '@tanstack/react-table'
 import { Icon } from '@tookscan/components'
 import { CheckButton } from '@tookscan/components/ui/CheckButton'
+import { useModal } from '@tookscan/hooks'
 import React from 'react'
 
 interface Option {
-  id: string
+  serialId: string
   name: string
   group: string
   phone: string
@@ -94,49 +96,19 @@ export const MemberColumns: ColumnDef<Option>[] = [
     enableSorting: false,
 
     cell: ({ row }) => {
-      const [isEditing, setIsEditing] = React.useState(false)
+      const { openModal } = useModal() // useModal 훅 사용
 
-      const [memoValue, setMemoValue] = React.useState(
-        row.getValue<number>('memo')?.toString() ?? ''
-      )
-
-      // 연필 아이콘 클릭 시
       const handlePencilClick = () => {
-        setIsEditing(true)
-      }
-
-      // 체크 아이콘 클릭 시
-      const handleCheckClick = () => {
-        // 1) 필요하다면 여기서 API 호출 or 상위 컴포넌트로 값 전달
-        // 2) 편집 모드 해제
-        setIsEditing(false)
+        openModal(<UserDetailModal />)
       }
 
       return (
         <div className="flex items-center justify-between">
-          {isEditing ? (
-            <input
-              type="text"
-              className="border px-2 py-1"
-              value={memoValue}
-              onChange={(e) => setMemoValue(e.target.value)}
-            />
-          ) : (
-            <span>{memoValue}</span>
-          )}
+          <div>{row.getValue('memo')}</div>
 
-          {isEditing ? (
-            // 편집 모드일 때 = 체크 아이콘
-            <button onClick={handleCheckClick}>
-              <Icon id="blueCheck" width={27} height={26} />
-            </button>
-          ) : (
-            <>
-              <button onClick={handlePencilClick}>
-                <Icon id="pencil" width={27} height={26} />
-              </button>
-            </>
-          )}
+          <button onClick={handlePencilClick}>
+            <Icon id="pencil" width={27} height={26} />
+          </button>
         </div>
       )
     },
