@@ -1,19 +1,26 @@
 import { Icon, Tag } from '@tookscan/components'
+import type { OrderStatus } from '@tookscan/types'
 import clsx from 'clsx'
+import Link from 'next/link'
 
 interface WorkStatusButtonProps {
   iconId: string
   alert?: number
   children: React.ReactNode
+  status: OrderStatus | null
 }
 
 export const WorkStatusButton = ({
   iconId,
   alert = 0,
   children,
+  status,
 }: WorkStatusButtonProps) => {
   return (
-    <button className="relative flex w-24 flex-col items-center justify-center gap-3 rounded-2xl p-4 transition-colors duration-300 hover:bg-blue-pressed">
+    <Link
+      href={`/orders/list?order-status=${status}`}
+      className="relative flex w-24 flex-col items-center justify-center gap-3 rounded-2xl p-4 transition-colors duration-300 hover:bg-blue-pressed"
+    >
       <Icon
         id={iconId}
         width={26}
@@ -33,6 +40,6 @@ export const WorkStatusButton = ({
       >
         {alert}
       </Tag>
-    </button>
+    </Link>
   )
 }
