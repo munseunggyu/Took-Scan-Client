@@ -92,6 +92,7 @@ const TermItem = ({
             )}
             disabled={!isEditMode}
             placeholder="약관 내용을 입력해주세요."
+            name="content"
             onChange={(e) =>
               handleUpdateTermsData({
                 id: id,

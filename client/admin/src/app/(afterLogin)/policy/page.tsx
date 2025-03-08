@@ -1,13 +1,14 @@
 'use client'
 
-import { fetchTerms, putTerms } from '@/api'
+import { fetchTerms, postTerms, putTerms } from '@/api'
 import { TapBar } from '@/components'
 import type { Term } from '@/types'
 import { TermsType } from '@/types'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { Button } from '@tookscan/components'
+import { Button, Icon } from '@tookscan/components'
 import { useEffect, useState } from 'react'
 import TermsDragEndDrop from './_components/TermsDragEndDrop'
+import { useUpdateTerms } from './_hooks'
 
 const PolicyPage = () => {
   const [isEditMode, setIsEditMode] = useState(false)
@@ -30,26 +31,21 @@ const PolicyPage = () => {
   const visibleTerms = termsData?.filter((term) => term.is_visible) ?? null
   const inVisibleTerms = termsData?.filter((term) => !term.is_visible) ?? null
 
-  // 위로
-  const { mutate } = useMutation({
+  const { mutateAsync } = useMutation({
     mutationKey: queryKey,
-    mutationFn: () => putTerms(termsData!),
+    mutationFn: (termsData: Term[]) => putTerms(termsData),
   })
 
-  const cancelEditMode = () => {
-    setIsEditMode(false)
-  }
+  const { addEmptyTerm } = useUpdateTerms({
+    termsData,
+    setTermsData,
+  })
 
-  const handleChangeEditmode = () => {
-    if (!isEditMode) {
-      setIsEditMode(true)
-      return
-    }
-    cancelEditMode()
-    mutate()
+  const handleAddMode = () => {
+    addEmptyTerm()
+    setIsEditMode(true)
   }
-
-  useEffect(() => {
+  const termsInitialize = () => {
     if (data && data.success) {
       setTermsData(
         data.data.terms.map((item) => ({
@@ -57,11 +53,62 @@ const PolicyPage = () => {
         }))
       )
     }
+  }
+
+  const cancelEditMode = () => {
+    termsInitialize()
+    setIsEditMode(false)
+  }
+
+  const handleChangeEditmode = async () => {
+    if (!isEditMode) {
+      setIsEditMode(true)
+      return
+    }
+    if (!termsData) return
+    // 추가가 있을경우 post 호출이후 put 요청
+    const addTermData = termsData.find((term) => term.id === 0)
+    let payload = termsData
+    if (addTermData) {
+      // reponse의 id값을 새로 추가한 값의 id로 할당해야한다.
+      const response = await postTerms({
+        type: addTermData.type,
+        title: addTermData.title,
+        content: addTermData.content,
+        is_required: addTermData.is_required,
+        is_visible: addTermData.is_visible,
+      })
+      if (response.error) return
+      payload = termsData.map((term) => {
+        if (term.id === 0) {
+          return {
+            id: response.data.id,
+            type: addTermData.type,
+            title: addTermData.title,
+            content: addTermData.content,
+            is_required: addTermData.is_required,
+            is_visible: addTermData.is_visible,
+            sort_order: addTermData.sort_order,
+          }
+        }
+        return term
+      })
+    }
+    await mutateAsync(payload)
+    setIsEditMode(false)
+  }
+
+  useEffect(() => {
+    termsInitialize()
   }, [data])
 
+  useEffect(() => {
+    cancelEditMode()
+  }, [selectedTab])
+
   return (
-    <section className="flex-1 space-y-6 rounded-xl bg-white p-6">
-      <div className="flex items-center">
+    <section className="flex-1 rounded-xl bg-white py-6">
+      <div className="flex items-center px-6">
         <div>
           <TapBar
             tabs={tabList}
@@ -69,6 +116,7 @@ const PolicyPage = () => {
             selectedIndex={selectedTab}
           />
         </div>
+        {/* <button onClick={test}>test</button> */}
         <div className="mb-5 ml-auto space-x-4">
           {isEditMode && (
             <Button
@@ -88,8 +136,8 @@ const PolicyPage = () => {
       </div>
 
       {isLoading ? (
-        <div className="lex flex-1 items-center justify-center">
-          'Loading...'
+        <div className="mt-[25%] flex flex-1 items-center justify-center">
+          Loading...
         </div>
       ) : (
         <div>
@@ -99,13 +147,24 @@ const PolicyPage = () => {
             termsData={visibleTerms}
             setTermsData={setTermsData}
           />
-          <hr />
+          {inVisibleTerms && inVisibleTerms?.length > 0 && (
+            <hr className="text-text-assistive" />
+          )}
           <TermsDragEndDrop
             type={type}
             isEditMode={isEditMode}
             termsData={inVisibleTerms}
             setTermsData={setTermsData}
           />
+          {!isEditMode && (
+            <button
+              className="mx-atuo mx-auto flex text-blue-primary btn2"
+              onClick={handleAddMode}
+            >
+              약관추가
+              <Icon id="plus" width={16} height={16} className="" />
+            </button>
+          )}
         </div>
       )}
     </section>

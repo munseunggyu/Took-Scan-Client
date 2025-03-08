@@ -65,7 +65,7 @@ const TermsDragEndDrop = ({ isEditMode, termsData, setTermsData }: Props) => {
 
   return (
     <div
-      className="mt-0 flex-1"
+      className="mt-0 flex-1 px-6"
       style={{
         marginTop: 0,
       }}

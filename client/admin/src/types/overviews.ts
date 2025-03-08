@@ -16,4 +16,8 @@ export interface Term {
   is_visible: boolean
   sort_order: number
 }
+
 export type TermsResponse = Common<{ terms: Term[] }>
+
+// 약관 추가 API 응답 값
+export type TermPostResponse = Common<{ id: number }>

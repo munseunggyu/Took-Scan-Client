@@ -112,10 +112,29 @@ export const useUpdateTerms = ({
     })
   }
 
+  const addEmptyTerm = () => {
+    setTermsData((prev) => {
+      if (!prev) return prev
+      return [
+        {
+          id: 0,
+          title: '',
+          content: '',
+          type: prev[0].type,
+          is_required: true,
+          is_visible: true,
+          sort_order: 1,
+        },
+        ...prev,
+      ].map((term, index) => ({ ...term, sort_order: index + 1 }))
+    })
+  }
+
   return {
     termsData,
     handleUpdateTermsData,
     handleDisabledTerm,
     handleDeleteTerm,
+    addEmptyTerm,
   }
 }
