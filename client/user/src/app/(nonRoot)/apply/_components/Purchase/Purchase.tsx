@@ -57,7 +57,7 @@ const Purchase = ({
 
     setTransitionState('entering')
     const timeout = setTimeout(() => setTransitionState('entered'), 100)
-    sssd
+
     return () => clearTimeout(timeout)
   }, [pageIndex])
 
