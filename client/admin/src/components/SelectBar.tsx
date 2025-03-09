@@ -3,19 +3,19 @@
 import { Icon } from '@tookscan/components'
 import { useEffect, useState } from 'react'
 
-interface OptionBarProps {
+interface SelectBarProps {
   selectedCount: number
   extraActionText?: string // 추가 버튼 텍스트 (없으면 표시 X)
   onExtraAction?: () => void
   onDelete?: () => void
 }
 
-export const OptionBar = ({
+export const SelectBar = ({
   selectedCount,
   extraActionText,
   onExtraAction,
   onDelete,
-}: OptionBarProps) => {
+}: SelectBarProps) => {
   const [isDeleted, setIsDeleted] = useState(false)
 
   // 선택 개수가 변경되면 다시 표시

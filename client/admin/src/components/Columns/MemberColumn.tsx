@@ -8,6 +8,7 @@ import { useModal } from '@tookscan/hooks'
 import React from 'react'
 
 interface Option {
+  userId: string
   serialId: string
   name: string
   group: string
@@ -41,10 +42,17 @@ export const MemberColumns: ColumnDef<Option>[] = [
     size: 50,
   },
   {
-    accessorKey: 'id',
+    accessorKey: 'userId',
+    header: '유저 아이디',
+    enableHiding: true,
+    enableSorting: false,
+    cell: ({ row }) => <div>{row.getValue('userId')}</div>,
+  },
+  {
+    accessorKey: 'serialId',
     header: '아이디',
     enableSorting: false,
-    cell: ({ row }) => <div>{row.getValue('id')}</div>,
+    cell: ({ row }) => <div>{row.getValue('serialId')}</div>,
   },
   {
     accessorKey: 'name',
@@ -99,7 +107,17 @@ export const MemberColumns: ColumnDef<Option>[] = [
       const { openModal } = useModal() // useModal 훅 사용
 
       const handlePencilClick = () => {
-        openModal(<UserDetailModal />)
+        openModal(
+          <UserDetailModal
+            userId={row.original.userId}
+            onClose={function (): void {
+              throw new Error('Function not implemented.')
+            }}
+            onSuccess={function (): void {
+              throw new Error('Function not implemented.')
+            }}
+          />
+        )
       }
 
       return (
@@ -107,7 +125,12 @@ export const MemberColumns: ColumnDef<Option>[] = [
           <div>{row.getValue('memo')}</div>
 
           <button onClick={handlePencilClick}>
-            <Icon id="pencil" width={27} height={26} />
+            <Icon
+              id="pencil"
+              width={27}
+              height={26}
+              className="text-blue-primary"
+            />
           </button>
         </div>
       )

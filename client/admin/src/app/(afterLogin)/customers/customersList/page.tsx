@@ -10,13 +10,11 @@ import type { Group } from '../../../../api/group'
 import { getGroupsBriefs } from '../../../../api/group'
 import CreateGroupModal from '@/app/_components/CreateGroupModal'
 import EditGroupModal from '@/app/_components/EditGroupModal'
+import { SelectBar } from '@/components'
 
-/**
- * 페이지 컴포넌트
- */
 const ConsumerListPage = () => {
-  // 멤버(회원) 정보 인터페이스
   interface Member {
+    userId: string
     isChecked: boolean
     serialId: string
     name: string
@@ -123,8 +121,10 @@ const ConsumerListPage = () => {
           </button>
         </div>
         {/* 오른쪽 회원 목록 테이블 */}
-        <div className="w-full rounded-md bg-white p-6">
+        <div className="w-full gap-y-4 rounded-md bg-white p-6">
           <h1 className="text-[1.5rem] font-semibold">전체</h1>
+          <SelectBar selectedCount={0} />
+
           {loading ? <p>로딩 중...</p> : <MemberTable data={members} />}
         </div>
       </div>

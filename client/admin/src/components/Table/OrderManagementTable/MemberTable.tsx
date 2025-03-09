@@ -3,6 +3,7 @@ import { MemberColumns } from '../../Columns/MemberColumn'
 import { DataTable } from '../DataTable'
 
 interface Member {
+  userId: string
   serialId: string
   name: string
   group: string

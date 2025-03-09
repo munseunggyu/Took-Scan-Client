@@ -2,7 +2,7 @@ import { httpInstance } from '@tookscan/config'
 import type { UserListRes, UserDetailRes } from '@/types'
 
 interface MappedUser {
-  id: string
+  userId: string
   serialId: string
   name: string
   phone: string
@@ -14,7 +14,7 @@ interface MappedUser {
   memo: string
 }
 
-interface DetailUser {
+export interface DetailUser {
   serialId: string
   name: string
   provider: 'DEFAULT' | 'KAKAO' | 'GOOGLE'
@@ -82,7 +82,7 @@ export const getUserOverview = async (
   size: number = 10
 ): Promise<MappedUser[]> => {
   try {
-    const response = await httpInstance.get('admins/users/overviews', {
+    const response = await httpInstance.get(`admins/users/overviews`, {
       searchParams: {
         'search-type': searchType || '',
         search: search || '',
@@ -97,7 +97,7 @@ export const getUserOverview = async (
 
     if (result && result.data && result.data.users) {
       const mappedUsers: MappedUser[] = result.data.users.map((user) => ({
-        id: user.id,
+        userId: user.id,
         serialId: user.serial_id,
         name: user.name,
         phone: user.phone_number,
@@ -128,9 +128,9 @@ export const deleteUser = async (user_ids: string[]): Promise<void> => {
 
 export const putUserDetail = async (
   id: string,
-  userData: UserListRes
+  userData: DetailUser
 ): Promise<void> => {
-  await httpInstance.put('admins/users/${id}', {
+  await httpInstance.put(`admins/users/${id}`, {
     json: userData,
   })
 }

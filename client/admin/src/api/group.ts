@@ -37,3 +37,13 @@ export const patchGroup = async (
 export const deleteGroup = async (id: number): Promise<void> => {
   await httpInstance.delete(`admins/groups/${id}`)
 }
+
+export const putGroups = async (
+  user_ids: string[],
+  group_ids: string[]
+): Promise<void> => {
+  const response = await httpInstance.post('admins/groups/users', {
+    json: { user_ids, group_ids },
+  })
+  return response.json()
+}
