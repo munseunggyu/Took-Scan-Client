@@ -58,43 +58,38 @@ const Exclusive = () => {
         <div className="flex items-center justify-center overflow-hidden py-10">
           <div
             ref={sliderRef}
-            className="hide-scrollbar flex gap-6 overflow-x-scroll"
-            style={{ scrollBehavior: 'smooth', whiteSpace: 'nowrap' }}
+            className="hide-scrollbar flex gap-6 overflow-x-scroll scroll-smooth whitespace-nowrap"
           >
             {[...features2, ...features2].map((feature, index) => (
               <div
                 key={`${feature.title}-${index}`}
-                className="relative h-[20rem] w-[20rem] flex-none overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#5592FC_0%,#5894FC_50%,#93BBFF_100%)] p-6 shadow-md lg:w-[30rem]"
+                className="relative h-[16.5rem] w-[19.75rem] flex-none overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#5592FC_0%,#5894FC_50%,#93BBFF_100%)] shadow-md lg:h-[23.75rem] lg:w-[32.5rem]"
               >
-                <div className="flex flex-row">
-                  <div className="z-10 flex flex-col justify-end">
-                    <div>
-                      <div className="mb-3 flex flex-row flex-wrap gap-2">
-                        {feature.tag.split('|').map((tagItem, i) => (
-                          <span
-                            key={i}
-                            className="inline-block rounded-full bg-white px-3 py-1 text-[0.875rem] font-semibold text-blue-primary shadow"
-                          >
-                            {tagItem.trim()}
-                          </span>
-                        ))}
-                      </div>
-                      <h3 className="whitespace-pre-line font-semibold text-white h1">
-                        {feature.title}
-                      </h3>
-                      <p className="mb-4 whitespace-pre-line text-white body2">
-                        {feature.desc}
-                      </p>
-                    </div>
+                <div className="absolute bottom-[1rem] left-[1rem] z-10 lg:bottom-[2.5rem] lg:left-[2.5rem]">
+                  <div className="mb-3 flex flex-row flex-wrap gap-2">
+                    {feature.tag.split('|').map((tagItem, i) => (
+                      <span
+                        key={i}
+                        className="inline-block rounded-full bg-white px-3 py-1 text-sm font-semibold text-blue-primary shadow md:text-base lg:text-lg"
+                      >
+                        {tagItem.trim()}
+                      </span>
+                    ))}
                   </div>
-                  <div className="absolute right-[-1.8rem] top-1/2 z-0 h-[13rem] w-[13rem] -translate-y-1/2 lg:h-[18rem] lg:w-[18rem]">
-                    <Image
-                      src={feature.img || ''}
-                      alt={feature.alt || 'default alt text'}
-                      fill
-                      className="object-contain"
-                    />
-                  </div>
+                  <h3 className="whitespace-pre-line text-base font-semibold text-white h1 md:text-lg lg:text-xl">
+                    {feature.title}
+                  </h3>
+                  <p className="mb-4 whitespace-pre-line text-xs text-white body2 md:text-sm lg:text-base">
+                    {feature.desc}
+                  </p>
+                </div>
+                <div className="absolute right-[-1.8rem] top-1/2 z-0 h-[13rem] w-[13rem] -translate-y-1/2 lg:h-[18rem] lg:w-[18rem]">
+                  <Image
+                    src={feature.img || ''}
+                    alt={feature.alt || 'default alt text'}
+                    fill
+                    className="object-contain"
+                  />
                 </div>
               </div>
             ))}
