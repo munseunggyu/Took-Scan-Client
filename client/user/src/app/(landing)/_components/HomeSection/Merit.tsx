@@ -2,8 +2,11 @@ import { Icon } from '@tookscan/components'
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import Document from '../../_assets/image/home/documents.svg'
+import DocumentMobile from '../../_assets/image/home/documentsMobile.svg'
 import MinPrice from '../../_assets/image/home/minPrice.svg'
+import MinPriceMobile from '../../_assets/image/home/minPriceMobile.svg'
 import Speed from '../../_assets/image/home/speed.svg'
+import SpeedMobile from '../../_assets/image/home/speedMobile.svg'
 
 const features = [
   {
@@ -11,18 +14,21 @@ const features = [
     title: '합법적인 스캔',
     desc: '법률 자료부터 특허 출원까지! \n 툭스캔에서 2년간 꼼꼼히 준비했어요',
     image: Document,
+    mobileImage: DocumentMobile,
   },
   {
     id: 1,
     title: '업계 최저가 도전',
     desc: '1페이지에 단, 10원! 믿겨지시나요? \n 업계 최저가로 툭스캔을 만나보세요',
     image: MinPrice,
+    mobileImage: MinPriceMobile,
   },
   {
     id: 2,
     title: '빠른신청 & 간편한 결제',
     desc: '시간을 아끼고, 더 큰 가치를 만드세요! \n소중한 시간을 절약하세요',
     image: Speed,
+    mobileImage: SpeedMobile,
   },
 ]
 
@@ -129,11 +135,11 @@ const Merit = () => {
             {/* 스크린샷 mockup */}
             <div className="mt-16 flex flex-col">
               <div className="flex-1">
-                <div className="h-full w-full justify-end rounded-t-lg bg-[#C2DCFF]">
+                <div className="h-full w-full justify-end rounded-t-lg">
                   <Image
                     src={features[selectedIndex].image || ''}
                     alt="툭스캔 메인화면"
-                    className="h-full w-full justify-end object-cover"
+                    className="h-full w-full object-contain"
                   />
                 </div>
               </div>
@@ -164,13 +170,13 @@ const Merit = () => {
                     <p className="mt-2 whitespace-pre-line text-gray-600">
                       {feature.desc}
                     </p>
-                    <div className="mt-[2rem] h-full max-h-[16rem] w-full max-w-[20rem] justify-end overflow-hidden rounded-lg bg-[#C2DCFF]">
+                    <div className="mt-[2rem] h-full max-h-[20rem] w-full max-w-[24rem] overflow-hidden rounded-lg">
                       <Image
-                        src={feature.image}
+                        src={feature.mobileImage}
                         alt={feature.title}
                         width={900}
                         height={900}
-                        className="mt-[1.8rem] flex h-full w-full overflow-hidden"
+                        className="flex h-full w-full object-contain"
                       />
                     </div>
                   </div>
