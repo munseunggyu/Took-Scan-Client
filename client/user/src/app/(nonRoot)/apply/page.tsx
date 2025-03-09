@@ -71,7 +71,7 @@ const ApplyContent = () => {
   }, [books, ignoreBeforeUnload])
 
   return (
-    <div className="flex w-full flex-col">
+    <div className="flex w-full flex-col items-center">
       {/* 상단 배너 */}
       <Banner type={3} />
 
