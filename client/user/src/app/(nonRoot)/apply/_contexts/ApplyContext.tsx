@@ -14,6 +14,8 @@ interface ApplyContextType {
   terms: Record<number, boolean>
   setTerms: React.Dispatch<React.SetStateAction<Record<number, boolean>>>
   ignoreBeforeUnload: React.MutableRefObject<boolean>
+  isDropdownOpen: boolean
+  setIsDropdownOpen: React.Dispatch<React.SetStateAction<boolean>>
 }
 
 const ApplyContext = createContext<ApplyContextType | undefined>(undefined)
@@ -25,6 +27,7 @@ export const ApplyProvider = ({ children }: { children: ReactNode }) => {
     useState<ShippingInfo>(initialShippingInfo)
   const [terms, setTerms] = useState<Record<number, boolean>>({})
   const ignoreBeforeUnload = useRef<boolean>(false)
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false)
 
   const updateShippingAddress = (data: Partial<ShippingInfo>) => {
     setShippingInfo((prev) => ({ ...prev, ...data }))
@@ -43,6 +46,8 @@ export const ApplyProvider = ({ children }: { children: ReactNode }) => {
         terms,
         setTerms,
         ignoreBeforeUnload,
+        isDropdownOpen,
+        setIsDropdownOpen,
       }}
     >
       {children}

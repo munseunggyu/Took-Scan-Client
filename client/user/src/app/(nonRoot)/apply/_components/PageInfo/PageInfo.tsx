@@ -16,8 +16,12 @@ const stepDetails: Record<number, { title: string; description: string }> = {
     description: '이용 약관에 동의해주세요.',
   },
 }
+interface PageInfoProps {
+  handlePrevPage: () => void
+  setIsDropdownOpen: (open: boolean) => void // 추가됨
+}
 
-const PageInfo = ({ handlePrevPage }: { handlePrevPage: () => void }) => {
+const PageInfo = ({ handlePrevPage, setIsDropdownOpen }: PageInfoProps) => {
   const { pageIndex } = useApplyContext()
 
   return (
@@ -49,7 +53,10 @@ const PageInfo = ({ handlePrevPage }: { handlePrevPage: () => void }) => {
       {pageIndex !== 0 && (
         <button
           className={clsx('flex text-blue-primary btn2')}
-          onClick={handlePrevPage}
+          onClick={() => {
+            setIsDropdownOpen(false)
+            handlePrevPage()
+          }}
         >
           &lt; 이전으로
         </button>

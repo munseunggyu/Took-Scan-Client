@@ -20,10 +20,14 @@ const ApplyContent = () => {
   const [transitionState, setTransitionState] = useState<
     'entering' | 'entered' | 'exiting'
   >('entered')
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false)
 
   const handleNextPage = () => {
     if (transitionState !== 'entered') return
 
+    if (isDropdownOpen) {
+      setIsDropdownOpen(false)
+    }
     setTransitionState('exiting')
 
     setTimeout(() => {
@@ -35,6 +39,9 @@ const ApplyContent = () => {
   const handlePrevPage = () => {
     if (transitionState !== 'entered') return
 
+    if (isDropdownOpen) {
+      setIsDropdownOpen(false)
+    }
     setTransitionState('exiting')
 
     setTimeout(() => {
@@ -77,7 +84,10 @@ const ApplyContent = () => {
         )}
       >
         {/* 단계 안내 (PageInfo) */}
-        <PageInfo handlePrevPage={handlePrevPage} />
+        <PageInfo
+          handlePrevPage={handlePrevPage}
+          setIsDropdownOpen={setIsDropdownOpen}
+        />
 
         {/* 데스크톱(LG 이상)에서 row 레이아웃 */}
         <div className="flex w-full flex-col items-start gap-12 lg:flex-row">
@@ -99,6 +109,8 @@ const ApplyContent = () => {
               <Purchase
                 handleNextPage={handleNextPage}
                 handlePrevPage={handlePrevPage}
+                isDropdownOpen={isDropdownOpen}
+                setIsDropdownOpen={setIsDropdownOpen}
               />
             </div>
           ) : (
@@ -125,6 +137,8 @@ const ApplyContent = () => {
           <Purchase
             handleNextPage={handleNextPage}
             handlePrevPage={handlePrevPage}
+            isDropdownOpen={isDropdownOpen}
+            setIsDropdownOpen={setIsDropdownOpen}
           />
         </div>
       )}

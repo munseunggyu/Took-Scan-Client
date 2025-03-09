@@ -26,9 +26,15 @@ import Image from 'next/image'
 interface PurchaseProps {
   handleNextPage: () => void
   handlePrevPage: () => void
+  isDropdownOpen: boolean
+  setIsDropdownOpen: (open: boolean) => void
 }
 
-const Purchase = ({ handleNextPage }: PurchaseProps) => {
+const Purchase = ({
+  handleNextPage,
+  isDropdownOpen,
+  setIsDropdownOpen,
+}: PurchaseProps) => {
   const {
     books,
     pageIndex,
@@ -56,7 +62,7 @@ const Purchase = ({ handleNextPage }: PurchaseProps) => {
   }, [pageIndex])
 
   // 책 리스트 펼침/접힘 상태 (모바일에서만 사용)
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false)
+  // const [isDropdownOpen, setIsDropdownOpen] = useState(false)
 
   // Bottom Sheet 드래그 상태 (모바일)
   // const [touchStartY, setTouchStartY] = useState<number | null>(null)
