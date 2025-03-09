@@ -20,8 +20,8 @@ import { useQuery } from '@tanstack/react-query'
 import { Button } from '@tookscan/components'
 import { useAuth, useModal } from '@tookscan/hooks'
 import { TermsType, type Term } from '@tookscan/types'
-import Image from 'next/image'
 import { formatWon } from '@tookscan/utils'
+import Image from 'next/image'
 
 interface PurchaseProps {
   handleNextPage: () => void
@@ -365,6 +365,9 @@ const Purchase = ({ handleNextPage }: PurchaseProps) => {
         variant="primary"
         disabled={isButtonDisabled()}
         onClick={() => {
+          if (isDropdownOpen) {
+            setIsDropdownOpen(false)
+          }
           if (pageIndex === 0 || pageIndex === 1) {
             handleNextPage()
           } else if (pageIndex === 2) {
