@@ -11,6 +11,8 @@ import { getGroupsBriefs } from '../../../../api/group'
 import CreateGroupModal from '@/app/_components/CreateGroupModal'
 import EditGroupModal from '@/app/_components/EditGroupModal'
 import { SelectBar } from '@/components'
+import { Pagination } from '@/components'
+import SelectedGroupModal from '@/app/_components/SelectGroupModal'
 
 const ConsumerListPage = () => {
   interface Member {
@@ -31,6 +33,7 @@ const ConsumerListPage = () => {
   const [loading, setLoading] = useState(true)
   const [groups, setGroups] = useState<Group[]>([])
   const [selectedGroupId, setSelectedGroupId] = useState<number | null>(null)
+  const [selectedMembers, setSelectedMembers] = useState<string[]>([])
 
   const { openModal, closeModal } = useModal()
 
@@ -50,6 +53,22 @@ const ConsumerListPage = () => {
     } finally {
       setLoading(false)
     }
+  }
+  const handleOpenSelectedGroupModal = () => {
+    openModal(
+      <SelectedGroupModal
+        onClose={closeModal}
+        onSuccess={fetchUserList}
+        selectedUserIds={selectedMembers}
+      />
+    )
+  }
+
+  // 회원 체크 상태 업데이트
+  const handleSelectMember = (userId: string, isChecked: boolean) => {
+    setSelectedMembers((prev) =>
+      isChecked ? [...prev, userId] : prev.filter((id) => id !== userId)
+    )
   }
 
   const fetchGroups = async () => {
@@ -82,7 +101,11 @@ const ConsumerListPage = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      <SearchBar onSearch={() => {}} />
+      <SearchBar
+        onSearch={() => {
+          handleOpenSelectedGroupModal
+        }}
+      />
       <div className="flex flex-row gap-4">
         {/* 왼쪽 그룹 목록 */}
         <div className="w-full min-w-[10.25rem] max-w-[15rem] rounded-md bg-white p-4">
@@ -123,10 +146,26 @@ const ConsumerListPage = () => {
         {/* 오른쪽 회원 목록 테이블 */}
         <div className="flex w-full flex-col gap-4 rounded-md bg-white p-6">
           <h1 className="text-[1.5rem] font-semibold">전체</h1>
-          <SelectBar selectedCount={0} />
+          <SelectBar
+            selectedCount={selectedMembers.length}
+            extraActionText="그룹 지정"
+            onExtraAction={handleOpenSelectedGroupModal}
+          />
 
-          {loading ? <p>로딩 중...</p> : <MemberTable data={members} />}
+          {loading ? (
+            <p>로딩 중...</p>
+          ) : (
+            <MemberTable data={members} onSelectMember={handleSelectMember} />
+          )}
         </div>
+      </div>
+      <div className="flex w-full items-center justify-center">
+        <Pagination
+          totalPages={0}
+          onPageChange={(page: number): void => {
+            console.log(`Page changed to: ${page}`)
+          }}
+        />
       </div>
     </div>
   )

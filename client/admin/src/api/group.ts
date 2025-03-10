@@ -40,9 +40,9 @@ export const deleteGroup = async (id: number): Promise<void> => {
 
 export const putGroups = async (
   user_ids: string[],
-  group_ids: string[]
+  group_ids: number[]
 ): Promise<void> => {
-  const response = await httpInstance.post('admins/groups/users', {
+  const response = await httpInstance.put('admins/groups/users', {
     json: { user_ids, group_ids },
   })
   return response.json()

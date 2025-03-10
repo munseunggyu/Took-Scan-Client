@@ -1,39 +1,87 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Button, Confirm } from '@tookscan/components'
-import { postGroups } from '@/api/group'
+import { getGroupsBriefs, putGroups } from '@/api/group'
+import { CheckButton } from '@tookscan/components'
 
 interface SelectedGroupModalProps {
   onClose: () => void
   onSuccess: () => void
+  selectedUserIds: string[]
+}
+
+interface Group {
+  id: number
+  name: string
 }
 
 const SelectedGroupModal = ({
   onClose,
   onSuccess,
+  selectedUserIds,
 }: SelectedGroupModalProps) => {
-  const [groupName, setGroupName] = useState('')
+  const [groups, setGroups] = useState<Group[]>([])
+  const [selectedGroupId, setSelectedGroupId] = useState<number | null>(null)
 
-  const handleSelectedGroup = async () => {
+  useEffect(() => {
+    const fetchGroups = async () => {
+      try {
+        const groupsData = await getGroupsBriefs()
+        console.log('Fetched groups:', groupsData)
+        if (!Array.isArray(groupsData)) {
+          throw new Error('getGroupsBriefs did not return an array')
+        }
+        setGroups(groupsData)
+      } catch (error) {
+        console.error('Error fetching groups:', error)
+        setGroups([])
+      }
+    }
+    fetchGroups()
+  }, [])
+
+  const handleGroupSelection = (groupId: number) => {
+    setSelectedGroupId(groupId)
+  }
+
+  const handleSave = async () => {
+    if (selectedGroupId === null || selectedUserIds.length === 0) {
+      alert('그룹과 회원을 선택해주세요.')
+      return
+    }
+
     try {
-      await postGroups(groupName)
+      await putGroups(selectedUserIds, [selectedGroupId])
+      alert('회원이 그룹에 추가되었습니다.')
       onSuccess()
       onClose()
     } catch (error) {
-      console.error('Error creating group:', error)
+      console.error('그룹 추가 실패:', error)
+      alert('그룹 추가 중 오류가 발생했습니다.')
     }
   }
 
   return (
-    <Confirm title="그룹지정">
-      <div className="flex w-full flex-col gap-6">
-        <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
-          <input
-            type="text"
-            placeholder="그룹 이름"
-            className="border-none bg-transparent focus:outline-none"
-            value={groupName}
-            onChange={(e) => setGroupName(e.target.value)}
-          />
+    <Confirm title="그룹 지정">
+      <div className="flex w-full flex-col gap-4">
+        <div className="flex flex-col gap-3">
+          {groups.map((group) => (
+            <div
+              key={group.id}
+              className={`flex w-full items-center justify-between rounded-md p-4 ${
+                selectedGroupId === group.id ? 'bg-blue-secondary' : ''
+              }`}
+              onClick={() => handleGroupSelection(group.id)}
+            >
+              <span>{group.name}</span>
+              <CheckButton
+                isChecked={selectedGroupId === group.id}
+                size="lg"
+                onClick={() => {
+                  handleGroupSelection(group.id)
+                }}
+              />
+            </div>
+          ))}
         </div>
         <div className="flex w-full gap-3">
           <Button
@@ -48,7 +96,8 @@ const SelectedGroupModal = ({
             className="flex-1"
             variant="primary"
             size="md"
-            onClick={handleSelectedGroup}
+            onClick={handleSave}
+            disabled={selectedGroupId === null || selectedUserIds.length === 0}
           >
             저장
           </Button>

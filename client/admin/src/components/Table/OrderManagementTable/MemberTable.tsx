@@ -20,6 +20,11 @@ interface MemberTableProps {
   data: Member[]
 }
 
-export const MemberTable = ({ data }: MemberTableProps) => (
-  <DataTable data={data} columns={MemberColumns} />
+interface MemberTableProps {
+  data: Member[]
+  onSelectMember: (userId: string, isSelected: boolean) => void
+}
+
+export const MemberTable = ({ data, onSelectMember }: MemberTableProps) => (
+  <DataTable data={data} columns={MemberColumns(onSelectMember)} />
 )

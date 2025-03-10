@@ -21,7 +21,9 @@ interface Option {
   isChecked: boolean
 }
 
-export const MemberColumns: ColumnDef<Option>[] = [
+export const MemberColumns = (
+  onSelectMember: (userId: string, isSelected: boolean) => void
+): ColumnDef<Option>[] => [
   {
     accessorKey: 'isChecked',
     enableSorting: false,
@@ -35,11 +37,13 @@ export const MemberColumns: ColumnDef<Option>[] = [
     cell: ({ row }) => (
       <CheckButton
         isChecked={row.getIsSelected()}
-        onClick={() => row.toggleSelected()}
+        onClick={() => {
+          row.toggleSelected()
+          onSelectMember(row.original.userId, !row.getIsSelected())
+        }}
         size="lg"
       />
     ),
-    size: 50,
   },
   {
     accessorKey: 'userId',
