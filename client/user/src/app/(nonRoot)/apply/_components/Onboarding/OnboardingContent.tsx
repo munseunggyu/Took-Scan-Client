@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import OnboardingBackground from './OnboardingBackground'
 
-const Onboarding = () => {
+const Onboarding = ({ onClose }: { onClose: () => void }) => {
   const router = useRouter()
 
   return (
@@ -42,7 +42,7 @@ const Onboarding = () => {
               variant="tertiary"
               size="md"
               className="w-64"
-              onClick={() => router.push('/apply')}
+              onClick={onClose}
             >
               비회원으로 계속하기
             </Button>

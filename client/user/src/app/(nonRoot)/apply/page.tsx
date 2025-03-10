@@ -5,11 +5,13 @@ import {
   Purchase,
   StepSheet,
 } from '@/app/(nonRoot)/apply/_components'
+import Onboarding from '@/app/(nonRoot)/apply/_components/Onboarding/OnboardingContent'
 import {
   ApplyProvider,
   useApplyContext,
 } from '@/app/(nonRoot)/apply/_contexts/ApplyContext'
 import { Banner, Icon } from '@tookscan/components'
+import { useAuth } from '@tookscan/hooks'
 import clsx from 'clsx'
 import { useEffect, useState } from 'react'
 
@@ -20,7 +22,15 @@ const ApplyContent = () => {
   const [transitionState, setTransitionState] = useState<
     'entering' | 'entered' | 'exiting'
   >('entered')
+  const { isLogin, isLoading: authIsLoading } = useAuth()
+  const [isOnboarding, setIsOnboarding] = useState(false)
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
+
+  useEffect(() => {
+    if (!isLogin && !authIsLoading) {
+      setIsOnboarding(true)
+    }
+  }, [isLogin])
 
   const handleNextPage = () => {
     if (transitionState !== 'entered') return
@@ -74,6 +84,9 @@ const ApplyContent = () => {
     <div className="flex w-full flex-col items-center">
       {/* 상단 배너 */}
       <Banner type={3} />
+      {isOnboarding && (
+        <Onboarding onClose={() => setIsOnboarding(false)}></Onboarding>
+      )}
 
       {/* 메인 컨테이너: 데스크톱에서는 최대 1440px, 화면 크기에 맞춰 패딩 조절 */}
       <div
