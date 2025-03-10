@@ -18,7 +18,6 @@ const restorationPage = () => {
   const { data, isLoading } = useQuery({
     queryKey: ['delivery', 'restoration', searchParams],
     queryFn: () => deliveriesSummary(searchParams),
-    staleTime: 20 * 1000,
   })
 
   const onSearch = (params: {
@@ -36,7 +35,7 @@ const restorationPage = () => {
 
   const restoreOrder = resotreData?.orders?.map((order) => ({
     ...order,
-    buttonText: 'wow',
+    buttonText: '복원완료',
     isChecked: false,
   }))
 

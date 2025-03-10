@@ -4,7 +4,8 @@ import type { Document } from '@/types/api'
 import type { ColumnDef } from '@tanstack/react-table'
 import { Icon, OrderStatusTag } from '@tookscan/components'
 import { CheckButton } from '@tookscan/components/ui/CheckButton'
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import type { RestoreColumn } from '../Table/DeliverManagementTanle/RestoreTable'
 
 export const RestoreColumns: ColumnDef<RestoreColumn>[] = [
@@ -28,10 +29,10 @@ export const RestoreColumns: ColumnDef<RestoreColumn>[] = [
     size: 50,
   },
   {
-    accessorKey: 'order_id',
+    accessorKey: 'order_number',
     header: '주문번호',
     enableSorting: false,
-    cell: ({ row }) => <div>{row.getValue('order_id')}</div>,
+    cell: ({ row }) => <div>{row.getValue('order_number')}</div>,
   },
   {
     accessorKey: 'name',
@@ -55,39 +56,70 @@ export const RestoreColumns: ColumnDef<RestoreColumn>[] = [
         total_count: number
         documents: Document[]
       }
+      const [tooltip, setTooltip] = useState({
+        visible: false,
+        x: 0,
+        y: 0,
+      })
+      const tooltipRef = useRef(null)
 
-      const [infoTooltip, setInfoTooltip] = useState(false)
+      const handleMouseEnter = (
+        e: React.MouseEvent<HTMLDivElement, MouseEvent>
+      ) => {
+        const rect = e.currentTarget.getBoundingClientRect()
+        setTooltip({
+          visible: true,
+          x: rect.left + window.scrollX,
+          y: rect.bottom + window.scrollY,
+        })
+      }
+
+      const handleMouseLeave = () => {
+        setTooltip({ ...tooltip, visible: false })
+      }
+
       return (
         <div
           className="relative flex h-6 w-6 items-center justify-center rounded-full border border-blue-primary bg-blue-secondary text-blue-primary"
-          onMouseOver={() => {
-            setInfoTooltip(true)
+          onMouseOver={(e) => {
+            handleMouseEnter(e)
           }}
           onMouseLeave={() => {
-            setInfoTooltip(false)
+            handleMouseLeave()
           }}
         >
           {documents.total_count}
-          {!infoTooltip && (
-            <div className="absolute right-2 flex min-w-[296px] flex-col rounded-2xl bg-white px-2 py-4">
-              <div className="flex w-full items-center gap-1 border-b border-text-disable py-[10px]">
-                <Icon id="info-circle" width={26} height={26} />{' '}
-                <span>총{documents.total_count}권</span>
-              </div>
+          {tooltip.visible &&
+            createPortal(
+              <div
+                ref={tooltipRef}
+                className="absolute right-2 flex min-w-[296px] flex-col rounded-2xl bg-white px-2 py-4"
+                style={{
+                  position: 'absolute',
+                  top: `${tooltip.y}px`,
+                  left: `${tooltip.x}px`,
+                  zIndex: 10,
+                }}
+              >
+                <div className="flex w-full items-center gap-1 border-b border-text-disable py-[10px]">
+                  <Icon id="info-circle" width={26} height={26} />{' '}
+                  <span>총{documents.total_count}권</span>
+                </div>
 
-              <ul className="mt-1 space-y-1">
-                {documents.documents.map((document, idx) => (
-                  <li
-                    key={document.name}
-                    className="px-4 py-2 text-text-alternative"
-                  >
-                    {idx + 1}. {document.name} / {document.page} /{' '}
-                    {document.recovery_option} / {document.price}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+                <ul className="mt-1 space-y-1">
+                  {documents.documents.map((document, idx) => (
+                    <li
+                      key={document.name}
+                      className="px-4 py-2 text-text-alternative"
+                    >
+                      {idx + 1}. {document.name} / {document.page}{' '}
+                      {document.recovery_option} / {document.price}
+                    </li>
+                  ))}
+                </ul>
+              </div>,
+              document.body
+            )}
         </div>
       )
     },
