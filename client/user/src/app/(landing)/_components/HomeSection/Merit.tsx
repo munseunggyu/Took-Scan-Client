@@ -1,3 +1,5 @@
+'use client'
+
 import { Icon } from '@tookscan/components'
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'

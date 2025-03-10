@@ -5,71 +5,71 @@ import { OrderStatus } from '../../../types' // OrderStatus 타입 import
 
 const tagStyles = {
   APPLY_COMPLETED: {
-    label: '신청완료',
+    label: '신청 완료',
     default:
       'p-4 bg-notification-light bg-opacity-20 text-notification-dark btn2 w-fit',
     disabled: 'bg-black-100 text-black-400',
     icon: 'applyCheck',
   },
   COMPANY_ARRIVED: {
-    label: '업체도착',
+    label: '업체 도착',
     default: 'bg-success-light  bg-opacity-20 text-success-dark btn2 w-fit p-4',
     disabled: 'bg-black-100 text-black-400',
     icon: 'delivered',
   },
   PAYMENT_WAITING: {
-    label: '결제대기',
+    label: '결제 대기',
     default:
       'p-4 bg-notification-light bg-opacity-20 text-notification-dark btn2 w-fit',
     disabled: 'bg-black-100 text-black-400',
     icon: 'paymentWaiting',
   },
   PAYMENT_COMPLETED: {
-    label: '결제완료',
+    label: '결제 완료',
     default: 'bg-success-light  bg-opacity-20 text-success-dark btn2 w-fit p-4',
     disabled: 'bg-black-100 text-black-400',
     icon: 'paymentCompleted',
   },
   SCAN_WAITING: {
-    label: '스캔대기',
+    label: '스캔 대기',
     default:
       'p-4 bg-notification-light bg-opacity-20 text-notification-dark btn2 w-fit',
     disabled: 'bg-black-100 text-black-400',
     icon: 'scanWaiting',
   },
   SCAN_IN_PROGRESS: {
-    label: '스캔중',
+    label: '스캔 중',
     default: 'bg-other  bg-opacity-20 text-other btn2 w-fit p-4',
     disabled: 'bg-black-100 text-black-400',
     icon: 'scanInProgress',
   },
   RECOVERY_IN_PROGRESS: {
-    label: '복원작업',
+    label: '복원 작업',
     default: 'bg-success-light  bg-opacity-20 text-success-dark btn2 w-fit p-4',
     disabled: 'bg-black-100 text-black-400',
     icon: 'RecoveryInProgress',
   },
   POST_WAITING: {
-    label: '발송대기',
+    label: '발송 대기',
     default:
       'p-4 bg-notification-light bg-opacity-20 text-notification-dark btn2 w-fit',
     disabled: 'bg-black-100 text-black-400',
     icon: 'postWaiting',
   },
   ALL_COMPLETED: {
-    label: '작업완료',
+    label: '작업 완료',
     default: 'bg-other  bg-opacity-20 text-other btn2 w-fit p-4',
     disabled: 'bg-black-100 text-black-400',
     icon: 'allCompleted',
   },
   CANCEL: {
-    label: '취소접수',
+    label: '취소 접수',
     default: 'bg-error bg-opacity-20 text-error btn2 w-fit p-4',
     disabled: 'bg-black-100 text-black-400',
     icon: 'cancelApply',
   },
   AS: {
-    label: 'AS접수',
+    label: 'A/S 접수',
     default: 'bg-error bg-opacity-20 text-error btn2 w-fit p-4',
     disabled: 'bg-black-100 text-black-400',
     icon: 'asApply',

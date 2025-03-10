@@ -27,9 +27,8 @@ const ApplyContent = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
 
   useEffect(() => {
-    if (!isLogin && !authIsLoading) {
-      setIsOnboarding(true)
-    }
+    if (!isLogin && !authIsLoading) setIsOnboarding(true)
+    else setIsOnboarding(false)
   }, [isLogin, authIsLoading])
 
   const handleNextPage = () => {
