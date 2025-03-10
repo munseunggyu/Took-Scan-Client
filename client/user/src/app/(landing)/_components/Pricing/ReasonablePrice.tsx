@@ -80,7 +80,7 @@ export const ReasonablePrice = () => {
                   </div>
                 </div>
               </span>
-              <span className="text-black">{formatWon(3000)}</span>
+              <span className="text-black">{formatWon(4000)}</span>
             </div>
 
             <div className="border-t border-gray-200"></div>
