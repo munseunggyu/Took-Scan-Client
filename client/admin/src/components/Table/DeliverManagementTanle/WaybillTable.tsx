@@ -3,14 +3,14 @@ import { WaybillColumns } from '../../Columns/WaybillColumns'
 import { DataTable } from '../DataTable'
 
 interface Waybill {
-  orderId: string
-  status: OrderStatus
-  price: number
+  orderId: number
+  orderNumber: string
   name: string
   phone: string
-  adress: string
+  status: OrderStatus
+  totalCharge: number
+  address: string
   waybill: number
-  isChecked: boolean
 }
 interface WaybillTableProps {
   data: Waybill[]

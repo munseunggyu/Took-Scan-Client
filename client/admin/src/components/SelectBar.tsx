@@ -42,3 +42,5 @@ export const SelectBar = ({
     </div>
   )
 }
+
+export default SelectBar

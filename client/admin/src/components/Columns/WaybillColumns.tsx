@@ -2,47 +2,27 @@
 
 import type { ColumnDef } from '@tanstack/react-table'
 import { Icon } from '@tookscan/components'
-import { CheckButton } from '@tookscan/components/ui/CheckButton'
 import React from 'react'
 import { OrderStatusTag } from '../../../../../packages/components/ui/Tag/OrderPaymentsTag' // 태그 컴포넌트 import
 import type { OrderStatus } from '../../../../../packages/types/order' // OrderStatus 타입 import
 
 interface Option {
-  orderId: string
-  status: OrderStatus
-  price: number
+  orderId: number
+  orderNumber: string
   name: string
   phone: string
-  adress: string
+  status: OrderStatus
+  totalCharge: number
+  address: string
   waybill: number
-  isChecked: boolean
 }
 
 export const WaybillColumns: ColumnDef<Option>[] = [
   {
-    accessorKey: 'isChecked',
-    enableSorting: false,
-    header: ({ table }) => (
-      <CheckButton
-        isChecked={table.getIsAllPageRowsSelected()}
-        onClick={() => table.toggleAllPageRowsSelected()}
-        size="lg"
-      />
-    ),
-    cell: ({ row }) => (
-      <CheckButton
-        isChecked={row.getIsSelected()}
-        onClick={() => row.toggleSelected()}
-        size="lg"
-      />
-    ),
-    size: 50,
-  },
-  {
-    accessorKey: 'orderId',
+    accessorKey: 'orderNumber',
     header: '고객주문번호',
     enableSorting: false,
-    cell: ({ row }) => <div>{row.getValue('orderId')}</div>,
+    cell: ({ row }) => <div>{row.getValue('orderNumber')}</div>,
   },
   {
     accessorKey: 'status',
@@ -51,10 +31,10 @@ export const WaybillColumns: ColumnDef<Option>[] = [
     cell: ({ row }) => <OrderStatusTag status={row.getValue('status')} />, // 태그 적용
   },
   {
-    accessorKey: 'price',
+    accessorKey: 'totalCharge',
     header: '주문금액',
     enableSorting: false,
-    cell: ({ row }) => <div>{row.getValue('price')}</div>,
+    cell: ({ row }) => <div>{row.getValue('totalCharge')}</div>,
   },
   {
     accessorKey: 'name',
@@ -69,10 +49,10 @@ export const WaybillColumns: ColumnDef<Option>[] = [
     cell: ({ row }) => <div>{row.getValue('phone')}</div>,
   },
   {
-    accessorKey: 'adress',
+    accessorKey: 'address',
     header: '주소',
     enableSorting: false,
-    cell: ({ row }) => <div>{row.getValue('adress')}</div>,
+    cell: ({ row }) => <div>{row.getValue('address')}</div>,
   },
   {
     accessorKey: 'waybill',
