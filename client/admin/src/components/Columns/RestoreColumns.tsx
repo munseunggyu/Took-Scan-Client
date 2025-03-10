@@ -1,21 +1,13 @@
 'use client'
 
+import type { Document } from '@/types/api'
 import type { ColumnDef } from '@tanstack/react-table'
-import { Icon } from '@tookscan/components'
+import { Icon, OrderStatusTag } from '@tookscan/components'
 import { CheckButton } from '@tookscan/components/ui/CheckButton'
-import React from 'react'
+import React, { useState } from 'react'
+import type { RestoreColumn } from '../Table/DeliverManagementTanle/RestoreTable'
 
-interface Option {
-  orderId: string
-  name: string
-  phone: string
-  quantity: number
-  status: string
-  buttonText: string
-  isChecked: boolean
-}
-
-export const RestoreColumns: ColumnDef<Option>[] = [
+export const RestoreColumns: ColumnDef<RestoreColumn>[] = [
   {
     accessorKey: 'isChecked',
     enableSorting: false,
@@ -36,10 +28,10 @@ export const RestoreColumns: ColumnDef<Option>[] = [
     size: 50,
   },
   {
-    accessorKey: 'orderId',
+    accessorKey: 'order_id',
     header: '주문번호',
     enableSorting: false,
-    cell: ({ row }) => <div>{row.getValue('orderId')}</div>,
+    cell: ({ row }) => <div>{row.getValue('order_id')}</div>,
   },
   {
     accessorKey: 'name',
@@ -49,32 +41,62 @@ export const RestoreColumns: ColumnDef<Option>[] = [
   },
 
   {
-    accessorKey: 'phone',
+    accessorKey: 'phone_number',
     header: '전화번호',
     enableSorting: false,
-    cell: ({ row }) => <div>{row.getValue('phone')}</div>,
+    cell: ({ row }) => <div>{row.getValue('phone_number')}</div>,
   },
   {
-    accessorKey: 'quantity',
+    accessorKey: 'documents',
     header: '상품수량',
     enableSorting: false,
-    cell: ({ row }) => (
-      <div className="flex h-6 w-6 items-center justify-center rounded-full border border-blue-primary bg-blue-secondary text-blue-primary">
-        {row.getValue('quantity')}
-      </div>
-    ),
+    cell: ({ row }) => {
+      const documents = row.getValue('documents') as {
+        total_count: number
+        documents: Document[]
+      }
+
+      const [infoTooltip, setInfoTooltip] = useState(false)
+      return (
+        <div
+          className="relative flex h-6 w-6 items-center justify-center rounded-full border border-blue-primary bg-blue-secondary text-blue-primary"
+          onMouseOver={() => {
+            setInfoTooltip(true)
+          }}
+          onMouseLeave={() => {
+            setInfoTooltip(false)
+          }}
+        >
+          {documents.total_count}
+          {!infoTooltip && (
+            <div className="absolute right-2 flex min-w-[296px] flex-col rounded-2xl bg-white px-2 py-4">
+              <div className="flex w-full items-center gap-1 border-b border-text-disable py-[10px]">
+                <Icon id="info-circle" width={26} height={26} />{' '}
+                <span>총{documents.total_count}권</span>
+              </div>
+
+              <ul className="mt-1 space-y-1">
+                {documents.documents.map((document, idx) => (
+                  <li
+                    key={document.name}
+                    className="px-4 py-2 text-text-alternative"
+                  >
+                    {idx + 1}. {document.name} / {document.page} /{' '}
+                    {document.recovery_option} / {document.price}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )
+    },
   },
   {
     accessorKey: 'status',
     header: '주문상태',
     enableSorting: false,
-    cell: ({ row }) => (
-      <div className="flex flex-row">
-        {' '}
-        <Icon id="yellowCheck" width={27} height={26} />
-        {row.getValue('status')}
-      </div>
-    ),
+    cell: ({ row }) => <OrderStatusTag status={row.getValue('status')} />,
   },
 
   {

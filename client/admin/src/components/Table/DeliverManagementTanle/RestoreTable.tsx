@@ -1,20 +1,11 @@
+import type { RestoreOrder } from '@/types/api'
 import { RestoreColumns } from '../../Columns/RestoreColumns'
 import { DataTable } from '../DataTable'
-
-interface Restore {
-  orderId: string
-  name: string
-  phone: string
-  quantity: number
-  status: string
+export interface RestoreColumn extends RestoreOrder {
   buttonText: string
   isChecked: boolean
 }
 
-interface RestoreTableProps {
-  data: Restore[]
-}
-
-export const RestoreTable = ({ data }: RestoreTableProps) => (
+export const RestoreTable = ({ data }: { data: RestoreColumn[] }) => (
   <DataTable data={data} columns={RestoreColumns} />
 )
