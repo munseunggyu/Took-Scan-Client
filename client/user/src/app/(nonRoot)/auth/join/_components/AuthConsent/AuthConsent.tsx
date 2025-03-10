@@ -54,7 +54,7 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
     (id) => agreement[id]?.checked
   )
 
-  const isPrivacyChecked = agreement['privacy']?.checked || isAnyOptionalChecked
+  // const isPrivacyChecked = agreement['privacy']?.checked || isAnyOptionalChecked
 
   const allChecked =
     allTerms.every((term) => agreement[term.id]?.checked ?? false) &&
@@ -151,9 +151,9 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
       <ConsentItem
         key={additionalTerm.id}
         term={additionalTerm}
-        isChecked={isPrivacyChecked}
+        isChecked={isAnyOptionalChecked}
         onClick={() => {
-          const newState = !isPrivacyChecked
+          const newState = !isAnyOptionalChecked
           setAgreement((prev: AgreementState) => {
             const updated = { ...prev }
 
