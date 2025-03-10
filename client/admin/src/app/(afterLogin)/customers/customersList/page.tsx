@@ -121,7 +121,7 @@ const ConsumerListPage = () => {
           </button>
         </div>
         {/* 오른쪽 회원 목록 테이블 */}
-        <div className="w-full gap-y-4 rounded-md bg-white p-6">
+        <div className="flex w-full flex-col gap-4 rounded-md bg-white p-6">
           <h1 className="text-[1.5rem] font-semibold">전체</h1>
           <SelectBar selectedCount={0} />
 
