@@ -30,7 +30,7 @@ const ApplyContent = () => {
     if (!isLogin && !authIsLoading) {
       setIsOnboarding(true)
     }
-  }, [isLogin])
+  }, [isLogin, authIsLoading])
 
   const handleNextPage = () => {
     if (transitionState !== 'entered') return
@@ -84,9 +84,7 @@ const ApplyContent = () => {
     <div className="flex w-full flex-col items-center">
       {/* 상단 배너 */}
       <Banner type={3} />
-      {isOnboarding && (
-        <Onboarding onClose={() => setIsOnboarding(false)}></Onboarding>
-      )}
+      {isOnboarding && <Onboarding onClose={() => setIsOnboarding(false)} />}
 
       {/* 메인 컨테이너: 데스크톱에서는 최대 1440px, 화면 크기에 맞춰 패딩 조절 */}
       <div

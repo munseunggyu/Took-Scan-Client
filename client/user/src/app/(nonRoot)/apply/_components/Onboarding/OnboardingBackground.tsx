@@ -19,7 +19,7 @@ const OnboardingBackground = () => {
   }
 
   return (
-    <div className="white fixed inset-0 z-10 bg-white opacity-20">
+    <div className="white fixed inset-0 z-10 bg-black opacity-50">
       <div className="flex h-screen w-full items-center justify-center">
         <div className="flex w-full flex-row gap-12 bg-white p-10">
           {/* 왼쪽 STEP 영역 */}
