@@ -6,8 +6,6 @@ export const loadTossPayments = async ({
   paymentKey,
   amount,
 }: PaymentReq): Promise<PaymentRes> => {
-  console.log('req', { order, paymentKey, amount })
-
   const response = await httpInstance.post('payments', {
     json: {
       order_number: order,

@@ -15,8 +15,6 @@ const SocialLogin = () => {
       })()
 
   const { lastPath } = useLastPath()
-
-  console.log('lastPath:', lastPath)
   return (
     <div className="mx-auto flex w-full max-w-[25rem] flex-col space-y-2">
       {/* 카카오 로그인 버튼 */}

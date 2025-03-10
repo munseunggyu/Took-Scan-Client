@@ -45,9 +45,6 @@ export default function SuccessPage() {
     )
     return null
   } else if (isError) {
-    console.log('req:', requestData)
-
-    console.log('서버 에러입니다. 관리자에게 문의주세요', data)
     router.push(
       `${route}/${name}/${orderId}/fail?message=${encodeURIComponent('서버 에러입니다. 관리자에게 문의주세요')}`
     )

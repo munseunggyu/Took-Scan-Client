@@ -5,6 +5,7 @@ import { debounce } from 'lodash'
 import { ChangeEvent, useEffect, useRef, useState } from 'react'
 import { Icon } from '../'
 import { searchAddress } from '../../../api'
+import { devConsole } from '../../../utils'
 
 interface SearchAddressProps {
   onChange: (e: ChangeEvent<HTMLInputElement>) => void
@@ -79,7 +80,7 @@ export const SearchAddress = ({ onChange, closeModal }: SearchAddressProps) => {
   }, [fetchNextPage, hasNextPage])
 
   const debouncedSetKeyword = debounce((value: string) => {
-    console.log(`🔍 입력한 검색어: ${value}`)
+    devConsole.log(`🔍 입력한 검색어: ${value}`)
     setKeyword(value)
   }, 500)
 

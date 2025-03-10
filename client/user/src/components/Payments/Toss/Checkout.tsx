@@ -3,6 +3,7 @@
 import { getGuestOrder } from '@/api'
 import type { Order } from '@/types'
 import { useQuery } from '@tanstack/react-query'
+import { devConsole } from '@tookscan/utils'
 import type { TossPaymentsWidgets } from '@tosspayments/tosspayments-sdk'
 import { loadTossPayments } from '@tosspayments/tosspayments-sdk'
 import { useEffect, useState } from 'react'
@@ -118,7 +119,7 @@ export function CheckoutPage({ lastPath, data }: CheckoutPageProps) {
               })
             } catch (error) {
               // 에러 처리하기
-              console.error(error)
+              devConsole.error(error)
             }
           }}
         >
