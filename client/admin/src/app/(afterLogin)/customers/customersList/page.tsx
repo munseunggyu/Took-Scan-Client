@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { MemberTable } from '@/components/Table/OrderManagementTable/MemberTable'
-import { getUserOverview } from '@/api/user'
+import { getUserOverview, deleteUser } from '@/api/user'
 import { SearchBar } from '@/components'
 import { useModal } from '@tookscan/hooks'
 import { Icon } from '@tookscan/components'
@@ -14,21 +14,21 @@ import { SelectBar } from '@/components'
 import { Pagination } from '@/components'
 import SelectedGroupModal from '@/app/_components/SelectGroupModal'
 
-const ConsumerListPage = () => {
-  interface Member {
-    userId: string
-    isChecked: boolean
-    serialId: string
-    name: string
-    phone: string
-    email: string
-    group: string
-    joinDate: string
-    totalCharge: number
-    orderCount: number
-    memo: string
-  }
+interface Member {
+  userId: string
+  isChecked: boolean
+  serialId: string
+  name: string
+  phone: string
+  email: string
+  group: string
+  joinDate: string
+  totalCharge: number
+  orderCount: number
+  memo: string
+}
 
+const ConsumerListPage = () => {
   const [members, setMembers] = useState<Member[]>([])
   const [loading, setLoading] = useState(true)
   const [groups, setGroups] = useState<Group[]>([])
@@ -54,11 +54,15 @@ const ConsumerListPage = () => {
       setLoading(false)
     }
   }
+
   const handleOpenSelectedGroupModal = () => {
     openModal(
       <SelectedGroupModal
         onClose={closeModal}
-        onSuccess={fetchUserList}
+        onSuccess={() => {
+          fetchUserList()
+          setSelectedMembers([])
+        }}
         selectedUserIds={selectedMembers}
       />
     )
@@ -99,13 +103,19 @@ const ConsumerListPage = () => {
     )
   }
 
+  const handleUserDelete = async (userId: string[]) => {
+    if (window.confirm(`유저를 제거하시겠습니까?`)) {
+      try {
+        await deleteUser(userId)
+      } catch (error) {
+        console.error('Error deleting user:', error)
+      }
+    }
+  }
+
   return (
     <div className="flex flex-col gap-4">
-      <SearchBar
-        onSearch={() => {
-          handleOpenSelectedGroupModal
-        }}
-      />
+      <SearchBar onSearch={handleOpenSelectedGroupModal} />
       <div className="flex flex-row gap-4">
         {/* 왼쪽 그룹 목록 */}
         <div className="w-full min-w-[10.25rem] max-w-[15rem] rounded-md bg-white p-4">
@@ -150,8 +160,8 @@ const ConsumerListPage = () => {
             selectedCount={selectedMembers.length}
             extraActionText="그룹 지정"
             onExtraAction={handleOpenSelectedGroupModal}
+            onDelete={() => handleUserDelete(selectedMembers)}
           />
-
           {loading ? (
             <p>로딩 중...</p>
           ) : (

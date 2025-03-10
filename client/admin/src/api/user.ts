@@ -134,3 +134,5 @@ export const putUserDetail = async (
     json: userData,
   })
 }
+
+

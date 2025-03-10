@@ -50,10 +50,20 @@ const EditGroupModal = ({ group, onClose, onSuccess }: EditGroupModalProps) => {
         </div>
       </div>
       <div className="flex w-full gap-3">
-        <Button className="flex-1" variant="disabled" size="md" onClick={onClose}>
+        <Button
+          className="flex-1"
+          variant="secondary"
+          size="md"
+          onClick={onClose}
+        >
           닫기
         </Button>
-        <Button className="flex-1" variant="primary" size="md" onClick={handleUpdateGroup}>
+        <Button
+          className="flex-1"
+          variant="primary"
+          size="md"
+          onClick={handleUpdateGroup}
+        >
           저장
         </Button>
       </div>
