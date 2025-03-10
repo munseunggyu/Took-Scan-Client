@@ -24,6 +24,7 @@ export interface OrderRequest {
       latitude: number
     }
   }
+  coupon_id?: number | null
 }
 
 export type OrderResponse = Common<{

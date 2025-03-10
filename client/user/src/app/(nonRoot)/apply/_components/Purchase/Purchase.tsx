@@ -9,15 +9,13 @@ import { fetchTerms } from '@/api'
 import { postOrder } from '@/api/order'
 import { BookInCart } from '@/app/(nonRoot)/apply/_components'
 import { useApplyContext } from '@/app/(nonRoot)/apply/_contexts/ApplyContext'
-import {
-  calculateTotalPrice,
-  hasNonDropBooks,
-} from '@/app/(nonRoot)/apply/_utils/calculateBookPrice'
+import { hasNonDropBooks } from '@/app/(nonRoot)/apply/_utils/calculateBookPrice'
 import orderCheck from '@/assets/images/order/orderCheck.svg'
 
+import { useBookCost } from '@/app/(nonRoot)/apply/_hooks/useBookCost'
 import type { OrderRequest, OrderResponse } from '@/types/api/order'
 import { useQuery } from '@tanstack/react-query'
-import { Button } from '@tookscan/components'
+import { Button, Confirm, Icon } from '@tookscan/components'
 import { useAuth, useModal } from '@tookscan/hooks'
 import { TermsType, type Term } from '@tookscan/types'
 import { formatWon } from '@tookscan/utils'
@@ -42,8 +40,15 @@ const Purchase = ({
     setTerms,
     ignoreBeforeUnload,
     shippingInfo,
+    setShippingInfo,
+    couponInfo,
+    setCouponInfo,
   } = useApplyContext()
   const { isLogin } = useAuth()
+  const { discountCost, finalCost } = useBookCost({
+    books,
+    couponInfo,
+  })
   const router = useRouter()
   const { openModal, closeModal } = useModal()
   const [isTermsLoaded, setIsTermsLoaded] = useState(false)
@@ -194,6 +199,7 @@ const Purchase = ({
           latitude: shippingInfo.latitude,
         },
       },
+      coupon_id: couponInfo?.id,
     }
 
     orderMutation.mutate(orderRequest)
@@ -303,9 +309,7 @@ const Purchase = ({
       >
         <h2 className="h3">예상 총 금액</h2>
         <div className="flex items-center gap-2">
-          <p className="text-blue-primary h2">
-            {calculateTotalPrice({ books }).toLocaleString()}원
-          </p>
+          <p className="text-blue-primary h2">{formatWon(finalCost)}</p>
           {/* 모바일: 책 목록 펼침/접힘 토글 */}
           <button
             className="block lg:hidden"
@@ -369,6 +373,42 @@ const Purchase = ({
             )}
           </p>
         </div>
+
+        {couponInfo && (
+          <div className="flex items-center justify-between px-2 pt-6">
+            <span className="flex flex-row items-center gap-1 font-semibold btn2">
+              {couponInfo.name}
+              <button
+                onClick={() => {
+                  setCouponInfo(null)
+                  setShippingInfo((prev) => ({
+                    ...prev,
+                    coupon: '',
+                  }))
+                }}
+              >
+                {' '}
+                <Icon
+                  id="close"
+                  width={14}
+                  height={14}
+                  className="text-black"
+                />
+              </button>
+            </span>
+            <p className="flex flex-row items-center gap-1 text-blue-primary">
+              <Icon
+                id="sad"
+                className="text-blue-primary"
+                width={16}
+                height={16}
+              />
+              <span className="flex font-bold caption1">
+                {formatWon(discountCost)} 절약
+              </span>
+            </p>
+          </div>
+        )}
       </div>
 
       {/* 하단 버튼: 사이즈 md로 줄이기 */}
@@ -385,45 +425,45 @@ const Purchase = ({
             handleNextPage()
           } else if (pageIndex === 2) {
             openModal(
-              <div className="flex w-full flex-col items-center p-6">
-                <h2 className="text-lg font-bold text-gray-900">신청하기</h2>
+              <Confirm title="신청하기">
+                <div className="flex w-full flex-col items-center gap-6">
+                  <Image
+                    src={orderCheck}
+                    alt="orderCheck"
+                    width={72}
+                    height={72}
+                  />
 
-                <Image
-                  src={orderCheck}
-                  alt="orderCheck"
-                  width={72}
-                  height={72}
-                />
+                  <p className="text-center text-gray-900 h3">
+                    해당 주문을 신청할까요?
+                  </p>
+                  <p className="text-center text-gray-500 body2">
+                    주문목록을 확인하고, 신청해주세요.
+                  </p>
 
-                <p className="mt-4 text-center text-lg font-semibold text-gray-900">
-                  해당 주문을 신청할까요?
-                </p>
-                <p className="mt-2 text-center text-sm text-gray-500">
-                  주문목록을 확인하고, 신청해주세요.
-                </p>
-
-                <div className="mt-6 flex w-full gap-3">
-                  <Button
-                    variant="secondary"
-                    size="lg"
-                    onClick={closeModal}
-                    className="flex-1"
-                  >
-                    닫기
-                  </Button>
-                  <Button
-                    variant="primary"
-                    size="lg"
-                    className="flex-1"
-                    onClick={async () => {
-                      closeModal()
-                      apply()
-                    }}
-                  >
-                    신청하기
-                  </Button>
+                  <div className="flex w-full gap-3">
+                    <Button
+                      variant="secondary"
+                      size="lg"
+                      onClick={closeModal}
+                      className="flex-1"
+                    >
+                      닫기
+                    </Button>
+                    <Button
+                      variant="primary"
+                      size="lg"
+                      className="flex-1"
+                      onClick={async () => {
+                        closeModal()
+                        apply()
+                      }}
+                    >
+                      신청하기
+                    </Button>
+                  </div>
                 </div>
-              </div>
+              </Confirm>
             )
           }
         }}

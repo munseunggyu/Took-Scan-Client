@@ -1,8 +1,9 @@
-import { getUserSummaries, testEmail } from '@/api'
+import { applyCoupon, getUserSummaries, testEmail } from '@/api'
 import { Section } from '@/app/(nonRoot)/apply/_components/index'
 import { useApplyContext } from '@/app/(nonRoot)/apply/_contexts/ApplyContext'
 import { hasNonDropBooks } from '@/app/(nonRoot)/apply/_utils/calculateBookPrice'
-import { useQuery } from '@tanstack/react-query'
+import type { ApplyCouponRes } from '@/types'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { sendAuthCode, verifyAuthCode } from '@tookscan/api'
 import {
   Button,
@@ -12,6 +13,7 @@ import {
   TitleLabel,
 } from '@tookscan/components'
 import { useAuth, useModal, useToast } from '@tookscan/hooks'
+import type { ErrorRes } from '@tookscan/types'
 import clsx from 'clsx'
 import React, { useEffect, useState } from 'react'
 
@@ -24,7 +26,8 @@ const formatPhone = (phone: string): string => {
 }
 
 const ShippingInfo = React.memo(() => {
-  const { books, shippingInfo, setShippingInfo } = useApplyContext()
+  const { books, shippingInfo, setShippingInfo, setCouponInfo } =
+    useApplyContext()
   const { showToast } = useToast()
   const { openModal, closeModal } = useModal()
   const { isLogin } = useAuth()
@@ -43,6 +46,26 @@ const ShippingInfo = React.memo(() => {
     queryKey: ['userSummaries'],
     queryFn: getUserSummaries,
     enabled: isLogin,
+  })
+
+  const { mutate: couponMutate } = useMutation<ApplyCouponRes, ErrorRes>({
+    mutationKey: ['coupon'],
+    mutationFn: () => applyCoupon(shippingInfo.coupon || '', isLogin),
+    onSuccess: (data) => {
+      if (data.success) {
+        setCouponInfo(data.data)
+        showToast('쿠폰이 적용되었습니다.', 'success', 'check')
+      } else {
+        showToast(
+          data.error?.message || '쿠폰 적용에 실패했습니다.',
+          'error',
+          'warning-2'
+        )
+      }
+    },
+    onError: (error) => {
+      showToast(error.error.message, 'error', 'warning-2')
+    },
   })
 
   useEffect(() => {
@@ -397,6 +420,34 @@ const ShippingInfo = React.memo(() => {
             disabled={!shippingInfo.email || isTestEmailSent}
           >
             테스트 메일 발송
+          </Button>
+        </div>
+      </Section>
+
+      <Section>
+        <TitleLabel
+          size="lg"
+          type="required"
+          title="할인 쿠폰"
+          description="쿠폰 코드를 입력하면 즉시 할인혜택이 적용됩니다."
+        />
+        <div className="flex flex-row gap-2">
+          <InputField
+            type="simple"
+            value={shippingInfo.coupon}
+            onChange={(e) =>
+              setShippingInfo((prev) => ({ ...prev, coupon: e.target.value }))
+            }
+            placeholder="쿠폰 코드"
+          />
+          <Button
+            size="md"
+            className="whitespace-nowrap px-6 py-3"
+            onClick={() => {
+              couponMutate()
+            }}
+          >
+            쿠폰 적용
           </Button>
         </div>
       </Section>

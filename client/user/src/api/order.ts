@@ -90,7 +90,7 @@ export const applyCoupon = async (
     `${isLogin ? 'users' : 'guests'}/orders/coupon/detail`,
     {
       searchParams: {
-        'coupon-number': coupon,
+        'coupon-code': coupon,
       },
     }
   )
