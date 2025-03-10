@@ -33,7 +33,7 @@ export default function SuccessPage() {
     queryKey: ['Toss Payment', requestData.order],
     queryFn: () => loadTossPayments(requestData),
   })
-  if (isLoading) return <div>Loading...</div>
+  if (isLoading) return <div></div>
   if (data && data.success === false) {
     router.push(
       `${route}/${name}/${orderId}fail?message=${encodeURIComponent(data.error.message)}`

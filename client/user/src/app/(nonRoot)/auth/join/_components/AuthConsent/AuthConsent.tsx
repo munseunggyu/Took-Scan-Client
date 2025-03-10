@@ -44,7 +44,7 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
   const visibleTerms: Term[] =
     termsData?.filter((term) => term.is_visible) || []
 
-  if (isLoading) return <div>Loading...</div> // TODO: Skeleton UI 적용
+  if (isLoading) return <div></div> // TODO: Skeleton UI 적용
 
   const optionalTerms = ['email', 'sms'] as const
 
