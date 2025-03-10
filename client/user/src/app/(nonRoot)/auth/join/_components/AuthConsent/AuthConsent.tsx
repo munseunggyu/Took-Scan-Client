@@ -4,6 +4,7 @@ import { fetchTerms, signUpOAuth } from '@/api'
 import { ConsentItem } from '@/app/(nonRoot)/auth/join/_components/AuthConsent/ConsentItem'
 import type { AgreementState } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
 import { useJoinContext } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
+import { additionalTerm } from '@/app/(nonRoot)/auth/join/_utils/additionalTerm'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { Button, CheckButton, InputField } from '@tookscan/components'
 import { usePhoneAuth, useToast } from '@tookscan/hooks'
@@ -44,15 +45,6 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
     termsData?.filter((term) => term.is_visible) || []
 
   if (isLoading) return <div>Loading...</div> // TODO: Skeleton UI 적용
-
-  const additionalTerm: Term = {
-    id: 0,
-    title: '개인정보 처리방침',
-    is_required: false,
-    content: '개인정보 처리방침 내용',
-    type: TermsType.SIGN_UP,
-    is_visible: true,
-  }
 
   const optionalTerms = ['email', 'sms'] as const
 

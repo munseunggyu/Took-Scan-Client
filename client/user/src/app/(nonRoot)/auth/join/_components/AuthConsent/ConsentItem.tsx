@@ -45,7 +45,9 @@ export const ConsentItem = ({ term, isChecked, onClick }: ConsentItemProps) => {
         onClick={() =>
           openModal(
             <Confirm title={term.title}>
-              <p className="body2">{term.content}</p>
+              <div className="flex h-full max-h-96 flex-col gap-2 overflow-y-auto">
+                {term.content}
+              </div>
               <Button
                 className="flex w-full"
                 variant="primary"
