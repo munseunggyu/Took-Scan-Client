@@ -1,6 +1,6 @@
 'use server'
 import Steps from '@/app/(landing)/_components/Steps'
-import { Button } from '@tookscan/components'
+import { Button, Icon } from '@tookscan/components'
 import Image from 'next/image'
 import Link from 'next/link'
 import Took from './_assets/image/home/eyes.svg'
@@ -9,6 +9,26 @@ import Background from './_assets/image/mainbg.svg'
 const Landing = async () => {
   return (
     <div>
+      <Link
+        href="/apply"
+        className="group fixed bottom-8 right-8 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-blue-primary text-sm font-bold text-white transition-transform duration-500 ease-in-out lg:hidden"
+        style={{ boxShadow: '0 10px 30px rgba(0, 0, 0, 0.7)' }}
+      >
+        <div className="relative h-full w-full">
+          {/* 기본 상태: 아이콘 표시, 호버 시 서서히 사라짐 */}
+          <Icon
+            id="barcode-read"
+            className="absolute inset-0 m-auto transition-opacity duration-500 ease-in-out hover:rotate-12 group-hover:opacity-0"
+            width={24}
+            height={24}
+          />
+          {/* 기본 상태: 텍스트는 숨김, 호버 시 확대 및 회전과 함께 등장 */}
+          <span className="absolute inset-0 m-auto flex rotate-12 transform items-center justify-center text-xs opacity-0 transition-all duration-500 ease-in-out group-hover:rotate-0 group-hover:scale-110 group-hover:opacity-100">
+            스캔하기
+          </span>
+        </div>
+      </Link>
+
       <div className="flex flex-col">
         <div className="relative h-screen w-full">
           {/* 배경 이미지 */}
@@ -21,14 +41,14 @@ const Landing = async () => {
             priority // 성능 최적화를 위해 우선 로드
           />
           <div className="flex h-full w-full items-center justify-center">
-            <div className="juistify-center flex max-w-96 flex-col items-center gap-[3.12rem]">
+            <div className="juistify-center flex w-full max-w-96 flex-col items-center gap-[3.12rem]">
               {/* 로고 */}
               <Image
                 src={Took}
                 alt="툭스캔"
                 width={240}
                 height={150}
-                className="transform"
+                className="h-[100px] w-[160px] transform lg:h-[150px] lg:w-[240px]"
               />
               <div className="z-10 flex w-full flex-col items-center justify-center">
                 <div className="font-bold text-white title1">
@@ -40,7 +60,7 @@ const Landing = async () => {
               </div>
               <Link
                 href="/apply"
-                className="relative z-50 flex w-full max-w-96 flex-1 text-[1.125rem] font-bold"
+                className="relative z-50 flex w-full flex-1 text-[1.125rem] font-bold"
               >
                 <Button variant="primary" size="lg" className="w-full">
                   신청하러 가기
