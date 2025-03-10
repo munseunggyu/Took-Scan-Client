@@ -25,7 +25,9 @@ const SuccessPage = () => {
       <h1 className="mb-2 text-[24px] font-bold text-blue-primary">
         가입성공!
       </h1>
-      <p className="text-[16px] text-black-700">TOOK로 가볍게 스캔해보세요!</p>
+      <p className="text-[16px] text-black-700">
+        툭스캔과 함께 가볍게 스캔해 보세요!
+      </p>
 
       {/* 버튼 */}
       <div className="mt-8 flex w-full flex-col items-center space-y-4">
