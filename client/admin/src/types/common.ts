@@ -7,7 +7,7 @@ export interface LayoutProps {
 export interface SearchType {
   page: number
   size: number
-  search?: string
+  searchQuery?: string
   startDate?: string
   endDate?: string
   searchType?: string

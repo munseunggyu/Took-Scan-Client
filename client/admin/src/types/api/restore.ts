@@ -28,7 +28,15 @@ export interface RestoreOrder {
   }
 }
 
+export interface RestoreTableOption extends RestoreOrder {
+  isChecked: boolean
+}
+
 export type RestoreSummaryRes = Common<{
   orders: RestoreOrder[]
   page_info: PageInfo
 }>
+
+export type RecoveryRes = {
+  order_ids: number[]
+}

@@ -3,20 +3,25 @@ import { deliveriesSummary } from '@/api/restore'
 import { Pagination, SearchBar, SelectBar } from '@/components'
 import { RestoreTable } from '@/components/Table/DeliverManagementTanle/RestoreTable'
 import { useQuery } from '@tanstack/react-query'
+import { formatDate } from '@tookscan/components'
 import { useState } from 'react'
 
 const restorationPage = () => {
+  const startDate = formatDate(
+    new Date(new Date().setMonth(new Date().getMonth() - 1))
+  )
+  const endDate = formatDate(new Date())
   const initialSearchParams = {
     page: 1,
     size: 10,
-    search: '',
-    startDate: '',
-    endDate: '',
-    searchType: '',
+    searchQuery: '',
+    startDate,
+    endDate,
+    searchType: 'order-number',
   }
   const [searchParams, setSearchParams] = useState(initialSearchParams)
   const { data, isLoading } = useQuery({
-    queryKey: ['delivery', 'restoration', searchParams],
+    queryKey: ['delivery', 'restoration', searchParams.searchQuery],
     queryFn: () => deliveriesSummary(searchParams),
   })
 
@@ -31,35 +36,38 @@ const restorationPage = () => {
       ...params,
     }))
   }
-  const resotreData = data?.data
+  const restoreData = data?.data
 
-  const restoreOrder = resotreData?.orders?.map((order) => ({
+  const restoreOrder = restoreData?.orders?.map((order) => ({
     ...order,
     buttonText: '복원완료',
     isChecked: false,
   }))
 
-  const totalCount = resotreData?.page_info.total_item
-
+  const totalCount = restoreData?.page_info.total_item
+  const selectedCount =
+    restoreOrder?.filter((item) => item.isChecked).length || 0
   return (
     <div>
       <SearchBar onSearch={onSearch} />
       <section className="mt-4 space-y-6 rounded-3xl bg-white p-6">
-        <SelectBar selectedCount={0} />
+        <SelectBar selectedCount={selectedCount} />
         {isLoading && 'Loading...'}
         {restoreOrder && <RestoreTable data={restoreOrder} />}
         <div className="button2 text-text-assistive">
           검색결과: {totalCount}
         </div>
-        <Pagination
-          totalPages={resotreData?.page_info.total_page || 0}
-          onPageChange={(value) => {
-            setSearchParams((prev) => ({
-              ...prev,
-              page: value,
-            }))
-          }}
-        />
+        <div className="flex justify-center">
+          <Pagination
+            totalPages={restoreData?.page_info.total_page || 0}
+            onPageChange={(value) => {
+              setSearchParams((prev) => ({
+                ...prev,
+                page: value,
+              }))
+            }}
+          />
+        </div>
       </section>
     </div>
   )

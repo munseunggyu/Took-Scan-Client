@@ -1,11 +1,12 @@
 import type { SearchType } from '@/types'
-import type { RestoreSummaryRes } from '@/types/api'
+import type { RecoveryRes, RestoreSummaryRes } from '@/types/api'
 import { httpInstance } from '@tookscan/config'
+import type { OrderStatus } from '@tookscan/types'
 
 export const deliveriesSummary = async ({
   page,
   size = 10,
-  search,
+  searchQuery,
   startDate,
   endDate,
   searchType,
@@ -14,11 +15,30 @@ export const deliveriesSummary = async ({
     searchParams: {
       page,
       size,
-      ...(search && { search }),
+      search: searchQuery ?? '',
       ...(startDate && { 'start-date': startDate }),
       ...(endDate && { 'end-date': endDate }),
       ...(searchType && { 'search-type': searchType }),
     },
   })
   return response.json()
+}
+
+export const postChangeOrderStatus = async ({
+  order_ids,
+  status,
+}: {
+  order_ids: number[]
+  status: OrderStatus
+}): Promise<RecoveryRes> => {
+  const response = await httpInstance.post('admins/orders/status', {
+    json: {
+      order_ids,
+      status,
+    },
+  })
+  return {
+    ...response.json(),
+    order_ids,
+  }
 }

@@ -1,14 +1,18 @@
 'use client'
 
-import type { Document } from '@/types/api'
+import { useMutateRecovery } from '@/app/(afterLogin)/_hooks/useMutateRecovery'
+import recovery_box from '@/assets/images/recovery_box.svg'
+import type { Document, RestoreTableOption } from '@/types/api'
 import type { ColumnDef } from '@tanstack/react-table'
-import { Icon, OrderStatusTag } from '@tookscan/components'
+import { Button, Confirm, Icon, OrderStatusTag } from '@tookscan/components'
 import { CheckButton } from '@tookscan/components/ui/CheckButton'
+import { useModal } from '@tookscan/hooks'
+import type { OrderStatus } from '@tookscan/types'
+import Image from 'next/image'
 import React, { useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import type { RestoreColumn } from '../Table/DeliverManagementTanle/RestoreTable'
 
-export const RestoreColumns: ColumnDef<RestoreColumn>[] = [
+export const RestoreColumns: ColumnDef<RestoreTableOption>[] = [
   {
     accessorKey: 'isChecked',
     enableSorting: false,
@@ -19,13 +23,16 @@ export const RestoreColumns: ColumnDef<RestoreColumn>[] = [
         size="lg"
       />
     ),
-    cell: ({ row }) => (
-      <CheckButton
-        isChecked={row.getIsSelected()}
-        onClick={() => row.toggleSelected()}
-        size="lg"
-      />
-    ),
+    cell: ({ row }) => {
+      console.log(row.getValue('isChecked'))
+      return (
+        <CheckButton
+          isChecked={row.getIsSelected()}
+          onClick={() => row.toggleSelected()}
+          size="lg"
+        />
+      )
+    },
     size: 50,
   },
   {
@@ -113,7 +120,8 @@ export const RestoreColumns: ColumnDef<RestoreColumn>[] = [
                       className="px-4 py-2 text-text-alternative"
                     >
                       {idx + 1}. {document.name} / {document.page}{' '}
-                      {document.recovery_option} / {document.price}
+                      {document.recovery_option} /{' '}
+                      {document.price.toLocaleString()}
                     </li>
                   ))}
                 </ul>
@@ -132,16 +140,54 @@ export const RestoreColumns: ColumnDef<RestoreColumn>[] = [
   },
 
   {
-    accessorKey: 'buttonText',
+    accessorKey: 'order_id',
     header: '작업확인',
     enableSorting: false,
     cell: ({ row }) => {
-      // 이 버튼을 클릭했는지 여부를 로컬 상태로 관리
-      const [isClicked, setIsClicked] = React.useState(false)
+      const status = row.getValue('status') as OrderStatus
+      const isRecoveryProgress = status === 'RECOVERY_IN_PROGRESS'
+      const id = row.getValue('order_id') as number
 
-      // 클릭 시 색상을 토글
+      const { openModal, closeModal } = useModal()
+      const { mutateAsync } = useMutateRecovery()
+
+      const handleChangeOrderStatus = async () => {
+        await mutateAsync([id])
+        closeModal()
+      }
+
       const handleClick = () => {
-        setIsClicked((prev) => !prev)
+        if (!isRecoveryProgress) return
+        openModal(
+          <Confirm title="복원완료">
+            <div className="flex w-full flex-col items-center">
+              <Image src={recovery_box} alt="" width={100} height={100} />
+              <div className="mt-4 flex flex-col items-center space-y-2">
+                <p className="btn1">복원작업을 완료할까요?</p>
+                <p className="font-[400] text-text-alternative btn2">
+                  주문상태를 “발송대기” 상태로 변경합니다.
+                </p>
+              </div>
+              <div className="mt-[40px] flex w-full gap-x-3">
+                <Button
+                  className="w-full cursor-pointer"
+                  size="lg"
+                  variant="disabled"
+                  onClick={closeModal}
+                >
+                  취소
+                </Button>
+                <Button
+                  className="w-full"
+                  size="lg"
+                  onClick={handleChangeOrderStatus}
+                >
+                  확인
+                </Button>
+              </div>
+            </div>
+          </Confirm>
+        )
       }
 
       return (
@@ -149,12 +195,12 @@ export const RestoreColumns: ColumnDef<RestoreColumn>[] = [
           onClick={handleClick}
           className={[
             'rounded px-[1.25rem] py-[0.62rem]',
-            isClicked
-              ? 'bg-gray-200 text-gray-500'
-              : 'bg-blue-primary text-white',
+            isRecoveryProgress
+              ? 'bg-blue-primary text-white'
+              : 'bg-gray-200 text-gray-500',
           ].join(' ')}
         >
-          {row.getValue('buttonText')}
+          복원완료
         </button>
       )
     },
