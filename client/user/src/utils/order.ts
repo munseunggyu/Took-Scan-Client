@@ -29,7 +29,7 @@ export const steps = [
   {
     label: '결제 대기',
     value: 'PAYMENT_WAITING',
-    cta: '결제',
+    cta: '결제 하기',
     ctaIcon: 'wallet2',
   },
   {
