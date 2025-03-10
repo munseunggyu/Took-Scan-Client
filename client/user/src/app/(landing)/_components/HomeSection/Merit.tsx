@@ -32,7 +32,7 @@ const features = [
   },
 ]
 
-const Merit = () => {
+export const Merit = () => {
   const sliderRef = useRef<HTMLDivElement | null>(null)
   const [isPaused, setIsPaused] = useState(false)
   const [selectedIndex, setSelectedIndex] = useState(0)
@@ -189,5 +189,3 @@ const Merit = () => {
     </section>
   )
 }
-
-export default Merit

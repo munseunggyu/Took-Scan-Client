@@ -1,11 +1,9 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import Hero from '../_components/HowToUse/Hero'
-import Mobile from '../_components/HowToUse/Mobile'
-import HowItWorks from './HowToUse/HowItWorks'
+import { Hero, HowItWorks, Mobile } from './'
 
-const HowToUseSection = () => {
+export const HowToUse = () => {
   const sliderRef = useRef(null)
   useEffect(() => {
     const slider = sliderRef.current as unknown as HTMLElement
@@ -34,5 +32,3 @@ const HowToUseSection = () => {
     </div>
   )
 }
-
-export default HowToUseSection

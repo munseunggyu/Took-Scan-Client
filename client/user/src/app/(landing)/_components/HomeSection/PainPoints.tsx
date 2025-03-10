@@ -6,7 +6,7 @@ import MemojiThinking from '../../_assets/image/home/MemojiThinking.svg'
 import MemojiThinkingMobile from '../../_assets/image/home/MemojiThinkingMobile.svg'
 import { Card } from '../../_components/Card'
 
-const PainPoints = () => {
+export const PainPoints = () => {
   return (
     <section
       id="section5"
@@ -71,5 +71,3 @@ const PainPoints = () => {
     </section>
   )
 }
-
-export default PainPoints

@@ -3,7 +3,7 @@ import ScannerImg from '../../_assets/image/pricing/scanner.svg'
 import { TableData } from '../../_utils/table'
 import { FeatureBox } from '../FeatureBox'
 
-const ScannerSpecs = () => {
+export const ScannerSpecs = () => {
   return (
     <section
       id="section3"
@@ -46,5 +46,3 @@ const ScannerSpecs = () => {
     </section>
   )
 }
-
-export default ScannerSpecs

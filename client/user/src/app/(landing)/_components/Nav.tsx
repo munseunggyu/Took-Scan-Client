@@ -5,7 +5,7 @@ interface NavBarProps {
   onTabChange: (tab: string) => void
 }
 
-const NavBar = ({ activeTab, onTabChange }: NavBarProps) => {
+export const Nav = ({ activeTab, onTabChange }: NavBarProps) => {
   const navItems = [
     { label: '툭스캔은?', href: 'home' },
     { label: '이용방법', href: 'howToUse' },
@@ -31,4 +31,3 @@ const NavBar = ({ activeTab, onTabChange }: NavBarProps) => {
     </nav>
   )
 }
-export default NavBar

@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import BookBg from '../../_assets/image/home/bookBg.svg'
 import mbBookBg from '../../_assets/image/home/mbBookBg.svg'
 
-const Service = () => {
+export const Service = () => {
   const router = useRouter()
 
   return (
@@ -86,5 +86,3 @@ const Service = () => {
     </section>
   )
 }
-
-export default Service

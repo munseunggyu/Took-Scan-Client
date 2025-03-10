@@ -1,16 +1,17 @@
 'use client'
 import { useEffect, useRef } from 'react'
+import {
+  Anywhere,
+  Apply,
+  Exclusive,
+  HomeHero as Hero,
+  Merit,
+  PainPoints,
+  Service,
+  TimeComparison,
+} from './'
 
-import Anywhere from './HomeSection/Anywhere'
-import Apply from './HomeSection/Apply'
-import Exclusive from './HomeSection/Exclusive'
-import TookScanHeroSection from './HomeSection/Hero'
-import Merit from './HomeSection/Merit'
-import PainPoints from './HomeSection/PainPoints'
-import Service from './HomeSection/Service'
-import TimeComparison from './HomeSection/TimeComparison'
-
-const HomeSection = () => {
+export const HomeSection = () => {
   // const [selectedIndex, setSelectedIndex] = useState(0)
   const sliderRef = useRef(null)
 
@@ -44,7 +45,7 @@ const HomeSection = () => {
 
   return (
     <div>
-      <TookScanHeroSection />
+      <Hero />
 
       <Service />
       <TimeComparison />
@@ -58,5 +59,3 @@ const HomeSection = () => {
     </div>
   )
 }
-
-export default HomeSection

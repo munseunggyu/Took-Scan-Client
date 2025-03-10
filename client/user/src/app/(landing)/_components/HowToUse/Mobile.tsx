@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import MobileMock from '../../_assets/image/howToUse/MobileMock.svg'
 
-const Mobile = () => {
+export const Mobile = () => {
   return (
     <section
       id="section2"
@@ -38,5 +38,3 @@ const Mobile = () => {
     </section>
   )
 }
-
-export default Mobile

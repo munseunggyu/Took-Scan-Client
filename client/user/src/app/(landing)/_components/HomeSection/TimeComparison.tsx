@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Picture from '../../_assets/image/home/picture.svg'
 import Select from '../../_assets/image/home/selectBook.svg'
 
-const TimeComparison = () => {
+export const TimeComparison = () => {
   return (
     <section
       id="section3"
@@ -48,5 +48,3 @@ const TimeComparison = () => {
     </section>
   )
 }
-
-export default TimeComparison

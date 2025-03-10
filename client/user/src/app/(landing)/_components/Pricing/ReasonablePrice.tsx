@@ -1,7 +1,7 @@
 import { Icon } from '@tookscan/components'
 import { formatWon } from '@tookscan/utils'
 
-const ReasonablePrice = () => {
+export const ReasonablePrice = () => {
   return (
     <section
       id="section2"
@@ -103,5 +103,3 @@ const ReasonablePrice = () => {
     </section>
   )
 }
-
-export default ReasonablePrice

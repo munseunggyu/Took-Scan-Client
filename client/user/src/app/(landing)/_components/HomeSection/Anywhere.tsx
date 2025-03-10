@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import MobileGroup from '../../_assets/image/home/mobileGroup.svg'
 
-const Anywhere = () => {
+export const Anywhere = () => {
   return (
     <section
       id="section7"
@@ -42,5 +42,3 @@ const Anywhere = () => {
     </section>
   )
 }
-
-export default Anywhere

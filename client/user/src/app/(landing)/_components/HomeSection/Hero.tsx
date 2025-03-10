@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import TookBg from '../../_assets/image/home/tookbg.svg'
 
-const Hero = () => {
+export const HomeHero = () => {
   return (
     <section
       id="section1"
@@ -28,4 +28,3 @@ const Hero = () => {
     </section>
   )
 }
-export default Hero

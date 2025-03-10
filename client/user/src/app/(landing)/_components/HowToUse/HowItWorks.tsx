@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { useEffect, useRef } from 'react'
 import { effect } from '../../_utils/effect'
 
-const HowItWorks = () => {
+export const HowItWorks = () => {
   const sliderRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -121,5 +121,3 @@ const HowItWorks = () => {
     </section>
   )
 }
-
-export default HowItWorks

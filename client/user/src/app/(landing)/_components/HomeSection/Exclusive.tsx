@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { useEffect, useRef } from 'react'
 import { features2 } from '../../_utils/onlyTookscan'
 
-const Exclusive = () => {
+export const Exclusive = () => {
   const sliderRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -99,5 +99,3 @@ const Exclusive = () => {
     </section>
   )
 }
-
-export default Exclusive

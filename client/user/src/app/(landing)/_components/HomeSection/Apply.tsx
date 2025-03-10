@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import EngBg from '../../_assets/image/home/engBg.svg'
 
-const Apply = () => {
+export const Apply = () => {
   const router = useRouter()
 
   return (
@@ -50,5 +50,3 @@ const Apply = () => {
     </section>
   )
 }
-
-export default Apply
