@@ -1,3 +1,4 @@
+import type { Coupon } from '@/types'
 import type { Books, ShippingInfo } from '@/types/book'
 import { initialShippingInfo } from '@/types/book'
 import type { ReactNode } from 'react'
@@ -10,6 +11,8 @@ interface ApplyContextType {
   setBooks: React.Dispatch<React.SetStateAction<Books[]>>
   shippingInfo: ShippingInfo
   setShippingInfo: React.Dispatch<React.SetStateAction<ShippingInfo>>
+  couponInfo: Coupon | null
+  setCouponInfo: React.Dispatch<React.SetStateAction<Coupon | null>>
   updateShippingAddress: (addressData: Partial<ShippingInfo>) => void
   terms: Record<number, boolean>
   setTerms: React.Dispatch<React.SetStateAction<Record<number, boolean>>>
@@ -25,6 +28,7 @@ export const ApplyProvider = ({ children }: { children: ReactNode }) => {
   const [books, setBooks] = useState<Books[]>([])
   const [shippingInfo, setShippingInfo] =
     useState<ShippingInfo>(initialShippingInfo)
+  const [couponInfo, setCouponInfo] = useState<Coupon | null>(null)
   const [terms, setTerms] = useState<Record<number, boolean>>({})
   const ignoreBeforeUnload = useRef<boolean>(false)
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
@@ -42,6 +46,8 @@ export const ApplyProvider = ({ children }: { children: ReactNode }) => {
         setBooks,
         shippingInfo,
         setShippingInfo,
+        couponInfo,
+        setCouponInfo,
         updateShippingAddress,
         terms,
         setTerms,

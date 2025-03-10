@@ -1,4 +1,4 @@
-import type { Order } from '@/types/order'
+import type { Coupon, Order } from '@/types/order'
 import type { Common, PageInfo } from '@tookscan/types'
 
 export interface OrderRequest {
@@ -71,3 +71,5 @@ export type DeliveryRes = Common<{
     description: string
   }[]
 }>
+
+export type ApplyCouponRes = Common<Coupon>

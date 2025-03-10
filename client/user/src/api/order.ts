@@ -1,4 +1,5 @@
 import type {
+  ApplyCouponRes,
   DeliveryRes,
   GetOrderDetailRes,
   GetOrderListRes,
@@ -77,6 +78,21 @@ export const getDeliveryTracking = async (
 ): Promise<DeliveryRes> => {
   const response = await httpInstance.get(
     `${isLogin ? 'users' : 'guests'}/orders/${orderId}/delivery`
+  )
+  return response.json()
+}
+
+export const applyCoupon = async (
+  coupon: string,
+  isLogin: boolean
+): Promise<ApplyCouponRes> => {
+  const response = await httpInstance.get(
+    `${isLogin ? 'users' : 'guests'}/orders/coupon/detail`,
+    {
+      searchParams: {
+        'coupon-number': coupon,
+      },
+    }
   )
   return response.json()
 }

@@ -353,7 +353,14 @@ const Purchase = ({
           <p className="font-semibold btn2">배송비</p>
           <p>
             {hasNonDropBooks(books) ? (
-              formatWon(3000)
+              process.env.NEXT_PUBLIC_TUK_PROMOTION ? (
+                <span className="text-blue-primary caption1">
+                  <del className="text-black caption1">{formatWon(3000)}</del>{' '}
+                  {formatWon(0)}
+                </span>
+              ) : (
+                formatWon(3000)
+              )
             ) : (
               <span className="text-blue-primary caption1">
                 <del className="text-black caption1">{formatWon(3000)}</del>{' '}

@@ -9,6 +9,7 @@ export interface ShippingInfo {
   recipient: string
   phone: string
   email: string
+  coupon?: string
   address: string
   region_1depth_name: string
   region_2depth_name: string
