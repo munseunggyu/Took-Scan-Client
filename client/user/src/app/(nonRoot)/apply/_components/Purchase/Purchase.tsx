@@ -346,7 +346,7 @@ const Purchase = ({
           isDropdownOpen ? 'block' : 'hidden'
         )}
       >
-        <ul className="flex flex-col gap-2">
+        <ul className="flex list-none flex-col gap-2 p-0">
           {books.map((book) => (
             <li key={book.id}>
               <BookInCart {...book} />
