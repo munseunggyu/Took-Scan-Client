@@ -64,12 +64,7 @@ const TermsDragEndDrop = ({ isEditMode, termsData, setTermsData }: Props) => {
   if (!termsData) return
 
   return (
-    <div
-      className="mt-0 flex-1 px-6"
-      style={{
-        marginTop: 0,
-      }}
-    >
+    <div className="mt-0 flex-1 px-6">
       <DndContext
         sensors={sensors}
         collisionDetection={closestCenter}
