@@ -5,6 +5,7 @@ import { RestoreTable } from '@/components/Table/DeliverManagementTanle/RestoreT
 import { useQuery } from '@tanstack/react-query'
 import { formatDate } from '@tookscan/components'
 import { useState } from 'react'
+import { useRecovery } from './_hooks/useRecovery'
 
 const restorationPage = () => {
   const startDate = formatDate(
@@ -25,7 +26,6 @@ const restorationPage = () => {
     queryFn: () => deliveriesSummary(searchParams),
   })
   const [selectedOrder, setSelectedOrder] = useState<number[]>([])
-  console.log(selectedOrder)
 
   const onSearch = (params: {
     searchType: string
@@ -40,8 +40,24 @@ const restorationPage = () => {
   }
   const restoreData = data?.data
 
-  const handleAllSelect = () => {
-    setSelectedOrder(restoreData?.orders?.map((order) => order.order_id) || [])
+  /**
+   *
+   * @param type 1: 전체선택, 2: 전체해제
+   */
+  const handleAllSelect = (type: number) => {
+    if (type === 1) {
+      setSelectedOrder(
+        restoreData?.orders?.map((order) => order.order_id) || []
+      )
+      return
+    }
+    setSelectedOrder([])
+  }
+  const { handleOpenModal } = useRecovery(handleAllSelect)
+
+  const onExtraAction = () => {
+    if (selectedOrder.length === 0) return
+    handleOpenModal(selectedOrder)
   }
 
   const restoreOrder = restoreData?.orders?.map((order) => ({
@@ -51,19 +67,23 @@ const restorationPage = () => {
   }))
 
   const totalCount = restoreData?.page_info.total_item
-  const selectedCount =
-    restoreOrder?.filter((item) => item.isChecked).length || 0
+
   return (
     <div>
       <SearchBar onSearch={onSearch} />
       <section className="mt-4 space-y-6 rounded-3xl bg-white p-6">
-        <SelectBar selectedCount={selectedCount} />
+        <SelectBar
+          selectedCount={selectedOrder.length}
+          extraActionText="일괄 복원완료"
+          onExtraAction={onExtraAction}
+        />
         {isLoading && 'Loading...'}
         {restoreOrder && (
           <RestoreTable
             data={restoreOrder}
             setSelectedOrder={setSelectedOrder}
             handleAllSelect={handleAllSelect}
+            selectedOrder={selectedOrder}
           />
         )}
         <div className="button2 text-text-assistive">

@@ -1,25 +1,24 @@
 'use client'
 
-import { useMutateRecovery } from '@/app/(afterLogin)/_hooks/useMutateRecovery'
-import recovery_box from '@/assets/images/recovery_box.svg'
+import { useRecovery } from '@/app/(afterLogin)/delivery/restoration/_hooks/useRecovery'
 import type { Document, RestoreTableOption } from '@/types/api'
 import type { ColumnDef } from '@tanstack/react-table'
-import { Button, Confirm, Icon, OrderStatusTag } from '@tookscan/components'
+import { Icon, OrderStatusTag } from '@tookscan/components'
 import { CheckButton } from '@tookscan/components/ui/CheckButton'
-import { useModal } from '@tookscan/hooks'
 import type { OrderStatus } from '@tookscan/types'
-import Image from 'next/image'
 import React, { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
 interface Props {
   setSelectedOrder: React.Dispatch<React.SetStateAction<number[]>>
-  handleAllSelect: () => void
+  handleAllSelect: (type: number) => void
+  selectedOrder: number[]
 }
 
 export const RestoreColumns = ({
   handleAllSelect,
   setSelectedOrder,
+  selectedOrder,
 }: Props): ColumnDef<RestoreTableOption>[] => {
   return [
     {
@@ -30,12 +29,19 @@ export const RestoreColumns = ({
         const onClick = () => {
           if (isAllChecked) {
             table.toggleAllPageRowsSelected()
-            setSelectedOrder([])
+            handleAllSelect(2)
             return
           }
           table.toggleAllPageRowsSelected()
-          handleAllSelect()
+          handleAllSelect(1)
         }
+        console.log(selectedOrder)
+        useEffect(() => {
+          if (selectedOrder.length === 0) {
+            table.toggleAllPageRowsSelected(false)
+          }
+        }, [selectedOrder])
+
         return (
           <CheckButton
             isChecked={table.getIsAllPageRowsSelected()}
@@ -173,7 +179,6 @@ export const RestoreColumns = ({
       enableSorting: false,
       cell: ({ row }) => <OrderStatusTag status={row.getValue('status')} />,
     },
-
     {
       accessorKey: 'order_id',
       header: '작업확인',
@@ -183,51 +188,11 @@ export const RestoreColumns = ({
         const isRecoveryProgress = status === 'RECOVERY_IN_PROGRESS'
         const id = row.getValue('order_id') as number
 
-        const { openModal, closeModal } = useModal()
-        const { mutateAsync } = useMutateRecovery()
-
-        const handleChangeOrderStatus = async () => {
-          await mutateAsync([id])
-          closeModal()
-        }
-
-        const handleClick = () => {
-          if (!isRecoveryProgress) return
-          openModal(
-            <Confirm title="복원완료">
-              <div className="flex w-full flex-col items-center">
-                <Image src={recovery_box} alt="" width={100} height={100} />
-                <div className="mt-4 flex flex-col items-center space-y-2">
-                  <p className="btn1">복원작업을 완료할까요?</p>
-                  <p className="font-[400] text-text-alternative btn2">
-                    주문상태를 “발송대기” 상태로 변경합니다.
-                  </p>
-                </div>
-                <div className="mt-[40px] flex w-full gap-x-3">
-                  <Button
-                    className="w-full cursor-pointer"
-                    size="lg"
-                    variant="disabled"
-                    onClick={closeModal}
-                  >
-                    취소
-                  </Button>
-                  <Button
-                    className="w-full"
-                    size="lg"
-                    onClick={handleChangeOrderStatus}
-                  >
-                    확인
-                  </Button>
-                </div>
-              </div>
-            </Confirm>
-          )
-        }
+        const { handleOpenModal } = useRecovery()
 
         return (
           <button
-            onClick={handleClick}
+            onClick={() => handleOpenModal([id])}
             className={[
               'rounded px-[1.25rem] py-[0.62rem]',
               isRecoveryProgress
