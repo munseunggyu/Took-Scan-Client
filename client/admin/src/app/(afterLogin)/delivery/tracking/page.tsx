@@ -3,6 +3,7 @@
 import type { PageInfo } from '@/api/delivery'
 import { getTrackingOverview } from '@/api/delivery'
 import { Pagination, SearchBar } from '@/components'
+import type { SearchOption } from '@/components/SearchBar'
 import { WaybillTable } from '@/components/Table/DeliverManagementTanle/WaybillTable'
 import { useQuery } from '@tanstack/react-query'
 import { Button } from '@tookscan/components'
@@ -22,28 +23,47 @@ interface TrackingOverviewData {
   pageInfo: PageInfo
 }
 
-// select에서 가공된 데이터 타입을 정의합니다.
 interface SelectedData {
   orders: (TrackingOverviewData['orders'][number] & { waybill: number })[]
   totalPages: number
 }
 
+const searchOptions: SearchOption[] = [
+  { label: '주문번호', value: 'order-number' },
+  { label: '이름', value: 'name' },
+  { label: '전화번호', value: 'phone-number' },
+  { label: '주소', value: 'address' },
+]
+
+export interface SearchParams {
+  searchType: string
+  startDate: string
+  endDate: string
+  searchQuery: string
+}
+
 const trackingPage = () => {
   const [size, setSize] = useState<number>(10)
   const [currentPage, setCurrentPage] = useState<number>(1)
+  const [searchParams, setSearchParams] = useState<SearchParams>({
+    searchType: 'order-number',
+    startDate: '',
+    endDate: '',
+    searchQuery: '',
+  })
 
   const { data, isLoading, error } = useQuery<
     TrackingOverviewData,
     Error,
     SelectedData
   >({
-    queryKey: ['orders', currentPage, size],
+    queryKey: ['orders', currentPage, size, searchParams],
     queryFn: () =>
       getTrackingOverview(
-        undefined,
-        undefined,
-        undefined,
-        undefined,
+        searchParams.searchType,
+        searchParams.searchQuery,
+        searchParams.startDate,
+        searchParams.endDate,
         currentPage,
         size
       ),
@@ -61,7 +81,14 @@ const trackingPage = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      <SearchBar onSearch={() => {}} />
+      <SearchBar
+        searchParams={searchParams}
+        searchOptions={searchOptions}
+        onSearch={(params: SearchParams) => {
+          setSearchParams(params)
+          setCurrentPage(1)
+        }}
+      />
       <div className="flex flex-row gap-4">
         <div className="flex w-full flex-col gap-4 rounded-md bg-white p-6">
           <div className="mb-4 ml-auto flex items-center gap-2">

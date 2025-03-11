@@ -2,7 +2,7 @@
 import { patchTracking } from '@/api/delivery'
 import { useQueryClient } from '@tanstack/react-query'
 import type { ColumnDef } from '@tanstack/react-table'
-import { Button, InputField } from '@tookscan/components'
+import { Button, Icon, InputField } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
 import type { OrderStatus } from '@tookscan/types'
 import React from 'react'
@@ -21,7 +21,7 @@ const TrackingEditModal = ({
   return (
     <div className="flex w-full flex-col">
       <div className="w-full max-w-md rounded-lg p-6">
-        <h2 className="mb-6 text-center text-2xl font-bold">운송장번호 수정</h2>
+        <h2 className="mb-6 text-center text-2xl font-bold">운송장번호 입력</h2>
         <InputField
           type="simple"
           value={value}
@@ -138,7 +138,17 @@ export const WaybillColumns: ColumnDef<Option>[] = [
       return (
         <div className="flex justify-end">
           <Button variant="primary" size="sm" onClick={handleOpenModal}>
-            입력하기
+            <div className="flex items-center gap-2">
+              등록하기
+              <span style={{ overflow: 'visible', display: 'inline-block' }}>
+                <Icon
+                  id="pencil"
+                  width={27}
+                  height={26}
+                  className="text-gray-900"
+                />
+              </span>
+            </div>
           </Button>
         </div>
       )
