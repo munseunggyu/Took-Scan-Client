@@ -1,10 +1,14 @@
+'use client'
+
 import bell from '@/assets/images/landing/bell.svg'
+import { isPromotion } from '@/utils'
 import Image from 'next/image'
 
 export const PromotionBoard = () => {
-  if (!process.env.NEXT_PUBLIC_TUK_PROMOTION) {
+  if (!isPromotion()) {
     return null
   }
+
   return (
     <div className="z-40 flex w-full flex-row items-center justify-center gap-2 rounded-2xl bg-zinc-900 px-8 py-12 text-white body1">
       <Image src={bell} alt="bell" width={32} height={32} />

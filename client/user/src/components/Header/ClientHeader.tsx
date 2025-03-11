@@ -1,5 +1,6 @@
 'use client'
 
+import { isPromotion } from '@/utils'
 import { useMutation } from '@tanstack/react-query'
 import { logout } from '@tookscan/api'
 import { Icon } from '@tookscan/components'
@@ -114,12 +115,14 @@ export const ClientHeader = () => {
                   로그인
                 </Link>
                 <span className="hidden text-black lg:flex">|</span>
-                <Link
-                  href="/guest/order/check"
-                  className="hidden text-black hover:underline lg:flex"
-                >
-                  비회원 주문조회
-                </Link>
+                {!isPromotion() && (
+                  <Link
+                    href="/guest/order/check"
+                    className="hidden text-black hover:underline lg:flex"
+                  >
+                    비회원 주문조회
+                  </Link>
+                )}
                 <Link
                   href="/auth/join"
                   className="hidden text-black hover:underline lg:flex"
@@ -166,7 +169,7 @@ export const ClientHeader = () => {
           {menuOpen && (
             <div className="z-99999 h-full w-full">
               {/* 배경 (클릭 시 메뉴 닫힘) */}
-              <div className="bg-white " onClick={() => setMenuOpen(false)}>
+              <div className="bg-white" onClick={() => setMenuOpen(false)}>
                 {/* 닫기 버튼 */}
                 <button
                   onClick={() => setMenuOpen(false)}

@@ -14,6 +14,7 @@ import orderCheck from '@/assets/images/order/orderCheck.svg'
 
 import { useBookCost } from '@/app/(nonRoot)/apply/_hooks/useBookCost'
 import type { OrderRequest, OrderResponse } from '@/types/api/order'
+import { isPromotion } from '@/utils'
 import { useQuery } from '@tanstack/react-query'
 import { Button, Confirm, Icon } from '@tookscan/components'
 import { useAuth, useModal } from '@tookscan/hooks'
@@ -357,7 +358,7 @@ const Purchase = ({
           <p className="font-semibold btn2">배송비</p>
           <p>
             {hasNonDropBooks(books) ? (
-              process.env.NEXT_PUBLIC_TUK_PROMOTION ? (
+              isPromotion() ? (
                 <span className="text-blue-primary caption1">
                   <del className="text-black caption1">{formatWon(3000)}</del>{' '}
                   {formatWon(0)}

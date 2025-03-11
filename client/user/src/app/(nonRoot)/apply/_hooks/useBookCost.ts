@@ -1,4 +1,5 @@
 import type { Books } from '@/types/book'
+import { isPromotion } from '@/utils'
 import { useMemo } from 'react'
 import { hasNonDropBooks } from '../_utils/calculateBookPrice'
 
@@ -25,11 +26,7 @@ const PRICE_PER_PAGE = 10
 const BASE_PRICE = 1000
 
 export const calculateTotalPrice = ({ books }: CalculateTotalPriceProps) => {
-  const shippingCost = hasNonDropBooks(books)
-    ? process.env.NEXT_PUBLIC_TUK_PROMOTION
-      ? 0
-      : 3000
-    : 0
+  const shippingCost = hasNonDropBooks(books) ? (isPromotion() ? 0 : 3000) : 0
 
   const totalBookCost = books.reduce((total, book) => {
     const pageCost = (book.pages || 0) * PRICE_PER_PAGE
@@ -49,10 +46,7 @@ export const useBookCost = ({ books, couponInfo }: UseBookCostParams) => {
 
   const discountCost = useMemo(() => {
     if (!couponInfo) return 0
-    if (
-      couponInfo.type === 'PERCENTAGE' &&
-      process.env.NEXT_PUBLIC_TUK_PROMOTION
-    )
+    if (couponInfo.type === 'PERCENTAGE' && isPromotion())
       return 3000 + totalCost * (couponInfo.discount_percent / 100)
     if (couponInfo.type === 'PERCENTAGE') {
       return totalCost * (couponInfo.discount_percent / 100)

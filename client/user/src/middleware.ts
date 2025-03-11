@@ -1,5 +1,6 @@
+import { isPromotion } from '@/utils'
 import type { UserInfoRes } from '@tookscan/types'
-import { cookieOptions } from '@tookscan/utils'
+import { cookieOptions } from '@tookscan/utils' // Added isPromotion import
 import ky from 'ky'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
@@ -9,7 +10,10 @@ export async function middleware(req: NextRequest) {
   const refreshToken = req.cookies.get('refresh_token')?.value
   const protectedRoutes = ['/profile']
 
-  // 로그인 시 /auth/login, /join/success 페이지로 접근 금지
+  if (isPromotion()) {
+    protectedRoutes.push('/apply', '/guest')
+  }
+
   if (
     accessToken &&
     (req.nextUrl.pathname.startsWith('/auth') ||
@@ -25,7 +29,6 @@ export async function middleware(req: NextRequest) {
     return NextResponse.redirect(new URL('/auth/login', req.url))
   }
 
-  // Access Token이 있으면 유효성 검사
   if (accessToken) {
     try {
       const data: UserInfoRes = await ky
@@ -41,7 +44,6 @@ export async function middleware(req: NextRequest) {
         throw new Error('Token invalid')
       }
     } catch (error) {
-      // 토큰 검증 실패 시(예: 만료된 토큰) 재발급 시도
       if (refreshToken) {
         try {
           const reissueRes = await ky
@@ -57,7 +59,6 @@ export async function middleware(req: NextRequest) {
             }>()
 
           if (reissueRes.success) {
-            // 새로운 토큰으로 쿠키 업데이트
             const response = NextResponse.next()
             response.cookies.set(
               'access_token',
@@ -69,7 +70,6 @@ export async function middleware(req: NextRequest) {
               reissueRes.data.refresh_token,
               cookieOptions()
             )
-            // 토큰 재발급 성공 시, middleware에서 바로 다음 단계로 진행
             return response
           }
         } catch (reissueError) {
@@ -84,5 +84,11 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/profile/:path*', '/auth/:path*', '/join/success'],
+  matcher: [
+    '/profile/:path*',
+    '/auth/:path*',
+    '/join/success',
+    '/apply/:path*',
+    '/guest/:path*',
+  ],
 }
