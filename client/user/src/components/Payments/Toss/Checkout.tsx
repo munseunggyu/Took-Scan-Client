@@ -5,11 +5,10 @@ import type { Order } from '@/types'
 import { useQuery } from '@tanstack/react-query'
 import { devConsole } from '@tookscan/utils'
 import type { TossPaymentsWidgets } from '@tosspayments/tosspayments-sdk'
-import { loadTossPayments } from '@tosspayments/tosspayments-sdk'
+import { ANONYMOUS, loadTossPayments } from '@tosspayments/tosspayments-sdk'
 import { useEffect, useState } from 'react'
 
-const clientKey = 'test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm'
-const customerKey = '9o4P-TnRN8_BDs-YGr3_i'
+const clientKey = process.env.NEXT_PUBLIC_TOSS_PAYMENT_CLIENT_KEY ?? ''
 
 interface CheckoutPageProps {
   lastPath: string
@@ -24,6 +23,8 @@ export function CheckoutPage({ lastPath, data }: CheckoutPageProps) {
   const [ready, setReady] = useState(false)
   const [widgets, setWidgets] = useState<TossPaymentsWidgets | null>(null)
 
+  const customerKey = 'tookscan_customer_key'
+
   const { data: orderData } = useQuery({
     queryKey: ['order', data.id],
     queryFn: () => getGuestOrder(data.receiver_name, data.order_number),
@@ -35,15 +36,10 @@ export function CheckoutPage({ lastPath, data }: CheckoutPageProps) {
       value: data.payment_total ?? 0,
     })
     async function fetchPaymentWidgets() {
-      // ------  결제위젯 초기화 ------
       const tossPayments = await loadTossPayments(clientKey)
-      // 회원 결제
       const widgets = tossPayments.widgets({
-        customerKey,
+        customerKey: ANONYMOUS,
       })
-      // 비회원 결제
-      // const widgets = tossPayments.widgets({ customerKey: ANONYMOUS });
-
       setWidgets(widgets)
     }
 
