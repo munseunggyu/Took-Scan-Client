@@ -23,7 +23,7 @@ export function CheckoutPage({ lastPath, data }: CheckoutPageProps) {
   const [ready, setReady] = useState(false)
   const [widgets, setWidgets] = useState<TossPaymentsWidgets | null>(null)
 
-  const customerKey = 'tookscan_customer_key'
+  const customerKey = 'tookscan_customer_key' // TODO: 고객 식별자로 교체
 
   const { data: orderData } = useQuery({
     queryKey: ['order', data.id],
@@ -38,7 +38,7 @@ export function CheckoutPage({ lastPath, data }: CheckoutPageProps) {
     async function fetchPaymentWidgets() {
       const tossPayments = await loadTossPayments(clientKey)
       const widgets = tossPayments.widgets({
-        customerKey: ANONYMOUS,
+        customerKey: ANONYMOUS, // TODO: 고객 식별자로 교체
       })
       setWidgets(widgets)
     }
