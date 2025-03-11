@@ -31,13 +31,15 @@ export const SelectBar = ({
           </button>
         )}
 
-        <button
-          onClick={onDelete}
-          className="flex items-center gap-[0.25rem] px-3 py-1 text-sm font-semibold text-error"
-        >
-          <span>삭제</span>
-          <Icon id="delete" width={18} height={18} className="text-error" />
-        </button>
+        {onDelete && (
+          <button
+            onClick={onDelete}
+            className="flex items-center gap-[0.25rem] px-3 py-1 text-sm font-semibold text-error"
+          >
+            <span>삭제</span>
+            <Icon id="delete" width={18} height={18} className="text-error" />
+          </button>
+        )}
       </>
     </div>
   )
