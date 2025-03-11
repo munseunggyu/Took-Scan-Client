@@ -1,4 +1,4 @@
-import type { Common } from '@tookscan/types'
+import type { Common, OrderStatus, PageInfo } from '@tookscan/types'
 
 export type OrderBriefsRes = Common<{
   total_count: number
@@ -25,4 +25,49 @@ export type StaticSummaryRes = Common<{
     order_count: number
     sales: number
   }[]
+}>
+
+// 추후 user와 병합
+export type PaymentMethod =
+  | 'CARD'
+  | 'VERTUAL_ACCOUNT'
+  | 'EASY_PAY'
+  | 'PHONE'
+  | 'ACCOUNT_TRANSFER'
+  | 'GIFT_VOUCHER'
+
+// 추후 user와 병합
+export type EasyPaymentProvider =
+  | 'TOSSPAY'
+  | 'NAVERPAY'
+  | 'SAMSUNGPAY'
+  | 'APPLEPAY'
+  | 'LPAY'
+  | 'KAKAOPAY'
+  | 'PINPAY'
+  | 'PAYCO'
+  | 'SSG'
+
+export interface OrderOverView {
+  order_id: number
+  order_number: string
+  name: string
+  order_status: OrderStatus
+  payment_amount: number
+  payment_method: PaymentMethod
+  easy_payment_provider?: EasyPaymentProvider
+  order_date: string
+  payment_date: string
+  documents: {
+    // 추후 수정예정
+    name: string
+    page_count: number
+    price: number
+    recovery_option: 'DISCARD' | 'RAW' | 'SPRING'
+  }[]
+}
+
+export type OrderOverViewRes = Common<{
+  orders: OrderOverView[]
+  page_info: PageInfo
 }>
