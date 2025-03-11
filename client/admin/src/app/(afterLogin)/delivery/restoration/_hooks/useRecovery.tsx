@@ -7,7 +7,7 @@ import { useModal } from '@tookscan/hooks'
 import Image from 'next/image'
 export const useRecovery = (handleClearSelect?: (type: number) => void) => {
   const queryClient = useQueryClient()
-  const POST_WAITING = 'RECOVERY_IN_PROGRESS' // 바꿀 것
+  const POST_WAITING = 'POST_WAITING'
   const { openModal: recoveryModal, closeModal: closeRecoveryModal } =
     useModal()
   const { openModal: completeModal, closeModal: closeCompleteModal } =
@@ -34,7 +34,7 @@ export const useRecovery = (handleClearSelect?: (type: number) => void) => {
                 orders: oldData.data.orders.map((order) => ({
                   ...order,
                   status: order_ids.includes(order.order_id)
-                    ? 'POST_WAITING'
+                    ? POST_WAITING
                     : order.status,
                 })),
               },

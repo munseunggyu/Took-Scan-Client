@@ -35,7 +35,6 @@ export const RestoreColumns = ({
           table.toggleAllPageRowsSelected()
           handleAllSelect(1)
         }
-        console.log(selectedOrder)
         useEffect(() => {
           if (selectedOrder.length === 0) {
             table.toggleAllPageRowsSelected(false)
