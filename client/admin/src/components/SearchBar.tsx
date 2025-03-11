@@ -86,7 +86,12 @@ export const SearchBar = ({
           onClick={() => setIsDropdownOpen(!isDropdownOpen)}
         >
           <span className="text-sm font-semibold">{selectedOption.label}</span>
-          <Icon id="dropdown" width={16} height={16} />
+          <Icon
+            id="control"
+            className="relative bottom-[2px] rotate-180 text-text-assistive"
+            width={16}
+            height={16}
+          />
         </button>
         {isDropdownOpen && (
           <div className="absolute left-0 top-full z-50 mt-2 w-[8rem] rounded-md bg-white shadow-md">
@@ -119,7 +124,12 @@ export const SearchBar = ({
             <span className="text-sm text-text-normal">시작일</span>
             <span className="font-semibold">{startDate}</span>
           </div>
-          <Icon id="dropdown" width={16} height={16} />
+          <Icon
+            id="control"
+            className="relative bottom-[2px] rotate-180 text-text-assistive"
+            width={16}
+            height={16}
+          />
         </button>
         {isCalendarOpen === 'start' && (
           <div className="absolute left-0 top-full z-50 mt-2 rounded-md bg-white p-2 shadow-md">
@@ -148,7 +158,12 @@ export const SearchBar = ({
             <span className="text-sm text-text-normal">종료일</span>
             <span className="font-semibold">{endDate}</span>
           </div>
-          <Icon id="dropdown" width={16} height={16} />
+          <Icon
+            id="control"
+            className="relative bottom-[2px] rotate-180 text-text-assistive"
+            width={16}
+            height={16}
+          />
         </button>
         {isCalendarOpen === 'end' && (
           <div className="absolute left-0 top-full z-50 mt-2 rounded-md bg-white p-2 shadow-md">
