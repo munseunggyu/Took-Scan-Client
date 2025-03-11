@@ -1,9 +1,10 @@
-import type { OrderStatus } from '../../../../../../packages/types/order'
+import type { OrderStatus } from '@tookscan/types'
 import { CompanyDeliverColumns } from '../../Columns/CompanyDeliverColumns'
 import { DataTable } from '../DataTable'
 
 interface CompanyDeliver {
-  orderId: string
+  orderId: number
+  orderNumber: string
   name: string
   phone: string
   quantity: number

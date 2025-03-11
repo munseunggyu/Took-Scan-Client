@@ -77,27 +77,55 @@ const UserDetailModal = ({
     setPhone(formatPartialPhone(onlyNumber))
   }
 
+  // const handleSubmit = async () => {
+  //   if (!userData) return
+
+  //   try {
+  //     await putUserDetail(userId, {
+  //       ...userData,
+
+  //       name,
+  //       phone_number: phone,
+  //       email,
+  //       memo,
+  //       address: {
+  //         ...userData.address,
+  //         address_name: addressName,
+  //         region_1depth_name: userData.address?.region_1depth_name ?? '',
+  //         region_2depth_name: userData.address?.region_2depth_name ?? '',
+  //         region_3depth_name: userData.address?.region_3depth_name ?? '',
+  //         region_4depth_name: userData.address?.region_4depth_name ?? '',
+  //         address_detail: addressDetail,
+  //       },
+  //     })
+
   const handleSubmit = async () => {
     if (!userData) return
-
+  
     try {
       await putUserDetail(userId, {
         ...userData,
-
         name,
         phone_number: phone,
         email,
         memo,
-        address: {
-          ...userData.address,
-          address_name: addressName,
-          region_1depth_name: userData.address?.region_1depth_name ?? '',
-          region_2depth_name: userData.address?.region_2depth_name ?? '',
-          region_3depth_name: userData.address?.region_3depth_name ?? '',
-          region_4depth_name: userData.address?.region_4depth_name ?? '',
-          address_detail: addressDetail,
-        },
-      })
+        ...(addressName || addressDetail
+          ? {
+              address: {
+                ...userData.address,
+                ...(addressName && { address_name: addressName }),
+                ...(userData.address?.region_1depth_name && { region_1depth_name: userData.address.region_1depth_name }),
+                ...(userData.address?.region_2depth_name && { region_2depth_name: userData.address.region_2depth_name }),
+                ...(userData.address?.region_3depth_name && { region_3depth_name: userData.address.region_3depth_name }),
+                ...(userData.address?.region_4depth_name && { region_4depth_name: userData.address.region_4depth_name }),
+                ...(addressDetail && { address_detail: addressDetail }),
+              }
+            }
+          )
+        
+    
+
+      
 
       onSuccess()
       window.alert('수정이 완료되었습니다.')

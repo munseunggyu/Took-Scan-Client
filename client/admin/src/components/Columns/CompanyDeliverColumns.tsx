@@ -7,7 +7,8 @@ import type { OrderStatus } from '@tookscan/types'
 import React from 'react'
 
 interface Option {
-  orderId: string
+  orderId: number
+  orderNumber: string
   name: string
   phone: string
   quantity: number
@@ -39,10 +40,10 @@ export const CompanyDeliverColumns: ColumnDef<Option>[] = [
     size: 50,
   },
   {
-    accessorKey: 'orderId',
+    accessorKey: 'orderNumber',
     header: '주문번호',
     enableSorting: true,
-    cell: ({ row }) => <div>{row.getValue('orderId')}</div>,
+    cell: ({ row }) => <div>{row.getValue('orderNumber')}</div>,
   },
   {
     accessorKey: 'name',
