@@ -10,15 +10,24 @@ export const PromotionBoard = () => {
   }
 
   return (
-    <div className="z-40 flex w-full flex-row items-center justify-center gap-2 rounded-2xl bg-zinc-900 px-8 py-12 text-white body1">
-      <Image src={bell} alt="bell" width={32} height={32} />
-      <div>
-        <div>(3/17~3/19) 한국공학대 제휴 오프라인 부스 이벤트</div>
-        <div className="flex flex-row gap-2">
-          *
-          <span>
-            전국을 대상으로 진행하는 비대면 서비스는 4월 초에 오픈할 예정이에요
-          </span>
+    <div className="z-40 flex w-full justify-center px-[1.5rem] py-[1rem] md:px-8 md:py-6">
+      <div className="flex flex-col items-center rounded-2xl bg-black/60 px-[1.5rem] py-[1rem] md:px-8 md:py-6">
+        <div className="flex items-center gap-2 rounded-full bg-zinc-900 px-[0.62rem] pb-[0.25rem] pt-[0.31rem] text-sm font-bold text-notification-light md:px-[1rem] md:pb-[0.44rem] md:pt-[0.5rem]">
+          <Image src={bell} alt="bell" width={16} height={16} />
+          <span>3/17~3/19</span>
+          <Image src={bell} alt="bell" width={16} height={16} />
+        </div>
+
+        <div className="flex flex-col items-center pt-[0.75rem] text-white md:pt-4">
+          <div className="whitespace-nowrap text-base font-semibold">
+            한국공학대 제휴 오프라인 부스 이벤트
+          </div>
+
+          <div className="text-text-disabled text-center text-sm">
+            * 전국을 대상으로 진행하는 비대면 서비스는
+            <br />
+            4월 초에 오픈할 예정이에요
+          </div>
         </div>
       </div>
     </div>
