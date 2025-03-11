@@ -24,6 +24,8 @@ const restorationPage = () => {
     queryKey: ['delivery', 'restoration', searchParams.searchQuery],
     queryFn: () => deliveriesSummary(searchParams),
   })
+  const [selectedOrder, setSelectedOrder] = useState<number[]>([])
+  console.log(selectedOrder)
 
   const onSearch = (params: {
     searchType: string
@@ -37,6 +39,10 @@ const restorationPage = () => {
     }))
   }
   const restoreData = data?.data
+
+  const handleAllSelect = () => {
+    setSelectedOrder(restoreData?.orders?.map((order) => order.order_id) || [])
+  }
 
   const restoreOrder = restoreData?.orders?.map((order) => ({
     ...order,
@@ -53,7 +59,13 @@ const restorationPage = () => {
       <section className="mt-4 space-y-6 rounded-3xl bg-white p-6">
         <SelectBar selectedCount={selectedCount} />
         {isLoading && 'Loading...'}
-        {restoreOrder && <RestoreTable data={restoreOrder} />}
+        {restoreOrder && (
+          <RestoreTable
+            data={restoreOrder}
+            setSelectedOrder={setSelectedOrder}
+            handleAllSelect={handleAllSelect}
+          />
+        )}
         <div className="button2 text-text-assistive">
           검색결과: {totalCount}
         </div>
