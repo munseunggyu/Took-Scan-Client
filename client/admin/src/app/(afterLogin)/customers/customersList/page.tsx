@@ -1,18 +1,16 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { MemberTable } from '@/components/Table/OrderManagementTable/MemberTable'
-import { getUserOverview, deleteUser } from '@/api/user'
-import { SearchBar } from '@/components'
-import { useModal } from '@tookscan/hooks'
-import { Icon } from '@tookscan/components'
-import type { Group } from '../../../../api/group'
-import { getGroupsBriefs } from '../../../../api/group'
+import { deleteUser, getUserOverview } from '@/api/user'
 import CreateGroupModal from '@/app/_components/CreateGroupModal'
 import EditGroupModal from '@/app/_components/EditGroupModal'
-import { SelectBar } from '@/components'
-import { Pagination } from '@/components'
 import SelectedGroupModal from '@/app/_components/SelectGroupModal'
+import { Pagination, SearchBar, SelectBar } from '@/components'
+import { MemberTable } from '@/components/Table/OrderManagementTable/MemberTable'
+import { Icon } from '@tookscan/components'
+import { useModal } from '@tookscan/hooks'
+import { useEffect, useState } from 'react'
+import type { Group } from '../../../../api/group'
+import { getGroupsBriefs } from '../../../../api/group'
 
 interface Member {
   userId: string
@@ -172,6 +170,7 @@ const ConsumerListPage = () => {
       <div className="flex w-full items-center justify-center">
         <Pagination
           totalPages={0}
+          currentPage={0}
           onPageChange={(page: number): void => {
             console.log(`Page changed to: ${page}`)
           }}

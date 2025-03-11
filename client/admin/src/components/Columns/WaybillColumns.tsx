@@ -1,10 +1,58 @@
 'use client'
-
+import { patchTracking } from '@/api/delivery'
+import { useQueryClient } from '@tanstack/react-query'
 import type { ColumnDef } from '@tanstack/react-table'
-import { Icon } from '@tookscan/components'
+import { Button, InputField } from '@tookscan/components'
+import { useModal } from '@tookscan/hooks'
+import type { OrderStatus } from '@tookscan/types'
 import React from 'react'
-import { OrderStatusTag } from '../../../../../packages/components/ui/Tag/OrderPaymentsTag' // 태그 컴포넌트 import
-import type { OrderStatus } from '../../../../../packages/types/order' // OrderStatus 타입 import
+import { OrderStatusTag } from '../../../../../packages/components/ui/Tag/OrderPaymentsTag'
+
+const TrackingEditModal = ({
+  initialValue,
+  onClose,
+  onConfirm,
+}: {
+  initialValue: string
+  onClose: () => void
+  onConfirm: (value: string) => void
+}) => {
+  const [value, setValue] = React.useState(initialValue)
+  return (
+    <div className="flex w-full flex-col">
+      <div className="w-full max-w-md rounded-lg p-6">
+        <h2 className="mb-6 text-center text-2xl font-bold">운송장번호 수정</h2>
+        <InputField
+          type="simple"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          placeholder="운송장번호 입력"
+        />
+        <div className="mt-6 flex justify-end gap-4">
+          <Button
+            variant="secondary"
+            size="lg"
+            onClick={onClose}
+            className="flex-1"
+          >
+            닫기
+          </Button>
+          <Button
+            variant="primary"
+            size="lg"
+            className="flex-1"
+            onClick={async () => {
+              onConfirm(value)
+              onClose()
+            }}
+          >
+            확인
+          </Button>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 interface Option {
   orderId: number
@@ -28,7 +76,7 @@ export const WaybillColumns: ColumnDef<Option>[] = [
     accessorKey: 'status',
     header: '주문상태',
     enableSorting: false,
-    cell: ({ row }) => <OrderStatusTag status={row.getValue('status')} />, // 태그 적용
+    cell: ({ row }) => <OrderStatusTag status={row.getValue('status')} />,
   },
   {
     accessorKey: 'totalCharge',
@@ -58,52 +106,40 @@ export const WaybillColumns: ColumnDef<Option>[] = [
     accessorKey: 'waybill',
     header: '운송장번호',
     enableSorting: false,
-    // 운송장번호 입력/편집 로직
     cell: ({ row }) => {
-      // 편집 중 여부
-      const [isEditing, setIsEditing] = React.useState(false)
-      // 운송장번호 값 (초기값: row에서 가져옴)
-      const [waybillValue, setWaybillValue] = React.useState(
-        row.getValue<number>('waybill')?.toString() ?? ''
-      )
+      const { openModal, closeModal } = useModal()
+      const queryClient = useQueryClient()
 
-      // 연필 아이콘 클릭 시
-      const handlePencilClick = () => {
-        setIsEditing(true)
+      const handleOpenModal = () => {
+        openModal(
+          <TrackingEditModal
+            initialValue=""
+            onClose={closeModal}
+            onConfirm={async (newValue: string) => {
+              const trackingNumber = Number(newValue)
+              if (isNaN(trackingNumber)) {
+                alert('운송장번호는 숫자여야 합니다.')
+                return
+              }
+              try {
+                await patchTracking(row.original.orderId, {
+                  tracking_number: trackingNumber,
+                })
+                // 'orders'로 시작하는 쿼리를 무효화하여 테이블과 페이지네이션만 refetch됩니다.
+                queryClient.invalidateQueries({ queryKey: ['orders'] })
+                closeModal()
+              } catch (error) {
+                alert('운송장 번호 업데이트 실패')
+              }
+            }}
+          />
+        )
       }
-
-      // 체크 아이콘 클릭 시
-      const handleCheckClick = () => {
-        // 1) 필요하다면 여기서 API 호출 or 상위 컴포넌트로 값 전달
-        // 2) 편집 모드 해제
-        setIsEditing(false)
-      }
-
       return (
-        <div className="flex items-center justify-between">
-          {isEditing ? (
-            <input
-              type="text"
-              className="border px-2 py-1"
-              value={waybillValue}
-              onChange={(e) => setWaybillValue(e.target.value)}
-            />
-          ) : (
-            <span>{waybillValue}</span>
-          )}
-
-          {isEditing ? (
-            // 편집 모드일 때 = 체크 아이콘
-            <button onClick={handleCheckClick}>
-              <Icon id="blueCheck" width={27} height={26} />
-            </button>
-          ) : (
-            <>
-              <button onClick={handlePencilClick}>
-                <Icon id="pencil" width={27} height={26} />
-              </button>
-            </>
-          )}
+        <div className="flex justify-end">
+          <Button variant="primary" size="sm" onClick={handleOpenModal}>
+            입력하기
+          </Button>
         </div>
       )
     },

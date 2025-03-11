@@ -22,7 +22,7 @@ export type TrackingListRes = Common<{
   page_info: {
     current_page: number
     page_size: number
-    total_pages: number
-    total_items: number
+    total_page: number
+    total_item: number
   }
 }>

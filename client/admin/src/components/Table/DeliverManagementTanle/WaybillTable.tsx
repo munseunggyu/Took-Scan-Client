@@ -1,4 +1,4 @@
-import type { OrderStatus } from '../../../../../../packages/types/order' // OrderStatus 타입 import
+import type { OrderStatus } from '@tookscan/types'
 import { WaybillColumns } from '../../Columns/WaybillColumns'
 import { DataTable } from '../DataTable'
 
@@ -12,6 +12,7 @@ interface Waybill {
   address: string
   waybill: number
 }
+
 interface WaybillTableProps {
   data: Waybill[]
 }

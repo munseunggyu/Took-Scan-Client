@@ -1,3 +1,4 @@
+// api/delivery.ts
 import type { TrackingListRes } from '@/types'
 import { httpInstance } from '@tookscan/config'
 import type { OrderStatus } from '@tookscan/types'
@@ -12,6 +13,13 @@ interface Mappedtracking {
   address: string
 }
 
+export interface PageInfo {
+  current_page: number
+  page_size: number
+  total_page: number
+  total_item: number
+}
+
 export const getTrackingOverview = async (
   searchType?: string,
   search?: string,
@@ -19,7 +27,7 @@ export const getTrackingOverview = async (
   endDate?: string,
   page: number = 1,
   size: number = 10
-): Promise<Mappedtracking[]> => {
+): Promise<{ orders: Mappedtracking[]; pageInfo: PageInfo }> => {
   const response = await httpInstance.get(`admins/deliveries/overviews`, {
     searchParams: {
       'search-type': searchType || '',
@@ -44,15 +52,36 @@ export const getTrackingOverview = async (
         address: `${order.address.address_name} ${order.address.address_detail}`,
       })
     )
-    return mappedtracking
+    const { current_page, page_size, total_page, total_item } =
+      result.data.page_info
+    const pageInfo: PageInfo = {
+      current_page,
+      page_size,
+      total_page,
+      total_item,
+    }
+    return { orders: mappedtracking, pageInfo }
   }
-  return []
+  return {
+    orders: [],
+    pageInfo: {
+      current_page: 1,
+      page_size: size,
+      total_page: 1,
+      total_item: 0,
+    },
+  }
 }
 
-export const deleteOrder = async (orderIds: number[]): Promise<void> => {
-  await httpInstance.delete(`admins/orders`, {
-    json: {
-      orderIds,
-    },
-  })
+export const patchTracking = async (
+  deliveryId: number,
+  payload: { tracking_number: number }
+): Promise<void> => {
+  const response = await httpInstance.patch(
+    `admins/deliveries/${deliveryId}/tracking-number`,
+    {
+      json: payload,
+    }
+  )
+  return response.json()
 }
