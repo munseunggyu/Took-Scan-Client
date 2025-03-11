@@ -98,7 +98,7 @@ const restorationPage = () => {
             <span className="text-sm font-semibold">
               {searchParams.size}개씩 보기
             </span>
-            <Icon id="dropdown" width={16} height={16} />
+            <Icon id="control" className='text-text-assistive relative bottom-[2px] rotate-180 ' width={16} height={16} />
           </button>
           {isDropdownOpen && (
             <div className="absolute left-0 top-full z-50 mt-2 w-[8rem] rounded-md bg-white shadow-md">

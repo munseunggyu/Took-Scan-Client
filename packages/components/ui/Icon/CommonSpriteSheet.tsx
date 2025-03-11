@@ -600,7 +600,7 @@ export const CommonSpriteSheet = (
     </symbol>
     <symbol id="control" viewBox="0 0 26 26">
       <path
-        fill="#5592FC"
+        fill="currentColor"
         d="M13 7.042l-9.052 7.87a1.083 1.083 0 1 1-1.396-1.657l9.37-8.44a1.625 1.625 0 0 1 2.161.06l9.41 8.42a1.083 1.083 0 0 1-1.485 1.578L13 7.042z"
       />
     </symbol>
