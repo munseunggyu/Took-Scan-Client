@@ -3,7 +3,7 @@ import { deliveriesSummary } from '@/api/restore'
 import { Pagination, SearchBar, SelectBar } from '@/components'
 import { RestoreTable } from '@/components/Table/DeliverManagementTanle/RestoreTable'
 import { useQuery } from '@tanstack/react-query'
-import { formatDate } from '@tookscan/components'
+import { formatDate, Icon } from '@tookscan/components'
 import { useState } from 'react'
 import { useRecovery } from './_hooks/useRecovery'
 
@@ -11,6 +11,7 @@ const restorationPage = () => {
   const startDate = formatDate(
     new Date(new Date().setMonth(new Date().getMonth() - 1))
   )
+  const sizeOption = [10, 20, 30]
   const endDate = formatDate(new Date())
   const initialSearchParams = {
     page: 1,
@@ -21,8 +22,18 @@ const restorationPage = () => {
     searchType: 'order-number',
   }
   const [searchParams, setSearchParams] = useState(initialSearchParams)
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const { data, isLoading } = useQuery({
-    queryKey: ['delivery', 'restoration', searchParams.searchQuery],
+    queryKey: [
+      'delivery',
+      'restoration',
+      searchParams.searchQuery,
+      searchParams.page,
+      searchParams.searchType,
+      searchParams.startDate,
+      searchParams.endDate,
+      searchParams.size,
+    ],
     queryFn: () => deliveriesSummary(searchParams),
   })
   const [selectedOrder, setSelectedOrder] = useState<number[]>([])
@@ -69,15 +80,49 @@ const restorationPage = () => {
   const totalCount = restoreData?.page_info.total_item
 
   return (
-    <div>
+    <div className="flex flex-1 flex-col">
       <SearchBar onSearch={onSearch} />
-      <section className="mt-4 space-y-6 rounded-3xl bg-white p-6">
+      <section className="mt-4 flex flex-1 flex-col space-y-6 rounded-3xl bg-white p-6">
+        <div className="relative ml-auto">
+          <button
+            className="flex items-center gap-2 whitespace-nowrap"
+            onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+          >
+            <span className="text-sm font-semibold">
+              {searchParams.size}개씩 보기
+            </span>
+            <Icon id="dropdown" width={16} height={16} />
+          </button>
+          {isDropdownOpen && (
+            <div className="absolute left-0 top-full z-50 mt-2 w-[8rem] rounded-md bg-white shadow-md">
+              {sizeOption.map((option) => (
+                <button
+                  key={option}
+                  className="block w-full px-4 py-2 hover:bg-gray-100"
+                  onClick={() => {
+                    setSearchParams((prev) => ({
+                      ...prev,
+                      size: option,
+                    }))
+                    setIsDropdownOpen(false)
+                  }}
+                >
+                  {option}개씩 보기
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
         <SelectBar
           selectedCount={selectedOrder.length}
           extraActionText="일괄 복원완료"
           onExtraAction={onExtraAction}
         />
-        {isLoading && 'Loading...'}
+        {isLoading && (
+          <div className="flex flex-1 items-center justify-center">
+            Loading...
+          </div>
+        )}
         {restoreOrder && (
           <RestoreTable
             data={restoreOrder}
@@ -86,7 +131,10 @@ const restorationPage = () => {
             selectedOrder={selectedOrder}
           />
         )}
-        <div className="button2 text-text-assistive">
+        <div
+          className="button2 text-text-assistive"
+          style={{ marginTop: 'auto' }}
+        >
           검색결과: {totalCount}
         </div>
         <div className="flex justify-center">
