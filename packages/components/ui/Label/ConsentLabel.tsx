@@ -24,7 +24,7 @@ export const ConsentLabel = ({
       <div
         className={clsx(
           'flex flex-row items-center',
-          'font-normal leading-[1.25rem] tracking-[-0.00438rem]',
+          'gap-2 font-normal leading-[1.25rem] tracking-[-0.00438rem]',
           'text-black-600',
           size === 'sm' && 'text-2xs',
           size === 'lg' && 'text-sm',
