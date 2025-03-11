@@ -1,12 +1,12 @@
 'use client'
 
 import clsx from 'clsx'
-import { useState } from 'react'
+import { JSX, useState } from 'react'
 import { CheckButton, Icon } from '../../components'
 
 interface AccordionProps {
   title: string
-  contents?: string
+  contents?: JSX.Element | string
   isCheck: boolean
   onClick: () => void
 }

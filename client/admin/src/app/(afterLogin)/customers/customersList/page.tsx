@@ -113,7 +113,15 @@ const ConsumerListPage = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      <SearchBar onSearch={handleOpenSelectedGroupModal} />
+      <SearchBar
+        onSearch={handleOpenSelectedGroupModal}
+        searchParams={{
+          searchType: '',
+          startDate: '',
+          endDate: '',
+          searchQuery: '',
+        }}
+      />
       <div className="flex flex-row gap-4">
         {/* 왼쪽 그룹 목록 */}
         <div className="w-full min-w-[10.25rem] max-w-[15rem] rounded-md bg-white p-4">
