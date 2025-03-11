@@ -153,18 +153,18 @@ export const RestoreColumns = ({
                     <span>총{documents.total_count}권</span>
                   </div>
 
-                  <ul className="mt-1 space-y-1">
+                  <div className="mt-1 space-y-1 ">
                     {documents.documents.map((document, idx) => (
-                      <li
+                      <div
                         key={document.name}
                         className="px-4 py-2 text-text-alternative"
                       >
-                        {idx + 1}. {document.name} / {document.page}{' '}
+                        {idx + 1}. {document.name} / {document.page_count} Page{' '}/{' '}
                         {document.recovery_option} /{' '}
-                        {document.price.toLocaleString()}
-                      </li>
+                        {document.price.toLocaleString()}원
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                 </div>,
                 document.body
               )}

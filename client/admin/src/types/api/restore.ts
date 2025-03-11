@@ -11,7 +11,7 @@ export type OrderStatus =
 
 export interface Document {
   name: string
-  page: number
+  page_count: number
   price: number
   recovery_option: 'DISCARD' | 'RAW' | 'SPRING'
 }
