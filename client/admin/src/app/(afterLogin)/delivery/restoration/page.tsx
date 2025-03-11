@@ -81,7 +81,14 @@ const restorationPage = () => {
 
   return (
     <div className="flex flex-1 flex-col">
-      <SearchBar onSearch={onSearch} />
+      <SearchBar onSearch={onSearch} searchParams={
+        {
+          searchType: searchParams.searchType,
+          searchQuery: searchParams.searchQuery,
+          endDate: searchParams.endDate,
+          startDate: searchParams.startDate
+        }
+      } />
       <section className="mt-4 flex flex-1 flex-col space-y-6 rounded-3xl bg-white p-6">
         <div className="relative ml-auto">
           <button
@@ -140,6 +147,7 @@ const restorationPage = () => {
         <div className="flex justify-center">
           <Pagination
             totalPages={restoreData?.page_info.total_page || 0}
+            currentPage={restoreData?.page_info.current_page || 1}
             onPageChange={(value) => {
               setSearchParams((prev) => ({
                 ...prev,
