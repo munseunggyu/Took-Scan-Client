@@ -276,7 +276,6 @@ const EditInfoPage = () => {
       <Section>
         <TitleLabel
           size="lg"
-          type="required"
           title="이메일"
           description="PDF 파일을 전달받을 이메일 주소를 입력해 주세요"
         />
@@ -316,7 +315,6 @@ const EditInfoPage = () => {
         <Section>
           <TitleLabel
             size="lg"
-            type="required"
             title="주소"
             description="스캔 완료 후, 책을 돌려받을 주소를 정확하게 입력해 주세요."
           />
