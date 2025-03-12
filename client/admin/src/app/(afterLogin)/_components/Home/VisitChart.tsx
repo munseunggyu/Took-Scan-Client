@@ -1,9 +1,16 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 'use client'
 
+import { SVG } from '@svgdotjs/svg.js'
 import type { ApexOptions } from 'apexcharts'
 import dynamic from 'next/dynamic'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
+
+declare global {
+  interface Window {
+    SVG: typeof SVG
+  }
+}
+
 const Chart = dynamic(() => import('react-apexcharts'), {
   ssr: false,
 })
@@ -48,33 +55,35 @@ export const VisitChart = ({
   ],
 }) => {
   const [isClient, setIsClient] = useState(false)
-  const chartRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    // setIsClient(true)
+    if (typeof window !== 'undefined') {
+      window.SVG = SVG
+    }
+    setIsClient(true)
   }, [])
 
   if (!isClient) {
-    return null // 서버에서는 렌더링하지 않음
+    return null
   }
-
-  const today = new Date()
-  const maxDate = new Date(today)
-  maxDate.setDate(today.getDate() + 4)
-
-  const minDate = new Date(today)
-  minDate.setDate(today.getDate() - 10)
 
   const options: ApexOptions = {
     chart: {
+      id: 'visit-chart',
+      selection: {
+        enabled: false,
+      },
       zoom: {
+        enabled: true,
         autoScaleYaxis: true,
+        type: 'x',
       },
       toolbar: {
         autoSelected: 'zoom',
         show: true,
       },
     },
+    colors: ['#5592FC', '#7B00FF'],
     dataLabels: {
       enabled: false,
     },
@@ -86,12 +95,15 @@ export const VisitChart = ({
         opacityTo: 0.9,
         stops: [0, 90, 100],
       },
-      colors: ['#5592FC', '#7B00FF'],
     },
     xaxis: {
       type: 'datetime',
-      min: minDate.getTime(),
-      max: maxDate.getTime(),
+    },
+    yaxis: {
+      min: 0,
+      labels: {
+        formatter: (val) => val.toFixed(0),
+      },
     },
   }
 
@@ -100,20 +112,29 @@ export const VisitChart = ({
       name: '방문자',
       data: visitData.map((item) => [
         new Date(item.date).getTime(),
-        item.visitors,
+        Number(item.visitors),
       ]),
     },
     {
       name: '페이지 뷰',
       data: visitData.map((item) => [
         new Date(item.date).getTime(),
-        item.pageViews,
+        Number(item.pageViews),
       ]),
     },
   ]
+
   return (
-    <div ref={chartRef}>
-      <Chart options={options} series={series} type="area" />
+    <div style={{ minHeight: '350px' }}>
+      <Chart
+        options={options}
+        series={series}
+        type="area"
+        height={350}
+        width="100%"
+      />
     </div>
   )
 }
+
+export default VisitChart
