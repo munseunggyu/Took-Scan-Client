@@ -6,6 +6,7 @@ import type { ColumnDef } from '@tanstack/react-table'
 import { Icon, OrderStatusTag } from '@tookscan/components'
 import { CheckButton } from '@tookscan/components/ui/CheckButton'
 import type { OrderStatus } from '@tookscan/types'
+import Link from 'next/link'
 import React, { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
@@ -79,7 +80,20 @@ export const RestoreColumns = ({
       accessorKey: 'order_number',
       header: '주문번호',
       enableSorting: false,
-      cell: ({ row }) => <div>{row.getValue('order_number')}</div>,
+      cell: ({ row }) => {
+        const orderId = row.getValue('order_id')
+        const orderNumber = row.getValue('order_number')
+        const status = row.getValue('order_status')
+
+        return (
+          <Link
+            href={`/orders/arrival/${orderId}?orderNumber=${orderNumber}&status=${status}`}
+            className="underline"
+          >
+            {row.getValue('order_number')}
+          </Link>
+        )
+      },
     },
     {
       accessorKey: 'name',
@@ -153,14 +167,14 @@ export const RestoreColumns = ({
                     <span>총{documents.total_count}권</span>
                   </div>
 
-                  <div className="mt-1 space-y-1 ">
+                  <div className="mt-1 space-y-1">
                     {documents.documents.map((document, idx) => (
                       <div
                         key={document.name}
                         className="px-4 py-2 text-text-alternative"
                       >
-                        {idx + 1}. {document.name} / {document.page_count} Page{' '}/{' '}
-                        {document.recovery_option} /{' '}
+                        {idx + 1}. {document.name} / {document.page_count} Page{' '}
+                        / {document.recovery_option} /{' '}
                         {document.price.toLocaleString()}원
                       </div>
                     ))}
