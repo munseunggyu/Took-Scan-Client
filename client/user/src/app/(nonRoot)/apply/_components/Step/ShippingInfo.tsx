@@ -427,7 +427,7 @@ const ShippingInfo = React.memo(() => {
       <Section>
         <TitleLabel
           size="lg"
-          type="required"
+          type="default"
           title="할인 쿠폰"
           description="쿠폰 코드를 입력하면 즉시 할인혜택이 적용됩니다."
         />
