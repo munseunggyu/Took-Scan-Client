@@ -51,7 +51,7 @@ export const DataTable = <T,>({ data, columns }: DataTableProps<T>) => {
   }
 
   return (
-    <div className="w-full overflow-x-auto">
+    <div className="h-full w-full overflow-x-auto">
       <table className="w-full table-fixed border-separate border-spacing-0">
         <thead>
           {table.getHeaderGroups().map((headerGroup) => (
