@@ -1,4 +1,5 @@
 import type { Common, OrderStatus, PageInfo } from '@tookscan/types'
+import type { Direction, SearchType } from '../common'
 
 export type OrderBriefsRes = Common<{
   total_count: number
@@ -100,3 +101,11 @@ export type OrderOverViewRes = Common<{
   orders: OrderOverView[]
   page_info: PageInfo
 }>
+
+export interface OrderSearchType extends SearchType {
+  direction?: Direction
+  sort?: string
+  orderStatus?: OrderStatus
+}
+
+export type OrderSort = 'payment-amount' | 'order-date' | 'payment-date'

@@ -12,3 +12,5 @@ export interface SearchType {
   endDate?: string
   searchType?: string
 }
+
+export type Direction = 'DESC' | 'ASC'

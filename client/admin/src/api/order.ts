@@ -1,13 +1,13 @@
 import type {
   OrderBriefsRes,
-  StaticSummaryRes,
-  OrderSummariesRes,
-  OrderStatusRes,
   OrderOverViewRes,
+  OrderSearchType,
+  OrderStatusRes,
+  OrderSummariesRes,
+  StaticSummaryRes,
 } from '@/types/api'
 import { httpInstance } from '@tookscan/config'
 import type { OrderStatus } from '@tookscan/types'
-import type { SearchType } from '@/types'
 
 interface MappedOrderSummaries {
   orderId: number
@@ -112,7 +112,10 @@ export const getOrderOverviews = async ({
   startDate,
   endDate,
   searchType,
-}: SearchType): Promise<OrderOverViewRes> => {
+  sort,
+  direction,
+  orderStatus,
+}: OrderSearchType): Promise<OrderOverViewRes> => {
   const response = await httpInstance.get('admins/orders/overviews', {
     searchParams: {
       page,
@@ -121,6 +124,9 @@ export const getOrderOverviews = async ({
       ...(startDate && { 'start-date': startDate }),
       ...(endDate && { 'end-date': endDate }),
       ...(searchType && { 'search-type': searchType }),
+      ...(sort && { sort: sort }),
+      ...(direction && { direction: direction }),
+      ...(orderStatus && { 'order-status': orderStatus }),
     },
   })
   return response.json()
