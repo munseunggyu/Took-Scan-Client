@@ -2,8 +2,10 @@ import type {
   OrderBriefsRes,
   StaticSummaryRes,
   OrderSummeriesRes,
+  OrderStatusRes,
 } from '@/types/api'
 import { httpInstance } from '@tookscan/config'
+import type { OrderStatus } from '@tookscan/types'
 
 interface MappedOrderSummeries {
   orderId: number
@@ -48,14 +50,14 @@ export const getOrderSummaries = async (
   try {
     const response = await httpInstance.get(`admins/orders/summaries`, {
       searchParams: {
-        'search-type': searchType || '',
-        search: search || '',
+        ...(searchType && { 'search-type': searchType }),
+        ...(search && { search: search }),
         ...(startDate && { 'start-date': startDate }),
         ...(endDate && { 'end-date': endDate }),
         page: page,
         size: size,
-        sort: sort || '',
-        direction: direction || '',
+        ...(sort && { sort: sort }),
+        ...(direction && { direction: direction }),
       },
     })
     const result: OrderSummeriesRes = await response.json()
@@ -80,4 +82,24 @@ export const getOrderSummaries = async (
     console.error('Error fetching user details:', error)
     return []
   }
+}
+export const postOrderStatus = async (
+  order_ids: number[],
+  status: OrderStatus
+): Promise<OrderStatusRes> => {
+  const response = await httpInstance.post(`admins/orders/status`, {
+    json: {
+      order_ids,
+      status,
+    },
+  })
+  return response.json()
+}
+
+export const deleteOrder = async (orderIds: number[]): Promise<void> => {
+  await httpInstance.delete(`admins/orders`, {
+    json: {
+      orderIds,
+    },
+  })
 }

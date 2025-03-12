@@ -49,3 +49,9 @@ export type OrderSummeriesRes = Common<{
     },
   ]
 }>
+
+export type OrderStatusRes = Common<{
+  success: boolean
+  data: string
+  error: string
+}>

@@ -17,8 +17,17 @@ interface CompanyDeliver {
 
 interface CompanyDeliverTableProps {
   data: CompanyDeliver[]
+  onSelectOrder: (orderId: number, isSelected: boolean) => void
+  onSingleStatusChange: (orderId: number) => void
 }
 
-export const CompanyDeliverTable = ({ data }: CompanyDeliverTableProps) => (
-  <DataTable data={data} columns={CompanyDeliverColumns} />
+export const CompanyDeliverTable = ({
+  data,
+  onSelectOrder,
+  onSingleStatusChange,
+}: CompanyDeliverTableProps) => (
+  <DataTable
+    data={data}
+    columns={CompanyDeliverColumns(onSelectOrder, onSingleStatusChange)}
+  />
 )
