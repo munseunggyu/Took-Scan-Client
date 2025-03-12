@@ -1,40 +1,22 @@
 'use client'
 import { getOrderOverviews } from '@/api'
+import DeleteOrderModal from '@/app/_components/DeleteOrderModal'
 import { Pagination, SearchBar, SelectBar } from '@/components'
+import DropDown from '@/components/DropDown'
 import { OrderTable } from '@/components/Table/OrderManagementTable/OrderTable'
-import { useQuery } from '@tanstack/react-query'
-import { formatDate, Icon } from '@tookscan/components'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { Icon } from '@tookscan/components'
+import { useModal } from '@tookscan/hooks'
 import { useState } from 'react'
-import { useRecovery } from '../../delivery/restoration/_hooks/useRecovery'
+import { orderSearchParams } from '../../_hooks'
 
 // 추후 restore 페이지와 유사 리팩토링 예정
 const orderViewsPage = () => {
-  const startDate = formatDate(
-    new Date(new Date().setMonth(new Date().getMonth() - 1))
-  )
-  const sizeOption = [10, 20, 30]
-  const endDate = formatDate(new Date())
-  const initialSearchParams = {
-    page: 1,
-    size: 10,
-    searchQuery: '',
-    startDate,
-    endDate,
-    searchType: 'order-number',
-  }
-  const [searchParams, setSearchParams] = useState(initialSearchParams)
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false)
+  const queryClient = useQueryClient()
+  const { searchParams, setSearchParams } = orderSearchParams()
+  const { openModal, closeModal } = useModal()
   const { data, isLoading } = useQuery({
-    queryKey: [
-      'delivery',
-      'restoration',
-      searchParams.searchQuery,
-      searchParams.page,
-      searchParams.searchType,
-      searchParams.startDate,
-      searchParams.endDate,
-      searchParams.size,
-    ],
+    queryKey: ['orders', 'list', searchParams],
     queryFn: () => getOrderOverviews(searchParams),
   })
   const [selectedOrder, setSelectedOrder] = useState<number[]>([])
@@ -45,13 +27,9 @@ const orderViewsPage = () => {
     endDate: string
     searchQuery: string
   }) => {
-    setSearchParams((prev) => ({
-      ...prev,
-      ...params,
-    }))
+    setSearchParams(params)
   }
   const restoreData = data?.data
-
   /**
    *
    * @param type 1: 전체선택, 2: 전체해제
@@ -65,70 +43,82 @@ const orderViewsPage = () => {
     }
     setSelectedOrder([])
   }
-  const { handleOpenModal } = useRecovery(handleAllSelect)
-
-  const onExtraAction = () => {
-    if (selectedOrder.length === 0) return
-    handleOpenModal(selectedOrder)
-  }
 
   const restoreOrder = restoreData?.orders?.map((order) => ({
     ...order,
   }))
 
+  const sizeOptions = [
+    {
+      label: '10개씩 보기',
+      value: 10,
+    },
+    {
+      label: '20개씩 보기',
+      value: 20,
+    },
+    {
+      label: '30개씩 보기',
+      value: 30,
+    },
+  ]
+
   const totalCount = restoreData?.page_info.total_item
+
+  const handleDeleteOrderModal = () => {
+    openModal(
+      <DeleteOrderModal
+        orderIds={selectedOrder}
+        onClose={closeModal}
+        onSuccess={() => {
+          setSelectedOrder([])
+          // fetchOrderList()
+          queryClient.invalidateQueries({
+            predicate: (query) => {
+              const queryKey = query.queryKey
+              return queryKey[0] === 'orders' && queryKey[1] === 'list'
+            },
+          })
+        }}
+      />
+    )
+  }
 
   return (
     <div className="flex flex-1 flex-col">
       <SearchBar
         onSearch={onSearch}
         searchParams={{
-          searchType: searchParams.searchType,
-          searchQuery: searchParams.searchQuery,
-          endDate: searchParams.endDate,
-          startDate: searchParams.startDate,
+          searchType: searchParams.searchType!,
+          searchQuery: searchParams.searchQuery!,
+          endDate: searchParams.endDate!,
+          startDate: searchParams.startDate!,
         }}
       />
       <section className="mt-4 flex flex-1 flex-col space-y-6 rounded-3xl bg-white p-6">
         <div className="relative ml-auto">
-          <button
-            className="flex items-center gap-2 whitespace-nowrap"
-            onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+          <DropDown
+            options={sizeOptions}
+            onChange={(value) => {
+              setSearchParams({ size: value as number })
+            }}
           >
-            <span className="text-sm font-semibold">
-              {searchParams.size}개씩 보기
-            </span>
-            <Icon
-              id="control"
-              className="relative bottom-[2px] rotate-180 text-text-assistive"
-              width={16}
-              height={16}
-            />
-          </button>
-          {isDropdownOpen && (
-            <div className="absolute left-0 top-full z-50 mt-2 w-[8rem] rounded-md bg-white shadow-md">
-              {sizeOption.map((option) => (
-                <button
-                  key={option}
-                  className="block w-full px-4 py-2 hover:bg-gray-100"
-                  onClick={() => {
-                    setSearchParams((prev) => ({
-                      ...prev,
-                      size: option,
-                    }))
-                    setIsDropdownOpen(false)
-                  }}
-                >
-                  {option}개씩 보기
-                </button>
-              ))}
+            <div className="flex items-center gap-2 whitespace-nowrap">
+              <span className="text-sm font-semibold">
+                {searchParams.size}개씩 보기
+              </span>
+              <Icon
+                id="control"
+                className="relative bottom-[2px] rotate-180 text-text-assistive"
+                width={16}
+                height={16}
+              />
             </div>
-          )}
+          </DropDown>
         </div>
         <SelectBar
+          onDelete={handleDeleteOrderModal}
           selectedCount={selectedOrder.length}
-          extraActionText="일괄 복원완료"
-          onExtraAction={onExtraAction}
         />
         {isLoading && (
           <div className="flex flex-1 items-center justify-center">
@@ -154,10 +144,9 @@ const orderViewsPage = () => {
             totalPages={restoreData?.page_info.total_page || 0}
             currentPage={restoreData?.page_info.current_page || 1}
             onPageChange={(value) => {
-              setSearchParams((prev) => ({
-                ...prev,
+              setSearchParams({
                 page: value,
-              }))
+              })
             }}
           />
         </div>

@@ -1,12 +1,17 @@
 'use client'
 
+import { orderSearchParams } from '@/app/(afterLogin)/_hooks'
+import DirectionDropDown from '@/app/_components/DirectionDropDown'
 import type { Document, OrderOverView, PaymentMethod } from '@/types/api'
 import { PaymentMapping } from '@/utils/order'
 import type { ColumnDef } from '@tanstack/react-table'
 import { Icon, OrderStatusTag } from '@tookscan/components'
 import { CheckButton } from '@tookscan/components/ui/CheckButton'
+import type { OrderStatus } from '@tookscan/types'
+import Link from 'next/link'
 import React, { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import DropDown from '../DropDown'
 
 interface Props {
   setSelectedOrder: React.Dispatch<React.SetStateAction<number[]>>
@@ -19,6 +24,8 @@ export const OrderColumns = ({
   setSelectedOrder,
   selectedOrder,
 }: Props): ColumnDef<OrderOverView>[] => {
+  const { searchParams, setSearchParams, onChangeSort } = orderSearchParams()
+
   return [
     {
       accessorKey: 'order_id',
@@ -78,7 +85,20 @@ export const OrderColumns = ({
       accessorKey: 'order_number',
       header: '주문번호',
       enableSorting: false,
-      cell: ({ row }) => <div>{row.getValue('order_number')}</div>,
+      cell: ({ row }) => {
+        const orderId = row.getValue('order_id')
+        const orderNumber = row.getValue('order_number')
+        const status = row.getValue('order_status')
+
+        return (
+          <Link
+            href={`/orders/arrival/${orderId}?orderNumber=${orderNumber}&status=${status}`}
+            className="underline"
+          >
+            {row.getValue('order_number')}
+          </Link>
+        )
+      },
     },
     {
       accessorKey: 'name',
@@ -164,10 +184,18 @@ export const OrderColumns = ({
         )
       },
     },
-
     {
       accessorKey: 'payment_amount',
-      header: '결제금액',
+      header: () => {
+        return (
+          <DirectionDropDown
+            onChangeSort={onChangeSort}
+            title="결제금액"
+            orderType="payment-amount"
+            searchParams={searchParams}
+          />
+        )
+      },
       enableSorting: false,
       cell: ({ row }) => {
         const amount = row.getValue('payment_amount') as number
@@ -190,7 +218,64 @@ export const OrderColumns = ({
     },
     {
       accessorKey: 'order_status',
-      header: '주문상태',
+      header: () => {
+        const steps = [
+          {
+            label: '전체',
+            value: 'undefined',
+          },
+          {
+            label: '신청 완료',
+            value: 'APPLY_COMPLETED',
+          },
+          {
+            label: '결제 대기',
+            value: 'PAYMENT_WAITING',
+          },
+          {
+            label: '결제 완료',
+            value: 'PAYMENT_COMPLETED',
+          },
+          {
+            label: '스캔 중',
+            value: 'SCAN_IN_PROGRESS',
+          },
+          {
+            label: '작업 완료',
+            value: 'ALL_COMPLETED',
+          },
+          {
+            label: '취소 접수',
+            value: 'CANCEL',
+          },
+          {
+            label: 'A/S 접수',
+            value: 'AS',
+          },
+        ]
+
+        return (
+          <DropDown
+            options={steps}
+            onChange={(value) => {
+              setSearchParams({
+                orderStatus: value as OrderStatus,
+              })
+            }}
+            className="top-[35px]"
+          >
+            <div className="flex items-center gap-2">
+              주문상태
+              <Icon
+                id="control"
+                className="relative bottom-[2px] rotate-180"
+                width={16}
+                height={16}
+              />
+            </div>
+          </DropDown>
+        )
+      },
       enableSorting: false,
       cell: ({ row }) => (
         <OrderStatusTag status={row.getValue('order_status')} />
@@ -198,16 +283,35 @@ export const OrderColumns = ({
     },
     {
       accessorKey: 'order_date',
-      header: '주문일자',
+      header: () => {
+        return (
+          <DirectionDropDown
+            onChangeSort={onChangeSort}
+            title="주문일자"
+            orderType="order-date"
+            searchParams={searchParams}
+          />
+        )
+      },
       enableSorting: false,
       cell: ({ row }) => {
         const orderDate = row.getValue('order_date') as string
+
         return orderDate
       },
     },
     {
       accessorKey: 'payment_date',
-      header: '결제일자',
+      header: () => {
+        return (
+          <DirectionDropDown
+            onChangeSort={onChangeSort}
+            title="결제일자"
+            orderType="payment-date"
+            searchParams={searchParams}
+          />
+        )
+      },
       enableSorting: false,
       cell: ({ row }) => {
         const orderDate = row.getValue('payment_date') as string
