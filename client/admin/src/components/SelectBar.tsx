@@ -37,7 +37,12 @@ export const SelectBar = ({
             className="flex items-center gap-[0.25rem] px-3 py-1 text-sm font-semibold text-error"
           >
             <span>삭제</span>
-            <Icon id="delete" width={18} height={18} className="text-error" />
+            <Icon
+              id="delete"
+              width={18}
+              height={18}
+              className="relative top-[-1px] text-error"
+            />
           </button>
         )}
       </>
