@@ -1,7 +1,7 @@
 import type {
   OrderBriefsRes,
   StaticSummaryRes,
-  OrderSummeriesRes,
+  OrderSummariesRes,
   OrderStatusRes,
   OrderOverViewRes,
 } from '@/types/api'
@@ -9,7 +9,7 @@ import { httpInstance } from '@tookscan/config'
 import type { OrderStatus } from '@tookscan/types'
 import type { SearchType } from '@/types'
 
-interface MappedOrderSummeries {
+interface MappedOrderSummaries {
   orderId: number
   orderNumber: string
   name: string
@@ -48,7 +48,7 @@ export const getOrderSummaries = async (
   size: number = 10,
   sort?: string,
   direction?: string
-): Promise<MappedOrderSummeries[]> => {
+): Promise<MappedOrderSummaries[]> => {
   try {
     const response = await httpInstance.get(`admins/orders/summaries`, {
       searchParams: {
@@ -62,10 +62,10 @@ export const getOrderSummaries = async (
         ...(direction && { direction: direction }),
       },
     })
-    const result: OrderSummeriesRes = await response.json()
+    const result: OrderSummariesRes = await response.json()
 
     if (result && result.data && result.data.orders) {
-      const mappedOrders: MappedOrderSummeries[] = result.data.orders.map(
+      const mappedOrders: MappedOrderSummaries[] = result.data.orders.map(
         (order) => ({
           orderId: order.id,
           orderNumber: order.order_number,

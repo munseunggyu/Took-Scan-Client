@@ -27,7 +27,7 @@ export type StaticSummaryRes = Common<{
   }[]
 }>
 
-export type OrderSummeriesRes = Common<{
+export type OrderSummariesRes = Common<{
   orders: [
     {
       id: number
