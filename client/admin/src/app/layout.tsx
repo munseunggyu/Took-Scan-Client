@@ -6,7 +6,6 @@ import type { LayoutProps } from '@/types/common'
 import { generateMetadata } from '@/utils'
 import '@tookscan/styles/globals.css'
 import '@tookscan/styles/reset.css'
-
 export { generateMetadata }
 
 export default async function RootLayout({ children }: LayoutProps) {
