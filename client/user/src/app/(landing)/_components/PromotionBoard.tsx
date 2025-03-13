@@ -19,25 +19,25 @@ export const PromotionBoard = () => {
         </div>
 
         <div className="flex flex-col items-center pt-[0.75rem] text-white md:pt-4">
-          <div className="whitespace-nowrap text-base font-semibold">
+          <div className="whitespace-nowrap text-lg font-bold">
             한국공학대 제휴 오프라인 부스 이벤트
           </div>
 
-          <div className="mt-1 block text-center text-[15px] md:hidden">
+          <div className="mt-1 block text-center text-base font-normal md:hidden">
             신청서 작성하고, 오프라인 부스에 방문하여
             <br />
             다양한 혜택을 만나보세요.
           </div>
-          <div className="mt-1 hidden text-center text-[15px] md:block">
+          <div className="mt-1 hidden text-center text-base font-normal md:block">
             신청서 작성하고, 오프라인 부스에 방문하여 다양한 혜택을 만나보세요.
           </div>
 
-          <div className="text-text-disabled mt-1 block text-center text-sm md:hidden">
+          <div className="mt-1 block text-center text-sm font-normal text-gray-300 md:hidden">
             * 전국 대상 비대면 스캔 서비스는
             <br />
             4월에 오픈 예정이에요.
           </div>
-          <div className="text-text-disabled mt-1 hidden text-center text-sm md:block">
+          <div className="mt-1 hidden text-center text-sm font-normal text-gray-300 md:block">
             * 전국 대상 비대면 스캔 서비스는 4월에 오픈 예정이에요.
           </div>
         </div>
