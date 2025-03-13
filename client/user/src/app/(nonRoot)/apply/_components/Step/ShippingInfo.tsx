@@ -70,20 +70,24 @@ const ShippingInfo = React.memo(() => {
 
   useEffect(() => {
     if (data) {
-      setShippingInfo({
-        recipient: data.name || '',
-        phone: formatPhone(data.phone_number || ''),
-        email: data.email || '',
-        address: data.address?.address_name || '',
-        addressDetail: data.address?.address_detail || '',
-        region_1depth_name: data.address?.region_1depth_name || '',
-        region_2depth_name: data.address?.region_2depth_name || '',
-        region_3depth_name: data.address?.region_3depth_name || '',
-        region_4depth_name: data.address?.region_4depth_name || '',
-        longitude: data.address?.longitude || 0,
-        latitude: data.address?.latitude || 0,
-        request: '',
-      })
+      setShippingInfo((prev) => ({
+        recipient: prev.recipient || data.name || '',
+        phone: prev.phone || formatPhone(data.phone_number || ''),
+        email: prev.email || data.email || '',
+        address: prev.address || data.address?.address_name || '',
+        addressDetail: prev.addressDetail || data.address?.address_detail || '',
+        region_1depth_name:
+          prev.region_1depth_name || data.address?.region_1depth_name || '',
+        region_2depth_name:
+          prev.region_2depth_name || data.address?.region_2depth_name || '',
+        region_3depth_name:
+          prev.region_3depth_name || data.address?.region_3depth_name || '',
+        region_4depth_name:
+          prev.region_4depth_name || data.address?.region_4depth_name || '',
+        longitude: prev.longitude || data.address?.longitude || 0,
+        latitude: prev.latitude || data.address?.latitude || 0,
+        request: prev.request || '',
+      }))
       setIsSameAsDefault(true)
       setIsVerified(true)
     }

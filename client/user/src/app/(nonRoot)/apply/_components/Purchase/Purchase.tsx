@@ -195,7 +195,7 @@ const Purchase = ({
           latitude: shippingInfo.latitude,
         },
       },
-      coupon_id: couponInfo?.id,
+      ...(couponInfo?.id ? { coupon_id: couponInfo.id } : null),
     }
 
     orderMutation.mutate(orderRequest)
