@@ -75,8 +75,9 @@ export const ReasonablePrice = () => {
                 <div className="group relative ml-1 inline-block">
                   <Icon id="infoCircle" width={16} height={16} />
                   <div className="absolute bottom-full left-1/2 hidden w-fit -translate-x-1/2 -translate-y-1 whitespace-nowrap rounded bg-gray-800 p-2 text-xs text-white group-hover:block">
-                    400페이지를 초과하는 경우,
-                    <br className="md:hidden" /> 페이지당 10원이 추가됩니다.
+                    400페이지 단위로 청구됩니다.
+                    <br className="md:hidden" /> (실제 두께 확인 후 1회만 부과될
+                    수 있습니다.)
                   </div>
                 </div>
               </span>
