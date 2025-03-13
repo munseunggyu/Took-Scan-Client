@@ -8,7 +8,7 @@ export enum TermsType {
 }
 
 export interface Term {
-  id: number
+  id: string
   type: TermsType
   title: string
   content: string
@@ -20,4 +20,4 @@ export interface Term {
 export type TermsResponse = Common<{ terms: Term[] }>
 
 // 약관 추가 API 응답 값
-export type TermPostResponse = Common<{ id: number }>
+export type TermPostResponse = Common<{ id: string }>

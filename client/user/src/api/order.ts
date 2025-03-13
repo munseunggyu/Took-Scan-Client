@@ -67,7 +67,7 @@ export const getGuestOrder = async (
   return response.json()
 }
 
-export const startScan = async (order: number): Promise<StartScanRes> => {
+export const startScan = async (order: string): Promise<StartScanRes> => {
   const response = await httpInstance.patch(`users/orders/${order}/scan`)
   return response.json()
 }

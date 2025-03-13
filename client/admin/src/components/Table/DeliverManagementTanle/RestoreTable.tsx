@@ -4,9 +4,9 @@ import { DataTable } from '../DataTable'
 
 interface RestoreTableProps {
   data: RestoreTableOption[]
-  setSelectedOrder: React.Dispatch<React.SetStateAction<number[]>>
+  setSelectedOrder: React.Dispatch<React.SetStateAction<string[]>>
   handleAllSelect: (type: number) => void
-  selectedOrder: number[]
+  selectedOrder: string[]
 }
 
 export const RestoreTable = ({

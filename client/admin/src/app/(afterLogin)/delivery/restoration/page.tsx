@@ -36,7 +36,7 @@ const restorationPage = () => {
     ],
     queryFn: () => deliveriesSummary(searchParams),
   })
-  const [selectedOrder, setSelectedOrder] = useState<number[]>([])
+  const [selectedOrder, setSelectedOrder] = useState<string[]>([])
 
   const onSearch = (params: {
     searchType: string

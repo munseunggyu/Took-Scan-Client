@@ -31,8 +31,8 @@ const TermsDragEndDrop = ({ isEditMode, termsData, setTermsData }: Props) => {
     activeId,
     overId,
   }: {
-    activeId: number
-    overId: number
+    activeId: string
+    overId: string
   }) => {
     setTermsData((items) => {
       if (!items) return items
@@ -55,8 +55,8 @@ const TermsDragEndDrop = ({ isEditMode, termsData, setTermsData }: Props) => {
     if (!over) return
     if (active.id !== over?.id) {
       changeOrder({
-        activeId: active.id as number,
-        overId: over?.id as number,
+        activeId: active.id as string,
+        overId: over?.id as string,
       })
     }
   }

@@ -25,7 +25,7 @@ const ScanAgreePage = () => {
 
   const { mutate: scanMutate } = useMutation({
     mutationKey: ['startScan', order],
-    mutationFn: () => startScan(data?.data.id || 0),
+    mutationFn: () => startScan(data?.data.id || ''),
     onSuccess: (res) => {
       if (res.success)
         router.push(

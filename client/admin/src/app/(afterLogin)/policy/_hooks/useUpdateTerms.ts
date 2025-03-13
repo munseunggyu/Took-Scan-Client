@@ -15,7 +15,7 @@ export const useUpdateTerms = ({
     name,
     value,
   }: {
-    id: number
+    id: string
     name: string
     value: string | boolean
   }) => {
@@ -43,7 +43,7 @@ export const useUpdateTerms = ({
     id,
     is_visible,
   }: {
-    id: number
+    id: string
     is_visible: boolean
   }) => {
     setTermsData((prev: Term[] | null) => {
@@ -100,7 +100,7 @@ export const useUpdateTerms = ({
     })
   }
 
-  const handleDeleteTerm = (id: number) => {
+  const handleDeleteTerm = (id: string) => {
     setTermsData((prev) => {
       if (!prev) return prev
       return prev
@@ -117,7 +117,7 @@ export const useUpdateTerms = ({
       if (!prev) return prev
       return [
         {
-          id: 0,
+          id: '',
           title: '',
           content: '',
           type: prev[0].type,

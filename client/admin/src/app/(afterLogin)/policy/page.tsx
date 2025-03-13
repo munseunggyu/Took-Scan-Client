@@ -67,7 +67,7 @@ const PolicyPage = () => {
     }
     if (!termsData) return
     // 추가가 있을경우 post 호출이후 put 요청
-    const addTermData = termsData.find((term) => term.id === 0)
+    const addTermData = termsData.find((term) => term.id === '')
     let payload = termsData
     if (addTermData) {
       // reponse의 id값을 새로 추가한 값의 id로 할당해야한다.
@@ -80,7 +80,7 @@ const PolicyPage = () => {
       })
       if (response.error) return
       payload = termsData.map((term) => {
-        if (term.id === 0) {
+        if (term.id === '') {
           return {
             id: response.data.id,
             type: addTermData.type,
