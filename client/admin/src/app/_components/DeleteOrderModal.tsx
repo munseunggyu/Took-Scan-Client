@@ -1,10 +1,10 @@
 import { Button, Confirm } from '@tookscan/components'
 import Image from 'next/image'
-import deleteOrders from '../../assets/images/deleteOrder.svg'
 import { deleteOrder } from '../../api/order'
+import deleteOrders from '../../assets/images/deleteOrder.svg'
 
 interface DeleteOrderModalProps {
-  orderIds: number[]
+  orderIds: string[]
   onClose: () => void
   onSuccess: () => void
 }

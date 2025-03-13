@@ -1,18 +1,16 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { CompanyDeliverTable } from '@/components/Table/OrderManagementTable/CompanyDeliverTable'
-import { SearchBar } from '@/components'
-import { useModal } from '@tookscan/hooks'
-import { getOrderSummaries } from '../../../../api/order'
-import { SelectBar } from '@/components'
-import { Pagination } from '@/components'
-import type { OrderStatus } from '../../../../../../../packages/types/order'
-import DeliverCheckModal from '@/app/_components/DeliverCheckModal'
 import DeleteOrderModal from '@/app/_components/DeleteOrderModal'
+import DeliverCheckModal from '@/app/_components/DeliverCheckModal'
+import { Pagination, SearchBar, SelectBar } from '@/components'
+import { CompanyDeliverTable } from '@/components/Table/OrderManagementTable/CompanyDeliverTable'
+import { useModal } from '@tookscan/hooks'
+import { useEffect, useState } from 'react'
+import type { OrderStatus } from '../../../../../../../packages/types/order'
+import { getOrderSummaries } from '../../../../api/order'
 
 interface CompanyDeliver {
-  orderId: number
+  orderId: string
   orderNumber: string
   name: string
   phone: string
@@ -27,7 +25,7 @@ interface CompanyDeliver {
 const ArrivalPage = () => {
   const [orders, setOrders] = useState<CompanyDeliver[]>([])
   const [loading, setLoading] = useState(true)
-  const [selectedOrders, setSelectedOrders] = useState<number[]>([])
+  const [selectedOrders, setSelectedOrders] = useState<string[]>([])
   const { openModal, closeModal } = useModal()
 
   useEffect(() => {
@@ -53,7 +51,7 @@ const ArrivalPage = () => {
     }
   }
 
-  const handleSingleDeliverCheck = (orderId: number) => {
+  const handleSingleDeliverCheck = (orderId: string) => {
     setOrders((prev) =>
       prev.map((order) =>
         order.orderId === orderId
@@ -95,7 +93,7 @@ const ArrivalPage = () => {
     )
   }
 
-  const handleSelectOrder = (orderId: number, isChecked: boolean) => {
+  const handleSelectOrder = (orderId: string, isChecked: boolean) => {
     setSelectedOrders((prev) =>
       isChecked ? [...prev, orderId] : prev.filter((id) => id !== orderId)
     )

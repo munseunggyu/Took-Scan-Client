@@ -31,7 +31,7 @@ export type StaticSummaryRes = Common<{
 export type OrderSummariesRes = Common<{
   orders: [
     {
-      id: number
+      id: string
       order_number: string
       name: string
       phone_number: string
@@ -79,7 +79,7 @@ export type EasyPaymentProvider =
 
 // 추후 user와 병합
 export interface OrderOverView {
-  order_id: number
+  order_id: string
   order_number: string
   name: string
   order_status: OrderStatus

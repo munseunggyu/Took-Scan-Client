@@ -3,7 +3,7 @@ import { CompanyDeliverColumns } from '../../Columns/CompanyDeliverColumns'
 import { DataTable } from '../DataTable'
 
 interface CompanyDeliver {
-  orderId: number
+  orderId: string
   orderNumber: string
   name: string
   phone: string
@@ -17,8 +17,8 @@ interface CompanyDeliver {
 
 interface CompanyDeliverTableProps {
   data: CompanyDeliver[]
-  onSelectOrder: (orderId: number, isSelected: boolean) => void
-  onSingleStatusChange: (orderId: number) => void
+  onSelectOrder: (orderId: string, isSelected: boolean) => void
+  onSingleStatusChange: (orderId: string) => void
 }
 
 export const CompanyDeliverTable = ({

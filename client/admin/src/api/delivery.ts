@@ -4,7 +4,7 @@ import { httpInstance } from '@tookscan/config'
 import type { OrderStatus } from '@tookscan/types'
 
 interface Mappedtracking {
-  orderId: number
+  orderId: string
   orderNumber: string
   name: string
   phone: string
@@ -74,7 +74,7 @@ export const getTrackingOverview = async (
 }
 
 export const patchTracking = async (
-  deliveryId: number,
+  deliveryId: string,
   payload: { tracking_number: number }
 ): Promise<void> => {
   const response = await httpInstance.patch(

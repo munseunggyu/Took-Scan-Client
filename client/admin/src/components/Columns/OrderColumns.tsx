@@ -14,9 +14,9 @@ import { createPortal } from 'react-dom'
 import DropDown from '../DropDown'
 
 interface Props {
-  setSelectedOrder: React.Dispatch<React.SetStateAction<number[]>>
+  setSelectedOrder: React.Dispatch<React.SetStateAction<string[]>>
   handleAllSelect: (type: number) => void
-  selectedOrder: number[]
+  selectedOrder: string[]
 }
 
 export const OrderColumns = ({
@@ -56,7 +56,7 @@ export const OrderColumns = ({
         )
       },
       cell: ({ row }) => {
-        const orderId = row.getValue('order_id') as number
+        const orderId = row.getValue('order_id') as string
         const isChecked = row.getIsSelected()
         useEffect(() => {
           if (isChecked) {

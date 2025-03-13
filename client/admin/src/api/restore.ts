@@ -28,7 +28,7 @@ export const postChangeOrderStatus = async ({
   order_ids,
   status,
 }: {
-  order_ids: number[]
+  order_ids: string[]
   status: OrderStatus
 }): Promise<RecoveryRes> => {
   const response = await httpInstance.post('admins/orders/status', {

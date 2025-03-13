@@ -55,7 +55,7 @@ const TrackingEditModal = ({
 }
 
 interface Option {
-  orderId: number
+  orderId: string
   orderNumber: string
   name: string
   phone: string

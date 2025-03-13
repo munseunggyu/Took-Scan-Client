@@ -2,7 +2,7 @@ import type { Common, OrderStatus } from '@tookscan/types'
 
 export type TrackingListRes = Common<{
   orders: {
-    order_id: number
+    order_id: string
     order_number: string
     name: string
     phone_number: string

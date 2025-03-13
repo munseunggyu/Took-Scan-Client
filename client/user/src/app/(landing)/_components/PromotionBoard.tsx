@@ -23,7 +23,7 @@ export const PromotionBoard = () => {
             한국공학대 제휴 오프라인 부스 이벤트
           </div>
 
-          <div className="mt-1 block text-center text-base font-normal md:hidden">
+          <div className="mt-1 block whitespace-nowrap text-center text-base font-normal md:hidden">
             신청서 작성하고, 오프라인 부스에 방문하여
             <br />
             다양한 혜택을 만나보세요.

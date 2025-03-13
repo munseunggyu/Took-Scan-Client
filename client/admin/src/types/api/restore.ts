@@ -18,7 +18,7 @@ export interface Document {
 
 export interface RestoreOrder {
   name: string
-  order_id: number
+  order_id: string
   order_number: string
   status: OrderStatus
   phone_number: string
@@ -38,5 +38,5 @@ export type RestoreSummaryRes = Common<{
 }>
 
 export type RecoveryRes = {
-  order_ids: number[]
+  order_ids: string[]
 }

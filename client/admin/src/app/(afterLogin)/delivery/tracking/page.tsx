@@ -12,7 +12,7 @@ import { useState } from 'react'
 
 interface TrackingOverviewData {
   orders: {
-    orderId: number
+    orderId: string
     orderNumber: string
     name: string
     phone: string

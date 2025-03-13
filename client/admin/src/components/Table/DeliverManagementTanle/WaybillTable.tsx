@@ -3,7 +3,7 @@ import { WaybillColumns } from '../../Columns/WaybillColumns'
 import { DataTable } from '../DataTable'
 
 interface Waybill {
-  orderId: number
+  orderId: string
   orderNumber: string
   name: string
   phone: string

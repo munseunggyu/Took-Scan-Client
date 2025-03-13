@@ -1,11 +1,11 @@
 import { Button, Confirm } from '@tookscan/components'
-import Image from 'next/image'
-import deliveredCheck from '../../assets/images/deliverOrder.svg'
-import { postOrderStatus } from '../../api/order'
 import type { OrderStatus } from '@tookscan/types'
+import Image from 'next/image'
+import { postOrderStatus } from '../../api/order'
+import deliveredCheck from '../../assets/images/deliverOrder.svg'
 
 interface DeliverCheckModalProps {
-  orderIds: number[]
+  orderIds: string[]
   onClose: () => void
   onSuccess: () => void
 }

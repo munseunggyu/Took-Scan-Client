@@ -19,7 +19,7 @@ const orderViewsPage = () => {
     queryKey: ['orders', 'list', searchParams],
     queryFn: () => getOrderOverviews(searchParams),
   })
-  const [selectedOrder, setSelectedOrder] = useState<number[]>([])
+  const [selectedOrder, setSelectedOrder] = useState<string[]>([])
 
   const onSearch = (params: {
     searchType: string

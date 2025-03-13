@@ -11,9 +11,9 @@ import React, { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
 interface Props {
-  setSelectedOrder: React.Dispatch<React.SetStateAction<number[]>>
+  setSelectedOrder: React.Dispatch<React.SetStateAction<string[]>>
   handleAllSelect: (type: number) => void
-  selectedOrder: number[]
+  selectedOrder: string[]
 }
 
 export const RestoreColumns = ({
@@ -51,7 +51,7 @@ export const RestoreColumns = ({
         )
       },
       cell: ({ row }) => {
-        const orderId = row.getValue('order_id') as number
+        const orderId = row.getValue('order_id') as string
         const isChecked = row.getIsSelected()
         useEffect(() => {
           if (isChecked) {
@@ -199,7 +199,7 @@ export const RestoreColumns = ({
       cell: ({ row }) => {
         const status = row.getValue('status') as OrderStatus
         const isRecoveryProgress = status === 'RECOVERY_IN_PROGRESS'
-        const id = row.getValue('order_id') as number
+        const id = row.getValue('order_id') as string
 
         const { handleOpenModal } = useRecovery()
 

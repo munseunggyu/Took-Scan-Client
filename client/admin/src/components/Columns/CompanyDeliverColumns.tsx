@@ -4,11 +4,10 @@ import type { ColumnDef } from '@tanstack/react-table'
 import { OrderStatusTag } from '@tookscan/components'
 import { CheckButton } from '@tookscan/components/ui/CheckButton'
 import type { OrderStatus } from '@tookscan/types'
-import React from 'react'
 import { postOrderStatus } from '../../api/order'
 
 interface Option {
-  orderId: number
+  orderId: string
   orderNumber: string
   name: string
   phone: string
@@ -21,8 +20,8 @@ interface Option {
 }
 
 export const CompanyDeliverColumns = (
-  onSelectOrder: (orderId: number, isSelected: boolean) => void,
-  onSingleStatusChange: (orderId: number) => void
+  onSelectOrder: (orderId: string, isSelected: boolean) => void,
+  onSingleStatusChange: (orderId: string) => void
 ): ColumnDef<Option>[] => [
   {
     accessorKey: 'isChecked',

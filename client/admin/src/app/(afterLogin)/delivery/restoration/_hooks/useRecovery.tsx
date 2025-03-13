@@ -14,7 +14,7 @@ export const useRecovery = (handleClearSelect?: (type: number) => void) => {
     useModal()
 
   const { mutateAsync } = useMutation({
-    mutationFn: (ids: number[]) =>
+    mutationFn: (ids: string[]) =>
       postChangeOrderStatus({
         order_ids: ids,
         status: POST_WAITING,
@@ -45,14 +45,14 @@ export const useRecovery = (handleClearSelect?: (type: number) => void) => {
     },
   })
 
-  const handleRecovery = async (ids: number[]) => {
+  const handleRecovery = async (ids: string[]) => {
     await mutateAsync(ids)
     closeRecoveryModal()
     handleClearSelect?.(2)
     completeModal(modalComponent(ids, true))
   }
 
-  const modalComponent = (ids: number[], isComplete = false) => {
+  const modalComponent = (ids: string[], isComplete = false) => {
     return (
       <Confirm title="복원완료">
         <div className="flex w-full flex-col items-center">
@@ -99,7 +99,7 @@ export const useRecovery = (handleClearSelect?: (type: number) => void) => {
     )
   }
 
-  const handleOpenModal = (ids: number[]) => {
+  const handleOpenModal = (ids: string[]) => {
     recoveryModal(modalComponent(ids))
   }
 

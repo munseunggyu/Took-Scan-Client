@@ -10,7 +10,7 @@ import { httpInstance } from '@tookscan/config'
 import type { OrderStatus } from '@tookscan/types'
 
 interface MappedOrderSummaries {
-  orderId: number
+  orderId: string
   orderNumber: string
   name: string
   phone: string
@@ -41,7 +41,6 @@ export const staticSummary = async (
 export const getOrderSummaries = async (
   searchType?: string,
   search?: string,
-
   startDate?: string,
   endDate?: string,
   page: number = 1,
@@ -86,7 +85,7 @@ export const getOrderSummaries = async (
   }
 }
 export const postOrderStatus = async (
-  order_ids: number[],
+  order_ids: string[],
   status: OrderStatus
 ): Promise<OrderStatusRes> => {
   const response = await httpInstance.post(`admins/orders/status`, {
@@ -98,7 +97,7 @@ export const postOrderStatus = async (
   return response.json()
 }
 
-export const deleteOrder = async (orderIds: number[]): Promise<void> => {
+export const deleteOrder = async (orderIds: string[]): Promise<void> => {
   await httpInstance.delete(`admins/orders`, {
     json: {
       orderIds,
