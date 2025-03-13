@@ -40,13 +40,15 @@ export interface CustomerInfo {
 }
 export interface Order {
   id: string
-  order_status: OrderStatus
-  documents: Document[]
-  document_description: string
   order_number: string
+  order_status: OrderStatus
   order_date: string
   receiver_name: string
+  tracking_number: string
+  delivery_price: number
   address: string
+  documents: Document[]
+  document_description: string
   payment_method?: PaymentMethod
   easy_payment_provider?: EasyPaymentProvider
   payment_total?: number

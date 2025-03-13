@@ -11,6 +11,12 @@ import { formatWon } from '@tookscan/utils'
 import domtoimage from 'dom-to-image'
 import { useRef } from 'react'
 
+const restoreOptions = [
+  { type: 'DISCARD', title: '버려줘요', price: 0 },
+  { type: 'RAW', title: '낱장', price: 0 },
+  { type: 'SPRING', title: '스프링', price: 4000 },
+]
+
 export const OrderInfo = ({
   orderId,
   name,
@@ -47,7 +53,7 @@ export const OrderInfo = ({
   const orderDetails = [
     { label: '주문 일시', value: orderData.order_date },
     { label: '주문자 명', value: orderData.receiver_name },
-    ...(orderData.receiver_name !== ''
+    ...(orderData.receiver_name !== '' && orderData.delivery_price > 0
       ? [{ label: '배송 정보', value: orderData.address }]
       : []),
     { label: '주문 상품', value: orderData.document_description },
@@ -63,19 +69,56 @@ export const OrderInfo = ({
     },
   ]
 
-  const payment = [
-    { label: '결제 금액', value: formatWon(orderData.payment_total || 0) },
-    {
-      label: '결제 수단',
-      value: (
-        <PaymentLabel
-          label="결제수단"
-          value={orderData.payment_method}
-          easyPayment={orderData.easy_payment_provider}
-        />
-      ),
-    },
-  ]
+  const payment = {
+    detail: [
+      {
+        label: (
+          <div className="flex flex-row items-center gap-2">
+            <Icon
+              id="layout-top-panel"
+              width={26}
+              height={26}
+              className="text-blue-primary"
+            />
+            상품 금액
+          </div>
+        ),
+        value: formatWon(
+          orderData.documents?.reduce(
+            (sum, doc) => sum + (doc.price || 0),
+            0
+          ) || 0
+        ),
+      },
+      {
+        label: (
+          <div className="flex flex-row items-center gap-2">
+            <Icon
+              id="box3"
+              width={26}
+              height={26}
+              className="text-blue-primary"
+            />
+            배송비
+          </div>
+        ),
+        value: formatWon(orderData.delivery_price || 0),
+      },
+    ],
+    final: [
+      { label: '결제 금액', value: formatWon(orderData.payment_total || 0) },
+      {
+        label: '결제 수단',
+        value: (
+          <PaymentLabel
+            label="결제수단"
+            value={orderData.payment_method}
+            easyPayment={orderData.easy_payment_provider}
+          />
+        ),
+      },
+    ],
+  }
 
   const handleSaveImage = async () => {
     try {
@@ -158,27 +201,36 @@ export const OrderInfo = ({
 
           {orderDetails.map((detail, idx) => (
             <div key={idx} className="flex items-center gap-4">
-              <Tag
-                className="flex w-20 min-w-[3rem] flex-shrink-0 items-center justify-center whitespace-nowrap py-1 leading-none"
-                size="md"
-                variant="secondary"
-                type="default"
-              >
-                {detail.label}
-              </Tag>
+              {detail.label !== '상세 정보' && (
+                <Tag
+                  className="flex w-20 min-w-[3rem] flex-shrink-0 items-center justify-center whitespace-nowrap py-1 leading-none"
+                  size="md"
+                  variant="secondary"
+                  type="default"
+                >
+                  {detail.label}
+                </Tag>
+              )}
               <p className="body2">{detail.value}</p>
             </div>
           ))}
         </div>
 
         {/* 상세 정보 */}
-        <div>
+        <div className="-mt-4 flex flex-col items-end justify-end">
           <div className="flex w-full flex-col items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-blue-secondary p-6">
             {orderData.documents.map((item, idx) => (
-              <div key={idx} className="flex w-full justify-between">
+              <div
+                key={idx}
+                className="flex w-full justify-between whitespace-nowrap"
+              >
                 <p className="caption1">
-                  {idx + 1}. {item.name}
+                  {idx + 1}. {item.name} / {item.page}page /{' '}
+                  {restoreOptions.find(
+                    (opt) => opt.type === item.recovery_option
+                  )?.title || item.recovery_option}
                 </p>
+
                 <p className="whitespace-nowrap text-blue-primary caption1">
                   {formatWon(item.price)}
                 </p>
@@ -187,17 +239,35 @@ export const OrderInfo = ({
           </div>
 
           {/* 결제 정보 */}
-          {payment.map((detail, idx) => (
-            <div
-              key={idx}
-              className="mt-4 flex items-center justify-end gap-4 pb-2"
-            >
-              <span className="flex h-full btn1">{detail.label}</span>
-              <span className="flex h-full items-center justify-center whitespace-nowrap text-blue-primary h3">
-                {detail.value}
-              </span>
+          <div className="flex w-2/5 flex-col">
+            <div className="flex w-full flex-col gap-2 pt-4 caption1">
+              {payment.detail.map((detail, idx) => (
+                <div
+                  key={idx}
+                  className="flex w-full items-center justify-between gap-4"
+                >
+                  <span className="flex h-full">{detail.label}</span>
+                  <span className="flex h-full items-center justify-center whitespace-nowrap">
+                    {detail.value}
+                  </span>
+                </div>
+              ))}
             </div>
-          ))}
+
+            <div className="flex w-full flex-col gap-2 pt-4">
+              {payment.final.map((detail, idx) => (
+                <div
+                  key={idx}
+                  className="flex items-center justify-between gap-4"
+                >
+                  <span className="flex h-full btn1">{detail.label}</span>
+                  <span className="flex h-full items-center justify-center whitespace-nowrap text-blue-primary h3">
+                    {detail.value}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
       <div className="flex flex-col gap-4 lg:flex-row">
