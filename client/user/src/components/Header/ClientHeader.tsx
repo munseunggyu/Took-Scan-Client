@@ -146,7 +146,7 @@ export const ClientHeader = () => {
                   href="/profile"
                   className="hidden text-black hover:underline lg:flex"
                 >
-                  마이페이지
+                  마이툭스캔
                 </Link>
                 <button
                   className="hidden text-black hover:underline lg:flex"
@@ -167,9 +167,12 @@ export const ClientHeader = () => {
           </div>
 
           {menuOpen && (
-            <div className="z-99999 h-full w-full">
+            <div className="z-99999 fixed left-0 top-0 h-full w-screen bg-blue-200">
               {/* 배경 (클릭 시 메뉴 닫힘) */}
-              <div className="bg-white" onClick={() => setMenuOpen(false)}>
+              <div
+                className="fixed h-screen w-screen bg-white"
+                onClick={() => setMenuOpen(false)}
+              >
                 {/* 닫기 버튼 */}
                 <button
                   onClick={() => setMenuOpen(false)}
@@ -194,6 +197,16 @@ export const ClientHeader = () => {
                       로그인
                     </Link>
                     <div className="w-4/5 border-t border-gray-400"></div>
+
+                    <Link
+                      href="/apply"
+                      className="w-full py-4 text-center hover:underline"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      스캔하기
+                    </Link>
+
+                    <div className="w-4/5 border-t border-gray-400"></div>
                     <Link
                       href="/guest/order/check"
                       className="w-full py-4 text-center hover:underline"
@@ -217,15 +230,6 @@ export const ClientHeader = () => {
                       가격안내
                     </Link>
                     <div className="w-4/5 border-t border-gray-400"></div>
-
-                    <Link
-                      href="/apply"
-                      className="w-full py-4 text-center hover:underline"
-                      onClick={() => setMenuOpen(false)}
-                    >
-                      스캔하기
-                    </Link>
-                    <div className="w-4/5 border-t border-gray-400"></div>
                   </div>
                 ) : (
                   <div className="flex flex-col items-center gap-6 text-black">
@@ -233,15 +237,16 @@ export const ClientHeader = () => {
                       href="/profile"
                       className="w-full py-4 text-center hover:underline"
                     >
-                      마이페이지
+                      마이툭스캔
                     </Link>
                     <div className="w-4/5 border-t border-gray-400"></div>
-                    <button
+                    <Link
+                      href="/apply"
                       className="w-full py-4 text-center hover:underline"
-                      onClick={() => logoutMutate()}
+                      onClick={() => setMenuOpen(false)}
                     >
-                      로그아웃
-                    </button>
+                      스캔하기
+                    </Link>
                     <div className="w-4/5 border-t border-gray-400"></div>
 
                     <Link
@@ -253,22 +258,12 @@ export const ClientHeader = () => {
                     </Link>
                     <div className="w-4/5 border-t border-gray-400"></div>
 
-                    <Link
-                      href="/apply"
+                    <button
                       className="w-full py-4 text-center hover:underline"
-                      onClick={() => setMenuOpen(false)}
+                      onClick={() => logoutMutate()}
                     >
-                      스캔하기
-                    </Link>
-                    <div className="w-4/5 border-t border-gray-400"></div>
-
-                    <Link
-                      href="/profile/order"
-                      className="w-full py-4 text-center hover:underline"
-                      onClick={() => setMenuOpen(false)}
-                    >
-                      주문조회
-                    </Link>
+                      로그아웃
+                    </button>
                   </div>
                 )}
               </div>
