@@ -922,3 +922,681 @@ export const termsData = {
     ),
   },
 }
+
+export const policyTerms = {
+  terms: (
+    <div className="flex flex-col gap-4 p-4 body2">
+      <h2 className="h2">서비스 이용약관</h2>
+      <h3 className="h3">제1조 (목적)</h3>
+      <p className="body2">
+        본 약관은 툭스캔(이하 "사업자")이 제공하는 원격 스캔 서비스(이하
+        "서비스")의 이용과 관련하여 사업자와 이용자(이하 "고객") 간의 권리, 의무
+        및 책임 사항을 규정하는 것을 목적으로 합니다.
+      </p>
+      <hr className="border-t border-gray-300" />
+
+      <h3 className="h3">제2조 (약관의 적용 및 효력)</h3>
+      <ol className="list-decimal pl-5">
+        <li className="mb-2">
+          본 약관은 툭스캔 웹사이트 및 서비스 이용과 관련하여 적용됩니다.
+        </li>
+        <li className="mb-2">
+          본 약관은 서비스 이용 시 고객이 동의함으로써 효력이 발생하며, 툭스캔은
+          필요한 경우 관련 법령을 준수하는 범위 내에서 약관을 변경할 수
+          있습니다.
+        </li>
+        <li>
+          약관 변경 시, 툭스캔은 사전 공지하며, 변경 후에도 서비스를 계속 이용할
+          경우 변경된 약관에 동의한 것으로 간주됩니다.
+        </li>
+      </ol>
+      <hr className="border-t border-gray-300" />
+
+      <h3 className="h3">제3조 (서비스 개요 및 제공 방식)</h3>
+      <ol className="list-decimal pl-5">
+        <li className="mb-2">
+          본 서비스는 고객이 신청한 후,{' '}
+          <strong>
+            업체 주소를 안내하고, 고객이 원격으로 스캐너를 직접 작동
+          </strong>
+          할 수 있도록 지원하는 서비스입니다.
+        </li>
+        <li className="mb-2">
+          본 서비스는{' '}
+          <strong>고객이 원격으로 직접 스캐너를 조작하는 방식</strong>으로
+          운영됩니다.
+        </li>
+        <li>
+          툭스캔은 고객이 스캔한 자료의 내용 및 활용 방식에 대한 책임을 지지
+          않습니다.
+        </li>
+      </ol>
+      <hr className="border-t border-gray-300" />
+
+      <h3 className="h3">제4조 (고객의 의무 및 서비스 이용 제한)</h3>
+      <ol className="list-decimal pl-5">
+        <li className="mb-2">
+          고객은{' '}
+          <strong>
+            서비스 이용 시 정확한 정보를 제공해야 하며, 타인의 정보를 도용하거나
+            허위 정보를 입력해서는 안 됩니다.
+          </strong>
+        </li>
+        <li className="mb-2">
+          고객은 자신의 계정을 안전하게 관리할 책임이 있으며,{' '}
+          <strong>타인에게 계정을 공유하거나 양도할 수 없습니다.</strong>
+        </li>
+        <li className="mb-2">
+          다음과 같은 행위를 금지합니다.
+          <ul className="mt-1 list-disc pl-5">
+            <li>
+              <strong>저작권 보호 자료를 무단으로 복사 및 배포하는 행위</strong>
+            </li>
+            <li>
+              <strong>
+                개인정보가 포함된 문서를 불법적으로 스캔하여 저장 또는 공유하는
+                행위
+              </strong>
+            </li>
+            <li>
+              <strong>
+                국가보안 및 공공질서를 해칠 수 있는 문서를 스캔 및 배포하는 행위
+              </strong>
+            </li>
+            <li>
+              <strong>
+                제3자의 권리(저작권, 초상권, 개인정보 보호 등)를 침해하는 행위
+              </strong>
+            </li>
+            <li>
+              <strong>
+                툭스캔 서비스 시스템을 해킹하거나 불법적으로 조작하려는 행위
+              </strong>
+            </li>
+          </ul>
+        </li>
+        <li>
+          위의 행위를 한 경우, 툭스캔은 고객의 서비스 이용을 즉시 제한하거나
+          탈퇴 조치할 수 있으며, 관련 법률에 따라 법적 조치를 취할 수 있습니다.
+        </li>
+      </ol>
+      <hr className="border-t border-gray-300" />
+
+      <h3 className="h3">제5조 (서비스 이용 및 책임)</h3>
+      <ol className="list-decimal pl-5">
+        <li className="mb-2">
+          고객은 본 서비스를 통해 직접 스캐너를 작동하며,{' '}
+          <strong>
+            생성된 모든 데이터(스캔한 파일 등)의 사용, 보관 및 배포에 대한 모든
+            책임은 고객에게 있습니다.
+          </strong>
+        </li>
+        <li className="mb-2">
+          고객은 스캔한 자료를{' '}
+          <strong>
+            불법적으로 배포하거나 제3자의 권리를 침해하는 행위를 해서는 안
+            됩니다.
+          </strong>
+        </li>
+        <li className="mb-2">
+          <strong>
+            툭스캔은 고객이 생성한 콘텐츠 및 데이터의 사용과 관련하여 법적
+            책임을 지지 않습니다.
+          </strong>
+        </li>
+        <li className="mb-2">
+          고객이 본 서비스를 이용하여 발생하는{' '}
+          <strong>
+            모든 법적 문제(저작권 침해, 개인정보 유출, 불법 복제 등)에 대한
+            민·형사상 책임은 전적으로 고객에게 있습니다.
+          </strong>
+        </li>
+        <li>
+          툭스캔은 고객의 불법 행위로 인해 발생한 문제에 대해 어떠한 배상 책임도
+          부담하지 않습니다.
+        </li>
+      </ol>
+      <hr className="border-t border-gray-300" />
+
+      <h3 className="h3">제6조 (면책 조항 및 손해배상)</h3>
+      <ol className="list-decimal pl-5">
+        <li className="mb-2">
+          툭스캔은 <strong>고객이 직접 스캐너를 조작하는 방식</strong>으로
+          운영되므로,{' '}
+          <strong>
+            스캔된 파일 및 해당 데이터의 사용·유출·배포로 인해 발생하는 법적
+            문제에 대해 면책됩니다.
+          </strong>
+        </li>
+        <li className="mb-2">
+          고객이 본 서비스를 이용하여 발생한 법적 문제(저작권 위반, 개인정보
+          유출 등)에 대한 책임은{' '}
+          <strong>고객 본인에게 있으며, 툭스캔은 이에 대해 면책됩니다.</strong>
+        </li>
+        <li>
+          고객의 불법 행위로 인해 툭스캔이 법적 책임을 부담하거나 손해를 입게 될
+          경우, 고객은 이에 대한 배상 책임을 집니다.
+        </li>
+      </ol>
+      <hr className="border-t border-gray-300" />
+
+      <h3 className="h3">제7조 (개인정보 보호 및 정보 제공 기준)</h3>
+      <ol className="list-decimal pl-5">
+        <li className="mb-2">
+          툭스캔은 원칙적으로 고객의 개인정보를 보호하며, 법령에서 정한 경우를
+          제외하고는 고객의 동의 없이 제3자에게 제공하지 않습니다.
+        </li>
+        <li>
+          단,{' '}
+          <strong>법원의 영장 또는 수사기관의 적법한 요청이 있는 경우</strong>,
+          관련 법령에 따라 고객 정보를 제공할 수 있습니다.
+        </li>
+      </ol>
+      <hr className="border-t border-gray-300" />
+
+      <h3 className="h3">제8조 (서비스 중단 및 제한)</h3>
+      <ol className="list-decimal pl-5">
+        <li className="mb-2">
+          툭스캔은 다음과 같은 사유로 서비스 제공을 일시적으로 중단할 수
+          있습니다.
+          <ul className="mt-1 list-disc pl-5">
+            <li>시스템 유지보수, 보안 점검, 장애 발생 등 기술적 문제</li>
+            <li>천재지변, 정전, 네트워크 장애 등 불가항력적인 상황</li>
+            <li>정부 정책 변경, 법적 규제에 따른 서비스 운영 제한</li>
+          </ul>
+        </li>
+        <li>
+          툭스캔은 서비스 제공이 중단됨으로 인해 발생하는 고객의 손해에 대해
+          책임을 지지 않습니다.
+        </li>
+      </ol>
+      <hr className="border-t border-gray-300" />
+
+      <h3 className="h3">제9조 (분쟁 해결 및 관할 법원)</h3>
+      <ol className="list-decimal pl-5">
+        <li className="mb-2">
+          툭스캔과 고객 간의 서비스 이용과 관련하여 발생한 분쟁은{' '}
+          <strong>대한민국 법을 준거법으로 합니다.</strong>
+        </li>
+        <li>
+          분쟁이 발생할 경우,{' '}
+          <strong>서울중앙지방법원을 1심 전속 관할법원으로 합니다.</strong>
+        </li>
+      </ol>
+      <hr className="border-t border-gray-300" />
+
+      <h3 className="h3">제10조 (책 반송 및 배송 책임)</h3>
+      <ol className="list-decimal pl-5">
+        <li className="mb-2">
+          <strong>책 반송 프로세스</strong>
+          <ul className="mt-1 list-disc pl-5">
+            <li>
+              고객이 원격 스캔을 완료한 후, 고객의 요청에 따라 책을 반송합니다.
+            </li>
+            <li>
+              고객은 반송을 원하는 경우, 주문 시 반송 요청을 해야 하며, 반송
+              주소를 정확하게 입력해야 합니다.
+            </li>
+            <li>
+              반송은 고객이 선택한 배송 방법을 통해 진행되며, 배송비는 고객
+              부담입니다.
+            </li>
+          </ul>
+        </li>
+        <li className="mb-2">
+          <strong>배송 주소 제공 및 변경</strong>
+          <ul className="mt-1 list-disc pl-5">
+            <li>
+              고객은 정확한 반송 주소를 제공해야 하며, 주소 오류로 인한 오배송
+              또는 분실에 대한 책임은 고객에게 있습니다.
+            </li>
+            <li>
+              배송 주소 변경이 필요한 경우, 툭스캔이 지정한 기한(택배 운송장
+              접수 전) 내에 변경 요청을 해야 하며, 기한 이후 변경 요청은
+              반영되지 않을 수 있습니다.
+            </li>
+          </ul>
+        </li>
+        <li className="mb-2">
+          <strong>반송 과정에서의 책임</strong>
+          <ul className="mt-1 list-disc pl-5">
+            <li>
+              반송된 책이 배송 과정에서 분실되거나 훼손되는 경우, 배송사의
+              정책에 따라 보상 여부가 결정됩니다.
+            </li>
+            <li>
+              툭스캔은 배송 과정에서 발생한 분실 또는 훼손에 대해 직접적인
+              책임을 지지 않으며, 고객은 배송사와 직접 협의해야 합니다.
+            </li>
+            <li>
+              고객이 지정한 배송사가 아닌 툭스캔이 지정한 배송사를 이용할 경우,
+              툭스캔은 배송 추적을 위한 협조는 하지만 분실 및 파손에 대한 책임을
+              지지 않습니다.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>배송 지연 및 미수령 처리</strong>
+          <ul className="mt-1 list-disc pl-5">
+            <li>
+              고객이 제공한 주소로 책을 발송한 후, 배송 지연 또는 미수령에 대한
+              문제는 배송사와 고객 간의 문제로 간주되며, 툭스캔은 이에 대한
+              책임을 지지 않습니다.
+            </li>
+            <li>
+              고객이 장기간 수령하지 않아 반송될 경우, 추가 배송비는 고객
+              부담이며, 30일 이상 미수령 시 툭스캔은 고객의 책을 폐기할 수
+              있습니다.
+            </li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  ),
+  privacy: (
+    <div className="flex flex-col gap-4 p-4">
+      <h2 className="h2">개인정보처리방침</h2>
+      <p>
+        툭스캔(이하 "사업자")은 고객님의 개인정보를 중요시하며, 개인정보 보호
+        관련 법령을 준수하고 있습니다.
+      </p>
+      <p>
+        본 개인정보처리방침을 통해 툭스캔이 고객의 개인정보를 어떻게 수집, 이용,
+        보관, 보호하는지 안내드립니다.
+      </p>
+      <hr className="border-t border-gray-300" />
+
+      <h3 className="h3">제1조 (수집하는 개인정보 항목 및 수집 방법)</h3>
+      <ol className="list-decimal pl-5">
+        <li className="mb-2">
+          <strong>수집하는 개인정보 항목</strong>
+          <ul className="mt-1 list-disc pl-5">
+            <li>
+              <strong>회원가입 시 수집 정보</strong>: 아이디, 비밀번호, 이메일,
+              휴대전화번호, 이름
+            </li>
+            <li>
+              <strong>서비스 이용 시 자동 수집 정보</strong>: 접속 IP, 쿠키,
+              방문 기록, 서비스 이용 기록
+            </li>
+            <li>
+              <strong>결제 시 수집 정보</strong>: 결제 정보(카드사, 계좌 정보),
+              거래 내역
+            </li>
+            <li>
+              <strong>고객 상담 시 수집 정보</strong>: 고객 문의 내용, 상담 기록
+            </li>
+            <li>
+              <strong>스캔 파일 관련 정보</strong>: 원격 스캔 진행 기록(로그
+              데이터)
+            </li>
+          </ul>
+        </li>
+        <li className="mb-2">
+          <strong>개인정보 수집 방법</strong>
+          <ul className="mt-1 list-disc pl-5">
+            <li>홈페이지(회원가입, 서비스 신청)</li>
+            <li>고객 문의 및 상담 시 직접 입력</li>
+            <li>자동 수집(쿠키, 로그 파일 등)</li>
+          </ul>
+        </li>
+      </ol>
+      <hr className="border-t border-gray-300" />
+
+      <h3 className="h3">제2조 (개인정보의 이용 목적)</h3>
+      <p className="text-base">
+        툭스캔은 수집한 개인정보를 다음 목적을 위해 이용합니다.
+      </p>
+      <ol className="list-decimal pl-5">
+        <li className="mb-2">
+          <strong>회원 관리</strong>: 회원 가입, 본인 확인, 고객 문의 응대
+        </li>
+        <li className="mb-2">
+          <strong>서비스 제공</strong>: 스캐너 원격 조작 서비스 제공, 결제 및
+          정산
+        </li>
+        <li className="mb-2">
+          <strong>보안 및 부정 이용 방지</strong>: 서비스 부정 이용 방지 및 보안
+          모니터링
+        </li>
+        <li className="mb-2">
+          <strong>법적 의무 준수</strong>: 관련 법령 준수 및 수사 기관 요청 대응
+        </li>
+        <li>
+          <strong>신규 서비스 개발 및 통합 운영</strong>:
+          <ul className="mt-1 list-disc pl-5">
+            <li>
+              툭스캔의 서비스가 확장될 경우, 기존 회원/비회원 정보를 활용하여
+              신규 서비스 및 통합 서비스 제공 가능
+            </li>
+            <li>
+              툭스캔이 타 기업 또는 서비스와 협업·통합하는 경우, 사전 고지 후
+              기존 회원 데이터를 연계하여 제공 가능
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <hr className="border-t border-gray-300" />
+
+      <h3 className="h3">
+        제3조 (개인정보의 보유 및 이용 기간 및 정기 삭제 정책)
+      </h3>
+      <ol className="list-decimal pl-5">
+        <li className="mb-2">
+          툭스캔은 원칙적으로{' '}
+          <strong>개인정보 이용 목적이 달성되면 즉시 파기</strong>합니다.
+        </li>
+        <li>
+          단, 관련 법령에 따라 일정 기간 보관해야 하는 경우 다음과 같이
+          보관됩니다.
+          <table className="mt-2 min-w-full border-collapse">
+            <thead className="bg-blue-secondary">
+              <tr>
+                <th className="border border-gray-300 px-4 py-2 text-left">
+                  보유 항목
+                </th>
+                <th className="border border-gray-300 px-4 py-2 text-left">
+                  보유 기간
+                </th>
+                <th className="border border-gray-300 px-4 py-2 text-left">
+                  법적 근거
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="bg-white">
+                <td className="border border-gray-300 px-4 py-2">
+                  계약 및 청약철회 기록
+                </td>
+                <td className="border border-gray-300 px-4 py-2">5년</td>
+                <td className="border border-gray-300 px-4 py-2">
+                  전자상거래법
+                </td>
+              </tr>
+              <tr className="bg-gray-50">
+                <td className="border border-gray-300 px-4 py-2">
+                  대금 결제 및 재화 공급 기록
+                </td>
+                <td className="border border-gray-300 px-4 py-2">5년</td>
+                <td className="border border-gray-300 px-4 py-2">
+                  전자상거래법
+                </td>
+              </tr>
+              <tr className="bg-white">
+                <td className="border border-gray-300 px-4 py-2">
+                  소비자 불만 및 분쟁 처리 기록
+                </td>
+                <td className="border border-gray-300 px-4 py-2">3년</td>
+                <td className="border border-gray-300 px-4 py-2">
+                  전자상거래법
+                </td>
+              </tr>
+              <tr className="bg-gray-50">
+                <td className="border border-gray-300 px-4 py-2">
+                  웹사이트 방문 기록
+                </td>
+                <td className="border border-gray-300 px-4 py-2">3개월</td>
+                <td className="border border-gray-300 px-4 py-2">
+                  통신비밀보호법
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </li>
+        <li className="mt-4">
+          <strong>저작권 보호를 위한 정기적 스캔 파일 삭제</strong>
+          <ul className="mt-1 list-disc pl-5">
+            <li>
+              툭스캔은 저작권법을 준수하기 위해{' '}
+              <strong>스캔된 파일을 정기적으로 삭제</strong>하며, 불필요한
+              데이터는 자동으로 폐기됩니다.
+            </li>
+            <li>
+              스캔된 파일의 보관 기간은 고객이 서비스 이용을 완료한 후 최대 7일
+              이내이며, 이후에는 서버에서 완전 삭제됩니다.
+            </li>
+            <li>
+              툭스캔은 불법적으로 스캔된 파일에 대한 책임을 지지 않으며, 모든
+              책임은 이용자에게 있습니다.
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <hr className="border-t border-gray-300" />
+
+      <h3 className="h3">제4조 (개인정보의 파기 절차 및 방법)</h3>
+      <ol className="list-decimal pl-5">
+        <li className="mb-2">
+          <strong>파기 절차</strong>
+          <ul className="mt-1 list-disc pl-5">
+            <li>보유 기간이 경과된 개인정보 및 스캔 파일은 즉시 파기됩니다.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>파기 방법</strong>
+          <ul className="mt-1 list-disc pl-5">
+            <li>전자적 파일: 복구 불가능한 방식으로 영구 삭제</li>
+            <li>서면 문서: 분쇄 또는 소각</li>
+          </ul>
+        </li>
+      </ol>
+      <hr className="border-t border-gray-300" />
+
+      <h3 className="h3">제5조 (개인정보의 제3자 제공 및 위탁)</h3>
+      <ol className="list-decimal pl-5">
+        <li className="mb-2">
+          <strong>개인정보 제3자 제공</strong>
+          <ul className="mt-1 list-disc pl-5">
+            <li>
+              툭스캔은 고객의 개인정보를 원칙적으로 외부에 제공하지 않습니다.
+            </li>
+            <li>
+              단, 법적 의무에 따라 수사기관 요청이 있을 경우 제공될 수 있습니다.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>개인정보 처리 위탁업체</strong>
+          <table className="mt-2 min-w-full border-collapse">
+            <thead className="bg-blue-secondary">
+              <tr>
+                <th className="border border-gray-300 px-4 py-2 text-left">
+                  위탁업무 내용
+                </th>
+                <th className="border border-gray-300 px-4 py-2 text-left">
+                  수탁자
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="bg-white">
+                <td className="border border-gray-300 px-4 py-2">
+                  결제 서비스
+                </td>
+                <td className="border border-gray-300 px-4 py-2">
+                  토스페이먼츠
+                </td>
+              </tr>
+              <tr className="bg-gray-50">
+                <td className="border border-gray-300 px-4 py-2">
+                  카카오 알림톡 및 문자 발송
+                </td>
+                <td className="border border-gray-300 px-4 py-2">솔라피</td>
+              </tr>
+              <tr className="bg-white">
+                <td className="border border-gray-300 px-4 py-2">
+                  데이터 저장 및 서버 관리
+                </td>
+                <td className="border border-gray-300 px-4 py-2">AWS</td>
+              </tr>
+            </tbody>
+          </table>
+        </li>
+      </ol>
+      <hr className="border-t border-gray-300" />
+
+      <h3 className="h3">제6조 (국외 이전에 대한 안내)</h3>
+      <ul className="list-disc pl-5">
+        <li className="mb-2">
+          툭스캔은 데이터 저장 및 서버 관리를 위해{' '}
+          <strong>AWS (Amazon Web Services)</strong>를 이용할 수 있으며, 이
+          과정에서 일부 개인정보가 해외 서버에 저장될 수 있습니다.
+        </li>
+        <li>
+          AWS는 국제적으로 검증된 보안 정책을 준수하고 있으며, 툭스캔은 고객의
+          개인정보가 안전하게 보호될 수 있도록 관리하고 있습니다.
+        </li>
+      </ul>
+      <hr className="border-t border-gray-300" />
+
+      <h3 className="h3">제7조 (이용자의 권리 및 행사 방법)</h3>
+      <ol className="list-decimal pl-5">
+        <li className="mb-2">
+          고객은 언제든지 자신의 개인정보를 조회, 수정, 삭제, 처리 정지를 요청할
+          수 있습니다.
+        </li>
+        <li>
+          개인정보 열람, 정정 및 삭제 요청은{' '}
+          <strong>고객센터를 통해 접수</strong>할 수 있으며, 툭스캔은 이에 대해
+          신속하게 처리합니다.
+        </li>
+      </ol>
+      <hr className="border-t border-gray-300" />
+
+      <h3 className="h3">제8조 (개인정보 보호 책임자 및 문의처)</h3>
+      <ul className="list-disc pl-5">
+        <li>
+          <strong>개인정보 보호 책임자</strong>: 민경훈
+        </li>
+        <li>
+          <strong>이메일</strong>: minkh0929@naver.com
+        </li>
+        <li>
+          <strong>전화번호</strong>: 010-2177-0130
+        </li>
+        <li>
+          <strong>개인정보 보호 실무 담당자</strong>: 강기환
+        </li>
+        <li>
+          <strong>이메일</strong>: sandwich5011@gmail.com
+        </li>
+        <li>
+          <strong>전화번호</strong>: 010-2107-5011
+        </li>
+      </ul>
+      <hr className="border-t border-gray-300" />
+
+      <h3 className="h3">제9조 (분쟁 해결 및 관할 법원)</h3>
+      <ol className="list-decimal pl-5">
+        <li className="mb-2">
+          본 개인정보처리방침과 관련된 모든 분쟁은{' '}
+          <strong>대한민국 법을 준거법으로 합니다.</strong>
+        </li>
+        <li>
+          개인정보 관련 분쟁 발생 시,{' '}
+          <strong>서울중앙지방법원을 1심 전속 관할법원으로 합니다.</strong>
+        </li>
+      </ol>
+    </div>
+  ),
+  refund: (
+    <div className="flex flex-col gap-4 p-4">
+      <h2 className="h2">환불 정책</h2>
+      <p className="text-base">
+        툭스캔의 환불 규정은 다음과 같습니다. 서비스 이용자는 아래 환불 정책을
+        숙지한 후 신청해 주시기 바랍니다.
+      </p>
+
+      <h3 className="h3">환불 가능 조건</h3>
+      <ul className="list-disc pl-5">
+        <li className="mb-2">
+          <strong>결제 후 미사용 상태</strong>: 서비스 결제 후 이용하지 않은
+          경우, 전액 환불이 가능합니다.
+        </li>
+        <li className="mb-2">
+          <strong>시스템 오류</strong>: 시스템 문제로 인해 서비스 이용이
+          불가능한 경우, 전액 환불됩니다.
+        </li>
+        <li className="mb-2">
+          <strong>서비스 미제공</strong>: 약정된 시간(업체 도착 후 10일) 내에
+          서비스가 제공되지 않은 경우, 전액 환불됩니다.
+        </li>
+        <li>
+          <strong>환불 가능 기간</strong>: 구매일로부터 7일 또는 업체
+          도착일로부터 7일 중 긴 날짜까지 환불이 가능합니다.
+        </li>
+      </ul>
+
+      <h3 className="h3">환불 불가 조건</h3>
+      <ul className="list-disc pl-5">
+        <li className="mb-2">
+          <strong>서비스 이용 후</strong>: 비대면 셀프스캔 서비스가 정상적으로
+          진행 중이거나 이미 완료된 경우 환불이 불가능합니다.
+        </li>
+        <li className="mb-2">
+          <strong>이용자 과실</strong>: 이용자 실수(예: 잘못된 정보 입력,
+          부주의한 조작)로 인해 서비스가 정상적으로 진행되지 못한 경우 환불이
+          불가능합니다.
+        </li>
+        <li className="mb-2">
+          <strong>정책 위반</strong>: 서비스 이용 약관을 위반한 경우 환불이
+          제한될 수 있습니다.
+        </li>
+        <li>
+          <strong>재화 공급 후 환불 불가 사유</strong>:
+          <ul className="mt-1 list-disc pl-5">
+            <li>
+              서비스 이용 후 파손, 훼손, 사용에 따른 가치 감소 등으로 인해
+              재판매가 불가능한 경우, 환불이 제한될 수 있습니다.
+            </li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3 className="h3">부분 환불 기준</h3>
+      <ul className="list-disc pl-5">
+        <li className="mb-2">
+          <strong>일부 서비스 진행 후 중단</strong>: 서비스가 일정 부분 진행된
+          후 이용자가 중단을 요청하는 경우, 진행된 부분을 제외한 금액이 환불될
+          수 있습니다.
+        </li>
+        <li className="mb-2">
+          <strong>용역 또는 콘텐츠(무형재화)의 경우</strong>: 제공이 개시되지
+          않은(사용하지 않은) 부분에 대해서는 일자별 일할 계산 방식으로 환불이
+          가능합니다.
+        </li>
+        <li>
+          <strong>할인 적용 서비스</strong>: 프로모션 및 할인된 서비스의 경우,
+          환불 금액이 제한될 수 있습니다.
+        </li>
+      </ul>
+
+      <h3 className="h3">환불 신청 방법</h3>
+      <ul className="list-disc pl-5">
+        <li className="mb-2">
+          환불 신청은 업체 도착일을 기준으로 7일 이내 또는 구매일 기준 7일 중 더
+          긴 기간 내에 고객센터를 통해 요청해야 합니다.
+        </li>
+        <li className="mb-2">
+          신청 시, 이용자는 결제 정보 및 환불 사유를 제공해야 합니다.
+        </li>
+        <li>
+          환불은 원결제 방식(카드, 계좌이체 등)에 따라 진행되며, 처리 기간은
+          최대 7영업일이 소요될 수 있습니다.
+        </li>
+      </ul>
+
+      <h3 className="h3">기타 사항</h3>
+      <ul className="list-disc pl-5">
+        <li className="mb-2">
+          천재지변, 시스템 유지보수 등의 사유로 서비스 이용이 불가할 경우,
+          고객센터를 통해 개별 보상 방안이 논의될 수 있습니다.
+        </li>
+        <li>
+          본 환불 규정은 회사 정책에 따라 변경될 수 있으며, 변경 시 공지사항을
+          통해 안내됩니다.
+        </li>
+      </ul>
+    </div>
+  ),
+}

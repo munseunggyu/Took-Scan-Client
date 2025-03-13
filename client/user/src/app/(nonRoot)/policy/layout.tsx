@@ -15,12 +15,9 @@ const PrivacyLayout = ({ children }: LayoutProps) => {
   const [scrollLeft, setScrollLeft] = useState(0)
 
   const menuItems: MenuItem[] = [
-    { label: '개인정보 수집목적 및 이용목적', link: '/privacy/purpose' },
-    { label: '수집하는 개인정보 항목', link: '/privacy/items' },
-    { label: '서비스 부정이용자 처리방안', link: '/privacy/misuse' },
-    { label: '서비스 이용과정에서 수집되는 정보', link: '/privacy/usage' },
-    { label: '개인정보의 수집 방법', link: '/privacy/methods' },
-    { label: '툭스캔 환불 규정', link: '/privacy/refund' },
+    { label: '서비스 이용약관', link: '/policy/terms' },
+    { label: '개인정보처리방침', link: '/policy/privacy' },
+    { label: '환불 규정', link: '/policy/refund' },
   ]
 
   const handleButtonClick = (link: string) => {
@@ -89,7 +86,7 @@ const PrivacyLayout = ({ children }: LayoutProps) => {
                 onTouchMove={handleTouchMove}
                 onTouchEnd={handleTouchEnd}
               >
-                <div className="mx-auto flex w-max gap-[0.5rem] whitespace-nowrap">
+                <div className="mx-auto flex w-full gap-[0.5rem] whitespace-nowrap">
                   {menuItems.map((item, index) => (
                     <Tab
                       key={index}

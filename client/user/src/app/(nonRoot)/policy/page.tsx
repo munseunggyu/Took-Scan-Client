@@ -2,11 +2,11 @@
 
 import { AutoRedirect } from '@tookscan/components/app/AutoRedirect'
 
-const PrivacyPage = () => {
+const PolicyPage = () => {
   return (
     <div>
-      <AutoRedirect to="/privacy/purpose" />
+      <AutoRedirect to="/policy/terms" />
     </div>
   )
 }
-export default PrivacyPage
+export default PolicyPage
