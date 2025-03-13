@@ -4,6 +4,7 @@ import { FormHeader } from '@/app/(nonRoot)/auth/_components'
 import { useMutation } from '@tanstack/react-query'
 import { login } from '@tookscan/api'
 import { Button, ConsentLabel, InputField } from '@tookscan/components'
+import { ENV } from '@tookscan/config'
 import { useAuth, useLastPath } from '@tookscan/hooks'
 import type { ErrorRes, LoginRes } from '@tookscan/types'
 import { deleteCookie, devConsole, getCookie, setCookie } from '@tookscan/utils'
@@ -127,7 +128,16 @@ export const LoginForm = () => {
       </div>
 
       {/* SNS 로그인 버튼 컴포넌트 */}
-      <SocialLogin />
+      {ENV.IS_DEV ||
+      process.env.NEXT_PUBLIC_APP_URL === 'http://localhost:3000' ||
+      process.env.NEXT_PUBLIC_APP_URL === 'https://client.dev.tookscan.com' ? (
+        <div className="text-xs text-error">
+          개발 환경에서는 쿠키 도메인 문제로 소셜 로그인 기능을 제공하지
+          않습니다.
+        </div>
+      ) : (
+        <SocialLogin />
+      )}
 
       {/* 회원가입 안내 영역 */}
       <div className="w-full text-center">
