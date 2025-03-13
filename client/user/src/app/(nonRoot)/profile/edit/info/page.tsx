@@ -146,16 +146,20 @@ const EditInfoPage = () => {
     }
     await updateUserDetail({
       phone_number: formInfo.phone.replace(/\D/g, ''),
-      email: formInfo.email,
-      address: {
-        address_name: formInfo.address,
-        region_1depth_name: '',
-        region_2depth_name: '',
-        region_3depth_name: '',
-        address_detail: formInfo.addressDetail,
-        longitude: 0,
-        latitude: 0,
-      },
+      ...(formInfo.email ? { email: formInfo.email } : {}),
+      ...(formInfo.address
+        ? {
+            address: {
+              address_name: formInfo.address,
+              region_1depth_name: '',
+              region_2depth_name: '',
+              region_3depth_name: '',
+              address_detail: formInfo.addressDetail,
+              longitude: 0,
+              latitude: 0,
+            },
+          }
+        : {}),
       is_receive_email: formInfo.emailConsent,
       is_receive_sms: formInfo.smsConsent,
     })
