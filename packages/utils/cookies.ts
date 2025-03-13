@@ -75,4 +75,5 @@ export const cookieOptions = (time?: number) => ({
   secure: process.env.NODE_ENV === 'production',
   sameSite: 'lax' as const,
   maxAge: time,
+  domain: process.env.NEXT_PUBLIC_DOMAIN,
 })
