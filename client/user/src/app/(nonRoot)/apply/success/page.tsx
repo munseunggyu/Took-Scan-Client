@@ -53,8 +53,8 @@ const Success = () => {
         <div className="flex w-full flex-row justify-center gap-3 rounded-full bg-black p-2 text-white body2">
           <Image src={truck} className="w-10" alt="truck" />
           <span>
-            업체 주소: 카카오톡으로 <strong>전송된 배송 주소</strong>로 책을
-            보내주세요
+            카카오톡으로 <strong>전송된 부스 위치</strong>에 방문하여 책을
+            맡겨주세요.
           </span>
         </div>
       </div>
