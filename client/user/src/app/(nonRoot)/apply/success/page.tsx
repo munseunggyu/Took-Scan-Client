@@ -45,7 +45,7 @@ const Success = () => {
               href={isLogin ? '/profile' : '/guest/order'}
               className="text-blue-primary"
             >
-              {isLogin ? '마이툭스캔' : '비회원 주문 조회'}
+              {isLogin ? '마이페이지' : '비회원 주문 조회'}
             </Link>
             에서 볼 수 있어요!
           </div>
@@ -68,7 +68,7 @@ const Success = () => {
           size="lg"
           onClick={() => router.push(isLogin ? '/profile' : '/guest/order')}
         >
-          {isLogin ? '마이툭스캔' : '비회원 주문 조회'}
+          {isLogin ? '마이페이지' : '비회원 주문 조회'}
         </Button>
         <Link href="/">
           <Button className="flex w-full" variant="tertiary" size="lg">

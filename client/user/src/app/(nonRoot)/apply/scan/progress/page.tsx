@@ -65,7 +65,7 @@ const ScanLoadingPage = () => {
         {isLogin && (
           <Link href="/profile" className="w-full">
             <Button className="w-full" variant="primary" size="md">
-              마이툭스캔
+              마이페이지
             </Button>
           </Link>
         )}

@@ -56,7 +56,7 @@ const ProfileLayout = ({ children }: LayoutProps) => {
           {/* 1024px 이상에서는 기존 사이드바 유지 */}
           <aside className="hidden flex-col items-start justify-start rounded-lg lg:flex">
             <h2 className="mb-[1.5rem] mr-[1.5rem] mt-[3.5rem] w-[15.625rem] text-[2rem] font-bold">
-              마이툭스캔
+              마이페이지
             </h2>
             <ul className="w-[15.625rem] text-[1rem]">
               {profileItems.map((item, index) => (

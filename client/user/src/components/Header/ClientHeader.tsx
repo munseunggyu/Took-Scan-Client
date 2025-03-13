@@ -146,7 +146,7 @@ export const ClientHeader = () => {
                   href="/profile"
                   className="hidden text-black hover:underline lg:flex"
                 >
-                  마이툭스캔
+                  마이페이지
                 </Link>
                 <button
                   className="hidden text-black hover:underline lg:flex"
@@ -237,7 +237,7 @@ export const ClientHeader = () => {
                       href="/profile"
                       className="w-full py-4 text-center hover:underline"
                     >
-                      마이툭스캔
+                      마이페이지
                     </Link>
                     <div className="w-4/5 border-t border-gray-400"></div>
                     <Link
