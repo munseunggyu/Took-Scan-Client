@@ -10,7 +10,6 @@ import { useModal } from '@tookscan/hooks'
 import { useState } from 'react'
 import { orderSearchParams } from '../../_hooks'
 
-// 추후 restore 페이지와 유사 리팩토링 예정
 const orderViewsPage = () => {
   const queryClient = useQueryClient()
   const { searchParams, setSearchParams } = orderSearchParams()
@@ -32,7 +31,7 @@ const orderViewsPage = () => {
   const restoreData = data?.data
   /**
    *
-   * @param type 1: 전체선택, 2: 전체해제
+   * @param type
    */
   const handleAllSelect = (type: number) => {
     if (type === 1) {

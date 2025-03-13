@@ -5,6 +5,7 @@ import { CheckButton } from '@tookscan/components/ui/CheckButton'
 import React from 'react'
 
 interface Option {
+  id: number
   bookId: string
   pages: number
   recoveryOption: string
@@ -15,7 +16,9 @@ interface Option {
   isChecked: boolean
 }
 
-export const ParticularColumns: ColumnDef<Option>[] = [
+export const ParticularColumns = (
+  onSelectDocument: (documentId: number, isSelected: boolean) => void
+): ColumnDef<Option>[] => [
   {
     accessorKey: 'isChecked',
     enableSorting: false,
@@ -26,13 +29,19 @@ export const ParticularColumns: ColumnDef<Option>[] = [
         size="lg"
       />
     ),
-    cell: ({ row }) => (
-      <CheckButton
-        isChecked={row.getIsSelected()}
-        onClick={() => row.toggleSelected()}
-        size="lg"
-      />
-    ),
+    cell: ({ row }) => {
+      const isSelected = row.getIsSelected()
+      return (
+        <CheckButton
+          isChecked={isSelected}
+          onClick={() => {
+            row.toggleSelected()
+            onSelectDocument(row.original.id, !isSelected)
+          }}
+          size="lg"
+        />
+      )
+    },
     size: 50,
   },
   {
@@ -45,7 +54,6 @@ export const ParticularColumns: ColumnDef<Option>[] = [
     header: '페이지수',
     cell: ({ row }) => <div>{row.getValue('pages')}</div>,
   },
-
   {
     accessorKey: 'recoveryOption',
     header: '복구옵션',
@@ -66,36 +74,27 @@ export const ParticularColumns: ColumnDef<Option>[] = [
     header: '추가금액',
     cell: ({ row }) => <div>{row.getValue('additionalPrice')}</div>,
   },
-
   {
     accessorKey: 'scan',
     header: '스캔결과',
     enableSorting: false,
-    cell: ({ row }) => (
-      <div className="text-red-500">{row.getValue('scan')}</div>
-    ),
+    cell: ({ row }) => <div className="text-red-500">{row.getValue('scan')}</div>,
   },
   {
     accessorKey: 'scanButton',
     header: '스캔버튼',
     enableSorting: false,
     cell: ({ row }) => {
-      // 이 버튼을 클릭했는지 여부를 로컬 상태로 관리
       const [isClicked, setIsClicked] = React.useState(false)
-
-      // 클릭 시 색상을 토글
       const handleClick = () => {
         setIsClicked((prev) => !prev)
       }
-
       return (
         <button
           onClick={handleClick}
           className={[
             'rounded px-[1.25rem] py-[0.62rem]',
-            isClicked
-              ? 'bg-gray-200 text-gray-500'
-              : 'bg-blue-primary text-white',
+            isClicked ? 'bg-gray-200 text-gray-500' : 'bg-blue-primary text-white',
           ].join(' ')}
         >
           {row.getValue('scanButton')}

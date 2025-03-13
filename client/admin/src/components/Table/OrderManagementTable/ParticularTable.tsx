@@ -2,6 +2,7 @@ import { ParticularColumns } from '../../Columns/ParticularColumns'
 import { DataTable } from '../DataTable'
 
 interface Particular {
+  id: number
   bookId: string
   pages: number
   recoveryOption: string
@@ -14,8 +15,9 @@ interface Particular {
 
 interface ParticularTableProps {
   data: Particular[]
+  onSelectDocument: (documentId: number, isSelected: boolean) => void
 }
 
-export const ParticularTable = ({ data }: ParticularTableProps) => (
-  <DataTable data={data} columns={ParticularColumns} />
+export const ParticularTable = ({ data, onSelectDocument }: ParticularTableProps) => (
+  <DataTable data={data} columns={ParticularColumns(onSelectDocument)} />
 )
