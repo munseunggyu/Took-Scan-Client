@@ -6,7 +6,7 @@ import { InputType } from 'zlib'
 import { HelperLabel, Icon } from '../../components'
 
 interface InputFieldProps {
-  type?: 'simple' | 'number' | 'search' | 'password'
+  type?: 'simple' | 'number' | 'search' | 'password' | 'phone'
   value?: string | number | undefined
   defaultValue?: string | number | undefined
   inputRef?: React.RefObject<HTMLInputElement | null>
@@ -45,6 +45,43 @@ export const InputField = ({
     return 'text'
   }
 
+  const formatPhone = (phone: string): string => {
+    const raw = phone.replace(/\D/g, '').slice(0, 11)
+    // 전화번호가 11자리면 3-4-4 포맷, 그 외에는 3-? 포맷으로 처리
+    if (raw.length === 11) {
+      return raw.replace(/^(\d{3})(\d{4})(\d{4})$/, '$1-$2-$3')
+    }
+    // 부분 입력일 때
+    return raw.replace(/^(\d{3})(\d{0,4})(\d{0,4})$/, (_, p1, p2, p3) =>
+      [p1, p2, p3].filter(Boolean).join('-')
+    )
+  }
+
+  const displayedValue =
+    type === 'phone' ? formatPhone(String(value ?? '')) : (value ?? '')
+
+  const handleOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (type === 'phone') {
+      // 입력값에서 숫자만 추출하고 최대 11자리로 제한
+      const rawValue = e.target.value.replace(/\D/g, '').slice(0, 11)
+      // 만약 onChange prop이 있다면, 원본 숫자 문자열(rawValue)을 전달하도록 합시다.
+      if (onChange) {
+        // React의 SyntheticEvent는 직접 수정하기 어려우므로, 간단하게 객체 형태로 전달하는 방식도 고려할 수 있습니다.
+        // 여기서는 e.target.value 대신 rawValue로 덮어써서 전달합니다.
+        const syntheticEvent = {
+          ...e,
+          target: {
+            ...e.target,
+            value: rawValue,
+          },
+        } as React.ChangeEvent<HTMLInputElement>
+        onChange(syntheticEvent)
+      }
+      return
+    }
+    if (onChange) onChange(e)
+  }
+
   return (
     <div className="flex w-full max-w-[30rem] flex-col gap-2">
       <div
@@ -70,10 +107,10 @@ export const InputField = ({
 
         <input
           ref={inputRef}
-          value={value}
+          value={displayedValue}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
-          onChange={onChange}
+          onChange={handleOnChange}
           disabled={disabled}
           type={getInputType(type, isPasswordVisible)}
           placeholder={placeholder}

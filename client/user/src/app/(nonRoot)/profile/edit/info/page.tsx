@@ -212,7 +212,7 @@ const EditInfoPage = () => {
         <TitleLabel size="lg" type="required" title="전화번호" />
         <div className="flex gap-2">
           <InputField
-            type="simple"
+            type="phone"
             name="phone"
             value={formInfo.phone}
             onChange={(e) => {

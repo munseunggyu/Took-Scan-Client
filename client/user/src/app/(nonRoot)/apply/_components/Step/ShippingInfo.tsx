@@ -303,25 +303,13 @@ const ShippingInfo = React.memo(() => {
           )}
         >
           <InputField
-            type="simple"
+            type="phone"
             value={shippingInfo.phone}
             onChange={(e) => {
-              const input = e.target as HTMLInputElement
-              const rawValue = input.value.replace(/\D/g, '')
+              const rawValue = e.target.value
               setIsPhoneValid(rawValue.length >= 11)
-              if (rawValue.length > 11) {
-                input.value = rawValue.slice(0, 11)
-              }
-              const formattedValue = rawValue
-                .slice(0, 11)
-                .replace(/^(\d{3})(\d{1,4})?(\d{1,4})?$/, (_, p1, p2, p3) =>
-                  [p1, p2, p3].filter(Boolean).join('-')
-                )
-              setShippingInfo((prev) => ({ ...prev, phone: formattedValue }))
-              if (
-                data &&
-                formattedValue === formatPhone(data.phone_number || '')
-              ) {
+              setShippingInfo((prev) => ({ ...prev, phone: rawValue }))
+              if (data && rawValue === formatPhone(data.phone_number || '')) {
                 setIsVerified(true)
                 setShowVerificationInput(false)
                 setVerificationCode('')

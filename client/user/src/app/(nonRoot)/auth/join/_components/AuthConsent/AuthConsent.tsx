@@ -101,7 +101,7 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
         />
         <div className="flex items-center space-x-2">
           <InputField
-            type="simple"
+            type="phone"
             placeholder="전화번호"
             value={formValues.phone}
             onChange={(e) =>
