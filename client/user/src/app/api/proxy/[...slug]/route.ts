@@ -54,6 +54,12 @@ async function proxyRequest(
     })
   } catch (error: any) {
     devConsole.error('🚨 API 요청 중 네트워크 오류 발생:', error)
+    if (backendPath === 'auth/briefs' && error.error?.code === 40402) {
+      cookieStore.delete('access_token')
+      cookieStore.delete('refresh_token')
+      return NextResponse.redirect(new URL('/auth/login', request.url))
+    }
+
     if (
       (error.error?.code === 40101 || error.error?.code === 40103) &&
       refreshToken
@@ -63,6 +69,8 @@ async function proxyRequest(
           '❌ Maximum token refresh attempts reached. Logging out...'
         )
         // 로그인 페이지로 리디렉트
+        cookieStore.delete('access_token')
+        cookieStore.delete('refresh_token')
         return NextResponse.redirect(new URL('/auth/login', request.url))
       }
 
@@ -117,7 +125,7 @@ async function proxyRequest(
         refreshToken = refreshResponse.data.refresh_token
         devConsole.log('✅ Access Token refreshed successfully')
 
-        // 새 Access Token & Refresh Token을 쿠키에 저장 (예: 3600초, 604800초 만료)
+        // 새 Access Token & Refresh Token을 쿠키에 저장
         cookieStore.set('access_token', accessToken, cookieOptions())
         cookieStore.set('refresh_token', refreshToken, cookieOptions())
 
