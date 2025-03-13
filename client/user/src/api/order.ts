@@ -48,7 +48,7 @@ export const getOrderList = async (
 }
 
 export const getOrderDetail = async (
-  orderNumber: number
+  orderNumber: string
 ): Promise<GetOrderDetailRes> => {
   const response = await httpInstance.get(`users/orders/${orderNumber}/details`)
   return response.json()
@@ -73,7 +73,7 @@ export const startScan = async (order: number): Promise<StartScanRes> => {
 }
 
 export const getDeliveryTracking = async (
-  orderId: number,
+  orderId: string,
   isLogin: boolean
 ): Promise<DeliveryRes> => {
   const response = await httpInstance.get(

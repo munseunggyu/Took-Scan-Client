@@ -39,7 +39,7 @@ export interface CustomerInfo {
   phone_number: number
 }
 export interface Order {
-  id: number
+  id: string
   order_status: OrderStatus
   documents: Document[]
   document_description: string

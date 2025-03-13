@@ -18,7 +18,7 @@ const ScanLoadingPage = () => {
   const searchParams = useSearchParams()
   const orderNumber = searchParams.get('order') || ''
   const name = searchParams.get('name') || ''
-  const orderId = Number(searchParams.get('id')) || 0
+  const orderId = searchParams.get('id') || ''
 
   const { data, isLoading } = useQuery({
     queryKey: isLogin ? ['order', orderId] : ['guestOrder', name, orderNumber],
