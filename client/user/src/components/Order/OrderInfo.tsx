@@ -174,9 +174,9 @@ export const OrderInfo = ({
     >
       {/* 주문번호 */}
       <div className="flex items-center justify-between">
-        <h2 className="whitespace-nowrap font-bold h2">주문번호</h2>
+        <h2 className="whitespace-nowrap font-bold h3">주문번호</h2>
         <div className="flex flex-row gap-2">
-          <span className="font-bold text-blue-primary h2">
+          <span className="font-bold text-blue-primary h3">
             {orderData.order_number}
           </span>
           <button onClick={() => copy(orderData.order_number)}>
