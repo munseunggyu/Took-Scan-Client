@@ -3,6 +3,7 @@ import { Section } from '@/app/(nonRoot)/apply/_components/index'
 import { useApplyContext } from '@/app/(nonRoot)/apply/_contexts/ApplyContext'
 import { hasNonDropBooks } from '@/app/(nonRoot)/apply/_utils/calculateBookPrice'
 import type { ApplyCouponRes } from '@/types'
+import { isPromotion } from '@/utils'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { sendAuthCode, verifyAuthCode } from '@tookscan/api'
 import {
@@ -455,71 +456,72 @@ const ShippingInfo = React.memo(() => {
           </Button>
         </div>
       </Section>
-      {hasNonDropBooks(books) && (
-        <div className="flex flex-col gap-2">
-          <Section>
-            <TitleLabel
-              size="lg"
-              type="required"
-              title="주소"
-              description="스캔 완료 후, 책을 돌려받을 주소를 정확하게 입력해 주세요."
-            />
-            <div className="flex flex-row gap-2">
-              <input
-                className="h-12 w-full overflow-hidden text-ellipsis whitespace-nowrap rounded-md bg-blue-secondary px-4 focus:outline-none"
-                onChange={(e) => handleInputChange('address', e.target.value)}
-                placeholder="주소"
-                readOnly={true}
-                value={shippingInfo.address || ''}
+      {hasNonDropBooks(books) ||
+        (!isPromotion() && (
+          <div className="flex flex-col gap-2">
+            <Section>
+              <TitleLabel
+                size="lg"
+                type="required"
+                title="주소"
+                description="스캔 완료 후, 책을 돌려받을 주소를 정확하게 입력해 주세요."
               />
+              <div className="flex flex-row gap-2">
+                <input
+                  className="h-12 w-full overflow-hidden text-ellipsis whitespace-nowrap rounded-md bg-blue-secondary px-4 focus:outline-none"
+                  onChange={(e) => handleInputChange('address', e.target.value)}
+                  placeholder="주소"
+                  readOnly={true}
+                  value={shippingInfo.address || ''}
+                />
 
-              <Button
-                size="md"
-                className="whitespace-nowrap px-6 py-3"
-                onClick={() => {
-                  openModal(
-                    <SearchAddress
-                      closeModal={closeModal}
-                      onChange={(e) => {
-                        const addressInput =
-                          document.querySelector<HTMLInputElement>(
-                            'input[name="address"]'
-                          )
-                        if (addressInput) {
-                          addressInput.value = e.target.value
-                        }
-                        shippingInfo.address = e.target.value
-                      }}
-                    />
-                  )
-                }}
-              >
-                주소 검색
-              </Button>
-            </div>
-          </Section>
-          <Section>
-            <InputField
-              type="simple"
-              value={shippingInfo.addressDetail}
-              onChange={(e) =>
-                handleInputChange('addressDetail', e.target.value)
-              }
-              placeholder="아파트 동/호수 등 상세 주소"
-            />
-          </Section>
+                <Button
+                  size="md"
+                  className="whitespace-nowrap px-6 py-3"
+                  onClick={() => {
+                    openModal(
+                      <SearchAddress
+                        closeModal={closeModal}
+                        onChange={(e) => {
+                          const addressInput =
+                            document.querySelector<HTMLInputElement>(
+                              'input[name="address"]'
+                            )
+                          if (addressInput) {
+                            addressInput.value = e.target.value
+                          }
+                          shippingInfo.address = e.target.value
+                        }}
+                      />
+                    )
+                  }}
+                >
+                  주소 검색
+                </Button>
+              </div>
+            </Section>
+            <Section>
+              <InputField
+                type="simple"
+                value={shippingInfo.addressDetail}
+                onChange={(e) =>
+                  handleInputChange('addressDetail', e.target.value)
+                }
+                placeholder="아파트 동/호수 등 상세 주소"
+              />
+            </Section>
 
-          <Section>
-            <TitleLabel size="lg" type="default" title="요청사항" />
-            <InputField
-              type="simple"
-              value={shippingInfo.request}
-              onChange={(e) => handleInputChange('request', e.target.value)}
-              placeholder="배송 시 요청사항을 입력해주세요."
-            />
-          </Section>
-        </div>
-      )}
+            <Section>
+              <TitleLabel size="lg" type="default" title="요청사항" />
+              <InputField
+                type="simple"
+                value={shippingInfo.request}
+                onChange={(e) => handleInputChange('request', e.target.value)}
+                placeholder="배송 시 요청사항을 입력해주세요."
+              />
+            </Section>
+          </div>
+        ))}
     </div>
   )
 })
