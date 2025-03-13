@@ -112,15 +112,7 @@ export const termsData = {
     title: '원격 스캐너 사용을 위한 본인 확인',
     contents: (
       <>
-        <span
-          style={{
-            display: 'inline-block',
-            width: '100%',
-            height: '1px',
-            backgroundColor: '#ccc',
-            margin: '0.75rem 0',
-          }}
-        />
+        <span />
         <div>원격 셀프 스캔 서비스인 툭스캔의 스캐너와 스캔 과정은</div>
         <div>서비스 이용자 본인의 사용을 목적으로 제공되며,</div>
         <div>타인의 복제 행위 및 배포 행위와 무관함을 확인합니다</div>
@@ -135,15 +127,7 @@ export const termsData = {
     title: '[필수] 스캔 주체 및 저작권 법 준수 여부 안내',
     contents: (
       <>
-        <span
-          style={{
-            display: 'inline-block',
-            width: '100%',
-            height: '1px',
-            backgroundColor: '#ccc',
-            margin: '0.75rem 0',
-          }}
-        />
+        <span />
         <div>
           툭스캔은 비대면 스캔 서비스를 합법적으로 이용할 수 있도록 저작권법을
           준수합니다. 저작권법 30조에 따라 스캔의 주체는 ‘본인’이며, 이용자는
@@ -156,15 +140,7 @@ export const termsData = {
     title: '[필수] 불법 유포 금지 및 책임소재 동의',
     contents: (
       <>
-        <span
-          style={{
-            display: 'inline-block',
-            width: '100%',
-            height: '1px',
-            backgroundColor: '#ccc',
-            margin: '0.75rem 0',
-          }}
-        />
+        <span />
         <div>
           <strong>
             제작된 PDF 파일은 오직 개인적인 용도로만 사용할 수 있으며, 이를
@@ -172,7 +148,7 @@ export const termsData = {
             위반됩니다.
           </strong>
         </div>
-        <div style={{ marginTop: '0.5rem' }}>
+        <div>
           <strong>
             만약 이용자가 본 서비스를 통해 생성된 파일을 불법적으로 유포하거나
             상업적으로 이용할 경우, 모든 법적 책임은 이용자 본인에게 있으며,
@@ -188,20 +164,12 @@ export const termsData = {
     title: '[필수] 재단 및 복원 유의사항 동의',
     contents: (
       <>
-        <span
-          style={{
-            display: 'inline-block',
-            width: '100%',
-            height: '1px',
-            backgroundColor: '#ccc',
-            margin: '0.75rem 0',
-          }}
-        />
+        <span />
         <div>
           툭스캔의 서비스는 원활한 스캔을 위해 책을 재단(잘라내기)하는 과정을
           포함할 수 있습니다.
         </div>
-        <div style={{ marginTop: '0.5rem' }}>
+        <div>
           책의 종류, 페이지 수에 따라{' '}
           <strong>
             여러 번의 재단이 필요할 수 있으며, 원상태로 복구가 불가능할 수
@@ -218,20 +186,12 @@ export const termsData = {
     title: '[필수] 서비스 제공기간 안내',
     contents: (
       <>
-        <span
-          style={{
-            display: 'inline-block',
-            width: '100%',
-            height: '1px',
-            backgroundColor: '#ccc',
-            margin: '0.75rem 0',
-          }}
-        />
+        <span />
         <div>툭스캔의 서비스 이용 기간은 아래와 같이 운영됩니다.</div>
 
-        <div style={{ marginTop: '0.75rem' }}>
+        <div>
           <strong>(1) 서비스 이용 가능 기간</strong>
-          <div style={{ marginTop: '0.25rem' }}>
+          <div>
             고객이 스캔을 요청한 날로부터 최대 2주(14일)간 스캔 서비스 및 부가
             서비스를 이용할 수 있습니다. 해당 기간 동안 스캔 작업이 진행되며,
             재스캔, 보정 등의 추가 요청이 가능합니다. 단, 2주가 경과하면
@@ -239,9 +199,9 @@ export const termsData = {
           </div>
         </div>
 
-        <div style={{ marginTop: '0.75rem' }}>
+        <div>
           <strong>(2) PDF 파일 이용 안내</strong>
-          <div style={{ marginTop: '0.25rem' }}>
+          <div>
             스캔이 완료된 PDF 파일은 이용자가 직접 다운로드하여 보관할 수
             있습니다. 툭스캔은{' '}
             <strong>
@@ -264,23 +224,15 @@ export const termsData = {
     title: '14세 이상 확인 및 동의 약관',
     contents: (
       <>
-        <span
-          style={{
-            display: 'inline-block',
-            width: '100%',
-            height: '1px',
-            backgroundColor: '#ccc',
-            margin: '0.75rem 0',
-          }}
-        />
+        <span />
         <div>
           <strong>제 1 조 (목적)</strong>
           <br />본 약관은 만 14세 이상의 이용자만 본 서비스를 이용할 수 있도록
           하기 위해 필요한 사항을 규정합니다.
         </div>
-        <div style={{ marginTop: '0.75rem' }}>
+        <div>
           <strong>제 2 조 (서비스 이용 자격)</strong>
-          <ol style={{ marginLeft: '1rem' }}>
+          <ol>
             <li>본 서비스는 만 14세 이상인 이용자만 이용할 수 있습니다.</li>
             <li>
               이용자는 본 약관을 동의함으로써 본인이 만 14세 이상임을 확인하고
@@ -293,9 +245,9 @@ export const termsData = {
             </li>
           </ol>
         </div>
-        <div style={{ marginTop: '0.75rem' }}>
+        <div>
           <strong>제 3 조 (개인정보 처리)</strong>
-          <ol style={{ marginLeft: '1rem' }}>
+          <ol>
             <li>
               본 서비스는 만 14세 이상인 이용자의 개인정보를 수집 및 이용할 수
               있으며, 관련 내용은 [개인정보 처리방침]에서 확인할 수 있습니다.
@@ -306,9 +258,9 @@ export const termsData = {
             </li>
           </ol>
         </div>
-        <div style={{ marginTop: '0.75rem' }}>
+        <div>
           <strong>제 4 조 (책임 및 면책 조항)</strong>
-          <ol style={{ marginLeft: '1rem' }}>
+          <ol>
             <li>
               이용자가 본 약관에 동의함으로써 제공한 연령 정보가 사실과 다를
               경우, 서비스 제공자는 이에 대한 책임을 지지 않습니다.
@@ -319,12 +271,12 @@ export const termsData = {
             </li>
           </ol>
         </div>
-        <div style={{ marginTop: '0.75rem' }}>
+        <div>
           <strong>제 5 조 (약관의 변경 및 공지)</strong>
           <br />본 약관은 서비스 운영 정책에 따라 변경될 수 있으며, 변경된
           내용은 사전 공지 후 적용됩니다.
         </div>
-        <div style={{ marginTop: '0.75rem' }}>
+        <div>
           <strong>부칙</strong>
           <br />본 약관은 2025년 3월 10일부터 시행됩니다.
         </div>
@@ -336,15 +288,7 @@ export const termsData = {
     title: '서비스 이용약관',
     contents: (
       <>
-        <span
-          style={{
-            display: 'inline-block',
-            width: '100%',
-            height: '1px',
-            backgroundColor: '#ccc',
-            margin: '0.75rem 0',
-          }}
-        />
+        <span />
 
         <div>
           <strong>제1조 (목적)</strong>
@@ -354,9 +298,9 @@ export const termsData = {
           목적으로 합니다.
         </div>
 
-        <div style={{ marginTop: '1rem' }}>
+        <div>
           <strong>제2조 (약관의 적용 및 효력)</strong>
-          <ol style={{ marginLeft: '1rem' }}>
+          <ol>
             <li>
               본 약관은 툭스캔 웹사이트 및 서비스 이용과 관련하여 적용됩니다.
             </li>
@@ -372,9 +316,9 @@ export const termsData = {
           </ol>
         </div>
 
-        <div style={{ marginTop: '1rem' }}>
+        <div>
           <strong>제3조 (서비스 개요 및 제공 방식)</strong>
-          <ol style={{ marginLeft: '1rem' }}>
+          <ol>
             <li>
               본 서비스는 고객이 신청한 후,{' '}
               <strong>업체 주소를 안내하고,</strong> 고객이 원격으로 스캐너를
@@ -391,9 +335,9 @@ export const termsData = {
           </ol>
         </div>
 
-        <div style={{ marginTop: '1rem' }}>
+        <div>
           <strong>제4조 (고객의 의무 및 서비스 이용 제한)</strong>
-          <ol style={{ marginLeft: '1rem' }}>
+          <ol>
             <li>
               고객은 <strong>서비스 이용 시 정확한 정보를 제공</strong>해야
               하며, 타인의 정보를 도용하거나 허위 정보를 입력해서는 안 됩니다.
@@ -404,7 +348,7 @@ export const termsData = {
             </li>
             <li>
               다음과 같은 행위를 금지합니다.
-              <ul style={{ marginLeft: '1rem' }}>
+              <ul>
                 <li>저작권 보호 자료를 무단으로 복사 및 배포하는 행위</li>
                 <li>
                   개인정보가 포함된 문서를 불법적으로 스캔하여 저장 또는
@@ -430,9 +374,9 @@ export const termsData = {
           </ol>
         </div>
 
-        <div style={{ marginTop: '1rem' }}>
+        <div>
           <strong>제5조 (서비스 이용 및 책임)</strong>
-          <ol style={{ marginLeft: '1rem' }}>
+          <ol>
             <li>
               고객은 본 서비스를 통해 직접 스캐너를 작동하며,{' '}
               <strong>
@@ -464,9 +408,9 @@ export const termsData = {
           </ol>
         </div>
 
-        <div style={{ marginTop: '1rem' }}>
+        <div>
           <strong>제6조 (면책 조항 및 손해배상)</strong>
-          <ol style={{ marginLeft: '1rem' }}>
+          <ol>
             <li>
               툭스캔은 <strong>고객이 직접 스캐너를 조작</strong>하는 방식으로
               운영되므로, 스캔된 파일 및 해당 데이터의 사용·유출·배포로 인해
@@ -484,9 +428,9 @@ export const termsData = {
           </ol>
         </div>
 
-        <div style={{ marginTop: '1rem' }}>
+        <div>
           <strong>제7조 (개인정보 보호 및 정보 제공 기준)</strong>
-          <ol style={{ marginLeft: '1rem' }}>
+          <ol>
             <li>
               툭스캔은 원칙적으로 고객의 개인정보를 보호하며, 법령에서 정한
               경우를 제외하고는 고객의 동의 없이 제3자에게 제공하지 않습니다.
@@ -498,13 +442,13 @@ export const termsData = {
           </ol>
         </div>
 
-        <div style={{ marginTop: '1rem' }}>
+        <div>
           <strong>제8조 (서비스 중단 및 제한)</strong>
-          <ol style={{ marginLeft: '1rem' }}>
+          <ol>
             <li>
               툭스캔은 다음과 같은 사유로 서비스 제공을 일시적으로 중단할 수
               있습니다.
-              <ul style={{ marginLeft: '1rem' }}>
+              <ul>
                 <li>시스템 유지보수, 보안 점검, 장애 발생 등 기술적 문제</li>
                 <li>천재지변, 정전, 네트워크 장애 등 불가항력적인 상황</li>
                 <li>정부 정책 변경, 법적 규제에 따른 서비스 운영 제한</li>
@@ -517,9 +461,9 @@ export const termsData = {
           </ol>
         </div>
 
-        <div style={{ marginTop: '1rem' }}>
+        <div>
           <strong>제9조 (분쟁 해결 및 관할 법원)</strong>
-          <ol style={{ marginLeft: '1rem' }}>
+          <ol>
             <li>
               툭스캔과 고객 간의 서비스 이용과 관련하여 발생한 분쟁은 대한민국
               법을 준거법으로 합니다.
@@ -531,12 +475,12 @@ export const termsData = {
           </ol>
         </div>
 
-        <div style={{ marginTop: '1rem' }}>
+        <div>
           <strong>제10조 (책 반송 및 배송 책임)</strong>
-          <ol style={{ marginLeft: '1rem' }}>
+          <ol>
             <li>
               <strong>책 반송 프로세스</strong>
-              <ul style={{ marginLeft: '1rem' }}>
+              <ul>
                 <li>
                   고객이 원격 스캔을 완료한 후, 고객의 요청에 따라 책을
                   반송합니다.
@@ -553,7 +497,7 @@ export const termsData = {
             </li>
             <li>
               <strong>배송 주소 제공 및 변경</strong>
-              <ul style={{ marginLeft: '1rem' }}>
+              <ul>
                 <li>
                   고객은 정확한 반송 주소를 제공해야 하며, 주소 오류로 인한
                   오배송 또는 분실에 대한 책임은 고객에게 있습니다.
@@ -567,7 +511,7 @@ export const termsData = {
             </li>
             <li>
               <strong>반송 과정에서의 책임</strong>
-              <ul style={{ marginLeft: '1rem' }}>
+              <ul>
                 <li>
                   반송된 책이 배송 과정에서 분실되거나 훼손되는 경우, 배송사의
                   정책에 따라 보상 여부가 결정됩니다.
@@ -585,7 +529,7 @@ export const termsData = {
             </li>
             <li>
               <strong>배송 지연 및 미수령 처리</strong>
-              <ul style={{ marginLeft: '1rem' }}>
+              <ul>
                 <li>
                   고객이 제공한 주소로 책을 발송한 후, 배송 지연 또는 미수령에
                   대한 문제는 배송사와 고객 간의 문제로 간주되며, 툭스캔은 이에
@@ -608,15 +552,7 @@ export const termsData = {
     title: '개인정보 수집 및 이용 동의',
     contents: (
       <>
-        <span
-          style={{
-            display: 'inline-block',
-            width: '100%',
-            height: '1px',
-            backgroundColor: '#ccc',
-            margin: '0.75rem 0',
-          }}
-        />
+        <span />
         <div>
           <strong>
             툭스캔(이하 &quot;사업자&quot;)은 서비스 제공을 위해 다음과 같이
@@ -625,11 +561,11 @@ export const termsData = {
           </strong>
         </div>
 
-        <div style={{ marginTop: '1rem' }}>
+        <div>
           <strong>제1조 (개인정보의 수집 및 이용 목적)</strong>
           <br />
           사업자는 다음의 목적으로 고객의 개인정보를 수집·이용합니다.
-          <ol style={{ marginLeft: '1rem' }}>
+          <ol>
             <li>
               <strong>회원 가입 및 관리</strong>
               <br />
@@ -661,7 +597,7 @@ export const termsData = {
           </ol>
         </div>
 
-        <div style={{ marginTop: '1rem' }}>
+        <div>
           <strong>제2조 (수집하는 개인정보 항목 및 수집 방법)</strong>
           <br />
           사업자는 다음과 같은 개인정보를 수집하며, 서비스 이용 과정에서
@@ -669,7 +605,7 @@ export const termsData = {
           <br />
           <br />
           <strong>수집하는 개인정보 항목</strong>
-          <div style={{ overflowX: 'auto', marginTop: '0.5rem' }}>
+          <div>
             <table
               style={{
                 width: '100%',
@@ -807,9 +743,9 @@ export const termsData = {
               </tbody>
             </table>
           </div>
-          <div style={{ marginTop: '1rem' }}>
+          <div>
             <strong> 개인정보 수집 방법</strong>
-            <ul style={{ marginLeft: '1rem' }}>
+            <ul>
               <li>홈페이지(회원가입, 서비스 신청)</li>
               <li>고객 문의 및 상담 시 직접 입력</li>
               <li>자동 수집(쿠키, 로그 파일 등)</li>
@@ -817,11 +753,11 @@ export const termsData = {
           </div>
         </div>
 
-        <div style={{ marginTop: '1rem' }}>
+        <div>
           <strong>
             제3조 (개인정보의 보유 및 이용 기간 및 정기 삭제 정책)
           </strong>
-          <ol style={{ marginLeft: '1rem' }}>
+          <ol>
             <li>
               사업자는 원칙적으로{' '}
               <strong>개인정보 이용 목적이 달성되면 즉시 파기</strong>합니다.
@@ -829,13 +765,8 @@ export const termsData = {
             <li>
               다만, 관련 법령에 따라 일정 기간 보관해야 하는 경우 다음과 같이
               보관됩니다.
-              <div style={{ overflowX: 'auto', marginTop: '0.5rem' }}>
-                <table
-                  style={{
-                    width: '100%',
-                    borderCollapse: 'collapse',
-                  }}
-                >
+              <div>
+                <table>
                   <thead>
                     <tr style={{ borderBottom: '2px solid #ccc' }}>
                       <th style={{ padding: '8px' }}>보유 항목</th>
@@ -878,7 +809,7 @@ export const termsData = {
               </div>
             </li>
           </ol>
-          <div style={{ marginTop: '1rem' }}>
+          <div>
             <strong>저작권 보호를 위한 정기적 스캔 파일 삭제</strong>
             <br />
             사업자는 저작권법을 준수하기 위해{' '}
@@ -891,12 +822,12 @@ export const termsData = {
           </div>
         </div>
 
-        <div style={{ marginTop: '1rem' }}>
+        <div>
           <strong>제4조 (개인정보 제공 및 위탁처리)</strong>
-          <ol style={{ marginLeft: '1rem' }}>
+          <ol>
             <li>
               <strong>개인정보 제3자 제공</strong>
-              <ul style={{ marginLeft: '1rem' }}>
+              <ul>
                 <li>
                   사업자는 고객의 개인정보를 원칙적으로 외부에 제공하지
                   않습니다.
@@ -909,13 +840,8 @@ export const termsData = {
             </li>
             <li>
               <strong>개인정보 처리 위탁업체</strong>
-              <div style={{ overflowX: 'auto', marginTop: '0.5rem' }}>
-                <table
-                  style={{
-                    width: '100%',
-                    borderCollapse: 'collapse',
-                  }}
-                >
+              <div>
+                <table>
                   <thead>
                     <tr style={{ borderBottom: '2px solid #ccc' }}>
                       <th style={{ padding: '8px' }}>위탁업무 내용</th>
@@ -950,16 +876,16 @@ export const termsData = {
           </ol>
         </div>
 
-        <div style={{ marginTop: '1rem' }}>
+        <div>
           <strong>제5조 (정보성 카카오톡 알림톡 발송 동의)</strong>
-          <ol style={{ marginLeft: '1rem' }}>
+          <ol>
             <li>
               고객은 서비스 운영 및 원활한 이용을 위해{' '}
               <strong>정보성 카카오톡 알림톡</strong>을 수신할 수 있습니다.
             </li>
             <li>
               <strong>알림톡 발송 목적</strong>
-              <ul style={{ marginLeft: '1rem' }}>
+              <ul>
                 <li>회원가입 및 본인 확인 안내</li>
                 <li>주문 및 결제 내역 확인, 배송 상태 알림</li>
                 <li>서비스 이용 관련 주요 공지사항 및 업데이트</li>
@@ -979,9 +905,9 @@ export const termsData = {
           </ol>
         </div>
 
-        <div style={{ marginTop: '1rem' }}>
+        <div>
           <strong>제6조 (동의 거부에 대한 안내)</strong>
-          <ol style={{ marginLeft: '1rem' }}>
+          <ol>
             <li>
               고객은 본 개인정보 수집 및 이용에 대한 동의를 거부할 권리가
               있습니다.
