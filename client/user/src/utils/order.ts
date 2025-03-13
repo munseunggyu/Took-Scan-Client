@@ -21,33 +21,33 @@ export const PaymentMapping = {
 
 export const steps = [
   {
-    label: '신청 완료',
+    label: '신청완료',
     value: 'APPLY_COMPLETED',
-    cta: '배송 조회',
+    cta: '배송조회',
     ctaIcon: null,
   },
   {
-    label: '결제 대기',
+    label: '결제대기',
     value: 'PAYMENT_WAITING',
-    cta: '결제 하기',
+    cta: '결제하기',
     ctaIcon: 'wallet2',
   },
   {
-    label: '결제 완료',
+    label: '결제완료',
     value: 'PAYMENT_COMPLETED',
-    cta: '스캔 하기',
+    cta: '스캔하기',
     ctaIcon: 'barcode-read',
   },
   {
-    label: '스캔 중',
+    label: '스캔중',
     value: 'SCAN_IN_PROGRESS',
-    cta: '스캔 중',
+    cta: '스캔중',
     ctaIcon: 'waiting',
   },
   {
-    label: '작업 완료',
+    label: '작업완료',
     value: 'ALL_COMPLETED',
-    cta: '배송 조회',
+    cta: '배송조회',
     ctaIcon: null,
   },
 ]

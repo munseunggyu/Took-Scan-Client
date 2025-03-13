@@ -74,7 +74,7 @@ export const OrderActionButton = ({
           className="flex-1"
           onClick={() => openModal(<OrderInfo orderId={data.id} />)}
         >
-          주문 상세
+          주문상세
         </Button>
       )}
       <Button

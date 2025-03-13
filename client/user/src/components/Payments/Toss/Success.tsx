@@ -82,7 +82,7 @@ export default function SuccessPage() {
           }
         >
           <Icon id="barcode-read" className="mr-2" width={16} height={16} />
-          스캔 하기
+          스캔하기
         </Button>
 
         <Button
