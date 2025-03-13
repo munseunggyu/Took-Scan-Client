@@ -38,14 +38,14 @@ const ScanInfo = () => {
           size="lg"
           type="required"
           title="1. 책 별명"
-          description="스캔한 PDF 파일 이름은 어떻게 저장할까요?"
+          description="맡겨주실 책의 제목을 적어주세요."
         />
         <InputField
           type="simple"
           value={currentBook.name}
           suffix={`${currentBook.name.length}/30`}
           onChange={(e) => handleChange('name', e.target.value.slice(0, 30))}
-          placeholder="책 별명을 입력해주세요."
+          placeholder="아낌없이 주는 나무"
         />
       </Section>
       <Section>
@@ -53,7 +53,7 @@ const ScanInfo = () => {
           size="lg"
           type="required"
           title="2. 페이지 수"
-          description="책의 총 페이지 수를 입력해주세요."
+          description="툭스캔에 도착하면 검수를 거쳐 최종 견적이 업데이트됩니다."
         />
         <InputField
           type="simple"
@@ -67,7 +67,7 @@ const ScanInfo = () => {
                 )
               : null
           }
-          placeholder="책의 총 페이지 수를 입력해주세요."
+          placeholder="700"
         />
       </Section>
       <Section>
