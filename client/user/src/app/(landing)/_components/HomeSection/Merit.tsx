@@ -14,7 +14,7 @@ const features = [
   {
     id: 0,
     title: '합법적인 스캔',
-    desc: '법률 자료부터 특허 출원까지! \n 툭스캔에서 2년간 꼼꼼히 준비했어요',
+    desc: '법률 자문부터 특허 출원까지! \n 툭스캔에서 2년간 꼼꼼히 준비했어요',
     image: Document,
     mobileImage: DocumentMobile,
   },
