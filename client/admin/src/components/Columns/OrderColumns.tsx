@@ -92,7 +92,7 @@ export const OrderColumns = ({
 
         return (
           <Link
-            href={`/orders/arrival/${orderId}?orderNumber=${orderNumber}&status=${status}`}
+            href={`/orders/list/${orderId}?orderNumber=${orderNumber}&status=${status}`}
             className="underline"
           >
             {row.getValue('order_number')}

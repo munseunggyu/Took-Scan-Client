@@ -77,7 +77,6 @@ export type EasyPaymentProvider =
   | 'PAYCO'
   | 'SSG'
 
-// 추후 user와 병합
 export interface OrderOverView {
   order_id: string
   order_number: string
@@ -109,3 +108,56 @@ export interface OrderSearchType extends SearchType {
 }
 
 export type OrderSort = 'payment-amount' | 'order-date' | 'payment-date'
+
+export type OrderDeliveryRes = Common<{
+  user_info: {
+    id: number
+    name: string
+    phone_number: string
+    email: string
+  } | null
+  delivery_info: {
+    id: number
+    receiver_name: string
+    phone_number: string
+    address: {
+      address_name: string
+      region_1depth_name: string
+      region_2depth_name: string
+      region_3depth_name: string
+      region_4depth_name?: string
+      address_detail: string
+      longitude: number
+      latitude: number
+    }
+    request?: string
+    tracking_number?: string
+    email: string
+  }
+}>
+export type OrderDetailRes = Common<{
+  order_status: OrderStatus
+  order_number: string
+  order_memo: string
+  initial_documents: {
+    id: number
+    name: string
+    page_count: number
+    recovery_option: string
+    price: number
+  }[]
+  real_documents: {
+    id: number
+    name: string
+    page_count: number
+    recovery_option: string
+    price: number
+    additional_price: number
+    scan_status: 'UNABLED' | 'ENABLED' | 'IN_PROGRESS' | 'COMPLETED' | 'FAILED'
+  }[]
+  payment_info: {
+    documents_price: number
+    delivery_price: number
+    total_price: number
+  }
+}>

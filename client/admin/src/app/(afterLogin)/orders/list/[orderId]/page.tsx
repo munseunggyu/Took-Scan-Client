@@ -1,24 +1,27 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-// import { useParams } from 'next/navigation'
-
-import { OrderList } from '../../_components/OrderList'
+import { useParams, useSearchParams } from 'next/navigation'
+import { OrderList } from '../../../_components/Detail/OrderList'
 import { Icon, OrderStatusTag } from '@tookscan/components'
-// import type {OrderStatus} from '@tookscan/types'
+import type { OrderStatus } from '@tookscan/types'
 import { getOrderDetailOverviews } from '@/api/order'
+import { DeliveryDetail } from '@/app/(afterLogin)/_components/Detail/DeliveryDetail'
+import { ScanTransmit } from '@/app/(afterLogin)/_components/Detail/ScanTransmit'
 
 type TabType = '상품내역' | '결제내역' | '배송지정보' | '스캔본 전송'
 
 const OrderDetailPage = () => {
-  const orderId = 4
-  const orderNumber = 34343435
-  const status = 'COMPANY_ARRIVED'
+  const params = useParams()
+  const searchParams = useSearchParams()
 
-  // 현재 활성화된 탭
+  const orderId = Number(params.orderId)
+
+  const orderNumber = searchParams.get('orderNumber') || ''
+  const status = searchParams.get('status') || ''
+
   const [activeTab, setActiveTab] = useState<TabType>('상품내역')
 
-  // 결제 정보 상태 추가
   const [paymentData, setPaymentData] = useState({
     documentPrice: 0,
     deliveryPrice: 0,
@@ -43,12 +46,13 @@ const OrderDetailPage = () => {
       }
     }
 
-    fetchPaymentDetail()
-  }, [])
+    if (orderId) {
+      fetchPaymentDetail()
+    }
+  }, [orderId])
 
   return (
     <div className="mx-auto w-full">
-      {/* 상단 - 뒤로가기 버튼 & 주문목록 */}
       <div className="mb-4 flex items-center gap-2">
         <button className="flex items-center gap-1 text-gray-600 hover:text-gray-800">
           <svg
@@ -73,9 +77,10 @@ const OrderDetailPage = () => {
           <button className="flex flex-row gap-2">
             <Icon id="chat" className="h-5 w-5" /> 메모
           </button>
+          {/* URL에서 받아온 orderNumber와 status를 사용 */}
           <div className="mb-4 flex flex-row items-center gap-4">
             <h2 className="text-xl font-semibold">주문번호 {orderNumber}</h2>
-            <OrderStatusTag status={status} />
+            <OrderStatusTag status={status as OrderStatus} />
           </div>
         </div>
 
@@ -101,14 +106,12 @@ const OrderDetailPage = () => {
         </div>
 
         {/* 탭 별 내용 렌더링 */}
-        <div>
+        <div className="rounded-md bg-blue-secondary p-4">
           {activeTab === '상품내역' && <OrderList />}
 
           {activeTab === '결제내역' && (
             <div className="w-full">
               <h3 className="mb-2 w-full text-lg font-semibold">결제내역</h3>
-
-              {/* 결제 전 */}
               {paymentData.totalPrice === 0 ? (
                 <div className="flex flex-col items-center justify-center p-6">
                   <div className="mb-4">(이미지)</div>
@@ -117,7 +120,6 @@ const OrderDetailPage = () => {
                   </p>
                 </div>
               ) : (
-                /* 결제 후 */
                 <div className="flex flex-col gap-2 p-4">
                   <div className="flex justify-between">
                     <span className="text-gray-600">상품 금액</span>
@@ -142,54 +144,9 @@ const OrderDetailPage = () => {
             </div>
           )}
 
-          {activeTab === '배송지정보' && (
-            <div>
-              <h3 className="mb-2 text-lg font-semibold">배송지정보</h3>
-              <p>이곳에 배송지정보 관련 내용을 표시합니다.</p>
-            </div>
-          )}
+          {activeTab === '배송지정보' && <DeliveryDetail />}
 
-          {activeTab === '스캔본 전송' && (
-            <div>
-              <h3 className="mb-2 text-lg font-semibold">스캔본 전송</h3>
-              <p>이곳에 스캔본 전송 관련 내용을 표시합니다.</p>
-            </div>
-          )}
-        </div>
-
-        {/* 하단 결제 정보 및 버튼들 */}
-        <div className="mt-6 flex flex-col items-end justify-end gap-4 text-end">
-          {/* 합계 금액 박스 */}
-          <div className="flex w-full flex-col items-end justify-end">
-            <div className="flex gap-2">
-              <span className="text-gray-600">상품금액</span>
-              <span className="font-semibold">
-                {paymentData.documentPrice.toLocaleString()}원
-              </span>
-            </div>
-            <div className="flex gap-2">
-              <span className="text-gray-600">배송비</span>
-              <span className="font-semibold">
-                {paymentData.deliveryPrice.toLocaleString()}원
-              </span>
-            </div>
-            <div className="mt-2 flex gap-2 pt-2">
-              <span className="text-lg font-bold">총합계</span>
-              <span className="text-lg font-bold text-blue-600">
-                {paymentData.totalPrice.toLocaleString()}원
-              </span>
-            </div>
-          </div>
-
-          {/* 버튼들 */}
-          <div className="flex gap-2">
-            <button className="rounded-md border border-gray-300 px-4 py-2 hover:bg-gray-100">
-              수정하기
-            </button>
-            <button className="rounded-md bg-blue-500 px-4 py-2 text-white hover:bg-blue-600">
-              결제 요청
-            </button>
-          </div>
+          {activeTab === '스캔본 전송' && <ScanTransmit />}
         </div>
       </div>
     </div>

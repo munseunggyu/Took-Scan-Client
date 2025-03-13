@@ -6,6 +6,7 @@ import type {
   OrderSummariesRes,
   StaticSummaryRes,
   OrderDetailRes,
+  OrderDeliveryRes,
 } from '@/types/api'
 import { httpInstance } from '@tookscan/config'
 import type { OrderStatus } from '@tookscan/types'
@@ -148,4 +149,13 @@ export const deleteDocuments = async (
       document_ids,
     },
   })
+}
+
+export const getOrderDeliverOverviews = async (
+  orderId: number
+): Promise<OrderDeliveryRes> => {
+  const response = await httpInstance.get(
+    `admins/orders/${orderId}/delivery/overview`
+  )
+  return response.json()
 }
