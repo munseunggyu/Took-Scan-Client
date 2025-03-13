@@ -1,55 +1,26 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { useParams, useSearchParams } from 'next/navigation'
+import { useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { OrderList } from '../../../_components/Detail/OrderList'
 import { Icon, OrderStatusTag } from '@tookscan/components'
 import type { OrderStatus } from '@tookscan/types'
-import { getOrderDetailOverviews } from '@/api/order'
-import { DeliveryDetail } from '@/app/(afterLogin)/_components/Detail/DeliveryDetail'
-import { ScanTransmit } from '@/app/(afterLogin)/_components/Detail/ScanTransmit'
+
+import { DeliveryDetail } from '../../../_components/Detail/DeliveryDetail'
+import { ScanTransmit } from '../../../_components/Detail/ScanTransmit'
 
 type TabType = '상품내역' | '결제내역' | '배송지정보' | '스캔본 전송'
 
 const OrderDetailPage = () => {
-  const params = useParams()
+  // const params = useParams()
   const searchParams = useSearchParams()
 
-  const orderId = Number(params.orderId)
+  // const orderId = Number(params.orderId)
 
   const orderNumber = searchParams.get('orderNumber') || ''
   const status = searchParams.get('status') || ''
 
   const [activeTab, setActiveTab] = useState<TabType>('상품내역')
-
-  const [paymentData, setPaymentData] = useState({
-    documentPrice: 0,
-    deliveryPrice: 0,
-    totalPrice: 0,
-  })
-
-  useEffect(() => {
-    const fetchPaymentDetail = async () => {
-      try {
-        const orderDetail = await getOrderDetailOverviews(orderId)
-        const payment = orderDetail.data.payment_info
-
-        if (payment) {
-          setPaymentData({
-            documentPrice: payment.documents_price,
-            deliveryPrice: payment.delivery_price,
-            totalPrice: payment.total_price,
-          })
-        }
-      } catch (error) {
-        console.error('결제 정보를 불러오는 중 오류 발생:', error)
-      }
-    }
-
-    if (orderId) {
-      fetchPaymentDetail()
-    }
-  }, [orderId])
 
   return (
     <div className="mx-auto w-full">
@@ -112,35 +83,6 @@ const OrderDetailPage = () => {
           {activeTab === '결제내역' && (
             <div className="w-full">
               <h3 className="mb-2 w-full text-lg font-semibold">결제내역</h3>
-              {paymentData.totalPrice === 0 ? (
-                <div className="flex flex-col items-center justify-center p-6">
-                  <div className="mb-4">(이미지)</div>
-                  <p className="text-gray-600">
-                    아직 결제 정보가 존재하지 않습니다.
-                  </p>
-                </div>
-              ) : (
-                <div className="flex flex-col gap-2 p-4">
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">상품 금액</span>
-                    <span className="font-semibold">
-                      {paymentData.documentPrice.toLocaleString()}원
-                    </span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">배송비</span>
-                    <span className="font-semibold">
-                      {paymentData.deliveryPrice.toLocaleString()}원
-                    </span>
-                  </div>
-                  <div className="mt-2 flex justify-between border-t pt-2">
-                    <span className="text-lg font-bold">총 결제 금액</span>
-                    <span className="text-lg font-bold text-blue-600">
-                      {paymentData.totalPrice.toLocaleString()}원
-                    </span>
-                  </div>
-                </div>
-              )}
             </div>
           )}
 
