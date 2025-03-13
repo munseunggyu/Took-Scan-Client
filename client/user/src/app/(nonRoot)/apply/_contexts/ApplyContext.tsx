@@ -14,8 +14,8 @@ interface ApplyContextType {
   couponInfo: Coupon | null
   setCouponInfo: React.Dispatch<React.SetStateAction<Coupon | null>>
   updateShippingAddress: (addressData: Partial<ShippingInfo>) => void
-  terms: Record<number, boolean>
-  setTerms: React.Dispatch<React.SetStateAction<Record<number, boolean>>>
+  terms: Record<string, boolean>
+  setTerms: React.Dispatch<React.SetStateAction<Record<string, boolean>>>
   ignoreBeforeUnload: React.MutableRefObject<boolean>
   isDropdownOpen: boolean
   setIsDropdownOpen: React.Dispatch<React.SetStateAction<boolean>>
@@ -29,7 +29,7 @@ export const ApplyProvider = ({ children }: { children: ReactNode }) => {
   const [shippingInfo, setShippingInfo] =
     useState<ShippingInfo>(initialShippingInfo)
   const [couponInfo, setCouponInfo] = useState<Coupon | null>(null)
-  const [terms, setTerms] = useState<Record<number, boolean>>({})
+  const [terms, setTerms] = useState<Record<string, boolean>>({})
   const ignoreBeforeUnload = useRef<boolean>(false)
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
 

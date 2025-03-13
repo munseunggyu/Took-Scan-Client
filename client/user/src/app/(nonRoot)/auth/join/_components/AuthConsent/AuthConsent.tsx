@@ -1,11 +1,11 @@
 'use client'
 
-import { fetchTerms, signUpOAuth } from '@/api'
+import { signUpOAuth } from '@/api'
 import { ConsentItem } from '@/app/(nonRoot)/auth/join/_components/AuthConsent/ConsentItem'
 import type { AgreementState } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
 import { useJoinContext } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
-import { additionalTerm } from '@/app/(nonRoot)/auth/join/_utils/additionalTerm'
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { additionalTerm, termsData } from '@/components'
+import { useMutation } from '@tanstack/react-query'
 import { Button, CheckButton, InputField } from '@tookscan/components'
 import { usePhoneAuth, useToast } from '@tookscan/hooks'
 import { TermsType, type Term } from '@tookscan/types'
@@ -26,11 +26,6 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
   const { showToast } = useToast()
   const router = useRouter()
 
-  const { data: termsData, isLoading } = useQuery<Term[]>({
-    queryKey: ['signupTerms'],
-    queryFn: () => fetchTerms(TermsType.SIGN_UP),
-  })
-
   const { mutateAsync: signUpMutate } = useMutation({
     mutationKey: ['signUpOAuth'],
     mutationFn: () =>
@@ -41,20 +36,45 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
         is_receive_sms: agreement.sms.checked || false,
       }),
   })
-  const visibleTerms: Term[] =
-    termsData?.filter((term) => term.is_visible) || []
 
-  if (isLoading) return <div></div> // TODO: Skeleton UI 적용
+  const joinTerms: Term[] = [
+    {
+      id: 'joinTerms1',
+      title: termsData.joinTerms1.title,
+      content: termsData.joinTerms1.contents,
+      is_required: true,
+      is_visible: true,
+      type: TermsType.SIGN_UP,
+    },
+    {
+      id: 'joinTerms2',
+      title: termsData.joinTerms2.title,
+      content: termsData.joinTerms2.contents,
+      is_required: true, // 예: 필수
+      is_visible: true,
+      type: TermsType.SIGN_UP,
+    },
+    {
+      id: 'joinTerms3',
+      title: termsData.joinTerms3.title,
+      content: termsData.joinTerms3.contents,
+      is_required: true,
+      is_visible: true,
+      type: TermsType.SIGN_UP,
+    },
+  ]
 
   const optionalTerms = ['email', 'sms'] as const
 
-  const allTerms: Term[] = [...visibleTerms, additionalTerm]
+  const allTerms: Term[] = [...joinTerms, additionalTerm]
 
   const isAnyOptionalChecked = optionalTerms.some(
     (id) => agreement[id]?.checked
   )
 
-  // const isPrivacyChecked = agreement['privacy']?.checked || isAnyOptionalChecked
+  const requiredAllChecked = joinTerms
+    .filter((term) => term.is_required)
+    .every((term) => agreement[term.id]?.checked ?? false)
 
   const allChecked =
     allTerms.every((term) => agreement[term.id]?.checked ?? false) &&
@@ -65,9 +85,7 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
     formValues.phone.trim() !== '' &&
     formValues.verificationCode.trim() !== '' &&
     timeLeft > 0 &&
-    visibleTerms
-      .filter((term) => term.is_required)
-      .every((term) => agreement[term.id]?.checked ?? false)
+    requiredAllChecked
 
   return (
     <div className="flex w-full flex-col">
@@ -127,9 +145,10 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
               const shouldCheckAll = !allChecked
               const updated: AgreementState = { ...prev }
 
+              // 모든 약관 + optional 항목을 shouldCheckAll로 세팅
               allTerms.forEach((term) => {
                 updated[term.id] = {
-                  required: term.is_required,
+                  required: term.is_required || false,
                   checked: shouldCheckAll,
                 }
               })
@@ -144,28 +163,30 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
         <span className="ml-1.5 text-black-600">전체 동의</span>
       </div>
 
-      {visibleTerms.map((term) => (
-        <ConsentItem key={term.id} term={term} />
-      ))}
+      <div className="mt-4 flex flex-col gap-4">
+        {joinTerms.map((term) => (
+          <ConsentItem key={term.id} term={term} />
+        ))}
 
-      <ConsentItem
-        key={additionalTerm.id}
-        term={additionalTerm}
-        isChecked={isAnyOptionalChecked}
-        onClick={() => {
-          const newState = !isAnyOptionalChecked
-          setAgreement((prev: AgreementState) => {
-            const updated = { ...prev }
+        <ConsentItem
+          key={additionalTerm.id}
+          term={additionalTerm}
+          isChecked={isAnyOptionalChecked}
+          onClick={() => {
+            const newState = !isAnyOptionalChecked
+            setAgreement((prev: AgreementState) => {
+              const updated = { ...prev }
 
-            updated['privacy'] = { required: false, checked: newState }
-            optionalTerms.forEach((id) => {
-              updated[id] = { required: false, checked: newState }
+              updated['privacy'] = { required: false, checked: newState }
+              optionalTerms.forEach((id) => {
+                updated[id] = { required: false, checked: newState }
+              })
+
+              return updated
             })
-
-            return updated
-          })
-        }}
-      />
+          }}
+        />
+      </div>
 
       <div className="mt-2 flex gap-x-4 rounded-md border border-gray-400 p-3">
         {optionalTerms.map((id) => (

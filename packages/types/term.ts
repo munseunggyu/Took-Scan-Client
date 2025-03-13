@@ -6,7 +6,7 @@ export enum TermsType {
 }
 
 export interface Term {
-  id: number
+  id: number | string
   type: TermsType
   title: string
   content: string | JSX.Element

@@ -1,55 +1,63 @@
-import { fetchTerms } from '@/api'
 import { useApplyContext } from '@/app/(nonRoot)/apply/_contexts/ApplyContext'
-import { useQuery } from '@tanstack/react-query'
+import { termsData } from '@/components/Terms'
 import { Accordion, TitleLabel } from '@tookscan/components'
-import { TermsType, type Term } from '@tookscan/types'
-import { useEffect, useMemo } from 'react'
+import { useEffect } from 'react'
 
 const TermsAgreement = () => {
   const { terms, setTerms } = useApplyContext()
 
-  const { data: termsData } = useQuery<Term[]>({
-    queryKey: ['scanTerms'],
-    queryFn: () => fetchTerms(TermsType.SCAN),
-  })
-
-  const visibleTerms: Term[] = useMemo(() => {
-    return termsData?.filter((term: Term) => term.is_visible) || []
-  }, [termsData])
+  const applyTerms = [
+    termsData.applyTerms1,
+    termsData.applyTerms2,
+    termsData.applyTerms3,
+    termsData.applyTerms4,
+  ]
 
   useEffect(() => {
-    if (visibleTerms.length > 0) {
-      setTerms((prev: Record<number, boolean>) => {
-        let hasChanged = false
-        const newTerms: Record<number, boolean> = { ...prev }
+    setTerms((prev) => {
+      let changed = false
+      const newState = { ...prev }
 
-        for (const term of visibleTerms) {
-          if (!(term.id in newTerms)) {
-            newTerms[term.id] = false
-            hasChanged = true
-          }
-        }
+      if (!('applyTerms1' in newState)) {
+        newState.applyTerms1 = false
+        changed = true
+      }
 
-        return hasChanged ? newTerms : prev
-      })
-    }
-  }, [visibleTerms, setTerms])
+      if (!('applyTerms2' in newState)) {
+        newState.applyTerms2 = false
+        changed = true
+      }
 
-  if (visibleTerms.length === 0) return null
+      if (!('applyTerms3' in newState)) {
+        newState.applyTerms3 = false
+        changed = true
+      }
 
-  const isAllChecked = visibleTerms.every(
-    (term) => (terms as Record<number, boolean>)[term.id] || false
-  )
+      if (!('applyTerms4' in newState)) {
+        newState.applyTerms4 = false
+        changed = true
+      }
+
+      return changed ? newState : prev
+    })
+  }, [setTerms, applyTerms])
+
+  if (applyTerms.length === 0) return null
+
+  const isAllChecked =
+    terms.applyTerms1 &&
+    terms.applyTerms2 &&
+    terms.applyTerms3 &&
+    terms.applyTerms4
 
   const handleAllAgreementChange = () => {
-    const newState = !isAllChecked
-    const updatedTerms: Record<number, boolean> = {}
-    for (const term of visibleTerms) {
-      updatedTerms[term.id] = newState
-    }
-    setTerms((prev: Record<number, boolean>) => ({
+    const newVal = !isAllChecked
+    setTerms((prev) => ({
       ...prev,
-      ...updatedTerms,
+      applyTerms1: newVal,
+      applyTerms2: newVal,
+      applyTerms3: newVal,
+      applyTerms4: newVal,
     }))
   }
 
@@ -62,7 +70,6 @@ const TermsAgreement = () => {
         type="default"
       />
 
-      {/* 전체 동의 */}
       <Accordion
         title="전체 동의"
         isCheck={isAllChecked}
@@ -70,20 +77,53 @@ const TermsAgreement = () => {
       />
 
       <div className="flex flex-col justify-start gap-4">
-        {visibleTerms.map((term) => (
-          <Accordion
-            key={term.id}
-            title={`[${term.is_required ? '필수' : '선택'}] ${term.title}`}
-            contents={term.content}
-            isCheck={terms[term.id] ?? false}
-            onClick={() =>
-              setTerms((prev) => ({
-                ...prev,
-                [term.id]: !prev[term.id],
-              }))
-            }
-          />
-        ))}
+        <Accordion
+          title={termsData.applyTerms1.title}
+          contents={termsData.applyTerms1.contents}
+          isCheck={terms.applyTerms1 ?? false}
+          onClick={() =>
+            setTerms((prev) => ({
+              ...prev,
+              applyTerms1: !prev.applyTerms1,
+            }))
+          }
+        />
+
+        <Accordion
+          title={termsData.applyTerms2.title}
+          contents={termsData.applyTerms2.contents}
+          isCheck={terms.applyTerms2 ?? false}
+          onClick={() =>
+            setTerms((prev) => ({
+              ...prev,
+              applyTerms2: !prev.applyTerms2,
+            }))
+          }
+        />
+
+        <Accordion
+          title={termsData.applyTerms3.title}
+          contents={termsData.applyTerms3.contents}
+          isCheck={terms.applyTerms3 ?? false}
+          onClick={() =>
+            setTerms((prev) => ({
+              ...prev,
+              applyTerms3: !prev.applyTerms3,
+            }))
+          }
+        />
+
+        <Accordion
+          title={termsData.applyTerms4.title}
+          contents={termsData.applyTerms4.contents}
+          isCheck={terms.applyTerms4 ?? false}
+          onClick={() =>
+            setTerms((prev) => ({
+              ...prev,
+              applyTerms4: !prev.applyTerms4,
+            }))
+          }
+        />
       </div>
     </div>
   )

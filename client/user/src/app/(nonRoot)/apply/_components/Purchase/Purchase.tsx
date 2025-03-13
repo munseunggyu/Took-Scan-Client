@@ -5,7 +5,6 @@ import clsx from 'clsx'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
-import { fetchTerms } from '@/api'
 import { postOrder } from '@/api/order'
 import { BookInCart } from '@/app/(nonRoot)/apply/_components'
 import { useApplyContext } from '@/app/(nonRoot)/apply/_contexts/ApplyContext'
@@ -15,10 +14,8 @@ import orderCheck from '@/assets/images/order/orderCheck.svg'
 import { useBookCost } from '@/app/(nonRoot)/apply/_hooks/useBookCost'
 import type { OrderRequest, OrderResponse } from '@/types/api/order'
 import { isPromotion } from '@/utils'
-import { useQuery } from '@tanstack/react-query'
 import { Button, Confirm, Icon } from '@tookscan/components'
 import { useAuth, useModal } from '@tookscan/hooks'
-import { TermsType, type Term } from '@tookscan/types'
 import { formatWon } from '@tookscan/utils'
 import Image from 'next/image'
 
@@ -38,7 +35,6 @@ const Purchase = ({
     books,
     pageIndex,
     terms,
-    setTerms,
     ignoreBeforeUnload,
     shippingInfo,
     setShippingInfo,
@@ -52,7 +48,6 @@ const Purchase = ({
   })
   const router = useRouter()
   const { openModal, closeModal } = useModal()
-  const [isTermsLoaded, setIsTermsLoaded] = useState(false)
 
   const [transitionState, setTransitionState] = useState<
     'entering' | 'entered' | 'exiting'
@@ -75,25 +70,25 @@ const Purchase = ({
   // const [translateY, setTranslateY] = useState(0)
 
   // 약관 데이터 불러오기
-  const { data: termsData } = useQuery<Term[], Error>({
-    queryKey: ['scanTerms'],
-    queryFn: () => fetchTerms(TermsType.SCAN),
-  })
+  // const { data: termsData } = useQuery<Term[], Error>({
+  //   queryKey: ['scanTerms'],
+  //   queryFn: () => fetchTerms(TermsType.SCAN),
+  // })
 
   // 약관 데이터가 로드될 때 적용
-  useEffect(() => {
-    if (termsData) {
-      const requiredTerms = termsData
-        .filter((term: Term) => term.is_required)
-        .reduce((acc: Record<number, boolean>, term: Term) => {
-          acc[term.id] = false
-          return acc
-        }, {})
+  // useEffect(() => {
+  //   if (termsData) {
+  //     const requiredTerms = termsData
+  //       .filter((term: Term) => term.is_required)
+  //       .reduce((acc: Record<number, boolean>, term: Term) => {
+  //         acc[term.id] = false
+  //         return acc
+  //       }, {})
 
-      setTerms((prev) => ({ ...prev, ...requiredTerms }))
-      setIsTermsLoaded(true)
-    }
-  }, [termsData, setTerms])
+  //     setTerms((prev) => ({ ...prev, ...requiredTerms }))
+  //     setIsTermsLoaded(true)
+  //   }
+  // }, [termsData, setTerms])
 
   // react-query 뮤테이션
   const orderMutation = useMutation<OrderResponse, unknown, OrderRequest>({
@@ -208,14 +203,15 @@ const Purchase = ({
 
   // 버튼 비활성화 로직
   const isButtonDisabled = () => {
-    if (!isTermsLoaded) return true
+    const TermsAccepted =
+      terms.applyTerms1 &&
+      terms.applyTerms2 &&
+      terms.applyTerms3 &&
+      terms.applyTerms4
     if (books.length === 0) return true
 
     if (pageIndex === 2) {
-      const requiredTermsAccepted = (termsData ?? []).every(
-        (term) => !term.is_required || terms[term.id]
-      )
-      return !requiredTermsAccepted
+      return !TermsAccepted
     }
 
     if (pageIndex === 1) {

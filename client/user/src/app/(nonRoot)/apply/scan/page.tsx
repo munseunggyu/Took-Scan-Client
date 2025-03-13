@@ -2,9 +2,9 @@
 
 import { getGuestOrder, startScan } from '@/api'
 import { Error } from '@/components'
+import { termsData } from '@/components/Terms'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { Button } from '@tookscan/components'
-import { Accordion } from '@tookscan/components/ui/Accordion'
+import { Accordion, Button } from '@tookscan/components'
 import { useToast } from '@tookscan/hooks'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useState } from 'react'
@@ -16,11 +16,7 @@ const ScanAgreePage = () => {
   const name = searchParams.get('name') || ''
   const { showToast } = useToast()
 
-  // 로컬 상태로 terms 항목 관리
-  const [terms, setTerms] = useState({
-    terms1: false,
-    terms2: false,
-  })
+  const [accepted, setAccepted] = useState(false)
 
   const { data, isLoading } = useQuery({
     queryKey: ['order', order],
@@ -54,17 +50,8 @@ const ScanAgreePage = () => {
     return <Error title="잘못된 접근입니다." />
   }
 
-  // "전체 동의" 클릭 시 토글
-  const handleToggleAll = () => {
-    const allChecked = terms.terms1 && terms.terms2
-    setTerms({
-      terms1: !allChecked,
-      terms2: !allChecked,
-    })
-  }
-
-  // 모든 항목이 동의되었는지 여부
-  const allAccepted = terms.terms1 && terms.terms2
+  const scanStartTerm = termsData.scanStartTerm
+  const customTitle = `${name}님의 ${scanStartTerm.title}`
 
   return (
     <div className="mx-auto w-full items-center justify-center px-[1rem] py-[5rem] lg:px-[9rem]">
@@ -78,40 +65,13 @@ const ScanAgreePage = () => {
           아래 약관을 동의해주시면 바로 작업을 시작할게요!
         </div>
 
-        {/* 약관 영역 */}
-        <div className="mx-auto w-full min-w-[20rem] max-w-[54rem] rounded-xl bg-white p-[1rem] md:p-[3.12rem]">
-          <div className="flex flex-col">
-            <span className="btn1">약관에 동의해주세요</span>
-            <span className="text-gray-500 caption2">
-              비대면 셀프 스캔 서비스 이용에 필요한 약관이에요.
-            </span>
-          </div>
-
-          <div className="mt-8 flex w-full flex-col justify-start gap-6">
-            {/* "전체 동의" 항목 */}
-            <Accordion
-              title="전체 동의"
-              isCheck={allAccepted}
-              onClick={handleToggleAll}
-            />
-
-            {/* 필수 항목 1 */}
-            <Accordion
-              title={`${name}님의 원격 스캐너 사용을 위해 본인임을 확인해주세요`}
-              contents={`원격 셀프 스캔 서비스인 툭스캔의 스캐너와 스캔 과정은 서비스 이용자 본인의 사용을 
-목적으로 제공되며, 타인의 복제 행위 및 배포 행위와 무관함을 확인합니다.`}
-              isCheck={terms.terms1}
-              onClick={() => setTerms({ ...terms, terms1: !terms.terms1 })}
-            />
-
-            {/* 필수 항목 2 */}
-            <Accordion
-              title="스캔 과정에서 문제 발생 시 툭스캔의 보조 활동에 동의해주세요"
-              contents={`원격 셀프 스캔 서비스 과정에서 스캐너 오류/용지 걸림 등의 문제가 발생할 경우 [툭스캔]의 문제 해결 활동을 허용하겠습니다.`}
-              isCheck={terms.terms2}
-              onClick={() => setTerms({ ...terms, terms2: !terms.terms2 })}
-            />
-          </div>
+        <div className="customAccordion mx-auto w-full min-w-[20rem] max-w-[54rem] rounded-xl bg-white p-[1rem] md:p-[3.12rem]">
+          <Accordion
+            title={customTitle}
+            contents={scanStartTerm.contents}
+            isCheck={accepted}
+            onClick={() => setAccepted(!accepted)}
+          />
         </div>
 
         <div className="mt-[3.12rem] flex w-full items-center justify-center">
@@ -119,7 +79,7 @@ const ScanAgreePage = () => {
             className="mx-auto w-full max-w-[30rem]"
             variant="primary"
             size="md"
-            disabled={!allAccepted}
+            disabled={!accepted}
             onClick={() => scanMutate()}
           >
             스캔하기
