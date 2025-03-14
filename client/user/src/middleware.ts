@@ -9,6 +9,11 @@ export async function middleware(req: NextRequest) {
   const accessToken = req.cookies.get('access_token')?.value
   const refreshToken = req.cookies.get('refresh_token')?.value
   const protectedRoutes = ['/profile']
+  const excludedPaths = ['/auth/briefs', '/auth/reissue/token']
+
+  if (excludedPaths.some((path) => req.nextUrl.pathname.startsWith(path))) {
+    return NextResponse.next()
+  }
 
   if (isPromotion()) {
     protectedRoutes.push('/apply', '/guest')
@@ -86,7 +91,6 @@ export async function middleware(req: NextRequest) {
 export const config = {
   matcher: [
     '/profile/:path*',
-    '/auth/:path*',
     '/join/success',
     '/apply/:path*',
     '/guest/:path*',
