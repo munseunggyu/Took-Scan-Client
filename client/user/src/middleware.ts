@@ -19,7 +19,7 @@ export async function middleware(req: NextRequest) {
     (req.nextUrl.pathname.startsWith('/auth') ||
       req.nextUrl.pathname.startsWith('/join/success'))
   ) {
-    return NextResponse.redirect(new URL('/', req.url))
+    // return NextResponse.redirect(new URL('/', req.url))
   }
 
   if (
