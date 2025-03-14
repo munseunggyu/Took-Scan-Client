@@ -6,7 +6,7 @@ import React from 'react'
 import type { ScanStatus } from '@tookscan/types'
 import { ScanStatusTag } from '@tookscan/components'
 import { ScanButton } from '../ScanButton'
-import { postOrderDeliverOverviews } from '@/api'
+import { postOrderScan } from '@/api'
 
 interface Option {
   id: number
@@ -96,8 +96,7 @@ export const ParticularColumns = (
       const handleStartScan = async () => {
         console.log('스캔 시작 로직 호출, docId =', row.original.id)
         try {
-          
-          await postOrderDeliverOverviews(String(row.original.id))
+          await postOrderScan(String(row.original.id))
           // 요청 성공 후 로직(알림, 상태 업데이트 등)을 여기서 처리
           console.log('스캔 시작 요청 성공!')
         } catch (error) {

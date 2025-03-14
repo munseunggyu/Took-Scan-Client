@@ -7,6 +7,7 @@ import type {
   StaticSummaryRes,
   OrderDetailRes,
   OrderDeliveryRes,
+  PaymentRes,
 } from '@/types/api'
 import { httpInstance } from '@tookscan/config'
 import type { OrderStatus } from '@tookscan/types'
@@ -160,8 +161,13 @@ export const getOrderDeliverOverviews = async (
   return response.json()
 }
 
-export const postOrderDeliverOverviews = async (
-  documentId: string
-): Promise<void> => {
-  await httpInstance.post(`admins/documents/${documentId}/delivery/overview`)
+export const postOrderScan = async (documentId: string): Promise<void> => {
+  await httpInstance.post(`admins/documents/${documentId}/scan`)
+}
+
+export const getPaymentOverview = async (id: string): Promise<PaymentRes> => {
+  const response = await httpInstance.get(
+    `admins/orders/${id}/payments/overviews`
+  )
+  return response.json()
 }

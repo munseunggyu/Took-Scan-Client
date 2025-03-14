@@ -1,21 +1,22 @@
 'use client'
 
 import { useState } from 'react'
-import { useSearchParams } from 'next/navigation'
+import { useParams, useSearchParams } from 'next/navigation'
 import { OrderList } from '../../../_components/Detail/OrderList'
 import { Icon, OrderStatusTag } from '@tookscan/components'
 import type { OrderStatus } from '@tookscan/types'
 
 import { DeliveryDetail } from '../../../_components/Detail/DeliveryDetail'
 import { ScanTransmit } from '../../../_components/Detail/ScanTransmit'
+import { PaymentDetail } from '../../../_components/Detail/PaymentDetail'
 
 type TabType = '상품내역' | '결제내역' | '배송지정보' | '스캔본 전송'
 
 const OrderDetailPage = () => {
-  // const params = useParams()
+  const params = useParams()
   const searchParams = useSearchParams()
 
-  // const orderId = Number(params.orderId)
+  const orderId = String(params.orderId)
 
   const orderNumber = searchParams.get('orderNumber') || ''
   const status = searchParams.get('status') || ''
@@ -45,17 +46,16 @@ const OrderDetailPage = () => {
 
       <div className="flex w-full flex-col rounded-md bg-white p-6">
         <div className="gap-2">
-          <button className="flex flex-row gap-2">
+          <button className="flex flex-row gap-2"  >
             <Icon id="chat" className="h-5 w-5" /> 메모
           </button>
-          {/* URL에서 받아온 orderNumber와 status를 사용 */}
+
           <div className="mb-4 flex flex-row items-center gap-4">
             <h2 className="text-xl font-semibold">주문번호 {orderNumber}</h2>
             <OrderStatusTag status={status as OrderStatus} />
           </div>
         </div>
 
-        {/* 탭 메뉴 */}
         <div className="mb-6 w-full border-b border-gray-200">
           <nav className="flex gap-8">
             {(
@@ -80,11 +80,7 @@ const OrderDetailPage = () => {
         <div className="rounded-md bg-blue-secondary p-4">
           {activeTab === '상품내역' && <OrderList />}
 
-          {activeTab === '결제내역' && (
-            <div className="w-full">
-              <h3 className="mb-2 w-full text-lg font-semibold">결제내역</h3>
-            </div>
-          )}
+          {activeTab === '결제내역' && <PaymentDetail orderId={orderId} />}
 
           {activeTab === '배송지정보' && <DeliveryDetail />}
 

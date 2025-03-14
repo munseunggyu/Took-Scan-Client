@@ -161,3 +161,13 @@ export type OrderDetailRes = Common<{
     total_price: number
   }
 }>
+
+export type PaymentRes = Common<{
+  documents_price: number;
+  delivery_price: number;
+  refund_price?: number;
+  payment_method: "CARD" | "VERTUAL_ACCOUNT" | "EASY_PAY" | "PHONE" | "ACCOUNT_TRANSFER" | "GIFT_VOUCHER";
+  payment_easy_pay?: "TOSSPAY" | "NAVERPAY" | "SAMSUNGPAY" | "APPLEPAY" | "LPAY" | "KAKAOPAY" | "PINPAY" | "PAYCO" | "SSG";
+  total_price: number;
+}>;
+
