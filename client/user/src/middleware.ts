@@ -14,11 +14,7 @@ export async function middleware(req: NextRequest) {
     protectedRoutes.push('/apply', '/guest')
   }
 
-  if (
-    accessToken &&
-    (req.nextUrl.pathname.startsWith('/auth') ||
-      req.nextUrl.pathname.startsWith('/join/success'))
-  ) {
+  if (accessToken && req.nextUrl.pathname.startsWith('/join/success')) {
     return NextResponse.redirect(new URL('/', req.url))
   }
 

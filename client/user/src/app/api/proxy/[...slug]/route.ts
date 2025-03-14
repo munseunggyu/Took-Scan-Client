@@ -54,9 +54,16 @@ async function proxyRequest(
     })
   } catch (error: any) {
     devConsole.error('🚨 API 요청 중 네트워크 오류 발생:', error)
+    if (backendPath === 'auth/briefs' && error.error?.code === 40402) {
+      cookieStore.delete('access_token')
+      cookieStore.delete('refresh_token')
+      return NextResponse.redirect(new URL('/auth/login', request.url))
+    }
+
     if (backendPath === 'auth/briefs') {
       cookieStore.delete('access_token')
       cookieStore.delete('refresh_token')
+      return NextResponse.redirect(new URL('/auth/login', request.url))
     }
 
     if (
