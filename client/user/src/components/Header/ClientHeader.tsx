@@ -207,13 +207,18 @@ export const ClientHeader = () => {
                     </Link>
 
                     <div className="w-4/5 border-t border-gray-400"></div>
-                    <Link
-                      href="/guest/order/check"
-                      className="w-full py-4 text-center hover:underline"
-                    >
-                      비회원 주문조회
-                    </Link>
-                    <div className="w-4/5 border-t border-gray-400"></div>
+                    {!isPromotion() && (
+                      <Link
+                        href="/guest/order/check"
+                        className="w-full py-4 text-center hover:underline"
+                      >
+                        비회원 주문조회
+                      </Link>
+                    )}
+
+                    {!isPromotion && (
+                      <div className="w-4/5 border-t border-gray-400"></div>
+                    )}
                     <Link
                       href="/auth/join"
                       className="w-full py-4 text-center hover:underline"
