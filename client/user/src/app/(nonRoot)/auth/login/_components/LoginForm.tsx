@@ -9,12 +9,12 @@ import { useAuth, useLastPath } from '@tookscan/hooks'
 import type { ErrorRes, LoginRes } from '@tookscan/types'
 import { deleteCookie, devConsole, getCookie, setCookie } from '@tookscan/utils'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+// import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import SocialLogin from './SocialLogin'
 
 export const LoginForm = () => {
-  const router = useRouter()
+  // const router = useRouter()
   const { lastPath } = useLastPath()
   const [authPreference, setAuthPreference] = useState({
     saveId: false,
@@ -46,7 +46,7 @@ export const LoginForm = () => {
           deleteCookie('serial_id')
         }
         refetchAuth()
-        router.push(`${lastPath || '/apply'}`)
+        window.location.href = lastPath || '/apply'
       }
     },
     onError: (err) => {
