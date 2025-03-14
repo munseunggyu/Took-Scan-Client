@@ -37,9 +37,9 @@ export const TimeComparison = () => {
               <Image
                 src={Select}
                 alt="툭스캔"
-                width={700}
-                height={700}
-                className=""
+                width={2100}
+                height={2100}
+                className="h-[700px] w-[700px]"
               />
             </div>
           </div>
