@@ -388,7 +388,7 @@ const Purchase = ({
           )}
         >
           <div className="flex max-h-[20vh] w-full overflow-y-auto lg:max-h-full">
-            <ul className="flex w-full flex-col gap-2 p-0">
+            <ul className="flex w-full list-none flex-col gap-2 p-0">
               {books.map((book) => (
                 <li key={book.id}>
                   <BookInCart {...book} />
