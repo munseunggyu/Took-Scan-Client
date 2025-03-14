@@ -10,7 +10,7 @@ import {
   ApplyProvider,
   useApplyContext,
 } from '@/app/(nonRoot)/apply/_contexts/ApplyContext'
-import { Banner, Icon } from '@tookscan/components'
+import { Banner } from '@tookscan/components'
 import { useAuth } from '@tookscan/hooks'
 import clsx from 'clsx'
 import { useEffect, useState } from 'react'
@@ -88,8 +88,8 @@ const ApplyContent = () => {
       {/* 메인 컨테이너: 데스크톱에서는 최대 1440px, 화면 크기에 맞춰 패딩 조절 */}
       <div
         className={clsx(
-          'flex w-full max-w-[1440px] flex-col items-center gap-6',
-          'px-4 sm:px-8 md:px-12 lg:px-[9rem]',
+          'flex w-full max-w-[72rem] flex-col items-center gap-6',
+          'px-4',
           'py-10 sm:py-16 md:py-20'
         )}
       >
@@ -100,7 +100,7 @@ const ApplyContent = () => {
         />
 
         {/* 데스크톱(LG 이상)에서 row 레이아웃 */}
-        <div className="flex w-full flex-col items-start gap-12 lg:flex-row">
+        <div className="flex w-full flex-col items-start lg:flex-row lg:gap-4 xl:gap-12">
           <div
             className={clsx(
               'w-full transition-all duration-300',
@@ -113,31 +113,15 @@ const ApplyContent = () => {
           </div>
 
           {/* books가 있을 때만 Purchase 보여주고, 없으면 안내문구 */}
-          {books.length > 0 ? (
-            // 데스크톱 전용 (lg 이상): Purchase 바로 표시
-            <div className="hidden w-full lg:block">
-              <Purchase
-                handleNextPage={handleNextPage}
-                handlePrevPage={handlePrevPage}
-                isDropdownOpen={isDropdownOpen}
-                setIsDropdownOpen={setIsDropdownOpen}
-              />
-            </div>
-          ) : (
-            <div className="h-full w-full flex-col items-center justify-center">
-              <div className="hidden h-full flex-col items-center justify-center lg:flex">
-                <Icon
-                  id="blueLogo"
-                  className="text-blue-primary"
-                  width={240}
-                  height={99}
-                />
-                <p className="mt-8 text-2xl font-bold text-blue-primary">
-                  툭스캔을 통해 고품질 스캔 파일을 이용해 보세요!
-                </p>
-              </div>
-            </div>
-          )}
+
+          <div className="hidden w-full lg:block">
+            <Purchase
+              handleNextPage={handleNextPage}
+              handlePrevPage={handlePrevPage}
+              isDropdownOpen={isDropdownOpen}
+              setIsDropdownOpen={setIsDropdownOpen}
+            />
+          </div>
         </div>
       </div>
 

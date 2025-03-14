@@ -18,6 +18,7 @@ interface InputFieldProps {
   disabled?: boolean
   isError?: boolean
   isSuccess?: boolean
+  className?: string
 }
 
 export const InputField = ({
@@ -33,6 +34,7 @@ export const InputField = ({
   disabled,
   isError,
   isSuccess,
+  className,
 }: InputFieldProps) => {
   const [isFocused, setIsFocused] = useState(false)
   const [isPasswordVisible, setIsPasswordVisible] = useState(
@@ -83,7 +85,9 @@ export const InputField = ({
   }
 
   return (
-    <div className="flex w-full max-w-[30rem] flex-col gap-2">
+    <div
+      className={clsx('flex w-full max-w-[30rem] flex-col gap-2', className)}
+    >
       <div
         className={clsx(
           'bg-blue-secondary flex h-[3.125rem] flex-row items-center gap-1 rounded-lg px-[1.12rem] py-3',

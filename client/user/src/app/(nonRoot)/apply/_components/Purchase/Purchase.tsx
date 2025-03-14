@@ -17,6 +17,7 @@ import { isPromotion } from '@/utils'
 import { Button, Confirm, Icon } from '@tookscan/components'
 import { useAuth, useModal } from '@tookscan/hooks'
 import { formatWon } from '@tookscan/utils'
+import { debounce } from 'lodash'
 import Image from 'next/image'
 
 interface PurchaseProps {
@@ -61,6 +62,22 @@ const Purchase = ({
 
     return () => clearTimeout(timeout)
   }, [pageIndex])
+
+  useEffect(() => {
+    const handleResize = debounce(() => {
+      if (window.innerWidth >= 1024) {
+        setIsDropdownOpen(false)
+      }
+    }, 300)
+
+    window.addEventListener('resize', handleResize)
+
+    // 컴포넌트 언마운트 시 이벤트 제거 및 debounce 취소
+    return () => {
+      window.removeEventListener('resize', handleResize)
+      handleResize.cancel()
+    }
+  }, [])
 
   // 책 리스트 펼침/접힘 상태 (모바일에서만 사용)
   // const [isDropdownOpen, setIsDropdownOpen] = useState(false)
@@ -195,7 +212,7 @@ const Purchase = ({
           latitude: shippingInfo.latitude,
         },
       },
-      ...(couponInfo?.id ? { coupon_id: couponInfo.id } : null),
+      coupon_id: couponInfo?.id,
     }
 
     orderMutation.mutate(orderRequest)
@@ -277,14 +294,14 @@ const Purchase = ({
     <div
       className={clsx(
         'z-40 flex w-full flex-col gap-6 rounded-t-3xl bg-white',
-
-        'p-8',
+        'px-4 pb-8 pt-5 lg:p-8',
         'lg:static lg:shadow-none',
         // 모바일에서 그림자
         'shadow-[0_-2px_12px_rgba(0,0,0,0.1)]',
         // 터치 스크롤 해제
         '[touch-action:none]',
-        'overflow-hidden rounded-b-3xl'
+        'h-full overflow-hidden lg:rounded-b-3xl',
+        isDropdownOpen ? 'max-h-[75vh]' : ''
       )}
       // onTouchStart={handleTouchStart}
       // onTouchMove={handleTouchMove}
@@ -295,13 +312,16 @@ const Purchase = ({
       // }}
     >
       {/* 드래그 바 (시각적) - 상단에 작은 막대 표시 */}
-      <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-gray-300 lg:hidden" />
+      {/* <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-gray-300 lg:hidden" /> */}
 
       {/* 상단 영역: 총 금액, 드롭다운 토글 버튼 */}
       <div
         className={clsx(
-          'flex items-center justify-between border-b border-black-200',
-          'pb-6 font-bold'
+          'flex items-center justify-between',
+          'px-3 font-bold lg:pb-4',
+          isDropdownOpen
+            ? 'border-b border-black-200 pb-4'
+            : 'lg:border-b lg:border-black-200 lg:pb-4'
         )}
       >
         <h2 className="h3">예상 총 금액</h2>
@@ -333,85 +353,107 @@ const Purchase = ({
         </div>
       </div>
 
-      {/* 모바일에서만 책 리스트를 토글 (isDropdownOpen) */}
       <div
         className={clsx(
-          'w-full rounded-xl bg-blue-secondary',
-          // 패딩 줄임
-          'p-8',
-          'lg:block',
-          isDropdownOpen ? 'block' : 'hidden'
+          'flex w-full rounded-lg bg-black-100 px-4 py-3 text-black-600 opacity-70 btn2',
+          isDropdownOpen ? 'block' : 'hidden lg:block'
         )}
       >
-        <ul className="flex list-none flex-col gap-2 p-0">
-          {books.map((book) => (
-            <li key={book.id}>
-              <BookInCart {...book} />
-            </li>
-          ))}
-        </ul>
-        <div className="flex items-center justify-between px-2 pt-6">
-          <p className="font-semibold btn2">배송비</p>
-          <p>
-            {hasNonDropBooks(books) ? (
-              isPromotion() ? (
-                <span className="text-blue-primary caption1">
-                  <del className="text-black caption1">{formatWon(3000)}</del>{' '}
+        <span className="flex flex-row items-center justify-start gap-2">
+          <Icon id="warning-1-circle" width={24} height={24} />
+          권당 기본재단비 1,000원이 책정돼요
+        </span>
+      </div>
+
+      {/* 모바일에서만 책 리스트를 토글 (isDropdownOpen) */}
+      {books.length > 0 ? (
+        <div
+          className={clsx(
+            'w-full rounded-xl bg-blue-secondary',
+            // 패딩 줄임
+            'p-4 md:p-6 lg:p-8',
+            'lg:block',
+            isDropdownOpen ? 'block' : 'hidden'
+          )}
+        >
+          <div className="flex max-h-[20vh] w-full overflow-y-auto lg:max-h-full">
+            <ul className="flex w-full flex-col gap-2 p-0">
+              {books.map((book) => (
+                <li key={book.id}>
+                  <BookInCart {...book} />
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="flex items-center justify-between px-2 pt-4 btn2 lg:pt-6">
+            <p>배송비</p>
+            <p>
+              {hasNonDropBooks(books) ? (
+                isPromotion() ? (
+                  <span className="text-blue-primary">
+                    <del className="text-black">{formatWon(3000)}</del>{' '}
+                    {formatWon(0)}
+                  </span>
+                ) : (
+                  formatWon(3000)
+                )
+              ) : (
+                <span className="text-blue-primary">
+                  <del className="text-black">{formatWon(3000)}</del>{' '}
                   {formatWon(0)}
                 </span>
-              ) : (
-                formatWon(3000)
-              )
-            ) : (
-              <span className="text-blue-primary caption1">
-                <del className="text-black caption1">{formatWon(3000)}</del>{' '}
-                {formatWon(0)}
-              </span>
-            )}
-          </p>
-        </div>
-
-        {couponInfo && (
-          <div className="flex items-center justify-between px-2 pt-6">
-            <span className="flex flex-row items-center gap-1 font-semibold btn2">
-              {couponInfo.name}
-              <button
-                onClick={() => {
-                  setCouponInfo(null)
-                  setShippingInfo((prev) => ({
-                    ...prev,
-                    coupon: '',
-                  }))
-                }}
-              >
-                {' '}
-                <Icon
-                  id="close"
-                  width={14}
-                  height={14}
-                  className="text-black"
-                />
-              </button>
-            </span>
-            <p className="flex flex-row items-center gap-1 text-blue-primary">
-              <Icon
-                id="sad"
-                className="text-blue-primary"
-                width={16}
-                height={16}
-              />
-              <span className="flex font-bold caption1">
-                {formatWon(discountCost)} 절약
-              </span>
+              )}
             </p>
           </div>
-        )}
-      </div>
+
+          {couponInfo && (
+            <div className="flex items-center justify-between px-2 pt-6">
+              <span className="flex flex-row items-center gap-1 font-semibold btn2">
+                {couponInfo.name}
+                <button
+                  onClick={() => {
+                    setCouponInfo(null)
+                    setShippingInfo((prev) => ({
+                      ...prev,
+                      coupon: '',
+                    }))
+                  }}
+                >
+                  {' '}
+                  <Icon
+                    id="close"
+                    width={14}
+                    height={14}
+                    className="text-black"
+                  />
+                </button>
+              </span>
+              <p className="flex flex-row items-center gap-1 text-blue-primary">
+                <Icon
+                  id="sale"
+                  className="text-blue-primary"
+                  width={16}
+                  height={16}
+                />
+                <span className="flex font-bold caption1">
+                  {formatWon(discountCost)} 절약
+                </span>
+              </p>
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="flex w-full flex-row items-center justify-center gap-2 py-12 text-black-400 btn1">
+          <Icon id="cart1" width={24} height={24} />
+          아직 담긴 상품이 없어요!
+        </div>
+      )}
 
       {/* 하단 버튼: 사이즈 md로 줄이기 */}
       <Button
-        size="lg"
-        className="mt-2 w-full"
+        size={'lg'}
+        className="w-full"
         variant="primary"
         disabled={isButtonDisabled()}
         onClick={() => {

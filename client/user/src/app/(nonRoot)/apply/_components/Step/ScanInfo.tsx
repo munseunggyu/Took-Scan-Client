@@ -46,6 +46,7 @@ const ScanInfo = () => {
           suffix={`${currentBook.name.length}/30`}
           onChange={(e) => handleChange('name', e.target.value.slice(0, 30))}
           placeholder="아낌없이 주는 나무"
+          className="max-w-full"
         />
       </Section>
       <Section>
@@ -68,6 +69,8 @@ const ScanInfo = () => {
               : null
           }
           placeholder="700"
+          helperText="1페이지 / 10원"
+          className="max-w-full"
         />
       </Section>
       <Section>

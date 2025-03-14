@@ -4,44 +4,58 @@ import type { Books } from '@/types/book'
 import { Icon, Tag } from '@tookscan/components'
 import { formatWon } from '@tookscan/utils'
 import clsx from 'clsx'
+const BASE_PRICE = 1000
 
 const BookInCart = (book: Books) => {
   const { books, setBooks, setPageIndex } = useApplyContext()
 
   return (
     <div
-      className={clsx('flex w-full flex-col rounded-xl bg-white p-4 align-top')}
+      className={clsx(
+        'flex w-full flex-col gap-2 rounded-xl bg-white p-4 align-top'
+      )}
     >
-      <div className={clsx('flex flex-row justify-between text-sm')}>
-        <h2 className="font-semibold btn2">{book.name}</h2>
-        <button
-          className="flex py-0.5"
-          onClick={() => {
-            if (books.length === 1) {
-              setPageIndex(0)
-            }
-            setBooks((prevBooks: Books[]) =>
-              prevBooks.filter((prevBook) => prevBook.id !== book.id)
-            )
-          }}
+      <div className="flex flex-col gap-3">
+        <div className={clsx('flex flex-row justify-between text-sm')}>
+          <h2 className="font-semibold btn2">{book.name}</h2>
+          <button
+            className="flex py-0.5"
+            onClick={() => {
+              if (books.length === 1) {
+                setPageIndex(0)
+              }
+              setBooks((prevBooks: Books[]) =>
+                prevBooks.filter((prevBook) => prevBook.id !== book.id)
+              )
+            }}
+          >
+            <Icon id="close" width={16} height={16} className="text-black" />
+          </button>
+        </div>
+
+        <div
+          className={clsx(
+            'flex flex-row flex-wrap justify-start gap-1 caption2'
+          )}
         >
-          <Icon id="close" width={16} height={16} className="text-black" />
-        </button>
+          <Tag type="default" size="sm" variant="secondary">
+            기본 재단비 (+{formatWon(BASE_PRICE)})
+          </Tag>
+          <Tag type="default" size="sm" variant="secondary">
+            {book.pages?.toLocaleString()} 페이지 (+
+            {formatWon(book.pages || 0 * 10)})
+          </Tag>
+          <Tag type="default" size="sm" variant="secondary">
+            {{
+              DISCARD: '버려줘요 (+0원)',
+              RAW: '낱장 (+0원)',
+              SPRING: '스프링 (+4,000원)',
+              '': '알 수 없음',
+            }[book.restoreOption] || '알 수 없음'}
+          </Tag>
+        </div>
       </div>
 
-      <div className={clsx('flex flex-row justify-start gap-1 caption2')}>
-        <Tag type="default" size="sm" variant="secondary">
-          {book.pages?.toLocaleString()} 페이지
-        </Tag>
-        <Tag type="default" size="sm" variant="secondary">
-          {{
-            DISCARD: '버려줘요',
-            RAW: '낱장으로 받을게요',
-            SPRING: '스프링으로 묶어주세요',
-            '': '알 수 없음',
-          }[book.restoreOption] || '알 수 없음'}
-        </Tag>
-      </div>
       <h3 className="text-end font-semibold btn2">
         {formatWon(calculatePrice(book))}
       </h3>
