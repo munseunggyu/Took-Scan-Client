@@ -13,7 +13,7 @@ const Landing = async () => {
       {/* 모바일 스캔하기 버튼 */}
       <Link
         href="/apply"
-        className="group fixed bottom-8 right-8 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-blue-primary text-sm font-bold text-white transition-transform duration-500 ease-in-out lg:hidden"
+        className="group fixed bottom-8 right-8 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-blue-primary text-sm font-bold text-white transition-transform duration-500 ease-in-out lg:hidden"
         style={{ boxShadow: '0 10px 30px rgba(0, 0, 0, 0.7)' }}
       >
         <div className="relative h-full w-full">
