@@ -5,7 +5,7 @@ import Link from 'next/link'
 
 const SuccessPage = () => {
   return (
-    <div className="flex w-full flex-col items-center justify-center bg-blue-secondary py-12 text-center lg:py-36">
+    <div className="flex w-full flex-col items-center justify-center bg-blue-secondary px-4 py-12 text-center lg:py-36">
       {/* 원 3개 */}
       <div className="mb-6 flex items-center justify-center space-x-3">
         <div className="h-4 w-4 rounded-full bg-gray-300" />
