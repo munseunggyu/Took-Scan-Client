@@ -43,6 +43,17 @@ export const Credentials = () => {
       return
     }
 
+    // 아이디는 6-16자의 영문 대소문자, 숫자, 점(.), 밑줄(_), 하이픈(-)만 허용
+    const idRegex = /^[A-Za-z0-9._-]{6,20}$/
+    if (!idRegex.test(userInfo.serialId)) {
+      setIsValidId(false)
+      setIdValidationMessage(
+        '아이디는 6-20자의 영문(대소문자), 숫자, . , _ , - 만 사용할 수 있습니다.'
+      )
+      return
+    }
+
+    // 로컬 검증을 통과하면, debounce 후 서버 중복 체크 실행
     const handler = setTimeout(() => {
       checkSerialIdMutate()
         .then((res) => {
@@ -130,6 +141,7 @@ export const Credentials = () => {
         </div>
         {idValidationMessage && (
           <p
+            id="id-validation-message"
             className={`caption1 ${isValidId ? 'text-blue-500' : 'text-red-500'}`}
           >
             {idValidationMessage}
