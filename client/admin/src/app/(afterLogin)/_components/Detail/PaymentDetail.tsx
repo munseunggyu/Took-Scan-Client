@@ -1,13 +1,13 @@
 'use client'
 
 import { getPaymentOverview } from '@/api'
-import { useEffect, useState, useMemo } from 'react'
-import { formatWon } from '@tookscan/utils'
-import Image from 'next/image'
+import RefundOrderModal from '@/app/_components/RefundOrderModal'
 import yetPay from '@/assets/images/yetPay.svg'
 import { useModal } from '@tookscan/hooks'
-import RefundOrderModal from '@/app/_components/RefundOrderModal'
 import type { OrderStatus } from '@tookscan/types'
+import { formatWon } from '@tookscan/utils'
+import Image from 'next/image'
+import { useEffect, useMemo, useState } from 'react'
 
 // prePaymentStatuses를 컴포넌트 밖에서 선언하거나 useMemo 사용
 const PRE_PAYMENT_STATUSES: OrderStatus[] = [
@@ -232,7 +232,7 @@ export const PaymentDetail = ({ orderId, status }: PaymentDetailProps) => {
         <span>결제 금액</span>
         <span className="text-blue-500">{formatWon(total_price)}</span>
       </div>
-      <div className="mt-6 flex gap-4">
+      <div className="mt-6 flex justify-center gap-4">
         <button
           onClick={handleRefund}
           className="rounded-md bg-red-500 px-4 py-2 text-white"

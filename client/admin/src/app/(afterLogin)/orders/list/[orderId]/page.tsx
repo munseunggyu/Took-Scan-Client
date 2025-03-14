@@ -1,17 +1,17 @@
 'use client'
 
-import { useState } from 'react'
-import { useParams, useSearchParams } from 'next/navigation'
-import { OrderList } from '../../../_components/Detail/OrderList'
 import { Icon, OrderStatusTag } from '@tookscan/components'
 import type { OrderStatus } from '@tookscan/types'
+import { useParams, useSearchParams } from 'next/navigation'
+import { useState } from 'react'
+import { OrderList } from '../../../_components/Detail/OrderList'
 
-import { DeliveryDetail } from '../../../_components/Detail/DeliveryDetail'
-import { ScanTransmit } from '../../../_components/Detail/ScanTransmit'
-import { PaymentDetail } from '../../../_components/Detail/PaymentDetail'
 import WriteMemoModal from '@/app/_components/WriteMemoModal'
-import { useRouter } from 'next/navigation'
 import { useModal } from '@tookscan/hooks'
+import { useRouter } from 'next/navigation'
+import { DeliveryDetail } from '../../../_components/Detail/DeliveryDetail'
+import { PaymentDetail } from '../../../_components/Detail/PaymentDetail'
+import { ScanTransmit } from '../../../_components/Detail/ScanTransmit'
 
 type TabType = '상품내역' | '결제내역' | '배송지정보' | '스캔본 전송'
 

@@ -85,3 +85,29 @@ export const patchTracking = async (
   )
   return response.json()
 }
+
+export const patchDeliveryInfo = async (
+  deliveryId: string,
+  payload: {
+    receiver_name: string
+    phone_number: string
+    address: {
+      address_name: string
+      region_1depth_name: string
+      region_2depth_name: string
+      region_3depth_name: string
+      region_4depth_name?: string
+      address_detail: string
+      longitude: number
+      latitude: number
+    }
+    request?: string
+    tracking_number?: string
+    email: string
+  }
+): Promise<void> => {
+  const response = await httpInstance.put(`admins/deliveries/${deliveryId}`, {
+    json: payload,
+  })
+  return response.json()
+}

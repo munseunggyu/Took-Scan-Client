@@ -1,5 +1,5 @@
+import type { UserDetailRes, UserListRes } from '@/types'
 import { httpInstance } from '@tookscan/config'
-import type { UserListRes, UserDetailRes } from '@/types'
 
 interface MappedUser {
   userId: string
@@ -135,4 +135,8 @@ export const putUserDetail = async (
   })
 }
 
-
+export const sendPDF = async (id: number): Promise<void> => {
+  await httpInstance.post(`admins/orders/${id}/send-pdfs`, {
+    json: {},
+  })
+}
