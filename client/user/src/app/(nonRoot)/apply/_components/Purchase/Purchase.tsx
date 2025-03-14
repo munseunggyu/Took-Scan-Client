@@ -232,7 +232,17 @@ const Purchase = ({
     }
 
     if (pageIndex === 1) {
+      if (isPromotion()) {
+        console.log('isPromotion')
+        return !(
+          shippingInfo.recipient &&
+          shippingInfo.phone &&
+          shippingInfo.email &&
+          isValidEmail(shippingInfo.email)
+        )
+      }
       if (hasNonDropBooks(books)) {
+        console.log('hasNonDropBooks')
         return !(
           shippingInfo.recipient &&
           shippingInfo.phone &&
@@ -242,6 +252,7 @@ const Purchase = ({
           shippingInfo.addressDetail
         )
       }
+      console.log('else')
       return !(
         shippingInfo.recipient &&
         shippingInfo.phone &&
