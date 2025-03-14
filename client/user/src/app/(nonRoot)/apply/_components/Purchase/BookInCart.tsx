@@ -43,7 +43,7 @@ const BookInCart = (book: Books) => {
           </Tag>
           <Tag type="default" size="sm" variant="secondary">
             {book.pages?.toLocaleString()} 페이지 (+
-            {formatWon(book.pages || 0 * 10)})
+            {formatWon(book.pages ? book.pages * 10 : 0)})
           </Tag>
           <Tag type="default" size="sm" variant="secondary">
             {{
