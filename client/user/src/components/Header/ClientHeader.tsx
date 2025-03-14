@@ -42,6 +42,18 @@ export const ClientHeader = () => {
     return () => window.removeEventListener('resize', handleResize)
   }, [menuOpen])
 
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
+    }
+    // 컴포넌트 언마운트 시 복구
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [menuOpen])
+
   return (
     <div className="z-50">
       {/* 헤더 높이만큼 공간 확보 */}

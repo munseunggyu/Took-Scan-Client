@@ -55,12 +55,12 @@ export const LoginForm = () => {
   })
 
   return (
-    <div className="flex w-full flex-col gap-4">
+    <div className="flex w-full flex-col items-center gap-4">
       {/* 로그인 헤더 */}
       <FormHeader title="로그인" />
 
       {/* 입력 영역 */}
-      <div className="flex flex-col gap-4">
+      <div className="flex w-full flex-col gap-4">
         <div className="flex w-full">
           {/* 아이디 저장 */}
           <div className="flex-1 space-x-1">
@@ -87,6 +87,7 @@ export const LoginForm = () => {
             onChange={(e) =>
               setCredentials((prev) => ({ ...prev, id: e.target.value }))
             }
+            className="max-w-full"
           />
           <InputField
             type="password"
@@ -95,6 +96,7 @@ export const LoginForm = () => {
             onChange={(e) =>
               setCredentials((prev) => ({ ...prev, password: e.target.value }))
             }
+            className="max-w-full"
           />
           {error?.error && (
             <p className="absolute text-xs text-red-500">
@@ -111,7 +113,7 @@ export const LoginForm = () => {
 
       {/* 로그인 버튼 */}
       <Button
-        className="w-full max-w-[25rem]"
+        className="w-full"
         variant="primary"
         size="md"
         disabled={!credentials.id || !credentials.password} // TODO: 입력값 유효성 검사를 위해 React Hook Form, Zod, Formik, Yup 등을 사용하여 리팩토링
