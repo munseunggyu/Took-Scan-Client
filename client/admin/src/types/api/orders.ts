@@ -1,4 +1,4 @@
-import type { Common, OrderStatus, PageInfo } from '@tookscan/types'
+import type { Common, OrderStatus, PageInfo, ScanStatus } from '@tookscan/types'
 import type { Direction, SearchType } from '../common'
 
 export type OrderBriefsRes = Common<{
@@ -153,7 +153,7 @@ export type OrderDetailRes = Common<{
     recovery_option: string
     price: number
     additional_price: number
-    scan_status: 'UNABLED' | 'ENABLED' | 'IN_PROGRESS' | 'COMPLETED' | 'FAILED'
+    scan_status: ScanStatus
   }[]
   payment_info: {
     documents_price: number

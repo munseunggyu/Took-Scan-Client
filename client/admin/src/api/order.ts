@@ -134,7 +134,7 @@ export const getOrderOverviews = async ({
 }
 
 export const getOrderDetailOverviews = async (
-  orderId: number
+  orderId: string
 ): Promise<OrderDetailRes> => {
   const response = await httpInstance.get(
     `admins/orders/${orderId}/documents/overviews`
@@ -152,10 +152,16 @@ export const deleteDocuments = async (
 }
 
 export const getOrderDeliverOverviews = async (
-  orderId: number
+  orderId: string
 ): Promise<OrderDeliveryRes> => {
   const response = await httpInstance.get(
     `admins/orders/${orderId}/delivery/overview`
   )
   return response.json()
+}
+
+export const postOrderDeliverOverviews = async (
+  documentId: string
+): Promise<void> => {
+  await httpInstance.post(`admins/documents/${documentId}/delivery/overview`)
 }

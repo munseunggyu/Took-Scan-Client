@@ -1,3 +1,4 @@
+import type { ScanStatus } from '@tookscan/types'
 import { ParticularColumns } from '../../Columns/ParticularColumns'
 import { DataTable } from '../DataTable'
 
@@ -8,7 +9,7 @@ interface Particular {
   recoveryOption: string
   price: number
   additionalPrice: number
-  scan: string
+  scan: ScanStatus
   scanButton: string
   isChecked: boolean
 }
@@ -18,6 +19,9 @@ interface ParticularTableProps {
   onSelectDocument: (documentId: number, isSelected: boolean) => void
 }
 
-export const ParticularTable = ({ data, onSelectDocument }: ParticularTableProps) => (
+export const ParticularTable = ({
+  data,
+  onSelectDocument,
+}: ParticularTableProps) => (
   <DataTable data={data} columns={ParticularColumns(onSelectDocument)} />
 )

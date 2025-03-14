@@ -6,7 +6,7 @@ import type { OrderDeliveryRes } from '@/types/api'
 
 export const DeliveryDetail = () => {
   const params = useParams()
-  const orderId = Number(params.orderId)
+  const orderId = String(params.orderId)
 
   const [deliveryData, setDeliveryData] = useState<OrderDeliveryRes | null>(
     null

@@ -3,6 +3,7 @@ import { useParams } from 'next/navigation'
 import { ParticularTable } from '@/components/Table/OrderManagementTable/ParticularTable'
 import { useEffect, useState } from 'react'
 import { getOrderDetailOverviews, deleteDocuments } from '@/api/order'
+import type { ScanStatus } from '@tookscan/types'
 
 interface Particular {
   id: number
@@ -11,13 +12,14 @@ interface Particular {
   recoveryOption: string
   price: number
   additionalPrice: number
-  scan: string
+  scan: ScanStatus
   scanButton: string
   isChecked: boolean
 }
 export const OrderList = () => {
   const params = useParams()
-  const orderId = Number(params.orderId)
+  const orderId = String(params.orderId)
+
   useEffect(() => {
     fetchOrderDetail()
   }, [])
@@ -38,7 +40,7 @@ export const OrderList = () => {
   const fetchOrderDetail = async () => {
     try {
       setLoading(true)
-      const orderDetail = await getOrderDetailOverviews(Number(orderId))
+      const orderDetail = await getOrderDetailOverviews(orderId)
       const docs: Particular[] = orderDetail.data.real_documents.map(
         (doc: {
           id: number
@@ -47,7 +49,7 @@ export const OrderList = () => {
           recovery_option: string
           price: number
           additional_price: number
-          scan_status: string
+          scan_status: ScanStatus
         }) => ({
           id: doc.id,
           bookId: doc.name,
@@ -56,7 +58,7 @@ export const OrderList = () => {
           price: doc.price,
           additionalPrice: doc.additional_price,
           scan: doc.scan_status,
-          scanButton: '스캔',
+          scanButton: '',
           isChecked: false,
         })
       )
@@ -98,13 +100,11 @@ export const OrderList = () => {
 
   return (
     <div>
-      {/* 선택/삭제 기능을 제공하는 SelectBar */}
       <SelectBar
         selectedCount={selectedDocuments.length}
         onDelete={handleDeleteDocuments}
       />
 
-      {/* 테이블 영역 */}
       <div className="mt-4">
         {loading ? (
           <p>로딩 중...</p>

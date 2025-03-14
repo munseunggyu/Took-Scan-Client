@@ -4,9 +4,16 @@ export type OrderStatus =
   | 'PAYMENT_WAITING'
   | 'PAYMENT_COMPLETED'
   | 'SCAN_WAITING'
-  | 'SCAN_IN_PROGRESS' 
+  | 'SCAN_IN_PROGRESS'
   | 'RECOVERY_IN_PROGRESS'
   | 'POST_WAITING'
   | 'ALL_COMPLETED'
   | 'CANCEL'
   | 'AS'
+
+export type ScanStatus =
+  | 'UNABLE'
+  | 'ENABLE'
+  | 'IN_PROGRESS'
+  | 'COMPLETED'
+  | 'FAILED'
