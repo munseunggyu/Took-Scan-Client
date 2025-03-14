@@ -6,6 +6,7 @@ import type { ColumnDef } from '@tanstack/react-table'
 import { Icon, OrderStatusTag } from '@tookscan/components'
 import { CheckButton } from '@tookscan/components/ui/CheckButton'
 import type { OrderStatus } from '@tookscan/types'
+import { formatWon } from '@tookscan/utils'
 import Link from 'next/link'
 import React, { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -175,7 +176,7 @@ export const RestoreColumns = ({
                       >
                         {idx + 1}. {document.name} / {document.page_count} Page{' '}
                         / {document.recovery_option} /{' '}
-                        {document.price.toLocaleString()}원
+                        {formatWon(document.price)}원
                       </div>
                     ))}
                   </div>

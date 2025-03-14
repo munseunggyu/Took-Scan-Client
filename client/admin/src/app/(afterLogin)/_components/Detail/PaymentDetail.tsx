@@ -1,15 +1,24 @@
 'use client'
 
 import { getPaymentOverview } from '@/api'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useMemo } from 'react'
 import { formatWon } from '@tookscan/utils'
 import Image from 'next/image'
 import yetPay from '@/assets/images/yetPay.svg'
 import { useModal } from '@tookscan/hooks'
 import RefundOrderModal from '@/app/_components/RefundOrderModal'
+import type { OrderStatus } from '@tookscan/types'
+
+// prePaymentStatuses를 컴포넌트 밖에서 선언하거나 useMemo 사용
+const PRE_PAYMENT_STATUSES: OrderStatus[] = [
+  'APPLY_COMPLETED',
+  'COMPANY_ARRIVED',
+  'PAYMENT_WAITING',
+]
 
 interface PaymentDetailProps {
   orderId: string
+  status: OrderStatus // OrderStatus 타입 사용
 }
 
 interface PaymentData {
@@ -36,12 +45,21 @@ interface PaymentData {
   total_price: number
 }
 
-export const PaymentDetail = ({ orderId }: PaymentDetailProps) => {
+export const PaymentDetail = ({ orderId, status }: PaymentDetailProps) => {
   const [paymentData, setPaymentData] = useState<PaymentData | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const { openModal, closeModal } = useModal()
 
+  // useMemo를 사용해서 prePaymentStatuses의 참조를 안정적으로 만듦 (또는 위에서 컴포넌트 외부 선언)
+  const prePaymentStatuses = useMemo(() => PRE_PAYMENT_STATUSES, [])
+
   useEffect(() => {
+    // 결제 전 상태라면 API 호출 없이 바로 로딩 완료 처리
+    if (prePaymentStatuses.includes(status)) {
+      setIsLoading(false)
+      return
+    }
+    // 결제 진행된 상태라면 결제 정보 API 호출
     const fetchData = async () => {
       setIsLoading(true)
       try {
@@ -77,19 +95,49 @@ export const PaymentDetail = ({ orderId }: PaymentDetailProps) => {
       }
     }
     fetchData()
-  }, [orderId])
+  }, [orderId, status, prePaymentStatuses])
+
+  // 결제 전 상태이면 결제 미완료 UI를 바로 반환
+  if (prePaymentStatuses.includes(status)) {
+    return (
+      <div className="flex flex-col rounded-lg bg-white p-6">
+        <h2 className="mb-4 text-start text-lg font-semibold">결제내역</h2>
+        <div className="flex w-full flex-col items-center justify-center">
+          <Image
+            src={yetPay}
+            alt="결제 미완료"
+            width={100}
+            height={100}
+            draggable={false}
+          />
+          <p className="mt-4 text-lg font-bold text-black">
+            아직 결제가 완료되지 않은 고객이에요!
+          </p>
+          <p className="text-gray-600">
+            고객 결제가 완료된 뒤에 이용 가능합니다.
+          </p>
+        </div>
+      </div>
+    )
+  }
 
   if (isLoading) {
     return <div>로딩 중...</div>
   }
 
-  // 결제 정보가 없을 경우
+  // API 호출 후 결제 정보가 없을 경우에도 동일 UI 표시 (선택에 따라 메시지 수정 가능)
   if (!paymentData) {
     return (
-      <div className="flex flex-col rounded-lg bg-white p-6 shadow-md">
+      <div className="flex flex-col rounded-lg bg-white p-6">
         <h2 className="mb-4 text-start text-lg font-semibold">결제내역</h2>
         <div className="flex w-full flex-col items-center justify-center">
-          <Image src={yetPay} alt="결제 미완료" width={100} height={100} />
+          <Image
+            src={yetPay}
+            alt="결제 미완료"
+            width={100}
+            height={100}
+            draggable={false}
+          />
           <p className="mt-4 text-lg font-bold text-black">
             아직 결제가 완료되지 않은 고객이에요!
           </p>
@@ -147,7 +195,6 @@ export const PaymentDetail = ({ orderId }: PaymentDetailProps) => {
         }}
       />
     )
-
     alert('환불 처리를 진행합니다.')
   }
 
@@ -156,7 +203,7 @@ export const PaymentDetail = ({ orderId }: PaymentDetailProps) => {
   }
 
   return (
-    <div className="rounded-lg bg-white p-6 shadow-md">
+    <div className="rounded-lg bg-white p-6">
       <h2 className="mb-4 text-lg font-semibold">결제내역</h2>
       <div className="mb-4 border-b pb-4">
         <div className="mb-2 flex items-center justify-between">
@@ -183,7 +230,7 @@ export const PaymentDetail = ({ orderId }: PaymentDetailProps) => {
       </div>
       <div className="flex justify-between font-semibold">
         <span>결제 금액</span>
-        <span className="text-blue-500">{formatWon(total_price)}원</span>
+        <span className="text-blue-500">{formatWon(total_price)}</span>
       </div>
       <div className="mt-6 flex gap-4">
         <button

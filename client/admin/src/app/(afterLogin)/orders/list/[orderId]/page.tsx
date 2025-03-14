@@ -10,11 +10,14 @@ import { DeliveryDetail } from '../../../_components/Detail/DeliveryDetail'
 import { ScanTransmit } from '../../../_components/Detail/ScanTransmit'
 import { PaymentDetail } from '../../../_components/Detail/PaymentDetail'
 import WriteMemoModal from '@/app/_components/WriteMemoModal'
+import { useRouter } from 'next/navigation'
 import { useModal } from '@tookscan/hooks'
 
 type TabType = '상품내역' | '결제내역' | '배송지정보' | '스캔본 전송'
 
 const OrderDetailPage = () => {
+  const router = useRouter()
+
   const params = useParams()
   const searchParams = useSearchParams()
 
@@ -40,7 +43,10 @@ const OrderDetailPage = () => {
   return (
     <div className="mx-auto w-full">
       <div className="mb-4 flex items-center gap-2">
-        <button className="flex items-center gap-1 text-gray-600 hover:text-gray-800">
+        <button
+          className="flex items-center gap-1 text-gray-600 hover:text-gray-800"
+          onClick={() => router.push('/orders/list')}
+        >
           <svg
             className="h-5 w-5"
             fill="none"
@@ -60,13 +66,13 @@ const OrderDetailPage = () => {
 
       <div className="flex w-full flex-col rounded-md bg-white p-6">
         <div className="gap-2">
-          <button className="flex flex-row gap-2">
-            <button
-              className="flex flex-row gap-2"
-              onClick={handleWriteMemoModal}
-            >
+          <button
+            className="flex flex-row gap-2"
+            onClick={handleWriteMemoModal}
+          >
+            <div className="flex flex-row gap-2">
               <Icon id="chat" className="h-5 w-5" /> 메모
-            </button>
+            </div>
           </button>
 
           <div className="mb-4 flex flex-row items-center gap-4">
@@ -99,7 +105,9 @@ const OrderDetailPage = () => {
         <div className="rounded-md bg-blue-secondary p-4">
           {activeTab === '상품내역' && <OrderList />}
 
-          {activeTab === '결제내역' && <PaymentDetail orderId={orderId} />}
+          {activeTab === '결제내역' && (
+            <PaymentDetail orderId={orderId} status={status as OrderStatus} />
+          )}
 
           {activeTab === '배송지정보' && <DeliveryDetail />}
 

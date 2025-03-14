@@ -12,6 +12,7 @@ import Link from 'next/link'
 import React, { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import DropDown from '../DropDown'
+import { formatWon } from '@tookscan/utils'
 
 interface Props {
   setSelectedOrder: React.Dispatch<React.SetStateAction<string[]>>
@@ -173,7 +174,7 @@ export const OrderColumns = ({
                       >
                         {idx + 1}. {document.name} / {document.page_count} Page{' '}
                         / {document.recovery_option} /{' '}
-                        {document.price.toLocaleString()}원
+                        {formatWon(document.price)}
                       </div>
                     ))}
                   </div>
@@ -199,7 +200,7 @@ export const OrderColumns = ({
       enableSorting: false,
       cell: ({ row }) => {
         const amount = row.getValue('payment_amount') as number
-        return <span>{amount ? amount.toLocaleString() + '원' : '-'}</span>
+        return <span>{amount ? formatWon(amount) : '-'}</span>
       },
     },
     {

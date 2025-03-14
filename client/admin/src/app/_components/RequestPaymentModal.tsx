@@ -2,6 +2,7 @@
 
 import { patchPaymentRequest } from '@/api/payment'
 import { Button, Confirm } from '@tookscan/components'
+import { formatWon } from '@tookscan/utils'
 import { useCallback } from 'react'
 
 interface RequestPaymentModalProps {
@@ -39,13 +40,13 @@ const RequestPaymentModal = ({
         <div className="flex flex-col gap-1 text-left text-base">
           <div>
             상품 금액{' '}
-            <span className="font-bold">{bookPrice.toLocaleString()}원</span>
+            <span className="font-bold">{formatWon(bookPrice)}</span>
           </div>
           <div></div>
           <div>
             배송비{' '}
             <span className="font-bold">
-              {deliveryPrice.toLocaleString()}원
+              {formatWon(deliveryPrice)}
             </span>
           </div>
         </div>
@@ -56,7 +57,7 @@ const RequestPaymentModal = ({
           <div>
             결제 확정 금액{' '}
             <span className="text-blue-primary">
-              {paymentPrice.toLocaleString()}원
+              {formatWon(paymentPrice)}
             </span>
           </div>
         </div>
