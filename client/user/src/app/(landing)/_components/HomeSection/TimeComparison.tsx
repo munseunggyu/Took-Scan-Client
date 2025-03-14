@@ -34,13 +34,7 @@ export const TimeComparison = () => {
               </div>
             </div>
             <div className="relative mt-[60%] flex h-40 items-end justify-center">
-              <Image
-                src={Select}
-                alt="툭스캔"
-                width={2100}
-                height={2100}
-                className="h-[700px] w-[700px]"
-              />
+              <Image src={Select} alt="툭스캔" className="" />
             </div>
           </div>
         </div>
