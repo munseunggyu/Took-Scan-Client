@@ -7,7 +7,6 @@ import { Icon } from '@tookscan/components'
 import { useAuth, useToast } from '@tookscan/hooks'
 import clsx from 'clsx'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
 export const ClientHeader = () => {
@@ -18,7 +17,7 @@ export const ClientHeader = () => {
 
   const { username, isLogin, refetchAuth } = useAuth()
   const { showToast } = useToast()
-  const router = useRouter()
+  // const router = useRouter()
 
   const { mutate: logoutMutate } = useMutation({
     mutationKey: ['logout'],
@@ -26,7 +25,8 @@ export const ClientHeader = () => {
     onSuccess: () => {
       refetchAuth()
       showToast('로그아웃 되었습니다.', 'success', 'check')
-      router.push('/')
+      // router.push('/')
+      window.location.href = '/'
     },
   })
 
