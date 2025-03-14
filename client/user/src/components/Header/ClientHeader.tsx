@@ -246,10 +246,9 @@ export const ClientHeader = () => {
                     >
                       가격안내
                     </Link>
-                    <div className="w-4/5 border-t border-gray-400"></div>
                   </div>
                 ) : (
-                  <div className="flex flex-col items-center gap-6 text-black">
+                  <div className="flex w-full flex-col items-center justify-center gap-6 text-black">
                     <Link
                       href="/profile"
                       className="w-full py-4 text-center hover:underline"
