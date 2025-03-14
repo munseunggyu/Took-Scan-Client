@@ -5,6 +5,8 @@ import { useEffect, useState } from 'react'
 import { formatWon } from '@tookscan/utils'
 import Image from 'next/image'
 import yetPay from '@/assets/images/yetPay.svg'
+import { useModal } from '@tookscan/hooks'
+import RefundOrderModal from '@/app/_components/RefundOrderModal'
 
 interface PaymentDetailProps {
   orderId: string
@@ -37,15 +39,15 @@ interface PaymentData {
 export const PaymentDetail = ({ orderId }: PaymentDetailProps) => {
   const [paymentData, setPaymentData] = useState<PaymentData | null>(null)
   const [isLoading, setIsLoading] = useState(true)
+  const { openModal, closeModal } = useModal()
 
   useEffect(() => {
     const fetchData = async () => {
       setIsLoading(true)
       try {
         const result = await getPaymentOverview(orderId)
-        console.log('결제 정보 API 응답:', result) // API 연동 확인용 로그
+        console.log('결제 정보 API 응답:', result)
 
-        // 실제 API 응답 구조에 맞춰서 data 유무 확인
         if (result?.data) {
           const {
             documents_price,
@@ -56,7 +58,6 @@ export const PaymentDetail = ({ orderId }: PaymentDetailProps) => {
             total_price,
           } = result.data
 
-          // 결제 정보가 존재하면 paymentData 설정
           setPaymentData({
             documents_price,
             delivery_price,
@@ -66,7 +67,6 @@ export const PaymentDetail = ({ orderId }: PaymentDetailProps) => {
             total_price,
           })
         } else {
-          // 결제 정보가 없거나 null이라면 null로 설정
           setPaymentData(null)
         }
       } catch (error) {
@@ -101,7 +101,6 @@ export const PaymentDetail = ({ orderId }: PaymentDetailProps) => {
     )
   }
 
-  // 결제 정보가 있을 경우
   const {
     documents_price,
     delivery_price,
@@ -111,7 +110,6 @@ export const PaymentDetail = ({ orderId }: PaymentDetailProps) => {
     total_price,
   } = paymentData
 
-  // 결제수단 변환 맵
   const paymentMethodMap: Record<string, string> = {
     CARD: '카드',
     VERTUAL_ACCOUNT: '현장결제',
@@ -121,7 +119,6 @@ export const PaymentDetail = ({ orderId }: PaymentDetailProps) => {
     GIFT_VOUCHER: '상품권',
   }
 
-  // 간편결제 타입 변환 맵
   const easyPayMethodMap: Record<string, string> = {
     TOSSPAY: '토스페이',
     NAVERPAY: '네이버페이',
@@ -140,12 +137,20 @@ export const PaymentDetail = ({ orderId }: PaymentDetailProps) => {
       ? ` (${easyPayMethodMap[payment_easy_pay] || '기타'})`
       : ''
 
-  // 환불 처리
   const handleRefund = () => {
+    openModal(
+      <RefundOrderModal
+        onClose={closeModal}
+        orderId={orderId}
+        onSuccess={function (): void {
+          throw new Error('Function not implemented.')
+        }}
+      />
+    )
+
     alert('환불 처리를 진행합니다.')
   }
 
-  // 주문 취소
   const handleCancelOrder = () => {
     alert('주문을 취소합니다.')
   }

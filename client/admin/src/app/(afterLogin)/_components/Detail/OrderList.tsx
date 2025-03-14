@@ -4,6 +4,11 @@ import { ParticularTable } from '@/components/Table/OrderManagementTable/Particu
 import { useEffect, useState } from 'react'
 import { getOrderDetailOverviews, deleteDocuments } from '@/api/order'
 import type { ScanStatus } from '@tookscan/types'
+import { formatWon } from '@tookscan/utils'
+import { Button } from '@tookscan/components'
+import { useModal } from '@tookscan/hooks'
+import RequestPaymentModal from '../../../../app/_components/RequestPaymentModal'
+import { useOrderStore } from '../../../../stores/OrderStore'
 
 interface Particular {
   id: number
@@ -19,6 +24,7 @@ interface Particular {
 export const OrderList = () => {
   const params = useParams()
   const orderId = String(params.orderId)
+  const { openModal, closeModal } = useModal()
 
   useEffect(() => {
     fetchOrderDetail()
@@ -32,6 +38,7 @@ export const OrderList = () => {
     deliveryPrice: 0,
     totalPrice: 0,
   })
+  const { setOrderCount } = useOrderStore()
 
   useEffect(() => {
     fetchOrderDetail()
@@ -41,6 +48,7 @@ export const OrderList = () => {
     try {
       setLoading(true)
       const orderDetail = await getOrderDetailOverviews(orderId)
+
       const docs: Particular[] = orderDetail.data.real_documents.map(
         (doc: {
           id: number
@@ -63,6 +71,7 @@ export const OrderList = () => {
         })
       )
       setDocuments(docs)
+      setOrderCount(docs.length)
 
       const payment = orderDetail.data.payment_info
 
@@ -98,6 +107,19 @@ export const OrderList = () => {
     }
   }
 
+  const handleRequestPaymentModal = () => {
+    openModal(
+      <RequestPaymentModal
+        onClose={closeModal}
+        orderId={orderId}
+        onSuccess={() => {}}
+        bookPrice={paymentData.documentPrice}
+        deliveryPrice={paymentData.deliveryPrice}
+        paymentPrice={paymentData.totalPrice}
+      />
+    )
+  }
+
   return (
     <div>
       <SelectBar
@@ -122,21 +144,37 @@ export const OrderList = () => {
           <div className="flex gap-2">
             <span className="text-gray-600">상품금액</span>
             <span className="font-semibold">
-              {paymentData.documentPrice.toLocaleString()}원
+              {formatWon(paymentData.documentPrice)}
             </span>
           </div>
           <div className="flex gap-2">
             <span className="text-gray-600">배송비</span>
             <span className="font-semibold">
-              {paymentData.deliveryPrice.toLocaleString()}원
+              {formatWon(paymentData.deliveryPrice)}
             </span>
           </div>
           <div className="mt-2 flex gap-2 pt-2">
             <span className="text-lg font-bold">총합계</span>
             <span className="text-lg font-bold text-blue-600">
-              {paymentData.totalPrice.toLocaleString()}원
+              {formatWon(paymentData.totalPrice)}
             </span>
           </div>
+        </div>
+      </div>
+
+      {/* 수정하기 & 결제요청 버튼 */}
+      <div className="flex w-full justify-end">
+        <div className="flex flex-row gap-2">
+          <Button variant="tertiary" size="sm">
+            수정하기
+          </Button>
+          <Button
+            variant="primary"
+            size="sm"
+            onClick={() => handleRequestPaymentModal()}
+          >
+            결제요청
+          </Button>
         </div>
       </div>
     </div>

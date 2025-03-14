@@ -3,15 +3,17 @@ import { useState, useEffect } from 'react'
 import { useParams } from 'next/navigation'
 import { getOrderDeliverOverviews } from '@/api/order'
 import type { OrderDeliveryRes } from '@/types/api'
+import { useOrderStore } from '@/stores/OrderStore'  // 스토어 임포트
 
 export const DeliveryDetail = () => {
   const params = useParams()
   const orderId = String(params.orderId)
 
-  const [deliveryData, setDeliveryData] = useState<OrderDeliveryRes | null>(
-    null
-  )
+  const [deliveryData, setDeliveryData] = useState<OrderDeliveryRes | null>(null)
   const [loading, setLoading] = useState(true)
+  
+ 
+  const { setEmail } = useOrderStore()
 
   useEffect(() => {
     const fetchData = async () => {
@@ -19,6 +21,10 @@ export const DeliveryDetail = () => {
         if (orderId) {
           const res = await getOrderDeliverOverviews(orderId)
           setDeliveryData(res)
+     
+          if (res.data.delivery_info.email) {
+            setEmail(res.data.delivery_info.email)
+          }
         }
       } catch (error) {
         console.error('Error fetching delivery data:', error)
@@ -27,17 +33,16 @@ export const DeliveryDetail = () => {
       }
     }
     fetchData()
-  }, [orderId])
+  }, [orderId, setEmail])
 
   if (loading) return <p>로딩 중...</p>
   if (!deliveryData) return <p>배송 정보를 불러오지 못했습니다.</p>
 
-  // OrderDeliveryRes의 data 내부 객체 분해
   const { user_info, delivery_info } = deliveryData.data
 
   return (
     <div className="flex flex-col gap-4">
-      {/* 구매자 정보 */}
+    
       <div className="rounded-lg bg-white p-6">
         <div className="mb-4 flex items-center justify-between">
           <h3 className="text-lg font-semibold">구매자 정보</h3>
@@ -68,7 +73,7 @@ export const DeliveryDetail = () => {
         </div>
       </div>
 
-      {/* 배송지 정보 */}
+     
       <div className="rounded-lg bg-white p-6">
         <div className="mb-4 flex items-center justify-between">
           <h3 className="text-lg font-semibold">배송지 정보</h3>

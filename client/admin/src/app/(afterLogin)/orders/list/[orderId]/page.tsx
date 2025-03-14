@@ -9,6 +9,8 @@ import type { OrderStatus } from '@tookscan/types'
 import { DeliveryDetail } from '../../../_components/Detail/DeliveryDetail'
 import { ScanTransmit } from '../../../_components/Detail/ScanTransmit'
 import { PaymentDetail } from '../../../_components/Detail/PaymentDetail'
+import WriteMemoModal from '@/app/_components/WriteMemoModal'
+import { useModal } from '@tookscan/hooks'
 
 type TabType = '상품내역' | '결제내역' | '배송지정보' | '스캔본 전송'
 
@@ -22,7 +24,19 @@ const OrderDetailPage = () => {
   const status = searchParams.get('status') || ''
 
   const [activeTab, setActiveTab] = useState<TabType>('상품내역')
+  const { openModal, closeModal } = useModal()
 
+  const handleWriteMemoModal = () => {
+    openModal(
+      <WriteMemoModal
+        onClose={closeModal}
+        orderId={orderId}
+        onSuccess={function (): void {
+          throw new Error('Function not implemented.')
+        }}
+      />
+    )
+  }
   return (
     <div className="mx-auto w-full">
       <div className="mb-4 flex items-center gap-2">
@@ -46,8 +60,13 @@ const OrderDetailPage = () => {
 
       <div className="flex w-full flex-col rounded-md bg-white p-6">
         <div className="gap-2">
-          <button className="flex flex-row gap-2"  >
-            <Icon id="chat" className="h-5 w-5" /> 메모
+          <button className="flex flex-row gap-2">
+            <button
+              className="flex flex-row gap-2"
+              onClick={handleWriteMemoModal}
+            >
+              <Icon id="chat" className="h-5 w-5" /> 메모
+            </button>
           </button>
 
           <div className="mb-4 flex flex-row items-center gap-4">

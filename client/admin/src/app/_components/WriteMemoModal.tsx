@@ -21,10 +21,10 @@ const WriteMemoModal = ({
   onClose,
   onSuccess,
 }: WroteMemoModalProps) => {
-  const [memoText, setMemoText] = useState('')
+  const [content, setContent] = useState('')
   const handleMemoCheck = async () => {
     try {
-      await postOrderMemo(orderId, memoText)
+      await postOrderMemo(orderId, content)
       onSuccess()
       onClose()
     } catch (error) {}
@@ -36,8 +36,8 @@ const WriteMemoModal = ({
         <div className="h-64 w-64 overflow-auto rounded-md bg-blue-secondary p-2">
           <textarea
             className="h-full w-full resize-none whitespace-pre-wrap break-words bg-transparent text-sm text-gray-800 outline-none"
-            value={memoText}
-            onChange={(e) => setMemoText(e.target.value)}
+            value={content}
+            onChange={(e) => setContent(e.target.value)}
             placeholder="메모를 작성해주세요."
           />
         </div>

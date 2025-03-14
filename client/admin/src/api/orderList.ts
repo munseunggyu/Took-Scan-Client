@@ -9,10 +9,9 @@ export const postOrderMemo = async (
   orderId: string,
   content: string
 ): Promise<void> => {
-  const response = await httpInstance.post(`admins/orders/${orderId}/memo`, {
+  await httpInstance.post(`admins/orders/${orderId}/memo`, {
     json: {
       content,
     },
   })
-  return response.json()
 }

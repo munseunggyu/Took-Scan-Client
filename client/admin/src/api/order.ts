@@ -171,3 +171,10 @@ export const getPaymentOverview = async (id: string): Promise<PaymentRes> => {
   )
   return response.json()
 }
+
+export const getScanStatus = async (documentId: string): Promise<PaymentRes> => {
+  const response = await httpInstance.get(
+    `admins/documents/${documentId}/scan-status`
+  )
+  return response.json()
+}
