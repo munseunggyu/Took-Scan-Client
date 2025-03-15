@@ -150,7 +150,7 @@ export const putUserDetail = async (
   })
 }
 
-export const sendPDF = async (id: number): Promise<void> => {
+export const sendPDF = async (id: string): Promise<void> => {
   await httpInstance.post(`admins/orders/${id}/send-pdfs`, {
     json: {},
   })

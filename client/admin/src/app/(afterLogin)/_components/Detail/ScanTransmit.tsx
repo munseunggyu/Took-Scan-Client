@@ -14,8 +14,8 @@ export const ScanTransmit = () => {
     try {
       const res = await getOrderDeliverOverviews(orderId)
       if (res.data && res.data.delivery_info && res.data.delivery_info.id) {
-        const deliveryId = res.data.delivery_info.id
-        await sendPDF(deliveryId)
+        // const deliveryId = res.data.delivery_info.id
+        await sendPDF(orderId)
         alert('파일 전송 성공')
       } else {
         alert('배송 정보의 id를 찾을 수 없습니다.')
