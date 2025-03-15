@@ -5,7 +5,6 @@ import type { ColumnDef } from '@tanstack/react-table'
 import { Icon } from '@tookscan/components'
 import { CheckButton } from '@tookscan/components/ui/CheckButton'
 import { useModal } from '@tookscan/hooks'
-import React from 'react'
 
 interface Option {
   userId: string
@@ -45,13 +44,13 @@ export const MemberColumns = (
       />
     ),
   },
-  {
-    accessorKey: 'userId',
-    header: '유저 아이디',
-    enableHiding: true,
-    enableSorting: false,
-    cell: ({ row }) => <div>{row.getValue('userId')}</div>,
-  },
+  // {
+  //   accessorKey: 'userId',
+  //   header: '유저 아이디',
+  //   enableHiding: true,
+  //   enableSorting: false,
+  //   cell: ({ row }) => <div>{row.getValue('userId')}</div>,
+  // },
   {
     accessorKey: 'serialId',
     header: '아이디',
