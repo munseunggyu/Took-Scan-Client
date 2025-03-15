@@ -1,4 +1,4 @@
-## 기술 스택
+### 기술 스택
 
 - **Monorepo 관리**: [Turborepo](https://turbo.build/repo)
 - **프론트엔드**: [Next.js 15](https://nextjs.org/), [React 19](https://react.dev/)
