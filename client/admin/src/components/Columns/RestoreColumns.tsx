@@ -10,6 +10,7 @@ import { formatWon } from '@tookscan/utils'
 import Link from 'next/link'
 import React, { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { usePhoneFormatter } from './usePhoneFormatter'
 
 interface Props {
   setSelectedOrder: React.Dispatch<React.SetStateAction<string[]>>
@@ -22,6 +23,7 @@ export const RestoreColumns = ({
   setSelectedOrder,
   selectedOrder,
 }: Props): ColumnDef<RestoreTableOption>[] => {
+  const { formatPhoneNumber } = usePhoneFormatter()
   return [
     {
       accessorKey: 'isChecked',
@@ -100,6 +102,7 @@ export const RestoreColumns = ({
       accessorKey: 'name',
       header: '이름',
       enableSorting: false,
+      size: 80,
       cell: ({ row }) => <div>{row.getValue('name')}</div>,
     },
 
@@ -107,7 +110,10 @@ export const RestoreColumns = ({
       accessorKey: 'phone_number',
       header: '전화번호',
       enableSorting: false,
-      cell: ({ row }) => <div>{row.getValue('phone_number')}</div>,
+      cell: ({ row }) => {
+        const rawPhone = row.getValue('phone_number')
+        return <div>{formatPhoneNumber(String(rawPhone))}</div>
+      },
     },
     {
       accessorKey: 'documents',

@@ -1,16 +1,16 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import Section from '../../../../user/src/app/(nonRoot)/apply/_components/Step/Section'
 import {
   Button,
   Confirm,
   SearchAddress,
   TitleLabel,
 } from '@tookscan/components'
+import { useEffect, useState } from 'react'
+import Section from '../../../../user/src/app/(nonRoot)/apply/_components/Step/Section'
 
-import { getUserDetail, putUserDetail } from '@/api/user'
 import type { DetailUser } from '@/api/user'
+import { getUserDetail, putUserDetail } from '@/api/user'
 import { useModal } from '@tookscan/hooks'
 
 const formatPartialPhone = (raw: string) => {
@@ -108,8 +108,8 @@ const UserDetailModal = ({
       })
 
       onSuccess()
-      window.alert('수정이 완료되었습니다.')
       onClose()
+      window.alert('수정이 완료되었습니다.')
     } catch (error) {
       console.error('Error updating user:', error)
     }
@@ -142,116 +142,121 @@ const UserDetailModal = ({
   }
 
   return (
-    <Confirm title="사용자 수정">
-      <div className="relative mx-auto flex max-h-[70vh] w-full flex-col gap-4 overflow-y-scroll p-2">
-        <Section>
-          <TitleLabel size="lg" title="아이디" type={'disabled'} />
-          <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
-            <span className="text-gray-800">{userData.serialId}</span>
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4">
+      <div className="relative w-full max-w-[40rem] rounded-md bg-white shadow-lg">
+        <div className="flex items-center justify-center border-b px-4 py-6">
+          <h2 className="text-lg font-semibold">사용자 수정</h2>
+        </div>
+        <div className="max-h-[70vh] overflow-y-auto px-4 py-4">
+          <div className="flex flex-col gap-4">
+            <Section>
+              <TitleLabel size="lg" title="아이디" type="disabled" />
+              <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
+                <input
+                  disabled
+                  type="text"
+                  className="w-full border-none bg-transparent text-gray-400 focus:outline-none"
+                  value={userData.serialId}
+                />
+              </div>
+            </Section>
+            <Section>
+              <TitleLabel size="lg" type="required" title="이름" />
+              <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
+                <input
+                  type="text"
+                  className="w-full border-none bg-transparent focus:outline-none"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="홍길동"
+                />
+              </div>
+            </Section>
+            <Section>
+              <TitleLabel size="lg" type="required" title="전화번호" />
+              <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
+                <input
+                  type="text"
+                  className="w-full border-none bg-transparent focus:outline-none"
+                  value={phone}
+                  onChange={handleChangePhone}
+                  placeholder="010-1234-5678"
+                />
+              </div>
+            </Section>
+            <Section>
+              <TitleLabel size="lg" type="required" title="이메일" />
+              <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
+                <input
+                  type="text"
+                  className="w-full border-none bg-transparent focus:outline-none"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="example@domain.com"
+                />
+              </div>
+            </Section>
+            <Section>
+              <TitleLabel size="lg" title="메모" type="disabled" />
+              <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
+                <input
+                  type="text"
+                  className="w-full border-none bg-transparent focus:outline-none"
+                  value={memo}
+                  onChange={(e) => setMemo(e.target.value)}
+                  placeholder="특이사항 등을 입력해주세요."
+                />
+              </div>
+            </Section>
+            <Section>
+              <TitleLabel size="lg" type="required" title="주소" />
+              <div className="flex w-full items-center justify-between gap-2 rounded-md bg-blue-secondary p-4">
+                <input
+                  type="text"
+                  className="flex-1 border-none bg-transparent focus:outline-none"
+                  value={addressName}
+                  placeholder="주소입력"
+                  readOnly
+                />
+                <Button
+                  size="md"
+                  className="whitespace-nowrap px-4 py-2"
+                  onClick={() =>
+                    openModal(
+                      <SearchAddress
+                        closeModal={closeModal}
+                        onChange={(e) => {
+                          const addressInput =
+                            document.querySelector<HTMLInputElement>(
+                              'input[name="address"]'
+                            )
+                          if (addressInput) {
+                            addressInput.value = e.target.value
+                          }
+                        }}
+                      />
+                    )
+                  }
+                >
+                  주소 검색
+                </Button>
+              </div>
+            </Section>
+            <Section>
+              <TitleLabel size="lg" title="상세주소" type="disabled" />
+              <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
+                <input
+                  type="text"
+                  className="w-full border-none bg-transparent focus:outline-none"
+                  value={addressDetail}
+                  onChange={(e) => setAddressDetail(e.target.value)}
+                  placeholder="상세주소를 입력해주세요."
+                />
+              </div>
+            </Section>
           </div>
-        </Section>
-
-        <Section>
-          <TitleLabel size="lg" type="required" title="이름" />
-          <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
-            <input
-              type="text"
-              className="w-full border-none bg-transparent focus:outline-none"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="홍길동"
-            />
-          </div>
-        </Section>
-
-        <Section>
-          <TitleLabel size="lg" type="required" title="전화번호" />
-          <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
-            <input
-              type="text"
-              className="w-full border-none bg-transparent focus:outline-none"
-              value={phone}
-              onChange={handleChangePhone}
-              placeholder="010-1234-5678"
-            />
-          </div>
-        </Section>
-
-        <Section>
-          <TitleLabel size="lg" type="required" title="이메일" />
-          <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
-            <input
-              type="text"
-              className="w-full border-none bg-transparent focus:outline-none"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="example@domain.com"
-            />
-          </div>
-        </Section>
-
-        <Section>
-          <TitleLabel size="lg" title="메모" type={'disabled'} />
-          <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
-            <input
-              type="text"
-              className="w-full border-none bg-transparent focus:outline-none"
-              value={memo}
-              onChange={(e) => setMemo(e.target.value)}
-              placeholder="특이사항 등을 입력해주세요."
-            />
-          </div>
-        </Section>
-
-        <Section>
-          <TitleLabel size="lg" type="required" title="주소" />
-          <div className="flex w-full items-center justify-between gap-2 rounded-md bg-blue-secondary p-4">
-            <input
-              type="text"
-              className="flex-1 border-none bg-transparent focus:outline-none"
-              value={addressName}
-              placeholder="주소입력"
-              readOnly
-            />
-            <Button
-              size="md"
-              className="whitespace-nowrap px-4 py-2"
-              onClick={() =>
-                openModal(
-                  <SearchAddress
-                    closeModal={closeModal}
-                    onChange={(e) => {
-                      const addressInput =
-                        document.querySelector<HTMLInputElement>(
-                          'input[name="address"]'
-                        )
-                      if (addressInput) {
-                        addressInput.value = e.target.value
-                      }
-                    }}
-                  />
-                )
-              }
-            >
-              주소 검색
-            </Button>
-          </div>
-        </Section>
-
-        <Section>
-          <TitleLabel size="lg" title="상세주소" type={'disabled'} />
-          <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
-            <input
-              type="text"
-              className="w-full border-none bg-transparent focus:outline-none"
-              value={addressDetail}
-              onChange={(e) => setAddressDetail(e.target.value)}
-              placeholder="상세주소를 입력해주세요."
-            />
-          </div>
-        </Section>
-
-        <div className="flex w-full gap-3">
+        </div>
+        <div className="flex w-full gap-3 border-t p-4">
           <Button
             className="flex-1"
             variant="secondary"
@@ -270,7 +275,7 @@ const UserDetailModal = ({
           </Button>
         </div>
       </div>
-    </Confirm>
+    </div>
   )
 }
 

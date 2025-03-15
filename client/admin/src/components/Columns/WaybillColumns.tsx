@@ -7,6 +7,7 @@ import { useModal } from '@tookscan/hooks'
 import type { OrderStatus } from '@tookscan/types'
 import React from 'react'
 import { OrderStatusTag } from '../../../../../packages/components/ui/Tag/OrderPaymentsTag'
+import { usePhoneFormatter } from './usePhoneFormatter'
 
 const TrackingEditModal = ({
   initialValue,
@@ -82,11 +83,15 @@ export const WaybillColumns: ColumnDef<Option>[] = [
     accessorKey: 'totalCharge',
     header: '주문금액',
     enableSorting: false,
-    cell: ({ row }) => <div>{row.getValue('totalCharge')}</div>,
+    cell: ({ row }) => {
+      const value = row.getValue('totalCharge')
+      return <div>{Number(value).toLocaleString()}</div>
+    },
   },
   {
     accessorKey: 'name',
     header: '이름',
+    size: 80,
     enableSorting: false,
     cell: ({ row }) => <div>{row.getValue('name')}</div>,
   },
@@ -94,7 +99,11 @@ export const WaybillColumns: ColumnDef<Option>[] = [
     accessorKey: 'phone',
     header: '전화번호',
     enableSorting: false,
-    cell: ({ row }) => <div>{row.getValue('phone')}</div>,
+    cell: ({ row }) => {
+      const { formatPhoneNumber } = usePhoneFormatter() // 훅 사용
+      const rawPhone = row.getValue('phone')
+      return <div>{formatPhoneNumber(String(rawPhone))}</div>
+    },
   },
   {
     accessorKey: 'address',

@@ -71,7 +71,10 @@ export const ParticularColumns = (
   {
     accessorKey: 'price',
     header: '가격',
-    cell: ({ row }) => <div>{row.getValue('price')}</div>,
+    cell: ({ row }) => {
+      const value = row.getValue('price')
+      return <div>{Number(value).toLocaleString()}</div>
+    },
   },
   {
     accessorKey: 'additionalPrice',

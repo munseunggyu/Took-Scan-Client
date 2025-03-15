@@ -8,11 +8,11 @@ import type { ColumnDef } from '@tanstack/react-table'
 import { Icon, OrderStatusTag } from '@tookscan/components'
 import { CheckButton } from '@tookscan/components/ui/CheckButton'
 import type { OrderStatus } from '@tookscan/types'
+import { formatWon } from '@tookscan/utils'
 import Link from 'next/link'
 import React, { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import DropDown from '../DropDown'
-import { formatWon } from '@tookscan/utils'
 
 interface Props {
   setSelectedOrder: React.Dispatch<React.SetStateAction<string[]>>
@@ -105,12 +105,14 @@ export const OrderColumns = ({
       accessorKey: 'name',
       header: '이름',
       enableSorting: false,
+      size: 80,
       cell: ({ row }) => <div>{row.getValue('name')}</div>,
     },
     {
       accessorKey: 'documents',
       header: '상품수량',
       enableSorting: false,
+      size: 90,
       cell: ({ row }) => {
         const documents = row.getValue('documents') as {
           total_count: number
