@@ -4,6 +4,7 @@ import DeleteOrderModal from '@/app/_components/DeleteOrderModal'
 import DeliverCheckModal from '@/app/_components/DeliverCheckModal'
 import { Pagination, SearchBar, SelectBar } from '@/components'
 import { CompanyDeliverTable } from '@/components/Table/OrderManagementTable/CompanyDeliverTable'
+import { formatDate } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
 import { useEffect, useState } from 'react'
 import type { OrderStatus } from '../../../../../../../packages/types/order'
@@ -27,23 +28,39 @@ const ArrivalPage = () => {
   const [loading, setLoading] = useState(true)
   const [selectedOrders, setSelectedOrders] = useState<string[]>([])
   const { openModal, closeModal } = useModal()
-
+  const [totalPage, setTotalPage] = useState(0)
+  const startDate = formatDate(
+    new Date(new Date().setMonth(new Date().getMonth() - 1))
+  )
+  const endDate = formatDate(new Date())
+  const initialSearchParams = {
+    page: 1,
+    size: 10,
+    searchQuery: '',
+    startDate,
+    endDate,
+    searchType: 'order-name',
+  }
+  const [searchParams, setSearchParams] = useState(initialSearchParams)
   useEffect(() => {
     fetchOrderList()
-  }, [])
+  }, [searchParams])
 
   const fetchOrderList = async () => {
     try {
       setLoading(true)
-      const orders = await getOrderSummaries()
+      const data = await getOrderSummaries(searchParams)
+      if (!data) return
+
       setOrders(
-        orders.map((order) => ({
+        data.orders.map((order) => ({
           ...order,
           isChecked: false,
           buttonText: '도착확인',
           status: order.status as OrderStatus,
         }))
       )
+      setTotalPage(data.page_info.total_page)
     } catch (error) {
       console.error('Error fetching orders:', error)
     } finally {
@@ -102,15 +119,16 @@ const ArrivalPage = () => {
   return (
     <div className="flex flex-col gap-4">
       <SearchBar
-        searchParams={{
-          searchType: '',
-          startDate: '',
-          endDate: '',
-          searchQuery: '',
+        onSearch={(value) => {
+          setSearchParams((prev) => {
+            return {
+              ...prev,
+              ...value,
+            }
+          })
         }}
-        onSearch={function (): void {
-          throw new Error('Function not implemented.')
-        }}
+        searchParams={searchParams}
+        // searchOptions={searchOptions}
       />
       <div>
         <div className="flex w-full flex-col gap-4 rounded-md bg-white p-6">
@@ -134,11 +152,14 @@ const ArrivalPage = () => {
       </div>
       <div className="flex w-full items-center justify-center">
         <Pagination
-          totalPages={0}
+          totalPages={totalPage}
           onPageChange={(page: number): void => {
-            console.log(`Page changed to: ${page}`)
+            setSearchParams((prev) => ({
+              ...prev,
+              page,
+            }))
           }}
-          currentPage={0}
+          currentPage={searchParams.page}
         />
       </div>
     </div>

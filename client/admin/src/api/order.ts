@@ -1,16 +1,16 @@
 import type {
   OrderBriefsRes,
+  OrderDeliveryRes,
+  OrderDetailRes,
   OrderOverViewRes,
   OrderSearchType,
   OrderStatusRes,
   OrderSummariesRes,
-  StaticSummaryRes,
-  OrderDetailRes,
-  OrderDeliveryRes,
   PaymentRes,
+  StaticSummaryRes,
 } from '@/types/api'
 import { httpInstance } from '@tookscan/config'
-import type { OrderStatus } from '@tookscan/types'
+import type { OrderStatus, PageInfo } from '@tookscan/types'
 
 interface MappedOrderSummaries {
   orderId: string
@@ -41,21 +41,33 @@ export const staticSummary = async (
   return response.json()
 }
 
-export const getOrderSummaries = async (
-  searchType?: string,
-  search?: string,
-  startDate?: string,
-  endDate?: string,
-  page: number = 1,
-  size: number = 10,
-  sort?: string,
+export const getOrderSummaries = async ({
+  searchType,
+  searchQuery,
+  startDate,
+  endDate,
+  page,
+  size,
+  sort,
+  direction,
+}: {
+  searchType?: string
+  searchQuery?: string
+  startDate?: string
+  endDate?: string
+  page: number
+  size: number
+  sort?: string
   direction?: string
-): Promise<MappedOrderSummaries[]> => {
+}): Promise<{
+  orders: MappedOrderSummaries[]
+  page_info: PageInfo
+} | null> => {
   try {
     const response = await httpInstance.get(`admins/orders/summaries`, {
       searchParams: {
         ...(searchType && { 'search-type': searchType }),
-        ...(search && { search: search }),
+        ...(searchQuery && { search: searchQuery }),
         ...(startDate && { 'start-date': startDate }),
         ...(endDate && { 'end-date': endDate }),
         page: page,
@@ -79,12 +91,15 @@ export const getOrderSummaries = async (
           quantity: order.documents.total_count,
         })
       )
-      return mappedOrders
+      return {
+        orders: mappedOrders,
+        page_info: result.data.page_info,
+      }
     }
-    return []
+    return null
   } catch (error) {
     console.error('Error fetching user details:', error)
-    return []
+    return null
   }
 }
 export const postOrderStatus = async (
@@ -172,7 +187,9 @@ export const getPaymentOverview = async (id: string): Promise<PaymentRes> => {
   return response.json()
 }
 
-export const getScanStatus = async (documentId: string): Promise<PaymentRes> => {
+export const getScanStatus = async (
+  documentId: string
+): Promise<PaymentRes> => {
   const response = await httpInstance.get(
     `admins/documents/${documentId}/scan-status`
   )
