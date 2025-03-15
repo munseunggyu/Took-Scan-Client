@@ -1,4 +1,4 @@
-import type { Common } from '@tookscan/types'
+import type { Common, PageInfo } from '@tookscan/types'
 
 export type UserSummariesResponse = Common<{
   name: string
@@ -53,14 +53,5 @@ export type UserListRes = Common<{
       }[]
     }
   }[]
-  page_info: {
-    current_page: number
-    page_size: number
-    total_pages: number
-    total_items: number
-  }
+  page_info: PageInfo
 }>
-
-
-
-

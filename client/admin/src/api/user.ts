@@ -1,5 +1,6 @@
 import type { UserDetailRes, UserListRes } from '@/types'
 import { httpInstance } from '@tookscan/config'
+import type { PageInfo } from '@tookscan/types'
 
 interface MappedUser {
   userId: string
@@ -72,23 +73,34 @@ export const getUserDetail = async (id: string): Promise<DetailUser | null> => {
   }
 }
 
-export const getUserOverview = async (
-  searchType?: string,
-  search?: string,
-  groupId?: number,
-  startDate?: string,
-  endDate?: string,
-  page: number = 1,
-  size: number = 10
-): Promise<MappedUser[]> => {
+export const getUserOverview = async ({
+  searchType,
+  searchQuery,
+  groupId,
+  // startDate, // 현재 API 에러 수정되면 다시 활성화
+  // endDate,
+  page,
+  size,
+}: {
+  searchType?: string
+  searchQuery?: string
+  groupId?: number
+  startDate?: string
+  endDate?: string
+  page: number
+  size: number
+}): Promise<{
+  users: MappedUser[]
+  page_info: PageInfo
+} | null> => {
   try {
     const response = await httpInstance.get(`admins/users/overviews`, {
       searchParams: {
         'search-type': searchType || '',
-        search: search || '',
+        search: searchQuery || '',
         'group-id': groupId || '',
-        ...(startDate && { 'start-date': startDate }),
-        ...(endDate && { 'end-date': endDate }),
+        // ...(startDate && { 'start-date': startDate }),
+        // ...(endDate && { 'end-date': endDate }),
         page: page,
         size: size,
       },
@@ -109,12 +121,15 @@ export const getUserOverview = async (
         orderCount: user.total_order_count,
         memo: user.memo ?? '',
       }))
-      return mappedUsers
+      return {
+        users: mappedUsers,
+        page_info: result.data.page_info,
+      }
     }
-    return []
+    return null
   } catch (error) {
     console.error('Error fetching user details:', error)
-    return []
+    return null
   }
 }
 

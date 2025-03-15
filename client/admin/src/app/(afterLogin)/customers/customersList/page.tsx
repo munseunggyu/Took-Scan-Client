@@ -6,7 +6,7 @@ import EditGroupModal from '@/app/_components/EditGroupModal'
 import SelectedGroupModal from '@/app/_components/SelectGroupModal'
 import { Pagination, SearchBar, SelectBar } from '@/components'
 import { MemberTable } from '@/components/Table/OrderManagementTable/MemberTable'
-import { Icon } from '@tookscan/components'
+import { formatDate, Icon } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
 import { useEffect, useState } from 'react'
 import type { Group } from '../../../../api/group'
@@ -34,18 +34,45 @@ const ConsumerListPage = () => {
   const [selectedMembers, setSelectedMembers] = useState<string[]>([])
 
   const { openModal, closeModal } = useModal()
+  const startDate = formatDate(
+    new Date(new Date().setMonth(new Date().getMonth() - 1))
+  )
+  const searchOptions = [
+    // { label: '전체', value: 'undefined' },
+    { label: '아이디', value: 'serial-id' },
+    { label: '이름', value: 'name' },
+    { label: '전화번호', value: 'name' },
+    { label: '이메일', value: 'name' },
+    { label: '메모', value: 'name' },
+  ]
+  const endDate = formatDate(new Date())
+  const initialSearchParams = {
+    page: 1,
+    size: 10,
+    searchQuery: '',
+    startDate,
+    endDate,
+    searchType: 'name',
+  }
+  const [searchParmas, setSearchParams] = useState(initialSearchParams)
+  const [totalPages, setTotalPages] = useState(1)
 
   // 초기 데이터 로딩
   useEffect(() => {
     fetchUserList()
     fetchGroups()
-  }, [])
+  }, [searchParmas])
 
   const fetchUserList = async () => {
     try {
       setLoading(true)
-      const users = await getUserOverview()
-      setMembers(users.map((user) => ({ ...user, isChecked: false })))
+      const data = await getUserOverview(searchParmas)
+      if (!data) return
+      const users = data?.users
+      if (users) {
+        setMembers(users.map((user) => ({ ...user, isChecked: false })))
+      }
+      setTotalPages(data.page_info.total_page)
     } catch (error) {
       console.error('Error fetching users:', error)
     } finally {
@@ -114,17 +141,20 @@ const ConsumerListPage = () => {
   return (
     <div className="flex flex-col gap-4">
       <SearchBar
-        onSearch={handleOpenSelectedGroupModal}
-        searchParams={{
-          searchType: '',
-          startDate: '',
-          endDate: '',
-          searchQuery: '',
+        onSearch={(value) => {
+          setSearchParams((prev) => {
+            return {
+              ...prev,
+              ...value,
+            }
+          })
         }}
+        searchParams={searchParmas}
+        searchOptions={searchOptions}
       />
       <div className="flex flex-row gap-4">
         {/* 왼쪽 그룹 목록 */}
-        <div className="w-full min-w-[10.25rem] max-w-[15rem] rounded-md bg-white p-4">
+        <div className="w-full min-w-[19%] max-w-[15rem] rounded-md bg-white p-4">
           <h2 className="mb-2 text-lg font-semibold">그룹</h2>
           <ul>
             {groups.map((group) => (
@@ -160,7 +190,7 @@ const ConsumerListPage = () => {
           </button>
         </div>
         {/* 오른쪽 회원 목록 테이블 */}
-        <div className="flex w-full flex-col gap-4 rounded-md bg-white p-6">
+        <div className="flex w-[80%] flex-col gap-4 rounded-md bg-white p-6">
           <h1 className="text-[1.5rem] font-semibold">전체</h1>
           <SelectBar
             selectedCount={selectedMembers.length}
@@ -177,10 +207,13 @@ const ConsumerListPage = () => {
       </div>
       <div className="flex w-full items-center justify-center">
         <Pagination
-          totalPages={0}
-          currentPage={0}
+          totalPages={totalPages}
+          currentPage={searchParmas.page}
           onPageChange={(page: number): void => {
-            console.log(`Page changed to: ${page}`)
+            setSearchParams((prev) => ({
+              ...prev,
+              size: page,
+            }))
           }}
         />
       </div>
