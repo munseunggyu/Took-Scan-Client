@@ -10,7 +10,7 @@ import type {
   StaticSummaryRes,
 } from '@/types/api'
 import { httpInstance } from '@tookscan/config'
-import type { OrderStatus, PageInfo } from '@tookscan/types'
+import type { Common, OrderStatus, PageInfo, ScanStatus } from '@tookscan/types'
 
 interface MappedOrderSummaries {
   orderId: string
@@ -176,8 +176,18 @@ export const getOrderDeliverOverviews = async (
   return response.json()
 }
 
-export const postOrderScan = async (documentId: string): Promise<void> => {
-  await httpInstance.post(`admins/documents/${documentId}/scan`)
+export const postOrderScan = async (
+  documentId: string
+): Promise<
+  Common<{
+    data: null
+  }>
+> => {
+  const response = await httpInstance.post(
+    `admins/documents/${documentId}/scan`
+  )
+
+  return response.json()
 }
 
 export const getPaymentOverview = async (id: string): Promise<PaymentRes> => {
@@ -189,9 +199,19 @@ export const getPaymentOverview = async (id: string): Promise<PaymentRes> => {
 
 export const getScanStatus = async (
   documentId: string
-): Promise<PaymentRes> => {
+): Promise<
+  Common<{
+    status: ScanStatus
+  }>
+> => {
   const response = await httpInstance.get(
     `admins/documents/${documentId}/scan-status`
   )
+  return response.json()
+}
+
+export const getPdf = async (documentId: string) => {
+  const response = await httpInstance.get(`admins/documents/${documentId}/pdfs`)
+
   return response.json()
 }

@@ -1,12 +1,12 @@
 'use client'
 
+import { getPdf, getScanStatus, postOrderScan } from '@/api'
 import type { ColumnDef } from '@tanstack/react-table'
-import { CheckButton } from '@tookscan/components/ui/CheckButton'
-import React from 'react'
-import type { ScanStatus } from '@tookscan/types'
 import { ScanStatusTag } from '@tookscan/components'
+import { CheckButton } from '@tookscan/components/ui/CheckButton'
+import type { ScanStatus } from '@tookscan/types'
+import { useEffect, useState } from 'react'
 import { ScanButton } from '../ScanButton'
-import { postOrderScan } from '@/api'
 
 interface Option {
   id: number
@@ -92,24 +92,56 @@ export const ParticularColumns = (
     cell: ({ row }) => {
       // 현재 스캔 상태
       const scanStatus = row.original.scan
+      const [status, setStatus] = useState(scanStatus)
 
+      // await getScanStatus(String(row.original.id))
       const handleStartScan = async () => {
-        console.log('스캔 시작 로직 호출, docId =', row.original.id)
         try {
-          await postOrderScan(String(row.original.id))
-          // 요청 성공 후 로직(알림, 상태 업데이트 등)을 여기서 처리
-          console.log('스캔 시작 요청 성공!')
+          const response = await postOrderScan(String(row.original.id))
+          if (response.success) setStatus('IN_PROGRESS')
         } catch (error) {
           console.error('스캔 시작 요청 에러:', error)
         }
       }
+      const fallingScan = () => {
+        const intervalId = setInterval(async () => {
+          try {
+            const status = await getScanStatus(String(row.original.id))
+            if (!status.data.status) {
+              clearInterval(intervalId)
+              return
+            }
+            setStatus(status.data.status)
+            if (
+              status.data.status === 'COMPLETED' ||
+              status.data.status === 'FAILED'
+            ) {
+              setStatus(status.data.status)
+              clearInterval(intervalId)
+            }
+          } catch (error) {
+            clearInterval(intervalId)
+            console.error('스캔 상태 조회 에러:', error)
+          }
+        }, 3000)
+      }
+      // await getScanStatus(String(row.original.id))
 
-      const handleCheckFile = () => {
-        console.log('파일검수 로직 호출')
+      const handleCheckFile = async () => {
+        const response = await getPdf(String(row.original.id))
+
+        console.log(response)
+
         // 예: navigateToFileCheckPage(row.original.id)
       }
 
-      switch (scanStatus) {
+      useEffect(() => {
+        if (status === 'IN_PROGRESS') {
+          fallingScan()
+        }
+      }, [status])
+
+      switch (status) {
         case 'UNABLE':
           return <ScanButton type="workWait" disabled />
 

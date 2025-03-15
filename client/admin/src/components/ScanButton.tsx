@@ -1,5 +1,4 @@
 'use client'
-import React from 'react'
 
 export type ScanButtonType =
   | 'workWait'
@@ -45,11 +44,11 @@ export const ScanButton = ({ type, onClick, disabled }: ScanButtonProps) => {
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`rounded px-4 py-2 ${classes} ${
+      className={`flex items-center gap-2 rounded px-4 py-2 ${classes} ${
         disabled ? 'cursor-not-allowed opacity-50' : ''
       }`}
     >
-      {label}
+      {type === 'scanning' && <div className="loader"></div>} {label}
     </button>
   )
 }
