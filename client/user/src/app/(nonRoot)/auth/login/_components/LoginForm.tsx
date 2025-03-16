@@ -9,12 +9,10 @@ import { useAuth, useLastPath } from '@tookscan/hooks'
 import type { ErrorRes, LoginRes } from '@tookscan/types'
 import { deleteCookie, devConsole, getCookie, setCookie } from '@tookscan/utils'
 import Link from 'next/link'
-// import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import SocialLogin from './SocialLogin'
 
 export const LoginForm = () => {
-  // const router = useRouter()
   const { lastPath } = useLastPath()
   const [authPreference, setAuthPreference] = useState({
     saveId: false,
@@ -82,7 +80,7 @@ export const LoginForm = () => {
             className="max-w-full"
           />
           {error?.error && (
-            <p className="absolute text-xs text-red-500">
+            <p className="text-xs text-red-500">
               {error?.error?.message || '로그인에 실패했습니다.'}
             </p>
           )}

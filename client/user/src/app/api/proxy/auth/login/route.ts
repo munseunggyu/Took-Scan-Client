@@ -1,5 +1,5 @@
 import { kyInstance } from '@tookscan/config'
-import type { LoginRes } from '@tookscan/types'
+import type { ErrorRes, LoginRes } from '@tookscan/types'
 import { cookieOptions } from '@tookscan/utils'
 import { NextResponse } from 'next/server'
 
@@ -43,7 +43,12 @@ export async function POST(request: Request) {
     if (!accessToken || !refreshToken) {
       // 토큰이 없으면 400 에러 반환
       return NextResponse.json(
-        { error: '토큰이 포함되지 않은 응답입니다.' },
+        {
+          error: {
+            message: '토큰이 포함되지 않은 응답입니다.',
+            code: '40044',
+          },
+        },
         { status: 400 }
       )
     }
@@ -56,12 +61,8 @@ export async function POST(request: Request) {
     response.cookies.set('refresh_token', refreshToken, cookieOptions())
 
     return response
-  } catch (error) {
-    // ❌ 예외 발생 시 500 에러 응답
-    console.error('❌ Error in /api/proxy/auth/login:', error)
-    return NextResponse.json(
-      { error: 'Internal Server Error' },
-      { status: 500 }
-    )
+  } catch (error: unknown) {
+    const err = error as ErrorRes // ErrorRes로 단언
+    return NextResponse.json(err, { status: 401 })
   }
 }
