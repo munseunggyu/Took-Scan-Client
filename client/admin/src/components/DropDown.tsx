@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { createPortal } from 'react-dom'
 
 interface DropDownProps {
   children: React.ReactNode
@@ -17,30 +18,48 @@ const DropDown = ({
   className,
 }: DropDownProps) => {
   const [isOpen, setIsOpen] = useState(false)
+  const [position, setPosition] = useState({ x: 0, y: 0 })
+
+  const handleToggle = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    setPosition({
+      x: rect.left + window.scrollX,
+      y: rect.bottom + window.scrollY,
+    })
+    setIsOpen((prev) => !prev)
+  }
+
+  const handleSelect = (value?: string | number) => {
+    onChange(value === 'undefined' ? undefined : value)
+    setIsOpen(false)
+  }
 
   return (
-    <div className="relatie">
-      <button onClick={() => setIsOpen((prev) => !prev)}>{children}</button>
-      {isOpen && (
-        <div
-          className={`absolute left-0 top-full z-50 mt-2 w-[8rem] rounded-md bg-white shadow-md ${className}`}
-        >
-          {options.map((option) => (
-            <button
-              key={option.value}
-              className="block w-full px-4 py-2 hover:bg-gray-100"
-              onClick={() => {
-                onChange(
-                  option.value === 'undefined' ? undefined : option.value
-                )
-                setIsOpen(false)
-              }}
-            >
-              {option.label}
-            </button>
-          ))}
-        </div>
-      )}
+    <div className="relative inline-block">
+      <button onClick={handleToggle}>{children}</button>
+      {isOpen &&
+        createPortal(
+          <div
+            className={`flex w-[8rem] flex-col rounded-md bg-white shadow-md ${className}`}
+            style={{
+              position: 'absolute',
+              top: `${position.y}px`,
+              left: `${position.x}px`,
+              zIndex: 50,
+            }}
+          >
+            {options.map((option) => (
+              <button
+                key={option.value}
+                className="block w-full px-4 py-2 text-left hover:bg-gray-100"
+                onClick={() => handleSelect(option.value)}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>,
+          document.body
+        )}
     </div>
   )
 }
