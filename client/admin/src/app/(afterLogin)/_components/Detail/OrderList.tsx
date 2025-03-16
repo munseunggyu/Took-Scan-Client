@@ -1,12 +1,12 @@
+import { deleteDocuments, getOrderDetailOverviews } from '@/api/order'
 import { SelectBar } from '@/components'
-import { useParams } from 'next/navigation'
 import { ParticularTable } from '@/components/Table/OrderManagementTable/ParticularTable'
-import { useEffect, useState } from 'react'
-import { getOrderDetailOverviews, deleteDocuments } from '@/api/order'
-import type { ScanStatus } from '@tookscan/types'
-import { formatWon } from '@tookscan/utils'
 import { Button } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
+import type { ScanStatus } from '@tookscan/types'
+import { formatWon } from '@tookscan/utils'
+import { useParams } from 'next/navigation'
+import { useEffect, useState } from 'react'
 import RequestPaymentModal from '../../../../app/_components/RequestPaymentModal'
 import { useOrderStore } from '../../../../stores/OrderStore'
 
@@ -38,7 +38,9 @@ export const OrderList = () => {
     deliveryPrice: 0,
     totalPrice: 0,
   })
-  const { setOrderCount, setScanStatuses } = useOrderStore()
+  const { setOrderCount } = useOrderStore()
+  const [paymentRequested, setPaymentRequested] = useState(false)
+  const [orderStatus, setOrderStatus] = useState('')
 
   useEffect(() => {
     fetchOrderDetail()
@@ -49,6 +51,7 @@ export const OrderList = () => {
       setLoading(true)
       const orderDetail = await getOrderDetailOverviews(orderId)
 
+      setOrderStatus(orderDetail.data.order_status)
       const docs: Particular[] = orderDetail.data.real_documents.map(
         (doc: {
           id: number
@@ -72,7 +75,6 @@ export const OrderList = () => {
       )
       setDocuments(docs)
       setOrderCount(docs.length)
-      setScanStatuses(docs.map((doc) => doc.scan))
 
       const payment = orderDetail.data.payment_info
 
@@ -109,6 +111,7 @@ export const OrderList = () => {
   }
 
   const handleRequestPaymentModal = () => {
+    setPaymentRequested(true)
     openModal(
       <RequestPaymentModal
         onClose={closeModal}
@@ -172,7 +175,8 @@ export const OrderList = () => {
           <Button
             variant="primary"
             size="sm"
-            onClick={() => handleRequestPaymentModal()}
+            onClick={handleRequestPaymentModal}
+            disabled={orderStatus !== 'APPLY_COMPLETED' || paymentRequested}
           >
             결제요청
           </Button>
