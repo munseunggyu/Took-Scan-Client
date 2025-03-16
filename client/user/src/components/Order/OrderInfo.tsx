@@ -5,7 +5,7 @@ import { PaymentLabel } from '@/app/(nonRoot)/profile/order/_components/PaymentL
 import { StepNav } from '@/components/Order/StepNav'
 import { steps } from '@/utils/order'
 import { useQuery } from '@tanstack/react-query'
-import { Button, Icon, Tag } from '@tookscan/components'
+import { Button, Tag } from '@tookscan/components'
 import { useCopy, useModal, useToast } from '@tookscan/hooks'
 import { formatWon } from '@tookscan/utils'
 import domtoimage from 'dom-to-image'
@@ -55,7 +55,7 @@ export const OrderInfo = ({
     { label: '주문자 명', value: orderData.receiver_name },
     { label: '이메일', value: orderData.user_info.email },
     { label: '배송지', value: orderData.address },
-    { label: '송장번호', value: orderData.tracking_number },
+
     ...(orderData.receiver_name !== '' && orderData.delivery_price > 0
       ? [{ label: '배송 정보', value: orderData.address }]
       : []),
@@ -92,14 +92,52 @@ export const OrderInfo = ({
               할인금액
             </div>
             <div className="flex flex-row">
-              <Icon id="couponDetail" width={16} height={16} />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+              >
+                <path
+                  opacity="0.3"
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M8.00002 2.65216L10.351 1.51432L11.4206 3.89717L13.953 4.53674L13.2407 7.04964L14.7695 9.16736L12.6086 10.6345L12.4185 13.2395L9.8201 12.9743L8.00002 14.8477L6.17994 12.9743L3.58154 13.2395L3.39142 10.6345L1.23051 9.16736L2.75931 7.04964L2.04701 4.53674L4.57939 3.89717L5.64899 1.51432L8.00002 2.65216Z"
+                  fill="#5592FC"
+                />
+                <path
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M6.60729 10.2656L10.4261 6.1997L9.52756 5.30111L5.7087 9.36703L6.60729 10.2656Z"
+                  fill="#5592FC"
+                />
+                <path
+                  opacity="0.3"
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M8.76374 9.88169C8.76374 9.24844 9.27629 8.73603 9.9094 8.73603C10.5413 8.73603 11.0551 9.24844 11.0551 9.88169C11.0551 10.5149 10.5413 11.0273 9.9094 11.0273C9.27629 11.0273 8.76374 10.5149 8.76374 9.88169Z"
+                  fill="#5592FC"
+                />
+                <path
+                  opacity="0.3"
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M6.09055 4.91962C6.72249 4.91962 7.23621 5.43203 7.23621 6.06528C7.23621 6.69969 6.72249 7.21094 6.09055 7.21094C5.45744 7.21094 4.94489 6.69969 4.94489 6.06528C4.94489 5.43203 5.45744 4.91962 6.09055 4.91962Z"
+                  fill="#5592FC"
+                />
+              </svg>
               <div className="text-blue-primary caption2">
                 {orderData.coupon_name}
               </div>
             </div>
           </div>
         ),
-        value: formatWon(orderData.discount_price || 0),
+        value: (
+          <span className="text-blue-primary">
+            - {formatWon(orderData.discount_price || 0)}
+          </span>
+        ),
       },
       {
         label: (
@@ -186,12 +224,25 @@ export const OrderInfo = ({
             {orderData.order_number}
           </span>
           <button onClick={() => copy(orderData.order_number)}>
-            <Icon
-              id="duplicate"
-              className="text-blue-primary"
-              width={28}
-              height={28}
-            />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+            >
+              <path
+                opacity="0.3"
+                d="M10.665 3.99935H6.0013C4.89673 3.99935 4.0013 4.89478 4.0013 5.99935V10.6631C3.13587 10.6204 2.66797 10.1131 2.66797 9.21147V4.12056C2.66797 3.17769 3.17964 2.66602 4.12251 2.66602H9.21342C10.1151 2.66602 10.6224 3.13392 10.665 3.99935Z"
+                fill="#5592FC"
+              />
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M6.78658 5.33398H11.8775C12.8204 5.33398 13.332 5.84566 13.332 6.78853V11.8794C13.332 12.8223 12.8204 13.334 11.8775 13.334H6.78658C5.84371 13.334 5.33203 12.8223 5.33203 11.8794V6.78853C5.33203 5.84566 5.84371 5.33398 6.78658 5.33398Z"
+                fill="#5592FC"
+              />
+            </svg>
           </button>
         </div>
       </div>
@@ -208,7 +259,7 @@ export const OrderInfo = ({
             <div key={idx} className="flex items-center gap-4">
               {detail.label !== '상세 정보' && (
                 <Tag
-                  className="flex w-20 min-w-[3rem] flex-shrink-0 items-center justify-center whitespace-nowrap py-1 leading-none"
+                  className="flex items-center justify-center whitespace-nowrap py-1"
                   size="md"
                   variant="secondary"
                   type="default"
@@ -282,7 +333,23 @@ export const OrderInfo = ({
           onClick={handleSaveImage}
           className="w-full flex-1"
         >
-          <Icon id="save" width={24} height={24} />
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+          >
+            <path
+              d="M14.1654 3.33398H4.9987C3.99129 3.33398 3.33203 3.91732 3.33203 5.00065V15.0007C3.33203 16.084 3.99129 16.6673 4.9987 16.6673H14.9987C15.9987 16.6673 16.6654 16.084 16.6654 15.0007V6.00657C16.6654 5.89607 16.6215 5.79009 16.5433 5.71195L14.1654 3.33398ZM14.1654 9.16732H5.83203V3.33398H14.1654V9.16732Z"
+              fill="#5592FC"
+            />
+            <path
+              opacity="0.3"
+              d="M12.0833 3.33398H10.4167C10.1865 3.33398 10 3.52053 10 3.75065V7.08398C10 7.3141 10.1865 7.50065 10.4167 7.50065H12.0833C12.3135 7.50065 12.5 7.3141 12.5 7.08398V3.75065C12.5 3.52053 12.3135 3.33398 12.0833 3.33398Z"
+              fill="#5592FC"
+            />
+          </svg>
           이미지 저장
         </Button>
         <Button
