@@ -42,9 +42,6 @@ export const DeliveryDetail = () => {
             setBuyerName(user_info ? user_info.name : '')
             setBuyerPhone(user_info ? user_info.phone_number : '')
             setBuyerEmail(user_info ? user_info.email : '')
-            if (user_info?.email) {
-              setEmail(user_info.email)
-            }
 
             setReceiverName(delivery_info.receiver_name)
             setDeliveryPhone(delivery_info.phone_number)
@@ -54,6 +51,9 @@ export const DeliveryDetail = () => {
             setRequestText(delivery_info.request || '')
             setTrackingNumber(delivery_info.tracking_number || '')
             setDeliveryEmail(delivery_info.email)
+            if (delivery_info.email) {
+              setEmail(delivery_info.email)
+            }
           }
         }
       } catch (error) {
