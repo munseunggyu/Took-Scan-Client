@@ -74,7 +74,7 @@ export const getTrackingOverview = async (
 }
 
 export const patchTracking = async (
-  deliveryId: string,
+  deliveryId: number,
   payload: { tracking_number: number }
 ): Promise<void> => {
   const response = await httpInstance.patch(

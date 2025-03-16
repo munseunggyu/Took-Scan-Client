@@ -1,4 +1,5 @@
 'use client'
+import { getOrderDeliverOverviews } from '@/api'
 import { patchTracking } from '@/api/delivery'
 import { useQueryClient } from '@tanstack/react-query'
 import type { ColumnDef } from '@tanstack/react-table'
@@ -131,10 +132,19 @@ export const WaybillColumns: ColumnDef<Option>[] = [
                 return
               }
               try {
-                await patchTracking(row.original.orderId, {
+                const deliverRes = await getOrderDeliverOverviews(
+                  row.original.orderId
+                )
+                const deliveryId = deliverRes.data?.delivery_info?.id
+                if (!deliveryId) {
+                  alert('배송정보를 찾을 수 없습니다.')
+                  return
+                }
+
+                await patchTracking(deliveryId, {
                   tracking_number: trackingNumber,
                 })
-                // 'orders'로 시작하는 쿼리를 무효화하여 테이블과 페이지네이션만 refetch됩니다.
+
                 queryClient.invalidateQueries({ queryKey: ['orders'] })
                 closeModal()
               } catch (error) {
