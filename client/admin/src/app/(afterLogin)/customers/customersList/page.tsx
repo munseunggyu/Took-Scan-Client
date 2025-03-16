@@ -4,6 +4,7 @@ import { deleteUser, getUserOverview } from '@/api/user'
 import CreateGroupModal from '@/app/_components/CreateGroupModal'
 import EditGroupModal from '@/app/_components/EditGroupModal'
 import SelectedGroupModal from '@/app/_components/SelectGroupModal'
+import SizeDropdown from '@/app/_components/SizeDropdown'
 import { Pagination, SearchBar, SelectBar } from '@/components'
 import { MemberTable } from '@/components/Table/OrderManagementTable/MemberTable'
 import { formatDate, Icon } from '@tookscan/components'
@@ -56,6 +57,7 @@ const ConsumerListPage = () => {
   }
   const [searchParmas, setSearchParams] = useState(initialSearchParams)
   const [totalPages, setTotalPages] = useState(1)
+  const [totalItem, setTotalItem] = useState(1)
 
   // 초기 데이터 로딩
   useEffect(() => {
@@ -72,6 +74,7 @@ const ConsumerListPage = () => {
       if (users) {
         setMembers(users.map((user) => ({ ...user, isChecked: false })))
       }
+      setTotalItem(data.page_info.total_item)
       setTotalPages(data.page_info.total_page)
     } catch (error) {
       console.error('Error fetching users:', error)
@@ -191,7 +194,20 @@ const ConsumerListPage = () => {
         </div>
         {/* 오른쪽 회원 목록 테이블 */}
         <div className="flex w-[80%] flex-col gap-4 rounded-md bg-white p-6">
-          <h1 className="text-[1.5rem] font-semibold">전체</h1>
+          <div className="flex justify-between">
+            <h1 className="text-[1.5rem] font-semibold">
+              전체 <span className="text-blue-primary">{totalItem}</span>
+            </h1>
+            <SizeDropdown
+              size={searchParmas.size}
+              onChangSize={(value) => {
+                setSearchParams((prev) => ({
+                  ...prev,
+                  size: value,
+                }))
+              }}
+            />
+          </div>
           <SelectBar
             selectedCount={selectedMembers.length}
             extraActionText="그룹 지정"
@@ -203,19 +219,19 @@ const ConsumerListPage = () => {
           ) : (
             <MemberTable data={members} onSelectMember={handleSelectMember} />
           )}
+          <div className="flex w-full items-center justify-center">
+            <Pagination
+              totalPages={totalPages}
+              currentPage={searchParmas.page}
+              onPageChange={(page: number): void => {
+                setSearchParams((prev) => ({
+                  ...prev,
+                  page,
+                }))
+              }}
+            />
+          </div>
         </div>
-      </div>
-      <div className="flex w-full items-center justify-center">
-        <Pagination
-          totalPages={totalPages}
-          currentPage={searchParmas.page}
-          onPageChange={(page: number): void => {
-            setSearchParams((prev) => ({
-              ...prev,
-              size: page,
-            }))
-          }}
-        />
       </div>
     </div>
   )

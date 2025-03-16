@@ -2,6 +2,7 @@
 
 import DeleteOrderModal from '@/app/_components/DeleteOrderModal'
 import DeliverCheckModal from '@/app/_components/DeliverCheckModal'
+import SizeDropdown from '@/app/_components/SizeDropdown'
 import { Pagination, SearchBar, SelectBar } from '@/components'
 import { CompanyDeliverTable } from '@/components/Table/OrderManagementTable/CompanyDeliverTable'
 import { formatDate } from '@tookscan/components'
@@ -29,6 +30,7 @@ const ArrivalPage = () => {
   const [selectedOrders, setSelectedOrders] = useState<string[]>([])
   const { openModal, closeModal } = useModal()
   const [totalPage, setTotalPage] = useState(0)
+  const [totalCount, setTotlaCount] = useState(0)
   const startDate = formatDate(
     new Date(new Date().setMonth(new Date().getMonth() - 1))
   )
@@ -60,6 +62,7 @@ const ArrivalPage = () => {
           status: order.status as OrderStatus,
         }))
       )
+      setTotlaCount(data.page_info.total_item)
       setTotalPage(data.page_info.total_page)
     } catch (error) {
       console.error('Error fetching orders:', error)
@@ -132,7 +135,20 @@ const ArrivalPage = () => {
       />
       <div>
         <div className="flex w-full flex-col gap-4 rounded-md bg-white p-6">
-          <h1 className="text-[1.5rem] font-semibold">전체</h1>
+          <div className="flex items-center justify-between">
+            <h1 className="text-[1.5rem] font-semibold">
+              전체 <span className="text-blue-primary">{totalCount}</span>
+            </h1>
+            <SizeDropdown
+              size={searchParams.size}
+              onChangSize={(value) => {
+                setSearchParams((prev) => ({
+                  ...prev,
+                  size: value,
+                }))
+              }}
+            />
+          </div>
           <SelectBar
             selectedCount={selectedOrders.length}
             extraActionText="일괄 도착확인"
@@ -148,19 +164,19 @@ const ArrivalPage = () => {
               onSingleStatusChange={handleSingleDeliverCheck}
             />
           )}
+          <div className="flex w-full items-center justify-center">
+            <Pagination
+              totalPages={totalPage || 1}
+              onPageChange={(page: number): void => {
+                setSearchParams((prev) => ({
+                  ...prev,
+                  page,
+                }))
+              }}
+              currentPage={searchParams.page}
+            />
+          </div>
         </div>
-      </div>
-      <div className="flex w-full items-center justify-center">
-        <Pagination
-          totalPages={totalPage}
-          onPageChange={(page: number): void => {
-            setSearchParams((prev) => ({
-              ...prev,
-              page,
-            }))
-          }}
-          currentPage={searchParams.page}
-        />
       </div>
     </div>
   )
