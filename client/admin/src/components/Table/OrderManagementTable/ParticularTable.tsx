@@ -1,3 +1,4 @@
+import type { ColumnDef } from '@tanstack/react-table'
 import type { ScanStatus } from '@tookscan/types'
 import { ParticularColumns } from '../../Columns/ParticularColumns'
 import { DataTable } from '../DataTable'
@@ -19,9 +20,26 @@ interface ParticularTableProps {
   onSelectDocument: (documentId: number, isSelected: boolean) => void
 }
 
+const changeDocumentsData = (name: string, value: string, id: number) => {
+  return {
+    name,
+    value,
+    id,
+  }
+}
+
 export const ParticularTable = ({
   data,
   onSelectDocument,
 }: ParticularTableProps) => (
-  <DataTable data={data} columns={ParticularColumns(onSelectDocument)} />
+  <DataTable
+    data={data}
+    columns={
+      ParticularColumns(
+        onSelectDocument,
+        false,
+        changeDocumentsData
+      ) as ColumnDef<Particular>[]
+    }
+  />
 )
