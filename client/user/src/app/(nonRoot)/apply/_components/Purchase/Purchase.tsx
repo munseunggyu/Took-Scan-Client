@@ -397,6 +397,10 @@ const Purchase = ({
             </ul>
           </div>
 
+          {/* 책 리스트 하단: 상품금액, 할인금액, 배송비 */}
+          
+
+
           <div className="flex items-center justify-between px-2 pt-4 btn2 lg:pt-6">
             <p>배송비</p>
             <p>

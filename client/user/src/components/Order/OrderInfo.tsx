@@ -53,6 +53,9 @@ export const OrderInfo = ({
   const orderDetails = [
     { label: '주문 일시', value: orderData.order_date },
     { label: '주문자 명', value: orderData.receiver_name },
+    { label: '이메일', value: orderData.user_info.email },
+    { label: '배송지', value: orderData.address },
+    { label: '송장번호', value: orderData.tracking_number },
     ...(orderData.receiver_name !== '' && orderData.delivery_price > 0
       ? [{ label: '배송 정보', value: orderData.address }]
       : []),
@@ -73,15 +76,7 @@ export const OrderInfo = ({
     detail: [
       {
         label: (
-          <div className="flex flex-row items-center gap-2">
-            <Icon
-              id="layout-top-panel"
-              width={26}
-              height={26}
-              className="text-blue-primary"
-            />
-            상품 금액
-          </div>
+          <div className="flex flex-row items-center gap-2">상품 금액</div>
         ),
         value: formatWon(
           orderData.documents?.reduce(
@@ -92,13 +87,23 @@ export const OrderInfo = ({
       },
       {
         label: (
-          <div className="flex flex-row items-center gap-2">
-            <Icon
-              id="box3"
-              width={26}
-              height={26}
-              className="text-blue-primary"
-            />
+          <div>
+            <div className="flex flex-row items-center gap-2 text-blue-primary caption1">
+              할인금액
+            </div>
+            <div className="flex flex-row">
+              <Icon id="couponDetail" width={16} height={16} />
+              <div className="text-blue-primary caption2">
+                {orderData.coupon_name}
+              </div>
+            </div>
+          </div>
+        ),
+        value: formatWon(orderData.discount_price || 0),
+      },
+      {
+        label: (
+          <div className="flex flex-row items-center gap-2 caption1">
             배송비
           </div>
         ),
@@ -167,10 +172,11 @@ export const OrderInfo = ({
   }
 
   return (
+    // max-h와 overflow-y-auto를 제거하여 전체 콘텐츠가 렌더링되도록 함
     <div
-      className="flex w-full flex-col gap-6 overflow-y-auto p-4"
-      style={{ maxHeight: 'calc(100vh - 4rem)' }}
+      className="flex w-full flex-col gap-6 p-4"
       ref={orderInfoRef}
+      style={{ width: '4' }}
     >
       {/* 주문번호 */}
       <div className="flex items-center justify-between">
@@ -198,7 +204,6 @@ export const OrderInfo = ({
           {/* 진행 상태 네비게이션 */}
           <StepNav currentStepIndex={currentStepIndex} />
           {/* 주문 정보 */}
-
           {orderDetails.map((detail, idx) => (
             <div key={idx} className="flex items-center gap-4">
               {detail.label !== '상세 정보' && (
@@ -230,7 +235,6 @@ export const OrderInfo = ({
                     (opt) => opt.type === item.recovery_option
                   )?.title || item.recovery_option}
                 </p>
-
                 <p className="whitespace-nowrap text-blue-primary caption1">
                   {formatWon(item.price)}
                 </p>
@@ -239,7 +243,7 @@ export const OrderInfo = ({
           </div>
 
           {/* 결제 정보 */}
-          <div className="flex w-2/5 flex-col">
+          <div className="flex w-full flex-col justify-between">
             <div className="flex w-full flex-col gap-2 pt-4 caption1">
               {payment.detail.map((detail, idx) => (
                 <div
@@ -270,6 +274,8 @@ export const OrderInfo = ({
           </div>
         </div>
       </div>
+
+      {/* 하단 버튼 */}
       <div className="flex flex-col gap-4 lg:flex-row">
         <Button
           variant="secondary"

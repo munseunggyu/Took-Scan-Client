@@ -53,6 +53,8 @@ export interface Order {
   easy_payment_provider?: EasyPaymentProvider
   payment_total?: number
   user_info: CustomerInfo
+  coupon_name?: string
+  discount_price?: number
 }
 
 export interface Coupon {
