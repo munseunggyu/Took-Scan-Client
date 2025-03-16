@@ -61,23 +61,6 @@ export const LoginForm = () => {
 
       {/* 입력 영역 */}
       <div className="flex w-full flex-col gap-4">
-        <div className="flex w-full">
-          {/* 아이디 저장 */}
-          <div className="flex-1 space-x-1">
-            <ConsentLabel
-              content="아이디 저장"
-              consentStatus={authPreference.saveId}
-              size="lg"
-              onClick={() =>
-                setAuthPreference((prev) => ({
-                  ...prev,
-                  saveId: !prev.saveId,
-                }))
-              }
-            />
-          </div>
-        </div>
-
         {/* 아이디, 비밀번호 입력 필드 */}
         <div className="mt-4 space-y-4">
           <InputField
@@ -105,8 +88,25 @@ export const LoginForm = () => {
           )}
         </div>
 
+        <div className="flex w-full">
+          {/* 아이디 저장 */}
+          <div className="flex-1 space-x-1">
+            <ConsentLabel
+              content="아이디 저장"
+              consentStatus={authPreference.saveId}
+              size="lg"
+              onClick={() =>
+                setAuthPreference((prev) => ({
+                  ...prev,
+                  saveId: !prev.saveId,
+                }))
+              }
+            />
+          </div>
+        </div>
+
         {/* 아이디/비밀번호 찾기 링크 */}
-        <div className="mt-6 flex w-full justify-end text-xs text-gray-500">
+        <div className="flex w-full justify-end text-xs text-gray-500">
           <Link href="/auth/id/find">아이디 · 비밀번호 찾기</Link>
         </div>
       </div>
