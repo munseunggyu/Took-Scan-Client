@@ -8,10 +8,14 @@ import Image from 'next/image'
 import { useRef, useState } from 'react'
 
 interface FileUploadModalProps {
-  setUploadedFileName: (fileName: string) => void
+  setUploadedFileName?: (fileName: string) => void
+  onUpload?: (file: File) => void
 }
 
-const FileUploadModal = ({ setUploadedFileName }: FileUploadModalProps) => {
+const FileUploadModal = ({
+  setUploadedFileName,
+  onUpload,
+}: FileUploadModalProps) => {
   const { closeModal } = useModal()
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const fileInputRef = useRef<HTMLInputElement | null>(null)
@@ -37,7 +41,8 @@ const FileUploadModal = ({ setUploadedFileName }: FileUploadModalProps) => {
       return
     }
 
-    setUploadedFileName(selectedFile.name)
+    setUploadedFileName?.(selectedFile.name)
+    onUpload?.(selectedFile)
     closeModal()
   }
 
