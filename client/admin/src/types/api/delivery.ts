@@ -18,6 +18,7 @@ export type TrackingListRes = Common<{
       longitude: number
       latitude: number
     }
+    delivery_id: number
   }[]
   page_info: {
     current_page: number

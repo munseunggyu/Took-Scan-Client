@@ -11,6 +11,7 @@ interface Waybill {
   totalCharge: number
   address: string
   waybill: number
+  delivery_id: number
 }
 
 interface WaybillTableProps {

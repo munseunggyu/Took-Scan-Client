@@ -1,7 +1,5 @@
 'use client'
-import { getOrderDeliverOverviews } from '@/api'
 import { patchTracking } from '@/api/delivery'
-import { useQueryClient } from '@tanstack/react-query'
 import type { ColumnDef } from '@tanstack/react-table'
 import { Button, Icon, InputField } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
@@ -65,6 +63,7 @@ interface Option {
   totalCharge: number
   address: string
   waybill: number
+  delivery_id: number
 }
 
 export const WaybillColumns: ColumnDef<Option>[] = [
@@ -118,7 +117,6 @@ export const WaybillColumns: ColumnDef<Option>[] = [
     enableSorting: false,
     cell: ({ row }) => {
       const { openModal, closeModal } = useModal()
-      const queryClient = useQueryClient()
 
       const handleOpenModal = () => {
         openModal(
@@ -131,13 +129,11 @@ export const WaybillColumns: ColumnDef<Option>[] = [
                 alert('운송장번호는 숫자여야 합니다.')
                 return
               }
+
               try {
-                const deliverRes = await getOrderDeliverOverviews(
-                  row.original.orderId
-                )
-                const deliveryId = deliverRes.data?.delivery_info?.id
+                const deliveryId = row.original.delivery_id
                 if (!deliveryId) {
-                  alert('배송정보를 찾을 수 없습니다.')
+                  alert('deliveryId가 없습니다.')
                   return
                 }
 
@@ -145,7 +141,6 @@ export const WaybillColumns: ColumnDef<Option>[] = [
                   tracking_number: trackingNumber,
                 })
 
-                queryClient.invalidateQueries({ queryKey: ['orders'] })
                 closeModal()
               } catch (error) {
                 alert('운송장 번호 업데이트 실패')

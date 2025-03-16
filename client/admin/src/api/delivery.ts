@@ -11,6 +11,7 @@ interface Mappedtracking {
   status: OrderStatus
   totalCharge: number
   address: string
+  delivery_id: number
 }
 
 export interface PageInfo {
@@ -50,6 +51,7 @@ export const getTrackingOverview = async (
         status: order.status,
         totalCharge: order.payment_amount,
         address: `${order.address.address_name} ${order.address.address_detail}`,
+        delivery_id: order.delivery_id,
       })
     )
     const { current_page, page_size, total_page, total_item } =

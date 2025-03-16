@@ -19,6 +19,7 @@ interface TrackingOverviewData {
     status: OrderStatus
     totalCharge: number
     address: string
+    delivery_id: number
   }[]
   pageInfo: PageInfo
 }
