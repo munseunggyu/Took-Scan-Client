@@ -1,6 +1,8 @@
 import type { Common, OrderStatus, PageInfo, ScanStatus } from '@tookscan/types'
 import type { Direction, SearchType } from '../common'
 
+import type { Document } from '@/types/api'
+
 export type OrderBriefsRes = Common<{
   total_count: number
   apply_completed_count: number
@@ -40,12 +42,7 @@ export type OrderSummariesRes = Common<{
       apply_date: string
       documents: {
         total_count: number
-        documents: {
-          name: string
-          page_count: number
-          recovery_option: string
-          price: number
-        }[]
+        documents: Document[]
       }
     },
   ]

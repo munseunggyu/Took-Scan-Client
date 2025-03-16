@@ -1,4 +1,5 @@
 import type {
+  Document,
   OrderBriefsRes,
   OrderDeliveryRes,
   OrderDetailRes,
@@ -21,6 +22,11 @@ interface MappedOrderSummaries {
   status: string
   price: number
   orderDate: string
+  documents?: {
+    // 추후 required로 변경할 것
+    total_count: number
+    documents: Document[]
+  }
 }
 
 export const orderBriefs = async (): Promise<OrderBriefsRes> => {
@@ -89,6 +95,7 @@ export const getOrderSummaries = async ({
           price: order.predicted_price,
           orderDate: order.apply_date,
           quantity: order.documents.total_count,
+          documents: order.documents,
         })
       )
       return {

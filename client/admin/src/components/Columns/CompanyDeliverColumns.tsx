@@ -1,5 +1,6 @@
 'use client'
 
+import CountRow from '@/app/_components/CountRow'
 import type { ColumnDef } from '@tanstack/react-table'
 import { OrderStatusTag } from '@tookscan/components'
 import { CheckButton } from '@tookscan/components/ui/CheckButton'
@@ -7,6 +8,7 @@ import type { OrderStatus } from '@tookscan/types'
 import { postOrderStatus } from '../../api/order'
 import { usePhoneFormatter } from './usePhoneFormatter'
 
+import type { Document } from '@/types/api'
 interface Option {
   orderId: string
   orderNumber: string
@@ -80,15 +82,22 @@ export const CompanyDeliverColumns = (
       },
     },
     {
-      accessorKey: 'quantity',
+      accessorKey: 'documents',
       header: '상품수량',
       size: 90,
       enableSorting: false,
-      cell: ({ row }) => (
-        <div className="flex h-6 w-6 items-center justify-center rounded-full border border-blue-primary bg-blue-secondary text-blue-primary">
-          {row.getValue('quantity')}
-        </div>
-      ),
+      cell: ({ row }) => {
+        const documents = row.getValue('documents') as {
+          total_count: number
+          documents: Document[]
+        }
+        return (
+          <CountRow
+            total_count={documents.total_count}
+            documents={documents.documents}
+          />
+        )
+      },
     },
     {
       accessorKey: 'status',
