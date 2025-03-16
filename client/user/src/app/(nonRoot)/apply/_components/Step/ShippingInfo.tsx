@@ -444,7 +444,7 @@ const ShippingInfo = React.memo(() => {
           </Button>
         </div>
       </Section>
-      {(hasNonDropBooks(books) || !isPromotion()) && (
+      {hasNonDropBooks(books) && !isPromotion() && (
         <div className="flex flex-col gap-2">
           <Section>
             <TitleLabel
