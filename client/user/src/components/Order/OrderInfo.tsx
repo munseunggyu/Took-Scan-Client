@@ -257,7 +257,6 @@ export const OrderInfo = ({
                 </div>
               ))}
             </div>
-
             <div className="flex w-full flex-col gap-2 pt-4">
               {payment.final.map((detail, idx) => (
                 <div

@@ -128,14 +128,16 @@ export const ParticularColumns = (
           }
         }, 3000)
       }
-      // await getScanStatus(String(row.original.id))
 
       const handleCheckFile = async () => {
-        const response = await getPdf(String(row.original.id))
-
-        console.log(response)
-
-        // 예: navigateToFileCheckPage(row.original.id)
+        try {
+          const response = await getPdf(String(row.original.id))
+          if (response.success && response.data?.pdf_url) {
+            window.open(response.data.pdf_url, '_blank')
+          }
+        } catch (error) {
+          alert(`스캔 상태 조회 에러: ${String(error)}`)
+        }
       }
 
       useEffect(() => {

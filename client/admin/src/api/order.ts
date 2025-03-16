@@ -10,6 +10,7 @@ import type {
   PaymentRes,
   StaticSummaryRes,
 } from '@/types/api'
+import type { PdfResponse } from '@/types/api/orders'
 import { httpInstance } from '@tookscan/config'
 import type { Common, OrderStatus, PageInfo, ScanStatus } from '@tookscan/types'
 
@@ -217,7 +218,7 @@ export const getScanStatus = async (
   return response.json()
 }
 
-export const getPdf = async (documentId: string) => {
+export const getPdf = async (documentId: string): Promise<PdfResponse> => {
   const response = await httpInstance.get(`admins/documents/${documentId}/pdfs`)
 
   return response.json()

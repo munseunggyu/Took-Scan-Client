@@ -183,3 +183,11 @@ export type PaymentRes = Common<{
     | 'SSG'
   total_price: number
 }>
+
+export interface PdfResponse {
+  success: boolean
+  data: {
+    pdf_url: string
+  }
+  error?: unknown
+}
