@@ -6,9 +6,13 @@ import { useParams } from 'next/navigation'
 import { useOrderStore } from '../../../../stores/OrderStore'
 
 export const ScanTransmit = () => {
-  const { orderCount, email } = useOrderStore()
+  const { orderCount, email, scanStatuses } = useOrderStore()
   const params = useParams()
   const orderId = String(params.orderId)
+
+  const allCompleted =
+    scanStatuses.length > 0 &&
+    scanStatuses.every((status) => status === 'COMPLETED')
 
   const handleFileTransfer = async () => {
     try {
@@ -41,7 +45,9 @@ export const ScanTransmit = () => {
             <div className="flex items-center">
               <span className="mr-2">📄</span>
               <span className="text-gray-600">작업상태</span>
-              <span className="ml-auto font-semibold"></span>
+              <span className="ml-auto font-semibold">
+                {allCompleted ? '스캔완료' : '-'}
+              </span>
             </div>
             <div className="flex items-center">
               <span className="mr-2">📧</span>

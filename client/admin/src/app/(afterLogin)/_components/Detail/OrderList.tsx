@@ -38,7 +38,7 @@ export const OrderList = () => {
     deliveryPrice: 0,
     totalPrice: 0,
   })
-  const { setOrderCount } = useOrderStore()
+  const { setOrderCount, setScanStatuses } = useOrderStore()
 
   useEffect(() => {
     fetchOrderDetail()
@@ -72,6 +72,7 @@ export const OrderList = () => {
       )
       setDocuments(docs)
       setOrderCount(docs.length)
+      setScanStatuses(docs.map((doc) => doc.scan))
 
       const payment = orderDetail.data.payment_info
 
