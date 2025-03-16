@@ -133,6 +133,17 @@ export type OrderDeliveryRes = Common<{
     email: string
   }
 }>
+
+export interface RealDocument {
+  id: number
+  name: string
+  page_count: number
+  recovery_option: string
+  price: number
+  additional_price: number
+  scan_status: ScanStatus
+}
+
 export type OrderDetailRes = Common<{
   order_status: OrderStatus
   order_number: string
@@ -144,15 +155,7 @@ export type OrderDetailRes = Common<{
     recovery_option: string
     price: number
   }[]
-  real_documents: {
-    id: number
-    name: string
-    page_count: number
-    recovery_option: string
-    price: number
-    additional_price: number
-    scan_status: ScanStatus
-  }[]
+  real_documents: RealDocument[]
   payment_info: {
     documents_price: number
     delivery_price: number

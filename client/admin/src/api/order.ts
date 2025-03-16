@@ -8,6 +8,7 @@ import type {
   OrderStatusRes,
   OrderSummariesRes,
   PaymentRes,
+  RealDocument,
   StaticSummaryRes,
 } from '@/types/api'
 import type { PdfResponse } from '@/types/api/orders'
@@ -174,6 +175,34 @@ export const deleteDocuments = async (
     },
   })
 }
+export const putDocuments = async (
+  orderId: string,
+  documents: RealDocument[],
+  delivery_price: number
+): Promise<void> => {
+  await httpInstance.put(`admins/orders/${orderId}/documents`, {
+    json: {
+      documents: documents.map((prev) => {
+        if (typeof prev.id === 'number') {
+          return {
+            name: prev.name,
+            page_count: prev.page_count,
+            recovery_option: prev.recovery_option,
+            additional_price: prev.additional_price,
+          }
+        }
+        return {
+          id: prev.id,
+          name: prev.name,
+          page_count: prev.page_count,
+          recovery_option: prev.recovery_option,
+          additional_price: prev.additional_price,
+        }
+      }),
+      delivery_price,
+    },
+  })
+}
 
 export const getOrderDeliverOverviews = async (
   orderId: string
@@ -220,6 +249,22 @@ export const getScanStatus = async (
 
 export const getPdf = async (documentId: string): Promise<PdfResponse> => {
   const response = await httpInstance.get(`admins/documents/${documentId}/pdfs`)
+
+  return response.json()
+}
+
+// 수동 파일 등록
+export const manualPdf = async (documentId: string, file: File) => {
+  const formData = new FormData()
+  formData.append('file', file)
+  const response = await httpInstance.post(
+    `admins/documents/${documentId}/pdfs`,
+    {
+      json: {
+        file: formData,
+      },
+    }
+  )
 
   return response.json()
 }

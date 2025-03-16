@@ -2,7 +2,7 @@
 
 import { Icon, OrderStatusTag } from '@tookscan/components'
 import type { OrderStatus } from '@tookscan/types'
-import { useParams, useSearchParams } from 'next/navigation'
+import { useParams } from 'next/navigation'
 import { useState } from 'react'
 import { OrderList } from '../../../_components/Detail/OrderList'
 
@@ -12,6 +12,7 @@ import { useRouter } from 'next/navigation'
 import { DeliveryDetail } from '../../../_components/Detail/DeliveryDetail'
 import { PaymentDetail } from '../../../_components/Detail/PaymentDetail'
 import { ScanTransmit } from '../../../_components/Detail/ScanTransmit'
+import { useGetOrderDetail } from './_hooks'
 
 type TabType = '상품내역' | '결제내역' | '배송지정보' | '스캔본 전송'
 
@@ -19,12 +20,12 @@ const OrderDetailPage = () => {
   const router = useRouter()
 
   const params = useParams()
-  const searchParams = useSearchParams()
 
   const orderId = String(params.orderId)
+  const { data } = useGetOrderDetail({ orderId })
 
-  const orderNumber = searchParams.get('orderNumber') || ''
-  const status = searchParams.get('status') || ''
+  const orderNumber = data?.data.order_number || ''
+  const status = data?.data.order_status || ''
 
   const [activeTab, setActiveTab] = useState<TabType>('상품내역')
   const { openModal, closeModal } = useModal()
@@ -41,7 +42,7 @@ const OrderDetailPage = () => {
     )
   }
   return (
-    <div className="mx-auto w-full">
+    <div className="mx-auto flex w-full flex-1 flex-col">
       <div className="mb-4 flex items-center gap-2">
         <button
           className="flex items-center gap-1 text-gray-600 hover:text-gray-800"
@@ -64,7 +65,7 @@ const OrderDetailPage = () => {
         </button>
       </div>
 
-      <div className="flex w-full flex-col rounded-md bg-white p-6">
+      <div className="flex h-full w-full flex-col rounded-md bg-white p-6">
         <div className="gap-2">
           <button
             className="flex flex-row gap-2"
@@ -102,7 +103,7 @@ const OrderDetailPage = () => {
         </div>
 
         {/* 탭 별 내용 렌더링 */}
-        <div className="rounded-md bg-blue-secondary p-4">
+        <div className="flex-1 rounded-md bg-blue-secondary p-4">
           {activeTab === '상품내역' && <OrderList />}
 
           {activeTab === '결제내역' && (
