@@ -14,7 +14,7 @@ const Type = {
     <div
       className={clsx(
         className,
-        'flex w-[5rem] items-center justify-center gap-2 whitespace-nowrap',
+        'flex max-w-max items-center justify-center gap-2 whitespace-nowrap',
         variant === 'primary'
           ? 'bg-blue-primary text-white'
           : 'bg-blue-secondary text-blue-primary',

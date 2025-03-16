@@ -176,7 +176,7 @@ export const OrderList = () => {
             variant="primary"
             size="sm"
             onClick={handleRequestPaymentModal}
-            disabled={orderStatus !== 'APPLY_COMPLETED' || paymentRequested}
+            disabled={orderStatus !== 'COMPANY_ARRIVED' || paymentRequested}
           >
             결제요청
           </Button>
