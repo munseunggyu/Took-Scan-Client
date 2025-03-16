@@ -1,6 +1,7 @@
 'use client'
 
 import { orderSearchParams } from '@/app/(afterLogin)/_hooks'
+import CountRow from '@/app/_components/CountRow'
 import DirectionDropDown from '@/app/_components/DirectionDropDown'
 import type { Document, OrderOverView, PaymentMethod } from '@/types/api'
 import { PaymentMapping } from '@/utils/order'
@@ -10,8 +11,7 @@ import { CheckButton } from '@tookscan/components/ui/CheckButton'
 import type { OrderStatus } from '@tookscan/types'
 import { formatWon } from '@tookscan/utils'
 import Link from 'next/link'
-import React, { useEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
+import React, { useEffect } from 'react'
 import DropDown from '../DropDown'
 
 interface Props {
@@ -118,72 +118,11 @@ export const OrderColumns = ({
           total_count: number
           documents: Document[]
         }
-        const [tooltip, setTooltip] = useState({
-          visible: false,
-          x: 0,
-          y: 0,
-        })
-        const tooltipRef = useRef(null)
-
-        const handleMouseEnter = (
-          e: React.MouseEvent<HTMLDivElement, MouseEvent>
-        ) => {
-          const rect = e.currentTarget.getBoundingClientRect()
-          setTooltip({
-            visible: true,
-            x: rect.left + window.scrollX,
-            y: rect.bottom + window.scrollY,
-          })
-        }
-
-        const handleMouseLeave = () => {
-          setTooltip({ ...tooltip, visible: false })
-        }
-
         return (
-          <div
-            className="relative flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-blue-primary bg-blue-secondary text-blue-primary"
-            onMouseOver={(e) => {
-              handleMouseEnter(e)
-            }}
-            onMouseLeave={() => {
-              handleMouseLeave()
-            }}
-          >
-            {documents.total_count}
-            {tooltip.visible &&
-              createPortal(
-                <div
-                  ref={tooltipRef}
-                  className="absolute right-2 flex min-w-[296px] max-w-[350px] flex-col rounded-2xl border border-text-disable bg-white px-2 py-4"
-                  style={{
-                    position: 'absolute',
-                    top: `${tooltip.y}px`,
-                    left: `${tooltip.x}px`,
-                    zIndex: 10,
-                  }}
-                >
-                  <div className="flex w-full items-center gap-1 border-b border-text-disable py-[10px]">
-                    <Icon id="info-circle" width={26} height={26} />{' '}
-                    <span>총{documents.total_count}권</span>
-                  </div>
-
-                  <div className="mt-1 space-y-1">
-                    {documents.documents.map((document, idx) => (
-                      <div
-                        key={document.name}
-                        className="px-4 py-2 text-text-alternative"
-                      >
-                        {idx + 1}. {document.name} / {document.page_count} Page{' '}
-                        / {document.recovery_option} /{' '}
-                        {formatWon(document.price)}
-                      </div>
-                    ))}
-                  </div>
-                </div>,
-                document.body
-              )}
-          </div>
+          <CountRow
+            total_count={documents.total_count}
+            documents={documents.documents}
+          />
         )
       },
     },
