@@ -9,6 +9,7 @@ import { postOrderStatus } from '../../api/order'
 import { usePhoneFormatter } from './usePhoneFormatter'
 
 import type { Document } from '@/types/api'
+import Link from 'next/link'
 interface Option {
   orderId: string
   orderNumber: string
@@ -63,7 +64,20 @@ export const CompanyDeliverColumns = (
       accessorKey: 'orderNumber',
       header: '주문번호',
       enableSorting: true,
-      cell: ({ row }) => <div>{row.getValue('orderNumber')}</div>,
+      cell: ({ row }) => {
+        const orderId = row.getValue('orderId')
+        const orderNumber = row.getValue('orderNumber')
+        const status = row.getValue('status')
+
+        return (
+          <Link
+            href={`/orders/list/${orderId}?orderNumber=${orderNumber}&status=${status}`}
+            className="underline"
+          >
+            {row.getValue('orderNumber')}
+          </Link>
+        )
+      },
     },
     {
       accessorKey: 'name',
