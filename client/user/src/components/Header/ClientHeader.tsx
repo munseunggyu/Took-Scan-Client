@@ -98,16 +98,16 @@ export const ClientHeader = () => {
               md 이상일 때만 표시
           ------------------------ */}
           <nav className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 gap-[1.5rem] text-[0.875rem] btn1 lg:flex">
-            <Link href="/price" className="text-black hover:underline">
+            <Link href="/price" className="text-black hover:text-blue-primary">
               가격안내
             </Link>
-            <Link href="/apply" className="text-black hover:underline">
+            <Link href="/apply" className="text-black hover:text-blue-primary">
               스캔하기
             </Link>
             {isLogin && (
               <Link
                 href="/profile/order"
-                className="text-black hover:underline"
+                className="text-black hover:text-blue-primary"
               >
                 주문조회
               </Link>
@@ -122,31 +122,28 @@ export const ClientHeader = () => {
               <>
                 <Link
                   href="/auth/login"
-                  className="flex items-center text-black hover:underline"
+                  className="flex items-center text-black hover:text-blue-primary"
                 >
                   로그인
                 </Link>
-                <span className="hidden text-black lg:flex">|</span>
+
                 {!isPromotion() && (
                   <Link
                     href="/guest/order/check"
-                    className="hidden text-black hover:underline lg:flex"
+                    className="hidden text-black hover:text-blue-primary lg:flex"
                   >
                     비회원 주문조회
                   </Link>
                 )}
-                <Link
-                  href="/auth/join"
-                  className="hidden text-black hover:underline lg:flex"
+                <button
+                  className="flex items-center justify-center lg:hidden"
+                  onClick={() => setMenuOpen(true)}
                 >
-                  회원가입
-                </Link>
-                <button className="lg:hidden" onClick={() => setMenuOpen(true)}>
                   <Icon
                     id="menu"
-                    width={28}
-                    height={28}
-                    className="text-black"
+                    width={24}
+                    height={24}
+                    className="flex items-center justify-center text-blue-primary hover:text-blue-primary"
                   />
                 </button>
               </>
@@ -156,12 +153,12 @@ export const ClientHeader = () => {
                 <span className="hidden text-black lg:flex">|</span>
                 <Link
                   href="/profile"
-                  className="hidden text-black hover:underline lg:flex"
+                  className="hidden text-black hover:text-blue-primary lg:flex"
                 >
                   마이페이지
                 </Link>
                 <button
-                  className="hidden text-black hover:underline lg:flex"
+                  className="hidden text-black hover:text-blue-primary lg:flex"
                   onClick={() => logoutMutate()}
                 >
                   로그아웃
@@ -169,9 +166,9 @@ export const ClientHeader = () => {
                 <button className="lg:hidden" onClick={() => setMenuOpen(true)}>
                   <Icon
                     id="menu"
-                    width={28}
-                    height={28}
-                    className="text-black"
+                    width={24}
+                    height={24}
+                    className="text-blue-primary hover:text-blue-primary"
                   />
                 </button>
               </div>
@@ -194,7 +191,7 @@ export const ClientHeader = () => {
                     id="close"
                     width={30}
                     height={30}
-                    className="text-black"
+                    className="text-black hover:text-blue-primary"
                   />
                 </button>
 
@@ -203,7 +200,7 @@ export const ClientHeader = () => {
                   <div className="flex w-full flex-col items-center justify-center gap-6 text-black">
                     <Link
                       href="/auth/login"
-                      className="w-full py-4 text-center hover:underline"
+                      className="w-full py-4 text-center hover:text-blue-primary"
                       onClick={() => setMenuOpen(false)}
                     >
                       로그인
@@ -212,7 +209,7 @@ export const ClientHeader = () => {
 
                     <Link
                       href="/apply"
-                      className="w-full py-4 text-center hover:underline"
+                      className="w-full py-4 text-center hover:text-blue-primary"
                       onClick={() => setMenuOpen(false)}
                     >
                       스캔하기
@@ -222,7 +219,7 @@ export const ClientHeader = () => {
                     {!isPromotion() && (
                       <Link
                         href="/guest/order/check"
-                        className="w-full py-4 text-center hover:underline"
+                        className="w-full py-4 text-center hover:text-blue-primary"
                       >
                         비회원 주문조회
                       </Link>
@@ -231,17 +228,10 @@ export const ClientHeader = () => {
                     {!isPromotion && (
                       <div className="w-4/5 border-t border-gray-400"></div>
                     )}
-                    <Link
-                      href="/auth/join"
-                      className="w-full py-4 text-center hover:underline"
-                    >
-                      회원가입
-                    </Link>
-                    <div className="w-4/5 border-t border-gray-400"></div>
 
                     <Link
                       href="/price"
-                      className="w-full py-4 text-center hover:underline"
+                      className="w-full py-4 text-center hover:text-blue-primary"
                       onClick={() => setMenuOpen(false)}
                     >
                       가격안내
@@ -251,14 +241,14 @@ export const ClientHeader = () => {
                   <div className="flex w-full flex-col items-center justify-center gap-6 text-black">
                     <Link
                       href="/profile"
-                      className="w-full py-4 text-center hover:underline"
+                      className="w-full py-4 text-center hover:text-blue-primary"
                     >
                       마이페이지
                     </Link>
                     <div className="w-4/5 border-t border-gray-400"></div>
                     <Link
                       href="/apply"
-                      className="w-full py-4 text-center hover:underline"
+                      className="w-full py-4 text-center hover:text-blue-primary"
                       onClick={() => setMenuOpen(false)}
                     >
                       스캔하기
@@ -267,7 +257,7 @@ export const ClientHeader = () => {
 
                     <Link
                       href="/price"
-                      className="w-full py-4 text-center hover:underline"
+                      className="w-full py-4 text-center hover:text-blue-primary"
                       onClick={() => setMenuOpen(false)}
                     >
                       가격안내
@@ -275,7 +265,7 @@ export const ClientHeader = () => {
                     <div className="w-4/5 border-t border-gray-400"></div>
 
                     <button
-                      className="w-full py-4 text-center hover:underline"
+                      className="w-full py-4 text-center hover:text-blue-primary"
                       onClick={() => logoutMutate()}
                     >
                       로그아웃
