@@ -147,7 +147,17 @@ async function proxyRequest(
       return NextResponse.json(error, { status: error.status })
     }
 
-    return NextResponse.json({ error: '네트워크 오류 발생' }, { status: 500 })
+    return NextResponse.json(
+      {
+        success: false,
+        data: null,
+        error: {
+          message: 'Server Response Exception' + error,
+          code: 500,
+        },
+      },
+      { status: 500 }
+    )
   }
 
   // 응답이 JSON인지 확인 후 변환 (예외 처리 포함)
