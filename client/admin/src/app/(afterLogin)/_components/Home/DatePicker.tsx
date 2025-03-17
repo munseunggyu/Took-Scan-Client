@@ -86,8 +86,10 @@ export const DatePicker = () => {
   }
 
   return (
-    <Tag className="bg-blue-secondary font-semibold text-blue-light">
-      {sDate} <span className="text-blue-dark">~</span> {eDate}{' '}
+    <Tag className="bg-blue-secondary font-semibold">
+      <span className="text-blue-light">{sDate}</span>{' '}
+      <span className="text-blue-dark">~</span>{' '}
+      <span className="text-blue-light">{eDate}</span>{' '}
       <button onClick={openDateModal}>
         <Icon
           id="calendar"
