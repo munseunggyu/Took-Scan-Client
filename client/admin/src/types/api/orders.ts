@@ -3,6 +3,12 @@ import type { Direction, SearchType } from '../common'
 
 import type { Document } from '@/types/api'
 
+export type OrderScanBriefsRes = Common<{
+  files_count: number
+  status: string
+  email: string
+}>
+
 export type OrderBriefsRes = Common<{
   total_count: number
   apply_completed_count: number

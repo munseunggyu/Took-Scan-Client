@@ -1,6 +1,7 @@
 import type {
   Document,
   OrderBriefsRes,
+  OrderScanBriefsRes,
   OrderDeliveryRes,
   OrderDetailRes,
   OrderOverViewRes,
@@ -33,6 +34,13 @@ interface MappedOrderSummaries {
 
 export const orderBriefs = async (): Promise<OrderBriefsRes> => {
   const response = await httpInstance.get('admins/orders/briefs')
+  return response.json()
+}
+
+export const orderScanBriefs = async (
+  id: string
+): Promise<OrderScanBriefsRes> => {
+  const response = await httpInstance.get(`admins/orders/${id}/brief`)
   return response.json()
 }
 

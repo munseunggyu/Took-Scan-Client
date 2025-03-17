@@ -3,22 +3,44 @@ import { sendPDF } from '@/api'
 import { getOrderDeliverOverviews } from '@/api/order'
 import { Button } from '@tookscan/components'
 import { useParams } from 'next/navigation'
-import { useOrderStore } from '../../../../stores/OrderStore'
+import { orderScanBriefs } from '@/api/order'
+import { useEffect, useState } from 'react'
 
 export const ScanTransmit = () => {
-  const { orderCount, email, scanStatuses } = useOrderStore()
   const params = useParams()
   const orderId = String(params.orderId)
 
-  const allCompleted =
-    scanStatuses.length > 0 &&
-    scanStatuses.every((status) => status === 'COMPLETED')
+  // API 데이터를 저장할 state
+  const [count, setCount] = useState<number>(0)
+  const [email, setEmail] = useState<string>('')
+  const [status, setStatus] = useState<string>('')
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const id = orderId
+        const res = await orderScanBriefs(id)
+        setCount(res.data.files_count)
+        setEmail(res.data.email)
+        setStatus(res.data.status)
+        console.log('res:', res)
+      } catch (error) {
+        console.error('사용자 정보 조회 실패:', error)
+        alert('사용자 조회 실패')
+      }
+    }
+    fetchData()
+  }, [orderId])
+
+  const displayStatus = () => {
+    if (status === 'COMPLETED') return '스캔완료'
+    if (status === 'IN_PROGRESS') return '스캔중'
+  }
 
   const handleFileTransfer = async () => {
     try {
       const res = await getOrderDeliverOverviews(orderId)
       if (res.data && res.data.delivery_info && res.data.delivery_info.id) {
-        // const deliveryId = res.data.delivery_info.id
         await sendPDF(orderId)
         alert('파일 전송 성공')
       } else {
@@ -40,19 +62,17 @@ export const ScanTransmit = () => {
             <div className="flex items-center">
               <span className="mr-2">➕</span>
               <span className="text-gray-600">파일개수</span>
-              <span className="ml-auto font-semibold">{orderCount}개</span>
+              <span className="ml-auto font-semibold">{count}개</span>
             </div>
             <div className="flex items-center">
               <span className="mr-2">📄</span>
               <span className="text-gray-600">작업상태</span>
-              <span className="ml-auto font-semibold">
-                {allCompleted ? '스캔완료' : '-'}
-              </span>
+              <span className="ml-auto font-semibold">{displayStatus()}</span>
             </div>
             <div className="flex items-center">
               <span className="mr-2">📧</span>
               <span className="text-gray-600">메일</span>
-              <span className="ml-auto font-semibold">{email || '-'}</span>
+              <span className="ml-auto font-semibold">{email}</span>
             </div>
           </div>
         </div>
