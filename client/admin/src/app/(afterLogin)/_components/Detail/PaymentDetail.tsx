@@ -168,7 +168,7 @@ export const PaymentDetail = ({ orderId, status }: PaymentDetailProps) => {
   }
 
   const easyPayMethodMap: Record<string, string> = {
-    TOSSPAY: '토스페이',
+    TOSS_PAY: '토스페이',
     NAVERPAY: '네이버페이',
     SAMSUNGPAY: '삼성페이',
     APPLEPAY: '애플페이',

@@ -16,7 +16,7 @@ export type PaymentMethod =
   | 'GIFT_VOUCHER'
 
 export type EasyPaymentProvider =
-  | 'TOSSPAY'
+  | 'TOSS_PAY'
   | 'NAVERPAY'
   | 'SAMSUNGPAY'
   | 'APPLEPAY'

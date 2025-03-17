@@ -150,6 +150,11 @@ export const OrderColumns = ({
       enableSorting: false,
       cell: ({ row }) => {
         const paymentMethod = row.getValue('payment_method') as PaymentMethod
+        const easy = row.original.easy_payment_provider
+        console.log('easy', easy)
+        if (paymentMethod && paymentMethod.startsWith('EASY_PAY')) {
+          return `간편결제 ${easy} `
+        }
 
         const txt = paymentMethod
           ? PaymentMapping[paymentMethod as keyof typeof PaymentMapping]
