@@ -74,7 +74,7 @@ export const SearchBar = ({
       searchType: selectedOption.value,
       startDate,
       endDate,
-      searchQuery: encodeURIComponent(searchQuery),
+      searchQuery: searchQuery,
     })
   }
 
