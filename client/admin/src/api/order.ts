@@ -260,9 +260,7 @@ export const manualPdf = async (documentId: string, file: File) => {
   const response = await httpInstance.post(
     `admins/documents/${documentId}/pdfs`,
     {
-      json: {
-        file: formData,
-      },
+      body: formData,
     }
   )
 
