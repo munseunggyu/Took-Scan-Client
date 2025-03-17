@@ -171,10 +171,6 @@ export const OrderColumns = ({
             value: 'APPLY_COMPLETED',
           },
           {
-            label: '결제 대기',
-            value: 'PAYMENT_WAITING',
-          },
-          {
             label: '업체 도착',
             value: 'COMPANY_ARRIVED',
           },
