@@ -20,7 +20,11 @@ interface ParticularTableProps {
   onSelectDocument: (documentId: number, isSelected: boolean) => void
 }
 
-const changeDocumentsData = (name: string, value: string, id: number) => {
+const changeDocumentsData = (
+  name: string,
+  value: number | string,
+  id: number
+) => {
   return {
     name,
     value,
