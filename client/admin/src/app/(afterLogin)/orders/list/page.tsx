@@ -7,7 +7,9 @@ import { OrderTable } from '@/components/Table/OrderManagementTable/OrderTable'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Icon } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
-import { useState } from 'react'
+import type { OrderStatus } from '@tookscan/types'
+import { useSearchParams } from 'next/navigation'
+import { useEffect, useState } from 'react'
 import { orderSearchParams } from '../../_hooks'
 
 const orderViewsPage = () => {
@@ -19,6 +21,15 @@ const orderViewsPage = () => {
     queryFn: () => getOrderOverviews(searchParams),
   })
   const [selectedOrder, setSelectedOrder] = useState<string[]>([])
+  const orderStatus = useSearchParams().get('order-status')
+
+  useEffect(() => {
+    if (orderStatus) {
+      setSearchParams({
+        orderStatus: orderStatus as OrderStatus,
+      })
+    }
+  }, [orderStatus])
 
   const onSearch = (params: {
     searchType: string

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 
 interface DropDownProps {
@@ -33,6 +33,8 @@ const DropDown = ({
     onChange(value === 'undefined' ? undefined : value)
     setIsOpen(false)
   }
+
+  useEffect(() => {}, [])
 
   return (
     <div className="relative inline-block">
