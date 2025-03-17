@@ -7,7 +7,7 @@ const createApiClient = (
 ) => {
   return ky.create({
     prefixUrl: prefixUrl,
-    timeout: 5000,
+    timeout: 60 * 1000,
     retry: 0,
     headers,
     hooks: {
