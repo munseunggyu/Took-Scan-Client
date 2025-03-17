@@ -86,11 +86,11 @@ export const RestoreColumns = ({
       cell: ({ row }) => {
         const orderId = row.getValue('order_id')
         const orderNumber = row.getValue('order_number')
-        const status = row.getValue('order_status')
+        const status = row.original.status
 
         return (
           <Link
-            href={`/orders/arrival/${orderId}?orderNumber=${orderNumber}&status=${status}`}
+            href={`/orders/list/${orderId}?orderNumber=${orderNumber}&status=${status}`}
             className="underline"
           >
             {row.getValue('order_number')}
