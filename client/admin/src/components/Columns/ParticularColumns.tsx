@@ -8,7 +8,7 @@ import { Button, Icon, ScanStatusTag } from '@tookscan/components'
 import { CheckButton } from '@tookscan/components/ui/CheckButton'
 import { useModal } from '@tookscan/hooks'
 import type { ScanStatus } from '@tookscan/types'
-import { useEffect, useState } from 'react'
+import { memo, useEffect, useState } from 'react'
 import DropDown from '../DropDown'
 import { ScanButton } from '../ScanButton'
 
@@ -20,7 +20,11 @@ interface Particular extends RealDocument {
 export const ParticularColumns = (
   onSelectDocument: (documentId: number, isSelected: boolean) => void,
   editMode: boolean,
-  changeDocumentsData: (name: string, value: string, id: number) => void
+  changeDocumentsData: (
+    name: string,
+    value: string | number,
+    id: number
+  ) => void
 ): ColumnDef<Particular>[] => {
   return [
     {
@@ -52,18 +56,21 @@ export const ParticularColumns = (
       accessorKey: 'name',
       header: '책별명',
       cell: ({ row }) => {
-        const name = row.getValue('name') as number
+        const name = row.getValue('name') as string
         const id = row.original.id as number
-
+        const [localValue, setLocalValue] = useState(name)
         return !editMode ? (
           name
         ) : (
           <input
-            value={name}
+            value={localValue}
             className={'w-full rounded-md border p-2 outline-none'}
             disabled={!editMode}
             onChange={(e) => {
-              changeDocumentsData('name', e.target.value, id)
+              setLocalValue(e.target.value)
+            }}
+            onBlur={() => {
+              changeDocumentsData('name', localValue, id)
             }}
           />
         )
@@ -72,22 +79,27 @@ export const ParticularColumns = (
     {
       accessorKey: 'page_count',
       header: '페이지수',
-      cell: ({ row }) => {
+      cell: memo(({ row }) => {
         const page_count = row.getValue('page_count') as number
         const id = row.original.id as number
+        const [localValue, setLocalValue] = useState(page_count)
         return !editMode ? (
           page_count
         ) : (
           <input
-            value={page_count}
+            value={localValue}
             className={'w-full rounded-md border p-2 outline-none'}
             disabled={!editMode}
+            type="number"
             onChange={(e) => {
-              changeDocumentsData('page_count', e.target.value, id)
+              setLocalValue(Number(e.target.value))
+            }}
+            onBlur={() => {
+              changeDocumentsData('page_count', localValue, id)
             }}
           />
         )
-      },
+      }),
     },
     {
       accessorKey: 'recovery_option',
@@ -164,15 +176,20 @@ export const ParticularColumns = (
       cell: ({ row }) => {
         const additional_price = row.getValue('additional_price') as number
         const id = row.original.id as number
+        const [localValue, setLocalValue] = useState(additional_price)
         return !editMode ? (
           additional_price
         ) : (
           <input
-            value={additional_price}
+            value={localValue}
             className={'w-full rounded-md border p-2 outline-none'}
             disabled={!editMode}
+            type="number"
             onChange={(e) => {
-              changeDocumentsData('additional_price', e.target.value, id)
+              setLocalValue(Number(e.target.value))
+            }}
+            onBlur={() => {
+              changeDocumentsData('additional_price', localValue, id)
             }}
           />
         )
