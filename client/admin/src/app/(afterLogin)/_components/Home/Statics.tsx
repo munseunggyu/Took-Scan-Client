@@ -3,7 +3,7 @@
 import { DashBox } from '@/app/(afterLogin)/_components/Home/DashBox'
 import type { LayoutProps } from '@/types'
 import { Icon, Tag } from '@tookscan/components'
-import { AnalysisTable, DatePicker, VisitChart } from './'
+import { AnalysisTable, DatePicker } from './'
 
 const Page = ({ children }: LayoutProps) => {
   return <div className="flex flex-1 flex-col gap-6">{children}</div>
@@ -23,7 +23,7 @@ export const Statics = async () => {
             >
               <Icon id="binocular" width={26} height={26} /> 방문자
             </Tag>
-            <VisitChart />
+            {/* <VisitChart /> */}
           </div>
         </Page>
         <Page>
