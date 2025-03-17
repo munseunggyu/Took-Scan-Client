@@ -4,7 +4,7 @@ import { orderSearchParams } from '@/app/(afterLogin)/_hooks'
 import CountRow from '@/app/_components/CountRow'
 import DirectionDropDown from '@/app/_components/DirectionDropDown'
 import type { Document, OrderOverView, PaymentMethod } from '@/types/api'
-import { PaymentMapping } from '@/utils/order'
+import { easyPayMapping, PaymentMapping } from '@/utils/order'
 import type { ColumnDef } from '@tanstack/react-table'
 import { Icon, OrderStatusTag } from '@tookscan/components'
 import { CheckButton } from '@tookscan/components/ui/CheckButton'
@@ -150,10 +150,20 @@ export const OrderColumns = ({
       enableSorting: false,
       cell: ({ row }) => {
         const paymentMethod = row.getValue('payment_method') as PaymentMethod
-        const easy = row.original.easy_payment_provider
-        console.log('easy', easy)
+        const easy_payment_provider = row.original
+          .easy_payment_provider as keyof typeof easyPayMapping
         if (paymentMethod && paymentMethod.startsWith('EASY_PAY')) {
-          return `간편결제 ${easy} `
+          const key =
+            easy_payment_provider.toLowerCase() as keyof typeof easyPayMapping
+          const mapped = easyPayMapping[key] || {
+            label: easy_payment_provider,
+            color: 'text-gray-500',
+          }
+          return (
+            <div>
+              간편결제 - <span className={mapped?.color}>{mapped?.label}</span>
+            </div>
+          )
         }
 
         const txt = paymentMethod

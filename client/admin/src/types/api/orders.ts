@@ -66,15 +66,14 @@ export type PaymentMethod =
 
 export type EasyPaymentProvider =
   | 'TOSS_PAY'
-  | 'NAVERPAY'
-  | 'SAMSUNGPAY'
-  | 'APPLEPAY'
-  | 'LPAY'
-  | 'KAKAOPAY'
-  | 'PINPAY'
+  | 'NAVER_PAY'
+  | 'SAMSUNGP_AY'
+  | 'APPLE_PAY'
+  | 'L_PAY'
+  | 'KAKAO_PAY'
+  | 'PIN_PAY'
   | 'PAYCO'
-  | 'SSG'
-
+  | 'SSG_PAY'
 export interface OrderOverView {
   order_id: string
   order_number: string
@@ -163,7 +162,7 @@ export type OrderDetailRes = Common<{
   }
 }>
 
-export type PaymentRes = Common<{
+export interface PaymentData {
   documents_price: number
   delivery_price: number
   refund_price?: number
@@ -174,18 +173,11 @@ export type PaymentRes = Common<{
     | 'PHONE'
     | 'ACCOUNT_TRANSFER'
     | 'GIFT_VOUCHER'
-  payment_easy_pay?:
-    | 'TOSSPAY'
-    | 'NAVERPAY'
-    | 'SAMSUNGPAY'
-    | 'APPLEPAY'
-    | 'LPAY'
-    | 'KAKAOPAY'
-    | 'PINPAY'
-    | 'PAYCO'
-    | 'SSG'
+  payment_easy_pay?: EasyPaymentProvider
   total_price: number
-}>
+}
+
+export type PaymentRes = Common<PaymentData>
 
 export interface PdfResponse {
   success: boolean

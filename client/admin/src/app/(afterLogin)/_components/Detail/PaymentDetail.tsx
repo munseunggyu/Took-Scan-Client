@@ -3,6 +3,7 @@
 import { getPaymentOverview } from '@/api'
 import RefundOrderModal from '@/app/_components/RefundOrderModal'
 import yetPay from '@/assets/images/yetPay.svg'
+import type { PaymentData } from '@/types/api'
 import { useModal } from '@tookscan/hooks'
 import type { OrderStatus } from '@tookscan/types'
 import { formatWon } from '@tookscan/utils'
@@ -19,30 +20,6 @@ const PRE_PAYMENT_STATUSES: OrderStatus[] = [
 interface PaymentDetailProps {
   orderId: string
   status: OrderStatus // OrderStatus 타입 사용
-}
-
-interface PaymentData {
-  documents_price: number
-  delivery_price: number
-  refund_price?: number
-  payment_method:
-    | 'EASY_PAY'
-    | 'CARD'
-    | 'VERTUAL_ACCOUNT'
-    | 'PHONE'
-    | 'ACCOUNT_TRANSFER'
-    | 'GIFT_VOUCHER'
-  payment_easy_pay?:
-    | 'SSG'
-    | 'TOSSPAY'
-    | 'NAVERPAY'
-    | 'SAMSUNGPAY'
-    | 'APPLEPAY'
-    | 'LPAY'
-    | 'KAKAOPAY'
-    | 'PINPAY'
-    | 'PAYCO'
-  total_price: number
 }
 
 export const PaymentDetail = ({ orderId, status }: PaymentDetailProps) => {
