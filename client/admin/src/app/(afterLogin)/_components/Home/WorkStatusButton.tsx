@@ -18,7 +18,7 @@ export const WorkStatusButton = ({
 }: WorkStatusButtonProps) => {
   return (
     <Link
-      href={`/orders/list?order-status=${status}`}
+      href={`/orders/list${status ? `?order-status=${status}` : ''}`}
       className="relative flex w-24 flex-col items-center justify-center gap-3 rounded-2xl p-4 transition-colors duration-300 hover:bg-blue-pressed"
     >
       <Icon
