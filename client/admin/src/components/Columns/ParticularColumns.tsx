@@ -295,15 +295,34 @@ export const ParticularColumns = (
           }
         }, [status])
 
+        // 추후 변경 예정
         switch (status) {
           case 'UNABLE':
-            return <ScanButton type="workWait" disabled />
+            return (
+              <div className="flex gap-2">
+                <ScanButton type="workWait" disabled />
+                {/* 추후 제거 */}
+                <ScanButton type="checkFile" onClick={handleCheckFile} />
+              </div>
+            )
 
           case 'ENABLE':
-            return <ScanButton type="startScan" onClick={handleStartScan} />
+            return (
+              <div className="flex gap-2">
+                <ScanButton type="startScan" onClick={handleStartScan} />
+                {/* 추후 제거 */}
+                <ScanButton type="checkFile" onClick={handleCheckFile} />
+              </div>
+            )
 
           case 'IN_PROGRESS':
-            return <ScanButton type="scanning" disabled />
+            return (
+              <div className="flex gap-2">
+                <ScanButton type="scanning" disabled />
+                {/* 추후 제거 */}
+                <ScanButton type="checkFile" onClick={handleCheckFile} />
+              </div>
+            )
 
           case 'COMPLETED':
             return (
@@ -314,7 +333,13 @@ export const ParticularColumns = (
             )
 
           case 'FAILED':
-            return <ScanButton type="redoWork" onClick={handleStartScan} />
+            return (
+              <div className="flex gap-2">
+                <ScanButton type="redoWork" onClick={handleStartScan} />
+                {/* 추후 제거 */}
+                <ScanButton type="checkFile" onClick={handleCheckFile} />
+              </div>
+            )
 
           default:
             return null
