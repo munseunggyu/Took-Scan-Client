@@ -17,14 +17,14 @@ export type PaymentMethod =
 
 export type EasyPaymentProvider =
   | 'TOSS_PAY'
-  | 'NAVERPAY'
-  | 'SAMSUNGPAY'
-  | 'APPLEPAY'
-  | 'LPAY'
-  | 'KAKAOPAY'
-  | 'PINPAY'
+  | 'NAVER_PAY'
+  | 'SAMSUNGP_AY'
+  | 'APPLE_PAY'
+  | 'L_PAY'
+  | 'KAKAO_PAY'
+  | 'PIN_PAY'
   | 'PAYCO'
-  | 'SSG'
+  | 'SSG_PAY'
 
 export interface Document {
   name: string
