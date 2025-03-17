@@ -93,7 +93,11 @@ export const OrderList = () => {
     })
     setNewId((prev) => prev + 1)
   }
-  const changeDocumentsData = (name: string, value: string, id: number) => {
+  const changeDocumentsData = (
+    name: string,
+    value: string | number,
+    id: number
+  ) => {
     setDocuments((prev) => {
       return prev.map((item) => {
         if (item.id === id) {
