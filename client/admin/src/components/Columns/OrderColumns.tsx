@@ -175,6 +175,14 @@ export const OrderColumns = ({
             value: 'PAYMENT_WAITING',
           },
           {
+            label: '업체 도착',
+            value: 'COMPANY_ARRIVED',
+          },
+          {
+            label: '결제 대기',
+            value: 'PAYMENT_WAITING',
+          },
+          {
             label: '결제 완료',
             value: 'PAYMENT_COMPLETED',
           },
@@ -185,6 +193,14 @@ export const OrderColumns = ({
           {
             label: '스캔 중',
             value: 'SCAN_IN_PROGRESS',
+          },
+          {
+            label: '복원 중',
+            value: 'RECOVERY_IN_PROGRESS',
+          },
+          {
+            label: '배송 대기',
+            value: 'POST_WAITING',
           },
           {
             label: '작업 완료',
