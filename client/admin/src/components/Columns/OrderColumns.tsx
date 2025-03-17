@@ -179,6 +179,10 @@ export const OrderColumns = ({
             value: 'PAYMENT_COMPLETED',
           },
           {
+            label: '스캔 대기',
+            value: 'SCAN_WAITING',
+          },
+          {
             label: '스캔 중',
             value: 'SCAN_IN_PROGRESS',
           },
