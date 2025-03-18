@@ -1,10 +1,12 @@
 'use client'
 
+import { postOrderStatus } from '@/api'
 import { orderSearchParams } from '@/app/(afterLogin)/_hooks'
 import CountRow from '@/app/_components/CountRow'
 import DirectionDropDown from '@/app/_components/DirectionDropDown'
 import type { Document, OrderOverView, PaymentMethod } from '@/types/api'
 import { easyPayMapping, PaymentMapping } from '@/utils/order'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { ColumnDef } from '@tanstack/react-table'
 import { Icon, OrderStatusTag } from '@tookscan/components'
 import { CheckButton } from '@tookscan/components/ui/CheckButton'
@@ -25,8 +27,58 @@ export const OrderColumns = ({
   setSelectedOrder,
   selectedOrder,
 }: Props): ColumnDef<OrderOverView>[] => {
+  const queryClient = useQueryClient()
   const { searchParams, setSearchParams, onChangeSort } = orderSearchParams()
-
+  const orderStatusList = [
+    {
+      label: '전체',
+      value: 'undefined',
+    },
+    {
+      label: '신청 완료',
+      value: 'APPLY_COMPLETED',
+    },
+    {
+      label: '업체 도착',
+      value: 'COMPANY_ARRIVED',
+    },
+    {
+      label: '결제 대기',
+      value: 'PAYMENT_WAITING',
+    },
+    {
+      label: '결제 완료',
+      value: 'PAYMENT_COMPLETED',
+    },
+    {
+      label: '스캔 대기',
+      value: 'SCAN_WAITING',
+    },
+    {
+      label: '스캔 중',
+      value: 'SCAN_IN_PROGRESS',
+    },
+    {
+      label: '복원 중',
+      value: 'RECOVERY_IN_PROGRESS',
+    },
+    {
+      label: '배송 대기',
+      value: 'POST_WAITING',
+    },
+    {
+      label: '작업 완료',
+      value: 'ALL_COMPLETED',
+    },
+    {
+      label: '취소 접수',
+      value: 'CANCEL',
+    },
+    {
+      label: 'A/S 접수',
+      value: 'AS',
+    },
+  ]
   return [
     {
       accessorKey: 'order_id',
@@ -176,60 +228,9 @@ export const OrderColumns = ({
     {
       accessorKey: 'order_status',
       header: () => {
-        const steps = [
-          {
-            label: '전체',
-            value: 'undefined',
-          },
-          {
-            label: '신청 완료',
-            value: 'APPLY_COMPLETED',
-          },
-          {
-            label: '업체 도착',
-            value: 'COMPANY_ARRIVED',
-          },
-          {
-            label: '결제 대기',
-            value: 'PAYMENT_WAITING',
-          },
-          {
-            label: '결제 완료',
-            value: 'PAYMENT_COMPLETED',
-          },
-          {
-            label: '스캔 대기',
-            value: 'SCAN_WAITING',
-          },
-          {
-            label: '스캔 중',
-            value: 'SCAN_IN_PROGRESS',
-          },
-          {
-            label: '복원 중',
-            value: 'RECOVERY_IN_PROGRESS',
-          },
-          {
-            label: '배송 대기',
-            value: 'POST_WAITING',
-          },
-          {
-            label: '작업 완료',
-            value: 'ALL_COMPLETED',
-          },
-          {
-            label: '취소 접수',
-            value: 'CANCEL',
-          },
-          {
-            label: 'A/S 접수',
-            value: 'AS',
-          },
-        ]
-
         return (
           <DropDown
-            options={steps}
+            options={orderStatusList}
             onChange={(value) => {
               setSearchParams({
                 orderStatus: value as OrderStatus,
@@ -250,9 +251,45 @@ export const OrderColumns = ({
         )
       },
       enableSorting: false,
-      cell: ({ row }) => (
-        <OrderStatusTag status={row.getValue('order_status')} />
-      ),
+      cell: ({ row }) => {
+        const orderId = row.original.order_id
+        const { mutate } = useMutation({
+          mutationFn: (value: OrderStatus) => postOrderStatus([orderId], value),
+          onSuccess: () => {
+            queryClient.invalidateQueries({
+              predicate: (query) => {
+                const queryKey = query.queryKey
+                return queryKey[0] === 'orders' && queryKey[1] === 'list'
+              },
+            })
+          },
+        })
+        const changeStatus = (value: OrderStatus) => {
+          mutate(value)
+        }
+        return (
+          <div>
+            <DropDown
+              options={orderStatusList.filter(
+                (status) => status.value !== 'undefined'
+              )}
+              onChange={(value) => {
+                changeStatus(value as OrderStatus)
+              }}
+            >
+              <div className="flex items-center gap-1">
+                <OrderStatusTag status={row.getValue('order_status')} />
+                <Icon
+                  id="control"
+                  className="relative bottom-[2px] rotate-180 text-text-assistive"
+                  width={16}
+                  height={16}
+                />
+              </div>
+            </DropDown>
+          </div>
+        )
+      },
     },
     {
       accessorKey: 'order_date',
