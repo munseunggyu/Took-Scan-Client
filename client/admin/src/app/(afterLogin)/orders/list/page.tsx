@@ -15,11 +15,17 @@ import { orderSearchParams } from '../../_hooks'
 const orderViewsPage = () => {
   const queryClient = useQueryClient()
   const { searchParams, setSearchParams } = orderSearchParams()
+  const [pageInfo, setPageInfo] = useState({
+    total_page: 0,
+    total_item: 0,
+    current_page: 0,
+  })
   const { openModal, closeModal } = useModal()
   const { data, isLoading } = useQuery({
     queryKey: ['orders', 'list', searchParams],
     queryFn: () => getOrderOverviews(searchParams),
   })
+
   const [selectedOrder, setSelectedOrder] = useState<string[]>([])
   const orderStatus = useSearchParams().get('order-status')
 
@@ -75,6 +81,15 @@ const orderViewsPage = () => {
 
   const totalCount = restoreData?.page_info.total_item
 
+  useEffect(() => {
+    if (!data || !data.data) return
+    setPageInfo({
+      total_page: data.data.page_info.total_page,
+      total_item: data.data.page_info.total_item,
+      current_page: data.data.page_info.current_page,
+    })
+  }, [data])
+
   const handleDeleteOrderModal = () => {
     openModal(
       <DeleteOrderModal
@@ -106,25 +121,31 @@ const orderViewsPage = () => {
         }}
       />
       <section className="mt-4 flex flex-1 flex-col space-y-6 rounded-3xl bg-white p-6">
-        <div className="relative ml-auto">
-          <DropDown
-            options={sizeOptions}
-            onChange={(value) => {
-              setSearchParams({ size: value as number })
-            }}
-          >
-            <div className="flex items-center gap-2 whitespace-nowrap">
-              <span className="text-sm font-semibold">
-                {searchParams.size}개씩 보기
-              </span>
-              <Icon
-                id="control"
-                className="relative bottom-[2px] rotate-180 text-text-assistive"
-                width={16}
-                height={16}
-              />
-            </div>
-          </DropDown>
+        <div className="flex items-center justify-between">
+          <h1 className="text-[1.5rem] font-semibold">
+            전체{' '}
+            <span className="text-blue-primary">{pageInfo.total_item}</span>
+          </h1>
+          <div className="relative ml-auto">
+            <DropDown
+              options={sizeOptions}
+              onChange={(value) => {
+                setSearchParams({ size: value as number })
+              }}
+            >
+              <div className="flex items-center gap-2 whitespace-nowrap">
+                <span className="text-sm font-semibold">
+                  {searchParams.size}개씩 보기
+                </span>
+                <Icon
+                  id="control"
+                  className="relative bottom-[2px] rotate-180 text-text-assistive"
+                  width={16}
+                  height={16}
+                />
+              </div>
+            </DropDown>
+          </div>
         </div>
         <SelectBar
           onDelete={handleDeleteOrderModal}
@@ -151,8 +172,8 @@ const orderViewsPage = () => {
         </div>
         <div className="flex justify-center">
           <Pagination
-            totalPages={restoreData?.page_info.total_page || 0}
-            currentPage={restoreData?.page_info.current_page || 1}
+            totalPages={pageInfo.total_page || 0}
+            currentPage={pageInfo.current_page || 1}
             onPageChange={(value) => {
               setSearchParams({
                 page: value,
