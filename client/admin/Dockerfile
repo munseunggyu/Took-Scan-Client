@@ -15,7 +15,7 @@ WORKDIR /app/client/admin
 RUN pnpm build
 
 FROM node:22-alpine AS runner
-WORKDIR /app
+WORKDIR /app/client/admin
 
 COPY --from=builder /app/client/admin/package.json ./client/admin/package.json
 COPY --from=builder /app/client/admin/.next ./client/admin/.next
