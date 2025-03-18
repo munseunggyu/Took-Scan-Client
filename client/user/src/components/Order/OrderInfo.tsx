@@ -54,7 +54,6 @@ export const OrderInfo = ({
     { label: '주문 일시', value: orderData.order_date },
     { label: '주문자 명', value: orderData.receiver_name },
     { label: '이메일', value: orderData.user_info.email },
-    { label: '배송지', value: orderData.address },
 
     ...(orderData.receiver_name !== '' && orderData.delivery_price > 0
       ? [{ label: '배송 정보', value: orderData.address }]
@@ -85,60 +84,64 @@ export const OrderInfo = ({
           ) || 0
         ),
       },
-      {
-        label: (
-          <div>
-            <div className="flex flex-row items-center gap-2 text-blue-primary caption1">
-              할인금액
-            </div>
-            <div className="flex flex-row">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 16 16"
-                fill="none"
-              >
-                <path
-                  opacity="0.3"
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                  d="M8.00002 2.65216L10.351 1.51432L11.4206 3.89717L13.953 4.53674L13.2407 7.04964L14.7695 9.16736L12.6086 10.6345L12.4185 13.2395L9.8201 12.9743L8.00002 14.8477L6.17994 12.9743L3.58154 13.2395L3.39142 10.6345L1.23051 9.16736L2.75931 7.04964L2.04701 4.53674L4.57939 3.89717L5.64899 1.51432L8.00002 2.65216Z"
-                  fill="#5592FC"
-                />
-                <path
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                  d="M6.60729 10.2656L10.4261 6.1997L9.52756 5.30111L5.7087 9.36703L6.60729 10.2656Z"
-                  fill="#5592FC"
-                />
-                <path
-                  opacity="0.3"
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                  d="M8.76374 9.88169C8.76374 9.24844 9.27629 8.73603 9.9094 8.73603C10.5413 8.73603 11.0551 9.24844 11.0551 9.88169C11.0551 10.5149 10.5413 11.0273 9.9094 11.0273C9.27629 11.0273 8.76374 10.5149 8.76374 9.88169Z"
-                  fill="#5592FC"
-                />
-                <path
-                  opacity="0.3"
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                  d="M6.09055 4.91962C6.72249 4.91962 7.23621 5.43203 7.23621 6.06528C7.23621 6.69969 6.72249 7.21094 6.09055 7.21094C5.45744 7.21094 4.94489 6.69969 4.94489 6.06528C4.94489 5.43203 5.45744 4.91962 6.09055 4.91962Z"
-                  fill="#5592FC"
-                />
-              </svg>
-              <div className="text-blue-primary caption2">
-                {orderData.coupon_name}
-              </div>
-            </div>
-          </div>
-        ),
-        value: (
-          <span className="text-blue-primary">
-            - {formatWon(orderData.discount_price || 0)}
-          </span>
-        ),
-      },
+      ...(orderData.discount_price && orderData.discount_price > 0
+        ? [
+            {
+              label: (
+                <div>
+                  <div className="flex flex-row items-center gap-2 text-blue-primary caption1">
+                    할인 금액
+                  </div>
+                  <div className="flex flex-row">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                    >
+                      <path
+                        opacity="0.3"
+                        fillRule="evenodd"
+                        clipRule="evenodd"
+                        d="M8.00002 2.65216L10.351 1.51432L11.4206 3.89717L13.953 4.53674L13.2407 7.04964L14.7695 9.16736L12.6086 10.6345L12.4185 13.2395L9.8201 12.9743L8.00002 14.8477L6.17994 12.9743L3.58154 13.2395L3.39142 10.6345L1.23051 9.16736L2.75931 7.04964L2.04701 4.53674L4.57939 3.89717L5.64899 1.51432L8.00002 2.65216Z"
+                        fill="#5592FC"
+                      />
+                      <path
+                        fillRule="evenodd"
+                        clipRule="evenodd"
+                        d="M6.60729 10.2656L10.4261 6.1997L9.52756 5.30111L5.7087 9.36703L6.60729 10.2656Z"
+                        fill="#5592FC"
+                      />
+                      <path
+                        opacity="0.3"
+                        fillRule="evenodd"
+                        clipRule="evenodd"
+                        d="M8.76374 9.88169C8.76374 9.24844 9.27629 8.73603 9.9094 8.73603C10.5413 8.73603 11.0551 9.24844 11.0551 9.88169C11.0551 10.5149 10.5413 11.0273 9.9094 11.0273C9.27629 11.0273 8.76374 10.5149 8.76374 9.88169Z"
+                        fill="#5592FC"
+                      />
+                      <path
+                        opacity="0.3"
+                        fillRule="evenodd"
+                        clipRule="evenodd"
+                        d="M6.09055 4.91962C6.72249 4.91962 7.23621 5.43203 7.23621 6.06528C7.23621 6.69969 6.72249 7.21094 6.09055 7.21094C5.45744 7.21094 4.94489 6.69969 4.94489 6.06528C4.94489 5.43203 5.45744 4.91962 6.09055 4.91962Z"
+                        fill="#5592FC"
+                      />
+                    </svg>
+                    <div className="text-blue-primary caption2">
+                      {orderData.coupon_name}
+                    </div>
+                  </div>
+                </div>
+              ),
+              value: (
+                <span className="text-blue-primary">
+                  - {formatWon(orderData.discount_price)}
+                </span>
+              ),
+            },
+          ]
+        : []),
       {
         label: (
           <div className="flex flex-row items-center gap-2 caption1">
@@ -237,8 +240,8 @@ export const OrderInfo = ({
                 fill="#5592FC"
               />
               <path
-                fillRule="evenodd"
-                clipRule="evenodd"
+                fill-rule="evenodd"
+                clip-rule="evenodd"
                 d="M6.78658 5.33398H11.8775C12.8204 5.33398 13.332 5.84566 13.332 6.78853V11.8794C13.332 12.8223 12.8204 13.334 11.8775 13.334H6.78658C5.84371 13.334 5.33203 12.8223 5.33203 11.8794V6.78853C5.33203 5.84566 5.84371 5.33398 6.78658 5.33398Z"
                 fill="#5592FC"
               />
