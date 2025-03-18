@@ -10,9 +10,11 @@ import {
   ApplyProvider,
   useApplyContext,
 } from '@/app/(nonRoot)/apply/_contexts/ApplyContext'
+import { isPromotionDeploy } from '@/utils'
 import { Banner } from '@tookscan/components'
 import { useAuth } from '@tookscan/hooks'
 import clsx from 'clsx'
+import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
 const ApplyContent = () => {
@@ -25,6 +27,14 @@ const ApplyContent = () => {
   const { isLogin, isLoading: authIsLoading } = useAuth()
   const [isOnboarding, setIsOnboarding] = useState(false)
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
+  const router = useRouter()
+
+  useEffect(() => {
+    if (isPromotionDeploy()) {
+      alert('데모 운영 기간이 끝났습니다.')
+      router.push('/')
+    }
+  }, [])
 
   useEffect(() => {
     if (!isLogin && !authIsLoading) setIsOnboarding(true)

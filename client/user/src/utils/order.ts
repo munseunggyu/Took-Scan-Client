@@ -1,4 +1,4 @@
-import { isPromotion } from '@/utils/isPromotion'
+import { isPromotion, isPromotionDeploy } from '@/utils/isPromotion'
 
 export const easyPayMapping = {
   toss_pay: { label: '토스페이', color: 'text-blue-500' },
@@ -62,6 +62,8 @@ export const orderInfo = (data: {
 }) => [
   { label: '주문 상품', value: data.document_description },
   { label: '주문 번호', value: data.order_number.toString() },
-  ...(!isPromotion() ? [{ label: '배송 정보', value: data.address }] : []), // TODO: 나중에 배송비가 0원이라면 배송 정보를 보여주지 않도록 수정
+  ...(!isPromotion() || !isPromotionDeploy()
+    ? [{ label: '배송 정보', value: data.address }]
+    : []), // TODO: 나중에 배송비가 0원이라면 배송 정보를 보여주지 않도록 수정
   { label: '결제 수단', value: data.payment_method },
 ]

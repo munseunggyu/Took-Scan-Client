@@ -1,5 +1,6 @@
 'use client'
 
+import { isPromotionDeploy } from '@/utils'
 import { Button } from '@tookscan/components'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
@@ -67,6 +68,7 @@ export const Service = () => {
                 variant="primary"
                 size="md"
                 onClick={() => router.push('/apply')}
+                disabled={isPromotionDeploy()}
               >
                 스캔하러 가기
               </Button>

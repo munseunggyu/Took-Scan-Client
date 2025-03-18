@@ -1,6 +1,6 @@
 'use client'
 
-import { isPromotion } from '@/utils'
+import { isPromotion, isPromotionDeploy } from '@/utils'
 import { useMutation } from '@tanstack/react-query'
 import { logout } from '@tookscan/api'
 import { Icon } from '@tookscan/components'
@@ -101,9 +101,16 @@ export const ClientHeader = () => {
             <Link href="/price" className="text-black hover:text-blue-primary">
               가격안내
             </Link>
-            <Link href="/apply" className="text-black hover:text-blue-primary">
-              스캔하기
-            </Link>
+            {isPromotionDeploy() ? (
+              <div className="text-black-200">스캔하기</div>
+            ) : (
+              <Link
+                href="/apply"
+                className="text-black hover:text-blue-primary"
+              >
+                스캔하기
+              </Link>
+            )}
             {isLogin && (
               <Link
                 href="/profile/order"
@@ -207,13 +214,19 @@ export const ClientHeader = () => {
                     </Link>
                     <div className="w-4/5 border-t border-gray-400"></div>
 
-                    <Link
-                      href="/apply"
-                      className="w-full py-4 text-center hover:text-blue-primary"
-                      onClick={() => setMenuOpen(false)}
-                    >
-                      스캔하기
-                    </Link>
+                    {isPromotionDeploy() ? (
+                      <div className="w-full py-4 text-center text-black-200">
+                        스캔하기
+                      </div>
+                    ) : (
+                      <Link
+                        href="/apply"
+                        className="w-full py-4 text-center hover:text-blue-primary"
+                        onClick={() => setMenuOpen(false)}
+                      >
+                        스캔하기
+                      </Link>
+                    )}
 
                     <div className="w-4/5 border-t border-gray-400"></div>
                     {!isPromotion() && (
@@ -246,13 +259,19 @@ export const ClientHeader = () => {
                       마이페이지
                     </Link>
                     <div className="w-4/5 border-t border-gray-400"></div>
-                    <Link
-                      href="/apply"
-                      className="w-full py-4 text-center hover:text-blue-primary"
-                      onClick={() => setMenuOpen(false)}
-                    >
-                      스캔하기
-                    </Link>
+                    {isPromotionDeploy() ? (
+                      <div className="w-full py-4 text-center text-black-200">
+                        스캔하기
+                      </div>
+                    ) : (
+                      <Link
+                        href="/apply"
+                        className="w-full py-4 text-center hover:text-blue-primary"
+                        onClick={() => setMenuOpen(false)}
+                      >
+                        스캔하기
+                      </Link>
+                    )}
                     <div className="w-4/5 border-t border-gray-400"></div>
 
                     <Link
