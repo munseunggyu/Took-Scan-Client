@@ -7,7 +7,6 @@ import {
   TitleLabel,
 } from '@tookscan/components'
 import { useEffect, useState } from 'react'
-import Section from '../../../../user/src/app/(nonRoot)/apply/_components/Step/Section'
 
 import type { DetailUser } from '@/api/user'
 import { getUserDetail, putUserDetail } from '@/api/user'
@@ -149,7 +148,7 @@ const UserDetailModal = ({
         </div>
         <div className="max-h-[70vh] overflow-y-auto px-4 py-4">
           <div className="flex flex-col gap-4">
-            <Section>
+            <div className="flex flex-col gap-1">
               <TitleLabel size="lg" title="아이디" type="disabled" />
               <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
                 <input
@@ -159,8 +158,8 @@ const UserDetailModal = ({
                   value={userData.serialId}
                 />
               </div>
-            </Section>
-            <Section>
+            </div>
+            <div className="flex flex-col gap-1">
               <TitleLabel size="lg" type="required" title="이름" />
               <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
                 <input
@@ -171,8 +170,8 @@ const UserDetailModal = ({
                   placeholder="홍길동"
                 />
               </div>
-            </Section>
-            <Section>
+            </div>
+            <div className="flex flex-col gap-1">
               <TitleLabel size="lg" type="required" title="전화번호" />
               <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
                 <input
@@ -183,8 +182,8 @@ const UserDetailModal = ({
                   placeholder="010-1234-5678"
                 />
               </div>
-            </Section>
-            <Section>
+            </div>
+            <div className="flex flex-col gap-1">
               <TitleLabel size="lg" type="required" title="이메일" />
               <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
                 <input
@@ -195,8 +194,8 @@ const UserDetailModal = ({
                   placeholder="example@domain.com"
                 />
               </div>
-            </Section>
-            <Section>
+            </div>
+            <div className="flex flex-col gap-1">
               <TitleLabel size="lg" title="메모" type="disabled" />
               <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
                 <input
@@ -207,8 +206,8 @@ const UserDetailModal = ({
                   placeholder="특이사항 등을 입력해주세요."
                 />
               </div>
-            </Section>
-            <Section>
+            </div>
+            <div className="flex flex-col gap-1">
               <TitleLabel size="lg" type="required" title="주소" />
               <div className="flex w-full items-center justify-between gap-2 rounded-md bg-blue-secondary p-4">
                 <input
@@ -241,8 +240,8 @@ const UserDetailModal = ({
                   주소 검색
                 </Button>
               </div>
-            </Section>
-            <Section>
+            </div>
+            <div className="flex flex-col gap-1">
               <TitleLabel size="lg" title="상세주소" type="disabled" />
               <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
                 <input
@@ -253,7 +252,7 @@ const UserDetailModal = ({
                   placeholder="상세주소를 입력해주세요."
                 />
               </div>
-            </Section>
+            </div>
           </div>
         </div>
         <div className="flex w-full gap-3 border-t p-4">
