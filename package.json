@@ -16,7 +16,8 @@
     "build:user": "pnpm --filter user build",
     "build:admin": "pnpm --filter admin build",
     "clean": "pnpm clean && turbo clean && rm -rf node_modules",
-    "test": "turbo run test"
+    "test": "turbo run test",
+    "analyze": "ANALYZE=true pnpm run build"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.62.7",
