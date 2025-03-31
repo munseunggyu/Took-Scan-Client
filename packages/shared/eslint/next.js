@@ -36,5 +36,9 @@ module.exports = {
   overrides: [{ files: ['*.js?(x)', '*.ts?(x)'] }],
   rules: {
     '@typescript-eslint/consistent-type-imports': ['error'],
+    'max-lines': [
+      'warn',
+      { max: 250, skipBlankLines: true, skipComments: true },
+    ],
   },
 }
