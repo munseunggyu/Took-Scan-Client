@@ -2,16 +2,13 @@
 
 import { getGuestOrder, getOrderDetail } from '@/api'
 import scanLoadingImage from '@/assets/images/scanLoading.svg'
-import scanAnimation from '@/assets/Loading.json'
 import { Error } from '@/components'
 import { useQuery } from '@tanstack/react-query'
 import { Button } from '@tookscan/components'
 import { useAuth } from '@tookscan/hooks'
-import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-const Lottie = dynamic(() => import('lottie-react'), { ssr: false })
 
 const ScanLoadingPage = () => {
   const { isLogin } = useAuth()
@@ -47,11 +44,11 @@ const ScanLoadingPage = () => {
             width={280}
             height={260}
           />
-          <Lottie
-            animationData={scanAnimation}
-            className="mt-[3rem] h-[4rem] w-[4rem]"
-          />
+
           <p className="mt-4 text-blue-primary btn1">스캔 중이에요.</p>
+          <div className="flex h-[100px] w-[100px] items-center justify-center">
+            <div className="loading"></div>
+          </div>
         </div>
 
         <p className="mt-4 text-gray-400 caption1">
