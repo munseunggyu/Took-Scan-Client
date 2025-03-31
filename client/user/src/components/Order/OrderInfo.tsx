@@ -5,7 +5,7 @@ import { PaymentLabel } from '@/app/(nonRoot)/profile/order/_components/PaymentL
 import { StepNav } from '@/components/Order/StepNav'
 import { steps } from '@/utils/order'
 import { useQuery } from '@tanstack/react-query'
-import { Button, Tag } from '@tookscan/components'
+import { Button, Icon, Tag } from '@tookscan/components'
 import { useCopy, useModal, useToast } from '@tookscan/hooks'
 import { formatWon } from '@tookscan/utils'
 import domtoimage from 'dom-to-image'
@@ -227,25 +227,12 @@ export const OrderInfo = ({
             {orderData.order_number}
           </span>
           <button onClick={() => copy(orderData.order_number)}>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-            >
-              <path
-                opacity="0.3"
-                d="M10.665 3.99935H6.0013C4.89673 3.99935 4.0013 4.89478 4.0013 5.99935V10.6631C3.13587 10.6204 2.66797 10.1131 2.66797 9.21147V4.12056C2.66797 3.17769 3.17964 2.66602 4.12251 2.66602H9.21342C10.1151 2.66602 10.6224 3.13392 10.665 3.99935Z"
-                fill="#5592FC"
-              />
-              <path
-                fill-rule="evenodd"
-                clip-rule="evenodd"
-                d="M6.78658 5.33398H11.8775C12.8204 5.33398 13.332 5.84566 13.332 6.78853V11.8794C13.332 12.8223 12.8204 13.334 11.8775 13.334H6.78658C5.84371 13.334 5.33203 12.8223 5.33203 11.8794V6.78853C5.33203 5.84566 5.84371 5.33398 6.78658 5.33398Z"
-                fill="#5592FC"
-              />
-            </svg>
+            <Icon
+              id="duplicate"
+              width={26}
+              height={26}
+              className="relative bottom-[1px] text-blue-primary"
+            />
           </button>
         </div>
       </div>
@@ -334,25 +321,14 @@ export const OrderInfo = ({
           variant="secondary"
           size="md"
           onClick={handleSaveImage}
-          className="w-full flex-1"
+          className="flex w-full flex-1 items-center gap-2"
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="20"
-            height="20"
-            viewBox="0 0 20 20"
-            fill="none"
-          >
-            <path
-              d="M14.1654 3.33398H4.9987C3.99129 3.33398 3.33203 3.91732 3.33203 5.00065V15.0007C3.33203 16.084 3.99129 16.6673 4.9987 16.6673H14.9987C15.9987 16.6673 16.6654 16.084 16.6654 15.0007V6.00657C16.6654 5.89607 16.6215 5.79009 16.5433 5.71195L14.1654 3.33398ZM14.1654 9.16732H5.83203V3.33398H14.1654V9.16732Z"
-              fill="#5592FC"
-            />
-            <path
-              opacity="0.3"
-              d="M12.0833 3.33398H10.4167C10.1865 3.33398 10 3.52053 10 3.75065V7.08398C10 7.3141 10.1865 7.50065 10.4167 7.50065H12.0833C12.3135 7.50065 12.5 7.3141 12.5 7.08398V3.75065C12.5 3.52053 12.3135 3.33398 12.0833 3.33398Z"
-              fill="#5592FC"
-            />
-          </svg>
+          <Icon
+            id="plus"
+            className="relative bottom-[1px]"
+            width={18}
+            height={18}
+          />
           이미지 저장
         </Button>
         <Button
