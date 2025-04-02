@@ -33,14 +33,25 @@ const Purchase = ({
   setIsDropdownOpen,
 }: PurchaseProps) => {
   const { step, context, setStep } = useApplyFunnel()
+
+  // Step1에서는 books만 있으면 됨
+  if (step === 'Step1' && !('books' in context)) {
+    return null
+  }
+
+  // Step2, Step3에서는 추가 정보 필요
   if (
-    !('shippingInfo' in context) ||
-    !('terms' in context) ||
-    !('couponInfo' in context)
+    (step === 'Step2' || step === 'Step3') &&
+    (!('shippingInfo' in context) || !('books' in context))
   ) {
     return null
   }
-  const { books, shippingInfo, terms, couponInfo } = context
+
+  const books = context.books
+  const shippingInfo =
+    'shippingInfo' in context ? context.shippingInfo : undefined
+  const terms = 'terms' in context ? context.terms : undefined
+  const couponInfo = 'couponInfo' in context ? context.couponInfo : undefined
   const { isLogin } = useAuth()
   const { discountCost, finalCost } = useBookCost({
     books,
@@ -82,7 +93,7 @@ const Purchase = ({
     onSuccess: (response) => {
       if (response?.success && response.data?.order_number) {
         router.push(
-          `/apply/success?order=${response.data.order_number}&name=${shippingInfo.recipient}`
+          `/apply/success?order=${response.data.order_number}&name=${shippingInfo?.recipient}`
         )
       } else {
         throw new Error('올바른 응답이 아닙니다.')
@@ -164,19 +175,19 @@ const Purchase = ({
           | 'SPRING',
       })),
       delivery_info: {
-        receiver_name: shippingInfo.recipient,
-        phone_number: shippingInfo.phone.replace(/-/g, ''),
-        email: shippingInfo.email,
-        request: shippingInfo.request,
+        receiver_name: shippingInfo?.recipient || '',
+        phone_number: shippingInfo?.phone.replace(/-/g, '') || '',
+        email: shippingInfo?.email || '',
+        request: shippingInfo?.request || '',
         address: {
-          address_name: shippingInfo.address,
-          region_1depth_name: shippingInfo.region_1depth_name,
-          region_2depth_name: shippingInfo.region_2depth_name,
-          region_3depth_name: shippingInfo.region_3depth_name,
-          region_4depth_name: shippingInfo.region_4depth_name,
-          address_detail: shippingInfo.addressDetail,
-          longitude: shippingInfo.longitude,
-          latitude: shippingInfo.latitude,
+          address_name: shippingInfo?.address || '',
+          region_1depth_name: shippingInfo?.region_1depth_name || '',
+          region_2depth_name: shippingInfo?.region_2depth_name || '',
+          region_3depth_name: shippingInfo?.region_3depth_name || '',
+          region_4depth_name: shippingInfo?.region_4depth_name || '',
+          address_detail: shippingInfo?.addressDetail || '',
+          longitude: shippingInfo?.longitude || 0,
+          latitude: shippingInfo?.latitude || 0,
         },
       },
       coupon_id: couponInfo?.id,
@@ -186,41 +197,41 @@ const Purchase = ({
   }
 
   const isButtonDisabled = () => {
-    const TermsAccepted =
-      terms.applyTerms1 &&
-      terms.applyTerms2 &&
-      terms.applyTerms3 &&
-      terms.applyTerms4
     if (books.length === 0) return true
 
     if (step === 'Step3') {
-      return !TermsAccepted
+      return !(
+        terms?.service &&
+        terms?.privacy &&
+        terms?.shipping &&
+        terms?.additional
+      )
     }
 
     if (step === 'Step2') {
       if (isPromotion()) {
         return !(
-          shippingInfo.recipient &&
-          shippingInfo.phone &&
-          shippingInfo.email &&
-          isValidEmail(shippingInfo.email)
+          shippingInfo?.recipient &&
+          shippingInfo?.phone &&
+          shippingInfo?.email &&
+          isValidEmail(shippingInfo?.email)
         )
       }
       if (hasNonDropBooks(books)) {
         return !(
-          shippingInfo.recipient &&
-          shippingInfo.phone &&
-          shippingInfo.email &&
-          isValidEmail(shippingInfo.email) &&
-          shippingInfo.address &&
-          shippingInfo.addressDetail
+          shippingInfo?.recipient &&
+          shippingInfo?.phone &&
+          shippingInfo?.email &&
+          isValidEmail(shippingInfo?.email) &&
+          shippingInfo?.address &&
+          shippingInfo?.addressDetail
         )
       }
       return !(
-        shippingInfo.recipient &&
-        shippingInfo.phone &&
-        shippingInfo.email &&
-        isValidEmail(shippingInfo.email)
+        shippingInfo?.recipient &&
+        shippingInfo?.phone &&
+        shippingInfo?.email &&
+        isValidEmail(shippingInfo?.email)
       )
     }
 

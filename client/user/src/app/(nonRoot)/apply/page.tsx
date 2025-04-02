@@ -129,17 +129,15 @@ const ApplyContent = () => {
             <StepSheet />
           </div>
 
-       
-          
-            <div className="hidden w-full lg:block">
-              <Purchase
-                handleNextPage={handleNextPage}
-                handlePrevPage={handlePrevPage}
-                isDropdownOpen={isDropdownOpen}
-                setIsDropdownOpen={setIsDropdownOpen}
-              />
-            </div>
-       
+          {/* 데스크톱에서만 보이는 Purchase */}
+          <div className="hidden w-full lg:block">
+            <Purchase
+              handleNextPage={handleNextPage}
+              handlePrevPage={handlePrevPage}
+              isDropdownOpen={isDropdownOpen}
+              setIsDropdownOpen={setIsDropdownOpen}
+            />
+          </div>
         </div>
       </div>
 
