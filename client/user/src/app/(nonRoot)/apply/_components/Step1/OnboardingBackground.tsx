@@ -1,13 +1,12 @@
 'use client'
 import { Section } from '@/app/(nonRoot)/apply/_components'
 import { RestoreIcon } from '@/app/(nonRoot)/apply/_components/Step/RestoreIcon'
-import { useApplyContext } from '@/app/(nonRoot)/apply/_contexts/ApplyContext'
+import { useApplyFunnel } from '@/app/(nonRoot)/apply/_contexts/ApplyFunnelProvider'
 import { InputField, TitleLabel } from '@tookscan/components'
-
 import { useState } from 'react'
 
 const OnboardingBackground = () => {
-  useApplyContext()
+  const { context, setStep } = useApplyFunnel()
   const [currentBook, setCurrentBook] = useState({
     name: '',
     pages: '',
@@ -16,6 +15,22 @@ const OnboardingBackground = () => {
 
   const handleChange = (key: string, value: string) => {
     setCurrentBook((prev) => ({ ...prev, [key]: value }))
+  }
+
+  const handleSubmit = () => {
+    setStep('Step1', {
+      ...context,
+      books: [
+        ...context.books,
+        {
+          name: currentBook.name,
+          pages: Number(currentBook.pages),
+          restoreOption: 'RAW',
+          request: currentBook.request,
+        },
+      ],
+    })
+    setCurrentBook({ name: '', pages: '', request: '' })
   }
 
   return (
@@ -108,6 +123,14 @@ const OnboardingBackground = () => {
                 </div>
               </div>
             </Section>
+
+            <button
+              onClick={handleSubmit}
+              disabled={!currentBook.name || !currentBook.pages}
+              className="w-full rounded-lg bg-blue-500 py-3 text-white disabled:bg-gray-300"
+            >
+              다음 단계로
+            </button>
           </div>
         </div>
       </div>

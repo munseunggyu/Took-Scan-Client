@@ -1,5 +1,5 @@
-import { Restore, Section } from '@/app/(nonRoot)/apply/_components/index'
-import { useApplyContext } from '@/app/(nonRoot)/apply/_contexts/ApplyContext'
+import { Restore, Section } from '@/app/(nonRoot)/apply/_components'
+import { useApplyFunnel } from '@/app/(nonRoot)/apply/_contexts/ApplyFunnelProvider'
 import type { Books } from '@/types/book'
 import { Button, Icon, InputField, TitleLabel } from '@tookscan/components'
 import clsx from 'clsx'
@@ -13,11 +13,11 @@ const restoreOptions = [
 ]
 
 const ScanInfo = () => {
-  const { setBooks } = useApplyContext()
+  const { context, setStep } = useApplyFunnel()
   const [currentBook, setCurrentBook] = useState<Books>({
     name: '',
     pages: undefined,
-    restoreOption: '',
+    restoreOption: undefined,
   })
 
   const handleChange = (
@@ -28,7 +28,7 @@ const ScanInfo = () => {
   }
 
   const handleReset = () => {
-    setCurrentBook({ name: '', pages: undefined, restoreOption: '' })
+    setCurrentBook({ name: '', pages: undefined, restoreOption: undefined })
   }
 
   return (
@@ -94,7 +94,23 @@ const ScanInfo = () => {
         variant="secondary"
         type="submit"
         onClick={() => {
-          setBooks((prev) => [...prev, { ...currentBook, id: uuidv4() }])
+          setStep('Step2', {
+            ...context,
+            books: [...context.books, { ...currentBook, id: uuidv4() }],
+            shippingInfo: {
+              recipient: '',
+              phone: '',
+              address: '',
+              addressDetail: '',
+              region_1depth_name: '',
+              region_2depth_name: '',
+              region_3depth_name: '',
+              longitude: 0,
+              latitude: 0,
+              request: '',
+              email: '',
+            },
+          })
           handleReset()
 
           setTimeout(() => {

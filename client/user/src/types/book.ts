@@ -1,8 +1,9 @@
-export interface Books {
+export type Books = {
   id?: string
   name: string
-  pages: number | undefined
-  restoreOption: 'RAW' | 'SPRING' | 'DISCARD' | ''
+  pages?: number
+  restoreOption?: 'RAW' | 'SPRING' | 'DISCARD'
+  request?: string
 }
 
 export interface ShippingInfo {
@@ -21,8 +22,6 @@ export interface ShippingInfo {
   request: string
 }
 
-export type Terms = Record<number, boolean>
-
 export const initialShippingInfo: ShippingInfo = {
   recipient: '',
   phone: '',
@@ -31,11 +30,12 @@ export const initialShippingInfo: ShippingInfo = {
   region_1depth_name: '',
   region_2depth_name: '',
   region_3depth_name: '',
-  region_4depth_name: '',
   addressDetail: '',
   longitude: 0,
   latitude: 0,
   request: '',
 }
+
+export type Terms = Record<number, boolean>
 
 export const initialTerms: Terms = {}

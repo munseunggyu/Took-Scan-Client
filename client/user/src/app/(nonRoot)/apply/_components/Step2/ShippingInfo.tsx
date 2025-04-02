@@ -1,6 +1,7 @@
+'use client'
 import { applyCoupon, getUserSummaries, testEmail } from '@/api'
-import { Section } from '@/app/(nonRoot)/apply/_components/index'
-import { useApplyContext } from '@/app/(nonRoot)/apply/_contexts/ApplyContext'
+import { Section } from '@/app/(nonRoot)/apply/_components'
+import { useApplyFunnel } from '@/app/(nonRoot)/apply/_contexts/ApplyFunnelProvider'
 import { hasNonDropBooks } from '@/app/(nonRoot)/apply/_utils/calculateBookPrice'
 import type { ApplyCouponRes } from '@/types'
 import { isPromotion } from '@/utils'
@@ -17,6 +18,8 @@ import { useAuth, useModal, useToast } from '@tookscan/hooks'
 import type { ErrorRes } from '@tookscan/types'
 import clsx from 'clsx'
 import React, { useEffect, useState } from 'react'
+import type { ShippingInfo as ShippingInfoType } from '@/types/book'
+import type { ApplySteps } from '@/app/(nonRoot)/apply/_types/funnel'
 
 const formatPhone = (phone: string): string => {
   const digits = phone.replace(/\D/g, '')
@@ -26,14 +29,33 @@ const formatPhone = (phone: string): string => {
   return phone
 }
 
+type Step2Context = ApplySteps['Step2']
+
+const isStep2Context = (
+  context: ApplySteps[keyof ApplySteps]
+): context is Step2Context => {
+  return 'shippingInfo' in context
+}
+
 const ShippingInfo = React.memo(() => {
-  const { books, shippingInfo, setShippingInfo, setCouponInfo } =
-    useApplyContext()
+  const { context, setStep } = useApplyFunnel()
   const { showToast } = useToast()
-  const { openModal, closeModal } = useModal()
   const { isLogin } = useAuth()
+  const [shippingInfo, setShippingInfo] = useState<ShippingInfoType>({
+    recipient: '',
+    phone: '',
+    email: '',
+    address: '',
+    region_1depth_name: '',
+    region_2depth_name: '',
+    region_3depth_name: '',
+    addressDetail: '',
+    longitude: 0,
+    latitude: 0,
+    request: '',
+  })
   const [isSameAsDefault, setIsSameAsDefault] = useState(false)
-  const [isVerified, setIsVerified] = useState(false) // 인증 여부
+  const [isVerified, setIsVerified] = useState(false)
   const [verificationCode, setVerificationCode] = useState('')
   const [showVerificationInput, setShowVerificationInput] = useState(false)
   const [isSendingAuthCode, setIsSendingAuthCode] = useState(false)
@@ -51,10 +73,13 @@ const ShippingInfo = React.memo(() => {
 
   const { mutate: couponMutate } = useMutation<ApplyCouponRes, ErrorRes>({
     mutationKey: ['coupon'],
-    mutationFn: () => applyCoupon(shippingInfo.coupon || '', isLogin),
+    mutationFn: () => applyCoupon(context.shippingInfo.coupon || '', isLogin),
     onSuccess: (data) => {
       if (data.success) {
-        setCouponInfo(data.data)
+        setStep('Step2', {
+          ...context,
+          couponInfo: data.data,
+        })
         showToast('쿠폰이 적용되었습니다.', 'success', 'check')
       } else {
         showToast(
@@ -70,25 +95,49 @@ const ShippingInfo = React.memo(() => {
   })
 
   useEffect(() => {
+    if (isStep2Context(context)) {
+      setShippingInfo(context.shippingInfo)
+    }
+  }, [context])
+
+  useEffect(() => {
     if (data) {
-      setShippingInfo((prev) => ({
-        recipient: prev.recipient || data.name || '',
-        phone: prev.phone || formatPhone(data.phone_number || ''),
-        email: prev.email || data.email || '',
-        address: prev.address || data.address?.address_name || '',
-        addressDetail: prev.addressDetail || data.address?.address_detail || '',
-        region_1depth_name:
-          prev.region_1depth_name || data.address?.region_1depth_name || '',
-        region_2depth_name:
-          prev.region_2depth_name || data.address?.region_2depth_name || '',
-        region_3depth_name:
-          prev.region_3depth_name || data.address?.region_3depth_name || '',
-        region_4depth_name:
-          prev.region_4depth_name || data.address?.region_4depth_name || '',
-        longitude: prev.longitude || data.address?.longitude || 0,
-        latitude: prev.latitude || data.address?.latitude || 0,
-        request: prev.request || '',
-      }))
+      setStep('Step2', {
+        ...context,
+        shippingInfo: {
+          recipient: context.shippingInfo.recipient || data.name || '',
+          phone:
+            context.shippingInfo.phone || formatPhone(data.phone_number || ''),
+          email: context.shippingInfo.email || data.email || '',
+          address:
+            context.shippingInfo.address || data.address?.address_name || '',
+          addressDetail:
+            context.shippingInfo.addressDetail ||
+            data.address?.address_detail ||
+            '',
+          region_1depth_name:
+            context.shippingInfo.region_1depth_name ||
+            data.address?.region_1depth_name ||
+            '',
+          region_2depth_name:
+            context.shippingInfo.region_2depth_name ||
+            data.address?.region_2depth_name ||
+            '',
+          region_3depth_name:
+            context.shippingInfo.region_3depth_name ||
+            data.address?.region_3depth_name ||
+            '',
+          region_4depth_name:
+            context.shippingInfo.region_4depth_name ||
+            data.address?.region_4depth_name ||
+            '',
+          longitude:
+            context.shippingInfo.longitude || data.address?.longitude || 0,
+          latitude:
+            context.shippingInfo.latitude || data.address?.latitude || 0,
+          request: context.shippingInfo.request || '',
+        },
+      })
       setIsSameAsDefault(true)
       setIsVerified(true)
     }
@@ -97,17 +146,17 @@ const ShippingInfo = React.memo(() => {
   useEffect(() => {
     if (data) {
       const isSame =
-        shippingInfo.recipient === (data.name || '') &&
-        shippingInfo.phone === formatPhone(data.phone_number || '') &&
-        shippingInfo.email === (data.email || '') &&
-        shippingInfo.address === (data.address?.address_name || '') &&
-        shippingInfo.addressDetail === (data.address?.address_detail || '')
+        context.shippingInfo.recipient === (data.name || '') &&
+        context.shippingInfo.phone === formatPhone(data.phone_number || '') &&
+        context.shippingInfo.email === (data.email || '') &&
+        context.shippingInfo.address === (data.address?.address_name || '') &&
+        context.shippingInfo.addressDetail ===
+          (data.address?.address_detail || '')
 
       setIsSameAsDefault(isSame)
     }
-  }, [shippingInfo, data])
+  }, [context.shippingInfo, data])
 
-  // 타이머
   useEffect(() => {
     if (showVerificationInput && !isVerified && timeLeft > 0) {
       const timerInterval = setInterval(() => {
@@ -117,10 +166,12 @@ const ShippingInfo = React.memo(() => {
     }
   }, [showVerificationInput, isVerified, timeLeft])
 
-  // 전화번호 인증 요청
   const handleSendAuthCode = async () => {
     setIsSendingAuthCode(true)
-    await sendAuthCode(shippingInfo.recipient, shippingInfo.phone)
+    await sendAuthCode(
+      context.shippingInfo.recipient,
+      context.shippingInfo.phone
+    )
     showToast('인증번호가 전송되었습니다', 'success', 'check')
     setShowVerificationInput(true)
     setTimeLeft(90)
@@ -132,7 +183,7 @@ const ShippingInfo = React.memo(() => {
 
     try {
       const response = await verifyAuthCode(
-        shippingInfo.phone,
+        context.shippingInfo.phone,
         verificationCode
       )
       if (!response.success) {
@@ -162,17 +213,20 @@ const ShippingInfo = React.memo(() => {
   }
 
   useEffect(() => {
-    setIsPhoneValid(shippingInfo.phone.replace(/\D/g, '').length === 11)
-  }, [shippingInfo.phone])
+    setIsPhoneValid(context.shippingInfo.phone.replace(/\D/g, '').length === 11)
+  }, [context.shippingInfo.phone])
 
   useEffect(() => {
-    if (data && shippingInfo.phone === formatPhone(data.phone_number || '')) {
+    if (
+      data &&
+      context.shippingInfo.phone === formatPhone(data.phone_number || '')
+    ) {
       setShowVerificationInput(false)
       setIsVerified(true)
       setVerificationCode('')
       setIsVerificationValid(false)
     }
-  }, [shippingInfo.phone, data])
+  }, [context.shippingInfo.phone, data])
 
   useEffect(() => {
     if (isTestEmailSent) {
@@ -181,117 +235,58 @@ const ShippingInfo = React.memo(() => {
       }, 3000)
       return () => clearTimeout(timer)
     }
-  }, [isTestEmailSent, shippingInfo.email])
+  }, [isTestEmailSent, context.shippingInfo.email])
 
-  const handleInputChange = (
-    key: keyof typeof shippingInfo,
+  const handleChange = (
+    key: keyof ShippingInfoType,
     value: string | number
   ) => {
     setShippingInfo((prev) => ({ ...prev, [key]: value }))
+  }
 
-    if (isSameAsDefault) {
-      setIsSameAsDefault(false)
-    }
-
-    if (key === 'phone') {
-      const onlyNumbers = String(value).replace(/\D/g, '')
-      const isValid = onlyNumbers.length === 11
-
-      setIsPhoneValid(isValid)
-
-      if (isVerified || showVerificationInput) {
-        setIsVerified(false)
-        setShowVerificationInput(false)
-        setVerificationCode('')
-        setIsVerificationValid(false)
-      }
-    }
+  const handleAddressSelect = (address: string) => {
+    setShippingInfo((prev) => ({ ...prev, address }))
   }
 
   const formattedTime = `${Math.floor(timeLeft / 60)}:${String(
     timeLeft % 60
   ).padStart(2, '0')}`
 
-  return (
-    <div className="flex flex-col justify-start gap-4">
-      <div className="flex flex-row justify-between font-semibold">
-        <h1 className="text-xl">
-          {books[0]?.name}
-          {books.length > 1 && <span>외 {books.length - 1}권</span>}
-        </h1>
-        <h2 className="text-2xl text-blue-primary">{books.length}권</h2>
-      </div>
-      <hr className="border-[1px]" />
-      {isLogin && (
-        <ConsentLabel
-          content="회원정보와 동일"
-          consentStatus={isSameAsDefault}
-          size="lg"
-          onClick={async () => {
-            if (!isLogin) return // 비회원일 때 클릭 방지
+  const isStep1Context = (ctx: any): ctx is ApplySteps['Step1'] => {
+    return ctx && !('shippingInfo' in ctx)
+  }
 
-            if (isSameAsDefault) {
-              setShippingInfo({
-                recipient: '',
-                phone: '',
-                email: '',
-                address: '',
-                addressDetail: '',
-                region_1depth_name: '',
-                region_2depth_name: '',
-                region_3depth_name: '',
-                region_4depth_name: '',
-                longitude: 0,
-                latitude: 0,
-                request: '',
-              })
-              setIsSameAsDefault(false)
-            } else {
-              try {
-                const data = await getUserSummaries()
-                if (data !== null) {
-                  setShippingInfo({
-                    recipient: data?.name || '',
-                    phone: formatPhone(data?.phone_number || ''),
-                    email: data?.email || '',
-                    address: data?.address?.address_name || '',
-                    addressDetail: data?.address?.address_detail || '',
-                    region_1depth_name: data?.address?.region_1depth_name || '',
-                    region_2depth_name: data?.address?.region_2depth_name || '',
-                    region_3depth_name: data?.address?.region_3depth_name || '',
-                    region_4depth_name: data?.address?.region_4depth_name || '',
-                    longitude: data?.address?.longitude || 0,
-                    latitude: data?.address?.latitude || 0,
-                    request: '',
-                  })
-                  setIsSameAsDefault(true)
-                  setIsVerified(true) // 인증 완료
-                }
-              } catch (error) {
-                let errorMessage = '회원 정보를 불러오는데 실패했습니다.'
-                if (error instanceof Error) {
-                  errorMessage = error.message
-                }
-                showToast(errorMessage, 'error', 'warning-2')
-              }
-            }
-          }}
-        />
-      )}
+  if (!('shippingInfo' in context)) {
+    return null
+  }
+
+  const currentContext = context as ApplySteps['Step2']
+
+  return (
+    <div className="flex w-full flex-col gap-4">
       <Section>
-        <TitleLabel size="lg" type="required" title="받는 이" />
+        <TitleLabel
+          size="lg"
+          type="required"
+          title="1. 받는 분"
+          description="받으실 분의 이름을 입력해주세요."
+        />
         <InputField
           type="simple"
           value={shippingInfo.recipient}
-          onChange={(e) =>
-            setShippingInfo((prev) => ({ ...prev, recipient: e.target.value }))
-          }
-          placeholder="이지은"
+          onChange={(e) => handleChange('recipient', e.target.value)}
+          placeholder="홍길동"
+          className="max-w-full"
         />
       </Section>
-      {/* 전화번호 입력 및 인증 */}
+
       <Section>
-        <TitleLabel size="lg" type="required" title="전화번호" />
+        <TitleLabel
+          size="lg"
+          type="required"
+          title="2. 연락처"
+          description="받으실 분의 연락처를 입력해주세요."
+        />
         <div
           className={clsx(
             'flex gap-2',
@@ -308,7 +303,7 @@ const ShippingInfo = React.memo(() => {
             onChange={(e) => {
               const rawValue = e.target.value
               setIsPhoneValid(rawValue.length >= 11)
-              setShippingInfo((prev) => ({ ...prev, phone: rawValue }))
+              handleChange('phone', rawValue)
               if (data && rawValue === formatPhone(data.phone_number || '')) {
                 setIsVerified(true)
                 setShowVerificationInput(false)
@@ -321,7 +316,8 @@ const ShippingInfo = React.memo(() => {
                 setIsVerificationValid(false)
               }
             }}
-            placeholder="010-1234-5678"
+            placeholder="010-0000-0000"
+            className="max-w-full"
           />
 
           <Button
@@ -340,7 +336,7 @@ const ShippingInfo = React.memo(() => {
           </Button>
         </div>
       </Section>
-      {/* 비회원일 때 인증번호 입력 필드 표시 */}
+
       {showVerificationInput && (
         <Section>
           <TitleLabel size="lg" type="required" title="인증번호" />
@@ -373,22 +369,24 @@ const ShippingInfo = React.memo(() => {
           </div>
         </Section>
       )}
+
       <Section>
         <TitleLabel
           size="lg"
           type="required"
-          title="이메일"
-          description="PDF 파일을 전달받을 이메일 주소를 입력해 주세요"
+          title="3. 이메일"
+          description="받으실 분의 이메일을 입력해주세요."
         />
         <div className="flex flex-row gap-2">
           <InputField
             type="simple"
             value={shippingInfo.email}
             onChange={(e) => {
-              handleInputChange('email', e.target.value)
+              handleChange('email', e.target.value)
               setIsTestEmailSent(false)
             }}
-            placeholder="support@tookscan.com"
+            placeholder="example@email.com"
+            className="max-w-full"
           />
           <Button
             size="md"
@@ -420,6 +418,47 @@ const ShippingInfo = React.memo(() => {
       <Section>
         <TitleLabel
           size="lg"
+          type="required"
+          title="4. 주소"
+          description="받으실 주소를 입력해주세요."
+        />
+        <div className="flex flex-col gap-2">
+          <InputField
+            type="simple"
+            value={shippingInfo.address}
+            onChange={(e) => handleChange('address', e.target.value)}
+            placeholder="주소를 입력해주세요"
+            className="max-w-full"
+          />
+          <InputField
+            type="simple"
+            value={shippingInfo.addressDetail}
+            onChange={(e) => handleChange('addressDetail', e.target.value)}
+            placeholder="상세주소를 입력해주세요"
+            className="max-w-full"
+          />
+        </div>
+      </Section>
+
+      <Section>
+        <TitleLabel
+          size="lg"
+          type="optional"
+          title="5. 요청사항"
+          description="배송 시 요청사항이 있다면 입력해주세요."
+        />
+        <InputField
+          type="simple"
+          value={shippingInfo.request}
+          onChange={(e) => handleChange('request', e.target.value)}
+          placeholder="요청사항을 입력해주세요"
+          className="max-w-full"
+        />
+      </Section>
+
+      <Section>
+        <TitleLabel
+          size="lg"
           type="default"
           title="할인 쿠폰"
           description="쿠폰 코드를 입력하면 즉시 할인혜택이 적용됩니다."
@@ -427,9 +466,15 @@ const ShippingInfo = React.memo(() => {
         <div className="flex flex-row gap-2">
           <InputField
             type="simple"
-            value={shippingInfo.coupon}
+            value={context.shippingInfo.coupon}
             onChange={(e) =>
-              setShippingInfo((prev) => ({ ...prev, coupon: e.target.value }))
+              setStep('Step2', {
+                ...context,
+                shippingInfo: {
+                  ...context.shippingInfo,
+                  coupon: e.target.value,
+                },
+              })
             }
             placeholder="쿠폰 코드"
           />
@@ -444,71 +489,29 @@ const ShippingInfo = React.memo(() => {
           </Button>
         </div>
       </Section>
-      {hasNonDropBooks(books) && !isPromotion() && (
-        <div className="flex flex-col gap-2">
-          <Section>
-            <TitleLabel
-              size="lg"
-              type="required"
-              title="주소"
-              description="스캔 완료 후, 책을 돌려받을 주소를 정확하게 입력해 주세요."
-            />
-            <div className="flex flex-row gap-2">
-              <input
-                className="h-12 w-full overflow-hidden text-ellipsis whitespace-nowrap rounded-md bg-blue-secondary px-4 focus:outline-none"
-                onChange={(e) => handleInputChange('address', e.target.value)}
-                placeholder="주소"
-                readOnly={true}
-                value={shippingInfo.address || ''}
-              />
 
-              <Button
-                size="md"
-                className="whitespace-nowrap px-6 py-3"
-                onClick={() => {
-                  openModal(
-                    <SearchAddress
-                      closeModal={closeModal}
-                      onChange={(e) => {
-                        const addressInput =
-                          document.querySelector<HTMLInputElement>(
-                            'input[name="address"]'
-                          )
-                        if (addressInput) {
-                          addressInput.value = e.target.value
-                        }
-                        shippingInfo.address = e.target.value
-                      }}
-                    />
-                  )
-                }}
-              >
-                주소 검색
-              </Button>
-            </div>
-          </Section>
-          <Section>
-            <InputField
-              type="simple"
-              value={shippingInfo.addressDetail}
-              onChange={(e) =>
-                handleInputChange('addressDetail', e.target.value)
-              }
-              placeholder="아파트 동/호수 등 상세 주소"
-            />
-          </Section>
-
-          <Section>
-            <TitleLabel size="lg" type="default" title="요청사항" />
-            <InputField
-              type="simple"
-              value={shippingInfo.request}
-              onChange={(e) => handleInputChange('request', e.target.value)}
-              placeholder="배송 시 요청사항을 입력해주세요."
-            />
-          </Section>
-        </div>
-      )}
+      <Button
+        size="lg"
+        variant="primary"
+        onClick={() => {
+          const step2Context = context as ApplySteps['Step2']
+          setStep('Step3', {
+            ...step2Context,
+            shippingInfo,
+            terms: {},
+          })
+        }}
+        disabled={
+          !shippingInfo.recipient ||
+          !shippingInfo.phone ||
+          !shippingInfo.email ||
+          !shippingInfo.address ||
+          !shippingInfo.addressDetail
+        }
+        className="w-full"
+      >
+        다음
+      </Button>
     </div>
   )
 })

@@ -7,9 +7,10 @@ import {
 } from '@/app/(nonRoot)/apply/_components'
 import Onboarding from '@/app/(nonRoot)/apply/_components/Onboarding/OnboardingContent'
 import {
-  ApplyProvider,
-  useApplyContext,
-} from '@/app/(nonRoot)/apply/_contexts/ApplyContext'
+  ApplyFunnelProvider,
+  useApplyFunnel,
+} from '@/app/(nonRoot)/apply/_contexts/ApplyFunnelProvider'
+import { initialShippingInfo } from '@/types/book'
 import { isPromotionDeploy } from '@/utils'
 import { Banner } from '@tookscan/components'
 import { useAuth } from '@tookscan/hooks'
@@ -18,9 +19,7 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
 const ApplyContent = () => {
-  const { books, ignoreBeforeUnload, pageIndex, setPageIndex } =
-    useApplyContext()
-
+  const { step, context, setStep } = useApplyFunnel()
   const [transitionState, setTransitionState] = useState<
     'entering' | 'entered' | 'exiting'
   >('entered')
@@ -50,7 +49,11 @@ const ApplyContent = () => {
     setTransitionState('exiting')
 
     setTimeout(() => {
-      setPageIndex((prev) => prev + 1)
+      if (step === 'Step1') {
+        setStep('Step2', { ...context, shippingInfo: initialShippingInfo })
+      } else if (step === 'Step2') {
+        setStep('Step3', { ...context, terms: {} })
+      }
       setTransitionState('entering')
     }, 400)
   }
@@ -64,7 +67,11 @@ const ApplyContent = () => {
     setTransitionState('exiting')
 
     setTimeout(() => {
-      if (pageIndex === 1 || pageIndex === 2) setPageIndex((prev) => prev - 1)
+      if (step === 'Step2') {
+        setStep('Step1', { books: context.books })
+      } else if (step === 'Step3') {
+        setStep('Step2', { ...context })
+      }
       setTransitionState('entering')
     }, 400)
   }
@@ -74,11 +81,11 @@ const ApplyContent = () => {
       setTransitionState('entering')
       setTimeout(() => setTransitionState('entered'), 100)
     }
-  }, [pageIndex])
+  }, [step])
 
   useEffect(() => {
     const handleBeforeUnload = (event: BeforeUnloadEvent) => {
-      if (books.length > 0 && !ignoreBeforeUnload.current) {
+      if (context.books.length > 0) {
         event.preventDefault()
         event.returnValue = '페이지를 나가시면 작성 중인 내용이 사라집니다! '
       }
@@ -87,7 +94,7 @@ const ApplyContent = () => {
     return () => {
       window.removeEventListener('beforeunload', handleBeforeUnload)
     }
-  }, [books, ignoreBeforeUnload])
+  }, [context.books])
 
   return (
     <div className="flex w-full flex-col items-center">
@@ -122,21 +129,22 @@ const ApplyContent = () => {
             <StepSheet />
           </div>
 
-          {/* books가 있을 때만 Purchase 보여주고, 없으면 안내문구 */}
-
-          <div className="hidden w-full lg:block">
-            <Purchase
-              handleNextPage={handleNextPage}
-              handlePrevPage={handlePrevPage}
-              isDropdownOpen={isDropdownOpen}
-              setIsDropdownOpen={setIsDropdownOpen}
-            />
-          </div>
+       
+          
+            <div className="hidden w-full lg:block">
+              <Purchase
+                handleNextPage={handleNextPage}
+                handlePrevPage={handlePrevPage}
+                isDropdownOpen={isDropdownOpen}
+                setIsDropdownOpen={setIsDropdownOpen}
+              />
+            </div>
+       
         </div>
       </div>
 
       {/* 모바일/태블릿 (lg 미만)에서는 Purchase를 화면 아래에 고정 */}
-      {books.length > 0 && (
+      {context.books.length > 0 && (
         <div className="fixed bottom-0 left-0 right-0 z-30 block lg:hidden">
           <Purchase
             handleNextPage={handleNextPage}
@@ -152,9 +160,9 @@ const ApplyContent = () => {
 
 // 전체 컨텍스트 적용 래퍼
 const Apply = () => (
-  <ApplyProvider>
+  <ApplyFunnelProvider>
     <ApplyContent />
-  </ApplyProvider>
+  </ApplyFunnelProvider>
 )
 
 export default Apply

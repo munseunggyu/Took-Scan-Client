@@ -1,4 +1,4 @@
-import { useApplyContext } from '@/app/(nonRoot)/apply/_contexts/ApplyContext'
+import { useApplyFunnel } from '@/app/(nonRoot)/apply/_contexts/ApplyFunnelProvider'
 import { calculatePrice } from '@/app/(nonRoot)/apply/_utils/calculateBookPrice'
 import type { Books } from '@/types/book'
 import { Icon, Tag } from '@tookscan/components'
@@ -7,7 +7,8 @@ import clsx from 'clsx'
 const BASE_PRICE = 1000
 
 const BookInCart = (book: Books) => {
-  const { books, setBooks, setPageIndex } = useApplyContext()
+  const { context, setStep } = useApplyFunnel()
+  const { books } = context
 
   return (
     <div
@@ -22,11 +23,13 @@ const BookInCart = (book: Books) => {
             className="flex py-0.5"
             onClick={() => {
               if (books.length === 1) {
-                setPageIndex(0)
+                setStep('Step1', { books: [] })
+              } else {
+                setStep(context.step, {
+                  ...context,
+                  books: books.filter((prevBook) => prevBook.id !== book.id),
+                })
               }
-              setBooks((prevBooks: Books[]) =>
-                prevBooks.filter((prevBook) => prevBook.id !== book.id)
-              )
             }}
           >
             <Icon id="close" width={16} height={16} className="text-black" />
@@ -50,8 +53,8 @@ const BookInCart = (book: Books) => {
               DISCARD: '버려줘요 (+0원)',
               RAW: '낱장 (+0원)',
               SPRING: '스프링 (+4,000원)',
-              '': '알 수 없음',
-            }[book.restoreOption] || '알 수 없음'}
+              '': '',
+            }[book.restoreOption ?? ''] || ''}
           </Tag>
         </div>
       </div>

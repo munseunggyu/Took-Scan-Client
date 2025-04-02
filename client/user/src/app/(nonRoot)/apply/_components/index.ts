@@ -3,8 +3,7 @@ export { default as BookInCart } from './Purchase/BookInCart'
 export { default as Purchase } from './Purchase/Purchase'
 export { default as Restore } from './Step/Restore'
 export * from './Step/RestoreIcon'
-export { default as ScanInfo } from './Step/ScanInfo'
+
 export { default as Section } from './Step/Section'
-export { default as ShippingInfo } from './Step/ShippingInfo'
+
 export { default as StepSheet } from './Step/Step'
-export { default as TermsAgreement } from './Step/TermsAgreement'
