@@ -1,11 +1,11 @@
 'use client'
 
 import { getGuestOrder, getOrderDetail } from '@/api'
-import { PaymentLabel } from '@/app/(nonRoot)/profile/order/_components/PaymentLabel'
+
 import { StepNav } from '@/components/Order/StepNav'
 import { steps } from '@/utils/order'
 import { useQuery } from '@tanstack/react-query'
-import { Button, Icon, Tag } from '@tookscan/components'
+import { Button, Icon, PaymentLabel, Tag } from '@tookscan/components'
 import { useCopy, useModal, useToast } from '@tookscan/hooks'
 import { formatWon } from '@tookscan/utils'
 import domtoimage from 'dom-to-image'

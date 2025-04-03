@@ -4,13 +4,12 @@ import { postOrderStatus } from '@/api'
 import { orderSearchParams } from '@/app/(afterLogin)/_hooks'
 import CountRow from '@/app/_components/CountRow'
 import DirectionDropDown from '@/app/_components/DirectionDropDown'
-import type { Document, OrderOverView, PaymentMethod } from '@/types/api'
-import { easyPayMapping, PaymentMapping } from '@/utils/order'
+import type { Document, OrderOverView } from '@/types/api'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { ColumnDef } from '@tanstack/react-table'
-import { Icon, OrderStatusTag } from '@tookscan/components'
+import { Icon, OrderStatusTag, PaymentLabel } from '@tookscan/components'
 import { CheckButton } from '@tookscan/components/ui/CheckButton'
-import type { OrderStatus } from '@tookscan/types'
+import type { OrderStatus, PaymentMethod } from '@tookscan/types'
 import { formatWon } from '@tookscan/utils'
 import Link from 'next/link'
 import React, { useEffect } from 'react'
@@ -202,27 +201,15 @@ export const OrderColumns = ({
       enableSorting: false,
       cell: ({ row }) => {
         const paymentMethod = row.getValue('payment_method') as PaymentMethod
-        const easy_payment_provider = row.original
-          .easy_payment_provider as keyof typeof easyPayMapping
-        if (paymentMethod && paymentMethod.startsWith('EASY_PAY')) {
-          const key =
-            easy_payment_provider.toLowerCase() as keyof typeof easyPayMapping
-          const mapped = easyPayMapping[key] || {
-            label: easy_payment_provider,
-            color: 'text-gray-500',
-          }
-          return (
-            <div>
-              간편결제 - <span className={mapped?.color}>{mapped?.label}</span>
-            </div>
-          )
-        }
+        const easy_payment_provider = row.original.easy_payment_provider
 
-        const txt = paymentMethod
-          ? PaymentMapping[paymentMethod as keyof typeof PaymentMapping]
-          : '-'
-
-        return txt
+        return (
+          <PaymentLabel
+            label="결제수단"
+            value={paymentMethod}
+            easyPayment={easy_payment_provider}
+          />
+        )
       },
     },
     {

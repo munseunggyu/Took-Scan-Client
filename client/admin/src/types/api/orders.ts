@@ -1,4 +1,11 @@
-import type { Common, OrderStatus, PageInfo, ScanStatus } from '@tookscan/types'
+import type {
+  Common,
+  EasyPaymentProvider,
+  OrderStatus,
+  PageInfo,
+  PaymentMethod,
+  ScanStatus,
+} from '@tookscan/types'
 import type { Direction, SearchType } from '../common'
 
 import type { Document } from '@/types/api'
@@ -61,25 +68,6 @@ export type OrderStatusRes = Common<{
   error: string
 }>
 
-// 추후 user와 병합
-export type PaymentMethod =
-  | 'CARD'
-  | 'VERTUAL_ACCOUNT'
-  | 'EASY_PAY'
-  | 'PHONE'
-  | 'ACCOUNT_TRANSFER'
-  | 'GIFT_VOUCHER'
-
-export type EasyPaymentProvider =
-  | 'TOSS_PAY'
-  | 'NAVER_PAY'
-  | 'SAMSUNGP_AY'
-  | 'APPLE_PAY'
-  | 'L_PAY'
-  | 'KAKAO_PAY'
-  | 'PIN_PAY'
-  | 'PAYCO'
-  | 'SSG_PAY'
 export interface OrderOverView {
   order_id: string
   order_number: string

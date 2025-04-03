@@ -1,10 +1,10 @@
 'use client'
 
-import { PaymentLabel } from '@/app/(nonRoot)/profile/order/_components/PaymentLabel'
 import { StepNav } from '@/components'
 import { OrderActionButton } from '@/components/Order/OrderActionButton'
 import type { Order } from '@/types'
 import { orderInfo, steps } from '@/utils/order'
+import { PaymentLabel } from '@tookscan/components'
 import { formatWon } from '@tookscan/utils'
 
 export const OrderCard = ({ data }: { data: Order }) => {

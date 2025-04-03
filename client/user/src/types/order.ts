@@ -1,3 +1,5 @@
+import type { EasyPaymentProvider, PaymentMethod } from '@tookscan/types'
+
 export type OrderStatus =
   | 'APPLY_COMPLETED'
   | 'PAYMENT_WAITING'
@@ -6,25 +8,6 @@ export type OrderStatus =
   | 'ALL_COMPLETED'
   | 'CANCEL'
   | 'AS'
-
-export type PaymentMethod =
-  | 'CARD'
-  | 'VERTUAL_ACCOUNT'
-  | 'EASY_PAY'
-  | 'PHONE'
-  | 'ACCOUNT_TRANSFER'
-  | 'GIFT_VOUCHER'
-
-export type EasyPaymentProvider =
-  | 'TOSS_PAY'
-  | 'NAVER_PAY'
-  | 'SAMSUNGP_AY'
-  | 'APPLE_PAY'
-  | 'L_PAY'
-  | 'KAKAO_PAY'
-  | 'PIN_PAY'
-  | 'PAYCO'
-  | 'SSG_PAY'
 
 export interface Document {
   name: string
