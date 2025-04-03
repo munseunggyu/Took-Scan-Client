@@ -14,7 +14,7 @@ import { orderSearchParams } from '../../_hooks'
 
 const orderViewsPage = () => {
   const queryClient = useQueryClient()
-  const { searchParams, setSearchParams } = orderSearchParams()
+  const { searchParams, setSearchParams, reset } = orderSearchParams()
   const [pageInfo, setPageInfo] = useState({
     total_page: 0,
     total_item: 0,
@@ -108,6 +108,12 @@ const orderViewsPage = () => {
       />
     )
   }
+
+  useEffect(() => {
+    return () => {
+      reset()
+    }
+  }, [])
 
   return (
     <div className="flex flex-1 flex-col">

@@ -22,6 +22,7 @@ interface OrderSearchTypeState {
   searchParams: OrderSearchType
   setSearchParams: (params: Partial<OrderSearchType>) => void
   onChangeSort: (sortType: string, direction: Direction) => void
+  reset: () => void
 }
 
 export const orderSearchParams = create<OrderSearchTypeState>((set) => ({
@@ -38,6 +39,12 @@ export const orderSearchParams = create<OrderSearchTypeState>((set) => ({
           sort: sortType,
           direction,
         },
+      }
+    }),
+  reset: () =>
+    set(() => {
+      return {
+        searchParams: initialSearchParams,
       }
     }),
 }))
