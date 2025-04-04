@@ -1,21 +1,24 @@
 'use client'
 
+import { useMutation } from '@tanstack/react-query'
+import clsx from 'clsx'
+import { useRouter } from 'next/navigation'
+import { useEffect, useState } from 'react'
+import Image from 'next/image'
+
+import { postOrder } from '@/api/order'
+import { BookInCart } from '@/app/(nonRoot)/apply/_components'
+import { useFunnel } from '@/app/(nonRoot)/apply/_hooks/useFunnel'
+import { hasNonDropBooks } from '@/app/(nonRoot)/apply/_utils/calculateBookPrice'
+import orderCheck from '@/assets/images/order/orderCheck.svg'
+import { useBookCost } from '@/app/(nonRoot)/apply/_hooks/useBookCost'
+import type { OrderRequest, OrderResponse } from '@/types/api/order'
+import { isPromotion } from '@/utils'
 import { Button, Confirm, Icon } from '@tookscan/components'
 import { useAuth, useModal } from '@tookscan/hooks'
 import { formatWon } from '@tookscan/utils'
-import { useFunnel } from '@/app/(nonRoot)/apply/_hooks/useFunnel'
-import { useBookCost } from '@/app/(nonRoot)/apply/_hooks/useBookCost'
-import { hasNonDropBooks } from '@/app/(nonRoot)/apply/_utils/calculateBookPrice'
-import { isPromotion } from '@/utils'
-import { BookInCart } from '@/app/(nonRoot)/apply/_components'
-import { postOrder } from '@/api/order'
-import clsx from 'clsx'
-import { useRouter } from 'next/navigation'
-import { useState } from 'react'
-import Image from 'next/image'
-import orderCheck from '@/assets/images/order/orderCheck.svg'
-import type { OrderRequest } from '@/types/api/order'
-import type { Books } from '@/types'
+import { debounce } from 'lodash'
+import type { Books } from '@/types/book'
 
 type Step = 'Step1' | 'Step2' | 'Step3'
 
@@ -36,10 +39,10 @@ interface ShippingInfo {
 }
 
 interface Terms {
-  service: boolean
-  privacy: boolean
-  shipping: boolean
-  additional: boolean
+  applyTerms1: boolean
+  applyTerms2: boolean
+  applyTerms3: boolean
+  applyTerms4: boolean
 }
 
 interface CouponInfo {
@@ -59,10 +62,6 @@ interface Context {
   couponInfo?: CouponInfo
 }
 
-const isValidEmail = (email: string): boolean => {
-  return /\S+@\S+\.\S+/.test(email)
-}
-
 const Purchase = () => {
   const { step, context, setStep } = useFunnel<Step, Context>('Step1', {
     books: [],
@@ -77,15 +76,157 @@ const Purchase = () => {
   })
   const router = useRouter()
 
+  const [transitionState, setTransitionState] = useState<
+    'entering' | 'entered' | 'exiting'
+  >('entered')
+
+  useEffect(() => {
+    if (transitionState === 'exiting') return
+
+    setTransitionState('entering')
+    const timeout = setTimeout(() => setTransitionState('entered'), 100)
+
+    return () => clearTimeout(timeout)
+  }, [step])
+
+  useEffect(() => {
+    const handleResize = debounce(() => {
+      if (window.innerWidth >= 1024) {
+        setIsDropdownOpen(false)
+      }
+    }, 300)
+
+    window.addEventListener('resize', handleResize)
+
+    return () => {
+      window.removeEventListener('resize', handleResize)
+      handleResize.cancel()
+    }
+  }, [])
+
+  const orderMutation = useMutation<OrderResponse, unknown, OrderRequest>({
+    mutationFn: (orderRequest) => postOrder(orderRequest, isLogin),
+    onSuccess: (response) => {
+      if (response?.success && response.data?.order_number) {
+        router.push(
+          `/apply/success?order=${response.data.order_number}&name=${shippingInfo?.recipient}`
+        )
+      } else {
+        throw new Error('올바른 응답이 아닙니다.')
+      }
+    },
+    onError: (error) => {
+      closeModal()
+
+      let errorMessage: string = '알 수 없는 오류가 발생했습니다.'
+
+      if (error instanceof Error) {
+        errorMessage = error.message
+      } else if (
+        typeof error === 'object' &&
+        error !== null &&
+        'error' in error &&
+        typeof error.error === 'object' &&
+        error.error !== null
+      ) {
+        const { error: errObj } = error
+
+        if (
+          'fields' in errObj &&
+          typeof errObj.fields === 'object' &&
+          errObj.fields !== null
+        ) {
+          const fieldMessages = Object.values(errObj.fields)
+            .flat()
+            .filter((msg) => typeof msg === 'string') as string[]
+
+          if (fieldMessages.length > 0) {
+            errorMessage = fieldMessages[0]
+          }
+        }
+
+        if (
+          !errorMessage ||
+          errorMessage === '알 수 없는 오류가 발생했습니다.'
+        ) {
+          if ('message' in errObj && typeof errObj.message === 'string') {
+            errorMessage = errObj.message
+          }
+        }
+      }
+
+      openModal(
+        <div className="flex w-full flex-col">
+          <div className="pt-6 text-center text-lg font-bold text-black">
+            오류 발생
+          </div>
+          <div className="mt-4 h-[1px] w-full bg-gray-300" />
+          <p className="whitespace-pre-line px-6 py-8 text-center text-red-500">
+            {errorMessage}
+          </p>
+          <div className="flex gap-2 px-6 pb-6">
+            <Button
+              variant="primary"
+              size="lg"
+              className="w-full flex-1"
+              onClick={closeModal}
+            >
+              닫기
+            </Button>
+          </div>
+        </div>
+      )
+    },
+  })
+
+  const apply = async () => {
+    if (!shippingInfo) return
+
+    const orderRequest: OrderRequest = {
+      documents: books.map((book) => ({
+        name: book.name,
+        request: '',
+        page_prediction: book.pages ?? 0,
+        recovery_option: book.restoreOption?.toUpperCase() as
+          | 'DISCARD'
+          | 'RAW'
+          | 'SPRING',
+      })),
+      delivery_info: {
+        receiver_name: shippingInfo.recipient,
+        phone_number: shippingInfo.phone.replace(/-/g, ''),
+        email: shippingInfo.email,
+        request: shippingInfo.request,
+        address: {
+          address_name: shippingInfo.address,
+          region_1depth_name: shippingInfo.region_1depth_name,
+          region_2depth_name: shippingInfo.region_2depth_name,
+          region_3depth_name: shippingInfo.region_3depth_name,
+          region_4depth_name: shippingInfo.region_4depth_name,
+          address_detail: shippingInfo.addressDetail,
+          longitude: shippingInfo.longitude,
+          latitude: shippingInfo.latitude,
+        },
+      },
+      coupon_id: couponInfo?.id,
+    }
+
+    orderMutation.mutate(orderRequest)
+  }
+
+  const isValidEmail = (email: string): boolean => {
+    return /\S+@\S+\.\S+/.test(email)
+  }
+
   const isButtonDisabled = () => {
     if (books.length === 0) return true
 
     if (step === 'Step3') {
       return !(
-        terms?.service &&
-        terms?.privacy &&
-        terms?.shipping &&
-        terms?.additional
+        terms?.applyTerms1 &&
+        terms?.applyTerms2 &&
+        terms?.applyTerms3 &&
+        terms?.applyTerms4
       )
     }
 
@@ -117,45 +258,6 @@ const Purchase = () => {
     }
 
     return false
-  }
-
-  const apply = async () => {
-    const orderRequest: OrderRequest = {
-      documents: books.map((book: Books) => ({
-        name: book.name,
-        request: '',
-        page_prediction: book.pages ?? 0,
-        recovery_option: book.restoreOption || 'DISCARD',
-      })),
-      delivery_info: {
-        receiver_name: shippingInfo?.recipient || '',
-        phone_number: shippingInfo?.phone.replace(/-/g, '') || '',
-        email: shippingInfo?.email || '',
-        request: shippingInfo?.request || '',
-        address: {
-          address_name: shippingInfo?.address || '',
-          region_1depth_name: shippingInfo?.region_1depth_name || '',
-          region_2depth_name: shippingInfo?.region_2depth_name || '',
-          region_3depth_name: shippingInfo?.region_3depth_name || '',
-          region_4depth_name: shippingInfo?.region_4depth_name || '',
-          address_detail: shippingInfo?.addressDetail || '',
-          longitude: shippingInfo?.longitude || 0,
-          latitude: shippingInfo?.latitude || 0,
-        },
-      },
-      coupon_id: couponInfo?.id,
-    }
-
-    try {
-      const response = await postOrder(orderRequest, isLogin)
-      if (response.success && response.data?.order_number) {
-        router.push(
-          `/apply/success?order=${response.data.order_number}&name=${shippingInfo?.recipient}`
-        )
-      }
-    } catch (error) {
-      console.error('Order failed:', error)
-    }
   }
 
   return (
@@ -268,10 +370,29 @@ const Purchase = () => {
                     setStep(step, {
                       ...context,
                       couponInfo: undefined,
+                      shippingInfo: shippingInfo
+                        ? {
+                            ...shippingInfo,
+                            coupon: '',
+                          }
+                        : {
+                            recipient: '',
+                            phone: '',
+                            email: '',
+                            address: '',
+                            addressDetail: '',
+                            region_1depth_name: '',
+                            region_2depth_name: '',
+                            region_3depth_name: '',
+                            region_4depth_name: '',
+                            longitude: 0,
+                            latitude: 0,
+                            request: '',
+                            coupon: '',
+                          },
                     })
                   }}
                 >
-                  {' '}
                   <Icon
                     id="close"
                     width={14}
@@ -310,34 +431,34 @@ const Purchase = () => {
           if (isDropdownOpen) {
             setIsDropdownOpen(false)
           }
-          if (step === 'Step1') {
-            setStep('Step2', {
+          if (step === 'Step1' || step === 'Step2') {
+            setStep(step === 'Step1' ? 'Step2' : 'Step3', {
               ...context,
-              shippingInfo: {
-                recipient: '',
-                phone: '',
-                email: '',
-                address: '',
-                addressDetail: '',
-                region_1depth_name: '',
-                region_2depth_name: '',
-                region_3depth_name: '',
-                region_4depth_name: '',
-                longitude: 0,
-                latitude: 0,
-                request: '',
-                coupon: '',
-              },
-            })
-          } else if (step === 'Step2') {
-            setStep('Step3', {
-              ...context,
-              terms: {
-                service: false,
-                privacy: false,
-                shipping: false,
-                additional: false,
-              },
+              ...(step === 'Step1' && {
+                shippingInfo: {
+                  recipient: '',
+                  phone: '',
+                  email: '',
+                  address: '',
+                  addressDetail: '',
+                  region_1depth_name: '',
+                  region_2depth_name: '',
+                  region_3depth_name: '',
+                  region_4depth_name: '',
+                  longitude: 0,
+                  latitude: 0,
+                  request: '',
+                  coupon: '',
+                },
+              }),
+              ...(step === 'Step2' && {
+                terms: {
+                  applyTerms1: false,
+                  applyTerms2: false,
+                  applyTerms3: false,
+                  applyTerms4: false,
+                },
+              }),
             })
           } else if (step === 'Step3') {
             openModal(
