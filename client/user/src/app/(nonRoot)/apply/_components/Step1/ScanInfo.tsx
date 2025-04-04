@@ -1,3 +1,5 @@
+'use client'
+
 import { Restore, Section } from '@/app/(nonRoot)/apply/_components'
 import { useApplyFunnel } from '@/app/(nonRoot)/apply/_contexts/ApplyFunnelProvider'
 import type { Books } from '@/types/book'
@@ -13,7 +15,7 @@ const restoreOptions = [
 ]
 
 const ScanInfo = () => {
-  const { context, setStep } = useApplyFunnel()
+  const { context, setStep, step } = useApplyFunnel()
   const [currentBook, setCurrentBook] = useState<Books>({
     name: '',
     pages: undefined,
@@ -94,22 +96,9 @@ const ScanInfo = () => {
         variant="secondary"
         type="submit"
         onClick={() => {
-          setStep('Step2', {
+          setStep(step, {
             ...context,
-            books: [...context.books, { ...currentBook, id: uuidv4() }],
-            shippingInfo: {
-              recipient: '',
-              phone: '',
-              address: '',
-              addressDetail: '',
-              region_1depth_name: '',
-              region_2depth_name: '',
-              region_3depth_name: '',
-              longitude: 0,
-              latitude: 0,
-              request: '',
-              email: '',
-            },
+            books: [...(context.books || []), { ...currentBook, id: uuidv4() }],
           })
           handleReset()
 
