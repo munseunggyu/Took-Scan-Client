@@ -19,7 +19,9 @@ export default async function RootLayout({ children }: LayoutProps) {
 
   return (
     <html lang="ko">
-      <GoogleTagManager />
+      <head>
+        <GoogleTagManager />
+      </head>
       <body>
         <GoogleTagManagerNoScript />
         <Providers>

@@ -1,8 +1,8 @@
-'use server'
+'use client'
 
 import Script from 'next/script'
 
-export const GoogleTagManagerNoScript = async () => {
+export const GoogleTagManagerNoScript = () => {
   const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID
 
   if (!GTM_ID) {
@@ -23,7 +23,7 @@ export const GoogleTagManagerNoScript = async () => {
   )
 }
 
-export const GoogleTagManager = async () => {
+export const GoogleTagManager = () => {
   const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID
 
   if (!GTM_ID) {
@@ -33,6 +33,7 @@ export const GoogleTagManager = async () => {
 
   return (
     //   {/* Google Tag Manager */}
+
     <Script id="gtm-script" strategy="afterInteractive">
       {`
           (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -42,6 +43,7 @@ export const GoogleTagManager = async () => {
           })(window,document,'script','dataLayer','${process.env.NEXT_PUBLIC_GTM_ID}');
         `}
     </Script>
+
     //   {/* End Google Tag Manager */}
   )
 }
