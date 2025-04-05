@@ -7,7 +7,7 @@ import clsx from 'clsx'
 const BASE_PRICE = 1000
 
 const BookInCart = (book: Books) => {
-  const { context, setStep } = useApplyFunnel()
+  const { context, setStep, step } = useApplyFunnel()
   const { books } = context
 
   return (
@@ -25,7 +25,7 @@ const BookInCart = (book: Books) => {
               if (books.length === 1) {
                 setStep('Step1', { books: [] })
               } else {
-                setStep(context.step, {
+                setStep(step, {
                   ...context,
                   books: books.filter((prevBook) => prevBook.id !== book.id),
                 })

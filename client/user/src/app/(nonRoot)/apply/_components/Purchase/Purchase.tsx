@@ -8,7 +8,7 @@ import Image from 'next/image'
 
 import { postOrder } from '@/api/order'
 import { BookInCart } from '@/app/(nonRoot)/apply/_components'
-import { useFunnel } from '@/app/(nonRoot)/apply/_hooks/useFunnel'
+import { useApplyFunnel } from '@/app/(nonRoot)/apply/_contexts/ApplyFunnelProvider'
 import { hasNonDropBooks } from '@/app/(nonRoot)/apply/_utils/calculateBookPrice'
 import orderCheck from '@/assets/images/order/orderCheck.svg'
 import { useBookCost } from '@/app/(nonRoot)/apply/_hooks/useBookCost'
@@ -20,7 +20,7 @@ import { formatWon } from '@tookscan/utils'
 import { debounce } from 'lodash'
 import type { Books } from '@/types/book'
 
-type Step = 'Step1' | 'Step2' | 'Step3'
+
 
 interface ShippingInfo {
   recipient: string
@@ -63,9 +63,7 @@ interface Context {
 }
 
 const Purchase = () => {
-  const { step, context, setStep } = useFunnel<Step, Context>('Step1', {
-    books: [],
-  })
+  const { step, context, setStep } = useApplyFunnel()
   const { books = [], shippingInfo, terms, couponInfo } = context
   const { isLogin } = useAuth()
   const { openModal, closeModal } = useModal()
@@ -231,32 +229,31 @@ const Purchase = () => {
     }
 
     if (step === 'Step2') {
-      if (isPromotion()) {
-        return !(
-          shippingInfo?.recipient &&
-          shippingInfo?.phone &&
-          shippingInfo?.email &&
-          isValidEmail(shippingInfo?.email)
-        )
-      }
-      if (hasNonDropBooks(books)) {
-        return !(
-          shippingInfo?.recipient &&
-          shippingInfo?.phone &&
-          shippingInfo?.email &&
-          isValidEmail(shippingInfo?.email) &&
-          shippingInfo?.address &&
-          shippingInfo?.addressDetail
-        )
-      }
-      return !(
-        shippingInfo?.recipient &&
-        shippingInfo?.phone &&
-        shippingInfo?.email &&
-        isValidEmail(shippingInfo?.email)
-      )
-    }
-
+  if (isPromotion()) {
+    return !(
+      shippingInfo?.recipient &&
+      shippingInfo?.phone &&
+      shippingInfo?.email &&
+      isValidEmail(shippingInfo?.email)
+    )
+  }
+  if (hasNonDropBooks(books)) {
+    return !(
+      shippingInfo?.recipient &&
+      shippingInfo?.phone &&
+      shippingInfo?.email &&
+      isValidEmail(shippingInfo?.email) &&
+      shippingInfo?.address &&
+      shippingInfo?.addressDetail
+    )
+  }
+  return !(
+    shippingInfo?.recipient &&
+    shippingInfo?.phone &&
+    shippingInfo?.email &&
+    isValidEmail(shippingInfo?.email)
+  )
+}
     return false
   }
 
