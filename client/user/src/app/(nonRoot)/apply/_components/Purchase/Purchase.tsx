@@ -20,8 +20,6 @@ import { formatWon } from '@tookscan/utils'
 import { debounce } from 'lodash'
 import type { Books } from '@/types/book'
 
-
-
 interface ShippingInfo {
   recipient: string
   phone: string
@@ -229,31 +227,31 @@ const Purchase = () => {
     }
 
     if (step === 'Step2') {
-  if (isPromotion()) {
-    return !(
-      shippingInfo?.recipient &&
-      shippingInfo?.phone &&
-      shippingInfo?.email &&
-      isValidEmail(shippingInfo?.email)
-    )
-  }
-  if (hasNonDropBooks(books)) {
-    return !(
-      shippingInfo?.recipient &&
-      shippingInfo?.phone &&
-      shippingInfo?.email &&
-      isValidEmail(shippingInfo?.email) &&
-      shippingInfo?.address &&
-      shippingInfo?.addressDetail
-    )
-  }
-  return !(
-    shippingInfo?.recipient &&
-    shippingInfo?.phone &&
-    shippingInfo?.email &&
-    isValidEmail(shippingInfo?.email)
-  )
-}
+      if (isPromotion()) {
+        return !(
+          shippingInfo?.recipient &&
+          shippingInfo?.phone &&
+          shippingInfo?.email &&
+          isValidEmail(shippingInfo?.email)
+        )
+      }
+      if (hasNonDropBooks(books)) {
+        return !(
+          shippingInfo?.recipient &&
+          shippingInfo?.phone &&
+          shippingInfo?.email &&
+          isValidEmail(shippingInfo?.email) &&
+          shippingInfo?.address &&
+          shippingInfo?.addressDetail
+        )
+      }
+      return !(
+        shippingInfo?.recipient &&
+        shippingInfo?.phone &&
+        shippingInfo?.email &&
+        isValidEmail(shippingInfo?.email)
+      )
+    }
     return false
   }
 
