@@ -17,8 +17,9 @@ import {
 import { useAuth, useModal, useToast } from '@tookscan/hooks'
 import type { ErrorRes } from '@tookscan/types'
 import clsx from 'clsx'
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState, useMemo } from 'react'
 import type { ShippingInfo as ShippingInfoType } from '@/types/book'
+import { debounce } from 'lodash'
 
 const formatPhone = (phone: string): string => {
   const digits = phone.replace(/\D/g, '')
@@ -28,26 +29,31 @@ const formatPhone = (phone: string): string => {
   return phone
 }
 
+const INITIAL_SHIPPING_INFO: ShippingInfoType = {
+  recipient: '',
+  phone: '',
+  email: '',
+  address: '',
+  addressDetail: '',
+  region_1depth_name: '',
+  region_2depth_name: '',
+  region_3depth_name: '',
+  region_4depth_name: '',
+  longitude: 0,
+  latitude: 0,
+  request: '',
+  coupon: '',
+}
+
 const ShippingInfo = React.memo(() => {
   const { context, setStep } = useApplyFunnel()
   const { showToast } = useToast()
   const { openModal, closeModal } = useModal()
   const { isLogin } = useAuth()
-  const [shippingInfo, setShippingInfo] = useState<ShippingInfoType>({
-    recipient: '',
-    phone: '',
-    email: '',
-    address: '',
-    addressDetail: '',
-    region_1depth_name: '',
-    region_2depth_name: '',
-    region_3depth_name: '',
-    region_4depth_name: '',
-    longitude: 0,
-    latitude: 0,
-    request: '',
-    coupon: '',
-  })
+
+  const [shippingInfo, setShippingInfo] = useState<ShippingInfoType>(
+    'shippingInfo' in context ? context.shippingInfo : INITIAL_SHIPPING_INFO
+  )
   const [isSameAsDefault, setIsSameAsDefault] = useState(false)
   const [isVerified, setIsVerified] = useState(false)
   const [verificationCode, setVerificationCode] = useState('')
@@ -65,6 +71,32 @@ const ShippingInfo = React.memo(() => {
     enabled: isLogin,
   })
 
+  // 컨텍스트 업데이트를 디바운스 처리
+  const updateContext = useMemo(
+    () =>
+      debounce((newShippingInfo: ShippingInfoType) => {
+        setStep('Step2', {
+          ...context,
+          shippingInfo: newShippingInfo,
+        })
+      }, 300),
+    [context, setStep]
+  )
+
+  // 입력값 변경 핸들러
+  const handleChange = useCallback(
+    (key: keyof ShippingInfoType, value: string | number) => {
+      const updatedInfo = { ...shippingInfo, [key]: value }
+      setShippingInfo(updatedInfo)
+      if (isSameAsDefault) {
+        setIsSameAsDefault(false)
+      }
+      updateContext(updatedInfo)
+    },
+    [shippingInfo, isSameAsDefault, updateContext]
+  )
+
+  // 쿠폰 적용 뮤테이션
   const { mutate: couponMutate } = useMutation<ApplyCouponRes, ErrorRes>({
     mutationKey: ['coupon'],
     mutationFn: () => applyCoupon(shippingInfo.coupon || '', isLogin),
@@ -88,50 +120,31 @@ const ShippingInfo = React.memo(() => {
     },
   })
 
+  // 사용자 정보 동기화
   useEffect(() => {
-    if ('shippingInfo' in context) {
-      setShippingInfo(context.shippingInfo)
-    }
-  }, [context])
-
-  useEffect(() => {
-    if (data) {
-      setShippingInfo((prev) => ({
-        ...prev,
-        recipient: prev.recipient || data.name || '',
-        phone: prev.phone || formatPhone(data.phone_number || ''),
-        email: prev.email || data.email || '',
-        address: prev.address || data.address?.address_name || '',
-        addressDetail: prev.addressDetail || data.address?.address_detail || '',
-        region_1depth_name:
-          prev.region_1depth_name || data.address?.region_1depth_name || '',
-        region_2depth_name:
-          prev.region_2depth_name || data.address?.region_2depth_name || '',
-        region_3depth_name:
-          prev.region_3depth_name || data.address?.region_3depth_name || '',
-        region_4depth_name:
-          prev.region_4depth_name || data.address?.region_4depth_name || '',
-        longitude: prev.longitude || data.address?.longitude || 0,
-        latitude: prev.latitude || data.address?.latitude || 0,
-      }))
+    if (data && !shippingInfo.recipient) {
+      const updatedInfo = {
+        ...shippingInfo,
+        recipient: data.name || '',
+        phone: formatPhone(data.phone_number || ''),
+        email: data.email || '',
+        address: data.address?.address_name || '',
+        addressDetail: data.address?.address_detail || '',
+        region_1depth_name: data.address?.region_1depth_name || '',
+        region_2depth_name: data.address?.region_2depth_name || '',
+        region_3depth_name: data.address?.region_3depth_name || '',
+        region_4depth_name: data.address?.region_4depth_name || '',
+        longitude: data.address?.longitude || 0,
+        latitude: data.address?.latitude || 0,
+      }
+      setShippingInfo(updatedInfo)
+      updateContext(updatedInfo)
       setIsSameAsDefault(true)
       setIsVerified(true)
     }
-  }, [data])
+  }, [data, shippingInfo.recipient, updateContext])
 
-  useEffect(() => {
-    if (data) {
-      const isSame =
-        shippingInfo.recipient === (data.name || '') &&
-        shippingInfo.phone === formatPhone(data.phone_number || '') &&
-        shippingInfo.email === (data.email || '') &&
-        shippingInfo.address === (data.address?.address_name || '') &&
-        shippingInfo.addressDetail === (data.address?.address_detail || '')
-
-      setIsSameAsDefault(isSame)
-    }
-  }, [shippingInfo, data])
-
+  // 인증번호 타이머
   useEffect(() => {
     if (showVerificationInput && !isVerified && timeLeft > 0) {
       const timerInterval = setInterval(() => {
@@ -141,18 +154,47 @@ const ShippingInfo = React.memo(() => {
     }
   }, [showVerificationInput, isVerified, timeLeft])
 
-  const handleSendAuthCode = async () => {
+  // 전화번호 유효성 검사
+  useEffect(() => {
+    setIsPhoneValid(shippingInfo.phone.replace(/\D/g, '').length === 11)
+  }, [shippingInfo.phone])
+
+  // 전화번호 인증 상태 확인
+  useEffect(() => {
+    if (data && shippingInfo.phone === formatPhone(data.phone_number || '')) {
+      setShowVerificationInput(false)
+      setIsVerified(true)
+      setVerificationCode('')
+      setIsVerificationValid(false)
+    }
+  }, [shippingInfo.phone, data])
+
+  // 테스트 이메일 타이머
+  useEffect(() => {
+    if (isTestEmailSent) {
+      const timer = setTimeout(() => {
+        setIsTestEmailSent(false)
+      }, 3000)
+      return () => clearTimeout(timer)
+    }
+  }, [isTestEmailSent])
+
+  // 인증번호 발송 핸들러
+  const handleSendAuthCode = useCallback(async () => {
     setIsSendingAuthCode(true)
-    await sendAuthCode(shippingInfo.recipient, shippingInfo.phone)
-    showToast('인증번호가 전송되었습니다', 'success', 'check')
-    setShowVerificationInput(true)
-    setTimeLeft(90)
-    setIsSendingAuthCode(false)
-  }
+    try {
+      await sendAuthCode(shippingInfo.recipient, shippingInfo.phone)
+      showToast('인증번호가 전송되었습니다', 'success', 'check')
+      setShowVerificationInput(true)
+      setTimeLeft(90)
+    } finally {
+      setIsSendingAuthCode(false)
+    }
+  }, [shippingInfo.recipient, shippingInfo.phone, showToast])
 
-  const handleVerifyAuthCode = async () => {
+  // 인증번호 확인 핸들러
+  const handleVerifyAuthCode = useCallback(async () => {
     setIsVerifyingAuth(true)
-
     try {
       const response = await verifyAuthCode(
         shippingInfo.phone,
@@ -165,56 +207,57 @@ const ShippingInfo = React.memo(() => {
       setIsVerified(true)
     } catch (error: unknown) {
       let errorMessage = '인증에 실패했습니다.'
-
       if (error instanceof Error) {
         errorMessage = error.message
-      } else if (
-        typeof error === 'object' &&
-        error !== null &&
-        'message' in error
-      ) {
-        errorMessage =
-          typeof error.message === 'string' ? error.message : errorMessage
       }
-
       showToast(errorMessage, 'error', 'warning-2')
       setVerificationCode('')
     } finally {
       setIsVerifyingAuth(false)
     }
-  }
+  }, [shippingInfo.phone, verificationCode, showToast])
 
-  useEffect(() => {
-    setIsPhoneValid(shippingInfo.phone.replace(/\D/g, '').length === 11)
-  }, [shippingInfo.phone])
+  // 회원정보 동기화 핸들러
+  const handleSyncUserInfo = useCallback(async () => {
+    if (!isLogin) return
 
-  useEffect(() => {
-    if (data && shippingInfo.phone === formatPhone(data.phone_number || '')) {
-      setShowVerificationInput(false)
-      setIsVerified(true)
-      setVerificationCode('')
-      setIsVerificationValid(false)
-    }
-  }, [shippingInfo.phone, data])
-
-  useEffect(() => {
-    if (isTestEmailSent) {
-      const timer = setTimeout(() => {
-        setIsTestEmailSent(false)
-      }, 3000)
-      return () => clearTimeout(timer)
-    }
-  }, [isTestEmailSent, shippingInfo.email])
-
-  const handleChange = (
-    key: keyof ShippingInfoType,
-    value: string | number
-  ) => {
-    setShippingInfo((prev) => ({ ...prev, [key]: value }))
     if (isSameAsDefault) {
+      setShippingInfo(INITIAL_SHIPPING_INFO)
+      updateContext(INITIAL_SHIPPING_INFO)
       setIsSameAsDefault(false)
+      setIsVerified(false)
+    } else {
+      try {
+        const data = await getUserSummaries()
+        if (data !== null) {
+          const updatedInfo = {
+            ...INITIAL_SHIPPING_INFO,
+            recipient: data.name || '',
+            phone: formatPhone(data.phone_number || ''),
+            email: data.email || '',
+            address: data.address?.address_name || '',
+            addressDetail: data.address?.address_detail || '',
+            region_1depth_name: data.address?.region_1depth_name || '',
+            region_2depth_name: data.address?.region_2depth_name || '',
+            region_3depth_name: data.address?.region_3depth_name || '',
+            region_4depth_name: data.address?.region_4depth_name || '',
+            longitude: data.address?.longitude || 0,
+            latitude: data.address?.latitude || 0,
+          }
+          setShippingInfo(updatedInfo)
+          updateContext(updatedInfo)
+          setIsSameAsDefault(true)
+          setIsVerified(true)
+        }
+      } catch (error) {
+        let errorMessage = '회원 정보를 불러오는데 실패했습니다.'
+        if (error instanceof Error) {
+          errorMessage = error.message
+        }
+        showToast(errorMessage, 'error', 'warning-2')
+      }
     }
-  }
+  }, [isLogin, isSameAsDefault, updateContext, showToast])
 
   const formattedTime = `${Math.floor(timeLeft / 60)}:${String(
     timeLeft % 60
@@ -231,57 +274,7 @@ const ShippingInfo = React.memo(() => {
           content="회원정보와 동일"
           consentStatus={isSameAsDefault}
           size="lg"
-          onClick={async () => {
-            if (!isLogin) return
-
-            if (isSameAsDefault) {
-              setShippingInfo({
-                recipient: '',
-                phone: '',
-                email: '',
-                address: '',
-                addressDetail: '',
-                region_1depth_name: '',
-                region_2depth_name: '',
-                region_3depth_name: '',
-                region_4depth_name: '',
-                longitude: 0,
-                latitude: 0,
-                request: '',
-                coupon: '',
-              })
-              setIsSameAsDefault(false)
-              setIsVerified(false)
-            } else {
-              try {
-                const data = await getUserSummaries()
-                if (data !== null) {
-                  setShippingInfo((prev) => ({
-                    ...prev,
-                    recipient: data.name || '',
-                    phone: formatPhone(data.phone_number || ''),
-                    email: data.email || '',
-                    address: data.address?.address_name || '',
-                    addressDetail: data.address?.address_detail || '',
-                    region_1depth_name: data.address?.region_1depth_name || '',
-                    region_2depth_name: data.address?.region_2depth_name || '',
-                    region_3depth_name: data.address?.region_3depth_name || '',
-                    region_4depth_name: data.address?.region_4depth_name || '',
-                    longitude: data.address?.longitude || 0,
-                    latitude: data.address?.latitude || 0,
-                  }))
-                  setIsSameAsDefault(true)
-                  setIsVerified(true)
-                }
-              } catch (error) {
-                let errorMessage = '회원 정보를 불러오는데 실패했습니다.'
-                if (error instanceof Error) {
-                  errorMessage = error.message
-                }
-                showToast(errorMessage, 'error', 'warning-2')
-              }
-            }
-          }}
+          onClick={handleSyncUserInfo}
         />
       )}
 
@@ -312,7 +305,6 @@ const ShippingInfo = React.memo(() => {
             value={shippingInfo.phone}
             onChange={(e) => {
               const rawValue = e.target.value
-              setIsPhoneValid(rawValue.length >= 11)
               handleChange('phone', rawValue)
               if (data && rawValue === formatPhone(data.phone_number || '')) {
                 setIsVerified(true)
@@ -384,7 +376,7 @@ const ShippingInfo = React.memo(() => {
           size="lg"
           type="required"
           title="이메일"
-          description="PDF 파일을 전달받을 이메일 주소를 입력해 주세요"
+          description="주문 관련 정보를 받을 이메일을 입력해주세요."
         />
         <div className="flex flex-row gap-2">
           <InputField
@@ -394,7 +386,7 @@ const ShippingInfo = React.memo(() => {
               handleChange('email', e.target.value)
               setIsTestEmailSent(false)
             }}
-            placeholder="support@tookscan.com"
+            placeholder="example@email.com"
           />
           <Button
             size="md"
@@ -487,9 +479,7 @@ const ShippingInfo = React.memo(() => {
           <Button
             size="md"
             className="whitespace-nowrap px-6 py-3"
-            onClick={() => {
-              couponMutate()
-            }}
+            onClick={() => couponMutate()}
           >
             쿠폰 적용
           </Button>
@@ -498,5 +488,7 @@ const ShippingInfo = React.memo(() => {
     </div>
   )
 })
+
+ShippingInfo.displayName = 'ShippingInfo'
 
 export default ShippingInfo
