@@ -4,6 +4,13 @@ import { additionalTerm } from '@/components/Terms'
 import { Accordion, TitleLabel } from '@tookscan/components'
 import { useEffect } from 'react'
 
+interface Terms {
+  applyTerms1: boolean // 서비스 이용약관
+  applyTerms2: boolean // 개인정보 처리방침
+  applyTerms3: boolean // 배송 약관
+  applyTerms4: boolean // 추가 약관
+}
+
 const TermsAgreement = () => {
   const { context, setStep } = useApplyFunnel()
 
@@ -12,11 +19,10 @@ const TermsAgreement = () => {
       setStep('Step3', {
         ...context,
         terms: {
-          all: false,
-          service: false,
-          privacy: false,
-          shipping: false,
-          additional: false,
+          applyTerms1: false,
+          applyTerms2: false,
+          applyTerms3: false,
+          applyTerms4: false,
         },
       })
     }
@@ -25,21 +31,20 @@ const TermsAgreement = () => {
   if (!('terms' in context)) return null
 
   const isAllChecked =
-    context.terms.service &&
-    context.terms.privacy &&
-    context.terms.shipping &&
-    context.terms.additional
+    context.terms.applyTerms1 &&
+    context.terms.applyTerms2 &&
+    context.terms.applyTerms3 &&
+    context.terms.applyTerms4
 
   const handleAllAgreementChange = () => {
     const newVal = !isAllChecked
     setStep('Step3', {
       ...context,
       terms: {
-        all: newVal,
-        service: newVal,
-        privacy: newVal,
-        shipping: newVal,
-        additional: newVal,
+        applyTerms1: newVal,
+        applyTerms2: newVal,
+        applyTerms3: newVal,
+        applyTerms4: newVal,
       },
     })
   }
@@ -63,13 +68,13 @@ const TermsAgreement = () => {
         <Accordion
           title="서비스 이용약관 동의"
           contents="서비스 이용약관 내용"
-          isCheck={context.terms.service ?? false}
+          isCheck={context.terms.applyTerms1 ?? false}
           onClick={() =>
             setStep('Step3', {
               ...context,
               terms: {
                 ...context.terms,
-                service: !context.terms.service,
+                applyTerms1: !context.terms.applyTerms1,
               },
             })
           }
@@ -78,13 +83,13 @@ const TermsAgreement = () => {
         <Accordion
           title="개인정보 처리방침 동의"
           contents="개인정보 처리방침 내용"
-          isCheck={context.terms.privacy ?? false}
+          isCheck={context.terms.applyTerms2 ?? false}
           onClick={() =>
             setStep('Step3', {
               ...context,
               terms: {
                 ...context.terms,
-                privacy: !context.terms.privacy,
+                applyTerms2: !context.terms.applyTerms2,
               },
             })
           }
@@ -93,13 +98,13 @@ const TermsAgreement = () => {
         <Accordion
           title="배송 약관 동의"
           contents="배송 약관 내용"
-          isCheck={context.terms.shipping ?? false}
+          isCheck={context.terms.applyTerms3 ?? false}
           onClick={() =>
             setStep('Step3', {
               ...context,
               terms: {
                 ...context.terms,
-                shipping: !context.terms.shipping,
+                applyTerms3: !context.terms.applyTerms3,
               },
             })
           }
@@ -108,13 +113,13 @@ const TermsAgreement = () => {
         <Accordion
           title={additionalTerm.title}
           contents={additionalTerm.content}
-          isCheck={context.terms.additional ?? false}
+          isCheck={context.terms.applyTerms4 ?? false}
           onClick={() =>
             setStep('Step3', {
               ...context,
               terms: {
                 ...context.terms,
-                additional: !context.terms.additional,
+                applyTerms4: !context.terms.applyTerms4,
               },
             })
           }
