@@ -46,9 +46,7 @@ const createApiClient = (
     throwHttpErrors: false,
   })
 }
-const httpInstance = createApiClient(
-  `${process.env.NEXT_PUBLIC_APP_URL}/api/proxy`
-)
+const httpInstance = createApiClient(`${process.env.NEXT_PUBLIC_APP_URL}/api`)
 
 const kyInstance = createApiClient('')
 
