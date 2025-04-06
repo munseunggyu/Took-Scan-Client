@@ -45,7 +45,7 @@ export async function POST() {
     // ❌ 백엔드 로그아웃 실패 시 오류 반환
     return NextResponse.json(data, { status: backendResponse.status })
   } catch (error) {
-    console.error('❌ Error in /api/proxy/auth/logout:', error)
+    console.error('❌ Error in /api/auth/logout:', error)
     return NextResponse.json(
       { error: 'Internal Server Error' },
       { status: 500 }

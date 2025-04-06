@@ -37,7 +37,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json(data, { status: backendResponse.status })
   } catch (error) {
-    console.error('❌ Error in /api/proxy/auth/users/sign-up-oauth:', error)
+    console.error('❌ Error in /api/auth/users/sign-up-oauth:', error)
     return NextResponse.json(
       { error: 'Internal Server Error' },
       { status: 500 }
