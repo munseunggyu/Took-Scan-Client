@@ -74,7 +74,7 @@ export async function POST(request: Request) {
     return response
   } catch (error) {
     // ❌ 예외 발생 시 500 에러 응답
-    console.error('❌ Error in /api/proxy/auth/login:', error)
+    console.error('❌ Error in /api/auth/login:', error)
     return NextResponse.json(
       { error: 'Internal Server Error' },
       { status: 500 }
