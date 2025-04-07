@@ -15,6 +15,7 @@
     "dev:admin": "pnpm --filter admin dev",
     "build:user": "pnpm --filter user build",
     "build:admin": "pnpm --filter admin build",
+    "start:user": "pnpm --filter user start",
     "clean": "pnpm clean && turbo clean && rm -rf node_modules",
     "test": "turbo run test",
     "analyze": "ANALYZE=true pnpm run build"
