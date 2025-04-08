@@ -9,18 +9,14 @@ import type {
 } from '@/types'
 import { httpInstance } from '@tookscan/config'
 
-// 회원/비회원 주문 API 호출 함수
+// 회원 주문 API 호출 함수
 export const postOrder = async (
-  orderData: OrderRequest,
-  isLogin: boolean
+  orderData: OrderRequest
 ): Promise<OrderResponse> => {
   try {
-    const response = await httpInstance.post(
-      `${isLogin ? 'users' : 'guests'}/orders`,
-      {
-        json: orderData,
-      }
-    )
+    const response = await httpInstance.post('users/orders', {
+      json: orderData,
+    })
 
     return response.json()
   } catch (error) {
@@ -73,26 +69,17 @@ export const startScan = async (order: string): Promise<StartScanRes> => {
 }
 
 export const getDeliveryTracking = async (
-  orderId: string,
-  isLogin: boolean
+  orderId: string
 ): Promise<DeliveryRes> => {
-  const response = await httpInstance.get(
-    `${isLogin ? 'users' : 'guests'}/orders/${orderId}/delivery`
-  )
+  const response = await httpInstance.get(`users/orders/${orderId}/delivery`)
   return response.json()
 }
 
-export const applyCoupon = async (
-  coupon: string,
-  isLogin: boolean
-): Promise<ApplyCouponRes> => {
-  const response = await httpInstance.get(
-    `${isLogin ? 'users' : 'guests'}/orders/coupon/detail`,
-    {
-      searchParams: {
-        'coupon-code': coupon,
-      },
-    }
-  )
+export const applyCoupon = async (coupon: string): Promise<ApplyCouponRes> => {
+  const response = await httpInstance.get('users/orders/coupon/detail', {
+    searchParams: {
+      'coupon-code': coupon,
+    },
+  })
   return response.json()
 }

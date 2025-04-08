@@ -130,9 +130,7 @@ export const DeliveryDetail = () => {
                 className="ml-auto border p-1"
               />
             ) : (
-              <span className="ml-auto font-semibold">
-                {buyerName || '비회원'}
-              </span>
+              <span className="ml-auto font-semibold">{buyerName}</span>
             )}
           </div>
           <div className="flex items-center">

@@ -54,14 +54,6 @@ const Onboarding = ({ onClose }: { onClose: () => void }) => {
               로그인
             </Button>
           </Link>
-          <Button
-            onClick={onClose}
-            className="w-full btn1"
-            variant="secondary"
-            size="md"
-          >
-            비회원으로 계속하기
-          </Button>
         </div>
       </div>
     </div>

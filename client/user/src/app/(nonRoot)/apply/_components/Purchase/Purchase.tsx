@@ -2,23 +2,23 @@
 
 import { useMutation } from '@tanstack/react-query'
 import clsx from 'clsx'
+import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import Image from 'next/image'
 
 import { postOrder } from '@/api/order'
 import { BookInCart } from '@/app/(nonRoot)/apply/_components'
 import { useApplyFunnel } from '@/app/(nonRoot)/apply/_contexts/ApplyFunnelProvider'
+import { useBookCost } from '@/app/(nonRoot)/apply/_hooks/useBookCost'
 import { hasNonDropBooks } from '@/app/(nonRoot)/apply/_utils/calculateBookPrice'
 import orderCheck from '@/assets/images/order/orderCheck.svg'
-import { useBookCost } from '@/app/(nonRoot)/apply/_hooks/useBookCost'
 import type { OrderRequest, OrderResponse } from '@/types/api/order'
+import type { Books } from '@/types/book'
 import { isPromotion } from '@/utils'
 import { Button, Confirm, Icon } from '@tookscan/components'
 import { useAuth, useModal } from '@tookscan/hooks'
 import { formatWon } from '@tookscan/utils'
 import { debounce } from 'lodash'
-import type { Books } from '@/types/book'
 
 interface ShippingInfo {
   recipient: string

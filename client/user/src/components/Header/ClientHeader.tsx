@@ -133,15 +133,6 @@ export const ClientHeader = () => {
                 >
                   로그인
                 </Link>
-
-                {!isPromotion() && (
-                  <Link
-                    href="/guest/order/check"
-                    className="hidden text-black hover:text-blue-primary lg:flex"
-                  >
-                    비회원 주문조회
-                  </Link>
-                )}
                 <button
                   className="flex items-center justify-center lg:hidden"
                   onClick={() => setMenuOpen(true)}
@@ -225,16 +216,6 @@ export const ClientHeader = () => {
                         onClick={() => setMenuOpen(false)}
                       >
                         스캔하기
-                      </Link>
-                    )}
-
-                    <div className="w-4/5 border-t border-gray-400"></div>
-                    {!isPromotion() && (
-                      <Link
-                        href="/guest/order/check"
-                        className="w-full py-4 text-center hover:text-blue-primary"
-                      >
-                        비회원 주문조회
                       </Link>
                     )}
 
