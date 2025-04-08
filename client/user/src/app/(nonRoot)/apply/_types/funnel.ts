@@ -1,5 +1,12 @@
-import type { Books, ShippingInfo } from '@/types/book'
 import type { Coupon } from '@/types'
+import type { Books, ShippingInfo } from '@/types/book'
+
+interface Terms {
+  applyTerms1: boolean
+  applyTerms2: boolean
+  applyTerms3: boolean
+  applyTerms4: boolean
+}
 
 export type ApplySteps = {
   Step1: {
@@ -26,7 +33,7 @@ export type ApplySteps = {
   Step3: {
     books: Books[]
     shippingInfo: ShippingInfo
-    terms: Record<string, boolean>
+    terms: Terms
     couponInfo?: Coupon
     user?: {
       name: string

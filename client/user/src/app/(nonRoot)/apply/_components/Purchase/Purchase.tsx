@@ -10,13 +10,13 @@ import { postOrder } from '@/api/order'
 import { BookInCart } from '@/app/(nonRoot)/apply/_components'
 import { useApplyFunnel } from '@/app/(nonRoot)/apply/_contexts/ApplyFunnelProvider'
 import { useBookCost } from '@/app/(nonRoot)/apply/_hooks/useBookCost'
+import type { ApplyStep, ApplySteps } from '@/app/(nonRoot)/apply/_types/funnel'
 import { hasNonDropBooks } from '@/app/(nonRoot)/apply/_utils/calculateBookPrice'
 import orderCheck from '@/assets/images/order/orderCheck.svg'
 import type { OrderRequest, OrderResponse } from '@/types/api/order'
-import type { Books } from '@/types/book'
 import { isPromotion } from '@/utils'
 import { Button, Confirm, Icon } from '@tookscan/components'
-import { useAuth, useModal } from '@tookscan/hooks'
+import { useModal } from '@tookscan/hooks'
 import { formatWon } from '@tookscan/utils'
 import { debounce } from 'lodash'
 
@@ -53,19 +53,57 @@ interface CouponInfo {
   expiration_date: string
 }
 
-interface Context {
-  books: Books[]
-  shippingInfo?: ShippingInfo
-  terms?: Terms
-  couponInfo?: CouponInfo
+interface PurchaseProps {
+  isDropdownOpen: boolean
+  setIsDropdownOpen: (value: boolean) => void
 }
 
-const Purchase = () => {
+const defaultShippingInfo: ShippingInfo = {
+  recipient: '',
+  phone: '',
+  email: '',
+  address: '',
+  addressDetail: '',
+  region_1depth_name: '',
+  region_2depth_name: '',
+  region_3depth_name: '',
+  region_4depth_name: '',
+  longitude: 0,
+  latitude: 0,
+  request: '',
+  coupon: '',
+}
+
+const defaultTerms: Terms = {
+  applyTerms1: false,
+  applyTerms2: false,
+  applyTerms3: false,
+  applyTerms4: false,
+}
+
+const isStep2 = (
+  context: ApplySteps[ApplyStep]
+): context is ApplySteps['Step2'] => {
+  return 'shippingInfo' in context
+}
+
+const isStep3 = (
+  context: ApplySteps[ApplyStep]
+): context is ApplySteps['Step3'] => {
+  return 'terms' in context
+}
+
+const Purchase = ({ isDropdownOpen, setIsDropdownOpen }: PurchaseProps) => {
   const { step, context, setStep } = useApplyFunnel()
-  const { books = [], shippingInfo, terms, couponInfo } = context
-  const { isLogin } = useAuth()
+  const { books = [] } = context
+  const shippingInfo =
+    isStep2(context) || isStep3(context)
+      ? context.shippingInfo
+      : defaultShippingInfo
+  const terms = isStep3(context) ? context.terms : defaultTerms
+  const couponInfo = isStep3(context) ? context.couponInfo : null
+
   const { openModal, closeModal } = useModal()
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const { discountCost, finalCost } = useBookCost({
     books,
     couponInfo,
@@ -101,7 +139,7 @@ const Purchase = () => {
   }, [])
 
   const orderMutation = useMutation<OrderResponse, unknown, OrderRequest>({
-    mutationFn: (orderRequest) => postOrder(orderRequest, isLogin),
+    mutationFn: (orderRequest) => postOrder(orderRequest),
     onSuccess: (response) => {
       if (response?.success && response.data?.order_number) {
         router.push(
