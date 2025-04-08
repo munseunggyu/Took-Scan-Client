@@ -1,10 +1,11 @@
 'use client'
 
-import { getOrderDetail } from '@/api/order'
+import { getGuestOrder } from '@/api'
 import truck from '@/assets/images/apply/success/truck.svg'
 import { Error, OrderInfo } from '@/components'
 import { useQuery } from '@tanstack/react-query'
 import { Button, Icon } from '@tookscan/components'
+
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
@@ -12,13 +13,15 @@ import { useRouter, useSearchParams } from 'next/navigation'
 const Success = () => {
   const searchParams = useSearchParams()
   const order = searchParams.get('order') || ''
+  const name = searchParams.get('name') || ''
   const router = useRouter()
+
   const { data, isLoading } = useQuery({
-    queryKey: ['apply success', order],
-    queryFn: () => getOrderDetail(order),
+    queryKey: ['apply success', name, order],
+    queryFn: () => getGuestOrder(name, order),
   })
 
-  if (!order || (!isLoading && !data?.success && data?.error)) {
+  if (!order || !name || (!isLoading && !data?.success && data?.error)) {
     return <Error title="잘못된 접근입니다." />
   }
 
@@ -38,8 +41,8 @@ const Success = () => {
           툭스캔을 이용해 주셔서 감사합니다. <br />
           <div>
             신청 내역은{' '}
-            <Link href="/profile" className="text-blue-primary">
-              마이페이지
+            <Link href={'/profile'} className="text-blue-primary">
+              {'마이페이지'}
             </Link>
             에서 볼 수 있어요!
           </div>
@@ -53,7 +56,7 @@ const Success = () => {
         </div>
       </div>
       <div className="flex w-full flex-col gap-8 rounded-3xl bg-white p-12">
-        <OrderInfo name={data?.data?.user_info?.name || ''} orderId={order} />
+        <OrderInfo name={name} orderId={order} />
       </div>
       <div className="flex w-full flex-col gap-3">
         <Button
@@ -62,7 +65,7 @@ const Success = () => {
           size="lg"
           onClick={() => router.push('/profile')}
         >
-          마이페이지
+          {'마이페이지'}
         </Button>
         <Link href="/">
           <Button className="flex w-full" variant="tertiary" size="lg">
