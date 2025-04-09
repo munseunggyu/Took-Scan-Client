@@ -1,7 +1,7 @@
 import type { Coupon } from '@/types'
 import type { Books, ShippingInfo } from '@/types/book'
 
-interface Terms {
+export interface ApplyTerms {
   applyTerms1: boolean
   applyTerms2: boolean
   applyTerms3: boolean
@@ -33,7 +33,7 @@ export type ApplySteps = {
   Step3: {
     books: Books[]
     shippingInfo: ShippingInfo
-    terms: Terms
+    terms: ApplyTerms
     couponInfo?: Coupon
     user?: {
       name: string

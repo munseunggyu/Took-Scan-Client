@@ -10,7 +10,11 @@ import { postOrder } from '@/api/order'
 import { BookInCart } from '@/app/(nonRoot)/apply/_components'
 import { useApplyFunnel } from '@/app/(nonRoot)/apply/_contexts/ApplyFunnelProvider'
 import { useBookCost } from '@/app/(nonRoot)/apply/_hooks/useBookCost'
-import type { ApplyStep, ApplySteps } from '@/app/(nonRoot)/apply/_types/funnel'
+import type {
+  ApplyStep,
+  ApplySteps,
+  ApplyTerms,
+} from '@/app/(nonRoot)/apply/_types/funnel'
 import { hasNonDropBooks } from '@/app/(nonRoot)/apply/_utils/calculateBookPrice'
 import orderCheck from '@/assets/images/order/orderCheck.svg'
 import type { OrderRequest, OrderResponse } from '@/types/api/order'
@@ -51,6 +55,15 @@ interface CouponInfo {
   discount_price: number
   discount_percent: number
   expiration_date: string
+}
+
+interface Step2Context extends ShippingInfo {
+  // Add any other necessary properties for Step2
+}
+
+interface Step3Context extends Step2Context {
+  terms: ApplyTerms
+  couponInfo?: CouponInfo
 }
 
 interface PurchaseProps {

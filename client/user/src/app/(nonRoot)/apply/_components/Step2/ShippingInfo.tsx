@@ -3,7 +3,7 @@ import { applyCoupon, getUserSummaries, testEmail } from '@/api'
 import { Section } from '@/app/(nonRoot)/apply/_components'
 import { useApplyFunnel } from '@/app/(nonRoot)/apply/_contexts/ApplyFunnelProvider'
 import { hasNonDropBooks } from '@/app/(nonRoot)/apply/_utils/calculateBookPrice'
-import type { ApplyCouponRes } from '@/types'
+import type { ShippingInfo as ShippingInfoType } from '@/types/book'
 import { isPromotion } from '@/utils'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { sendAuthCode, verifyAuthCode } from '@tookscan/api'
@@ -15,11 +15,9 @@ import {
   TitleLabel,
 } from '@tookscan/components'
 import { useAuth, useModal, useToast } from '@tookscan/hooks'
-import type { ErrorRes } from '@tookscan/types'
 import clsx from 'clsx'
-import React, { useCallback, useEffect, useState, useMemo } from 'react'
-import type { ShippingInfo as ShippingInfoType } from '@/types/book'
 import { debounce } from 'lodash'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 
 const formatPhone = (phone: string): string => {
   const digits = phone.replace(/\D/g, '')
@@ -97,9 +95,8 @@ const ShippingInfo = React.memo(() => {
   )
 
   // 쿠폰 적용 뮤테이션
-  const { mutate: couponMutate } = useMutation<ApplyCouponRes, ErrorRes>({
-    mutationKey: ['coupon'],
-    mutationFn: () => applyCoupon(shippingInfo.coupon || '', isLogin),
+  const { mutate: applyCouponMutation } = useMutation({
+    mutationFn: () => applyCoupon(shippingInfo.coupon || ''),
     onSuccess: (data) => {
       if (data.success) {
         setStep('Step2', {
@@ -116,7 +113,7 @@ const ShippingInfo = React.memo(() => {
       }
     },
     onError: (error) => {
-      showToast(error.error.message, 'error', 'warning-2')
+      console.error('Coupon application failed:', error)
     },
   })
 
@@ -479,7 +476,7 @@ const ShippingInfo = React.memo(() => {
           <Button
             size="md"
             className="whitespace-nowrap px-6 py-3"
-            onClick={() => couponMutate()}
+            onClick={() => applyCouponMutation()}
           >
             쿠폰 적용
           </Button>
