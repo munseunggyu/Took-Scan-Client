@@ -4,12 +4,7 @@ import { additionalTerm } from '@/components/Terms'
 import { Accordion, TitleLabel } from '@tookscan/components'
 import { useEffect } from 'react'
 
-interface Terms {
-  applyTerms1: boolean // 서비스 이용약관
-  applyTerms2: boolean // 개인정보 처리방침
-  applyTerms3: boolean // 배송 약관
-  applyTerms4: boolean // 추가 약관
-}
+
 
 const TermsAgreement = () => {
   const { context, setStep } = useApplyFunnel()

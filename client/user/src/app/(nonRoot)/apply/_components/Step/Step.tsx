@@ -1,8 +1,8 @@
 import { useApplyFunnel } from '@/app/(nonRoot)/apply/_contexts/ApplyFunnelProvider'
 import clsx from 'clsx'
-import ScanInfo from '../Step1/ScanInfo'
-import ShippingInfo from '../Step2/ShippingInfo'
-import TermsAgreement from '../Step3/TermsAgreement'
+import ScanInfo from './ScanInfo'
+import ShippingInfo from './ShippingInfo'
+import TermsAgreement from './TermsAgreement'
 
 const StepSheet = () => {
   const Funnel = useApplyFunnel()
