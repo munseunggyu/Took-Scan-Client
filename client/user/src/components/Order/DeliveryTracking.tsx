@@ -10,10 +10,8 @@ import { Error } from '../Error'
 
 export const DeliveryTracking = ({
   orderData,
-  isLogin,
 }: {
   orderData: Order
-  isLogin: boolean
 }) => {
   const deliveryStatus = [
     { key: 'SCAN_COMPLETED', label: '결제완료' },
@@ -27,7 +25,7 @@ export const DeliveryTracking = ({
 
   const { data, isLoading } = useQuery({
     queryKey: ['Delivery Tracking', orderData.id],
-    queryFn: () => getDeliveryTracking(orderData.id, isLogin),
+    queryFn: () => getDeliveryTracking(orderData.id),
   })
 
   if (!data && !isLoading) return <Error title="잘못된 접근입니다." />
