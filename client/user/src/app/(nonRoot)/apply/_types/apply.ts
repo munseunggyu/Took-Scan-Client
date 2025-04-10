@@ -8,7 +8,7 @@ export interface ShippingInfo {
     region_1depth_name: string
     region_2depth_name: string
     region_3depth_name: string
-    region_4depth_name: string
+    region_4depth_name?: string;
     longitude: number
     latitude: number
     request: string

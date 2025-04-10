@@ -1,4 +1,4 @@
-import { useApplyFunnel } from '@/app/(nonRoot)/apply/_contexts/ApplyFunnelProvider'
+import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 import { calculatePrice } from '@/app/(nonRoot)/apply/_utils/calculateBookPrice'
 import type { Books } from '@/types/book'
 import { Icon, Tag } from '@tookscan/components'
@@ -7,7 +7,7 @@ import clsx from 'clsx'
 const BASE_PRICE = 1000
 
 const BookInCart = (book: Books) => {
-  const { context, setStep, step } = useApplyFunnel()
+  const { context, setStep, step } = useApplyFunnelStore()
   const { books } = context
 
   return (

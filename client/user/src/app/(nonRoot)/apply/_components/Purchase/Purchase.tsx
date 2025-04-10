@@ -1,3 +1,4 @@
+// Purchase.tsx
 'use client'
 
 import { Icon } from '@tookscan/components'
@@ -6,10 +7,9 @@ import { formatWon } from '@tookscan/utils'
 import clsx from 'clsx'
 import { useRouter } from 'next/navigation'
 
-import { useApplyFunnel } from '@/app/(nonRoot)/apply/_contexts/ApplyFunnelProvider'
+import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 import { useBookCost } from '@/app/(nonRoot)/apply/_hooks/useBookCost'
 import { useOrderMutation } from '@/app/(nonRoot)/apply/_hooks/useOrderMutation'
-import type { ShippingInfo } from '@/app/(nonRoot)/apply/_types/apply'
 
 import { PurchaseButton } from './PurchaseButton'
 import { PurchaseCart } from './PurchaseCart'
@@ -24,6 +24,7 @@ import {
   isStep3,
 } from '../../_utils/purchaseUtils'
 import { renderErrorModal } from '../../_utils/renderErrorModal'
+import type { ShippingInfo } from '@/app/(nonRoot)/apply/_types/apply'
 
 interface PurchaseProps {
   isDropdownOpen: boolean
@@ -34,34 +35,37 @@ export default function Purchase({
   isDropdownOpen,
   setIsDropdownOpen,
 }: PurchaseProps) {
-  const { step, context, setStep } = useApplyFunnel()
+  // Zustand 스토어에서 상태 및 업데이트 함수 가져오기
+  const { step, context, setStep, reset } = useApplyFunnelStore()
   const { openModal, closeModal } = useModal()
   const router = useRouter()
 
-  // books, shippingInfo, terms
+  // books 데이터 (없으면 빈 배열)
   const { books = [] } = context
-  const shippingInfo = (
-    isStep2(context) || isStep3(context)
-      ? context.shippingInfo
-      : defaultShippingInfo
-  ) as ShippingInfo
+
+  // 배송정보: Step2 또는 Step3에선 context의 shippingInfo, 아니면 기본값 사용
+  const shippingInfo = (isStep2(context) || isStep3(context)
+    ? context.shippingInfo
+    : defaultShippingInfo) as ShippingInfo
 
   // 비용 계산
   const { finalCost } = useBookCost({ books })
 
-  // 화면 전환 & 드롭다운 처리
+  // 화면 전환 및 드롭다운 관련 로직
   usePurchaseTransition(step, isDropdownOpen, setIsDropdownOpen)
 
-  // 버튼 비활성화 로직
+  // 버튼 비활성화 판단 (step 및 context에 따라)
   const isButtonDisabled = useIsButtonDisabled(step, context)
 
-  // 주문 로직
+  // 주문 요청 로직 (useOrderMutation 훅 활용)
   const orderMutation = useOrderMutation({
     onSuccess: (res) => {
       if (res?.success && res.data?.order_number) {
         router.push(
           `/apply/success?order=${res.data.order_number}&name=${shippingInfo.recipient}`
         )
+        // 성공 후 상태 초기화 (reset)
+        reset()
       } else {
         throw new Error('올바른 응답이 아닙니다.')
       }
@@ -77,7 +81,7 @@ export default function Purchase({
     },
   })
 
-  // 주문하기
+  // 주문 실행 함수
   const apply = () => {
     const orderRequest = useMakeOrderRequest(books, shippingInfo)
     orderMutation.mutate(orderRequest)
@@ -95,7 +99,7 @@ export default function Purchase({
         isDropdownOpen ? 'max-h-[75vh]' : ''
       )}
     >
-      {/* 상단 영역 */}
+      {/* 상단 영역: 총 금액 및 드롭다운 토글 버튼 */}
       <div
         className={clsx(
           'flex items-center justify-between',
@@ -133,7 +137,7 @@ export default function Purchase({
         </div>
       </div>
 
-      {/* 권당 기본재단비 안내 */}
+      {/* 재단비 안내 */}
       <div
         className={clsx(
           'flex w-full rounded-lg bg-black-100 px-4 py-3 text-black-600 opacity-70 btn2',
@@ -156,7 +160,7 @@ export default function Purchase({
         </div>
       )}
 
-      {/* 버튼 */}
+      {/* 주문 버튼 */}
       <PurchaseButton
         step={step}
         context={context}

@@ -1,35 +1,18 @@
 'use client'
-import { useApplyFunnel } from '@/app/(nonRoot)/apply/_contexts/ApplyFunnelProvider'
 import { additionalTerm } from '@/components/Terms'
 import { Accordion, TitleLabel } from '@tookscan/components'
-import { useEffect } from 'react'
-
-
+import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 
 const TermsAgreement = () => {
-  const { context, setStep } = useApplyFunnel()
-
-  useEffect(() => {
-    if ('terms' in context) {
-      setStep('Step3', {
-        ...context,
-        terms: {
-          applyTerms1: false,
-          applyTerms2: false,
-          applyTerms3: false,
-          applyTerms4: false,
-        },
-      })
-    }
-  }, [])
-
-  if (!('terms' in context)) return null
+  const { context, setStep } = useApplyFunnelStore()
+  // 'terms'는 항상 존재한다고 가정하므로, non-null assertion을 사용
+  const terms = context.terms!
 
   const isAllChecked =
-    context.terms.applyTerms1 &&
-    context.terms.applyTerms2 &&
-    context.terms.applyTerms3 &&
-    context.terms.applyTerms4
+    terms.applyTerms1 &&
+    terms.applyTerms2 &&
+    terms.applyTerms3 &&
+    terms.applyTerms4
 
   const handleAllAgreementChange = () => {
     const newVal = !isAllChecked
@@ -63,13 +46,13 @@ const TermsAgreement = () => {
         <Accordion
           title="서비스 이용약관 동의"
           contents="서비스 이용약관 내용"
-          isCheck={context.terms.applyTerms1 ?? false}
+          isCheck={terms.applyTerms1}
           onClick={() =>
             setStep('Step3', {
               ...context,
               terms: {
-                ...context.terms,
-                applyTerms1: !context.terms.applyTerms1,
+                ...terms,
+                applyTerms1: !terms.applyTerms1,
               },
             })
           }
@@ -78,13 +61,13 @@ const TermsAgreement = () => {
         <Accordion
           title="개인정보 처리방침 동의"
           contents="개인정보 처리방침 내용"
-          isCheck={context.terms.applyTerms2 ?? false}
+          isCheck={terms.applyTerms2}
           onClick={() =>
             setStep('Step3', {
               ...context,
               terms: {
-                ...context.terms,
-                applyTerms2: !context.terms.applyTerms2,
+                ...terms,
+                applyTerms2: !terms.applyTerms2,
               },
             })
           }
@@ -93,13 +76,13 @@ const TermsAgreement = () => {
         <Accordion
           title="배송 약관 동의"
           contents="배송 약관 내용"
-          isCheck={context.terms.applyTerms3 ?? false}
+          isCheck={terms.applyTerms3}
           onClick={() =>
             setStep('Step3', {
               ...context,
               terms: {
-                ...context.terms,
-                applyTerms3: !context.terms.applyTerms3,
+                ...terms,
+                applyTerms3: !terms.applyTerms3,
               },
             })
           }
@@ -108,13 +91,13 @@ const TermsAgreement = () => {
         <Accordion
           title={additionalTerm.title}
           contents={additionalTerm.content}
-          isCheck={context.terms.applyTerms4 ?? false}
+          isCheck={terms.applyTerms4}
           onClick={() =>
             setStep('Step3', {
               ...context,
               terms: {
-                ...context.terms,
-                applyTerms4: !context.terms.applyTerms4,
+                ...terms,
+                applyTerms4: !terms.applyTerms4,
               },
             })
           }

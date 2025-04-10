@@ -1,6 +1,6 @@
-import { useApplyFunnel } from '@/app/(nonRoot)/apply/_contexts/ApplyFunnelProvider'
 import { Icon } from '@tookscan/components'
 import clsx from 'clsx'
+import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 
 const stepDetails: Record<string, { title: string; description: string }> = {
   Step1: {
@@ -23,7 +23,7 @@ interface PageInfoProps {
 }
 
 const PageInfo = ({ handlePrevPage, setIsDropdownOpen }: PageInfoProps) => {
-  const { step } = useApplyFunnel()
+  const { step } = useApplyFunnelStore()
 
   const stepIndex = {
     Step1: 0,

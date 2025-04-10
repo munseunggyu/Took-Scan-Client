@@ -1,4 +1,3 @@
-// useIsButtonDisabled.ts
 'use client'
 
 import type { ApplyStep, ApplySteps } from '@/app/(nonRoot)/apply/_types/funnel'
@@ -12,18 +11,19 @@ export function useIsButtonDisabled(
   context: ApplySteps[ApplyStep]
 ) {
   return useMemo(() => {
-    const { books = [] } = context
+    // context.books가 undefined일 가능성이 없도록 기본값 []를 사용합니다.
+    const books = context.books ?? []
     if (books.length === 0) return true
 
-    // Step3
-    if (step === 'Step3' && 'terms' in context) {
+    // Step3: terms가 있는 경우
+    if (step === 'Step3' && context.terms) {
       const { applyTerms1, applyTerms2, applyTerms3, applyTerms4 } =
         context.terms
       return !(applyTerms1 && applyTerms2 && applyTerms3 && applyTerms4)
     }
 
-    // Step2
-    if (step === 'Step2' && 'shippingInfo' in context) {
+    // Step2: shippingInfo가 있는 경우 (타입 좁히기 위해 명시적으로 검사)
+    if (step === 'Step2' && context.shippingInfo) {
       const { shippingInfo } = context
       if (isPromotion()) {
         return !(

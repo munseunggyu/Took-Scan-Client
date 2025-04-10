@@ -1,7 +1,7 @@
 'use client'
 
 import { Restore, Section } from '@/app/(nonRoot)/apply/_components'
-import { useApplyFunnel } from '@/app/(nonRoot)/apply/_contexts/ApplyFunnelProvider'
+import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 import type { Books } from '@/types/book'
 import { Button, Icon, InputField, TitleLabel } from '@tookscan/components'
 import clsx from 'clsx'
@@ -15,7 +15,7 @@ const restoreOptions = [
 ]
 
 const ScanInfo = () => {
-  const { context, setStep, step } = useApplyFunnel()
+  const { step, context, setStep } = useApplyFunnelStore()
   const [currentBook, setCurrentBook] = useState<Books>({
     name: '',
     pages: undefined,

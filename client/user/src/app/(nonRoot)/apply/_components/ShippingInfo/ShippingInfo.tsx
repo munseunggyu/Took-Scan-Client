@@ -1,25 +1,27 @@
 'use client'
 
-import React, { useState } from 'react'
 import { debounce } from 'lodash'
-import { useApplyFunnel } from '@/app/(nonRoot)/apply/_contexts/ApplyFunnelProvider'
+import React, { useMemo, useState } from 'react'
+import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 
-import type { ShippingInfo as ShippingInfoType } from '@/types/book'
-import { INITIAL_SHIPPING_INFO } from './utils/constants'
-import { useUserInfoSync } from './hooks/useUserInfoSync'
+import type { ShippingInfo as ShippingInfoType } from '@/app/(nonRoot)/apply/_types/apply'
 import { useCoupon } from './hooks/useCoupon'
+import { useUserInfoSync } from './hooks/useUserInfoSync'
+import { INITIAL_SHIPPING_INFO } from './utils/constants'
 
-import { RecipientSection } from './sections/RecipientSection'
-import { PhoneSection } from './sections/PhoneSection'
-import { EmailSection } from './sections/EmailSection'
 import { AddressSection } from './sections/AddressSection'
 import { CouponSection } from './sections/CouponSection'
+import { EmailSection } from './sections/EmailSection'
+import { PhoneSection } from './sections/PhoneSection'
+import { RecipientSection } from './sections/RecipientSection'
 
 function ShippingInfo() {
-  const { context, setStep } = useApplyFunnel()
+  // Zustand 스토어에서 shippingInfo와 업데이트 함수 가져오기
+  const { context, setStep } = useApplyFunnelStore()
 
+  // store에 shippingInfo가 없는 경우 INITIAL_SHIPPING_INFO로 local state 초기화
   const [shippingInfo, setShippingInfo] = useState<ShippingInfoType>(
-    'shippingInfo' in context ? context.shippingInfo : INITIAL_SHIPPING_INFO
+    context.shippingInfo ?? INITIAL_SHIPPING_INFO
   )
 
   // “회원정보와 동일” 로직
@@ -28,7 +30,7 @@ function ShippingInfo() {
     setShippingInfo
   )
 
-  // 쿠폰 훅
+  // 쿠폰 훅: 쿠폰 적용 성공 시 store의 couponInfo를 업데이트
   const { applyCouponMutation } = useCoupon({
     onSuccess: (couponData) => {
       setStep('Step2', {
@@ -38,8 +40,8 @@ function ShippingInfo() {
     },
   })
 
-  // debounced context 업데이트
-  const updateContext = React.useMemo(
+  // debounced 방식으로 shippingInfo 업데이트를 store에 반영
+  const updateContext = useMemo(
     () =>
       debounce((newInfo: ShippingInfoType) => {
         setStep('Step2', {
@@ -50,16 +52,11 @@ function ShippingInfo() {
     [context, setStep]
   )
 
-  // 인풋 변경 핸들러
+  // 인풋 변경 핸들러: local state와 store 동기화
   const handleChange = (key: keyof ShippingInfoType, value: string) => {
     const updated = { ...shippingInfo, [key]: value }
     setShippingInfo(updated)
     updateContext(updated)
-  }
-
-  // shippingInfo가 없으면 null
-  if (!('shippingInfo' in context)) {
-    return null
   }
 
   return (
@@ -81,10 +78,7 @@ function ShippingInfo() {
       />
 
       {/* (3) 이메일 */}
-      <EmailSection
-        shippingInfo={shippingInfo}
-        handleChange={handleChange}
-      />
+      <EmailSection shippingInfo={shippingInfo} handleChange={handleChange} />
 
       {/* (4) 주소 입력 */}
       <AddressSection

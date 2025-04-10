@@ -1,7 +1,7 @@
 'use client'
 
 import { getUserSummaries } from '@/api'
-import type { ShippingInfo as ShippingInfoType } from '@/types/book'
+import type { ShippingInfo as ShippingInfoType } from '@/app/(nonRoot)/apply/_types/apply'
 import { useCallback, useEffect, useState } from 'react'
 import { INITIAL_SHIPPING_INFO } from '../utils/constants'
 import { formatPhone } from '../utils/phone'

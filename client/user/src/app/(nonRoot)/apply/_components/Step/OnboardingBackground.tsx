@@ -1,12 +1,12 @@
 'use client'
 import { Section } from '@/app/(nonRoot)/apply/_components'
 import { RestoreIcon } from '@/app/(nonRoot)/apply/_components/Step/RestoreIcon'
-import { useApplyFunnel } from '@/app/(nonRoot)/apply/_contexts/ApplyFunnelProvider'
 import { InputField, TitleLabel } from '@tookscan/components'
 import { useState } from 'react'
+import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 
 const OnboardingBackground = () => {
-  const { context, setStep } = useApplyFunnel()
+  const { context, setStep } = useApplyFunnelStore()
   const [currentBook, setCurrentBook] = useState({
     name: '',
     pages: '',

@@ -6,10 +6,7 @@ import {
   StepSheet,
 } from '@/app/(nonRoot)/apply/_components'
 import Onboarding from '@/app/(nonRoot)/apply/_components/Onboarding/OnboardingContent'
-import {
-  ApplyFunnelProvider,
-  useApplyFunnel,
-} from '@/app/(nonRoot)/apply/_contexts/ApplyFunnelProvider'
+import { useApplyFunnelStore } from './_stores/useApplyFunnelStore'
 import { isPromotionDeploy } from '@/utils'
 import { Banner } from '@tookscan/components'
 import { useAuth } from '@tookscan/hooks'
@@ -18,7 +15,8 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
 const ApplyContent = () => {
-  const { step, context, setStep } = useApplyFunnel()
+  // Zustand 스토어로부터 상태와 업데이트 함수 사용
+  const { step, context, setStep } = useApplyFunnelStore()
   const [transitionState, setTransitionState] = useState<
     'entering' | 'entered' | 'exiting'
   >('entered')
@@ -27,18 +25,21 @@ const ApplyContent = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const router = useRouter()
 
+  // 데모 운영 중지 체크
   useEffect(() => {
     if (isPromotionDeploy()) {
       alert('데모 운영 기간이 끝났습니다.')
       router.push('/')
     }
-  }, [])
+  }, [router])
 
+  // 로그인 여부에 따른 Onboarding 노출
   useEffect(() => {
     if (!isLogin && !authIsLoading) setIsOnboarding(true)
     else setIsOnboarding(false)
   }, [isLogin, authIsLoading])
 
+  // 이전 페이지 이동 로직
   const handlePrevPage = () => {
     if (transitionState !== 'entered') return
 
@@ -48,6 +49,7 @@ const ApplyContent = () => {
     setTransitionState('exiting')
 
     setTimeout(() => {
+      // 단계에 따라 이전 단계로 이동 (Step2 → Step1, Step3 → Step2)
       if (step === 'Step2') {
         setStep('Step1', { books: context.books })
       } else if (step === 'Step3') {
@@ -57,18 +59,21 @@ const ApplyContent = () => {
     }, 400)
   }
 
+  // 단계 전환 시 애니메이션 상태 업데이트
   useEffect(() => {
     if (transitionState !== 'exiting') {
       setTransitionState('entering')
       setTimeout(() => setTransitionState('entered'), 100)
     }
-  }, [step])
+  }, [step, transitionState])
 
+  // 페이지 떠날 때 경고: 작성 중인 내용이 있으면 알림
   useEffect(() => {
     const handleBeforeUnload = (event: BeforeUnloadEvent) => {
       if (context.books.length > 0) {
         event.preventDefault()
-        event.returnValue = '페이지를 나가시면 작성 중인 내용이 사라집니다! '
+        event.returnValue =
+          '페이지를 나가시면 작성 중인 내용이 사라집니다! '
       }
     }
     window.addEventListener('beforeunload', handleBeforeUnload)
@@ -83,7 +88,7 @@ const ApplyContent = () => {
       <Banner type={3} />
       {isOnboarding && <Onboarding onClose={() => setIsOnboarding(false)} />}
 
-      {/* 메인 컨테이너: 데스크톱에서는 최대 1440px, 화면 크기에 맞춰 패딩 조절 */}
+      {/* 메인 컨테이너: 화면 크기에 맞춰 최대 72rem, 패딩 조절 */}
       <div
         className={clsx(
           'flex w-full max-w-[72rem] flex-col items-center gap-6',
@@ -120,7 +125,7 @@ const ApplyContent = () => {
         </div>
       </div>
 
-      {/* 모바일/태블릿 (lg 미만)에서는 Purchase를 화면 아래에 고정 */}
+      {/* 모바일/태블릿 (lg 미만)에서는 Purchase를 화면 하단에 고정 */}
       {context.books.length > 0 && (
         <div className="fixed bottom-0 left-0 right-0 z-30 block lg:hidden">
           <Purchase
@@ -133,11 +138,7 @@ const ApplyContent = () => {
   )
 }
 
-// 전체 컨텍스트 적용 래퍼
-const Apply = () => (
-  <ApplyFunnelProvider>
-    <ApplyContent />
-  </ApplyFunnelProvider>
-)
+// Zustand 스토어를 사용하는 경우 Provider가 필요없으므로, 바로 ApplyContent를 노출
+const Apply = () => <ApplyContent />
 
 export default Apply

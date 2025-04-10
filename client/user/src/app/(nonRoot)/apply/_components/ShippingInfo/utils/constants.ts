@@ -1,6 +1,6 @@
 'use client'
 
-import type { ShippingInfo } from '@/types/book'
+import type { ShippingInfo } from '@/app/(nonRoot)/apply/_types/apply'
 
 export const INITIAL_SHIPPING_INFO: ShippingInfo = {
   recipient: '',
