@@ -1,0 +1,19 @@
+'use client'
+
+import type { ShippingInfo } from '@/types/book'
+
+export const INITIAL_SHIPPING_INFO: ShippingInfo = {
+  recipient: '',
+  phone: '',
+  email: '',
+  address: '',
+  addressDetail: '',
+  region_1depth_name: '',
+  region_2depth_name: '',
+  region_3depth_name: '',
+  region_4depth_name: '',
+  longitude: 0,
+  latitude: 0,
+  request: '',
+  coupon: '',
+}
