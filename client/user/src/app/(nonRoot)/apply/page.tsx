@@ -10,7 +10,6 @@ import {
   ApplyFunnelProvider,
   useApplyFunnel,
 } from '@/app/(nonRoot)/apply/_contexts/ApplyFunnelProvider'
-import { initialShippingInfo } from '@/types/book'
 import { isPromotionDeploy } from '@/utils'
 import { Banner } from '@tookscan/components'
 import { useAuth } from '@tookscan/hooks'
@@ -39,24 +38,6 @@ const ApplyContent = () => {
     if (!isLogin && !authIsLoading) setIsOnboarding(true)
     else setIsOnboarding(false)
   }, [isLogin, authIsLoading])
-
-  const handleNextPage = () => {
-    if (transitionState !== 'entered') return
-
-    if (isDropdownOpen) {
-      setIsDropdownOpen(false)
-    }
-    setTransitionState('exiting')
-
-    setTimeout(() => {
-      if (step === 'Step1') {
-        setStep('Step2', { ...context, shippingInfo: initialShippingInfo })
-      } else if (step === 'Step2') {
-        setStep('Step3', { ...context, terms: {} })
-      }
-      setTransitionState('entering')
-    }, 400)
-  }
 
   const handlePrevPage = () => {
     if (transitionState !== 'entered') return
@@ -132,8 +113,6 @@ const ApplyContent = () => {
           {/* 데스크톱에서만 보이는 Purchase */}
           <div className="hidden w-full lg:block">
             <Purchase
-              handleNextPage={handleNextPage}
-              handlePrevPage={handlePrevPage}
               isDropdownOpen={isDropdownOpen}
               setIsDropdownOpen={setIsDropdownOpen}
             />
@@ -145,8 +124,6 @@ const ApplyContent = () => {
       {context.books.length > 0 && (
         <div className="fixed bottom-0 left-0 right-0 z-30 block lg:hidden">
           <Purchase
-            handleNextPage={handleNextPage}
-            handlePrevPage={handlePrevPage}
             isDropdownOpen={isDropdownOpen}
             setIsDropdownOpen={setIsDropdownOpen}
           />

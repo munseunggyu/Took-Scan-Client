@@ -59,7 +59,7 @@ export const OrderActionButton = ({
         `/apply/scan/progress?order=${encodeURIComponent(data.order_number)}&name=${encodeURIComponent(data.receiver_name)}&id=${data.id}`
       )
     } else if (status === 'ALL_COMPLETED') {
-      openModal(<DeliveryTracking orderData={data} isLogin={!guest} />)
+      openModal(<DeliveryTracking orderData={data} />)
     } else {
       devConsole.log('status not matched')
     }
