@@ -72,8 +72,7 @@ const ApplyContent = () => {
     const handleBeforeUnload = (event: BeforeUnloadEvent) => {
       if (context.books.length > 0) {
         event.preventDefault()
-        event.returnValue =
-          '페이지를 나가시면 작성 중인 내용이 사라집니다! '
+        event.returnValue = '페이지를 나가시면 작성 중인 내용이 사라집니다! '
       }
     }
     window.addEventListener('beforeunload', handleBeforeUnload)

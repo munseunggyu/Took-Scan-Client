@@ -44,9 +44,11 @@ export default function Purchase({
   const { books = [] } = context
 
   // 배송정보: Step2 또는 Step3에선 context의 shippingInfo, 아니면 기본값 사용
-  const shippingInfo = (isStep2(context) || isStep3(context)
-    ? context.shippingInfo
-    : defaultShippingInfo) as ShippingInfo
+  const shippingInfo = (
+    isStep2(context) || isStep3(context)
+      ? context.shippingInfo
+      : defaultShippingInfo
+  ) as ShippingInfo
 
   // 비용 계산
   const { finalCost } = useBookCost({ books })

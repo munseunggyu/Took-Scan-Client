@@ -10,7 +10,10 @@ interface UseOrderMutationParams {
   onError: (error: unknown) => void
 }
 
-export function useOrderMutation({ onSuccess, onError }: UseOrderMutationParams) {
+export function useOrderMutation({
+  onSuccess,
+  onError,
+}: UseOrderMutationParams) {
   return useMutation<OrderResponse, unknown, OrderRequest>({
     mutationFn: (orderRequest) => postOrder(orderRequest),
     onSuccess,

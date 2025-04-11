@@ -8,11 +8,7 @@ import { useModal } from '@tookscan/hooks'
 import clsx from 'clsx'
 import { Error } from '../Error'
 
-export const DeliveryTracking = ({
-  orderData,
-}: {
-  orderData: Order
-}) => {
+export const DeliveryTracking = ({ orderData }: { orderData: Order }) => {
   const deliveryStatus = [
     { key: 'SCAN_COMPLETED', label: '결제완료' },
     { key: 'POST_WAITING', label: '상품준비중' },

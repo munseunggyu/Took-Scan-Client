@@ -1,0 +1,21 @@
+{
+  "formatter": {
+    "enabled": true
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": true,
+      "complexity": {
+        "max-lines": {
+          "level": "warn",
+          "max": 250
+        }
+      }
+    }
+  },
+  "files": {
+    "include": ["client/**/*.{js,jsx,ts,tsx,json,md,yml,yaml}"],
+    "ignore": ["node_modules", "dist", "build", ".next", "coverage"]
+  }
+}
