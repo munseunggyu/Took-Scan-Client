@@ -1,12 +1,11 @@
-'use client'
+"use client";
 
-import { isPromotionDeploy } from '@/utils'
-import Image from 'next/image'
-import { useRouter } from 'next/navigation'
-import EngBg from '../../_assets/image/home/engBg.svg'
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import EngBg from "../../_assets/image/home/engBg.svg";
 
 export const Apply = () => {
-  const router = useRouter()
+  const router = useRouter();
 
   return (
     <section
@@ -29,8 +28,7 @@ export const Apply = () => {
         <button
           type="button"
           className="inline-flex items-center rounded-full border border-white px-6 py-2 text-sm font-medium text-white transition hover:bg-white hover:text-black"
-          onClick={() => router.push('/apply')}
-          disabled={isPromotionDeploy()}
+          onClick={() => router.push("/apply")}
         >
           신청하러 가기
           <svg
@@ -50,5 +48,5 @@ export const Apply = () => {
         </button>
       </div>
     </section>
-  )
-}
+  );
+};
