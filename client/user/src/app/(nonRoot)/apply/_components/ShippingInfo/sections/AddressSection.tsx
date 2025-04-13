@@ -1,23 +1,22 @@
-'use client'
+"use client";
 
-import { hasNonDropBooks } from '@/app/(nonRoot)/apply/_utils/calculateBookPrice'
-import type { Books, ShippingInfo as ShippingInfoType } from '@/types/book'
-import { isPromotion } from '@/utils'
+import { hasNonDropBooks } from "@/app/(nonRoot)/apply/_utils/calculateBookPrice";
+import type { Books, ShippingInfo as ShippingInfoType } from "@/types/book";
 import {
   Button,
   InputField,
   SearchAddress,
   TitleLabel,
-} from '@tookscan/components'
-import { useModal } from '@tookscan/hooks'
-import { useCallback } from 'react'
+} from "@tookscan/components";
+import { useModal } from "@tookscan/hooks";
+import { useCallback } from "react";
 
 interface AddressSectionProps {
-  shippingInfo: ShippingInfoType
-  handleChange: (key: keyof ShippingInfoType, value: string) => void
+  shippingInfo: ShippingInfoType;
+  handleChange: (key: keyof ShippingInfoType, value: string) => void;
   context: {
-    books: Books[]
-  }
+    books: Books[];
+  };
 }
 
 export function AddressSection({
@@ -25,7 +24,7 @@ export function AddressSection({
   handleChange,
   context,
 }: AddressSectionProps) {
-  const { openModal, closeModal } = useModal()
+  const { openModal, closeModal } = useModal();
 
   // 주소 검색 모달
   const handleSearchAddress = useCallback(() => {
@@ -37,9 +36,8 @@ export function AddressSection({
     )
   }, [openModal, closeModal, handleChange])
 
-  // DropBooks 아니고, 프로모션이 아니어야 주소 입력
-  if (!hasNonDropBooks(context.books) || isPromotion()) {
-    return null
+  if (!hasNonDropBooks(context.books)) {
+    return null;
   }
 
   return (
@@ -66,9 +64,9 @@ export function AddressSection({
       <InputField
         type="simple"
         value={shippingInfo.addressDetail}
-        onChange={(e) => handleChange('addressDetail', e.target.value)}
+        onChange={(e) => handleChange("addressDetail", e.target.value)}
         placeholder="아파트 동/호수 등"
       />
     </>
-  )
+  );
 }

@@ -1,25 +1,24 @@
-'use client'
+"use client";
 
-import { hasNonDropBooks } from '@/app/(nonRoot)/apply/_utils/calculateBookPrice'
-import type { Books } from '@/types/book'
-import { isPromotion } from '@/utils'
-import { formatWon } from '@tookscan/utils'
-import clsx from 'clsx'
-import BookInCart from './BookInCart'
+import { hasNonDropBooks } from "@/app/(nonRoot)/apply/_utils/calculateBookPrice";
+import type { Books } from "@/types/book";
+import { formatWon } from "@tookscan/utils";
+import clsx from "clsx";
+import BookInCart from "./BookInCart";
 
 interface PurchaseCartProps {
-  books: Books[]
-  isDropdownOpen: boolean
+  books: Books[];
+  isDropdownOpen: boolean;
 }
 
 export function PurchaseCart({ books, isDropdownOpen }: PurchaseCartProps) {
   return (
     <div
       className={clsx(
-        'w-full rounded-xl bg-blue-secondary',
-        'p-4 md:p-6 lg:p-8',
-        'lg:block',
-        isDropdownOpen ? 'block' : 'hidden',
+        "w-full rounded-xl bg-blue-secondary",
+        "p-4 md:p-6 lg:p-8",
+        "lg:block",
+        isDropdownOpen ? "block" : "hidden"
       )}
     >
       {/* 책 목록 */}
@@ -38,14 +37,7 @@ export function PurchaseCart({ books, isDropdownOpen }: PurchaseCartProps) {
         <p>배송비</p>
         <p>
           {hasNonDropBooks(books) ? (
-            isPromotion() ? (
-              <span className="text-blue-primary">
-                <del className="text-black">{formatWon(3000)}</del>{' '}
-                {formatWon(0)}
-              </span>
-            ) : (
-              formatWon(3000)
-            )
+            formatWon(3000)
           ) : (
             <span className="text-blue-primary">
               <del className="text-black">{formatWon(3000)}</del> {formatWon(0)}
@@ -54,5 +46,5 @@ export function PurchaseCart({ books, isDropdownOpen }: PurchaseCartProps) {
         </p>
       </div>
     </div>
-  )
+  );
 }
