@@ -21,7 +21,7 @@ export const putTerms = async (terms: Term[]) => {
 }
 
 export const postTerms = async (
-  term: Pick<Term, 'type' | 'title' | 'content' | 'is_required' | 'is_visible'>
+  term: Pick<Term, 'type' | 'title' | 'content' | 'is_required' | 'is_visible'>,
 ): Promise<TermPostResponse> => {
   const response = await httpInstance.post('admins/terms', {
     json: term,

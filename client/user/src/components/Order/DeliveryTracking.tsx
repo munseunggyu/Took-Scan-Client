@@ -52,7 +52,7 @@ export const DeliveryTracking = ({ orderData }: { orderData: Order }) => {
             key={status.key}
             className={clsx(
               'flex flex-row items-center justify-between',
-              index === deliveryStatus.length - 1 ? '' : 'flex-1'
+              index === deliveryStatus.length - 1 ? '' : 'flex-1',
             )}
           >
             <div className="flex flex-col items-center justify-center">

@@ -132,7 +132,7 @@ export const RestoreColumns = ({
         const tooltipRef = useRef(null)
 
         const handleMouseEnter = (
-          e: React.MouseEvent<HTMLDivElement, MouseEvent>
+          e: React.MouseEvent<HTMLDivElement, MouseEvent>,
         ) => {
           const rect = e.currentTarget.getBoundingClientRect()
           setTooltip({
@@ -187,7 +187,7 @@ export const RestoreColumns = ({
                     ))}
                   </div>
                 </div>,
-                document.body
+                document.body,
               )}
           </div>
         )

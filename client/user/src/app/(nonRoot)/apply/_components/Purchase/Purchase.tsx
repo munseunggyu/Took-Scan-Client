@@ -64,7 +64,7 @@ export default function Purchase({
     onSuccess: (res) => {
       if (res?.success && res.data?.order_number) {
         router.push(
-          `/apply/success?order=${res.data.order_number}&name=${shippingInfo.recipient}`
+          `/apply/success?order=${res.data.order_number}&name=${shippingInfo.recipient}`,
         )
         // 성공 후 상태 초기화 (reset)
         reset()
@@ -78,7 +78,7 @@ export default function Purchase({
         renderErrorModal({
           errorMessage: '알 수 없는 오류가 발생했습니다.',
           closeModal,
-        })
+        }),
       )
     },
   })
@@ -98,7 +98,7 @@ export default function Purchase({
         'shadow-[0_-2px_12px_rgba(0,0,0,0.1)]',
         '[touch-action:none]',
         'h-full overflow-hidden lg:rounded-b-3xl',
-        isDropdownOpen ? 'max-h-[75vh]' : ''
+        isDropdownOpen ? 'max-h-[75vh]' : '',
       )}
     >
       {/* 상단 영역: 총 금액 및 드롭다운 토글 버튼 */}
@@ -108,7 +108,7 @@ export default function Purchase({
           'px-3 font-bold lg:pb-4',
           isDropdownOpen
             ? 'border-b border-black-200 pb-4'
-            : 'lg:border-b lg:border-black-200 lg:pb-4'
+            : 'lg:border-b lg:border-black-200 lg:pb-4',
         )}
       >
         <h2 className="h3">예상 총 금액</h2>
@@ -122,7 +122,7 @@ export default function Purchase({
               xmlns="http://www.w3.org/2000/svg"
               className={clsx(
                 'h-6 w-6 transition-transform duration-200',
-                isDropdownOpen && 'rotate-180'
+                isDropdownOpen && 'rotate-180',
               )}
               fill="none"
               viewBox="0 0 24 24"
@@ -143,7 +143,7 @@ export default function Purchase({
       <div
         className={clsx(
           'flex w-full rounded-lg bg-black-100 px-4 py-3 text-black-600 opacity-70 btn2',
-          isDropdownOpen ? 'block' : 'hidden lg:block'
+          isDropdownOpen ? 'block' : 'hidden lg:block',
         )}
       >
         <span className="flex flex-row items-center justify-start gap-2">

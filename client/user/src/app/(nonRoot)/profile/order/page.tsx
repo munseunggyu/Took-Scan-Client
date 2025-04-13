@@ -26,7 +26,7 @@ const OrderHistory = () => {
 
   const pages = useMemo(
     () => Array.from({ length: totalPages }, (_, i) => i + 1),
-    [totalPages]
+    [totalPages],
   )
 
   const handlePageClick = (page: number) => setCurrentPage(page)

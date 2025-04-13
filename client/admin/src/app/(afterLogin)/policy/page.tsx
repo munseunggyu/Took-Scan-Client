@@ -50,7 +50,7 @@ const PolicyPage = () => {
       setTermsData(
         data.data.terms.map((item) => ({
           ...item,
-        }))
+        })),
       )
     }
   }

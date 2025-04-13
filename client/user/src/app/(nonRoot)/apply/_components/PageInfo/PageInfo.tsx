@@ -41,7 +41,7 @@ const PageInfo = ({ handlePrevPage, setIsDropdownOpen }: PageInfoProps) => {
             width={16}
             height={16}
             className={clsx(
-              index === stepIndex ? 'text-blue-primary' : 'text-gray-300'
+              index === stepIndex ? 'text-blue-primary' : 'text-gray-300',
             )}
           />
         ))}

@@ -48,7 +48,7 @@ export const Credentials = () => {
     if (!idRegex.test(userInfo.serialId)) {
       setIsValidId(false)
       setIdValidationMessage(
-        '아이디는 6-20자의 영문(대소문자), 숫자, . , _ , - 만 사용할 수 있습니다.'
+        '아이디는 6-20자의 영문(대소문자), 숫자, . , _ , - 만 사용할 수 있습니다.',
       )
       return
     }
@@ -97,7 +97,7 @@ export const Credentials = () => {
       setIsPasswordValid(false)
       setDoPasswordsMatch(false)
       setPasswordMessage(
-        '비밀번호는 8~20자이며, 영어, 숫자, 특수문자를 조합해야 합니다.'
+        '비밀번호는 8~20자이며, 영어, 숫자, 특수문자를 조합해야 합니다.',
       )
       return
     }

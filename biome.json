@@ -1,6 +1,12 @@
 {
   "formatter": {
-    "enabled": true
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 80,
+    "quoteStyle": "single",
+    "trailingComma": "es5",
+    "semicolons": "asNeeded"
   },
   "linter": {
     "enabled": true,
@@ -11,11 +17,16 @@
           "level": "warn",
           "max": 250
         }
+      },
+      "no-console": "warn",
+      "no-unused-variables": {
+        "level": "error",
+        "ignorePattern": "^_"
       }
     }
   },
   "files": {
-    "include": ["client/**/*.{js,jsx,ts,tsx,json,md,yml,yaml}"],
+    "include": ["**/*.{js,jsx,ts,tsx,json,md,yml,yaml}"],
     "ignore": ["node_modules", "dist", "build", ".next", "coverage"]
   }
 }

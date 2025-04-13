@@ -69,7 +69,7 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
   const allTerms: Term[] = [...joinTerms, additionalTerm]
 
   const isAnyOptionalChecked = optionalTerms.some(
-    (id) => agreement[id]?.checked
+    (id) => agreement[id]?.checked,
   )
 
   const requiredAllChecked = joinTerms
@@ -246,7 +246,7 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
               }
             })
             .catch((error) =>
-              showToast(error.error.message, 'error', 'warning-2')
+              showToast(error.error.message, 'error', 'warning-2'),
             )
         }
         className="mt-4 w-full"

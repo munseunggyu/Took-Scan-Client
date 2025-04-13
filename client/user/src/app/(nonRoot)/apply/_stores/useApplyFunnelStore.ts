@@ -11,7 +11,7 @@ export interface ApplyFunnelState {
    */
   setStep: (
     step: 'Step1' | 'Step2' | 'Step3',
-    newContext?: Partial<FunnelContext>
+    newContext?: Partial<FunnelContext>,
   ) => void
   reset: () => void
 }

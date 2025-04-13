@@ -31,7 +31,7 @@ const DirectionDropDown = ({
       onChange={() => {
         onChangeSort(
           orderType,
-          searchParams.direction === 'DESC' ? 'ASC' : 'DESC'
+          searchParams.direction === 'DESC' ? 'ASC' : 'DESC',
         )
       }}
       options={options}

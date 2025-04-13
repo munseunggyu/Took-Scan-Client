@@ -227,13 +227,13 @@ const UserDetailModal = ({
                         onChange={(e) => {
                           const addressInput =
                             document.querySelector<HTMLInputElement>(
-                              'input[name="address"]'
+                              'input[name="address"]',
                             )
                           if (addressInput) {
                             addressInput.value = e.target.value
                           }
                         }}
-                      />
+                      />,
                     )
                   }
                 >

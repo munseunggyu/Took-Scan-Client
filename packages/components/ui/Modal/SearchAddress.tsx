@@ -57,7 +57,7 @@ export const SearchAddress = ({ onChange, closeModal }: SearchAddressProps) => {
             lng: position.coords.longitude,
           })
         },
-        (error) => console.error(`Geolocation Error: ${error.message}`)
+        (error) => console.error(`Geolocation Error: ${error.message}`),
       )
     }
   }, [])
@@ -71,7 +71,7 @@ export const SearchAddress = ({ onChange, closeModal }: SearchAddressProps) => {
           fetchNextPage()
         }
       },
-      { root: null, rootMargin: '0px', threshold: 0.1 }
+      { root: null, rootMargin: '0px', threshold: 0.1 },
     )
     observer.observe(loadMoreRef.current)
     return () => {

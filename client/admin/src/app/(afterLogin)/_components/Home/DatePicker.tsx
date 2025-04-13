@@ -81,7 +81,7 @@ export const DatePicker = () => {
             </Button>
           </div>
         </div>
-      </Confirm>
+      </Confirm>,
     )
   }
 

@@ -100,7 +100,7 @@ export const PurchaseButton: React.FC<PurchaseButtonProps> = ({
               </Button>
             </div>
           </div>
-        </Confirm>
+        </Confirm>,
       )
     }
   }

@@ -63,7 +63,7 @@ const EditInfoPage = () => {
   })
   const updateState = <K extends keyof typeof state>(
     key: K,
-    value: (typeof state)[K]
+    value: (typeof state)[K],
   ) => {
     setState((prev) => ({ ...prev, [key]: value }))
   }
@@ -90,7 +90,7 @@ const EditInfoPage = () => {
         updateState('isVerified', true)
         updateState(
           'isPhoneValid',
-          data.phone_number?.replace(/\D/g, '').length === 11 || false
+          data.phone_number?.replace(/\D/g, '').length === 11 || false,
         )
       }
     }
@@ -300,13 +300,13 @@ const EditInfoPage = () => {
                 showToast(
                   '테스트 메일을 전송 했습니다.',
                   'success',
-                  'mail-heart'
+                  'mail-heart',
                 )
               } catch (error) {
                 showToast(
                   '테스트 메일 전송에 실패했습니다.',
                   'error',
-                  'warning-2'
+                  'warning-2',
                 )
               }
             }}
@@ -341,14 +341,14 @@ const EditInfoPage = () => {
                     onChange={(e) => {
                       const addressInput =
                         document.querySelector<HTMLInputElement>(
-                          'input[name="address"]'
+                          'input[name="address"]',
                         )
                       if (addressInput) {
                         addressInput.value = e.target.value
                       }
                       handleInputChange('address', e.target.value)
                     }}
-                  />
+                  />,
                 )
               }
             >

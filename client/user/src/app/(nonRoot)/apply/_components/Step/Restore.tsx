@@ -17,14 +17,14 @@ const Restore = ({ title, price, type, isClicked, onClick }: RestoreProps) => {
         'mx-auto flex max-h-[7rem] w-full items-center justify-between overflow-hidden rounded-xl pl-6 pr-6 transition-colors',
 
         'py-4',
-        isClicked ? 'bg-blue-primary' : 'bg-blue-secondary'
+        isClicked ? 'bg-blue-primary' : 'bg-blue-secondary',
       )}
       onClick={onClick}
     >
       <div
         className={clsx(
           'flex flex-col',
-          isClicked ? 'text-white' : 'text-black-400'
+          isClicked ? 'text-white' : 'text-black-400',
         )}
       >
         <h3 className="mx-auto flex h-3 whitespace-nowrap font-bold">

@@ -45,9 +45,9 @@ export const OrderInfo = ({
 
   const currentStepIndex = Math.max(
     steps.findIndex(
-      (step) => step.value.trim().toUpperCase() === currentStatus
+      (step) => step.value.trim().toUpperCase() === currentStatus,
     ),
-    0
+    0,
   )
 
   const orderDetails = [
@@ -80,8 +80,8 @@ export const OrderInfo = ({
         value: formatWon(
           orderData.documents?.reduce(
             (sum, doc) => sum + (doc.price || 0),
-            0
-          ) || 0
+            0,
+          ) || 0,
         ),
       },
       ...(orderData.discount_price && orderData.discount_price > 0
@@ -141,7 +141,7 @@ export const OrderInfo = ({
         showToast(
           '주문 상세 정보를 찾을 수 없습니다. 페이지를 새로고침해주세요.',
           'error',
-          'warning-2'
+          'warning-2',
         )
         return
       }
@@ -172,7 +172,7 @@ export const OrderInfo = ({
       showToast(
         '이미지 저장 중 문제가 발생했습니다. 잠시 후 다시 시도해주세요.',
         'error',
-        'warning-2'
+        'warning-2',
       )
     }
   }
@@ -238,7 +238,7 @@ export const OrderInfo = ({
                 <p className="caption1">
                   {idx + 1}. {item.name} / {item.page}page /{' '}
                   {restoreOptions.find(
-                    (opt) => opt.type === item.recovery_option
+                    (opt) => opt.type === item.recovery_option,
                   )?.title || item.recovery_option}
                 </p>
                 <p className="whitespace-nowrap text-blue-primary caption1">

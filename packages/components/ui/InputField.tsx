@@ -38,7 +38,7 @@ export const InputField = ({
 }: InputFieldProps) => {
   const [isFocused, setIsFocused] = useState(false)
   const [isPasswordVisible, setIsPasswordVisible] = useState(
-    type !== 'password'
+    type !== 'password',
   )
 
   const getInputType = (type: InputType, isPasswordVisible: boolean) => {
@@ -55,7 +55,7 @@ export const InputField = ({
     }
     // 부분 입력일 때
     return raw.replace(/^(\d{3})(\d{0,4})(\d{0,4})$/, (_, p1, p2, p3) =>
-      [p1, p2, p3].filter(Boolean).join('-')
+      [p1, p2, p3].filter(Boolean).join('-'),
     )
   }
 
@@ -94,7 +94,7 @@ export const InputField = ({
           'w-auto max-w-full sm:w-full', // 반응형 적용
           disabled && 'bg-black-200 text-black-800 cursor-not-allowed',
           isError && !disabled && 'border-status-error rounded-lg border',
-          isSuccess && !disabled && 'border-status-success border'
+          isSuccess && !disabled && 'border-status-success border',
         )}
       >
         {type === 'search' && (
@@ -104,7 +104,7 @@ export const InputField = ({
             height={16}
             className={clsx(
               disabled && 'text-black-800',
-              isFocused ? 'text-blue-primary' : 'text-black-600'
+              isFocused ? 'text-blue-primary' : 'text-black-600',
             )}
           />
         )}
@@ -146,7 +146,7 @@ export const InputField = ({
           className={clsx(
             'text-[0.75rem]',
             isError && 'text-status-error',
-            isSuccess && 'text-status-success'
+            isSuccess && 'text-status-success',
           )}
         >
           <HelperLabel

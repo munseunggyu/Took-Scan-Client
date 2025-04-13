@@ -12,7 +12,7 @@ export const auth = async (): Promise<AuthInfo> => {
 
   return {
     isLogin: Boolean(
-      data?.success && !data?.error && data?.data?.account_type !== 'GUEST'
+      data?.success && !data?.error && data?.data?.account_type !== 'GUEST',
     ),
     username: data?.data?.name || '',
     accountType: data?.data?.account_type || 'GUEST',

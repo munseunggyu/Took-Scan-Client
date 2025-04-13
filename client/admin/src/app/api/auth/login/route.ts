@@ -44,7 +44,7 @@ export async function POST(request: Request) {
             code: '40300',
           },
         },
-        { status: 403 }
+        { status: 403 },
       )
     }
 
@@ -60,12 +60,14 @@ export async function POST(request: Request) {
             code: '40013',
           },
         },
-        { status: 400 }
+        { status: 400 },
       )
     }
 
     // ✅ HttpOnly 쿠키로 Access Token 및 Refresh Token 설정 (보안 강화)
-    const response = NextResponse.json(data, { status: backendResponse.status })
+    const response = NextResponse.json(data, {
+      status: backendResponse.status,
+    })
 
     response.cookies.set('access_token', accessToken, cookieOptions())
 
@@ -77,7 +79,7 @@ export async function POST(request: Request) {
     console.error('❌ Error in /api/auth/login:', error)
     return NextResponse.json(
       { error: 'Internal Server Error' },
-      { status: 500 }
+      { status: 500 },
     )
   }
 }

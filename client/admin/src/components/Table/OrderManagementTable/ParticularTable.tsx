@@ -23,7 +23,7 @@ interface ParticularTableProps {
 const changeDocumentsData = (
   name: string,
   value: number | string,
-  id: number
+  id: number,
 ) => {
   return {
     name,
@@ -42,7 +42,7 @@ export const ParticularTable = ({
       ParticularColumns(
         onSelectDocument,
         false,
-        changeDocumentsData
+        changeDocumentsData,
       ) as ColumnDef<Particular>[]
     }
   />

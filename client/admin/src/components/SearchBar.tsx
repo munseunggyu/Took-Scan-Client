@@ -42,27 +42,27 @@ export const SearchBar = ({
 }: SearchBarProps) => {
   const [selectedOption, setSelectedOption] = useState<SearchOption>(
     defaultOptions.find((opt) => opt.value === searchParams.searchType) ||
-      defaultOptions[0]
+      defaultOptions[0],
   )
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const [startDate, setStartDate] = useState(
     searchParams.startDate ||
       formatDate(
-        new Date(new Date().setMonth(new Date().getMonth() - 1))
-      ).replace(/\./g, '-')
+        new Date(new Date().setMonth(new Date().getMonth() - 1)),
+      ).replace(/\./g, '-'),
   )
   const [endDate, setEndDate] = useState(
-    searchParams.endDate || formatDate(new Date()).replace(/\./g, '-')
+    searchParams.endDate || formatDate(new Date()).replace(/\./g, '-'),
   )
   const [isCalendarOpen, setIsCalendarOpen] = useState<'start' | 'end' | null>(
-    null
+    null,
   )
   const [searchQuery, setSearchQuery] = useState(searchParams.searchQuery)
 
   useEffect(() => {
     setSelectedOption(
       defaultOptions.find((opt) => opt.value === searchParams.searchType) ||
-        defaultOptions[0]
+        defaultOptions[0],
     )
     setStartDate(searchParams.startDate)
     setEndDate(searchParams.endDate)

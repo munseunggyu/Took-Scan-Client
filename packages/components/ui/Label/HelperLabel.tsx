@@ -16,7 +16,7 @@ export const HelperLabel = ({ size, type, children }: HelperLabelProps) => {
         type === 'default' && 'text-black-600',
         type === 'disabled' && 'text-black-200',
         type === 'error' && 'text-status-error',
-        type === 'success' && 'text-status-success'
+        type === 'success' && 'text-status-success',
       )}
     >
       {children}

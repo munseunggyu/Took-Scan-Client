@@ -35,7 +35,7 @@ export async function searchAddress(
   lat: number,
   lng: number,
   page: string | number = 1,
-  size: string | number = 10
+  size: string | number = 10,
 ) {
   if (!keyword) return { keywordResults: [], addressResults: [] }
 

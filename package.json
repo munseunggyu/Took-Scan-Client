@@ -8,8 +8,8 @@
   ],
   "scripts": {
     "dev": "turbo run dev --parallel",
-    "build": "turbo run build",
-     "lint": "biome lint .",
+    "build": "pnpm -r run build",
+    "lint": "biome lint .",
     "format": "biome format .",
     "dev:user": "pnpm --filter user dev",
     "dev:admin": "pnpm --filter admin dev",
@@ -18,7 +18,8 @@
     "start:user": "pnpm --filter user start",
     "clean": "pnpm clean && turbo clean && rm -rf node_modules",
     "test": "turbo run test",
-    "analyze": "ANALYZE=true pnpm run build"
+    "analyze": "ANALYZE=true pnpm run build",
+    "tailwind-format": "prettier '**/*.{js,ts,tsx,jsx,html}' --write --config .prettierrc-tailwind.json"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.62.7",
@@ -34,13 +35,11 @@
     "zustand": "^5.0.3"
   },
   "devDependencies": {
-   
     "@svgr/webpack": "^8.1.0",
     "@tanstack/react-query-devtools": "^5.62.9",
     "@types/node": "^20",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
-    
     "autoprefixer": "^10.4.20",
     "biome": "^0.3.3",
     "globals": "^15.13.0",
@@ -48,7 +47,6 @@
     "postcss": "^8.5.1",
     "turbo": "^2.4.0",
     "typescript": "^5"
-    
   },
   "packageManager": "pnpm@9.15.4",
   "engines": {

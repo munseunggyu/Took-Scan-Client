@@ -6,8 +6,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "prebuild": "pnpm -w run tailwind-format && pnpm run lint && pnpm run format",
     "start": "next start",
-    "analyze": "ANALYZE=true pnpm run build"
+    "analyze": "ANALYZE=true pnpm run build",
+    "lint": "biome lint .",
+    "format": "biome format ."
   },
   "dependencies": {
     "@next/bundle-analyzer": "^15.2.4",
@@ -28,11 +31,8 @@
     "uuid": "^11.0.5"
   },
   "devDependencies": {
- 
     "@types/lodash": "^4.17.14",
     "@types/uuid": "^10.0.0",
-    
-    
     "globals": "^15.13.0"
   }
 }

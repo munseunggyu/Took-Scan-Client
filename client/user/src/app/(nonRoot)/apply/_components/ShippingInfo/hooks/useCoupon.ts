@@ -23,7 +23,7 @@ export function useCoupon({ onSuccess }: UseCouponParams = {}) {
           showToast(
             data.error?.message || '쿠폰 적용에 실패했습니다.',
             'error',
-            'warning-2'
+            'warning-2',
           )
         }
       },

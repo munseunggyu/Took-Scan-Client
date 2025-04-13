@@ -110,7 +110,7 @@ export function CheckoutPage({ lastPath, data }: CheckoutPageProps) {
                 customerEmail: orderData?.data.user_info.email ?? '',
                 customerName: orderData?.data.user_info.name ?? '',
                 customerMobilePhone: String(
-                  orderData?.data.user_info.phone_number
+                  orderData?.data.user_info.phone_number,
                 ),
               })
             } catch (error) {

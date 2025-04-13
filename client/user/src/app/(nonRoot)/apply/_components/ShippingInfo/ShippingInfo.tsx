@@ -21,13 +21,13 @@ function ShippingInfo() {
 
   // store에 shippingInfo가 없는 경우 INITIAL_SHIPPING_INFO로 local state 초기화
   const [shippingInfo, setShippingInfo] = useState<ShippingInfoType>(
-    context.shippingInfo ?? INITIAL_SHIPPING_INFO
+    context.shippingInfo ?? INITIAL_SHIPPING_INFO,
   )
 
   // “회원정보와 동일” 로직
   const { isSameAsDefault, handleSyncUserInfoToggle } = useUserInfoSync(
     shippingInfo,
-    setShippingInfo
+    setShippingInfo,
   )
 
   // 쿠폰 훅: 쿠폰 적용 성공 시 store의 couponInfo를 업데이트
@@ -49,7 +49,7 @@ function ShippingInfo() {
           shippingInfo: newInfo,
         })
       }, 300),
-    [context, setStep]
+    [context, setStep],
   )
 
   // 인풋 변경 핸들러: local state와 store 동기화

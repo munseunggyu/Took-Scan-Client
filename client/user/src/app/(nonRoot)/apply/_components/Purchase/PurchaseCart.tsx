@@ -19,7 +19,7 @@ export function PurchaseCart({ books, isDropdownOpen }: PurchaseCartProps) {
         'w-full rounded-xl bg-blue-secondary',
         'p-4 md:p-6 lg:p-8',
         'lg:block',
-        isDropdownOpen ? 'block' : 'hidden'
+        isDropdownOpen ? 'block' : 'hidden',
       )}
     >
       {/* 책 목록 */}

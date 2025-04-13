@@ -37,14 +37,14 @@ export const ModalSheet = () => {
     <div
       className={clsx(
         'fixed inset-0 z-[9999] flex items-center justify-center',
-        'bg-black bg-opacity-50 backdrop-blur-sm'
+        'bg-black bg-opacity-50 backdrop-blur-sm',
       )}
       onClick={closeModal}
     >
       <div
         className={clsx(
           'relative mx-[1rem] w-full max-w-[32rem] rounded-lg bg-white p-6',
-          'shadow-xl transition-transform duration-300'
+          'shadow-xl transition-transform duration-300',
         )}
         onClick={(e) => e.stopPropagation()}
       >

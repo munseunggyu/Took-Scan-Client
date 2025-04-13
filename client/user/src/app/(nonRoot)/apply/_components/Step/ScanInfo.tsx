@@ -24,7 +24,7 @@ const ScanInfo = () => {
 
   const handleChange = (
     key: keyof Books,
-    value: string | number | undefined
+    value: string | number | undefined,
   ) => {
     setCurrentBook((prev) => ({ ...prev, [key]: value }))
   }
@@ -66,7 +66,7 @@ const ScanInfo = () => {
             /^\d*$/.test(e.target.value)
               ? handleChange(
                   'pages',
-                  e.target.value ? Number(e.target.value) : undefined
+                  e.target.value ? Number(e.target.value) : undefined,
                 )
               : null
           }
@@ -104,7 +104,7 @@ const ScanInfo = () => {
 
           setTimeout(() => {
             const bannerElement = document.querySelector(
-              '.apply-banner'
+              '.apply-banner',
             ) as HTMLElement | null
 
             if (bannerElement) {

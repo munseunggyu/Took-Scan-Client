@@ -8,7 +8,7 @@ import { formatPhone } from '../utils/phone'
 
 export function useUserInfoSync(
   shippingInfo: ShippingInfoType,
-  setShippingInfo: (info: ShippingInfoType) => void
+  setShippingInfo: (info: ShippingInfoType) => void,
 ) {
   // “회원정보와 동일” 체크 상태 (초기에 true → ON)
   const [isSameAsDefault, setIsSameAsDefault] = useState(true)

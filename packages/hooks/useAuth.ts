@@ -20,7 +20,7 @@ export const useAuth = () => {
   })
 
   const isLogin = Boolean(
-    data?.data && !error && data.data.account_type !== 'GUEST'
+    data?.data && !error && data.data.account_type !== 'GUEST',
   )
 
   const refetchAuth = () => {

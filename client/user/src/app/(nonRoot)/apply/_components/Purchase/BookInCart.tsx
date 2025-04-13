@@ -13,7 +13,7 @@ const BookInCart = (book: Books) => {
   return (
     <div
       className={clsx(
-        'flex w-full flex-col gap-2 rounded-xl bg-white p-4 align-top'
+        'flex w-full flex-col gap-2 rounded-xl bg-white p-4 align-top',
       )}
     >
       <div className="flex flex-col gap-3">
@@ -38,7 +38,7 @@ const BookInCart = (book: Books) => {
 
         <div
           className={clsx(
-            'flex flex-row flex-wrap justify-start gap-1 caption2'
+            'flex flex-row flex-wrap justify-start gap-1 caption2',
           )}
         >
           <Tag type="default" size="sm" variant="secondary">

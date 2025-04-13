@@ -26,7 +26,7 @@ module.exports = {
   // 페이지 이름을 받아서 페이지 url을 리턴해주는 함수
   getLhciPageNameFromUrl: (url) => {
     for (const [name, path] of Object.entries(
-      module.exports.LHCI_PAGE_NAME_TO_URL
+      module.exports.LHCI_PAGE_NAME_TO_URL,
     )) {
       if (decodeURIComponent(path) === decodeURIComponent(url)) {
         console.warn(name, 'url')

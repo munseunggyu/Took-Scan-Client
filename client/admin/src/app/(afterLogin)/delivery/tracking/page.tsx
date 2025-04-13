@@ -66,7 +66,7 @@ const trackingPage = () => {
         searchParams.startDate,
         searchParams.endDate,
         currentPage,
-        size
+        size,
       ),
     select: (result: TrackingOverviewData): SelectedData => ({
       orders: result.orders.map((order) => ({ ...order, waybill: 0 })),

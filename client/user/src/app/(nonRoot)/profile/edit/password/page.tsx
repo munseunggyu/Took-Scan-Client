@@ -38,7 +38,7 @@ const PasswordManagement: React.FC = () => {
               확인
             </Button>
           </div>
-        </div>
+        </div>,
       )
       return
     }
@@ -63,7 +63,7 @@ const PasswordManagement: React.FC = () => {
               확인
             </Button>
           </div>
-        </div>
+        </div>,
       )
       return
     }
@@ -93,7 +93,7 @@ const PasswordManagement: React.FC = () => {
               확인
             </Button>
           </div>
-        </div>
+        </div>,
       )
     } catch (error: unknown) {
       let errorMessage = '비밀번호 변경 중 오류가 발생했습니다.'
@@ -127,7 +127,7 @@ const PasswordManagement: React.FC = () => {
               확인
             </Button>
           </div>
-        </div>
+        </div>,
       )
     }
   }

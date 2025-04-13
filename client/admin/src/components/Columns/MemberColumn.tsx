@@ -22,7 +22,7 @@ interface Option {
 }
 
 export const MemberColumns = (
-  onSelectMember: (userId: string, isSelected: boolean) => void
+  onSelectMember: (userId: string, isSelected: boolean) => void,
 ): ColumnDef<Option>[] => {
   const { formatPhoneNumber } = usePhoneFormatter()
   return [
@@ -128,7 +128,7 @@ export const MemberColumns = (
               onSuccess={() => {
                 closeModal()
               }}
-            />
+            />,
           )
         }
 

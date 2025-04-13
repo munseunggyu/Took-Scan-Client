@@ -17,7 +17,7 @@ const CountRow = ({ total_count, documents }: Props) => {
   const tooltipRef = useRef(null)
 
   const handleMouseEnter = (
-    e: React.MouseEvent<HTMLDivElement, MouseEvent>
+    e: React.MouseEvent<HTMLDivElement, MouseEvent>,
   ) => {
     if (total_count === 0) return
     const rect = e.currentTarget.getBoundingClientRect()
@@ -72,7 +72,7 @@ const CountRow = ({ total_count, documents }: Props) => {
               ))}
             </div>
           </div>,
-          document.body
+          document.body,
         )}
     </div>
   )

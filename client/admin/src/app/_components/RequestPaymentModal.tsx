@@ -39,15 +39,11 @@ const RequestPaymentModal = ({
 
         <div className="flex flex-col gap-1 text-left text-base">
           <div>
-            상품 금액{' '}
-            <span className="font-bold">{formatWon(bookPrice)}</span>
+            상품 금액 <span className="font-bold">{formatWon(bookPrice)}</span>
           </div>
           <div></div>
           <div>
-            배송비{' '}
-            <span className="font-bold">
-              {formatWon(deliveryPrice)}
-            </span>
+            배송비 <span className="font-bold">{formatWon(deliveryPrice)}</span>
           </div>
         </div>
 
@@ -56,9 +52,7 @@ const RequestPaymentModal = ({
         <div className="flex flex-col items-end gap-1 text-base font-bold">
           <div>
             결제 확정 금액{' '}
-            <span className="text-blue-primary">
-              {formatWon(paymentPrice)}
-            </span>
+            <span className="text-blue-primary">{formatWon(paymentPrice)}</span>
           </div>
         </div>
 

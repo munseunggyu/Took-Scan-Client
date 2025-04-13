@@ -35,7 +35,7 @@ export const ConsentItem = ({ term, isChecked, onClick }: ConsentItemProps) => {
                   }),
                   checked: !prev[String(term.id)]?.checked,
                 },
-              })
+              }),
             )
           }
         }}
@@ -56,7 +56,7 @@ export const ConsentItem = ({ term, isChecked, onClick }: ConsentItemProps) => {
               >
                 닫기
               </Button>
-            </Confirm>
+            </Confirm>,
           )
         }
       >

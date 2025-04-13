@@ -85,7 +85,7 @@ export const DataTable = <T,>({ data, columns }: DataTableProps<T>) => {
                         {/* 헤더 텍스트 */}
                         {flexRender(
                           header.column.columnDef.header,
-                          header.getContext()
+                          header.getContext(),
                         )}
 
                         {/* 정렬 가능 컬럼이면, 아이콘 표시 */}
@@ -142,7 +142,7 @@ export const DataTable = <T,>({ data, columns }: DataTableProps<T>) => {
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </td>
                   )

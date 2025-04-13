@@ -11,7 +11,7 @@ import { httpInstance } from '@tookscan/config'
 
 // 회원 주문 API 호출 함수
 export const postOrder = async (
-  orderData: OrderRequest
+  orderData: OrderRequest,
 ): Promise<OrderResponse> => {
   try {
     const response = await httpInstance.post('users/orders', {
@@ -29,7 +29,7 @@ export const getOrderList = async (
   size: number,
   search: string | null = '',
   sort: 'createdAt' = 'createdAt',
-  direction: 'desc' | 'asc' = 'desc'
+  direction: 'desc' | 'asc' = 'desc',
 ): Promise<GetOrderListRes> => {
   const response = await httpInstance.get('users/orders/overviews', {
     searchParams: {
@@ -44,7 +44,7 @@ export const getOrderList = async (
 }
 
 export const getOrderDetail = async (
-  orderNumber: string
+  orderNumber: string,
 ): Promise<GetOrderDetailRes> => {
   const response = await httpInstance.get(`users/orders/${orderNumber}/details`)
   return response.json()
@@ -52,7 +52,7 @@ export const getOrderDetail = async (
 
 export const getGuestOrder = async (
   name: string,
-  orderNumber: string
+  orderNumber: string,
 ): Promise<GetOrderDetailRes> => {
   const response = await httpInstance.get('guests/orders/details', {
     searchParams: {
@@ -69,7 +69,7 @@ export const startScan = async (order: string): Promise<StartScanRes> => {
 }
 
 export const getDeliveryTracking = async (
-  orderId: string
+  orderId: string,
 ): Promise<DeliveryRes> => {
   const response = await httpInstance.get(`users/orders/${orderId}/delivery`)
   return response.json()

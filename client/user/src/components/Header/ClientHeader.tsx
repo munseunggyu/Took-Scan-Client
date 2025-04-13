@@ -61,7 +61,7 @@ export const ClientHeader = () => {
         className={clsx(
           'flex w-full items-center',
 
-          heightSize
+          heightSize,
         )}
       />
 
@@ -69,7 +69,7 @@ export const ClientHeader = () => {
       <div
         className={clsx(
           'fixed left-0 top-0 z-50 w-full bg-white shadow-md will-change-transform',
-          heightSize
+          heightSize,
         )}
       >
         <div
@@ -78,7 +78,7 @@ export const ClientHeader = () => {
             // 상대 위치로 설정해줘야 자식 absolute가 가운데 배치 가능
             'relative flex w-full items-center justify-between',
             heightSize,
-            'bg-white text-black'
+            'bg-white text-black',
           )}
         >
           {/* ------------------------

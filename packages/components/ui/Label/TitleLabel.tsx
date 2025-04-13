@@ -18,7 +18,7 @@ export const TitleLabel = ({
       className={clsx(
         'inline-flex flex-col items-start p-2',
         size === 'lg' && 'gap-2',
-        size === 'sm' && 'gap-1'
+        size === 'sm' && 'gap-1',
       )}
     >
       <h2
@@ -27,7 +27,7 @@ export const TitleLabel = ({
           size === 'lg' && 'text-lg',
           size === 'sm' && 'text-base',
           type === 'disabled' && 'text-black-200',
-          type !== 'disabled' && 'text-black-800'
+          type !== 'disabled' && 'text-black-800',
         )}
       >
         <span>{title}</span>
@@ -38,7 +38,7 @@ export const TitleLabel = ({
           className={clsx(
             'text-black-600',
             size === 'lg' && 'text-xs',
-            size === 'sm' && 'text-2xs'
+            size === 'sm' && 'text-2xs',
           )}
         >
           {description}

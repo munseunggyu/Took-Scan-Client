@@ -49,12 +49,14 @@ export async function POST(request: Request) {
             code: '40044',
           },
         },
-        { status: 400 }
+        { status: 400 },
       )
     }
 
     // ✅ HttpOnly 쿠키로 Access Token 및 Refresh Token 설정 (보안 강화)
-    const response = NextResponse.json(data, { status: backendResponse.status })
+    const response = NextResponse.json(data, {
+      status: backendResponse.status,
+    })
 
     response.cookies.set('access_token', accessToken, cookieOptions())
 

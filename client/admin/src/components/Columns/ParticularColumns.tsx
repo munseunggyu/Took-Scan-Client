@@ -23,8 +23,8 @@ export const ParticularColumns = (
   changeDocumentsData: (
     name: string,
     value: string | number,
-    id: number
-  ) => void
+    id: number,
+  ) => void,
 ): ColumnDef<Particular>[] => {
   return [
     {

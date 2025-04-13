@@ -25,7 +25,7 @@ interface Option {
 
 export const CompanyDeliverColumns = (
   onSelectOrder: (orderId: string, isSelected: boolean) => void,
-  onSingleStatusChange: (orderId: string) => void
+  onSingleStatusChange: (orderId: string) => void,
 ): ColumnDef<Option>[] => {
   const { formatPhoneNumber } = usePhoneFormatter()
   return [
@@ -144,7 +144,7 @@ export const CompanyDeliverColumns = (
             // 단건 API 호출: 해당 주문을 COMPANY_ARRIVED 상태로 변경
             const response = await postOrderStatus(
               [row.original.orderId],
-              'COMPANY_ARRIVED' as OrderStatus
+              'COMPANY_ARRIVED' as OrderStatus,
             )
             if (response.success === true) {
               // API 성공 시, 부모 컴포넌트의 콜백을 호출하여 UI 갱신

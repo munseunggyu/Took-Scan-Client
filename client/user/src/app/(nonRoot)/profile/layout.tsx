@@ -26,7 +26,7 @@ const ProfileLayout = ({ children }: LayoutProps) => {
     router.push(link)
   }
   const currentLabel = profileItems.find(
-    (item) => item.link === pathname
+    (item) => item.link === pathname,
   )?.label
 
   return (

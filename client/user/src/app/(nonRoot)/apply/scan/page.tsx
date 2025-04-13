@@ -29,14 +29,14 @@ const ScanAgreePage = () => {
     onSuccess: (res) => {
       if (res.success)
         router.push(
-          `/apply/scan/progress?order=${order}&name=${name}&id=${data?.data.id}`
+          `/apply/scan/progress?order=${order}&name=${name}&id=${data?.data.id}`,
         )
     },
     onError: (error) => {
       showToast(
         error.message || '스캔을 시작할 수 없습니다.',
         'error',
-        'warning-2'
+        'warning-2',
       )
     },
   })

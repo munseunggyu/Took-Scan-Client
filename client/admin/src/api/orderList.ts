@@ -7,7 +7,7 @@ export const sendPDFFile = async (id: string): Promise<void> => {
 
 export const postOrderMemo = async (
   orderId: string,
-  content: string
+  content: string,
 ): Promise<void> => {
   await httpInstance.post(`admins/orders/${orderId}/memo`, {
     json: {

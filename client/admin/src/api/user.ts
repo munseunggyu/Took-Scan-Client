@@ -143,7 +143,7 @@ export const deleteUser = async (user_ids: string[]): Promise<void> => {
 
 export const putUserDetail = async (
   id: string,
-  userData: DetailUser
+  userData: DetailUser,
 ): Promise<void> => {
   await httpInstance.put(`admins/users/${id}`, {
     json: userData,

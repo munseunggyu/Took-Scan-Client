@@ -16,7 +16,7 @@ export async function POST(request: Request) {
     if (!temporaryToken) {
       return NextResponse.json(
         { error: 'Temporary token not found.' },
-        { status: 400 }
+        { status: 400 },
       )
     }
 
@@ -40,7 +40,7 @@ export async function POST(request: Request) {
     console.error('❌ Error in /api/auth/users/sign-up-oauth:', error)
     return NextResponse.json(
       { error: 'Internal Server Error' },
-      { status: 500 }
+      { status: 500 },
     )
   }
 }

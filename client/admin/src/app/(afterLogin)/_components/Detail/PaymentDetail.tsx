@@ -170,7 +170,7 @@ export const PaymentDetail = ({ orderId, status }: PaymentDetailProps) => {
         onSuccess={function (): void {
           throw new Error('Function not implemented.')
         }}
-      />
+      />,
     )
     alert('환불 처리를 진행합니다.')
   }

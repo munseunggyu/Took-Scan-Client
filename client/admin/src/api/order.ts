@@ -38,7 +38,7 @@ export const orderBriefs = async (): Promise<OrderBriefsRes> => {
 }
 
 export const orderScanBriefs = async (
-  id: string
+  id: string,
 ): Promise<OrderScanBriefsRes> => {
   const response = await httpInstance.get(`admins/orders/${id}/brief`)
   return response.json()
@@ -46,7 +46,7 @@ export const orderScanBriefs = async (
 
 export const staticSummary = async (
   sDate: string,
-  eDate: string
+  eDate: string,
 ): Promise<StaticSummaryRes> => {
   const response = await httpInstance.get('admins/statistics/summaries', {
     searchParams: {
@@ -106,7 +106,7 @@ export const getOrderSummaries = async ({
           orderDate: order.apply_date,
           quantity: order.documents.total_count,
           documents: order.documents,
-        })
+        }),
       )
       return {
         orders: mappedOrders,
@@ -121,7 +121,7 @@ export const getOrderSummaries = async ({
 }
 export const postOrderStatus = async (
   order_ids: string[],
-  status: OrderStatus
+  status: OrderStatus,
 ): Promise<OrderStatusRes> => {
   const response = await httpInstance.post(`admins/orders/status`, {
     json: {
@@ -167,15 +167,15 @@ export const getOrderOverviews = async ({
 }
 
 export const getOrderDetailOverviews = async (
-  orderId: string
+  orderId: string,
 ): Promise<OrderDetailRes> => {
   const response = await httpInstance.get(
-    `admins/orders/${orderId}/documents/overviews`
+    `admins/orders/${orderId}/documents/overviews`,
   )
   return response.json()
 }
 export const deleteDocuments = async (
-  document_ids: number[]
+  document_ids: number[],
 ): Promise<void> => {
   await httpInstance.delete(`admins/documents`, {
     json: {
@@ -186,7 +186,7 @@ export const deleteDocuments = async (
 export const putDocuments = async (
   orderId: string,
   documents: RealDocument[],
-  delivery_price: number
+  delivery_price: number,
 ): Promise<void> => {
   await httpInstance.put(`admins/orders/${orderId}/documents`, {
     json: {
@@ -213,23 +213,23 @@ export const putDocuments = async (
 }
 
 export const getOrderDeliverOverviews = async (
-  orderId: string
+  orderId: string,
 ): Promise<OrderDeliveryRes> => {
   const response = await httpInstance.get(
-    `admins/orders/${orderId}/delivery/overview`
+    `admins/orders/${orderId}/delivery/overview`,
   )
   return response.json()
 }
 
 export const postOrderScan = async (
-  documentId: string
+  documentId: string,
 ): Promise<
   Common<{
     data: null
   }>
 > => {
   const response = await httpInstance.post(
-    `admins/documents/${documentId}/scan`
+    `admins/documents/${documentId}/scan`,
   )
 
   return response.json()
@@ -237,20 +237,20 @@ export const postOrderScan = async (
 
 export const getPaymentOverview = async (id: string): Promise<PaymentRes> => {
   const response = await httpInstance.get(
-    `admins/orders/${id}/payments/overviews`
+    `admins/orders/${id}/payments/overviews`,
   )
   return response.json()
 }
 
 export const getScanStatus = async (
-  documentId: string
+  documentId: string,
 ): Promise<
   Common<{
     status: ScanStatus
   }>
 > => {
   const response = await httpInstance.get(
-    `admins/documents/${documentId}/scan-status`
+    `admins/documents/${documentId}/scan-status`,
   )
   return response.json()
 }
@@ -269,7 +269,7 @@ export const manualPdf = async (documentId: string, file: File) => {
     `admins/documents/${documentId}/pdfs`,
     {
       body: formData,
-    }
+    },
   )
 
   return response.json()

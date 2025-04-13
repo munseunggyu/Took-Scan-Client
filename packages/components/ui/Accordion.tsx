@@ -32,7 +32,7 @@ export const Accordion = ({
               id="arrow"
               className={clsx(
                 'transition-transform',
-                isOpen ? 'rotate-180' : 'rotate-0'
+                isOpen ? 'rotate-180' : 'rotate-0',
               )}
             />
           </button>

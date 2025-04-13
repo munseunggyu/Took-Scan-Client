@@ -16,12 +16,12 @@ const Onboarding = ({ onClose }: { onClose: () => void }) => {
     <div
       className={clsx(
         'fixed inset-0 z-[9999] flex items-center justify-center',
-        'bg-black bg-opacity-50 backdrop-blur-sm'
+        'bg-black bg-opacity-50 backdrop-blur-sm',
       )}
     >
       <div
         className={clsx(
-          'flex w-full max-w-lg flex-col items-center justify-center gap-12 px-4'
+          'flex w-full max-w-lg flex-col items-center justify-center gap-12 px-4',
         )}
         onClick={(e) => e.stopPropagation()}
       >

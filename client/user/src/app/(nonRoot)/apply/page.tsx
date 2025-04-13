@@ -92,7 +92,7 @@ const ApplyContent = () => {
         className={clsx(
           'flex w-full max-w-[72rem] flex-col items-center gap-6',
           'px-4',
-          'py-10 sm:py-16 md:py-20'
+          'py-10 sm:py-16 md:py-20',
         )}
       >
         {/* 단계 안내 (PageInfo) */}
@@ -107,7 +107,7 @@ const ApplyContent = () => {
             className={clsx(
               'w-full transition-all duration-300',
               transitionState === 'entering' && 'translate-x-0 opacity-100',
-              transitionState === 'exiting' && '-translate-x-10 opacity-0'
+              transitionState === 'exiting' && '-translate-x-10 opacity-0',
             )}
           >
             {/* 왼쪽 영역 (StepSheet) */}

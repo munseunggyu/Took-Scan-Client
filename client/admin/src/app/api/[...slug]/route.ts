@@ -18,7 +18,7 @@ const MAX_RETRY = 3 // 최대 3번 재발급 시도
 async function proxyRequest(
   request: Request,
   slug: string[],
-  retryCount = 0
+  retryCount = 0,
 ): Promise<NextResponse> {
   // 클라이언트의 HttpOnly 쿠키에서 Access Token, Refresh Token 가져오기
   const cookieStore = await cookies()
@@ -60,14 +60,14 @@ async function proxyRequest(
     ) {
       if (retryCount >= MAX_RETRY) {
         devConsole.log(
-          '❌ Maximum token refresh attempts reached. Logging out...'
+          '❌ Maximum token refresh attempts reached. Logging out...',
         )
         // 로그인 페이지로 리디렉트
         return NextResponse.redirect(new URL('/auth/login', request.url))
       }
 
       devConsole.log(
-        `🔄 Access Token expired. Attempting refresh... (${retryCount + 1}/${MAX_RETRY})`
+        `🔄 Access Token expired. Attempting refresh... (${retryCount + 1}/${MAX_RETRY})`,
       )
       // 재발급 API 호출 함수 정의
       const reissueToken = async (): Promise<ReissueTokenRes | ErrorRes> => {
@@ -78,7 +78,7 @@ async function proxyRequest(
               headers: {
                 Authorization: `Bearer ${refreshToken}`,
               },
-            }
+            },
           )
           if (!response.ok) {
             devConsole.error('❌ Error refreshing token:', response.statusText)
@@ -126,7 +126,7 @@ async function proxyRequest(
         return proxyRequest(request, slug, retryCount + 1)
       } else {
         devConsole.log(
-          '❌ Refresh Token expired or reissue failed. Logging out...'
+          '❌ Refresh Token expired or reissue failed. Logging out...',
         )
         return NextResponse.redirect(new URL('/auth/login', request.url))
       }
@@ -146,7 +146,7 @@ async function proxyRequest(
     devConsole.error('⚠️ Error parsing JSON response:', error)
     return NextResponse.json(
       { error: '응답 데이터 파싱 오류' },
-      { status: backendResponse.status }
+      { status: backendResponse.status },
     )
   }
 
