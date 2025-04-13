@@ -8,7 +8,7 @@
   ],
   "scripts": {
     "dev": "turbo run dev --parallel",
-    "build": "pnpm -r run build",
+    "build": "turbo run build",
     "lint": "biome lint .",
     "format": "biome format .",
     "dev:user": "pnpm --filter user dev",
