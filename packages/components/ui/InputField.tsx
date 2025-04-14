@@ -18,6 +18,7 @@ interface InputFieldProps {
   disabled?: boolean
   isError?: boolean
   isSuccess?: boolean
+  readOnly?: boolean
   className?: string
 }
 
@@ -32,13 +33,14 @@ export const InputField = ({
   placeholder,
   helperText,
   disabled,
+  readOnly,
   isError,
   isSuccess,
   className,
 }: InputFieldProps) => {
   const [isFocused, setIsFocused] = useState(false)
   const [isPasswordVisible, setIsPasswordVisible] = useState(
-    type !== 'password',
+    type !== 'password'
   )
 
   const getInputType = (type: InputType, isPasswordVisible: boolean) => {
@@ -55,7 +57,7 @@ export const InputField = ({
     }
     // 부분 입력일 때
     return raw.replace(/^(\d{3})(\d{0,4})(\d{0,4})$/, (_, p1, p2, p3) =>
-      [p1, p2, p3].filter(Boolean).join('-'),
+      [p1, p2, p3].filter(Boolean).join('-')
     )
   }
 
@@ -84,17 +86,32 @@ export const InputField = ({
     if (onChange) onChange(e)
   }
 
+  const style = disabled
+    ? {
+        bg: 'bg-black-100',
+        txtColor: 'text-text-disable',
+      }
+    : readOnly
+      ? {
+          bg: 'bg-black-50',
+          txtColor: 'text-text-normal',
+        }
+      : {
+          bg: 'bg-blue-secondary',
+          txtColor: 'text-text-alternative',
+        }
+
   return (
     <div
       className={clsx('flex w-full max-w-[30rem] flex-col gap-2', className)}
     >
       <div
         className={clsx(
-          'bg-blue-secondary flex h-[3.125rem] flex-row items-center gap-1 rounded-lg px-[1.12rem] py-3',
+          'flex h-[3.125rem] flex-row items-center gap-1 rounded-md px-[1.12rem] py-3',
           'w-auto max-w-full sm:w-full', // 반응형 적용
-          disabled && 'bg-black-200 text-black-800 cursor-not-allowed',
-          isError && !disabled && 'border-status-error rounded-lg border',
-          isSuccess && !disabled && 'border-status-success border',
+          style.bg,
+          isError && !disabled && 'border-status-error rounded-md border',
+          isSuccess && !disabled && 'border-status-success border'
         )}
       >
         {type === 'search' && (
@@ -104,7 +121,7 @@ export const InputField = ({
             height={16}
             className={clsx(
               disabled && 'text-black-800',
-              isFocused ? 'text-blue-primary' : 'text-black-600',
+              isFocused ? 'text-blue-primary' : 'text-black-600'
             )}
           />
         )}
@@ -120,7 +137,10 @@ export const InputField = ({
           placeholder={placeholder}
           name={name}
           defaultValue={defaultValue}
-          className="text-black-800 w-full bg-transparent outline-none"
+          className={clsx(
+            'body2 text-normal w-full bg-transparent outline-none',
+            style.txtColor
+          )}
         />
         {suffix && <p className="text-black-400">{suffix}</p>}
         {type === 'password' && (
@@ -146,7 +166,7 @@ export const InputField = ({
           className={clsx(
             'text-[0.75rem]',
             isError && 'text-status-error',
-            isSuccess && 'text-status-success',
+            isSuccess && 'text-status-success'
           )}
         >
           <HelperLabel
