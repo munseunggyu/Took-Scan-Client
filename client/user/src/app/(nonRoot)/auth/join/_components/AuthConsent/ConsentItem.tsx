@@ -1,7 +1,7 @@
 import type { AgreementState } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
 import { useJoinContext } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
-import { Button, CheckButton, Confirm } from '@tookscan/components'
-import { useModal } from '@tookscan/hooks'
+import { Button, CheckButton, Confirm, Icon } from '@tookscan/components'
+import { useIsMobile, useModal } from '@tookscan/hooks'
 import type { Term } from '@tookscan/types'
 
 interface ConsentItemProps {
@@ -14,10 +14,14 @@ export const ConsentItem = ({ term, isChecked, onClick }: ConsentItemProps) => {
   const { openModal, closeModal } = useModal()
   const { agreement, setAgreement } = useJoinContext()
 
+  const { isLargeScreen } = useIsMobile()
+
+  const buttonSize = isLargeScreen ? 'lg' : 'sm'
+
   return (
-    <div key={term.id} className="flex items-center">
+    <div key={term.id} className="flex items-center py-1">
       <CheckButton
-        size="lg"
+        size={buttonSize}
         isChecked={isChecked ?? (agreement[term.id]?.checked || false)}
         onClick={() => {
           if (onClick) {
@@ -35,13 +39,13 @@ export const ConsentItem = ({ term, isChecked, onClick }: ConsentItemProps) => {
                   }),
                   checked: !prev[String(term.id)]?.checked,
                 },
-              }),
+              })
             )
           }
         }}
       />
       <button
-        className="flex h-full w-full flex-row items-center"
+        className="flex h-full w-full flex-row items-center caption1"
         onClick={() =>
           openModal(
             <Confirm title={term.title}>
@@ -51,19 +55,24 @@ export const ConsentItem = ({ term, isChecked, onClick }: ConsentItemProps) => {
               <Button
                 className="flex w-full"
                 variant="primary"
-                size="md"
+                size={buttonSize}
                 onClick={closeModal}
               >
                 닫기
               </Button>
-            </Confirm>,
+            </Confirm>
           )
         }
       >
         <span className="ml-1.5 w-full text-left text-black-600">
           {term.is_required ? '[필수]' : '[선택]'} {term.title}
         </span>
-        <span className="text-gray-600">&gt;</span>
+        <Icon
+          id="angle-right"
+          className="text-text-alternative"
+          width={16}
+          height={16}
+        />
       </button>
     </div>
   )

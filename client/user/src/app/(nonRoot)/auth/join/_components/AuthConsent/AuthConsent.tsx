@@ -1,15 +1,14 @@
 'use client'
 
 import { signUpOAuth } from '@/api'
-import { ConsentItem } from '@/app/(nonRoot)/auth/join/_components/AuthConsent/ConsentItem'
-import type { AgreementState } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
 import { useJoinContext } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
 import { additionalTerm, termsData } from '@/components'
 import { useMutation } from '@tanstack/react-query'
-import { Button, CheckButton, InputField } from '@tookscan/components'
+import { Button, InputField } from '@tookscan/components'
 import { usePhoneAuth, useToast } from '@tookscan/hooks'
 import { TermsType, type Term } from '@tookscan/types'
 import { useRouter } from 'next/navigation'
+import SignupTerms from './SignupTerms'
 
 export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
   const { agreement, setAgreement, setStep, userInfo, setUserInfo } =
@@ -67,10 +66,6 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
   const optionalTerms = ['email', 'sms'] as const
 
   const allTerms: Term[] = [...joinTerms, additionalTerm]
-
-  const isAnyOptionalChecked = optionalTerms.some(
-    (id) => agreement[id]?.checked,
-  )
 
   const requiredAllChecked = joinTerms
     .filter((term) => term.is_required)
@@ -135,84 +130,13 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
         )}
       </div>
 
-      {/* 전체 동의 버튼 */}
-      <div className="mt-4 flex items-center">
-        <CheckButton
-          size="lg"
-          isChecked={allChecked}
-          onClick={() => {
-            setAgreement((prev: AgreementState) => {
-              const shouldCheckAll = !allChecked
-              const updated: AgreementState = { ...prev }
-
-              // 모든 약관 + optional 항목을 shouldCheckAll로 세팅
-              allTerms.forEach((term) => {
-                updated[term.id] = {
-                  required: term.is_required || false,
-                  checked: shouldCheckAll,
-                }
-              })
-              optionalTerms.forEach((id) => {
-                updated[id] = { required: false, checked: shouldCheckAll }
-              })
-
-              return updated
-            })
-          }}
-        />
-        <span className="ml-1.5 text-black-600">전체 동의</span>
-      </div>
-
-      <div className="mt-4 flex flex-col gap-4">
-        {joinTerms.map((term) => (
-          <ConsentItem key={term.id} term={term} />
-        ))}
-
-        <ConsentItem
-          key={additionalTerm.id}
-          term={additionalTerm}
-          isChecked={isAnyOptionalChecked}
-          onClick={() => {
-            const newState = !isAnyOptionalChecked
-            setAgreement((prev: AgreementState) => {
-              const updated = { ...prev }
-
-              updated['privacy'] = { required: false, checked: newState }
-              optionalTerms.forEach((id) => {
-                updated[id] = { required: false, checked: newState }
-              })
-
-              return updated
-            })
-          }}
-        />
-      </div>
-
-      <div className="mt-2 flex gap-x-4 rounded-md border border-gray-400 p-3">
-        {optionalTerms.map((id) => (
-          <div key={id} className="flex items-center gap-x-2">
-            <CheckButton
-              size="lg"
-              isChecked={agreement[id]?.checked ?? false}
-              onClick={() => {
-                setAgreement((prev: AgreementState) => {
-                  const updated = { ...prev }
-                  const newState = !prev[id]?.checked
-
-                  updated[id] = { required: false, checked: newState }
-                  updated['privacy'] = {
-                    required: false,
-                    checked: optionalTerms.some((t) => updated[t]?.checked),
-                  }
-
-                  return updated
-                })
-              }}
-            />
-            <span className="text-black-600">{id.toUpperCase()}</span>
-          </div>
-        ))}
-      </div>
+      <SignupTerms
+        allChecked={allChecked}
+        setAgreement={setAgreement}
+        agreement={agreement}
+        additionalTerm={additionalTerm}
+        joinTerms={joinTerms}
+      />
 
       {/* 다음 버튼 */}
       <Button
