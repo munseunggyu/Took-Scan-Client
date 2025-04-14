@@ -5,7 +5,7 @@ import { useEffect } from 'react'
 import { useModal } from '../../../hooks'
 
 export const ModalSheet = () => {
-  const { isOpen, content, closeModal } = useModal()
+  const { isOpen, content, closeModal, isFullScreen } = useModal()
 
   // Escape 키를 눌렀을 때 모달을 닫기 위한 이벤트 리스너
   useEffect(() => {
@@ -16,7 +16,8 @@ export const ModalSheet = () => {
     }
 
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)}
   }, [closeModal])
 
   // 모달이 열릴 때 body의 스크롤을 막기 위한 처리
@@ -43,8 +44,9 @@ export const ModalSheet = () => {
     >
       <div
         className={clsx(
-          'relative mx-[1rem] w-full max-w-[32rem] rounded-lg bg-white p-6',
+          'relative  w-full   bg-white ',
           'shadow-xl transition-transform duration-300',
+          isFullScreen ? 'h-[100vh]' : 'p-6 max-w-[32rem] mx-[1rem] rounded-lg'
         )}
         onClick={(e) => e.stopPropagation()}
       >
