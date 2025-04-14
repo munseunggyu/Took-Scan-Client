@@ -1,6 +1,6 @@
 import type { AgreementState } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
 import { useJoinContext } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
-import { Button, CheckButton, Confirm, Icon } from '@tookscan/components'
+import { CheckButton, Icon } from '@tookscan/components'
 import { useIsMobile, useModal } from '@tookscan/hooks'
 import type { Term } from '@tookscan/types'
 
@@ -11,12 +11,59 @@ interface ConsentItemProps {
 }
 
 export const ConsentItem = ({ term, isChecked, onClick }: ConsentItemProps) => {
-  const { openModal, closeModal } = useModal()
+  const { openModal, closeModal, setFullScreen } = useModal()
   const { agreement, setAgreement } = useJoinContext()
 
   const { isLargeScreen } = useIsMobile()
 
   const buttonSize = isLargeScreen ? 'lg' : 'sm'
+
+  const openTermModal = () => {
+    setFullScreen(true)
+    openModal(
+          <div
+          role="dialog"
+          aria-labelledby="modal-title"
+          // className="mb-16px"
+        >
+          <h3 id="modal-title" className="h3 px-5 py-4 flex items-center ">
+            <span className="truncate relative top-[1.5px]"
+            
+            >
+            {term.title}
+            </span>
+            <button
+            className='ml-auto'
+            onClick={closeModal}>
+            <Icon id="close" className=" text-text-normal " width={20} height={20}
+            
+            />
+            </button>
+          </h3>
+          
+          <div className="flex flex-col gap-4 px-4 h-[calc(100vh-118px)] my-8 overflow-y-scroll text-[#504D4D]" >
+            <div className="flex flex-col gap-2">
+              <span className="text-blue-primary btn1 font-semibold">
+                툭스캔 이용약관
+              </span>
+            <span className="title2">
+              {term.title}
+            </span>
+
+            </div>
+            <div className="flex h-full  flex-col gap-4 body2 ">
+            <span className='btn1
+            mb-[-16px] mt-4
+            '>
+              회원가입 약관
+            </span>
+            {term.content}
+          </div>
+
+          </div>
+        </div>
+    )
+  }
 
   return (
     <div key={term.id} className="flex items-center py-1">
@@ -46,23 +93,7 @@ export const ConsentItem = ({ term, isChecked, onClick }: ConsentItemProps) => {
       />
       <button
         className="flex h-full w-full flex-row items-center caption1"
-        onClick={() =>
-          openModal(
-            <Confirm title={term.title}>
-              <div className="flex h-full max-h-96 flex-col gap-2 overflow-y-auto">
-                {term.content}
-              </div>
-              <Button
-                className="flex w-full"
-                variant="primary"
-                size={buttonSize}
-                onClick={closeModal}
-              >
-                닫기
-              </Button>
-            </Confirm>
-          )
-        }
+        onClick={openTermModal}
       >
         <span className="ml-1.5 w-full text-left text-black-600">
           {term.is_required ? '[필수]' : '[선택]'} {term.title}
