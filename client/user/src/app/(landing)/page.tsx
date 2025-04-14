@@ -1,10 +1,10 @@
-"use server";
-import Steps from "@/app/(landing)/_components/Steps";
-import { Button, Icon } from "@tookscan/components";
-import Image from "next/image";
-import Link from "next/link";
-import Took from "./_assets/image/home/eyes.svg";
-import Background from "./_assets/image/mainbg.svg";
+'use server'
+import Steps from '@/app/(landing)/_components/Steps'
+import { Button, Icon } from '@tookscan/components'
+import Image from 'next/image'
+import Link from 'next/link'
+import Took from './_assets/image/home/eyes.svg'
+import Background from './_assets/image/mainbg.svg'
 
 const Landing = async () => {
   return (
@@ -14,7 +14,7 @@ const Landing = async () => {
       <Link
         href="/apply"
         className="group fixed bottom-8 right-8 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-blue-primary text-sm font-bold text-white transition-transform duration-500 ease-in-out lg:hidden"
-        style={{ boxShadow: "0 10px 30px rgba(0, 0, 0, 0.7)" }}
+        style={{ boxShadow: '0 10px 30px rgba(0, 0, 0, 0.7)' }}
       >
         <div className="relative h-full w-full">
           <Icon
@@ -73,7 +73,7 @@ const Landing = async () => {
         <Steps />
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default Landing;
+export default Landing

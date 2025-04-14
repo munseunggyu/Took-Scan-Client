@@ -17,7 +17,8 @@ export const ModalSheet = () => {
 
     window.addEventListener('keydown', handleKeyDown)
     return () => {
-      window.removeEventListener('keydown', handleKeyDown)}
+      window.removeEventListener('keydown', handleKeyDown)
+    }
   }, [closeModal])
 
   // 모달이 열릴 때 body의 스크롤을 막기 위한 처리
@@ -44,9 +45,9 @@ export const ModalSheet = () => {
     >
       <div
         className={clsx(
-          'relative  w-full   bg-white ',
+          'relative w-full bg-white',
           'shadow-xl transition-transform duration-300',
-          isFullScreen ? 'h-[100vh]' : 'p-6 max-w-[32rem] mx-[1rem] rounded-lg'
+          isFullScreen ? 'h-[100vh]' : 'mx-[1rem] max-w-[32rem] rounded-lg p-6',
         )}
         onClick={(e) => e.stopPropagation()}
       >

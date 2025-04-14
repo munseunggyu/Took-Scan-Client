@@ -1,13 +1,13 @@
-"use client";
+'use client'
 
-import { Button } from "@tookscan/components";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import BookBg from "../../_assets/image/home/bookBg.svg";
-import mbBookBg from "../../_assets/image/home/mbBookBg.svg";
+import { Button } from '@tookscan/components'
+import Image from 'next/image'
+import { useRouter } from 'next/navigation'
+import BookBg from '../../_assets/image/home/bookBg.svg'
+import mbBookBg from '../../_assets/image/home/mbBookBg.svg'
 
 export const Service = () => {
-  const router = useRouter();
+  const router = useRouter()
 
   return (
     <section
@@ -66,7 +66,7 @@ export const Service = () => {
                 className="z-10 mt-[2rem] hidden w-full max-w-[30rem] font-bold btn1 lg:flex"
                 variant="primary"
                 size="md"
-                onClick={() => router.push("/apply")}
+                onClick={() => router.push('/apply')}
               >
                 스캔하러 가기
               </Button>
@@ -84,5 +84,5 @@ export const Service = () => {
         </div>
       </div>
     </section>
-  );
-};
+  )
+}

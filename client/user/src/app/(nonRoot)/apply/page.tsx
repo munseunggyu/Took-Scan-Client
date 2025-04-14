@@ -1,75 +1,75 @@
-"use client";
+'use client'
 
 import {
   PageInfo,
   Purchase,
   StepSheet,
-} from "@/app/(nonRoot)/apply/_components";
-import Onboarding from "@/app/(nonRoot)/apply/_components/Onboarding/OnboardingContent";
-import { Banner } from "@tookscan/components";
-import { useAuth } from "@tookscan/hooks";
-import clsx from "clsx";
-import { useApplyFunnelStore } from "./_stores/useApplyFunnelStore";
+} from '@/app/(nonRoot)/apply/_components'
+import Onboarding from '@/app/(nonRoot)/apply/_components/Onboarding/OnboardingContent'
+import { Banner } from '@tookscan/components'
+import { useAuth } from '@tookscan/hooks'
+import clsx from 'clsx'
+import { useApplyFunnelStore } from './_stores/useApplyFunnelStore'
 
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react'
 
 const ApplyContent = () => {
   // Zustand 스토어로부터 상태와 업데이트 함수 사용
-  const { step, context, setStep } = useApplyFunnelStore();
+  const { step, context, setStep } = useApplyFunnelStore()
   const [transitionState, setTransitionState] = useState<
-    "entering" | "entered" | "exiting"
-  >("entered");
-  const { isLogin, isLoading: authIsLoading } = useAuth();
-  const [isOnboarding, setIsOnboarding] = useState(false);
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+    'entering' | 'entered' | 'exiting'
+  >('entered')
+  const { isLogin, isLoading: authIsLoading } = useAuth()
+  const [isOnboarding, setIsOnboarding] = useState(false)
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false)
 
   // 로그인 여부에 따른 Onboarding 노출
   useEffect(() => {
-    if (!isLogin && !authIsLoading) setIsOnboarding(true);
-    else setIsOnboarding(false);
-  }, [isLogin, authIsLoading]);
+    if (!isLogin && !authIsLoading) setIsOnboarding(true)
+    else setIsOnboarding(false)
+  }, [isLogin, authIsLoading])
 
   // 이전 페이지 이동 로직
   const handlePrevPage = () => {
-    if (transitionState !== "entered") return;
+    if (transitionState !== 'entered') return
 
     if (isDropdownOpen) {
-      setIsDropdownOpen(false);
+      setIsDropdownOpen(false)
     }
-    setTransitionState("exiting");
+    setTransitionState('exiting')
 
     setTimeout(() => {
       // 단계에 따라 이전 단계로 이동 (Step2 → Step1, Step3 → Step2)
-      if (step === "Step2") {
-        setStep("Step1", { books: context.books });
-      } else if (step === "Step3") {
-        setStep("Step2", { ...context });
+      if (step === 'Step2') {
+        setStep('Step1', { books: context.books })
+      } else if (step === 'Step3') {
+        setStep('Step2', { ...context })
       }
-      setTransitionState("entering");
-    }, 400);
-  };
+      setTransitionState('entering')
+    }, 400)
+  }
 
   // 단계 전환 시 애니메이션 상태 업데이트
   useEffect(() => {
-    if (transitionState !== "exiting") {
-      setTransitionState("entering");
-      setTimeout(() => setTransitionState("entered"), 100);
+    if (transitionState !== 'exiting') {
+      setTransitionState('entering')
+      setTimeout(() => setTransitionState('entered'), 100)
     }
-  }, [step, transitionState]);
+  }, [step, transitionState])
 
   // 페이지 떠날 때 경고: 작성 중인 내용이 있으면 알림
   useEffect(() => {
     const handleBeforeUnload = (event: BeforeUnloadEvent) => {
       if (context.books.length > 0) {
-        event.preventDefault();
-        event.returnValue = "페이지를 나가시면 작성 중인 내용이 사라집니다! ";
+        event.preventDefault()
+        event.returnValue = '페이지를 나가시면 작성 중인 내용이 사라집니다! '
       }
-    };
-    window.addEventListener("beforeunload", handleBeforeUnload);
+    }
+    window.addEventListener('beforeunload', handleBeforeUnload)
     return () => {
-      window.removeEventListener("beforeunload", handleBeforeUnload);
-    };
-  }, [context.books]);
+      window.removeEventListener('beforeunload', handleBeforeUnload)
+    }
+  }, [context.books])
 
   return (
     <div className="flex w-full flex-col items-center">
@@ -80,9 +80,9 @@ const ApplyContent = () => {
       {/* 메인 컨테이너: 화면 크기에 맞춰 최대 72rem, 패딩 조절 */}
       <div
         className={clsx(
-          "flex w-full max-w-[72rem] flex-col items-center gap-6",
-          "px-4",
-          "py-10 sm:py-16 md:py-20"
+          'flex w-full max-w-[72rem] flex-col items-center gap-6',
+          'px-4',
+          'py-10 sm:py-16 md:py-20',
         )}
       >
         {/* 단계 안내 (PageInfo) */}
@@ -95,9 +95,9 @@ const ApplyContent = () => {
         <div className="flex w-full flex-col items-start lg:flex-row lg:gap-4 xl:gap-12">
           <div
             className={clsx(
-              "w-full transition-all duration-300",
-              transitionState === "entering" && "translate-x-0 opacity-100",
-              transitionState === "exiting" && "-translate-x-10 opacity-0"
+              'w-full transition-all duration-300',
+              transitionState === 'entering' && 'translate-x-0 opacity-100',
+              transitionState === 'exiting' && '-translate-x-10 opacity-0',
             )}
           >
             {/* 왼쪽 영역 (StepSheet) */}
@@ -124,10 +124,10 @@ const ApplyContent = () => {
         </div>
       )}
     </div>
-  );
-};
+  )
+}
 
 // Zustand 스토어를 사용하는 경우 Provider가 필요없으므로, 바로 ApplyContent를 노출
-const Apply = () => <ApplyContent />;
+const Apply = () => <ApplyContent />
 
-export default Apply;
+export default Apply

@@ -39,11 +39,11 @@ const ValidationInput = ({
           placeholder={placeholder}
         />
       </div>
-      <div className="mt-1 flex gap-1 py-[2px] caption1">
+      <div className="caption1 mt-1 flex gap-1 py-[2px]">
         {isAllValid ? (
-          <span className="px-1 text-blue-primary">{allValidTxt}</span>
+          <span className="text-blue-primary px-1">{allValidTxt}</span>
         ) : errTxt ? (
-          <span className="px-1 text-error">{errTxt}</span>
+          <span className="text-error px-1">{errTxt}</span>
         ) : (
           validationList.map((item) => (
             <span
@@ -53,7 +53,7 @@ const ValidationInput = ({
                   ? 'text-text-disable'
                   : item.validationType === 2
                     ? 'text-blue-primary'
-                    : 'text-error'
+                    : 'text-error',
               )}
             >
               <Icon id="check" width={12} height={12} /> {item.label}

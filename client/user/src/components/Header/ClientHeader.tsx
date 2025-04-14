@@ -1,64 +1,64 @@
-"use client";
+'use client'
 
-import { useMutation } from "@tanstack/react-query";
-import { logout } from "@tookscan/api";
-import { Icon } from "@tookscan/components";
-import { useAuth, useToast } from "@tookscan/hooks";
-import clsx from "clsx";
-import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useMutation } from '@tanstack/react-query'
+import { logout } from '@tookscan/api'
+import { Icon } from '@tookscan/components'
+import { useAuth, useToast } from '@tookscan/hooks'
+import clsx from 'clsx'
+import Link from 'next/link'
+import { useEffect, useState } from 'react'
 
 export const ClientHeader = () => {
-  const isMobile = false;
-  const textSize = isMobile ? "text-[12px]" : "text-[14px]";
-  const heightSize = isMobile ? "h-4" : "h-[5rem]";
-  const [menuOpen, setMenuOpen] = useState(false);
+  const isMobile = false
+  const textSize = isMobile ? 'text-[12px]' : 'text-[14px]'
+  const heightSize = isMobile ? 'h-4' : 'h-[5rem]'
+  const [menuOpen, setMenuOpen] = useState(false)
 
-  const { username, isLogin, refetchAuth } = useAuth();
-  const { showToast } = useToast();
+  const { username, isLogin, refetchAuth } = useAuth()
+  const { showToast } = useToast()
   // const router = useRouter()
 
   const { mutate: logoutMutate } = useMutation({
-    mutationKey: ["logout"],
+    mutationKey: ['logout'],
     mutationFn: logout,
     onSuccess: () => {
-      refetchAuth();
-      showToast("로그아웃 되었습니다.", "success", "check");
+      refetchAuth()
+      showToast('로그아웃 되었습니다.', 'success', 'check')
       // router.push('/')
-      window.location.href = "/";
+      window.location.href = '/'
     },
-  });
+  })
 
   // 🌟 창 크기 변경 시 menuOpen 상태를 유지하도록 수정
   useEffect(() => {
     const handleResize = () => {
       if (menuOpen) {
-        setMenuOpen(true); // 창 크기가 바뀌어도 닫히지 않도록 설정 유지
+        setMenuOpen(true) // 창 크기가 바뀌어도 닫히지 않도록 설정 유지
       }
-    };
+    }
 
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [menuOpen]);
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [menuOpen])
 
   useEffect(() => {
     if (menuOpen) {
-      document.body.style.overflow = "hidden";
+      document.body.style.overflow = 'hidden'
     } else {
-      document.body.style.overflow = "";
+      document.body.style.overflow = ''
     }
     // 컴포넌트 언마운트 시 복구
     return () => {
-      document.body.style.overflow = "";
-    };
-  }, [menuOpen]);
+      document.body.style.overflow = ''
+    }
+  }, [menuOpen])
 
   return (
     <div className="z-50">
       {/* 헤더 높이만큼 공간 확보 */}
       <div
         className={clsx(
-          "flex w-full items-center",
+          'flex w-full items-center',
 
           heightSize,
         )}
@@ -73,11 +73,11 @@ export const ClientHeader = () => {
       >
         <div
           className={clsx(
-            "fixed w-full px-[0.8rem] lg:px-[1.5rem]",
+            'fixed w-full px-[0.8rem] lg:px-[1.5rem]',
             // 상대 위치로 설정해줘야 자식 absolute가 가운데 배치 가능
-            "relative flex w-full items-center justify-between",
+            'relative flex w-full items-center justify-between',
             heightSize,
-            "bg-white text-black"
+            'bg-white text-black',
           )}
         >
           {/* ------------------------
@@ -118,7 +118,7 @@ export const ClientHeader = () => {
           {/* ------------------------
               3) 오른쪽: 로그인 / 로그아웃
           ------------------------ */}
-          <div className={clsx("flex w-fit items-center gap-4", textSize)}>
+          <div className={clsx('flex w-fit items-center gap-4', textSize)}>
             {!isLogin ? (
               <>
                 <Link
@@ -260,5 +260,5 @@ export const ClientHeader = () => {
         </div>
       </div>
     </div>
-  );
-};
+  )
+}

@@ -28,7 +28,7 @@ const SignupTerms = ({
   const optionalTerms = ['email', 'sms'] as const
 
   const isAnyOptionalChecked = optionalTerms.some(
-    (id) => agreement[id]?.checked
+    (id) => agreement[id]?.checked,
   )
 
   const allTerms: Term[] = [...joinTerms, additionalTerm]
@@ -72,7 +72,7 @@ const SignupTerms = ({
             className={clsx(
               'ml-auto text-text-alternative transition-transform',
               isOpen ? 'rotate-180' : 'rotate-0',
-              isLargeScreen ? 'h-6 w-6' : 'h-4 w-4'
+              isLargeScreen ? 'h-6 w-6' : 'h-4 w-4',
             )}
           />
         </span>
@@ -123,7 +123,7 @@ const SignupTerms = ({
                           updated['privacy'] = {
                             required: false,
                             checked: optionalTerms.some(
-                              (t) => updated[t]?.checked
+                              (t) => updated[t]?.checked,
                             ),
                           }
 

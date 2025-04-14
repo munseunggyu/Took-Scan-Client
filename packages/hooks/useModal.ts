@@ -15,6 +15,6 @@ export const useModal = create<ModalState>((set) => ({
   content: null,
   isFullScreen: false,
   openModal: (children) => set({ isOpen: true, content: children }),
-  closeModal: () => set({ isOpen: false, content: null}),
+  closeModal: () => set({ isOpen: false, content: null }),
   setFullScreen: (isFullScreen: boolean) => set({ isFullScreen }),
 }))

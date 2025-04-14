@@ -3,7 +3,7 @@ import { create } from 'zustand'
 
 interface IsMobileStore {
   isLargeScreen: boolean
-  setIsLargeScreen: (value: boolean) => void,
+  setIsLargeScreen: (value: boolean) => void
 }
 
 const useIsMobileStore = create<IsMobileStore>((set) => ({
@@ -16,10 +16,10 @@ if (typeof window !== 'undefined') {
   const checkScreenSize = () => {
     useIsMobileStore.getState().setIsLargeScreen(window.innerWidth >= 1024)
   }
-  
+
   // 초기 체크
   checkScreenSize()
-  
+
   // resize 이벤트 리스너 등록
   window.addEventListener('resize', checkScreenSize)
 }
