@@ -34,7 +34,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         'w-full mx-auto bg-blue-secondary text-blue-primary hover:bg-blue-shadow hover:text-blue-dark',
       tertiary:
         'bg-white text-blue-primary border border-blue-primary hover:bg-blue-shadow hover:text-blue-dark',
-      disabled: 'bg-black-100 text-black-400 cursor-not-allowed',
+      disabled: 'bg-black-150 text-black-300 cursor-not-allowed',
       error: 'bg-error text-white cursor-not-allowed',
     }
 
