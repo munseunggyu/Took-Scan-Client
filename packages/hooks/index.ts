@@ -1,5 +1,6 @@
 export * from './useAuth'
 export * from './useCopy'
+export * from './useIsMobile'
 export * from './useLastPath'
 export * from './useModal'
 export * from './usePhoneAuth'
