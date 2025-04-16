@@ -25,9 +25,7 @@ const ValidationInput = ({
   placeholder,
   isSuccess,
 }: Props) => {
-  const isAllValid =
-    validationList.filter((item) => item.validationType === 3).length ===
-    validationList.length
+
   return (
     <div>
       <div className="flex items-center space-x-2">
@@ -40,18 +38,19 @@ const ValidationInput = ({
         />
       </div>
       <div className="caption1 mt-1 flex gap-1 py-[2px]">
-        {isAllValid ? (
-          <span className="text-blue-primary px-1">{allValidTxt}</span>
-        ) : errTxt ? (
+        {errTxt ? (
           <span className="text-error px-1">{errTxt}</span>
+        ) : allValidTxt ? (
+          <span className="text-blue-primary px-1">{allValidTxt}</span>
         ) : (
           validationList.map((item) => (
             <span
+              key={item.label}
               className={clsx(
                 'flex items-center gap-1 px-1',
                 item.validationType === 1
                   ? 'text-text-disable'
-                  : item.validationType === 2
+                  : item.validationType === 3
                     ? 'text-blue-primary'
                     : 'text-error',
               )}
