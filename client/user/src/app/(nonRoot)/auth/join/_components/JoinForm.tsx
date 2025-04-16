@@ -17,8 +17,8 @@ export const JoinForm = () => {
     <div className="flex w-full flex-col items-center justify-center gap-10">
       <FormHeader title="회원가입" />
       {!isEasyLogin && <StepIndicator currentStep={step} />}
-      {step === 1 && <AuthConsent isEasyLogin={isEasyLogin} />}
-      {step === 2 && <Credentials />}
+      {step === 2 && <AuthConsent isEasyLogin={isEasyLogin} />}
+      {step === 1 && <Credentials />}
     </div>
   )
 }
