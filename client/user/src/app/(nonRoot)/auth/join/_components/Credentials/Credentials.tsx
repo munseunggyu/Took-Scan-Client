@@ -43,7 +43,9 @@ export const Credentials = () => {
         <ValidationInput
           value={userInfo.serialId}
           onChange={(e) => {
-            setUserInfo({ ...userInfo, serialId: e.target.value })
+            const value = e.target.value
+      
+            setUserInfo({ ...userInfo, serialId: value })
           }}
           allValidTxt={idValidationMessage.success}
           validationList={idValidationList}
@@ -57,7 +59,15 @@ export const Credentials = () => {
         <ValidationInput
           value={userInfo.password}
           onChange={(e) => {
-            setUserInfo({ ...userInfo, password: e.target.value })
+            let value = e.target.value
+            if (value === ' ') return
+            
+            if (value.endsWith(' ')) {
+              const trimmed = value.replace(/\s+/g, '')
+              if (!trimmed) return
+              value = trimmed
+            }
+            setUserInfo({ ...userInfo, password: value })
           }}
           allValidTxt={pwValidationMessage.success}
           validationList={pwValidationList}
