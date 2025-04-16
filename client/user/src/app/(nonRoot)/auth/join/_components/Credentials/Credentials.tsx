@@ -44,7 +44,7 @@ export const Credentials = () => {
           value={userInfo.serialId}
           onChange={(e) => {
             const value = e.target.value
-      
+
             setUserInfo({ ...userInfo, serialId: value })
           }}
           allValidTxt={idValidationMessage.success}
@@ -61,7 +61,7 @@ export const Credentials = () => {
           onChange={(e) => {
             let value = e.target.value
             if (value === ' ') return
-            
+
             if (value.endsWith(' ')) {
               const trimmed = value.replace(/\s+/g, '')
               if (!trimmed) return
@@ -80,12 +80,12 @@ export const Credentials = () => {
           type="password"
           placeholder="비밀번호 확인"
           value={userInfo.confirmPassword}
-          onChange={(e) =>{
-            setUserInfo({ ...userInfo, confirmPassword: e.target.value })}
-          }
+          onChange={(e) => {
+            setUserInfo({ ...userInfo, confirmPassword: e.target.value })
+          }}
           readOnly={!pwValidationMessage.success}
         />
-        <p className="caption1 py-0.5 !mt-1 px-1 text-error">
+        <p className="!mt-1 px-1 py-0.5 text-error caption1">
           {doPasswordsMatch === 2 ? '비밀번호가 일치하지 않습니다.' : '\u00A0'}
         </p>
       </div>

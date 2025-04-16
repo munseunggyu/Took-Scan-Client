@@ -1,1 +1,1 @@
-export * from './useSignValidation';
+export * from './useSignValidation'
