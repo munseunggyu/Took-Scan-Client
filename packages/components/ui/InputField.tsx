@@ -141,6 +141,7 @@ export const InputField = ({
             'body2 text-normal w-full bg-transparent outline-none',
             style.txtColor,
           )}
+          readOnly={readOnly}
         />
         {suffix && <p className="text-black-400">{suffix}</p>}
         {type === 'password' && (
