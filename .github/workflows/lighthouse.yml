@@ -43,6 +43,12 @@ jobs:
 
       - name: Install packages
         run: pnpm install
+        
+      - name: Setup Environment Variables
+        run: |
+          echo "NEXT_PUBLIC_API_URL=${{ secrets.NEXT_PUBLIC_API_URL }}" >> client/user/.env
+          echo "NEXT_PUBLIC_APP_URL=${{ secrets.NEXT_PUBLIC_APP_URL }}" >> client/user/.env
+          echo "NEXT_PUBLIC_GTM_ID=${{ secrets.NEXT_PUBLIC_GTM_ID }}" >> client/user/.env
 
       - name: Build
         run: pnpm run build:user
