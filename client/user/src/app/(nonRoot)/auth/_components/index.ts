@@ -1,3 +1,3 @@
-export * from './AuthHeader'
-export * from './FormHeader'
-export * from './FormProvider'
+export * from './AuthHeader';
+export * from './FormProvider';
+
