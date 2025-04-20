@@ -34,18 +34,6 @@ export const useSignValidation = () => {
   })
 
   useEffect(() => {
-    // 특수문자나 한글 등이 포함되어 있는지 체크
-    const hasSpecialOrKorean = /[^a-z0-9]/.test(userInfo.serialId)
-    if (hasSpecialOrKorean) {
-      setIdValidationMessage(() => ({
-        success: '',
-        error: '아이디에는 영문, 숫자만 사용할 수 있어요',
-      }))
-      return
-    } else {
-      setIdValidationMessage((prev) => ({ ...prev, error: '' }))
-    }
-
     if (!userInfo.serialId) {
       setIdValidationList(initialIdValidationList)
       return

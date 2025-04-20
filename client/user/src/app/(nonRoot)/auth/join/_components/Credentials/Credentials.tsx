@@ -45,6 +45,9 @@ export const Credentials = () => {
           onChange={(e) => {
             const value = e.target.value
 
+            const hasSpecialOrKorean = /[^a-z0-9]/.test(value)
+            if (hasSpecialOrKorean) return
+
             setUserInfo({ ...userInfo, serialId: value })
           }}
           allValidTxt={idValidationMessage.success}
