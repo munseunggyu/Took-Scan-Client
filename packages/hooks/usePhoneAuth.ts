@@ -20,7 +20,7 @@ export const usePhoneAuth = () => {
     mutationKey: ['sendAuthCode'],
     mutationFn: () => sendAuthCode(formValues.username, formValues.phone),
     onSuccess: () => {
-      setTimeLeft(90) // 타이머 시작
+      setTimeLeft(180) // 타이머 시작
       setFormValues({ ...formValues, verificationCode: '' })
       showToast('인증번호가 발송되었습니다.', 'success', 'check')
       return true
@@ -61,10 +61,14 @@ export const usePhoneAuth = () => {
     return () => clearInterval(timer)
   }, [timeLeft])
 
-  const formatTime = (time: number) => {
+  const formatTime = (time: number): string => {
     const minutes = Math.floor(time / 60)
     const seconds = time % 60
-    return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`
+
+    const mm = minutes.toString().padStart(2, '0')
+    const ss = seconds.toString().padStart(2, '0')
+
+    return `${mm}:${ss}`
   }
 
   return {
