@@ -1,3 +1,4 @@
+export * from './BottomActionBar'
 export * from './calendar'
 export * from './Confirm'
 export * from './ModalSheet'
