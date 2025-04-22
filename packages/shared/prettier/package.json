@@ -1,0 +1,10 @@
+{
+    "name": "@shared/prettier",
+    "version": "1.0.0",
+    "main": ".prettierrc",
+    "type": "module",
+    "devDependencies": {
+        "prettier": "^3.4.2",
+        "prettier-plugin-tailwindcss": "^0.6.9"
+    }
+}

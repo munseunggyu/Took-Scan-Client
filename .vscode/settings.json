@@ -1,8 +1,9 @@
 {
-  "editor.formatOnSave": false,
-  "editor.defaultFormatter": null,
   "editor.codeActionsOnSave": {
-    "source.fixAll": "never",
+    "source.fixAll": "explicit",
     "source.organizeImports": "explicit"
-  }
+  },
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "eslint.format.enable": true
 }

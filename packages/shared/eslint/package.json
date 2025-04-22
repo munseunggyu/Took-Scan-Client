@@ -1,0 +1,29 @@
+{
+  "name": "@shared/eslint",
+  "version": "1.0.0",
+  "description": "Shared ESLint configuration for TookScan",
+  "files": [
+    "base.js",
+    "next.js",
+    "react-internal.js",
+    "next.d.ts"
+  ],
+  "peerDependencies": {
+    "@typescript-eslint/eslint-plugin": "^7.3.0",
+    "@typescript-eslint/parser": "^7.3.0",
+    "@vercel/style-guide": "^5.2.0",
+    "eslint": "^9.18.0",
+    "eslint-config-next": "^15.1.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-config-turbo": "^2.0.0",
+    "eslint-plugin-only-warn": "^1.1.0",
+    "eslint-plugin-prettier": "^5.2.2",
+    "eslint-plugin-react": "^7.37.4",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "typescript": "^5.3.3"
+  },
+  "types": "./eslint.config.d.mts",
+  "devDependencies": {
+    "@types/eslint": "^9.6.1"
+  }
+}
