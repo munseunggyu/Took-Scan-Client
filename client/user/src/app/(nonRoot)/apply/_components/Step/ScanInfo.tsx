@@ -1,12 +1,17 @@
 'use client'
 
 import { Restore, Section } from '@/app/(nonRoot)/apply/_components'
-import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 import type { Books } from '@/types/book'
-import { Button, Icon, InputField, TitleLabel } from '@tookscan/components'
+import {
+  BottomActionBar,
+  Button,
+  InputField,
+  TitleLabel,
+} from '@tookscan/components'
 import clsx from 'clsx'
 import { useState } from 'react'
 import { v4 as uuidv4 } from 'uuid'
+import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 
 const restoreOptions = [
   { type: 'DISCARD', title: '버려줘요', price: 0 },
@@ -15,22 +20,45 @@ const restoreOptions = [
 ]
 
 const ScanInfo = () => {
-  const { step, context, setStep } = useApplyFunnelStore()
+  const { step, context, setStep, changeStep } = useApplyFunnelStore()
   const [currentBook, setCurrentBook] = useState<Books>({
     name: '',
     pages: undefined,
     restoreOption: undefined,
   })
 
+  const hasBooks = context.books?.length > 0
+
   const handleChange = (
     key: keyof Books,
-    value: string | number | undefined,
+    value: string | number | undefined
   ) => {
     setCurrentBook((prev) => ({ ...prev, [key]: value }))
   }
 
   const handleReset = () => {
     setCurrentBook({ name: '', pages: undefined, restoreOption: undefined })
+  }
+
+  const handleCart = () => {
+    setStep(step, {
+      ...context,
+      books: [...(context.books || []), { ...currentBook, id: uuidv4() }],
+    })
+    handleReset()
+
+    setTimeout(() => {
+      const bannerElement = document.querySelector(
+        '.apply-banner'
+      ) as HTMLElement | null
+
+      if (bannerElement) {
+        window.scrollTo({
+          top: bannerElement.offsetTop + bannerElement.offsetHeight,
+          behavior: 'smooth',
+        })
+      }
+    }, 100)
   }
 
   return (
@@ -66,7 +94,7 @@ const ScanInfo = () => {
             /^\d*$/.test(e.target.value)
               ? handleChange(
                   'pages',
-                  e.target.value ? Number(e.target.value) : undefined,
+                  e.target.value ? Number(e.target.value) : undefined
                 )
               : null
           }
@@ -91,37 +119,32 @@ const ScanInfo = () => {
           ))}
         </div>
       </Section>
-      <Button
-        size="lg"
-        variant="secondary"
-        type="submit"
-        onClick={() => {
-          setStep(step, {
-            ...context,
-            books: [...(context.books || []), { ...currentBook, id: uuidv4() }],
-          })
-          handleReset()
-
-          setTimeout(() => {
-            const bannerElement = document.querySelector(
-              '.apply-banner',
-            ) as HTMLElement | null
-
-            if (bannerElement) {
-              window.scrollTo({
-                top: bannerElement.offsetTop + bannerElement.offsetHeight,
-                behavior: 'smooth',
-              })
+      <BottomActionBar>
+        <div className="flex w-full gap-2">
+          <Button
+            size="md"
+            className="w-full font-semibold"
+            onClick={handleCart}
+            disabled={
+              !currentBook.name ||
+              !currentBook.pages ||
+              !currentBook.restoreOption
             }
-          }, 100)
-        }}
-        disabled={
-          !currentBook.name || !currentBook.pages || !currentBook.restoreOption
-        }
-        className="w-full"
-      >
-        <Icon id="cart1" width={20} height={20} /> 담기
-      </Button>
+            variant={hasBooks ? 'secondary' : 'primary'}
+          >
+            담기
+          </Button>
+          {hasBooks && (
+            <Button
+              size="md"
+              className="w-full font-semibold"
+              onClick={() => changeStep('Step2')}
+            >
+              주문 확인하기
+            </Button>
+          )}
+        </div>
+      </BottomActionBar>
     </div>
   )
 }

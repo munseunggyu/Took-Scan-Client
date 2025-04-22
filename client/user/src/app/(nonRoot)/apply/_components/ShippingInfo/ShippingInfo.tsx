@@ -9,6 +9,7 @@ import { useCoupon } from './hooks/useCoupon'
 import { useUserInfoSync } from './hooks/useUserInfoSync'
 import { INITIAL_SHIPPING_INFO } from './utils/constants'
 
+import { BottomActionBar, Button } from '@tookscan/components'
 import { AddressSection } from './sections/AddressSection'
 import { CouponSection } from './sections/CouponSection'
 import { EmailSection } from './sections/EmailSection'
@@ -17,17 +18,17 @@ import { RecipientSection } from './sections/RecipientSection'
 
 function ShippingInfo() {
   // Zustand 스토어에서 shippingInfo와 업데이트 함수 가져오기
-  const { context, setStep } = useApplyFunnelStore()
+  const { context, setStep, changeStep } = useApplyFunnelStore()
 
   // store에 shippingInfo가 없는 경우 INITIAL_SHIPPING_INFO로 local state 초기화
   const [shippingInfo, setShippingInfo] = useState<ShippingInfoType>(
-    context.shippingInfo ?? INITIAL_SHIPPING_INFO,
+    context.shippingInfo ?? INITIAL_SHIPPING_INFO
   )
 
   // “회원정보와 동일” 로직
   const { isSameAsDefault, handleSyncUserInfoToggle } = useUserInfoSync(
     shippingInfo,
-    setShippingInfo,
+    setShippingInfo
   )
 
   // 쿠폰 훅: 쿠폰 적용 성공 시 store의 couponInfo를 업데이트
@@ -49,7 +50,7 @@ function ShippingInfo() {
           shippingInfo: newInfo,
         })
       }, 300),
-    [context, setStep],
+    [context, setStep]
   )
 
   // 인풋 변경 핸들러: local state와 store 동기화
@@ -93,6 +94,17 @@ function ShippingInfo() {
         handleChange={handleChange}
         applyCouponMutation={(code) => applyCouponMutation(code)}
       />
+
+      {/* 해당 영역에서 버튼 클릭 시 다음 단계로 이동 */}
+      <BottomActionBar>
+        <Button
+          size="md"
+          className="w-full font-semibold"
+          onClick={() => changeStep('Step3')}
+        >
+          주문하기
+        </Button>
+      </BottomActionBar>
     </div>
   )
 }

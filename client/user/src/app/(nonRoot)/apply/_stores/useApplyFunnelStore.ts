@@ -11,9 +11,10 @@ export interface ApplyFunnelState {
    */
   setStep: (
     step: 'Step1' | 'Step2' | 'Step3',
-    newContext?: Partial<FunnelContext>,
+    newContext?: Partial<FunnelContext>
   ) => void
   reset: () => void
+  changeStep: (step: 'Step1' | 'Step2' | 'Step3') => void
 }
 
 export const useApplyFunnelStore = create<ApplyFunnelState>((set) => ({
@@ -36,6 +37,10 @@ export const useApplyFunnelStore = create<ApplyFunnelState>((set) => ({
         }
       }
       return { step, context: merged }
+    }),
+  changeStep: (step) =>
+    set(() => {
+      return { step: step }
     }),
   reset: () => set(() => ({ step: 'Step1', context: { books: [] } })),
 }))
