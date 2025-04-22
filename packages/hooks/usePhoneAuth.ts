@@ -6,6 +6,8 @@ import { sendAuthCode, verifyAuthCode } from '../api'
 import { useToast } from '../hooks'
 import type { ErrorRes, SendAuthCodeRes, VerifyAuthCodeRes } from '../types'
 
+const AUTH_CODE_TIMEOUT = 180 // 3 minutes
+
 export const usePhoneAuth = () => {
   const [formValues, setFormValues] = useState({
     username: '',
@@ -20,7 +22,7 @@ export const usePhoneAuth = () => {
     mutationKey: ['sendAuthCode'],
     mutationFn: () => sendAuthCode(formValues.username, formValues.phone),
     onSuccess: () => {
-      setTimeLeft(180) // 타이머 시작
+      setTimeLeft(AUTH_CODE_TIMEOUT) // 타이머 시작
       setFormValues({ ...formValues, verificationCode: '' })
       showToast('인증번호가 발송되었습니다.', 'success', 'check')
       return true

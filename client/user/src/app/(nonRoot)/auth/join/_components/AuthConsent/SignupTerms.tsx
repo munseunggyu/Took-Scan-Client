@@ -15,6 +15,7 @@ interface Props {
   agreement: AgreementState
   additionalTerm: Term
   joinTerms: Term[]
+  disabled?: boolean
 }
 
 const SignupTerms = ({
@@ -23,6 +24,7 @@ const SignupTerms = ({
   agreement,
   additionalTerm,
   joinTerms,
+  disabled = false,
 }: Props) => {
   const [isOpen, setIsOpen] = useState(true)
   const optionalTerms = ['email', 'sms'] as const
@@ -42,12 +44,13 @@ const SignupTerms = ({
         <CheckButton
           size={buttonSize}
           isChecked={allChecked}
+          disabled={disabled}
           onClick={() => {
+            if (disabled) return
             setAgreement((prev: AgreementState): AgreementState => {
               const shouldCheckAll = !allChecked
               const updated: AgreementState = { ...prev }
 
-              // 모든 약관 + optional 항목을 shouldCheckAll로 세팅
               allTerms.forEach((term) => {
                 updated[term.id] = {
                   required: term.is_required || false,
@@ -84,14 +87,20 @@ const SignupTerms = ({
           <div className="mt-2 h-[1px] w-full bg-black-100" />
           <div className="mt-2 flex flex-col gap-2">
             {joinTerms.map((term) => (
-              <ConsentItem key={term.id} term={term} />
+              <ConsentItem
+                key={term.id}
+                term={term}
+                disabled={disabled}
+              />
             ))}
 
             <ConsentItem
               key={additionalTerm.id}
               term={additionalTerm}
               isChecked={isAnyOptionalChecked}
+              disabled={disabled}
               onClick={() => {
+                if (disabled) return
                 const newState = !isAnyOptionalChecked
                 setAgreement((prev: AgreementState) => {
                   const updated = { ...prev }
@@ -114,7 +123,9 @@ const SignupTerms = ({
                     <CheckButton
                       size={buttonSize}
                       isChecked={agreement[id]?.checked ?? false}
+                      disabled={disabled}
                       onClick={() => {
+                        if (disabled) return
                         setAgreement((prev: AgreementState) => {
                           const updated = { ...prev }
                           const newState = !prev[id]?.checked

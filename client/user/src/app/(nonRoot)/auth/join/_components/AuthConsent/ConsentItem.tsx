@@ -8,9 +8,10 @@ interface ConsentItemProps {
   term: Term
   isChecked?: boolean
   onClick?: () => void
+  disabled?: boolean
 }
 
-export const ConsentItem = ({ term, isChecked, onClick }: ConsentItemProps) => {
+export const ConsentItem = ({ term, isChecked, onClick, disabled }: ConsentItemProps) => {
   const { openModal, closeModal, setFullScreen } = useModal()
   const { agreement, setAgreement } = useJoinContext()
 
@@ -24,7 +25,6 @@ export const ConsentItem = ({ term, isChecked, onClick }: ConsentItemProps) => {
       <div
         role="dialog"
         aria-labelledby="modal-title"
-        // className="mb-16px"
       >
         <h3 id="modal-title" className="flex items-center px-5 py-4 h3">
           <span className="relative top-[1.5px] truncate">{term.title}</span>
@@ -59,6 +59,7 @@ export const ConsentItem = ({ term, isChecked, onClick }: ConsentItemProps) => {
       <CheckButton
         size={buttonSize}
         isChecked={isChecked ?? (agreement[term.id]?.checked || false)}
+        disabled={disabled}
         onClick={() => {
           if (onClick) {
             // 커스텀 onClick이 제공되면 사용 (개인정보 처리방침 같은 특수 로직)

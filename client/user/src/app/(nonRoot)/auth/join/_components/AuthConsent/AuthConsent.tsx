@@ -2,12 +2,17 @@
 
 import { signUpOAuth } from '@/api'
 import { useJoinContext } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
+import {
+  verifyPhone,
+  verifyUsername,
+} from '@/app/(nonRoot)/auth/join/_utils/validate'
 import { additionalTerm, termsData } from '@/components'
 import { useMutation } from '@tanstack/react-query'
 import { Button, InputField } from '@tookscan/components'
 import { usePhoneAuth, useToast } from '@tookscan/hooks'
 import { TermsType, type Term } from '@tookscan/types'
 import { useRouter } from 'next/navigation'
+import { useEffect, useState } from 'react'
 import SignupTerms from './SignupTerms'
 
 export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
@@ -22,8 +27,16 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
     formatTime,
   } = usePhoneAuth()
 
+  const [isAuthCodeInputEnabled, setAuthCodeInputEnabled] = useState(false)
+
   const { showToast } = useToast()
   const router = useRouter()
+
+  useEffect(() => {
+    if (timeLeft <= 0) {
+      setAuthCodeInputEnabled(false)
+    }
+  }, [timeLeft])
 
   const { mutateAsync: signUpMutate } = useMutation({
     mutationKey: ['signUpOAuth'],
@@ -49,7 +62,7 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
       id: 'joinTerms2',
       title: termsData.joinTerms2.title,
       content: termsData.joinTerms2.contents,
-      is_required: true, // 예: 필수
+      is_required: true,
       is_visible: true,
       type: TermsType.SIGN_UP,
     },
@@ -82,10 +95,17 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
     timeLeft > 0 &&
     requiredAllChecked
 
+  const verify = {
+    certification:
+      verifyUsername(formValues.username) &&
+      verifyPhone(formValues.phone) &&
+      requiredAllChecked,
+  }
+
   return (
-    <div className="flex w-full flex-col">
+    <div className="flex w-full flex-col gap-4">
       {/* 입력 필드 */}
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-2 lg:gap-4">
         <InputField
           type="simple"
           placeholder="이름"
@@ -93,41 +113,17 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
           onChange={(e) =>
             setFormValues({ ...formValues, username: e.target.value })
           }
+          disabled={isAuthCodeInputEnabled}
         />
-        <div className="flex items-center space-x-2">
-          <InputField
-            type="phone"
-            placeholder="전화번호"
-            value={formValues.phone}
-            onChange={(e) =>
-              setFormValues({ ...formValues, phone: e.target.value })
-            }
-          />
-          <Button
-            variant="primary"
-            size="md"
-            disabled={!formValues.username || !formValues.phone}
-            onClick={() => sendAuth()}
-          >
-            인증 받기
-          </Button>
-        </div>
-        {timeLeft > 0 && (
-          <div className="mt-4 flex items-center space-x-2">
-            <InputField
-              type="simple"
-              placeholder="인증번호 입력"
-              value={formValues.verificationCode}
-              onChange={(e) =>
-                setFormValues({
-                  ...formValues,
-                  verificationCode: e.target.value,
-                })
-              }
-              suffix={timeLeft > 0 ? formatTime(timeLeft) : '시간 초과'}
-            />
-          </div>
-        )}
+        <InputField
+          type="phone"
+          placeholder="전화번호"
+          value={formValues.phone}
+          onChange={(e) =>
+            setFormValues({ ...formValues, phone: e.target.value })
+          }
+          disabled={isAuthCodeInputEnabled}
+        />
       </div>
 
       <SignupTerms
@@ -136,13 +132,37 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
         agreement={agreement}
         additionalTerm={additionalTerm}
         joinTerms={joinTerms}
+        disabled={isAuthCodeInputEnabled}
       />
+      <Button
+        variant={verify.certification ? 'primary' : 'disabled'}
+        size="md"
+        className="w-full"
+        onClick={() => {
+          sendAuth()
+          setAuthCodeInputEnabled(true)
+        }}
+      >
+        인증번호 발송
+      </Button>
 
+      <InputField
+        type="authcode"
+        placeholder="인증번호"
+        value={formValues.verificationCode}
+        onChange={(e) =>
+          setFormValues({ ...formValues, verificationCode: e.target.value })
+        }
+        disabled={!isAuthCodeInputEnabled}
+        suffix={isAuthCodeInputEnabled ? formatTime(timeLeft) : ''}
+      />
       {/* 다음 버튼 */}
       <Button
-        variant={isNextButtonEnabled ? 'primary' : 'disabled'}
-        size="lg"
-        disabled={!isNextButtonEnabled}
+        variant={
+          !formValues.username || !formValues.phone ? 'primary' : 'disabled'
+        }
+        size="md"
+        disabled={!formValues.username || !formValues.phone}
         onClick={() =>
           verifyAuth()
             .then((result) => {
@@ -170,7 +190,7 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
               }
             })
             .catch((error) =>
-              showToast(error.error.message, 'error', 'warning-2'),
+              showToast(error.error.message, 'error', 'warning-2')
             )
         }
         className="mt-4 w-full"
