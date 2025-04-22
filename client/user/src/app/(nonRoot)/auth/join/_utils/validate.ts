@@ -40,3 +40,8 @@ export const verifyPhone = (phone: string): boolean => {
 
   return true
 }
+
+export const verifyAuthcode = (code: string | number): boolean => {
+  const str = String(code).trim()
+  return /^\d{6}$/.test(str)
+}

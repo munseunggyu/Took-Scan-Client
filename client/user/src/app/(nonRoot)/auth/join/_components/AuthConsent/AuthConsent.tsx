@@ -3,6 +3,7 @@
 import { signUpOAuth } from '@/api'
 import { useJoinContext } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
 import {
+  verifyAuthcode,
   verifyPhone,
   verifyUsername,
 } from '@/app/(nonRoot)/auth/join/_utils/validate'
@@ -88,18 +89,17 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
     allTerms.every((term) => agreement[term.id]?.checked ?? false) &&
     optionalTerms.every((id) => agreement[id]?.checked ?? false)
 
-  const isNextButtonEnabled =
-    formValues.username.trim() !== '' &&
-    formValues.phone.trim() !== '' &&
-    formValues.verificationCode.trim() !== '' &&
-    timeLeft > 0 &&
-    requiredAllChecked
-
   const verify = {
     certification:
       verifyUsername(formValues.username) &&
       verifyPhone(formValues.phone) &&
       requiredAllChecked,
+    next:
+      verifyUsername(formValues.username) &&
+      verifyPhone(formValues.phone) &&
+      requiredAllChecked &&
+      verifyAuthcode(formValues.verificationCode),
+    isAuthCodeInputEnabled,
   }
 
   return (
@@ -142,6 +142,7 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
           sendAuth()
           setAuthCodeInputEnabled(true)
         }}
+        disabled={!verify.certification}
       >
         인증번호 발송
       </Button>
@@ -158,11 +159,9 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
       />
       {/* 다음 버튼 */}
       <Button
-        variant={
-          !formValues.username || !formValues.phone ? 'primary' : 'disabled'
-        }
+        variant={verify.next ? 'primary' : 'disabled'}
         size="md"
-        disabled={!formValues.username || !formValues.phone}
+        disabled={!verify.next}
         onClick={() =>
           verifyAuth()
             .then((result) => {
