@@ -6,6 +6,7 @@ import { Icon } from '@tookscan/components'
 import { useAuth, useToast } from '@tookscan/hooks'
 import clsx from 'clsx'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
 export const ClientHeader = () => {
@@ -16,7 +17,7 @@ export const ClientHeader = () => {
 
   const { username, isLogin, refetchAuth } = useAuth()
   const { showToast } = useToast()
-  // const router = useRouter()
+  const router = useRouter()
 
   const { mutate: logoutMutate } = useMutation({
     mutationKey: ['logout'],
@@ -60,7 +61,7 @@ export const ClientHeader = () => {
         className={clsx(
           'flex w-full items-center',
 
-          heightSize,
+          heightSize
         )}
       />
 
@@ -68,7 +69,7 @@ export const ClientHeader = () => {
       <div
         className={clsx(
           'fixed left-0 top-0 z-50 w-full bg-white shadow-md will-change-transform',
-          heightSize,
+          heightSize
         )}
       >
         <div
@@ -77,13 +78,19 @@ export const ClientHeader = () => {
             // 상대 위치로 설정해줘야 자식 absolute가 가운데 배치 가능
             'relative flex w-full items-center justify-between',
             heightSize,
-            'bg-white text-black',
+            'bg-white text-black'
           )}
         >
           {/* ------------------------
               1) 왼쪽: 로고
           ------------------------ */}
-          <Link href="/" className="focus:outline-none">
+          <Link
+            href=""
+            className="focus:outline-none"
+            onClick={() => {
+              router.push('/')
+            }}
+          >
             <Icon
               id="blueLogo"
               className="text-blue-primary"
@@ -97,18 +104,33 @@ export const ClientHeader = () => {
               md 이상일 때만 표시
           ------------------------ */}
           <nav className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 gap-[1.5rem] text-[0.875rem] btn1 lg:flex">
-            <Link href="/price" className="text-black hover:text-blue-primary">
+            <Link
+              href=""
+              className="text-black hover:text-blue-primary"
+              onClick={() => {
+                router.push('/price')
+              }}
+            >
               가격안내
             </Link>
 
-            <Link href="/apply" className="text-black hover:text-blue-primary">
+            <Link
+              href=""
+              className="text-black hover:text-blue-primary"
+              onClick={() => {
+                router.push('/apply')
+              }}
+            >
               스캔하기
             </Link>
 
             {isLogin && (
               <Link
-                href="/profile/order"
+                href=""
                 className="text-black hover:text-blue-primary"
+                onClick={() => {
+                  router.push('/profile/order')
+                }}
               >
                 주문조회
               </Link>
@@ -122,8 +144,11 @@ export const ClientHeader = () => {
             {!isLogin ? (
               <>
                 <Link
-                  href="/auth/login"
+                  href=""
                   className="flex items-center text-black hover:text-blue-primary"
+                  onClick={() => {
+                    router.push('/auth/login')
+                  }}
                 >
                   로그인
                 </Link>
@@ -144,8 +169,9 @@ export const ClientHeader = () => {
                 <span className="text-blue-primary">{username}</span>
                 <span className="hidden text-black lg:flex">|</span>
                 <Link
-                  href="/profile"
+                  href=""
                   className="hidden text-black hover:text-blue-primary lg:flex"
+                  onClick={() => router.push('/profile')}
                 >
                   마이페이지
                 </Link>
@@ -191,18 +217,24 @@ export const ClientHeader = () => {
                 {!isLogin ? (
                   <div className="flex w-full flex-col items-center justify-center gap-6 text-black">
                     <Link
-                      href="/auth/login"
+                      href=""
                       className="w-full py-4 text-center hover:text-blue-primary"
-                      onClick={() => setMenuOpen(false)}
+                      onClick={() => {
+                        router.push('/auth/login')
+                        setMenuOpen(false)
+                      }}
                     >
                       로그인
                     </Link>
                     <div className="w-4/5 border-t border-gray-400"></div>
 
                     <Link
-                      href="/apply"
+                      href=""
                       className="w-full py-4 text-center hover:text-blue-primary"
-                      onClick={() => setMenuOpen(false)}
+                      onClick={() => {
+                        router.push('/apply')
+                        setMenuOpen(false)
+                      }}
                     >
                       스캔하기
                     </Link>
@@ -210,9 +242,12 @@ export const ClientHeader = () => {
                     <div className="w-4/5 border-t border-gray-400"></div>
 
                     <Link
-                      href="/price"
+                      href=""
                       className="w-full py-4 text-center hover:text-blue-primary"
-                      onClick={() => setMenuOpen(false)}
+                      onClick={() => {
+                        router.push('/price')
+                        setMenuOpen(false)
+                      }}
                     >
                       가격안내
                     </Link>
@@ -220,17 +255,21 @@ export const ClientHeader = () => {
                 ) : (
                   <div className="flex w-full flex-col items-center justify-center gap-6 text-black">
                     <Link
-                      href="/profile"
+                      href=""
                       className="w-full py-4 text-center hover:text-blue-primary"
+                      onClick={() => router.push('/profile')}
                     >
                       마이페이지
                     </Link>
                     <div className="w-4/5 border-t border-gray-400"></div>
 
                     <Link
-                      href="/apply"
+                      href=""
                       className="w-full py-4 text-center hover:text-blue-primary"
-                      onClick={() => setMenuOpen(false)}
+                      onClick={() => {
+                        router.push('/apply')
+                        setMenuOpen(false)
+                      }}
                     >
                       스캔하기
                     </Link>
@@ -238,9 +277,12 @@ export const ClientHeader = () => {
                     <div className="w-4/5 border-t border-gray-400"></div>
 
                     <Link
-                      href="/price"
+                      href=""
                       className="w-full py-4 text-center hover:text-blue-primary"
-                      onClick={() => setMenuOpen(false)}
+                      onClick={() => {
+                        router.push('/price')
+                        setMenuOpen(false)
+                      }}
                     >
                       가격안내
                     </Link>
