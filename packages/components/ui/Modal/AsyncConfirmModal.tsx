@@ -1,0 +1,51 @@
+'ues client'
+
+import { useCallback } from 'react'
+import { Button, Confirm } from '..'
+import { useModal } from '../../../hooks'
+
+let dialogResolve: ((value: boolean) => void) | null = null
+
+export const useAsyncConfirmDialog = () => {
+  const { openModal, closeModal } = useModal()
+
+  const openAyncDialog = useCallback((title: string, description: string) => {
+    // bottom 모달로 모달 변경
+    openModal(
+      <div>
+        <Confirm title={title}>
+          <div className='flex gap-2 w-full'>
+            <p>{description}</p>
+            <Button className='w-full' onClick={handleConfirm}>
+              확인
+            </Button>
+            <Button className='w-full' onClick={handleCancel}>
+              취소
+            </Button>
+          </div>
+        </Confirm>
+      </div>
+    )
+    return new Promise<boolean>(resolve => {
+      dialogResolve = resolve
+    })
+  }, [])
+
+  const handleConfirm = useCallback(() => {
+    closeModal()
+    if (dialogResolve) {
+      dialogResolve(true)
+      dialogResolve = null
+    }
+  }, [])
+
+  const handleCancel = useCallback(() => {
+    closeModal()
+    if (dialogResolve) {
+      dialogResolve(false)
+      dialogResolve = null
+    }
+  }, [])
+
+  return { openAyncDialog }
+}
