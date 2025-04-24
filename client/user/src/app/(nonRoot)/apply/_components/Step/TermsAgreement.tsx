@@ -1,31 +1,33 @@
 'use client'
-import { additionalTerm } from '@/components/Terms'
-import { Accordion, TitleLabel } from '@tookscan/components'
-import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
+// import { additionalTerm } from '@/components/Terms'
+// Accordion,
+import { TitleLabel } from '@tookscan/components'
+// import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 
+// 잠시 에러가 발생해 주석처리
 const TermsAgreement = () => {
-  const { context, setStep } = useApplyFunnelStore()
+  // const { context, setStep } = useApplyFunnelStore()
   // 'terms'는 항상 존재한다고 가정하므로, non-null assertion을 사용
-  const terms = context.terms!
+  // const terms = context.terms!
 
-  const isAllChecked =
-    terms.applyTerms1 &&
-    terms.applyTerms2 &&
-    terms.applyTerms3 &&
-    terms.applyTerms4
+  // const isAllChecked =
+  //   terms.applyTerms1 &&
+  //   terms.applyTerms2 &&
+  //   terms.applyTerms3 &&
+  //   terms.applyTerms4
 
-  const handleAllAgreementChange = () => {
-    const newVal = !isAllChecked
-    setStep('Step3', {
-      ...context,
-      terms: {
-        applyTerms1: newVal,
-        applyTerms2: newVal,
-        applyTerms3: newVal,
-        applyTerms4: newVal,
-      },
-    })
-  }
+  // const handleAllAgreementChange = () => {
+  //   const newVal = !isAllChecked
+  //   setStep('Step2_1', {
+  //     ...context,
+  //     terms: {
+  //       applyTerms1: newVal,
+  //       applyTerms2: newVal,
+  //       applyTerms3: newVal,
+  //       applyTerms4: newVal,
+  //     },
+  //   })
+  // }
 
   return (
     <div className="flex flex-col justify-start gap-6">
@@ -36,7 +38,7 @@ const TermsAgreement = () => {
         type="default"
       />
 
-      <Accordion
+      {/* <Accordion
         title="전체 동의"
         isCheck={isAllChecked}
         onClick={handleAllAgreementChange}
@@ -48,7 +50,7 @@ const TermsAgreement = () => {
           contents="서비스 이용약관 내용"
           isCheck={terms.applyTerms1}
           onClick={() =>
-            setStep('Step3', {
+            setStep('Step2_1', {
               ...context,
               terms: {
                 ...terms,
@@ -63,7 +65,7 @@ const TermsAgreement = () => {
           contents="개인정보 처리방침 내용"
           isCheck={terms.applyTerms2}
           onClick={() =>
-            setStep('Step3', {
+            setStep('Step2_1', {
               ...context,
               terms: {
                 ...terms,
@@ -78,7 +80,7 @@ const TermsAgreement = () => {
           contents="배송 약관 내용"
           isCheck={terms.applyTerms3}
           onClick={() =>
-            setStep('Step3', {
+            setStep('Step2_1', {
               ...context,
               terms: {
                 ...terms,
@@ -93,7 +95,7 @@ const TermsAgreement = () => {
           contents={additionalTerm.content}
           isCheck={terms.applyTerms4}
           onClick={() =>
-            setStep('Step3', {
+            setStep('Step2_1', {
               ...context,
               terms: {
                 ...terms,
@@ -102,7 +104,7 @@ const TermsAgreement = () => {
             })
           }
         />
-      </div>
+      </div> */}
     </div>
   )
 }

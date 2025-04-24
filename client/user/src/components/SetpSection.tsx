@@ -7,6 +7,7 @@ interface Props {
   stepData: Record<string, { title?: string; description?: string }>
   title?: string
   currentStep: string
+  totalStep?: number
 }
 
 const SetpSection = ({
@@ -14,6 +15,7 @@ const SetpSection = ({
   title,
   stepData,
   currentStep,
+  totalStep,
 }: Props) => {
   const { isLargeScreen } = useIsMobile()
   const stepLength = Object.keys(stepData).length
@@ -27,7 +29,10 @@ const SetpSection = ({
       )}
     >
       <div className="flex items-center justify-between text-blue-primary btn2">
-        <button className={clsx('flex py-2.5')} onClick={handlePrevPage}>
+        <button
+          className={clsx('flex items-center py-2.5')}
+          onClick={handlePrevPage}
+        >
           <Icon
             id="arrow"
             className={clsx(
@@ -35,10 +40,10 @@ const SetpSection = ({
               isLargeScreen ? 'h-6 w-6' : 'h-4 w-4'
             )}
           />{' '}
-          이전
+          <span className="relative top-0.5">이전</span>
         </button>
         <span>
-          {currentStepIndex}/{stepLength}
+          {currentStepIndex}/{totalStep ?? stepLength}
         </span>
       </div>
       <div className="space-y-2 pb-4">

@@ -18,7 +18,7 @@ import { RecipientSection } from './sections/RecipientSection'
 
 function ShippingInfo() {
   // Zustand 스토어에서 shippingInfo와 업데이트 함수 가져오기
-  const { context, setStep, changeStep } = useApplyFunnelStore()
+  const { context, setStep, shallowChangeStep } = useApplyFunnelStore()
 
   // store에 shippingInfo가 없는 경우 INITIAL_SHIPPING_INFO로 local state 초기화
   const [shippingInfo, setShippingInfo] = useState<ShippingInfoType>(
@@ -34,7 +34,7 @@ function ShippingInfo() {
   // 쿠폰 훅: 쿠폰 적용 성공 시 store의 couponInfo를 업데이트
   const { applyCouponMutation } = useCoupon({
     onSuccess: (couponData) => {
-      setStep('Step2', {
+      setStep('Step2_1', {
         ...context,
         couponInfo: couponData,
       })
@@ -45,7 +45,7 @@ function ShippingInfo() {
   const updateContext = useMemo(
     () =>
       debounce((newInfo: ShippingInfoType) => {
-        setStep('Step2', {
+        setStep('Step2_1', {
           ...context,
           shippingInfo: newInfo,
         })
@@ -100,7 +100,7 @@ function ShippingInfo() {
         <Button
           size="md"
           className="w-full font-semibold"
-          onClick={() => changeStep('Step3')}
+          onClick={() => shallowChangeStep('Step2_1')}
         >
           주문하기
         </Button>

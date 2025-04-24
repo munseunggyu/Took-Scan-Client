@@ -2,32 +2,34 @@
 
 import { StepSheet } from '@/app/(nonRoot)/apply/_components'
 import Onboarding from '@/app/(nonRoot)/apply/_components/Onboarding/OnboardingContent'
+import { ConfirmLeaveSheet } from '@tookscan/components/ui/Modal'
 import { useAuth } from '@tookscan/hooks'
 import clsx from 'clsx'
 import { useApplyFunnelStore } from './_stores/useApplyFunnelStore'
 
 import SetpSection from '@/components/SetpSection'
+import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
-
-const ApplyContent = () => {
+const Apply = () => {
   // Zustand 스토어로부터 상태와 업데이트 함수 사용
-  const { step, context, setStep } = useApplyFunnelStore()
+  const { step } = useApplyFunnelStore()
   const [transitionState, setTransitionState] = useState<
     'entering' | 'entered' | 'exiting'
   >('entered')
   const { isLogin, isLoading: authIsLoading } = useAuth()
   const [isOnboarding, setIsOnboarding] = useState(false)
+  const router = useRouter()
 
   const stepDetails = {
-    Step1: {
+    Step1_1: {
       title: '주문 내역과\n예상 금액을 확인해 주세요',
       description: 'PDF로 변환할 책 정보를 입력해주세요.',
     },
-    Step2: {
+    Step1_2: {
       title: '주문하신 상품을\n어디로 보내드릴까요?',
       description: '정확한 금액은 책 받은 후 견적으로 받을 수 있어요.',
     },
-    Step3: {
+    Step2_1: {
       title: '주문하신 상품을\n어디로 보내드릴까요?',
       description: '정확한 금액은 책 받은 후 견적으로 받을 수 있어요.',
     },
@@ -42,19 +44,15 @@ const ApplyContent = () => {
   // 이전 페이지 이동 로직
   const handlePrevPage = () => {
     if (transitionState !== 'entered') return
+    if (step === 'Step1_1') {
+      router.back()
+      return
+    }
 
-    // if (isDropdownOpen) {
-    //   setIsDropdownOpen(false)
-    // }
     setTransitionState('exiting')
 
     setTimeout(() => {
-      // 단계에 따라 이전 단계로 이동 (Step2 → Step1, Step3 → Step2)
-      if (step === 'Step2') {
-        setStep('Step1', { books: context.books })
-      } else if (step === 'Step3') {
-        setStep('Step2', { ...context })
-      }
+      router.back()
       setTransitionState('entering')
     }, 400)
   }
@@ -66,20 +64,6 @@ const ApplyContent = () => {
       setTimeout(() => setTransitionState('entered'), 100)
     }
   }, [step, transitionState])
-
-  // 페이지 떠날 때 경고: 작성 중인 내용이 있으면 알림
-  useEffect(() => {
-    const handleBeforeUnload = (event: BeforeUnloadEvent) => {
-      if (context.books.length > 0) {
-        event.preventDefault()
-        event.returnValue = '페이지를 나가시면 작성 중인 내용이 사라집니다! '
-      }
-    }
-    window.addEventListener('beforeunload', handleBeforeUnload)
-    return () => {
-      window.removeEventListener('beforeunload', handleBeforeUnload)
-    }
-  }, [context.books])
 
   return (
     <div className="flex w-full flex-col items-center">
@@ -96,10 +80,11 @@ const ApplyContent = () => {
       >
         <SetpSection
           stepData={stepDetails}
-          currentStep={step.toString()}
+          currentStep={step === 'Step2_1' ? 'Step1_2' : 'Step1_1'}
           handlePrevPage={() => {
             handlePrevPage()
           }}
+          totalStep={2}
         />
 
         {/* 데스크톱(LG 이상)에서 row 레이아웃 */}
@@ -124,11 +109,9 @@ const ApplyContent = () => {
           </div> */}
         </div>
       </div>
+      <ConfirmLeaveSheet isConfirm={step !== 'Step1_1'} />
     </div>
   )
 }
-
-// Zustand 스토어를 사용하는 경우 Provider가 필요없으므로, 바로 ApplyContent를 노출
-const Apply = () => <ApplyContent />
 
 export default Apply
