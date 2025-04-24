@@ -8,28 +8,29 @@ import clsx from 'clsx'
 import { useApplyFunnelStore } from './_stores/useApplyFunnelStore'
 
 import SetpSection from '@/components/SetpSection'
-import { useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { useEffect, useRef, useState } from 'react'
 const Apply = () => {
   // Zustand 스토어로부터 상태와 업데이트 함수 사용
-  const { step } = useApplyFunnelStore()
+  const { step, changeStep } = useApplyFunnelStore()
   const [transitionState, setTransitionState] = useState<
     'entering' | 'entered' | 'exiting'
   >('entered')
   const { isLogin, isLoading: authIsLoading } = useAuth()
   const [isOnboarding, setIsOnboarding] = useState(false)
   const router = useRouter()
+  const lastExecutionRef = useRef<number>(0)
 
   const stepDetails = {
-    Step1_1: {
+    Step1: {
       title: '주문 내역과\n예상 금액을 확인해 주세요',
       description: 'PDF로 변환할 책 정보를 입력해주세요.',
     },
-    Step1_2: {
+    Step2: {
       title: '주문하신 상품을\n어디로 보내드릴까요?',
       description: '정확한 금액은 책 받은 후 견적으로 받을 수 있어요.',
     },
-    Step2_1: {
+    Step3: {
       title: '주문하신 상품을\n어디로 보내드릴까요?',
       description: '정확한 금액은 책 받은 후 견적으로 받을 수 있어요.',
     },
@@ -44,7 +45,7 @@ const Apply = () => {
   // 이전 페이지 이동 로직
   const handlePrevPage = () => {
     if (transitionState !== 'entered') return
-    if (step === 'Step1_1') {
+    if (step === 'Step1') {
       router.back()
       return
     }
@@ -65,6 +66,23 @@ const Apply = () => {
     }
   }, [step, transitionState])
 
+  // shallow routing으로 stpe 처리
+  const query = useSearchParams()
+  const stepQuery = query.get('step') || 'Step1'
+
+  useEffect(() => {
+    const now = Date.now()
+    // 100ms 이내에 다시 실행되는 것을 방지
+    if (now - lastExecutionRef.current < 100) {
+      return
+    }
+    lastExecutionRef.current = now
+
+    if (stepQuery) {
+      changeStep(stepQuery as 'Step1' | 'Step2' | 'Step3')
+    }
+  }, [changeStep, stepQuery])
+
   return (
     <div className="flex w-full flex-col items-center">
       {/* 상단 배너 */}
@@ -80,10 +98,8 @@ const Apply = () => {
       >
         <SetpSection
           stepData={stepDetails}
-          currentStep={step === 'Step2_1' ? 'Step1_2' : 'Step1_1'}
-          handlePrevPage={() => {
-            handlePrevPage()
-          }}
+          currentStep={step === 'Step3' ? 'Step2' : 'Step1'}
+          handlePrevPage={handlePrevPage}
           totalStep={2}
         />
 
@@ -109,7 +125,7 @@ const Apply = () => {
           </div> */}
         </div>
       </div>
-      <ConfirmLeaveSheet isConfirm={step !== 'Step1_1'} />
+      <ConfirmLeaveSheet isConfirm={step !== 'Step1'} />
     </div>
   )
 }

@@ -18,7 +18,7 @@ const TermsAgreement = () => {
 
   // const handleAllAgreementChange = () => {
   //   const newVal = !isAllChecked
-  //   setStep('Step2_1', {
+  //   setStep('Step3', {
   //     ...context,
   //     terms: {
   //       applyTerms1: newVal,
@@ -50,7 +50,7 @@ const TermsAgreement = () => {
           contents="서비스 이용약관 내용"
           isCheck={terms.applyTerms1}
           onClick={() =>
-            setStep('Step2_1', {
+            setStep('Step3', {
               ...context,
               terms: {
                 ...terms,
@@ -65,7 +65,7 @@ const TermsAgreement = () => {
           contents="개인정보 처리방침 내용"
           isCheck={terms.applyTerms2}
           onClick={() =>
-            setStep('Step2_1', {
+            setStep('Step3', {
               ...context,
               terms: {
                 ...terms,
@@ -80,7 +80,7 @@ const TermsAgreement = () => {
           contents="배송 약관 내용"
           isCheck={terms.applyTerms3}
           onClick={() =>
-            setStep('Step2_1', {
+            setStep('Step3', {
               ...context,
               terms: {
                 ...terms,
@@ -95,7 +95,7 @@ const TermsAgreement = () => {
           contents={additionalTerm.content}
           isCheck={terms.applyTerms4}
           onClick={() =>
-            setStep('Step2_1', {
+            setStep('Step3', {
               ...context,
               terms: {
                 ...terms,

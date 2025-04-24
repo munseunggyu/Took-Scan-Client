@@ -34,7 +34,7 @@ function ShippingInfo() {
   // 쿠폰 훅: 쿠폰 적용 성공 시 store의 couponInfo를 업데이트
   const { applyCouponMutation } = useCoupon({
     onSuccess: (couponData) => {
-      setStep('Step2_1', {
+      setStep('Step3', {
         ...context,
         couponInfo: couponData,
       })
@@ -45,7 +45,7 @@ function ShippingInfo() {
   const updateContext = useMemo(
     () =>
       debounce((newInfo: ShippingInfoType) => {
-        setStep('Step2_1', {
+        setStep('Step3', {
           ...context,
           shippingInfo: newInfo,
         })
@@ -100,7 +100,7 @@ function ShippingInfo() {
         <Button
           size="md"
           className="w-full font-semibold"
-          onClick={() => shallowChangeStep('Step2_1')}
+          onClick={() => shallowChangeStep('Step3')}
         >
           주문하기
         </Button>

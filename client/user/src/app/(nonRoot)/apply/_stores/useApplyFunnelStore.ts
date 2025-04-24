@@ -3,23 +3,23 @@ import type { FunnelContext } from '@/app/(nonRoot)/apply/_types/funnel'
 import { create } from 'zustand'
 
 export interface ApplyFunnelState {
-  step: 'Step1_1' | 'Step1_2' | 'Step2_1'
+  step: 'Step1' | 'Step2' | 'Step3'
   context: FunnelContext
   /**
    * setStep: step을 변경하고, 기존 context와 병합하여 업데이트함.
    * newContext를 업데이트할 때 ShippingInfo가 포함되어 있다면 coupon 값이 반드시 string이 되도록 처리
    */
   setStep: (
-    step: 'Step1_1' | 'Step1_2' | 'Step2_1',
+    step: 'Step1' | 'Step2' | 'Step3',
     newContext?: Partial<FunnelContext>
   ) => void
   reset: () => void
-  changeStep: (step: 'Step1_1' | 'Step1_2' | 'Step2_1') => void
-  shallowChangeStep: (step: 'Step1_1' | 'Step1_2' | 'Step2_1') => void
+  changeStep: (step: 'Step1' | 'Step2' | 'Step3') => void
+  shallowChangeStep: (step: 'Step1' | 'Step2' | 'Step3') => void
 }
 
 export const useApplyFunnelStore = create<ApplyFunnelState>((set) => ({
-  step: 'Step1_1',
+  step: 'Step1',
   context: { books: [] },
   setStep: (step, newContext) =>
     set((state) => {
@@ -57,5 +57,5 @@ export const useApplyFunnelStore = create<ApplyFunnelState>((set) => ({
       )
       return {}
     }),
-  reset: () => set(() => ({ step: 'Step1_1', context: { books: [] } })),
+  reset: () => set(() => ({ step: 'Step1', context: { books: [] } })),
 }))

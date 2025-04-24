@@ -138,7 +138,7 @@ const ScanInfo = () => {
             <Button
               size="md"
               className="w-full font-semibold"
-              onClick={() => shallowChangeStep('Step1_2')}
+              onClick={() => shallowChangeStep('Step2')}
             >
               주문 확인하기
             </Button>
