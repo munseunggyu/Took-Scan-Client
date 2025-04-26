@@ -13,7 +13,7 @@ const ShoppingCard = () => {
 
   const buttonSize = isLargeScreen ? 'lg' : 'sm'
   return (
-    <div>
+    <div className="rounded-xl bg-white p-4">
       <p className="mb-4 btn1">주문 내역</p>
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-2 btn1">

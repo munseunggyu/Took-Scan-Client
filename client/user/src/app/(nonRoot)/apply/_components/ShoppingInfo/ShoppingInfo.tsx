@@ -1,11 +1,18 @@
 'use client'
 
+import { CouponSection } from './sections/CouponSection'
+import OnedayCard from './sections/OnedayCard'
+import PricingSection from './sections/PricingSection'
 import ShoppingCard from './sections/ShoppingCard'
-
 const ShoppingInfo = () => {
   return (
     <div>
-      <ShoppingCard />
+      <div className="flex flex-col gap-2">
+        <ShoppingCard />
+        <OnedayCard />
+        <CouponSection />
+      </div>
+      <PricingSection />
     </div>
   )
 }
