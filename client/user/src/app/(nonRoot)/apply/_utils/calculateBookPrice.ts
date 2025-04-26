@@ -1,4 +1,4 @@
-import type { Books } from '@/types/book'
+import type { Books, RestoreOption } from '@/types/book'
 const PRICE_PER_PAGE = 10
 const BASE_PRICE = 1000
 
@@ -10,22 +10,27 @@ export const hasNonDropBooks = (books: Books[]) => {
   return !books.every((book) => book.restoreOption === 'DISCARD')
 }
 
-export const calculateTotalPrice = ({ books }: CalculateTotalPriceProps) => {
-  const shippingCost = hasNonDropBooks(books) ? 3000 : 0
+export const oneBookPrice = (book: Books) => {
+  const pageCost = (book.pages || 0) * PRICE_PER_PAGE
 
-  const totalBookCost = books.reduce((total, book) => {
-    const pageCost = (book.pages || 0) * PRICE_PER_PAGE
-    const restoreCost = book.restoreOption === 'SPRING' ? 4000 : 0
+  return pageCost + BASE_PRICE
+}
 
-    return total + pageCost + restoreCost + BASE_PRICE
-  }, 0)
-
-  return totalBookCost + shippingCost
+export const RestoreOptionPrice = (restoreOption: RestoreOption) => {
+  return restoreOption === 'SPRING' ? 4000 : 0
 }
 
 export const calculatePrice = (book: Books) => {
-  const pageCost = (book.pages || 0) * PRICE_PER_PAGE
-  const restoreCost = book.restoreOption === 'SPRING' ? 4000 : 0
+  const pageCost = oneBookPrice(book)
+  const restoreCost = RestoreOptionPrice(book.restoreOption!)
 
-  return pageCost + restoreCost + BASE_PRICE
+  return pageCost + restoreCost
+}
+
+export const calculateTotalPrice = ({ books }: CalculateTotalPriceProps) => {
+  const totalBookCost = books.reduce((total, book) => {
+    return total + (book.isChecked ? calculatePrice(book) : 0)
+  }, 0)
+
+  return totalBookCost
 }

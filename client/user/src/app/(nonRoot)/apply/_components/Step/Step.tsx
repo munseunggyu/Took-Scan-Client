@@ -1,11 +1,10 @@
 'use client'
 
 import clsx from 'clsx'
+import { ShoppingInfo } from '..'
 import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
-import ShippingInfo from '../ShippingInfo/ShippingInfo'
 import ScanInfo from './ScanInfo'
 import TermsAgreement from './TermsAgreement'
-
 const StepSheet = () => {
   const { step } = useApplyFunnelStore()
 
@@ -16,7 +15,8 @@ const StepSheet = () => {
       )}
     >
       {step === 'Step1' && <ScanInfo />}
-      {step === 'Step2' && <ShippingInfo />}
+      {step === 'Step2' && <ShoppingInfo />}
+      {/* {step === 'Step2' && <ShippingInfo />} */}
       {step === 'Step3' && <TermsAgreement />}
     </div>
   )

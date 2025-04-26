@@ -15,7 +15,8 @@ export interface ApplyFunnelState {
   ) => void
   reset: () => void
   changeStep: (step: 'Step1' | 'Step2' | 'Step3') => void
-  shallowChangeStep: (step: 'Step1' | 'Step2' | 'Step3') => void
+  toggleBookChecked: (id: string) => void
+  toggleAllBookChecked: () => void
 }
 
 export const useApplyFunnelStore = create<ApplyFunnelState>((set) => ({
@@ -43,19 +44,26 @@ export const useApplyFunnelStore = create<ApplyFunnelState>((set) => ({
     set(() => {
       return { step: step }
     }),
-  // Shallow Routing으로 리렌더링 없이 페이지 이동
-  shallowChangeStep: (step) =>
-    set(() => {
-      const url = new URL(window.location.href)
-      const searchParams = new URLSearchParams(url.search)
-      searchParams.set('step', step)
-
-      window.history.pushState(
-        null,
-        '',
-        `${url.pathname}?${searchParams.toString()}`
-      )
-      return {}
+  toggleBookChecked: (id: string) =>
+    set((state) => {
+      const book = state.context.books.find((book) => book.id === id)
+      if (book) {
+        book.isChecked = !book.isChecked
+      }
+      return { context: { ...state.context, books: state.context.books } }
+    }),
+  toggleAllBookChecked: () =>
+    set((state) => {
+      const allChecked = state.context.books.every((book) => book.isChecked)
+      return {
+        context: {
+          ...state.context,
+          books: state.context.books.map((book) => ({
+            ...book,
+            isChecked: !allChecked,
+          })),
+        },
+      }
     }),
   reset: () => set(() => ({ step: 'Step1', context: { books: [] } })),
 }))

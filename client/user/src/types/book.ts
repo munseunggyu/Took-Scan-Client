@@ -1,9 +1,12 @@
+export type RestoreOption = 'RAW' | 'SPRING' | 'DISCARD'
+
 export type Books = {
   id?: string
   name: string
   pages?: number
-  restoreOption?: 'RAW' | 'SPRING' | 'DISCARD'
+  restoreOption?: RestoreOption
   request?: string
+  isChecked: boolean
 }
 
 export interface ShippingInfo {

@@ -25,6 +25,7 @@ const ScanInfo = () => {
     name: '',
     pages: undefined,
     restoreOption: undefined,
+    isChecked: true,
   })
 
   const hasBooks = context.books?.length > 0
@@ -37,7 +38,12 @@ const ScanInfo = () => {
   }
 
   const handleReset = () => {
-    setCurrentBook({ name: '', pages: undefined, restoreOption: undefined })
+    setCurrentBook({
+      name: '',
+      pages: undefined,
+      restoreOption: undefined,
+      isChecked: true,
+    })
   }
 
   const handleCart = () => {
