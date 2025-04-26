@@ -138,7 +138,7 @@ const Apply = () => {
       <div
         className={clsx(
           'flex w-full max-w-[72rem] flex-col items-center',
-          'px-4',
+          step === 'Step2' ? '' : 'px-4',
           'py-10 sm:py-16 md:py-20'
         )}
       >
