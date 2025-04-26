@@ -37,6 +37,7 @@ export const calculateTotalPrice = ({ books }: CalculateTotalPriceProps) => {
   return totalBookCost + shippingCost
 }
 
+// 추후 해당 훅 삭제예정
 export const useBookCost = ({ books, couponInfo }: UseBookCostParams) => {
   const totalCost = useMemo(() => {
     // 현재 couponInfo 로직은 미적용, 추후 확장 예정
