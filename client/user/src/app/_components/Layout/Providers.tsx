@@ -4,6 +4,7 @@ import {
   PathSheet,
   QueryProvider,
   SpriteSheet,
+  TabSheet,
   ToastSheet,
 } from '@tookscan/components'
 
@@ -13,6 +14,7 @@ export const Providers = ({ children }: { children: React.ReactNode }) => {
       {SpriteSheet}
       {CommonSpriteSheet}
       <ModalSheet />
+      <TabSheet />
       <ToastSheet />
       <PathSheet />
       {children}
