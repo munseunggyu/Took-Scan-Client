@@ -1,5 +1,6 @@
 // src/stores/useApplyFunnelStore.ts
 import type { FunnelContext } from '@/app/(nonRoot)/apply/_types/funnel'
+import type { Coupon } from '@/types/order'
 import { create } from 'zustand'
 
 export interface ApplyFunnelState {
@@ -17,11 +18,16 @@ export interface ApplyFunnelState {
   changeStep: (step: 'Step1' | 'Step2' | 'Step3') => void
   toggleBookChecked: (id: string) => void
   toggleAllBookChecked: () => void
+  onedayScan: boolean
+  setOnedayScan: (onedayScan: boolean) => void
+  updateCoupon: (coupon: Coupon) => void
 }
 
 export const useApplyFunnelStore = create<ApplyFunnelState>((set) => ({
   step: 'Step1',
   context: { books: [] },
+  onedayScan: false,
+  setOnedayScan: (onedayScan) => set({ onedayScan }),
   setStep: (step, newContext) =>
     set((state) => {
       let merged = newContext
@@ -65,5 +71,10 @@ export const useApplyFunnelStore = create<ApplyFunnelState>((set) => ({
         },
       }
     }),
-  reset: () => set(() => ({ step: 'Step1', context: { books: [] } })),
+  updateCoupon: (coupon) =>
+    set((state) => ({
+      context: { ...state.context, couponInfo: coupon },
+    })),
+  reset: () =>
+    set(() => ({ step: 'Step1', context: { books: [] }, onedayScan: false })),
 }))
