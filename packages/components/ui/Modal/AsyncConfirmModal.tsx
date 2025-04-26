@@ -9,7 +9,7 @@ let dialogResolve: ((value: boolean) => void) | null = null
 export const useAsyncConfirmDialog = () => {
   const { openModal, closeModal } = useModal()
 
-  const openAyncDialog = useCallback((title: string, description: string) => {
+  const openAsyncDialog = useCallback((title: string, description: string) => {
     // bottom 모달로 모달 변경
     openModal(
       <div>
@@ -24,7 +24,7 @@ export const useAsyncConfirmDialog = () => {
             </Button>
           </div>
         </Confirm>
-      </div>
+      </div>,
     )
     return new Promise<boolean>(resolve => {
       dialogResolve = resolve
@@ -47,5 +47,5 @@ export const useAsyncConfirmDialog = () => {
     }
   }, [])
 
-  return { openAyncDialog }
+  return { openAsyncDialog }
 }

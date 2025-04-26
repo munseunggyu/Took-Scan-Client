@@ -2,24 +2,24 @@
 
 import { StepSheet } from '@/app/(nonRoot)/apply/_components'
 import Onboarding from '@/app/(nonRoot)/apply/_components/Onboarding/OnboardingContent'
-import { ConfirmLeaveSheet } from '@tookscan/components/ui/Modal'
 import { useAuth } from '@tookscan/hooks'
 import clsx from 'clsx'
 import { useApplyFunnelStore } from './_stores/useApplyFunnelStore'
 
 import SetpSection from '@/components/SetpSection'
-import { useRouter, useSearchParams } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { useAsyncConfirmDialog } from '@tookscan/components'
+import type { NavigateOptions } from 'next/dist/shared/lib/app-router-context.shared-runtime'
+import { useRouter } from 'next/navigation'
+import { useCallback, useEffect, useRef, useState } from 'react'
 const Apply = () => {
   // Zustand 스토어로부터 상태와 업데이트 함수 사용
-  const { step, changeStep } = useApplyFunnelStore()
+  const { step, changeStep, reset } = useApplyFunnelStore()
   const [transitionState, setTransitionState] = useState<
     'entering' | 'entered' | 'exiting'
   >('entered')
   const { isLogin, isLoading: authIsLoading } = useAuth()
   const [isOnboarding, setIsOnboarding] = useState(false)
   const router = useRouter()
-  const lastExecutionRef = useRef<number>(0)
 
   const stepDetails = {
     Step1: {
@@ -66,22 +66,68 @@ const Apply = () => {
     }
   }, [step, transitionState])
 
-  // shallow routing으로 stpe 처리
-  const query = useSearchParams()
-  const stepQuery = query.get('step') || 'Step1'
-
+  const isConfirm = step !== 'Step1' // 작성완료가 아니면 다 false
+  const { openAsyncDialog } = useAsyncConfirmDialog()
   useEffect(() => {
-    const now = Date.now()
-    // 100ms 이내에 다시 실행되는 것을 방지
-    if (now - lastExecutionRef.current < 100) {
+    const originPush = router.push
+    const newPush = async (
+      href: string,
+      options?: NavigateOptions | undefined
+    ): Promise<void> => {
+      if (isConfirm) {
+        reset()
+        originPush(href, options)
+        return
+      }
+      const good = await openAsyncDialog('나가기', '나가시겠습니까?')
+      if (good) {
+        originPush(href, options)
+        reset()
+        return
+      }
+    }
+    router.push = newPush
+    return () => {
+      router.push = originPush
+    }
+  }, [isConfirm, openAsyncDialog, router])
+
+  // 뒤로가기 이벤트 막기
+  const isClickedFirst = useRef(false)
+
+  const handlePopState = useCallback(async () => {
+    if (step === 'Step2' || step === 'Step3') {
+      history.pushState(null, '', '')
+      if (step === 'Step3') {
+        changeStep('Step2')
+      } else {
+        changeStep('Step1')
+      }
       return
     }
-    lastExecutionRef.current = now
 
-    if (stepQuery) {
-      changeStep(stepQuery as 'Step1' | 'Step2' | 'Step3')
+    const good = await openAsyncDialog('나가기', '나가시겠습니까?')
+    if (!good) {
+      history.pushState(null, '', '')
+      return
     }
-  }, [changeStep, stepQuery])
+    history.back()
+    reset()
+  }, [isConfirm, openAsyncDialog, step])
+
+  useEffect(() => {
+    if (!isClickedFirst.current) {
+      history.pushState(null, '', '')
+      isClickedFirst.current = true
+    }
+  }, [])
+
+  useEffect(() => {
+    window.addEventListener('popstate', handlePopState)
+    return () => {
+      window.removeEventListener('popstate', handlePopState)
+    }
+  }, [handlePopState])
 
   return (
     <div className="flex w-full flex-col items-center">
@@ -125,7 +171,6 @@ const Apply = () => {
           </div> */}
         </div>
       </div>
-      <ConfirmLeaveSheet isConfirm={step !== 'Step1'} />
     </div>
   )
 }

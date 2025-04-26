@@ -5,8 +5,14 @@ import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef } from 'react'
 import { useAsyncConfirmDialog } from '.'
 
-export const ConfirmLeaveSheet = ({ isConfirm }: { isConfirm: boolean }) => {
-  const { openAyncDialog } = useAsyncConfirmDialog()
+export const ConfirmLeaveSheet = ({
+  isConfirm,
+  validationFn,
+}: {
+  isConfirm: boolean
+  validationFn?: () => boolean
+}) => {
+  const { openAsyncDialog } = useAsyncConfirmDialog()
 
   const router = useRouter()
 
@@ -15,13 +21,13 @@ export const ConfirmLeaveSheet = ({ isConfirm }: { isConfirm: boolean }) => {
     const originPush = router.push
     const newPush = async (
       href: string,
-      options?: NavigateOptions | undefined
+      options?: NavigateOptions | undefined,
     ): Promise<void> => {
       if (isConfirm) {
         originPush(href, options)
         return
       }
-      const good = await openAyncDialog('나가기', '나가시겠습니까?')
+      const good = await openAsyncDialog('나가기', '나가시겠습니까?')
       if (good) {
         originPush(href, options)
         return
@@ -31,21 +37,26 @@ export const ConfirmLeaveSheet = ({ isConfirm }: { isConfirm: boolean }) => {
     return () => {
       router.push = originPush
     }
-  }, [isConfirm, openAyncDialog, router])
+  }, [isConfirm, openAsyncDialog, router])
 
   // 뒤로가기 이벤트 막기
   const isClickedFirst = useRef(false)
 
   const handlePopState = useCallback(async () => {
+    const isNotValid = validationFn?.()
+    if (isNotValid) {
+      history.pushState(null, '', '')
+      return
+    }
     if (!isConfirm) {
-      const good = await openAyncDialog('나가기', '나가시겠습니까?')
+      const good = await openAsyncDialog('나가기', '나가시겠습니까?')
       if (!good) {
         history.pushState(null, '', '')
         return
       }
     }
     history.back()
-  }, [isConfirm, openAyncDialog])
+  }, [isConfirm, openAsyncDialog])
 
   useEffect(() => {
     if (!isClickedFirst.current) {
@@ -55,6 +66,7 @@ export const ConfirmLeaveSheet = ({ isConfirm }: { isConfirm: boolean }) => {
   }, [])
 
   useEffect(() => {
+    console.log('handlePopState')
     window.addEventListener('popstate', handlePopState)
     return () => {
       window.removeEventListener('popstate', handlePopState)

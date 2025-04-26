@@ -20,7 +20,7 @@ const restoreOptions = [
 ]
 
 const ScanInfo = () => {
-  const { step, context, setStep, shallowChangeStep } = useApplyFunnelStore()
+  const { step, context, setStep, changeStep } = useApplyFunnelStore()
   const [currentBook, setCurrentBook] = useState<Books>({
     name: '',
     pages: undefined,
@@ -138,7 +138,7 @@ const ScanInfo = () => {
             <Button
               size="md"
               className="w-full font-semibold"
-              onClick={() => shallowChangeStep('Step2')}
+              onClick={() => changeStep('Step2')}
             >
               주문 확인하기
             </Button>

@@ -18,7 +18,7 @@ import { RecipientSection } from './sections/RecipientSection'
 
 function ShippingInfo() {
   // Zustand 스토어에서 shippingInfo와 업데이트 함수 가져오기
-  const { context, setStep, shallowChangeStep } = useApplyFunnelStore()
+  const { context, setStep, changeStep } = useApplyFunnelStore()
 
   // store에 shippingInfo가 없는 경우 INITIAL_SHIPPING_INFO로 local state 초기화
   const [shippingInfo, setShippingInfo] = useState<ShippingInfoType>(
@@ -100,7 +100,7 @@ function ShippingInfo() {
         <Button
           size="md"
           className="w-full font-semibold"
-          onClick={() => shallowChangeStep('Step3')}
+          onClick={() => changeStep('Step3')}
         >
           주문하기
         </Button>
