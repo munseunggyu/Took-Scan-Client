@@ -3,26 +3,22 @@
 import { StepSheet } from '@/app/(nonRoot)/apply/_components'
 import Onboarding from '@/app/(nonRoot)/apply/_components/Onboarding/OnboardingContent'
 import SetpSection from '@/components/SetpSection'
-import { useAsyncConfirmDialog } from '@tookscan/components'
 import { useAuth } from '@tookscan/hooks'
 import clsx from 'clsx'
-import type { NavigateOptions } from 'next/dist/shared/lib/app-router-context.shared-runtime'
-import { useRouter } from 'next/navigation'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useExitPrevention } from './_hooks/useExitPrevention'
 import { useStepNavigation } from './_hooks/useStepNavigation'
-import { useApplyFunnelStore } from './_stores/useApplyFunnelStore'
+import { useStepTransition } from './_hooks/useStepTransition'
+import { useExitPreventionStore } from './_stores/useExitPreventionStore'
 import type { ApplyStep } from './_types/funnel'
 
 const Apply = () => {
   // Zustand 스토어로부터 상태와 업데이트 함수 사용
-  const { reset } = useApplyFunnelStore()
-  const { step, prevStep, nextStep, totalSteps } = useStepNavigation()
-  const [transitionState, setTransitionState] = useState<
-    'entering' | 'entered' | 'exiting'
-  >('entered')
+  const { step, prevStep, nextStep, totalSteps, currentStepNumber } =
+    useStepNavigation()
+  const { setShowExitModal, setTargetPath } = useExitPreventionStore()
   const { isLogin, isLoading: authIsLoading } = useAuth()
   const [isOnboarding, setIsOnboarding] = useState(false)
-  const router = useRouter()
 
   const stepDetails: Record<ApplyStep, { title: string; description: string }> =
     {
@@ -40,94 +36,27 @@ const Apply = () => {
       },
     }
 
+  // 트랜지션 상태 관리
+  const transitionState = useStepTransition(currentStepNumber, 400)
+
+  // 이탈 방지 훅 사용
+  useExitPrevention(isLogin)
+
   // 로그인 여부에 따른 Onboarding 노출
   useEffect(() => {
     if (!isLogin && !authIsLoading) setIsOnboarding(true)
     else setIsOnboarding(false)
   }, [isLogin, authIsLoading])
 
-  // 이전 페이지 이동 로직
   const handlePrevPage = () => {
-    if (transitionState !== 'entered') return
     if (step === 'Step1') {
-      router.back()
-      return
-    }
-
-    setTransitionState('exiting')
-
-    setTimeout(() => {
-      router.back()
-      setTransitionState('entering')
-    }, 400)
-  }
-
-  // 단계 전환 시 애니메이션 상태 업데이트
-  useEffect(() => {
-    if (transitionState !== 'exiting') {
-      setTransitionState('entering')
-      setTimeout(() => setTransitionState('entered'), 100)
-    }
-  }, [step, transitionState])
-
-  const isConfirm = step !== 'Step1' // 작성완료가 아니면 다 false
-  const { openAsyncDialog } = useAsyncConfirmDialog()
-  useEffect(() => {
-    const originPush = router.push
-    const newPush = async (
-      href: string,
-      options?: NavigateOptions | undefined
-    ): Promise<void> => {
-      if (isConfirm) {
-        reset()
-        originPush(href, options)
-        return
-      }
-      const good = await openAsyncDialog('나가기', '나가시겠습니까?')
-      if (good) {
-        originPush(href, options)
-        reset()
-        return
-      }
-    }
-    router.push = newPush
-    return () => {
-      router.push = originPush
-    }
-  }, [isConfirm, openAsyncDialog, router])
-
-  // 뒤로가기 이벤트 막기
-  const isClickedFirst = useRef(false)
-
-  const handlePopState = useCallback(async () => {
-    if (step === 'Step2' || step === 'Step3') {
-      history.pushState(null, '', '')
+      setTargetPath(null)
+      setShowExitModal(true)
+    } else {
+      // 다른 단계에서는 이전 단계로 이동
       prevStep()
-      return
     }
-
-    const good = await openAsyncDialog('나가기', '나가시겠습니까?')
-    if (!good) {
-      history.pushState(null, '', '')
-      return
-    }
-    history.back()
-    reset()
-  }, [isConfirm, openAsyncDialog, step])
-
-  useEffect(() => {
-    if (!isClickedFirst.current) {
-      history.pushState(null, '', '')
-      isClickedFirst.current = true
-    }
-  }, [])
-
-  useEffect(() => {
-    window.addEventListener('popstate', handlePopState)
-    return () => {
-      window.removeEventListener('popstate', handlePopState)
-    }
-  }, [handlePopState])
+  }
 
   return (
     <div className="flex w-full flex-col items-center">
