@@ -1,19 +1,25 @@
-import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 import { calculatePrice } from '@/app/(nonRoot)/apply/_utils/calculateBookPrice'
 import type { Books } from '@/types/book'
 import { Icon, Tag } from '@tookscan/components'
 import { formatWon } from '@tookscan/utils'
 import clsx from 'clsx'
+import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
+
 const BASE_PRICE = 1000
 
-const BookInCart = (book: Books) => {
-  const { context, setStep, step } = useApplyFunnelStore()
+interface BookInCartProps extends Books {
+  prevStep: () => void
+  nextStep: () => void
+}
+
+const BookInCart = ({ prevStep, nextStep, ...book }: BookInCartProps) => {
+  const { context, setStep } = useApplyFunnelStore()
   const { books } = context
 
   return (
     <div
       className={clsx(
-        'flex w-full flex-col gap-2 rounded-xl bg-white p-4 align-top',
+        'flex w-full flex-col gap-2 rounded-xl bg-white p-4 align-top'
       )}
     >
       <div className="flex flex-col gap-3">
@@ -23,9 +29,11 @@ const BookInCart = (book: Books) => {
             className="flex py-0.5"
             onClick={() => {
               if (books.length === 1) {
-                setStep('Step1', { books: [] })
+                prevStep()
+                setStep({ books: [] })
               } else {
-                setStep(step, {
+                nextStep()
+                setStep({
                   ...context,
                   books: books.filter((prevBook) => prevBook.id !== book.id),
                 })
@@ -38,7 +46,7 @@ const BookInCart = (book: Books) => {
 
         <div
           className={clsx(
-            'flex flex-row flex-wrap justify-start gap-1 caption2',
+            'flex flex-row flex-wrap justify-start gap-1 caption2'
           )}
         >
           <Tag type="default" size="sm" variant="secondary">

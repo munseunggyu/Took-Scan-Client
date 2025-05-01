@@ -9,8 +9,13 @@ import OnedayCard from './sections/OnedayCard'
 import PricingSection from './sections/PricingSection'
 import ShoppingCard from './sections/ShoppingCard'
 
-const ShoppingInfo = () => {
-  const { changeStep, context, onedayScan } = useApplyFunnelStore()
+interface ShoppingInfoProps {
+  nextStep: () => void
+}
+
+const ShoppingInfo = ({ nextStep }: ShoppingInfoProps) => {
+  const { context, onedayScan } = useApplyFunnelStore()
+
   return (
     <div>
       <div className="flex flex-col gap-2 px-4">
@@ -21,11 +26,7 @@ const ShoppingInfo = () => {
       <PricingSection />
 
       <BottomActionBar>
-        <Button
-          size="md"
-          className="w-full font-semibold"
-          onClick={() => changeStep('Step3')}
-        >
+        <Button size="md" className="w-full font-semibold" onClick={nextStep}>
           {formatWon(finalCost(context.books, context.couponInfo, onedayScan))}{' '}
           주문하기
         </Button>

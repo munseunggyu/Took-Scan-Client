@@ -1,12 +1,43 @@
 'use client'
 
+import { useIsMobile } from '@tookscan/hooks'
 import clsx from 'clsx'
 import { ShoppingInfo } from '..'
-import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
+import type { ApplyStep } from '../../_types/funnel'
 import ScanInfo from './ScanInfo'
 import TermsAgreement from './TermsAgreement'
-const StepSheet = () => {
-  const { step } = useApplyFunnelStore()
+
+interface StepSheetProps {
+  step: ApplyStep
+  nextStep: () => void
+}
+
+const StepSheet = ({ step, nextStep }: StepSheetProps) => {
+  const { isLargeScreen } = useIsMobile()
+
+  const renderStepContent = () => {
+    if (isLargeScreen) {
+      // 큰 화면 뷰 - 스텝 1과 2 결합, 그 다음 스텝 3
+      if (step === 'Step1') {
+        return (
+          <div className="grid grid-cols-2 gap-8">
+            <div>
+              <ScanInfo nextStep={nextStep} />
+            </div>
+            <div>
+              <ShoppingInfo nextStep={nextStep} />
+            </div>
+          </div>
+        )
+      }
+      return <TermsAgreement />
+    } else {
+      // 작은 화면 뷰 - 3개의 분리된 스텝
+      if (step === 'Step1') return <ScanInfo nextStep={nextStep} />
+      if (step === 'Step2') return <ShoppingInfo nextStep={nextStep} />
+      return <TermsAgreement />
+    }
+  }
 
   return (
     <div
@@ -15,10 +46,7 @@ const StepSheet = () => {
         step === 'Step2' ? 'bg-blue-secondary' : 'bg-white'
       )}
     >
-      {step === 'Step1' && <ScanInfo />}
-      {step === 'Step2' && <ShoppingInfo />}
-      {/* {step === 'Step2' && <ShippingInfo />} */}
-      {step === 'Step3' && <TermsAgreement />}
+      {renderStepContent()}
     </div>
   )
 }

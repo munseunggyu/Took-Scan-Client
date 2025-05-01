@@ -19,8 +19,12 @@ const restoreOptions = [
   { type: 'SPRING', title: '스프링으로 묶어주세요', price: 4000 },
 ]
 
-const ScanInfo = () => {
-  const { step, context, setStep, changeStep } = useApplyFunnelStore()
+interface ScanInfoProps {
+  nextStep: () => void
+}
+
+const ScanInfo = ({ nextStep }: ScanInfoProps) => {
+  const { context, setStep } = useApplyFunnelStore()
   const [currentBook, setCurrentBook] = useState<Books>({
     name: '',
     pages: undefined,
@@ -47,7 +51,8 @@ const ScanInfo = () => {
   }
 
   const handleCart = () => {
-    setStep(step, {
+    nextStep()
+    setStep({
       ...context,
       books: [...(context.books || []), { ...currentBook, id: uuidv4() }],
     })
@@ -144,7 +149,7 @@ const ScanInfo = () => {
             <Button
               size="md"
               className="w-full font-semibold"
-              onClick={() => changeStep('Step2')}
+              onClick={nextStep}
             >
               주문 확인하기
             </Button>

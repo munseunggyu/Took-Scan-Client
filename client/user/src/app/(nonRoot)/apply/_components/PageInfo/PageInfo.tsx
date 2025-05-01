@@ -1,8 +1,8 @@
 import { Icon } from '@tookscan/components'
 import clsx from 'clsx'
-import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
+import type { ApplyStep } from '../../_types/funnel'
 
-const stepDetails: Record<string, { title: string; description: string }> = {
+const stepDetails: Record<ApplyStep, { title: string; description: string }> = {
   Step1: {
     title: '스캔정보 입력',
     description: '스캔할 책의 정보를 작성해주세요.',
@@ -18,13 +18,16 @@ const stepDetails: Record<string, { title: string; description: string }> = {
 }
 
 interface PageInfoProps {
+  step: ApplyStep
   handlePrevPage: () => void
   setIsDropdownOpen: (open: boolean) => void
 }
 
-const PageInfo = ({ handlePrevPage, setIsDropdownOpen }: PageInfoProps) => {
-  const { step } = useApplyFunnelStore()
-
+const PageInfo = ({
+  step,
+  handlePrevPage,
+  setIsDropdownOpen,
+}: PageInfoProps) => {
   const stepIndex = {
     Step1: 0,
     Step2: 1,
@@ -41,7 +44,7 @@ const PageInfo = ({ handlePrevPage, setIsDropdownOpen }: PageInfoProps) => {
             width={16}
             height={16}
             className={clsx(
-              index === stepIndex ? 'text-blue-primary' : 'text-gray-300',
+              index === stepIndex ? 'text-blue-primary' : 'text-gray-300'
             )}
           />
         ))}

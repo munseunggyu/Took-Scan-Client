@@ -5,7 +5,11 @@ import { InputField, TitleLabel } from '@tookscan/components'
 import { useState } from 'react'
 import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 
-const OnboardingBackground = () => {
+interface OnboardingBackgroundProps {
+  prevStep: () => void
+}
+
+const OnboardingBackground = ({ prevStep }: OnboardingBackgroundProps) => {
   const { context, setStep } = useApplyFunnelStore()
   const [currentBook, setCurrentBook] = useState({
     name: '',
@@ -18,7 +22,8 @@ const OnboardingBackground = () => {
   }
 
   const handleSubmit = () => {
-    setStep('Step1', {
+    prevStep()
+    setStep({
       ...context,
       books: [
         ...context.books,

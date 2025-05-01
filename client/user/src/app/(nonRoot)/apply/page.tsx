@@ -2,18 +2,21 @@
 
 import { StepSheet } from '@/app/(nonRoot)/apply/_components'
 import Onboarding from '@/app/(nonRoot)/apply/_components/Onboarding/OnboardingContent'
-import { useAuth } from '@tookscan/hooks'
-import clsx from 'clsx'
-import { useApplyFunnelStore } from './_stores/useApplyFunnelStore'
-
 import SetpSection from '@/components/SetpSection'
 import { useAsyncConfirmDialog } from '@tookscan/components'
+import { useAuth } from '@tookscan/hooks'
+import clsx from 'clsx'
 import type { NavigateOptions } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useStepNavigation } from './_hooks/useStepNavigation'
+import { useApplyFunnelStore } from './_stores/useApplyFunnelStore'
+import type { ApplyStep } from './_types/funnel'
+
 const Apply = () => {
   // Zustand 스토어로부터 상태와 업데이트 함수 사용
-  const { step, changeStep, reset } = useApplyFunnelStore()
+  const { reset } = useApplyFunnelStore()
+  const { step, prevStep, nextStep, totalSteps } = useStepNavigation()
   const [transitionState, setTransitionState] = useState<
     'entering' | 'entered' | 'exiting'
   >('entered')
@@ -21,20 +24,21 @@ const Apply = () => {
   const [isOnboarding, setIsOnboarding] = useState(false)
   const router = useRouter()
 
-  const stepDetails = {
-    Step1: {
-      title: '주문 내역과\n예상 금액을 확인해 주세요',
-      description: 'PDF로 변환할 책 정보를 입력해주세요.',
-    },
-    Step2: {
-      title: '주문하신 상품을\n어디로 보내드릴까요?',
-      description: '정확한 금액은 책 받은 후 견적으로 받을 수 있어요.',
-    },
-    Step3: {
-      title: '주문하신 상품을\n어디로 보내드릴까요?',
-      description: '정확한 금액은 책 받은 후 견적으로 받을 수 있어요.',
-    },
-  }
+  const stepDetails: Record<ApplyStep, { title: string; description: string }> =
+    {
+      Step1: {
+        title: '주문 내역과\n예상 금액을 확인해 주세요',
+        description: 'PDF로 변환할 책 정보를 입력해주세요.',
+      },
+      Step2: {
+        title: '주문하신 상품을\n어디로 보내드릴까요?',
+        description: '정확한 금액은 책 받은 후 견적으로 받을 수 있어요.',
+      },
+      Step3: {
+        title: '주문하신 상품을\n어디로 보내드릴까요?',
+        description: '정확한 금액은 책 받은 후 견적으로 받을 수 있어요.',
+      },
+    }
 
   // 로그인 여부에 따른 Onboarding 노출
   useEffect(() => {
@@ -98,11 +102,7 @@ const Apply = () => {
   const handlePopState = useCallback(async () => {
     if (step === 'Step2' || step === 'Step3') {
       history.pushState(null, '', '')
-      if (step === 'Step3') {
-        changeStep('Step2')
-      } else {
-        changeStep('Step1')
-      }
+      prevStep()
       return
     }
 
@@ -144,9 +144,9 @@ const Apply = () => {
       >
         <SetpSection
           stepData={stepDetails}
-          currentStep={step === 'Step3' ? 'Step2' : 'Step1'}
+          currentStep={step}
           handlePrevPage={handlePrevPage}
-          totalStep={2}
+          totalStep={totalSteps}
         />
 
         {/* 데스크톱(LG 이상)에서 row 레이아웃 */}
@@ -159,7 +159,7 @@ const Apply = () => {
             )}
           >
             {/* 왼쪽 영역 (StepSheet) */}
-            <StepSheet />
+            <StepSheet step={step} nextStep={nextStep} />
           </div>
 
           {/* 데스크톱에서만 보이는 Purchase */}

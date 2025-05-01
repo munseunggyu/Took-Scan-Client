@@ -9,16 +9,23 @@ import BookInCart from './BookInCart'
 interface PurchaseCartProps {
   books: Books[]
   isDropdownOpen: boolean
+  prevStep: () => void
+  nextStep: () => void
 }
 
-export function PurchaseCart({ books, isDropdownOpen }: PurchaseCartProps) {
+export function PurchaseCart({
+  books,
+  isDropdownOpen,
+  prevStep,
+  nextStep,
+}: PurchaseCartProps) {
   return (
     <div
       className={clsx(
         'w-full rounded-xl bg-blue-secondary',
         'p-4 md:p-6 lg:p-8',
         'lg:block',
-        isDropdownOpen ? 'block' : 'hidden',
+        isDropdownOpen ? 'block' : 'hidden'
       )}
     >
       {/* 책 목록 */}
@@ -26,7 +33,7 @@ export function PurchaseCart({ books, isDropdownOpen }: PurchaseCartProps) {
         <ul className="flex w-full list-none flex-col gap-2 p-0">
           {books.map((book) => (
             <li key={book.id}>
-              <BookInCart {...book} />
+              <BookInCart prevStep={prevStep} nextStep={nextStep} {...book} />
             </li>
           ))}
         </ul>

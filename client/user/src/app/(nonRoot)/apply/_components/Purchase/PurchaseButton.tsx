@@ -12,6 +12,7 @@ import orderCheck from '@/assets/images/order/orderCheck.svg'
 interface PurchaseButtonProps {
   // Step 정보 (Step1 | Step2 | Step3)
   step: ApplyStep
+  nextStep: () => void
   // 현재 Step의 context (books, shippingInfo, terms 등)
   context: ApplySteps[ApplyStep]
 
@@ -19,8 +20,8 @@ interface PurchaseButtonProps {
   openModal: (node: ReactNode) => void
   closeModal: () => void
 
-  // step 변경 함수, useApplyFunnel().setStep
-  setStep: (step: ApplyStep, newContext: ApplySteps[ApplyStep]) => void
+  // useApplyFunnel().setStep
+  setStep: (newContext: ApplySteps[ApplyStep]) => void
 
   // 버튼 비활성화 여부
   isButtonDisabled: boolean
@@ -39,6 +40,7 @@ interface PurchaseButtonProps {
 
 export const PurchaseButton: React.FC<PurchaseButtonProps> = ({
   step,
+  nextStep,
   context,
   openModal,
   closeModal,
@@ -58,14 +60,13 @@ export const PurchaseButton: React.FC<PurchaseButtonProps> = ({
 
     if (step === 'Step1' || step === 'Step2') {
       // Step1 -> Step2, Step2 -> Step3
-      const nextStep = step === 'Step1' ? 'Step2' : 'Step3'
       const nextContext = {
         ...context,
         ...(step === 'Step1' && { shippingInfo: defaultShippingInfo }),
         ...(step === 'Step2' && { terms: defaultTerms }),
       }
-
-      setStep(nextStep, nextContext as ApplySteps[ApplyStep])
+      nextStep()
+      setStep(nextContext as ApplySteps[ApplyStep])
     } else if (step === 'Step3') {
       // 신청하기 모달 띄우기
       openModal(
@@ -100,7 +101,7 @@ export const PurchaseButton: React.FC<PurchaseButtonProps> = ({
               </Button>
             </div>
           </div>
-        </Confirm>,
+        </Confirm>
       )
     }
   }
