@@ -6,6 +6,7 @@ import SetpSection from '@/components/SetpSection'
 import { useAuth } from '@tookscan/hooks'
 import clsx from 'clsx'
 import { useEffect, useState } from 'react'
+import { useConfirmOnBack } from './_hooks/useConfirmOnBack'
 import { useExitPrevention } from './_hooks/useExitPrevention'
 import { useStepNavigation } from './_hooks/useStepNavigation'
 import { useStepTransition } from './_hooks/useStepTransition'
@@ -41,6 +42,9 @@ const Apply = () => {
 
   // 이탈 방지 훅 사용
   useExitPrevention(isLogin)
+
+  // 뒤로가기 이벤트 막기
+  useConfirmOnBack(step)
 
   // 로그인 여부에 따른 Onboarding 노출
   useEffect(() => {
