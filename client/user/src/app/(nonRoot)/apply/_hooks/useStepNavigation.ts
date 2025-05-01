@@ -1,127 +1,94 @@
 'use client'
 
-import { useIsMobile } from '@tookscan/hooks'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import type { ApplyStep } from '../_types/funnel'
 
-// 스텝 매핑 (숫자 -> 문자열)
-const STEP_MAPPING = {
-  1: 'Step1',
-  2: 'Step2',
-  3: 'Step3',
-} as const
+const STEPS: ApplyStep[] = ['Step1', 'Step2', 'Step3']
 
-// 스텝 역매핑 (문자열 -> 숫자)
-const STEP_REVERSE_MAPPING: Record<ApplyStep, number> = {
-  Step1: 1,
-  Step2: 2,
-  Step3: 3,
-}
+export function useStepNavigation() {
+  const searchParams = useSearchParams()
+  const router = useRouter()
+  const stepParam = searchParams.get('step') || 'Step1'
+  const step = STEPS.includes(stepParam as ApplyStep)
+    ? (stepParam as ApplyStep)
+    : 'Step1'
 
-interface UseStepNavigationReturn {
-  step: ApplyStep
-  currentStepNumber: number
-  totalSteps: number
-  nextStep: () => Promise<void>
-  prevStep: () => void
-  isLastStep: boolean
-}
+  const [completedSteps, setCompletedSteps] = useState<ApplyStep[]>([])
 
-export function useStepNavigation(): UseStepNavigationReturn {
-  const [currentStep, setCurrentStep] = useState<ApplyStep>('Step1')
-  const stepRef = useRef<ApplyStep>('Step1')
-  const prevLargeScreenRef = useRef(false)
+  // 이전 단계를 추적하기 위한 ref
+  const prevStepRef = useRef<ApplyStep | null>(null)
 
-  const { isLargeScreen } = useIsMobile()
-  const totalSteps = isLargeScreen ? 2 : 3 // 큰 화면이면 2단계, 아니면 3단계
+  // 현재 스텝의 인덱스 계산
+  const currentStepIndex = STEPS.indexOf(step)
+  const totalSteps = STEPS.length
+  const currentStepNumber = currentStepIndex + 1
 
-  // 현재 스텝 번호 계산
-  const currentStepNumber = STEP_REVERSE_MAPPING[currentStep]
+  // 이전 스텝과 다음 스텝 계산
+  const prevStep = currentStepIndex > 0 ? STEPS[currentStepIndex - 1] : null
+  const nextStep =
+    currentStepIndex < totalSteps - 1 ? STEPS[currentStepIndex + 1] : null
 
-  // currentStep이 변경될 때마다 stepRef 업데이트
+  // Redirect to Step1 if invalid step or no query string
   useEffect(() => {
-    stepRef.current = currentStep
-  }, [currentStep])
-
-  // 화면 크기 변경 감지 - 화면 크기가 변경될 때만 스텝 조정
-  useEffect(() => {
-    // 화면 크기가 변경되었을 때만 실행
-    if (prevLargeScreenRef.current !== isLargeScreen) {
-      // 작은 화면에서 큰 화면으로 전환될 때만 스텝 조정
-      if (isLargeScreen && !prevLargeScreenRef.current) {
-        // 모바일 스텝 2는 PC 스텝 1로 조정
-        if (currentStep === 'Step2') {
-          setCurrentStep('Step1')
-        }
-        // 모바일 스텝 3은 PC 스텝 2로 조정
-        else if (currentStep === 'Step3') {
-          setCurrentStep('Step2')
-        }
-      }
-
-      // 이전 화면 크기 상태 업데이트
-      prevLargeScreenRef.current = isLargeScreen
-    }
-  }, [isLargeScreen, currentStep])
-
-  // 다음 스텝 계산
-  const getNextStep = (current: ApplyStep): ApplyStep => {
-    const currentNum = STEP_REVERSE_MAPPING[current]
-    const nextNum = currentNum + 1
-
-    // 큰 화면이면 Step2까지, 작은 화면이면 Step3까지
-    const maxStep = isLargeScreen ? 2 : 3
-
-    if (nextNum > maxStep) {
-      return current // 최대 스텝을 넘어가면 현재 스텝 유지
-    }
-
-    return STEP_MAPPING[nextNum as 1 | 2 | 3] as ApplyStep
-  }
-
-  // 이전 스텝 계산
-  const getPrevStep = (current: ApplyStep): ApplyStep => {
-    const currentNum = STEP_REVERSE_MAPPING[current]
-    const prevNum = currentNum - 1
-
-    if (prevNum < 1) {
-      return current // 최소 스텝보다 작으면 현재 스텝 유지
-    }
-
-    return STEP_MAPPING[prevNum as 1 | 2 | 3] as ApplyStep
-  }
-
-  // nextStep 함수
-  const nextStep = async (): Promise<void> => {
-    // 마지막 스텝인지 확인
-    const isLastStep = currentStepNumber === totalSteps
-
-    if (isLastStep) {
+    // 쿼리 스트링이 없는 경우 Step1으로 리다이렉트
+    if (!searchParams.has('step')) {
+      router.replace('/apply?step=Step1')
       return
-    } else {
-      // 마지막 스텝이 아니면 다음 스텝으로 이동
-      const nextStepValue = getNextStep(stepRef.current)
-      setCurrentStep(nextStepValue)
-      stepRef.current = nextStepValue
+    }
+
+    // 유효하지 않은 스텝인 경우 Step1으로 리다이렉트
+    if (!STEPS.includes(stepParam as ApplyStep)) {
+      router.replace('/apply?step=Step1')
+      return
+    }
+
+    // 이동 방향 확인 (뒤로 가는지 앞으로 가는지)
+    const isMovingBackward = prevStepRef.current
+      ? STEPS.indexOf(step) < STEPS.indexOf(prevStepRef.current)
+      : false
+
+    // 뒤로 이동하는 경우에는 단계 완료 검사를 건너뜀
+    if (!isMovingBackward && step !== 'Step1') {
+      const previousStep = step === 'Step2' ? 'Step1' : 'Step2'
+      if (!completedSteps.includes(previousStep)) {
+        const lastCompletedStep =
+          completedSteps.length > 0
+            ? completedSteps[completedSteps.length - 1]
+            : 'Step1'
+        router.replace(`/apply?step=${lastCompletedStep}`)
+        return
+      }
+    }
+
+    // 현재 단계를 이전 단계 ref에 저장
+    prevStepRef.current = step
+  }, [step, completedSteps, router, stepParam, searchParams])
+
+  const completeStep = (stepToComplete: ApplyStep) => {
+    if (!completedSteps.includes(stepToComplete)) {
+      setCompletedSteps((prev) => [...prev, stepToComplete])
     }
   }
 
-  const prevStep = (): void => {
-    if (currentStepNumber > 1) {
-      const prevStepValue = getPrevStep(currentStep)
-      setCurrentStep(prevStepValue)
+  const goToNextStep = () => {
+    if (nextStep) {
+      completeStep(step)
+      router.push(`/apply?step=${nextStep}`)
     }
   }
 
-  // 현재 스텝이 마지막 스텝인지 여부
-  const isLastStep = currentStepNumber === totalSteps
+  const goToPrevStep = () => {
+    if (prevStep) {
+      router.push(`/apply?step=${prevStep}`)
+    }
+  }
 
   return {
-    step: currentStep,
-    currentStepNumber,
+    step,
+    nextStep: goToNextStep,
+    prevStep: goToPrevStep,
     totalSteps,
-    nextStep,
-    prevStep,
-    isLastStep,
+    currentStepNumber,
   }
 }
