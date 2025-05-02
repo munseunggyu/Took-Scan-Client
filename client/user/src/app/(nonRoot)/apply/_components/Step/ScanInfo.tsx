@@ -2,13 +2,10 @@
 
 import { Restore, Section } from '@/app/(nonRoot)/apply/_components'
 import type { Books } from '@/types/book'
-import {
-  BottomActionBar,
-  Button,
-  InputField,
-  TitleLabel,
-} from '@tookscan/components'
+import { InputField, TitleLabel } from '@tookscan/components'
+import { useIsMobile } from '@tookscan/hooks'
 import clsx from 'clsx'
+import type { FormEvent } from 'react'
 import { useState } from 'react'
 import { v4 as uuidv4 } from 'uuid'
 import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
@@ -25,6 +22,7 @@ interface ScanInfoProps {
 
 const ScanInfo = ({ nextStep }: ScanInfoProps) => {
   const { context, setStep } = useApplyFunnelStore()
+  const { isLargeScreen } = useIsMobile()
   const [currentBook, setCurrentBook] = useState<Books>({
     name: '',
     pages: undefined,
@@ -32,7 +30,11 @@ const ScanInfo = ({ nextStep }: ScanInfoProps) => {
     isChecked: true,
   })
 
-  const hasBooks = context.books?.length > 0
+  if (typeof window !== 'undefined') {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    ;(window as any).__scanFormValid =
+      currentBook.name && currentBook.pages && currentBook.restoreOption
+  }
 
   const handleChange = (
     key: keyof Books,
@@ -50,8 +52,13 @@ const ScanInfo = ({ nextStep }: ScanInfoProps) => {
     })
   }
 
-  const handleCart = () => {
-    nextStep()
+  const handleCart = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+
+    if (!isLargeScreen) {
+      nextStep()
+    }
+
     setStep({
       ...context,
       books: [...(context.books || []), { ...currentBook, id: uuidv4() }],
@@ -73,7 +80,11 @@ const ScanInfo = ({ nextStep }: ScanInfoProps) => {
   }
 
   return (
-    <div className="flex w-full flex-col gap-4 px-4">
+    <form
+      id="scan-form"
+      onSubmit={handleCart}
+      className="flex w-full flex-col gap-4 px-4"
+    >
       <Section>
         <TitleLabel
           size="lg"
@@ -130,33 +141,7 @@ const ScanInfo = ({ nextStep }: ScanInfoProps) => {
           ))}
         </div>
       </Section>
-      <BottomActionBar>
-        <div className="flex w-full gap-2">
-          <Button
-            size="md"
-            className="w-full font-semibold"
-            onClick={handleCart}
-            disabled={
-              !currentBook.name ||
-              !currentBook.pages ||
-              !currentBook.restoreOption
-            }
-            variant={hasBooks ? 'secondary' : 'primary'}
-          >
-            담기
-          </Button>
-          {hasBooks && (
-            <Button
-              size="md"
-              className="w-full font-semibold"
-              onClick={nextStep}
-            >
-              주문 확인하기
-            </Button>
-          )}
-        </div>
-      </BottomActionBar>
-    </div>
+    </form>
   )
 }
 

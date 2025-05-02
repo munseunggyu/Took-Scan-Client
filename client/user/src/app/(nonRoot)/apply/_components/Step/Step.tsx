@@ -4,6 +4,7 @@ import { useIsMobile } from '@tookscan/hooks'
 import clsx from 'clsx'
 import { ShoppingInfo } from '..'
 import type { ApplyStep } from '../../_types/funnel'
+import ApplyBottomActionBar from './ApplyBottomActionBar'
 import ScanInfo from './ScanInfo'
 import TermsAgreement from './TermsAgreement'
 
@@ -25,7 +26,7 @@ const StepSheet = ({ step, nextStep }: StepSheetProps) => {
               <ScanInfo nextStep={nextStep} />
             </div>
             <div>
-              <ShoppingInfo nextStep={nextStep} />
+              <ShoppingInfo />
             </div>
           </div>
         )
@@ -34,7 +35,7 @@ const StepSheet = ({ step, nextStep }: StepSheetProps) => {
     } else {
       // 작은 화면 뷰 - 3개의 분리된 스텝
       if (step === 'Step1') return <ScanInfo nextStep={nextStep} />
-      if (step === 'Step2') return <ShoppingInfo nextStep={nextStep} />
+      if (step === 'Step2') return <ShoppingInfo />
       return <TermsAgreement />
     }
   }
@@ -47,6 +48,8 @@ const StepSheet = ({ step, nextStep }: StepSheetProps) => {
       )}
     >
       {renderStepContent()}
+
+      <ApplyBottomActionBar step={step} nextStep={nextStep} />
     </div>
   )
 }
