@@ -1,14 +1,18 @@
 'use client'
 
+import { useIsMobile } from '@tookscan/hooks'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import type { ApplyStep } from '../_types/funnel'
 
-const STEPS: ApplyStep[] = ['Step1', 'Step2', 'Step3']
+const MOBILE_STEPS: ApplyStep[] = ['Step1', 'Step2', 'Step3']
+const PC_STEPS: ApplyStep[] = ['Step1', 'Step2']
 
 export function useStepNavigation() {
   const searchParams = useSearchParams()
   const router = useRouter()
+  const { isLargeScreen } = useIsMobile()
+  const STEPS = isLargeScreen ? PC_STEPS : MOBILE_STEPS
   const stepParam = searchParams.get('step') || 'Step1'
   const step = STEPS.includes(stepParam as ApplyStep)
     ? (stepParam as ApplyStep)
