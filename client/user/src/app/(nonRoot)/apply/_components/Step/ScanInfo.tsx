@@ -17,10 +17,10 @@ const restoreOptions = [
 ]
 
 interface ScanInfoProps {
-  nextStep: () => void
+  goToNextStep: () => void
 }
 
-const ScanInfo = ({ nextStep }: ScanInfoProps) => {
+const ScanInfo = ({ goToNextStep }: ScanInfoProps) => {
   const { context, setStep } = useApplyFunnelStore()
   const { isLargeScreen } = useIsMobile()
   const [currentBook, setCurrentBook] = useState<Books>({
@@ -56,7 +56,7 @@ const ScanInfo = ({ nextStep }: ScanInfoProps) => {
     e.preventDefault()
 
     if (!isLargeScreen) {
-      nextStep()
+      goToNextStep()
     }
 
     setStep({

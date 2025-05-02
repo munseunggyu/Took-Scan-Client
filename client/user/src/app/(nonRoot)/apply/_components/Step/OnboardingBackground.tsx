@@ -6,10 +6,10 @@ import { useState } from 'react'
 import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 
 interface OnboardingBackgroundProps {
-  prevStep: () => void
+  goToPrevStep: () => void
 }
 
-const OnboardingBackground = ({ prevStep }: OnboardingBackgroundProps) => {
+const OnboardingBackground = ({ goToPrevStep }: OnboardingBackgroundProps) => {
   const { context, setStep } = useApplyFunnelStore()
   const [currentBook, setCurrentBook] = useState({
     name: '',
@@ -22,7 +22,7 @@ const OnboardingBackground = ({ prevStep }: OnboardingBackgroundProps) => {
   }
 
   const handleSubmit = () => {
-    prevStep()
+    goToPrevStep()
     setStep({
       ...context,
       books: [

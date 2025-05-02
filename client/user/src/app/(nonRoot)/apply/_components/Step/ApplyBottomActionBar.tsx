@@ -10,10 +10,10 @@ import { finalCost } from '../../_utils/calculateBookPrice'
 
 interface StepSheetProps {
   step: ApplyStep
-  nextStep: () => void
+  goToNextStep: () => void
 }
 
-const ApplyBottomActionBar = ({ step, nextStep }: StepSheetProps) => {
+const ApplyBottomActionBar = ({ step, goToNextStep }: StepSheetProps) => {
   const { isLargeScreen } = useIsMobile()
   const { context, onedayScan } = useApplyFunnelStore()
   const [isFormValid, setIsFormValid] = useState(false)
@@ -61,7 +61,7 @@ const ApplyBottomActionBar = ({ step, nextStep }: StepSheetProps) => {
   const OrderButton = () => (
     <Button
       type="button"
-      onClick={nextStep}
+      onClick={goToNextStep}
       size="md"
       className="w-full font-semibold"
     >
@@ -104,7 +104,7 @@ const ApplyBottomActionBar = ({ step, nextStep }: StepSheetProps) => {
           <AddBookButton />
           {hasBooks && (
             <Button
-              onClick={nextStep}
+              onClick={goToNextStep}
               size="md"
               className="w-full font-semibold"
             >

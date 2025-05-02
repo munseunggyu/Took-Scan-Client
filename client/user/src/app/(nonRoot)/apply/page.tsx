@@ -13,7 +13,7 @@ import type { ApplyStep } from './_types/funnel'
 
 const Apply = () => {
   // Zustand 스토어로부터 상태와 업데이트 함수 사용
-  const { step, prevStep, nextStep, totalSteps, currentStepNumber } =
+  const { step, goToPrevStep, goToNextStep, totalSteps, currentStepNumber } =
     useStepNavigation()
   const { setShowExitModal, setTargetPath } = useExitPreventionStore()
   const { isLogin, isLoading: authIsLoading } = useAuth()
@@ -50,7 +50,7 @@ const Apply = () => {
       setShowExitModal(true)
     } else {
       // 다른 단계에서는 이전 단계로 이동
-      prevStep()
+      goToPrevStep()
     }
   }
 
@@ -84,7 +84,7 @@ const Apply = () => {
             )}
           >
             {/* 왼쪽 영역 (StepSheet) */}
-            <StepSheet step={step} nextStep={nextStep} />
+            <StepSheet step={step} goToNextStep={goToNextStep} />
           </div>
 
           {/* 데스크톱에서만 보이는 Purchase */}

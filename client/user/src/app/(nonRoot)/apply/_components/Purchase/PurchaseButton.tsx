@@ -12,7 +12,7 @@ import orderCheck from '@/assets/images/order/orderCheck.svg'
 interface PurchaseButtonProps {
   // Step 정보 (Step1 | Step2 | Step3)
   step: ApplyStep
-  nextStep: () => void
+  goToNextStep: () => void
   // 현재 Step의 context (books, shippingInfo, terms 등)
   context: ApplySteps[ApplyStep]
 
@@ -40,7 +40,7 @@ interface PurchaseButtonProps {
 
 export const PurchaseButton: React.FC<PurchaseButtonProps> = ({
   step,
-  nextStep,
+  goToNextStep,
   context,
   openModal,
   closeModal,
@@ -65,7 +65,7 @@ export const PurchaseButton: React.FC<PurchaseButtonProps> = ({
         ...(step === 'Step1' && { shippingInfo: defaultShippingInfo }),
         ...(step === 'Step2' && { terms: defaultTerms }),
       }
-      nextStep()
+      goToNextStep()
       setStep(nextContext as ApplySteps[ApplyStep])
     } else if (step === 'Step3') {
       // 신청하기 모달 띄우기

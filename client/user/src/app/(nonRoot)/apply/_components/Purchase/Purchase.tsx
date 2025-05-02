@@ -26,16 +26,16 @@ import { PurchaseCart } from './PurchaseCart'
 
 interface PurchaseProps {
   step: ApplyStep
-  prevStep: () => void
-  nextStep: () => void
+  goToPrevStep: () => void
+  goToNextStep: () => void
   isDropdownOpen: boolean
   setIsDropdownOpen: (value: boolean) => void
 }
 
 export default function Purchase({
   step,
-  prevStep,
-  nextStep,
+  goToPrevStep,
+  goToNextStep,
   isDropdownOpen,
   setIsDropdownOpen,
 }: PurchaseProps) {
@@ -161,8 +161,8 @@ export default function Purchase({
         <PurchaseCart
           books={books}
           isDropdownOpen={isDropdownOpen}
-          prevStep={prevStep}
-          nextStep={nextStep}
+          goToPrevStep={goToPrevStep}
+          goToNextStep={goToNextStep}
         />
       ) : (
         <div className="flex w-full flex-row items-center justify-center gap-2 py-12 text-black-400 btn1">
@@ -174,7 +174,7 @@ export default function Purchase({
       {/* 주문 버튼 */}
       <PurchaseButton
         step={step}
-        nextStep={nextStep}
+        goToNextStep={goToNextStep}
         context={context}
         openModal={openModal}
         closeModal={closeModal}

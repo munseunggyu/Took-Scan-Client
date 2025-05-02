@@ -15,10 +15,10 @@ import { RecipientSection } from './sections/RecipientSection'
 import { INITIAL_SHIPPING_INFO } from './utils/constants'
 
 interface ShippingInfoProps {
-  nextStep: () => void
+  goToNextStep: () => void
 }
 
-function ShippingInfo({ nextStep }: ShippingInfoProps) {
+function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
   // Zustand 스토어에서 shippingInfo와 업데이트 함수 가져오기
   const { context, setStep } = useApplyFunnelStore()
   // store에 shippingInfo가 없는 경우 INITIAL_SHIPPING_INFO로 local state 초기화
@@ -35,7 +35,7 @@ function ShippingInfo({ nextStep }: ShippingInfoProps) {
   // 쿠폰 훅: 쿠폰 적용 성공 시 store의 couponInfo를 업데이트
   const { applyCouponMutation } = useCoupon({
     onSuccess: (couponData) => {
-      nextStep()
+      goToNextStep()
       setStep({
         ...context,
         couponInfo: couponData,
@@ -47,7 +47,7 @@ function ShippingInfo({ nextStep }: ShippingInfoProps) {
   const updateContext = useMemo(
     () =>
       debounce((newInfo: ShippingInfoType) => {
-        nextStep()
+        goToNextStep()
         setStep({
           ...context,
           shippingInfo: newInfo,
@@ -100,7 +100,11 @@ function ShippingInfo({ nextStep }: ShippingInfoProps) {
 
       {/* 해당 영역에서 버튼 클릭 시 다음 단계로 이동 */}
       <BottomActionBar>
-        <Button size="md" className="w-full font-semibold" onClick={nextStep}>
+        <Button
+          size="md"
+          className="w-full font-semibold"
+          onClick={goToNextStep}
+        >
           주문하기
         </Button>
       </BottomActionBar>

@@ -9,15 +9,15 @@ import BookInCart from './BookInCart'
 interface PurchaseCartProps {
   books: Books[]
   isDropdownOpen: boolean
-  prevStep: () => void
-  nextStep: () => void
+  goToPrevStep: () => void
+  goToNextStep: () => void
 }
 
 export function PurchaseCart({
   books,
   isDropdownOpen,
-  prevStep,
-  nextStep,
+  goToPrevStep,
+  goToNextStep,
 }: PurchaseCartProps) {
   return (
     <div
@@ -33,7 +33,11 @@ export function PurchaseCart({
         <ul className="flex w-full list-none flex-col gap-2 p-0">
           {books.map((book) => (
             <li key={book.id}>
-              <BookInCart prevStep={prevStep} nextStep={nextStep} {...book} />
+              <BookInCart
+                goToPrevStep={goToPrevStep}
+                goToNextStep={goToNextStep}
+                {...book}
+              />
             </li>
           ))}
         </ul>

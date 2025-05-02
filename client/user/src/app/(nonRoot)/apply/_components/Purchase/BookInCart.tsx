@@ -8,11 +8,15 @@ import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 const BASE_PRICE = 1000
 
 interface BookInCartProps extends Books {
-  prevStep: () => void
-  nextStep: () => void
+  goToPrevStep: () => void
+  goToNextStep: () => void
 }
 
-const BookInCart = ({ prevStep, nextStep, ...book }: BookInCartProps) => {
+const BookInCart = ({
+  goToPrevStep,
+  goToNextStep,
+  ...book
+}: BookInCartProps) => {
   const { context, setStep } = useApplyFunnelStore()
   const { books } = context
 
@@ -29,10 +33,10 @@ const BookInCart = ({ prevStep, nextStep, ...book }: BookInCartProps) => {
             className="flex py-0.5"
             onClick={() => {
               if (books.length === 1) {
-                prevStep()
+                goToPrevStep()
                 setStep({ books: [] })
               } else {
-                nextStep()
+                goToNextStep()
                 setStep({
                   ...context,
                   books: books.filter((prevBook) => prevBook.id !== book.id),

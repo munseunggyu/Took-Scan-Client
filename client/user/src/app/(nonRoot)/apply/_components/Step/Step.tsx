@@ -10,10 +10,10 @@ import TermsAgreement from './TermsAgreement'
 
 interface StepSheetProps {
   step: ApplyStep
-  nextStep: () => void
+  goToNextStep: () => void
 }
 
-const StepSheet = ({ step, nextStep }: StepSheetProps) => {
+const StepSheet = ({ step, goToNextStep }: StepSheetProps) => {
   const { isLargeScreen } = useIsMobile()
 
   const renderStepContent = () => {
@@ -23,7 +23,7 @@ const StepSheet = ({ step, nextStep }: StepSheetProps) => {
         return (
           <div className="grid grid-cols-2 gap-8">
             <div>
-              <ScanInfo nextStep={nextStep} />
+              <ScanInfo goToNextStep={goToNextStep} />
             </div>
             <div>
               <ShoppingInfo />
@@ -34,7 +34,7 @@ const StepSheet = ({ step, nextStep }: StepSheetProps) => {
       return <TermsAgreement />
     } else {
       // 작은 화면 뷰 - 3개의 분리된 스텝
-      if (step === 'Step1') return <ScanInfo nextStep={nextStep} />
+      if (step === 'Step1') return <ScanInfo goToNextStep={goToNextStep} />
       if (step === 'Step2') return <ShoppingInfo />
       return <TermsAgreement />
     }
@@ -49,7 +49,7 @@ const StepSheet = ({ step, nextStep }: StepSheetProps) => {
     >
       {renderStepContent()}
 
-      <ApplyBottomActionBar step={step} nextStep={nextStep} />
+      <ApplyBottomActionBar step={step} goToNextStep={goToNextStep} />
     </div>
   )
 }

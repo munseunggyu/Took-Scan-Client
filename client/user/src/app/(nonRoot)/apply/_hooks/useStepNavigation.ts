@@ -90,8 +90,8 @@ export function useStepNavigation() {
 
   return {
     step,
-    nextStep: goToNextStep,
-    prevStep: goToPrevStep,
+    goToNextStep,
+    goToPrevStep,
     totalSteps,
     currentStepNumber,
   }
