@@ -7,14 +7,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint . --fix --cache",
+    "lint": "eslint . --fix",
     "prettier": "prettier 'src/**/*.{js,ts,tsx,json,yaml,md}' --write --cache",
     "format": "pnpm prettier && pnpm lint",
     "analyze": "ANALYZE=true pnpm run build"
-  
   },
   "dependencies": {
-    
     "@next/bundle-analyzer": "^15.2.4",
     "@shared/eslint": "workspace:*",
     "@shared/prettier": "workspace:*",
@@ -45,6 +43,5 @@
     "eslint-plugin-react-hooks": "^5.1.0",
     "eslint-plugin-react-refresh": "^0.4.18",
     "globals": "^15.13.0"
-   
   }
 }

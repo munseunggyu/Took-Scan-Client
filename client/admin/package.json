@@ -7,11 +7,10 @@
     "dev": "next dev -p 4000",
     "build": "next build",
     "start": "next start -p 4000",
-    "lint": "eslint . --fix --cache",
+    "lint": "eslint . --fix",
     "prettier": "prettier 'src/**/*.{js,ts,tsx,json,yaml,md}' --write",
     "format": "pnpm prettier && pnpm lint",
     "analyze": "ANALYZE=true pnpm run build"
-  
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
@@ -50,6 +49,5 @@
     "eslint-plugin-react-hooks": "^5.1.0",
     "eslint-plugin-react-refresh": "^0.4.18",
     "globals": "^15.13.0"
-   
   }
 }
