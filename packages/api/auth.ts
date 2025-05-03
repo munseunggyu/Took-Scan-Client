@@ -16,7 +16,7 @@ export const userInfo = async (): Promise<UserInfoRes> => {
 
 export const login = async (
   id: string,
-  password: string,
+  password: string
 ): Promise<LoginRes> => {
   const formData = new FormData()
   formData.append('serial_id', id)
@@ -29,7 +29,7 @@ export const login = async (
 
 export const sendAuthCode = async (
   username: string,
-  phone: string,
+  phone: string
 ): Promise<SendAuthCodeRes> => {
   const response = await httpInstance.post('auth/authentication-code', {
     json: {
@@ -43,7 +43,7 @@ export const sendAuthCode = async (
 
 export const verifyAuthCode = async (
   phone: string,
-  authCode: string,
+  authCode: string
 ): Promise<VerifyAuthCodeRes> => {
   const response = await httpInstance.patch('auth/authentication-code', {
     json: {
@@ -57,7 +57,7 @@ export const verifyAuthCode = async (
 
 export const findSerialId = async (
   username: string,
-  phone: string,
+  phone: string
 ): Promise<FindSerialIdRes> => {
   const response = await httpInstance.post('auth/verification/serial-id', {
     json: {
@@ -71,7 +71,7 @@ export const findSerialId = async (
 
 export const findPassword = async (
   id: string,
-  phone: string,
+  phone: string
 ): Promise<FindPasswordRes> => {
   const response = await httpInstance.patch('auth/reissue/password', {
     json: {

@@ -96,7 +96,7 @@ export const OrderList = () => {
   const changeDocumentsData = (
     name: string,
     value: string | number,
-    id: number,
+    id: number
   ) => {
     setDocuments((prev) => {
       return prev.map((item) => {
@@ -153,7 +153,7 @@ export const OrderList = () => {
         bookPrice={paymentData.documentPrice}
         deliveryPrice={paymentData.deliveryPrice}
         paymentPrice={paymentData.totalPrice}
-      />,
+      />
     )
   }
 
@@ -177,7 +177,7 @@ export const OrderList = () => {
             columns={ParticularColumns(
               handleSelectDocument,
               editMode,
-              changeDocumentsData,
+              changeDocumentsData
             )}
           />
         )}

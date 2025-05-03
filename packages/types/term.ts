@@ -1,4 +1,4 @@
-import { JSX } from 'react'
+import type { JSX } from 'react'
 
 export enum TermsType {
   SIGN_UP = 'SIGN_UP',

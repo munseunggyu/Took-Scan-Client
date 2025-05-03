@@ -49,7 +49,7 @@ export async function POST(request: Request) {
             code: '40044',
           },
         },
-        { status: 400 },
+        { status: 400 }
       )
     }
 

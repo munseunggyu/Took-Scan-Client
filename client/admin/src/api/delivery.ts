@@ -27,7 +27,7 @@ export const getTrackingOverview = async (
   startDate?: string,
   endDate?: string,
   page: number = 1,
-  size: number = 10,
+  size: number = 10
 ): Promise<{ orders: Mappedtracking[]; pageInfo: PageInfo }> => {
   const response = await httpInstance.get(`admins/deliveries/overviews`, {
     searchParams: {
@@ -52,7 +52,7 @@ export const getTrackingOverview = async (
         totalCharge: order.payment_amount,
         address: `${order.address.address_name} ${order.address.address_detail}`,
         delivery_id: order.delivery_id,
-      }),
+      })
     )
     const { current_page, page_size, total_page, total_item } =
       result.data.page_info
@@ -77,13 +77,13 @@ export const getTrackingOverview = async (
 
 export const patchTracking = async (
   deliveryId: number,
-  payload: { tracking_number: number },
+  payload: { tracking_number: number }
 ): Promise<void> => {
   const response = await httpInstance.patch(
     `admins/deliveries/${deliveryId}/tracking-number`,
     {
       json: payload,
-    },
+    }
   )
   return response.json()
 }
@@ -106,7 +106,7 @@ export const patchDeliveryInfo = async (
     request?: string
     tracking_number?: string
     email: string
-  },
+  }
 ): Promise<void> => {
   const response = await httpInstance.put(`admins/deliveries/${deliveryId}`, {
     json: payload,

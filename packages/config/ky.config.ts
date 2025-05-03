@@ -3,7 +3,7 @@ import { devConsole } from '../utils/devConsole'
 
 const createApiClient = (
   prefixUrl: string,
-  headers?: Record<string, string>,
+  headers?: Record<string, string>
 ) => {
   return ky.create({
     prefixUrl: prefixUrl,
@@ -46,7 +46,7 @@ const createApiClient = (
           } catch (error) {
             devConsole.error(
               '[Response Error]: Failed to parse response',
-              error,
+              error
             )
             throw error
           }

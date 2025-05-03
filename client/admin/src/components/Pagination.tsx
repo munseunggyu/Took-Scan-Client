@@ -102,7 +102,7 @@ export const Pagination = ({
                     showToast(
                       '올바른 페이지 번호를 입력하세요.',
                       'error',
-                      'alert-circle',
+                      'alert-circle'
                     )
                     setInputPage('')
                   }

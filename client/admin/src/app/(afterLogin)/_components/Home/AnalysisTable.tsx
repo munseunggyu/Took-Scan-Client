@@ -37,7 +37,7 @@ export const AnalysisTable = () => {
               id="angle-right"
               className={clsx(
                 sortOrder === 'asc' ? 'rotate-90' : '-rotate-90',
-                'ml-1 text-blue-primary',
+                'ml-1 text-blue-primary'
               )}
               width={16}
               height={16}

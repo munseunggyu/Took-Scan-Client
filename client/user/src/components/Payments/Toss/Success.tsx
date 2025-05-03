@@ -36,17 +36,17 @@ export default function SuccessPage() {
   if (isLoading) return <div></div>
   if (data && data.success === false) {
     router.push(
-      `${route}/${name}/${orderId}fail?message=${encodeURIComponent(data.error.message)}`,
+      `${route}/${name}/${orderId}fail?message=${encodeURIComponent(data.error.message)}`
     )
     return null
   } else if (isError && data) {
     router.push(
-      `${route}/${name}/${orderId}/fail?message=${encodeURIComponent(data.error.message)}`,
+      `${route}/${name}/${orderId}/fail?message=${encodeURIComponent(data.error.message)}`
     )
     return null
   } else if (isError) {
     router.push(
-      `${route}/${name}/${orderId}/fail?message=${encodeURIComponent('서버 에러입니다. 관리자에게 문의주세요')}`,
+      `${route}/${name}/${orderId}/fail?message=${encodeURIComponent('서버 에러입니다. 관리자에게 문의주세요')}`
     )
     return null
   }
@@ -77,7 +77,7 @@ export default function SuccessPage() {
           variant="primary"
           onClick={() =>
             router.replace(
-              `/apply/scan?order=${encodeURIComponent(requestData.order)}&name=${name}&id=${orderId}`,
+              `/apply/scan?order=${encodeURIComponent(requestData.order)}&name=${name}&id=${orderId}`
             )
           }
         >

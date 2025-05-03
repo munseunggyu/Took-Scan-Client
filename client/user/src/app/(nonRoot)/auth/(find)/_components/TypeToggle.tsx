@@ -20,7 +20,7 @@ export const TypeToggle = () => {
         href={ID_FIND}
         className={clsx(
           style.basic,
-          pathname.startsWith(ID_FIND) ? style.active : style.inactive,
+          pathname.startsWith(ID_FIND) ? style.active : style.inactive
         )}
       >
         아이디 찾기
@@ -29,7 +29,7 @@ export const TypeToggle = () => {
         href="/auth/password/reset"
         className={clsx(
           style.basic,
-          pathname.startsWith(PASSWORD_RESET) ? style.active : style.inactive,
+          pathname.startsWith(PASSWORD_RESET) ? style.active : style.inactive
         )}
       >
         비밀번호 초기화

@@ -36,7 +36,7 @@ const ConsumerListPage = () => {
 
   const { openModal, closeModal } = useModal()
   const startDate = formatDate(
-    new Date(new Date().setMonth(new Date().getMonth() - 1)),
+    new Date(new Date().setMonth(new Date().getMonth() - 1))
   )
   const searchOptions = [
     // { label: '전체', value: 'undefined' },
@@ -92,14 +92,14 @@ const ConsumerListPage = () => {
           setSelectedMembers([])
         }}
         selectedUserIds={selectedMembers}
-      />,
+      />
     )
   }
 
   // 회원 체크 상태 업데이트
   const handleSelectMember = (userId: string, isChecked: boolean) => {
     setSelectedMembers((prev) =>
-      isChecked ? [...prev, userId] : prev.filter((id) => id !== userId),
+      isChecked ? [...prev, userId] : prev.filter((id) => id !== userId)
     )
   }
 
@@ -127,7 +127,7 @@ const ConsumerListPage = () => {
         group={group}
         onClose={closeModal}
         onSuccess={fetchGroups}
-      />,
+      />
     )
   }
 

@@ -39,7 +39,7 @@ export const ModalSheet = () => {
     <div
       className={clsx(
         'fixed inset-0 z-[9999] flex items-center justify-center',
-        'bg-black bg-opacity-50 backdrop-blur-sm',
+        'bg-black bg-opacity-50 backdrop-blur-sm'
       )}
       onClick={closeModal}
     >
@@ -47,7 +47,7 @@ export const ModalSheet = () => {
         className={clsx(
           'relative w-full bg-white',
           'shadow-xl transition-transform duration-300',
-          isFullScreen ? 'h-[100vh]' : 'mx-[1rem] max-w-[32rem] rounded-lg p-6',
+          isFullScreen ? 'h-[100vh]' : 'mx-[1rem] max-w-[32rem] rounded-lg p-6'
         )}
         onClick={(e) => e.stopPropagation()}
       >

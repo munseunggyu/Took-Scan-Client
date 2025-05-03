@@ -14,9 +14,9 @@ export const OrderCard = ({ data }: { data: Order }) => {
 
   const currentStepIndex = Math.max(
     steps.findIndex(
-      (step) => step.value.trim().toUpperCase() === currentStatus,
+      (step) => step.value.trim().toUpperCase() === currentStatus
     ),
-    0,
+    0
   )
 
   return (

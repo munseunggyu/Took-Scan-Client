@@ -9,7 +9,7 @@ import { useRecovery } from './_hooks/useRecovery'
 
 const restorationPage = () => {
   const startDate = formatDate(
-    new Date(new Date().setMonth(new Date().getMonth() - 1)),
+    new Date(new Date().setMonth(new Date().getMonth() - 1))
   )
   const sizeOption = [10, 20, 30]
   const endDate = formatDate(new Date())
@@ -58,7 +58,7 @@ const restorationPage = () => {
   const handleAllSelect = (type: number) => {
     if (type === 1) {
       setSelectedOrder(
-        restoreData?.orders?.map((order) => order.order_id) || [],
+        restoreData?.orders?.map((order) => order.order_id) || []
       )
       return
     }

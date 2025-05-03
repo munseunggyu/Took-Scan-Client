@@ -28,7 +28,7 @@ export const ConsentLabel = ({
           'text-black-600',
           size === 'sm' && 'text-2xs',
           size === 'lg' && 'text-sm',
-          consentStatus ? 'text-blue-primary' : 'text-black-600',
+          consentStatus ? 'text-blue-primary' : 'text-black-600'
         )}
       >
         <CheckButton

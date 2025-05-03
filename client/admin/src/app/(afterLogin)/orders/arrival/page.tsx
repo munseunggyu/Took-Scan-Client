@@ -32,7 +32,7 @@ const ArrivalPage = () => {
   const [totalPage, setTotalPage] = useState(0)
   const [totalCount, setTotlaCount] = useState(0)
   const startDate = formatDate(
-    new Date(new Date().setMonth(new Date().getMonth() - 1)),
+    new Date(new Date().setMonth(new Date().getMonth() - 1))
   )
   const endDate = formatDate(new Date())
   const initialSearchParams = {
@@ -60,7 +60,7 @@ const ArrivalPage = () => {
           isChecked: false,
           buttonText: '도착확인',
           status: order.status as OrderStatus,
-        })),
+        }))
       )
       setTotlaCount(data.page_info.total_item)
       setTotalPage(data.page_info.total_page)
@@ -76,8 +76,8 @@ const ArrivalPage = () => {
       prev.map((order) =>
         order.orderId === orderId
           ? { ...order, status: 'COMPANY_ARRIVED' as OrderStatus }
-          : order,
-      ),
+          : order
+      )
     )
   }
 
@@ -91,12 +91,12 @@ const ArrivalPage = () => {
             prev.map((order) =>
               selectedOrders.includes(order.orderId)
                 ? { ...order, status: 'COMPANY_ARRIVED' as OrderStatus }
-                : order,
-            ),
+                : order
+            )
           )
           setSelectedOrders([])
         }}
-      />,
+      />
     )
   }
 
@@ -109,13 +109,13 @@ const ArrivalPage = () => {
           setSelectedOrders([])
           fetchOrderList()
         }}
-      />,
+      />
     )
   }
 
   const handleSelectOrder = (orderId: string, isChecked: boolean) => {
     setSelectedOrders((prev) =>
-      isChecked ? [...prev, orderId] : prev.filter((id) => id !== orderId),
+      isChecked ? [...prev, orderId] : prev.filter((id) => id !== orderId)
     )
   }
 

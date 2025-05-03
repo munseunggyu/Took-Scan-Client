@@ -20,7 +20,7 @@ const Type = {
           : 'bg-blue-secondary text-blue-primary',
         size === 'sm'
           ? 'rounded-[0.25rem] px-2 py-1 text-xs'
-          : 'rounded-full px-4 py-1.5 text-sm',
+          : 'rounded-full px-4 py-1.5 text-sm'
       )}
     >
       {children}
@@ -32,7 +32,7 @@ const Type = {
       className={clsx(
         'rounded bg-blue-100 px-3 py-1',
         size === 'sm' ? 'text-xs' : 'text-base',
-        variant === 'primary' ? 'font-bold text-blue-700' : 'text-blue-500',
+        variant === 'primary' ? 'font-bold text-blue-700' : 'text-blue-500'
       )}
     >
       {children}
@@ -43,7 +43,7 @@ const Type = {
       className={clsx(
         'rounded bg-green-100 px-3 py-1',
         size === 'sm' ? 'text-xs' : 'text-base',
-        variant === 'primary' ? 'font-bold text-green-700' : 'text-green-500',
+        variant === 'primary' ? 'font-bold text-green-700' : 'text-green-500'
       )}
     >
       {children}

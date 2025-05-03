@@ -23,7 +23,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       children,
       ...props
     },
-    ref,
+    ref
   ) => {
     const baseStyles =
       'inline-flex items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-primary disabled:pointer-events-none group whitespace-nowrap'
@@ -53,7 +53,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           baseStyles,
           variantStyles[isDisabled],
           sizeStyles[size],
-          className,
+          className
         )}
         ref={ref}
         disabled={disabled}
@@ -70,7 +70,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
                 ? 'text-black-400'
                 : variant === 'secondary' || variant === 'tertiary'
                   ? 'text-blue-primary group-hover:text-white'
-                  : 'text-white',
+                  : 'text-white'
             )}
             width={20}
             height={20}
@@ -79,7 +79,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {children}
       </button>
     )
-  },
+  }
 )
 
 Button.displayName = 'Button'

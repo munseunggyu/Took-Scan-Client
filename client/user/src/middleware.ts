@@ -51,7 +51,7 @@ export async function middleware(req: NextRequest) {
               `${process.env.NEXT_PUBLIC_API_URL}/api/v1/auth/reissue/token`,
               {
                 headers: { Authorization: `Bearer ${refreshToken}` },
-              },
+              }
             )
             .json<{
               success: boolean
@@ -63,12 +63,12 @@ export async function middleware(req: NextRequest) {
             response.cookies.set(
               'access_token',
               reissueRes.data.access_token,
-              cookieOptions(3600),
+              cookieOptions(3600)
             )
             response.cookies.set(
               'refresh_token',
               reissueRes.data.refresh_token,
-              cookieOptions(),
+              cookieOptions()
             )
             return response
           }

@@ -29,7 +29,7 @@ const FunnelContext = createContext<{
 
 export function useFunnel<T extends string, C = unknown>(
   initialStep: T,
-  initialContext: C,
+  initialContext: C
 ): UseFunnelReturn<T, C> {
   const [step, setStep] = useState<T>(initialStep)
   const [context, setContext] = useState<C>(initialContext)
@@ -42,7 +42,7 @@ export function useFunnel<T extends string, C = unknown>(
     const currentStep = children.find(
       (child: ReactNode) =>
         isValidElement(child) &&
-        (child as React.ReactElement<StepProps>).props.name === step,
+        (child as React.ReactElement<StepProps>).props.name === step
     )
     return <>{currentStep}</> || <></>
   }

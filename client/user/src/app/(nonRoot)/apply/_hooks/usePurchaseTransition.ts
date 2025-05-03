@@ -7,7 +7,7 @@ import debounce from 'lodash/debounce'
 export function usePurchaseTransition(
   step: string,
   isDropdownOpen: boolean,
-  setIsDropdownOpen: (val: boolean) => void,
+  setIsDropdownOpen: (val: boolean) => void
 ) {
   const [transitionState, setTransitionState] = useState<
     'entering' | 'entered' | 'exiting'

@@ -72,7 +72,7 @@ export function usePhoneVerification({
       showToast(
         error instanceof Error ? error.message : '인증 실패',
         'error',
-        'warning-2',
+        'warning-2'
       )
       setVerificationCode('')
     } finally {

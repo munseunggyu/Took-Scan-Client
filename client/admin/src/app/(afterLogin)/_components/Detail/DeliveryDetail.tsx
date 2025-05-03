@@ -10,7 +10,7 @@ export const DeliveryDetail = () => {
   const orderId = String(params.orderId)
 
   const [deliveryData, setDeliveryData] = useState<OrderDeliveryRes | null>(
-    null,
+    null
   )
   const [loading, setLoading] = useState(true)
   const [isEditing, setIsEditing] = useState(false)

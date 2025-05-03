@@ -26,13 +26,13 @@ export const defaultTerms: Terms = {
 }
 
 export function isStep2(
-  context: ApplySteps[ApplyStep],
+  context: ApplySteps[ApplyStep]
 ): context is ApplySteps['Step2'] {
   return 'shippingInfo' in context
 }
 
 export function isStep3(
-  context: ApplySteps[ApplyStep],
+  context: ApplySteps[ApplyStep]
 ): context is ApplySteps['Step3'] {
   return 'terms' in context
 }

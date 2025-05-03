@@ -19,7 +19,7 @@ export const SuccessField = ({ copyData }: SuccessFieldProps) => {
             showToast(
               '클립보드에 복사를 실패했습니다.: ' + err,
               'error',
-              'warning-2',
+              'warning-2'
             )
           }
         }}

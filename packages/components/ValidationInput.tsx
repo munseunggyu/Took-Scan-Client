@@ -51,7 +51,7 @@ const ValidationInput = ({
                   ? 'text-text-disable'
                   : item.validationType === 3
                     ? 'text-blue-primary'
-                    : 'text-error',
+                    : 'text-error'
               )}
             >
               <Icon id="check" width={12} height={12} /> {item.label}

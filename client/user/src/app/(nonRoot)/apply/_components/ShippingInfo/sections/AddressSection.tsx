@@ -32,7 +32,7 @@ export function AddressSection({
       <SearchAddress
         closeModal={closeModal}
         onChange={(e) => handleChange('address', e.target.value)}
-      />,
+      />
     )
   }, [openModal, closeModal, handleChange])
 

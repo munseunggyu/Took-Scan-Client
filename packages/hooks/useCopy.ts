@@ -15,11 +15,11 @@ export const useCopy = () => {
           showToast(
             '클립보드 복사에 실패했습니다.: ' + error,
             'error',
-            'warning-2',
+            'warning-2'
           )
         })
     },
-    [showToast],
+    [showToast]
   )
 
   return copyText

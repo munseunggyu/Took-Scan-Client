@@ -14,19 +14,19 @@ export const useAsyncConfirmDialog = () => {
     openModal(
       <div>
         <Confirm title={title}>
-          <div className='flex gap-2 w-full'>
+          <div className="flex w-full gap-2">
             <p>{description}</p>
-            <Button className='w-full' onClick={handleConfirm}>
+            <Button className="w-full" onClick={handleConfirm}>
               확인
             </Button>
-            <Button className='w-full' onClick={handleCancel}>
+            <Button className="w-full" onClick={handleCancel}>
               취소
             </Button>
           </div>
         </Confirm>
-      </div>,
+      </div>
     )
-    return new Promise<boolean>(resolve => {
+    return new Promise<boolean>((resolve) => {
       dialogResolve = resolve
     })
   }, [])

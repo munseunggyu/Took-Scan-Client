@@ -33,7 +33,7 @@ export async function POST() {
       console.log('✅ 로그아웃 성공, 쿠키 삭제 중...')
       const response = NextResponse.json(
         { message: '로그아웃 완료' },
-        { status: 200 },
+        { status: 200 }
       )
 
       response.cookies.set('access_token', '', cookieOptions(0))
@@ -48,7 +48,7 @@ export async function POST() {
     console.error('❌ Error in /api/auth/logout:', error)
     return NextResponse.json(
       { error: 'Internal Server Error' },
-      { status: 500 },
+      { status: 500 }
     )
   }
 }

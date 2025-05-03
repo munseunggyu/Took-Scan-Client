@@ -22,7 +22,7 @@ export const Nav = ({ activeTab, onTabChange }: NavBarProps) => {
             'relative px-4 py-2 transition-colors duration-300 after:absolute after:bottom-[-0.7rem] after:left-0 after:h-[4px] after:w-full hover:text-blue-primary hover:after:bg-blue-primary lg:after:bottom-[-1.8rem]',
             activeTab === href
               ? 'text-blue-primary after:bg-blue-primary'
-              : 'text-white after:bg-transparent',
+              : 'text-white after:bg-transparent'
           )}
         >
           {label}

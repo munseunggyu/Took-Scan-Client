@@ -2,7 +2,7 @@
 
 import clsx from 'clsx'
 import React, { useState } from 'react'
-import { InputType } from 'zlib'
+import type { InputType } from 'zlib'
 import { HelperLabel, Icon } from '../../components'
 
 interface InputFieldProps {
@@ -39,7 +39,9 @@ export const InputField = ({
   className,
 }: InputFieldProps) => {
   const [isFocused, setIsFocused] = useState(false)
-  const [isPasswordVisible, setIsPasswordVisible] = useState(type !== 'password')
+  const [isPasswordVisible, setIsPasswordVisible] = useState(
+    type !== 'password'
+  )
 
   const getInputType = (type: InputType, isPasswordVisible: boolean) => {
     if (type === 'password') return isPasswordVisible ? 'text' : 'password'
@@ -53,7 +55,7 @@ export const InputField = ({
       return raw.replace(/^(\d{3})(\d{4})(\d{4})$/, '$1-$2-$3')
     }
     return raw.replace(/^(\d{3})(\d{0,4})(\d{0,4})$/, (_, p1, p2, p3) =>
-      [p1, p2, p3].filter(Boolean).join('-'),
+      [p1, p2, p3].filter(Boolean).join('-')
     )
   }
 
@@ -107,14 +109,16 @@ export const InputField = ({
       : { bg: 'bg-blue-secondary', txtColor: 'text-text-alternative' }
 
   return (
-    <div className={clsx('flex w-full max-w-[30rem] flex-col gap-2', className)}>
+    <div
+      className={clsx('flex w-full max-w-[30rem] flex-col gap-2', className)}
+    >
       <div
         className={clsx(
           'flex h-[3.125rem] items-center gap-1 rounded-md px-[1.12rem] py-3',
           'w-auto max-w-full sm:w-full',
           style.bg,
           isError && !disabled && 'border-status-error border',
-          isSuccess && !disabled && 'border-status-success border',
+          isSuccess && !disabled && 'border-status-success border'
         )}
       >
         {type === 'search' && (
@@ -123,7 +127,11 @@ export const InputField = ({
             width={16}
             height={16}
             className={clsx(
-              disabled ? 'text-black-800' : isFocused ? 'text-blue-primary' : 'text-black-600'
+              disabled
+                ? 'text-black-800'
+                : isFocused
+                  ? 'text-blue-primary'
+                  : 'text-black-600'
             )}
           />
         )}
@@ -141,7 +149,7 @@ export const InputField = ({
           defaultValue={defaultValue}
           className={clsx(
             'body2 text-normal w-full bg-transparent outline-none',
-            style.txtColor,
+            style.txtColor
           )}
           readOnly={readOnly}
         />
@@ -164,8 +172,20 @@ export const InputField = ({
         )}
       </div>
       {helperText && (
-        <span className={clsx('text-[0.75rem]', isError ? 'text-status-error' : isSuccess ? 'text-status-success' : '')}>
-          <HelperLabel size="sm" type={isError ? 'error' : isSuccess ? 'success' : 'default'}>
+        <span
+          className={clsx(
+            'text-[0.75rem]',
+            isError
+              ? 'text-status-error'
+              : isSuccess
+                ? 'text-status-success'
+                : ''
+          )}
+        >
+          <HelperLabel
+            size="sm"
+            type={isError ? 'error' : isSuccess ? 'success' : 'default'}
+          >
             {helperText}
           </HelperLabel>
         </span>

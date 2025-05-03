@@ -36,7 +36,7 @@ export const OrderActionButton = ({
   const stepForButton = steps.find(
     (step) =>
       step.value.trim().toUpperCase() ===
-      data.order_status?.trim().toUpperCase(),
+      data.order_status?.trim().toUpperCase()
   )
 
   const handleCtaClick = () => {
@@ -48,15 +48,15 @@ export const OrderActionButton = ({
         <CheckoutPage
           data={data}
           lastPath={guest ? '/guest/order/check' : '/profile/order'}
-        />,
+        />
       )
     } else if (status === 'PAYMENT_COMPLETED') {
       router.push(
-        `/apply/scan?order=${encodeURIComponent(data.order_number)}&name=${encodeURIComponent(data.receiver_name)}&id=${data.id}`,
+        `/apply/scan?order=${encodeURIComponent(data.order_number)}&name=${encodeURIComponent(data.receiver_name)}&id=${data.id}`
       )
     } else if (status === 'SCAN_IN_PROGRESS') {
       router.push(
-        `/apply/scan/progress?order=${encodeURIComponent(data.order_number)}&name=${encodeURIComponent(data.receiver_name)}&id=${data.id}`,
+        `/apply/scan/progress?order=${encodeURIComponent(data.order_number)}&name=${encodeURIComponent(data.receiver_name)}&id=${data.id}`
       )
     } else if (status === 'ALL_COMPLETED') {
       openModal(<DeliveryTracking orderData={data} />)

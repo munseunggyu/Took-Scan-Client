@@ -2,7 +2,8 @@
 
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { debounce } from 'lodash'
-import { ChangeEvent, useEffect, useRef, useState } from 'react'
+import type { ChangeEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Icon } from '../'
 import { searchAddress } from '../../../api'
 import { devConsole } from '../../../utils'
@@ -57,7 +58,7 @@ export const SearchAddress = ({ onChange, closeModal }: SearchAddressProps) => {
             lng: position.coords.longitude,
           })
         },
-        (error) => console.error(`Geolocation Error: ${error.message}`),
+        (error) => console.error(`Geolocation Error: ${error.message}`)
       )
     }
   }, [])
@@ -71,7 +72,7 @@ export const SearchAddress = ({ onChange, closeModal }: SearchAddressProps) => {
           fetchNextPage()
         }
       },
-      { root: null, rootMargin: '0px', threshold: 0.1 },
+      { root: null, rootMargin: '0px', threshold: 0.1 }
     )
     observer.observe(loadMoreRef.current)
     return () => {
@@ -113,8 +114,7 @@ export const SearchAddress = ({ onChange, closeModal }: SearchAddressProps) => {
               key={docIndex}
               className="hover:bg-blue-secondary w-full border-b border-gray-200 p-3 text-left"
               onClick={() => {
-                const addressValue =
-                  (doc as any).road_address_name || (doc as any).address_name
+                const addressValue = doc.road_address_name || doc.address_name
                 onChange({
                   target: { name: 'address', value: addressValue },
                 } as ChangeEvent<HTMLInputElement>)
@@ -130,11 +130,10 @@ export const SearchAddress = ({ onChange, closeModal }: SearchAddressProps) => {
                 />
                 <div className="flex w-full flex-col items-start justify-center">
                   <p className="font-semibold text-black">
-                    {(doc as any).place_name || (doc as any).address_name}
+                    {doc.place_name || doc.address_name}
                   </p>
                   <p className="text-sm text-zinc-500">
-                    {(doc as any).road_address_name ||
-                      (doc as any).address_name}
+                    {doc.road_address_name || doc.address_name}
                   </p>
                 </div>
               </div>

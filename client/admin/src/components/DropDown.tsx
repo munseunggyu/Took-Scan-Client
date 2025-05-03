@@ -58,7 +58,7 @@ const DropDown = ({
               </button>
             ))}
           </div>,
-          document.body,
+          document.body
         )}
     </div>
   )

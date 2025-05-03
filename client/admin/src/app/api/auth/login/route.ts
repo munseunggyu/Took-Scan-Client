@@ -44,7 +44,7 @@ export async function POST(request: Request) {
             code: '40300',
           },
         },
-        { status: 403 },
+        { status: 403 }
       )
     }
 
@@ -60,7 +60,7 @@ export async function POST(request: Request) {
             code: '40013',
           },
         },
-        { status: 400 },
+        { status: 400 }
       )
     }
 
@@ -79,7 +79,7 @@ export async function POST(request: Request) {
     console.error('❌ Error in /api/auth/login:', error)
     return NextResponse.json(
       { error: 'Internal Server Error' },
-      { status: 500 },
+      { status: 500 }
     )
   }
 }

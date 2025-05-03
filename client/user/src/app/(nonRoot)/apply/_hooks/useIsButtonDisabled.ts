@@ -7,7 +7,7 @@ import { isValidEmail } from '../_utils/purchaseUtils'
 
 export function useIsButtonDisabled(
   step: ApplyStep,
-  context: ApplySteps[ApplyStep],
+  context: ApplySteps[ApplyStep]
 ) {
   return useMemo(() => {
     // context.books가 undefined일 가능성이 없도록 기본값 []를 사용합니다.

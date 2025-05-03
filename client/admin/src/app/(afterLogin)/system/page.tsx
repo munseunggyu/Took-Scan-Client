@@ -65,7 +65,7 @@ const SystemPage = () => {
               className="px-6 py-3"
               onClick={() =>
                 openModal(
-                  <FileUploadModal setUploadedFileName={setUploadedFileName} />,
+                  <FileUploadModal setUploadedFileName={setUploadedFileName} />
                 )
               }
             >

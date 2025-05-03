@@ -19,7 +19,7 @@ const DeliverCheckModal = ({
     try {
       const response = await postOrderStatus(
         orderIds,
-        'COMPANY_ARRIVED' as OrderStatus,
+        'COMPANY_ARRIVED' as OrderStatus
       )
       if (response.success === true) {
         onSuccess()

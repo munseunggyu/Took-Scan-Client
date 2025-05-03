@@ -21,7 +21,7 @@ export const useSignValidation = () => {
     },
   ]
   const [idValidationList, setIdValidationList] = useState(
-    initialIdValidationList,
+    initialIdValidationList
   )
   const [idValidationMessage, setIdValidationMessage] = useState({
     success: '',
@@ -52,7 +52,7 @@ export const useSignValidation = () => {
           }
         }
         return item
-      }),
+      })
     )
 
     // 영문/숫자만 허용 체크
@@ -75,7 +75,7 @@ export const useSignValidation = () => {
           }
         }
         return item
-      }),
+      })
     )
 
     if (!lengthValid || !hasEnglish || !hasNumber) {
@@ -129,7 +129,7 @@ export const useSignValidation = () => {
     },
   ]
   const [pwValidationList, setPwValidationList] = useState(
-    initialPwValidationList,
+    initialPwValidationList
   )
   const [pwValidationMessage, setPwValidationMessage] = useState({
     success: '',
@@ -167,8 +167,8 @@ export const useSignValidation = () => {
       prev.map((item) =>
         item.label === '8~20자'
           ? { ...item, validationType: hasMinLength ? 3 : 2 }
-          : item,
-      ),
+          : item
+      )
     )
 
     // Check for English characters
@@ -177,8 +177,8 @@ export const useSignValidation = () => {
       prev.map((item) =>
         item.label === '영문'
           ? { ...item, validationType: hasEnglish ? 3 : 2 }
-          : item,
-      ),
+          : item
+      )
     )
 
     // Check for numbers
@@ -187,8 +187,8 @@ export const useSignValidation = () => {
       prev.map((item) =>
         item.label === '숫자'
           ? { ...item, validationType: hasNumber ? 3 : 2 }
-          : item,
-      ),
+          : item
+      )
     )
 
     // Check for special characters
@@ -197,8 +197,8 @@ export const useSignValidation = () => {
       prev.map((item) =>
         item.label === '특수문자'
           ? { ...item, validationType: hasSpecialChar ? 3 : 2 }
-          : item,
-      ),
+          : item
+      )
     )
     if (!hasMinLength || !hasEnglish || !hasNumber || !hasSpecialChar) {
       setUserInfo({ ...userInfo, confirmPassword: '' })
@@ -208,13 +208,13 @@ export const useSignValidation = () => {
 
     // 영문/숫자/특수문자 중 2가지 이상 포함 체크
     const validTypes = [hasEnglish, hasNumber, hasSpecialChar].filter(
-      Boolean,
+      Boolean
     ).length
     const hasMinTwoTypes = validTypes >= 2
 
     if (!hasMinTwoTypes) {
       failPasswordValidation(
-        '영문 / 숫자 / 특수문자 중 2가지 이상 포함되어야 합니다.',
+        '영문 / 숫자 / 특수문자 중 2가지 이상 포함되어야 합니다.'
       )
       return
     }
@@ -223,7 +223,7 @@ export const useSignValidation = () => {
 
     if (repeatedCharsRegex.test(password)) {
       failPasswordValidation(
-        '동일한 문자는 사용할 수 없어요. (ex.11111, aaaaa 등)',
+        '동일한 문자는 사용할 수 없어요. (ex.11111, aaaaa 등)'
       )
       return
     }
@@ -251,7 +251,7 @@ export const useSignValidation = () => {
 
     if (isSequential(password)) {
       failPasswordValidation(
-        '연속된 문자는 사용할 수 없어요. (ex.12345,abcde 등)',
+        '연속된 문자는 사용할 수 없어요. (ex.12345,abcde 등)'
       )
       return
     }

@@ -89,7 +89,7 @@ const FindIdPage = () => {
               )}
             </div>
           </Confirm>
-        </>,
+        </>
       )
     },
     onError: (err) => {
@@ -108,7 +108,7 @@ const FindIdPage = () => {
               </Button>
             </div>
           </Confirm>
-        </>,
+        </>
       )
     },
   })

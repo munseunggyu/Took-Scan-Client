@@ -53,7 +53,7 @@ const orderViewsPage = () => {
   const handleAllSelect = (type: number) => {
     if (type === 1) {
       setSelectedOrder(
-        restoreData?.orders?.map((order) => order.order_id) || [],
+        restoreData?.orders?.map((order) => order.order_id) || []
       )
       return
     }
@@ -105,7 +105,7 @@ const orderViewsPage = () => {
             },
           })
         }}
-      />,
+      />
     )
   }
 

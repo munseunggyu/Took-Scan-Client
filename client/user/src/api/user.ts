@@ -24,13 +24,13 @@ export const getUserDetail = async (): Promise<
 }
 
 export const updateUserDetail = async (
-  requestBody: UserDetailFetchRequest,
+  requestBody: UserDetailFetchRequest
 ): Promise<UserDetailFetchRes> =>
   httpInstance.put('users', { json: requestBody }).json()
 
 export const updatePW = async (
   old_password: string,
-  new_password: string,
+  new_password: string
 ): Promise<PWFetchRes> => {
   const response = await httpInstance.patch('auth/password', {
     json: {

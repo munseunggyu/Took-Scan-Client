@@ -23,7 +23,7 @@ export const Tooltip = ({
   })
   const tooltipRef = useRef(null)
   const handleMouseEnter = (
-    e: React.MouseEvent<HTMLDivElement | HTMLButtonElement, MouseEvent>,
+    e: React.MouseEvent<HTMLDivElement | HTMLButtonElement, MouseEvent>
   ) => {
     const rect = e.currentTarget.getBoundingClientRect()
     setIsVisible(true)
@@ -43,7 +43,7 @@ export const Tooltip = ({
 
   return (
     <div
-      onMouseOver={e => {
+      onMouseOver={(e) => {
         if (isClickable) return
         handleMouseEnter(e)
       }}
@@ -53,7 +53,7 @@ export const Tooltip = ({
       }}
     >
       <button
-        onClick={e => {
+        onClick={(e) => {
           if (!isClickable) return
           handleMouseEnter(e)
         }}
@@ -64,7 +64,7 @@ export const Tooltip = ({
         createPortal(
           <div
             ref={tooltipRef}
-            className='absolute right-2 flex min-w-[296px] max-w-[350px] flex-col rounded-2xl border border-text-disable bg-white '
+            className="border-text-disable absolute right-2 flex min-w-[296px] max-w-[350px] flex-col rounded-2xl border bg-white"
             style={{
               position: 'absolute',
               top: `${tooltip.y}px`,
@@ -74,7 +74,7 @@ export const Tooltip = ({
           >
             {children}
           </div>,
-          document.body,
+          document.body
         )}
     </div>
   )

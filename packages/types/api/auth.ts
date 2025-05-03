@@ -1,4 +1,4 @@
-import { AccountType } from '../'
+import type { AccountType } from '../'
 import type { Common } from '../api'
 import type { Provider } from '../common'
 
@@ -18,7 +18,7 @@ export type SendAuthCodeRes = Common<{
   try_cnt: number
 }>
 
-export type VerifyAuthCodeRes = Common<{}>
+export type VerifyAuthCodeRes = Common<object>
 
 export type FindSerialIdRes = Common<{
   provider: Provider

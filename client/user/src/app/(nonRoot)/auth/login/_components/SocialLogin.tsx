@@ -46,7 +46,7 @@ const SocialLogin = () => {
       }
       // 인스타그램 인앱 브라우저가 아니라면 기본 링크 동작 그대로 진행
     },
-    [lastPath, OAUTH_BASE_URL],
+    [lastPath, OAUTH_BASE_URL]
   )
 
   return (

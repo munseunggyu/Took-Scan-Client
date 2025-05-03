@@ -258,7 +258,7 @@ export const OrderColumns = ({
           <div>
             <DropDown
               options={orderStatusList.filter(
-                (status) => status.value !== 'undefined',
+                (status) => status.value !== 'undefined'
               )}
               onChange={(value) => {
                 changeStatus(value as OrderStatus)

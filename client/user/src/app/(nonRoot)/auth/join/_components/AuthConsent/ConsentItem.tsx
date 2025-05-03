@@ -11,7 +11,12 @@ interface ConsentItemProps {
   disabled?: boolean
 }
 
-export const ConsentItem = ({ term, isChecked, onClick, disabled }: ConsentItemProps) => {
+export const ConsentItem = ({
+  term,
+  isChecked,
+  onClick,
+  disabled,
+}: ConsentItemProps) => {
   const { openModal, closeModal, setFullScreen } = useModal()
   const { agreement, setAgreement } = useJoinContext()
 
@@ -22,10 +27,7 @@ export const ConsentItem = ({ term, isChecked, onClick, disabled }: ConsentItemP
   const openTermModal = () => {
     setFullScreen(true)
     openModal(
-      <div
-        role="dialog"
-        aria-labelledby="modal-title"
-      >
+      <div role="dialog" aria-labelledby="modal-title">
         <h3 id="modal-title" className="flex items-center px-5 py-4 h3">
           <span className="relative top-[1.5px] truncate">{term.title}</span>
           <button className="ml-auto" onClick={closeModal}>
@@ -50,7 +52,7 @@ export const ConsentItem = ({ term, isChecked, onClick, disabled }: ConsentItemP
             {term.content}
           </div>
         </div>
-      </div>,
+      </div>
     )
   }
 
@@ -76,7 +78,7 @@ export const ConsentItem = ({ term, isChecked, onClick, disabled }: ConsentItemP
                   }),
                   checked: !prev[String(term.id)]?.checked,
                 },
-              }),
+              })
             )
           }
         }}

@@ -7,7 +7,7 @@ import type { ShippingInfo } from '@/app/(nonRoot)/apply/_types/apply'
 
 export function useMakeOrderRequest(
   books: Books[],
-  shippingInfo: ShippingInfo,
+  shippingInfo: ShippingInfo
 ) {
   // 만약 더 복잡한 로직이 생긴다면 여기에 작성
   const orderRequest: OrderRequest = {

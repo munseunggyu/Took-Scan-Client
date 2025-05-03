@@ -1,4 +1,4 @@
-import { EasyPaymentProvider, PaymentMethod } from '../../../types' // @/types로 import하니 에러 발생?
+import type { EasyPaymentProvider, PaymentMethod } from '../../../types' // @/types로 import하니 에러 발생?
 
 interface PaymentLabelProps {
   label: string

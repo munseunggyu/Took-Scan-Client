@@ -1,7 +1,7 @@
 'use client'
 
 import { Icon } from '../'
-import { OrderStatus } from '../../../types' // OrderStatus 타입 import
+import type { OrderStatus } from '../../../types' // OrderStatus 타입 import
 
 const tagStyles = {
   APPLY_COMPLETED: {

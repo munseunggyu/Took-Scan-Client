@@ -69,7 +69,7 @@ const TermItem = ({
               'w-full bg-transparent pb-[6px] outline-none placeholder:text-text-alternative',
               editModeColor.border_b,
               editModeColor.title,
-              editModeColor.textColor,
+              editModeColor.textColor
             )}
             placeholder="약관 제목을 입력해주세요."
             type="text"
@@ -88,7 +88,7 @@ const TermItem = ({
             value={content}
             className={clsx(
               'w-full resize-none bg-transparent pb-[6px] outline-none caption2 placeholder:text-text-alternative',
-              editModeColor.textColor,
+              editModeColor.textColor
             )}
             disabled={!isEditMode}
             placeholder="약관 내용을 입력해주세요."

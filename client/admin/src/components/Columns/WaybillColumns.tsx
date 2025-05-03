@@ -146,7 +146,7 @@ export const WaybillColumns: ColumnDef<Option>[] = [
                 alert('운송장 번호 업데이트 실패')
               }
             }}
-          />,
+          />
         )
       }
       return (

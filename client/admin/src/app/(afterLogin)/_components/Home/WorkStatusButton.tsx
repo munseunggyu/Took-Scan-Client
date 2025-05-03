@@ -28,7 +28,7 @@ export const WorkStatusButton = ({
         className={clsx(
           iconId === 'error-circle' || iconId === 'tools'
             ? 'text-error'
-            : 'text-blue-primary',
+            : 'text-blue-primary'
         )}
       />
       <span className="btn2">{children}</span>

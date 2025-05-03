@@ -61,7 +61,7 @@ export const useUpdateTerms = ({
       if (is_visible) {
         const maxSortOrder = Math.max(
           ...updatedTerms.map((term) => term.sort_order),
-          0,
+          0
         )
 
         const [targetTerm] = updatedTerms.splice(targetIndex, 1)
@@ -79,7 +79,7 @@ export const useUpdateTerms = ({
 
         const [targetTerm] = updatedTerms.splice(targetIndex, 1)
         const insertIndex = updatedTerms.findIndex(
-          (term) => term.sort_order > maxVisibleSortOrder,
+          (term) => term.sort_order > maxVisibleSortOrder
         )
         if (insertIndex === -1) {
           updatedTerms.push({

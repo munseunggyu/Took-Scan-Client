@@ -1,6 +1,6 @@
 'use client'
 
-import { NavigateOptions } from 'next/dist/shared/lib/app-router-context.shared-runtime'
+import type { NavigateOptions } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef } from 'react'
 import { useAsyncConfirmDialog } from '.'
@@ -21,7 +21,7 @@ export const ConfirmLeaveSheet = ({
     const originPush = router.push
     const newPush = async (
       href: string,
-      options?: NavigateOptions | undefined,
+      options?: NavigateOptions | undefined
     ): Promise<void> => {
       if (isConfirm) {
         originPush(href, options)

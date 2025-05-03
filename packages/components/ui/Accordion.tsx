@@ -1,7 +1,8 @@
 'use client'
 
 import clsx from 'clsx'
-import { JSX, useState } from 'react'
+import type { JSX } from 'react'
+import { useState } from 'react'
 import { CheckButton, Icon } from '../../components'
 
 interface AccordionProps {
@@ -32,7 +33,7 @@ export const Accordion = ({
               id="arrow"
               className={clsx(
                 'transition-transform',
-                isOpen ? 'rotate-180' : 'rotate-0',
+                isOpen ? 'rotate-180' : 'rotate-0'
               )}
             />
           </button>
