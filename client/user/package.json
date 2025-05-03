@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --fix --cache",
-    "prettier": "prettier '**/*.{js,ts,tsx,json,yaml,md}' --write --cache",
+    "prettier": "prettier 'src/**/*.{js,ts,tsx,json,yaml,md}' --write --cache",
     "format": "pnpm prettier && pnpm lint",
     "analyze": "ANALYZE=true pnpm run build"
   
