@@ -2,5 +2,12 @@
   "name": "@tookscan/api",
   "version": "1.0.0",
   "type": "module",
-  "main": "./index.ts"
+  "main": "./index.ts",
+  "scripts": {
+    "lint": "eslint . --fix",
+    "prettier": "prettier '**/*.{js,ts,tsx,json,yaml,md}' --write",
+    "format": "pnpm prettier && pnpm lint"
+  },
+  "prettier": "@shared/prettier",
+  "eslint": "@shared/eslint"
 }

@@ -2,12 +2,7 @@
   "name": "@shared/eslint",
   "version": "1.0.0",
   "description": "Shared ESLint configuration for TookScan",
-  "files": [
-    "base.js",
-    "next.js",
-    "react-internal.js",
-    "next.d.ts"
-  ],
+  "type": "module",
   "peerDependencies": {
     "@typescript-eslint/eslint-plugin": "^7.3.0",
     "@typescript-eslint/parser": "^7.3.0",
