@@ -1,3 +1,3 @@
-import shard from '@shared/eslint/eslint.config.js';
+import shared from '@shared/eslint/eslint.config.js'
 
-export default shard
+export default shared
