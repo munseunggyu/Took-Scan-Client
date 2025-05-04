@@ -13,7 +13,5 @@
     "@shared/prettier": "workspace:*",
     "@shared/eslint": "workspace:*",
     "typescript": "^5"
-  },
-  "prettier": "@shared/prettier",
-  "eslint": "@shared/eslint"
+  }
 }

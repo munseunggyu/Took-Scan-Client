@@ -24,7 +24,5 @@
     "prettier": "^3.4.2",
     "prettier-plugin-tailwindcss": "^0.6.9",
     "typescript": "^5"
-  },
-  "prettier": "@shared/prettier",
-  "eslint": "@shared/eslint"
+  }
 }
