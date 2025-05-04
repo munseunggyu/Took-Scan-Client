@@ -8,6 +8,7 @@ import {
   InputField,
   TitleLabel,
 } from '@tookscan/components'
+import { useToast } from '@tookscan/hooks'
 import {
   formatWon,
   validateKR_EN_NUM_SPACE,
@@ -33,6 +34,7 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
     restoreOption: undefined,
     isChecked: true,
   })
+  const { showToast } = useToast()
   const [bookNameError, setBookNameError] = useState(false)
   const [bookPagesError, setBookPagesError] = useState(false)
 
@@ -99,6 +101,7 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
       ...context,
       books: [...(context.books || []), { ...currentBook, id: uuidv4() }],
     })
+    showToast(`${currentBook.name} 책을 담았어요.`, 'success')
     handleReset()
 
     setTimeout(() => {
@@ -199,25 +202,27 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
       </Section>
       <BottomActionBar>
         <div className="flex">
-          <Button
-            size="md"
-            type="button"
-            variant={
-              isAddBookValid
-                ? hasBooks
-                  ? 'blue_shadow'
-                  : 'primary'
-                : 'disabled'
-            }
-            onClick={handleCart}
-            className="w-full rounded-none font-semibold h2"
-            disabled={!isAddBookValid}
-          >
-            {!isShowPrice && hasBooks
-              ? '더 '
-              : `${formatWon(calculatePrice(currentBook))}원 `}
-            담기
-          </Button>
+          {context.books.length < 20 && (
+            <Button
+              size="md"
+              type="button"
+              variant={
+                isAddBookValid
+                  ? hasBooks
+                    ? 'blue_shadow'
+                    : 'primary'
+                  : 'disabled'
+              }
+              onClick={handleCart}
+              className="w-full rounded-none font-semibold h2"
+              disabled={!isAddBookValid}
+            >
+              {!isShowPrice && hasBooks
+                ? '더 '
+                : `${formatWon(calculatePrice(currentBook))}원 `}
+              담기
+            </Button>
+          )}
           {hasBooks && (
             <Button
               size="md"

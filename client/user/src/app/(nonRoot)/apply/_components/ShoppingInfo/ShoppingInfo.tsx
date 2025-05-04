@@ -1,12 +1,16 @@
 'use client'
 
 import { BottomActionBar, Button } from '@tookscan/components'
+import { formatWon } from '@tookscan/utils'
+import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
+import { finalCost } from '../../_utils/calculateBookPrice'
 import { CouponSection } from './sections/CouponSection'
 import OnedayCard from './sections/OnedayCard'
 import PricingSection from './sections/PricingSection'
 import ShoppingCard from './sections/ShoppingCard'
 
-const ShoppingInfo = () => {
+const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
+  const { context, onedayScan } = useApplyFunnelStore()
   return (
     <div>
       <div className="flex flex-col gap-2 px-4">
@@ -16,8 +20,17 @@ const ShoppingInfo = () => {
       </div>
       <PricingSection />
       <BottomActionBar>
-        <Button size="md" variant="primary" className="w-full rounded-none">
-          주문 확인하기
+        <Button
+          size="md"
+          variant="primary"
+          className="w-full rounded-none h2"
+          onClick={goToNextStep}
+        >
+          {formatWon(
+            finalCost(context.books, context.couponInfo, onedayScan),
+            false
+          )}{' '}
+          주문하기
         </Button>
       </BottomActionBar>
     </div>
