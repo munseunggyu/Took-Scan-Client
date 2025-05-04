@@ -114,7 +114,10 @@ export const SearchAddress = ({ onChange, closeModal }: SearchAddressProps) => {
               key={docIndex}
               className="hover:bg-blue-secondary w-full border-b border-gray-200 p-3 text-left"
               onClick={() => {
-                const addressValue = doc.road_address_name || doc.address_name
+                const addressValue =
+                  'road_address_name' in doc
+                    ? doc.road_address_name
+                    : doc.address_name
                 onChange({
                   target: { name: 'address', value: addressValue },
                 } as ChangeEvent<HTMLInputElement>)
@@ -130,10 +133,12 @@ export const SearchAddress = ({ onChange, closeModal }: SearchAddressProps) => {
                 />
                 <div className="flex w-full flex-col items-start justify-center">
                   <p className="font-semibold text-black">
-                    {doc.place_name || doc.address_name}
+                    {'place_name' in doc ? doc.place_name : doc.address_name}
                   </p>
                   <p className="text-sm text-zinc-500">
-                    {doc.road_address_name || doc.address_name}
+                    {'road_address_name' in doc
+                      ? doc.road_address_name
+                      : doc.address_name}
                   </p>
                 </div>
               </div>
