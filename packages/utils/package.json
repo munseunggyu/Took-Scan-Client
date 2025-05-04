@@ -8,6 +8,12 @@
     "prettier": "prettier '**/*.{js,ts,tsx,json,yaml,md}' --write",
     "format": "pnpm prettier && pnpm lint"
   },
+    "devDependencies": {
+    "@shared/tailwind": "workspace:*",
+    "@shared/prettier": "workspace:*",
+    "@shared/eslint": "workspace:*",
+    "typescript": "^5"
+  },
   "prettier": "@shared/prettier",
   "eslint": "@shared/eslint"
 }
