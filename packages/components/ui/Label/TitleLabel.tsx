@@ -16,16 +16,14 @@ export const TitleLabel = ({
   return (
     <div
       className={clsx(
-        'inline-flex flex-col items-start p-2',
+        'inline-flex flex-col items-start',
         size === 'lg' && 'gap-2',
         size === 'sm' && 'gap-1'
       )}
     >
       <h2
         className={clsx(
-          'flex gap-1 font-semibold leading-[1.5rem] tracking-[-0.00281rem]',
-          size === 'lg' && 'text-lg',
-          size === 'sm' && 'text-base',
+          'btn1 flex gap-1 font-semibold leading-[1.5rem] tracking-[-0.00281rem]',
           type === 'disabled' && 'text-black-200',
           type !== 'disabled' && 'text-black-800'
         )}
@@ -34,15 +32,7 @@ export const TitleLabel = ({
         {type === 'required' && <span className="text-blue-primary">*</span>}
       </h2>
       {description && (
-        <p
-          className={clsx(
-            'text-black-600',
-            size === 'lg' && 'text-xs',
-            size === 'sm' && 'text-2xs'
-          )}
-        >
-          {description}
-        </p>
+        <p className={clsx('text-black-600 caption1')}>{description}</p>
       )}
     </div>
   )
