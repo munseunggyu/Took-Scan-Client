@@ -64,7 +64,7 @@ const Apply = () => {
         className={clsx(
           'flex w-full max-w-[72rem] flex-col items-center',
           step === 'Step2' ? '' : 'px-4',
-          'py-10 sm:py-16 md:py-20'
+          'py-8 sm:py-16 md:py-20'
         )}
       >
         <SetpSection

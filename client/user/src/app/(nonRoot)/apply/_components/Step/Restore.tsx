@@ -15,25 +15,25 @@ const Restore = ({ title, price, type, isClicked, onClick }: RestoreProps) => {
     <button
       type="button"
       className={clsx(
-        'mx-auto flex max-h-[7rem] w-full items-center justify-between overflow-hidden rounded-xl pl-6 pr-6 transition-colors',
+        'mx-auto flex h-[124px] w-full flex-1 flex-col justify-between gap-4 overflow-hidden rounded-xl border p-3 transition-colors',
 
         'py-4',
-        isClicked ? 'bg-blue-primary' : 'bg-blue-secondary'
+        isClicked ? 'border-blue-light bg-blue-secondary' : 'border-black-300'
       )}
       onClick={onClick}
     >
       <div
         className={clsx(
-          'flex flex-col',
-          isClicked ? 'text-white' : 'text-black-400'
+          'text-start',
+          isClicked ? 'text-blue-primary' : 'text-black-400'
         )}
       >
-        <h3 className="mx-auto flex h-3 whitespace-nowrap font-bold">
-          {title}
-        </h3>
-        <p className="mt-[0.4rem] flex body2">+{formatWon(price)}</p>
+        <h3 className="btn2">{title}</h3>
+        <p className="caption2">+{formatWon(price)}</p>
       </div>
-      <RestoreIcon type={type} isClicked={isClicked} />
+      <div className="ml-auto">
+        <RestoreIcon type={type} isClicked={isClicked} />
+      </div>
     </button>
   )
 }

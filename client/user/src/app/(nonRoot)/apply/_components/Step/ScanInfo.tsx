@@ -1,9 +1,14 @@
 'use client'
 
 import { Restore, Section } from '@/app/(nonRoot)/apply/_components'
-import type { Books } from '@/types/book'
+import type { Books, RestoreOption } from '@/types/book'
 import { InputField, TitleLabel } from '@tookscan/components'
 import { useIsMobile } from '@tookscan/hooks'
+import {
+  formatWon,
+  validateKR_EN_NUM_SPACE,
+  validateNumber,
+} from '@tookscan/utils'
 import clsx from 'clsx'
 import type { FormEvent } from 'react'
 import { useState } from 'react'
@@ -11,9 +16,9 @@ import { v4 as uuidv4 } from 'uuid'
 import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 
 const restoreOptions = [
-  { type: 'DISCARD', title: '버려줘요', price: 0 },
-  { type: 'RAW', title: '낱장으로 받을게요', price: 0 },
-  { type: 'SPRING', title: '스프링으로 묶어주세요', price: 4000 },
+  { type: 'DISCARD', title: '받지 않음', price: 0 },
+  { type: 'RAW', title: '낱장으로 받음', price: 0 },
+  { type: 'SPRING', title: '스프링 제본', price: 4000 },
 ]
 
 interface ScanInfoProps {
@@ -29,6 +34,8 @@ const ScanInfo = ({ goToNextStep }: ScanInfoProps) => {
     restoreOption: undefined,
     isChecked: true,
   })
+  const [bookNameError, setBookNameError] = useState(false)
+  const [bookPagesError, setBookPagesError] = useState(false)
 
   if (typeof window !== 'undefined') {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -40,7 +47,40 @@ const ScanInfo = ({ goToNextStep }: ScanInfoProps) => {
     key: keyof Books,
     value: string | number | undefined
   ) => {
-    setCurrentBook((prev) => ({ ...prev, [key]: value }))
+    if (
+      key === 'name' &&
+      typeof value === 'string' &&
+      validateKR_EN_NUM_SPACE(value) &&
+      value.length <= 20
+    ) {
+      if (value.length === 1) {
+        setBookNameError(true)
+      } else {
+        setBookNameError(false)
+      }
+      setCurrentBook((prev) => ({ ...prev, [key]: value }))
+      return
+    }
+
+    if (key === 'pages' && typeof value === 'string' && validateNumber(value)) {
+      // 6자리 초과 입력 불가능
+      if (value.length > 6) {
+        return
+      }
+      if (Number(value) > 10000) {
+        setBookPagesError(true)
+      } else {
+        setBookPagesError(false)
+      }
+
+      setCurrentBook((prev) => ({ ...prev, [key]: Number(value) }))
+      return
+    }
+
+    if (key === 'restoreOption' && typeof value === 'string') {
+      setCurrentBook((prev) => ({ ...prev, [key]: value as RestoreOption }))
+      return
+    }
   }
 
   const handleReset = () => {
@@ -83,63 +123,87 @@ const ScanInfo = ({ goToNextStep }: ScanInfoProps) => {
     <form
       id="scan-form"
       onSubmit={handleCart}
-      className="flex w-full flex-col gap-4 px-4"
+      className="flex w-full flex-col gap-[14px] px-4 py-6"
     >
       <Section>
         <TitleLabel
           size="lg"
-          type="required"
-          title="1. 책 별명"
-          description="맡겨주실 책의 제목을 적어주세요."
+          title="책 별명"
+          description="PDF로 변환하려는 책 이름을 입력해주세요."
         />
         <InputField
           type="simple"
           value={currentBook.name}
-          suffix={`${currentBook.name.length}/30`}
+          suffix={`${currentBook.name.length}/20`}
           onChange={(e) => handleChange('name', e.target.value.slice(0, 30))}
-          placeholder="아낌없이 주는 나무"
-          className="max-w-full"
+          placeholder="2글자 이상 입력, 특수분자 불가"
+          className="mt-1 max-w-full body2"
+          suffixColor={
+            currentBook.name.length === 20
+              ? 'text-error'
+              : currentBook.name.length > 0
+                ? 'text-normal'
+                : 'text-black-400'
+          }
         />
+        <p className="px-1 text-error caption1">
+          {bookNameError
+            ? '책 이름은 2글자 이상 입력, 특수분자 불가합니다.'
+            : '\u00A0'}
+        </p>
       </Section>
       <Section>
         <TitleLabel
           size="lg"
-          type="required"
-          title="2. 페이지 수"
-          description="툭스캔에 도착하면 검수를 거쳐 최종 견적이 업데이트됩니다."
+          title="페이지 수"
+          description="신청하는 책의 총 페이지 수를 입력해주세요."
         />
         <InputField
-          type="simple"
+          type="number"
           value={currentBook.pages || ''}
-          suffix="page"
-          onChange={(e) =>
-            /^\d*$/.test(e.target.value)
-              ? handleChange(
-                  'pages',
-                  e.target.value ? Number(e.target.value) : undefined
-                )
-              : null
+          suffix={`${formatWon(currentBook.pages || 0, false)}/10,000`}
+          suffixColor={
+            currentBook.pages && currentBook.pages >= 10000
+              ? 'text-error'
+              : currentBook.pages && currentBook.pages > 0
+                ? 'text-normal'
+                : 'text-black-400'
           }
-          placeholder="700"
-          helperText="1페이지 / 10원"
-          className="max-w-full"
+          onChange={(e) => {
+            handleChange('pages', e.target.value)
+          }}
+          placeholder="10,000페이지 까지 신청 가능"
+          className="mt-1 max-w-full"
         />
+        <p className="px-1 text-error caption1">
+          {bookPagesError
+            ? currentBook.pages === 0
+              ? '1페이지 이상 주문할 수 있어요.'
+              : '10,000페이지 이하만 주문할 수 있어요.'
+            : '\u00A0'}
+        </p>
       </Section>
       <Section>
-        <TitleLabel size="lg" type="required" title="3. 책 복원 옵션 선택" />
-        <div className={clsx('flex flex-col gap-2')}>
+        <TitleLabel
+          size="lg"
+          title="복원 옵션"
+          description="PDF로 변환한 후 책은 어떻게 받을지 선택해주세요."
+        />
+        <div className={clsx('mt-2 flex gap-1')}>
           {restoreOptions.map(({ type, title, price }, index) => (
-            <div className="flex flex-col" key={index}>
-              <Restore
-                type={type as 'RAW' | 'SPRING' | 'DISCARD'}
-                title={title}
-                price={price}
-                isClicked={currentBook.restoreOption === type}
-                onClick={() => handleChange('restoreOption', type)}
-              />
-            </div>
+            <Restore
+              key={index}
+              type={type as 'RAW' | 'SPRING' | 'DISCARD'}
+              title={title}
+              price={price}
+              isClicked={currentBook.restoreOption === type}
+              onClick={() => handleChange('restoreOption', type)}
+            />
           ))}
         </div>
+        <p className="mt-2.5 text-text-assistive caption1">
+          *스프링으로 묶어서 받을 경우, 스프링 제단 비용이 발생해요.
+        </p>
       </Section>
     </form>
   )
