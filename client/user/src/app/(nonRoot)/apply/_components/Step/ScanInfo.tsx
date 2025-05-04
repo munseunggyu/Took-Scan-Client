@@ -2,18 +2,22 @@
 
 import { Restore, Section } from '@/app/(nonRoot)/apply/_components'
 import type { Books, RestoreOption } from '@/types/book'
-import { InputField, TitleLabel } from '@tookscan/components'
-import { useIsMobile } from '@tookscan/hooks'
+import {
+  BottomActionBar,
+  Button,
+  InputField,
+  TitleLabel,
+} from '@tookscan/components'
 import {
   formatWon,
   validateKR_EN_NUM_SPACE,
   validateNumber,
 } from '@tookscan/utils'
 import clsx from 'clsx'
-import type { FormEvent } from 'react'
 import { useState } from 'react'
 import { v4 as uuidv4 } from 'uuid'
 import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
+import { calculatePrice } from '../../_utils/calculateBookPrice'
 
 const restoreOptions = [
   { type: 'DISCARD', title: '받지 않음', price: 0 },
@@ -21,13 +25,8 @@ const restoreOptions = [
   { type: 'SPRING', title: '스프링 제본', price: 4000 },
 ]
 
-interface ScanInfoProps {
-  goToNextStep: () => void
-}
-
-const ScanInfo = ({ goToNextStep }: ScanInfoProps) => {
+const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
   const { context, setStep } = useApplyFunnelStore()
-  const { isLargeScreen } = useIsMobile()
   const [currentBook, setCurrentBook] = useState<Books>({
     name: '',
     pages: undefined,
@@ -37,11 +36,12 @@ const ScanInfo = ({ goToNextStep }: ScanInfoProps) => {
   const [bookNameError, setBookNameError] = useState(false)
   const [bookPagesError, setBookPagesError] = useState(false)
 
-  if (typeof window !== 'undefined') {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    ;(window as any).__scanFormValid =
-      currentBook.name && currentBook.pages && currentBook.restoreOption
-  }
+  const isShowPrice =
+    currentBook.name.length > 1 && currentBook.pages && currentBook.pages > 0
+
+  const isAddBookValid = isShowPrice && !!currentBook.restoreOption
+
+  const hasBooks = context.books?.length > 0
 
   const handleChange = (
     key: keyof Books,
@@ -92,12 +92,8 @@ const ScanInfo = ({ goToNextStep }: ScanInfoProps) => {
     })
   }
 
-  const handleCart = (e: FormEvent<HTMLFormElement>) => {
+  const handleCart = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault()
-
-    if (!isLargeScreen) {
-      goToNextStep()
-    }
 
     setStep({
       ...context,
@@ -120,11 +116,7 @@ const ScanInfo = ({ goToNextStep }: ScanInfoProps) => {
   }
 
   return (
-    <form
-      id="scan-form"
-      onSubmit={handleCart}
-      className="flex w-full flex-col gap-[14px] px-4 py-6"
-    >
+    <form className="flex w-full flex-col gap-[14px] px-4 py-6">
       <Section>
         <TitleLabel
           size="lg"
@@ -205,6 +197,39 @@ const ScanInfo = ({ goToNextStep }: ScanInfoProps) => {
           *스프링으로 묶어서 받을 경우, 스프링 제단 비용이 발생해요.
         </p>
       </Section>
+      <BottomActionBar>
+        <div className="flex">
+          <Button
+            size="md"
+            type="button"
+            variant={
+              isAddBookValid
+                ? hasBooks
+                  ? 'blue_shadow'
+                  : 'primary'
+                : 'disabled'
+            }
+            onClick={handleCart}
+            className="w-full rounded-none font-semibold h2"
+            disabled={!isAddBookValid}
+          >
+            {!isShowPrice && hasBooks
+              ? '더 '
+              : `${formatWon(calculatePrice(currentBook))}원 `}
+            담기
+          </Button>
+          {hasBooks && (
+            <Button
+              size="md"
+              variant="primary"
+              className="w-full rounded-none h2"
+              onClick={goToNextStep}
+            >
+              주문 확인하기 ({context.books?.length})
+            </Button>
+          )}
+        </div>
+      </BottomActionBar>
     </form>
   )
 }

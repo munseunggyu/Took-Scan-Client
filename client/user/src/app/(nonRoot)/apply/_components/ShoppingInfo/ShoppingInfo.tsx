@@ -1,5 +1,6 @@
 'use client'
 
+import { BottomActionBar, Button } from '@tookscan/components'
 import { CouponSection } from './sections/CouponSection'
 import OnedayCard from './sections/OnedayCard'
 import PricingSection from './sections/PricingSection'
@@ -14,6 +15,11 @@ const ShoppingInfo = () => {
         <CouponSection />
       </div>
       <PricingSection />
+      <BottomActionBar>
+        <Button size="md" variant="primary" className="w-full rounded-none">
+          주문 확인하기
+        </Button>
+      </BottomActionBar>
     </div>
   )
 }

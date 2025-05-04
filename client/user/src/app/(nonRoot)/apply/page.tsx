@@ -13,7 +13,7 @@ import type { ApplyStep } from './_types/funnel'
 
 const Apply = () => {
   // Zustand 스토어로부터 상태와 업데이트 함수 사용
-  const { step, goToPrevStep, goToNextStep, totalSteps, currentStepNumber } =
+  const { step, goToPrevStep, totalSteps, currentStepNumber, goToNextStep } =
     useStepNavigation()
   const { setShowExitModal, setTargetPath } = useExitPreventionStore()
   const { isLogin, isLoading: authIsLoading } = useAuth()

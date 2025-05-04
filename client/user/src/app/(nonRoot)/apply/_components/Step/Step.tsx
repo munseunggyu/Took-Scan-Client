@@ -4,7 +4,6 @@ import { useIsMobile } from '@tookscan/hooks'
 import clsx from 'clsx'
 import { ShoppingInfo } from '..'
 import type { ApplyStep } from '../../_types/funnel'
-import ApplyBottomActionBar from './ApplyBottomActionBar'
 import ScanInfo from './ScanInfo'
 import TermsAgreement from './TermsAgreement'
 
@@ -49,7 +48,7 @@ const StepSheet = ({ step, goToNextStep }: StepSheetProps) => {
     >
       {renderStepContent()}
 
-      <ApplyBottomActionBar step={step} goToNextStep={goToNextStep} />
+      {/* <ApplyBottomActionBar step={step} goToNextStep={goToNextStep} /> */}
     </div>
   )
 }

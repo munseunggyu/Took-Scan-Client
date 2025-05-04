@@ -90,6 +90,5 @@ export const finalCost = (
   const delivery = deliveryCost(books)
   const foundation = foundationFee(books)
   const discount = discountCost(books, couponInfo)
-  console.log(total, onedayScan, delivery, foundation, discount)
   return total + onedayScan + delivery + foundation - discount
 }

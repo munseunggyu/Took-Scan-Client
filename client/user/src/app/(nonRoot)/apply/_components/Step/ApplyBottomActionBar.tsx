@@ -42,7 +42,6 @@ const ApplyBottomActionBar = ({ step, goToNextStep }: StepSheetProps) => {
 
     return () => clearInterval(interval)
   }, [])
-
   // 책 담기 버튼
   const AddBookButton = () => (
     <Button
@@ -53,7 +52,7 @@ const ApplyBottomActionBar = ({ step, goToNextStep }: StepSheetProps) => {
       disabled={!isFormValid}
       variant={hasBooks ? 'secondary' : 'primary'}
     >
-      담기
+      {hasBooks ? '추가' : `담기`}
     </Button>
   )
 
