@@ -20,6 +20,7 @@ interface InputFieldProps {
   isSuccess?: boolean
   readOnly?: boolean
   className?: string
+  suffixColor?: string
 }
 
 export const InputField = ({
@@ -37,6 +38,7 @@ export const InputField = ({
   isError,
   isSuccess,
   className,
+  suffixColor,
 }: InputFieldProps) => {
   const [isFocused, setIsFocused] = useState(false)
   const [isPasswordVisible, setIsPasswordVisible] = useState(
@@ -153,7 +155,16 @@ export const InputField = ({
           )}
           readOnly={readOnly}
         />
-        {suffix && <p className="text-black-400">{suffix}</p>}
+        {suffix && (
+          <p
+            className={clsx(
+              suffixColor ? suffixColor : 'text-black-400',
+              'caption1'
+            )}
+          >
+            {suffix}
+          </p>
+        )}
         {type === 'password' && (
           <button
             type="button"
