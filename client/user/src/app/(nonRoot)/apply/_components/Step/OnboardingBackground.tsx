@@ -32,6 +32,7 @@ const OnboardingBackground = ({ goToPrevStep }: OnboardingBackgroundProps) => {
           pages: Number(currentBook.pages),
           restoreOption: 'RAW',
           request: currentBook.request,
+          isChecked: true,
         },
       ],
     })
