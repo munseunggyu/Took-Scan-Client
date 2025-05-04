@@ -281,6 +281,12 @@ importers:
         specifier: ^3.4.17
         version: 3.4.17
     devDependencies:
+      '@shared/eslint':
+        specifier: workspace:*
+        version: link:../shared/eslint
+      '@shared/prettier':
+        specifier: workspace:*
+        version: link:../shared/prettier
       '@shared/tailwind':
         specifier: workspace:*
         version: link:../shared/tailwind
