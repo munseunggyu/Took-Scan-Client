@@ -1,10 +1,11 @@
 'use client'
 
 import { useMutation } from '@tanstack/react-query'
-import { useEffect, useState } from 'react'
-import { sendAuthCode, verifyAuthCode } from '../api'
-import { useToast } from '../hooks'
+import { useState } from 'react'
+import { sendAuthCode, verifyAuthCode } from '../api/auth'
 import type { ErrorRes, SendAuthCodeRes, VerifyAuthCodeRes } from '../types'
+import { useTimer } from './useTimer'
+import { useToast } from './useToast'
 
 const AUTH_CODE_TIMEOUT = 180 // 3 minutes
 
@@ -14,7 +15,7 @@ export const usePhoneAuth = () => {
     phone: '',
     verificationCode: '',
   })
-  const [timeLeft, setTimeLeft] = useState(0)
+  const { timeLeft, startTimer, formattedTime } = useTimer(AUTH_CODE_TIMEOUT)
   const { showToast } = useToast()
 
   // 인증번호 요청
@@ -22,7 +23,7 @@ export const usePhoneAuth = () => {
     mutationKey: ['sendAuthCode'],
     mutationFn: () => sendAuthCode(formValues.username, formValues.phone),
     onSuccess: () => {
-      setTimeLeft(AUTH_CODE_TIMEOUT) // 타이머 시작
+      startTimer() // 타이머 시작
       setFormValues({ ...formValues, verificationCode: '' })
       showToast('인증번호가 발송되었습니다.', 'success', 'check')
       return true
@@ -52,33 +53,12 @@ export const usePhoneAuth = () => {
     },
   })
 
-  // 타이머 관리
-  useEffect(() => {
-    let timer: NodeJS.Timeout
-    if (timeLeft > 0) {
-      timer = setInterval(() => setTimeLeft((prev) => prev - 1), 1000)
-    } else {
-      setFormValues((prev) => ({ ...prev, verificationCode: '' }))
-    }
-    return () => clearInterval(timer)
-  }, [timeLeft])
-
-  const formatTime = (time: number): string => {
-    const minutes = Math.floor(time / 60)
-    const seconds = time % 60
-
-    const mm = minutes.toString().padStart(2, '0')
-    const ss = seconds.toString().padStart(2, '0')
-
-    return `${mm}:${ss}`
-  }
-
   return {
     formValues,
     setFormValues,
     sendAuth,
     verifyAuth,
     timeLeft,
-    formatTime,
+    formattedTime,
   }
 }

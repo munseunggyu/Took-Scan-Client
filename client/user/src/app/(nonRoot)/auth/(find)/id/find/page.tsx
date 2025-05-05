@@ -18,7 +18,7 @@ const FindIdPage = () => {
     sendAuth,
     verifyAuth,
     timeLeft,
-    formatTime,
+    formattedTime,
   } = usePhoneAuth()
 
   const { openModal, closeModal } = useModal()
@@ -155,7 +155,7 @@ const FindIdPage = () => {
                   verificationCode: e.target.value,
                 })
               }
-              suffix={timeLeft > 0 ? formatTime(timeLeft) : '시간 초과'}
+              suffix={timeLeft > 0 ? formattedTime : '시간 초과'}
             />
           </div>
         )}

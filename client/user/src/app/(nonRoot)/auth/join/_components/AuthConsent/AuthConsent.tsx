@@ -25,7 +25,7 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
     sendAuth,
     verifyAuth,
     timeLeft,
-    formatTime,
+    formattedTime,
   } = usePhoneAuth()
 
   const [isAuthCodeInputEnabled, setAuthCodeInputEnabled] = useState(false)
@@ -155,7 +155,7 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
           setFormValues({ ...formValues, verificationCode: e.target.value })
         }
         disabled={!isAuthCodeInputEnabled}
-        suffix={isAuthCodeInputEnabled ? formatTime(timeLeft) : ''}
+        suffix={isAuthCodeInputEnabled ? formattedTime : ''}
       />
       {/* 다음 버튼 */}
       <Button
