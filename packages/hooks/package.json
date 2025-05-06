@@ -10,7 +10,6 @@
   },
   "devDependencies": {
     "@shared/tailwind": "workspace:*",
-    "@shared/eslint": "workspace:*",
     "typescript": "^5"
   }
 }

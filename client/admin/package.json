@@ -17,7 +17,6 @@
     "@dnd-kit/modifiers": "^9.0.0",
     "@dnd-kit/sortable": "^10.0.0",
     "@next/bundle-analyzer": "^15.2.4",
-    "@shared/eslint": "workspace:*",
     "@shared/tailwind": "workspace:*",
     "@shared/typescript": "workspace:*",
     "@svgdotjs/svg.js": "^3.2.4",
