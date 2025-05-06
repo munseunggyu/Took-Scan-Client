@@ -168,7 +168,6 @@ export function PhoneSection({
               !isPhoneValid ||
               isSendingAuthCode ||
               shippingInfo.recipient.trim() === '' ||
-              sendCooldown > 0 ||
               isVerified
             }
             className="w-6.5rem px-6 py-3"
@@ -211,7 +210,11 @@ export function PhoneSection({
           <Button
             onClick={onVerifyClick}
             disabled={
-              isVerifyingAuth || !isVerificationValid || isTimeout || isVerified
+              isVerifyingAuth ||
+              !isVerificationValid ||
+              isTimeout ||
+              isVerified ||
+              (!errorMessage && !isVerified) // 6자리 입력 후 검증이 끝나기 전까지 비활성화
             }
             className="w-full px-6 py-3"
           >
