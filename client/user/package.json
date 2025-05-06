@@ -15,7 +15,6 @@
   "dependencies": {
     "@next/bundle-analyzer": "^15.2.4",
     "@shared/eslint": "workspace:*",
-    "@shared/prettier": "workspace:*",
     "@shared/tailwind": "workspace:*",
     "@shared/typescript": "workspace:*",
     "@tookscan/api": "workspace:*",

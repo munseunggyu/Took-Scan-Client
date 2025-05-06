@@ -10,7 +10,7 @@
     "dev": "turbo run dev --parallel",
     "build": "turbo run build",
     "lint": "turbo run lint",
-    "format": "turbo run format",
+    "format": "prettier --write \"client/**/src/**/*.{js,ts,jsx,tsx,json,css,md}\" \"packages/**/*.{js,ts,jsx,tsx,json,css,md}\"",
     "dev:user": "pnpm --filter user dev",
     "dev:admin": "pnpm --filter admin dev",
     "build:user": "pnpm --filter user build",
@@ -43,6 +43,8 @@
     "autoprefixer": "^10.4.20",
     "globals": "^15.13.0",
     "msw": "^2.6.9",
+    "prettier": "^3.4.2",
+    "prettier-plugin-tailwindcss": "^0.6.9",
     "turbo": "^2.4.0",
     "typescript": "^5"
   },
