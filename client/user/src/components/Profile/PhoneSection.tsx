@@ -42,6 +42,7 @@ export function PhoneSection({
     resetVerification,
     handleSendAuthCode,
     handleVerifyAuthCode,
+    isSendButtonCooldown,
   } = usePhoneVerification({
     recipient: shippingInfo.recipient,
     phone: shippingInfo.phone,
@@ -99,15 +100,7 @@ export function PhoneSection({
         openSheet(<PhoenLimitWarningModal onClose={closeSheet} />)
       }
     } catch (err) {
-      if (err && typeof err === 'object' && 'response' in err) {
-        // @ts-expect-error: 타입 좁히기
-        const status = err.response?.status
-        // @ts-expect-error: 타입 좁히기
-        const code = Number(err.response?.data?.errorCode)
-        if (status === 429 && code === 42901) {
-          openSheet(<PhoneLimitModal onClose={closeSheet} />)
-        }
-      }
+      throw err
     }
   }
 
@@ -115,15 +108,25 @@ export function PhoneSection({
   async function onVerifyClick() {
     // 30분 차단 중
     if (verifyBlockEnd && Date.now() < verifyBlockEnd) {
-      openSheet(<PhoneLimitModal onClose={closeSheet} />)
+      openSheet(<PhoneLimitModal onClose={closeSheet} variant="timeout" />)
       return
     }
     try {
       const res = await handleVerifyAuthCode()
-      if (!res.success && res.data?.try_cnt === 5) {
-        const until = Date.now() + 30 * 60 * 1000
-        setVerifyBlockEnd(until)
-        openSheet(<PhoneLimitModal onClose={closeSheet} />)
+      const cnt = res.data.try_cnt
+
+      if (!res.success && cnt === 5) {
+        if (!isTimeout) {
+          // 5회째 입력 오류
+          openSheet(
+            <PhoneLimitModal onClose={closeSheet} variant="wrongAttempts" />
+          )
+        } else {
+          // 5회째 + 시간 초과
+          const until = Date.now() + 30 * 60 * 1000
+          setVerifyBlockEnd(until)
+          openSheet(<PhoneLimitModal onClose={closeSheet} variant="timeout" />)
+        }
       }
     } catch {
       // 에러 메시지는 hook에서 처리
@@ -168,7 +171,9 @@ export function PhoneSection({
               !isPhoneValid ||
               isSendingAuthCode ||
               shippingInfo.recipient.trim() === '' ||
-              isVerified
+              isVerified ||
+              isSendButtonCooldown ||
+              (verifyBlockEnd !== null && Date.now() < verifyBlockEnd)
             }
             className="w-6.5rem px-6 py-3"
           >

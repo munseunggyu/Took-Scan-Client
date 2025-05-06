@@ -40,6 +40,9 @@ export function usePhoneVerification({
     }
   }, [sendCooldown])
 
+  // 인증번호 발송 버튼 3초 쿨다운
+  const [isSendButtonCooldown, setIsSendButtonCooldown] = useState(false)
+
   // 타임아웃 상태: 발송 후 3분 경과했고, 아직 인증 안 된 경우
   const isTimeout = showVerificationInput && sendCooldown === 0 && !isVerified
 
@@ -85,6 +88,8 @@ export function usePhoneVerification({
   const handleSendAuthCode = useCallback(async () => {
     if (!recipient.trim() || !phone.trim()) return
     setIsSendingAuthCode(true)
+    setIsSendButtonCooldown(true)
+    setTimeout(() => setIsSendButtonCooldown(false), 3000)
     try {
       const res = await sendAuthCode(recipient, phone)
       showToast('인증번호가 전송되었습니다', 'success', 'check')
@@ -138,6 +143,7 @@ export function usePhoneVerification({
     showVerificationInput,
     isTimeout,
     errorMessage,
+    isSendButtonCooldown,
 
     // 값
     verificationCode,

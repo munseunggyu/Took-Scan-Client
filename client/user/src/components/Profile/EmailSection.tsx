@@ -90,27 +90,32 @@ export function EmailSection({
           </span>
         }
       />
-      <div className="flex flex-row gap-2">
-        <InputField
-          type="simple"
-          value={shippingInfo.email}
-          onChange={handleEmailChange}
-          placeholder="email@example.com"
-          readOnly={!isEditing}
-          className="max-w-full"
-        />
-        <Button
-          size="md"
-          className="whitespace-nowrap px-6 py-3"
-          onClick={handleTestEmail}
-          disabled={
-            !shippingInfo.email ||
-            isTestEmailSent ||
-            (isFirstOrder && isEmailTested)
-          }
-        >
-          {isTestEmailSent ? '전송 중...' : '테스트 메일 발송'}
-        </Button>
+      <div className="flex flex-col gap-2">
+        <div className="flex flex-row gap-2">
+          <InputField
+            type="simple"
+            value={shippingInfo.email}
+            onChange={handleEmailChange}
+            placeholder="email@example.com"
+            readOnly={!isEditing}
+            className="max-w-full"
+          />
+          <Button
+            size="md"
+            className="whitespace-nowrap px-6 py-3"
+            onClick={handleTestEmail}
+            disabled={
+              !shippingInfo.email ||
+              isTestEmailSent ||
+              (isFirstOrder && isEmailTested)
+            }
+          >
+            {isTestEmailSent ? '전송 중...' : '테스트 메일 발송'}
+          </Button>
+        </div>
+        <div className="text-blue-primary caption1">
+          테스트 메일을 발송해서 메일이 잘 왔는지 꼭 확인해주세요!
+        </div>
       </div>
     </>
   )
