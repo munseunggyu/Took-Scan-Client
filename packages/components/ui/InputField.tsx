@@ -5,33 +5,22 @@ import React, { useState } from 'react'
 import type { InputType } from 'zlib'
 import { HelperLabel, Icon } from '../../components'
 
-interface InputFieldProps {
+interface InputFieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
   type?: 'simple' | 'number' | 'search' | 'password' | 'phone' | 'authcode'
-  value?: string | number | undefined
-  defaultValue?: string | number | undefined
   inputRef?: React.RefObject<HTMLInputElement | null>
-  name?: string
-  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void
   suffix?: string
-  placeholder?: string
   helperText?: string
-  disabled?: boolean
   isError?: boolean
   isSuccess?: boolean
-  readOnly?: boolean
-  className?: string
   suffixColor?: string
 }
 
 export const InputField = ({
   type = 'simple',
   value,
-  defaultValue,
   inputRef,
-  name,
   onChange,
   suffix,
-  placeholder,
   disabled,
   readOnly,
   helperText,
@@ -39,8 +28,10 @@ export const InputField = ({
   isSuccess,
   className,
   suffixColor,
+  ...rest
 }: InputFieldProps) => {
   const [isFocused, setIsFocused] = useState(false)
+  const [displayedValue, setDisplayedValue] = useState(value)
   const [isPasswordVisible, setIsPasswordVisible] = useState(
     type !== 'password'
   )
@@ -61,24 +52,12 @@ export const InputField = ({
     )
   }
 
-  // authcode 전용 formatting (그냥 자리수 제한)
-  const formatAuthcode = (code: string): string => {
-    return code.replace(/\D/g, '').slice(0, 6)
-  }
-
-  const displayedValue = (() => {
-    if (type === 'phone') {
-      return formatPhone(String(value ?? ''))
-    }
-    if (type === 'authcode') {
-      return formatAuthcode(String(value ?? ''))
-    }
-    return value ?? ''
-  })()
-
   const handleOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (type === 'phone') {
       const rawValue = e.target.value.replace(/\D/g, '').slice(0, 11)
+      const formatted = formatPhone(e.target.value)
+      setDisplayedValue(formatted)
+
       if (onChange) {
         const syntheticEvent = {
           ...e,
@@ -91,6 +70,7 @@ export const InputField = ({
 
     if (type === 'authcode') {
       const rawValue = e.target.value.replace(/\D/g, '').slice(0, 6)
+      setDisplayedValue(rawValue)
       if (onChange) {
         const syntheticEvent = {
           ...e,
@@ -101,7 +81,10 @@ export const InputField = ({
       return
     }
 
-    if (onChange) onChange(e)
+    if (onChange) {
+      onChange(e)
+      setDisplayedValue(e.target.value)
+    }
   }
 
   const style = disabled
@@ -146,14 +129,12 @@ export const InputField = ({
           disabled={disabled}
           type={getInputType(type, isPasswordVisible)}
           inputMode={type === 'authcode' ? 'numeric' : undefined}
-          placeholder={placeholder}
-          name={name}
-          defaultValue={defaultValue}
           className={clsx(
             'body2 text-normal w-full bg-transparent outline-none',
             style.txtColor
           )}
           readOnly={readOnly}
+          {...rest}
         />
         {suffix && (
           <p
