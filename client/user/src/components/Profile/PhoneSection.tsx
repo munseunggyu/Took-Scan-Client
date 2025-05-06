@@ -2,8 +2,11 @@
 
 import type { ShippingInfo as ShippingInfoType } from '@/types/book'
 import { Button, Icon, InputField, TitleLabel } from '@tookscan/components'
+import { useBottomSheet } from '@tookscan/hooks/useBottomSheet'
 import clsx from 'clsx'
 import { useEffect, useState } from 'react'
+import { PhoenLimitWarningModal } from '../../app/(nonRoot)/apply/_components/Modal/PhoenLimitWarningModal'
+import { PhoneLimitModal } from '../../app/(nonRoot)/apply/_components/Modal/PhoneLimitModal'
 import { usePhoneVerification } from '../../app/(nonRoot)/apply/_components/ShippingInfo/hooks/usePhoneVerification'
 import { formatPhone } from '../../app/(nonRoot)/apply/_components/ShippingInfo/utils/phone'
 
@@ -20,55 +23,120 @@ export function PhoneSection({
   isSameAsDefault,
   onToggleSameAsDefault,
 }: PhoneSectionProps) {
-  const [isEditing, setIsEditing] = useState(false) // 연필 아이콘 클릭 상태
+  const [isEditing, setIsEditing] = useState(false)
+  const [sendCooldown, setSendCooldown] = useState(0) // 발송 쿨다운(초)
+  const [verifyBlockEnd, setVerifyBlockEnd] = useState<number | null>(null) // 30분 차단 종료 시각(ms)
+  const { open: openSheet, close: closeSheet } = useBottomSheet()
+
   const {
     isVerified,
     showVerificationInput,
-    timeLeft,
+    timeLeft: verifyTimer,
     verificationCode,
     setVerificationCode,
     isVerificationValid,
     isPhoneValid,
     isSendingAuthCode,
     isVerifyingAuth,
+    resetVerification,
     handleSendAuthCode,
     handleVerifyAuthCode,
-    resetVerification,
   } = usePhoneVerification({
     recipient: shippingInfo.recipient,
     phone: shippingInfo.phone,
   })
 
+  // 입력값 변경 시 편집 모드 토글
   function onPhoneChange(value: string) {
-    const formattedValue = formatPhone(value)
-    handleChange('phone', formattedValue)
-
-    // 회원정보와 동일 체크 해제
-    if (isSameAsDefault && formattedValue !== shippingInfo.defaultPhone) {
+    const formatted = formatPhone(value)
+    handleChange('phone', formatted)
+    if (isSameAsDefault && formatted !== shippingInfo.defaultPhone) {
       onToggleSameAsDefault()
     }
-    // 인증 초기화
     resetVerification()
   }
 
-  function handleEditToggle() {
+  function toggleEdit() {
     setIsEditing((prev) => !prev)
     if (!isEditing && isSameAsDefault) {
       onToggleSameAsDefault()
     }
   }
 
-  // 전화번호가 회원정보와 동일한지 체크
+  // 3분(180초) 발송 쿨다운 타이머
   useEffect(() => {
-    if (!isSameAsDefault && shippingInfo.phone === shippingInfo.defaultPhone) {
-      onToggleSameAsDefault()
+    if (sendCooldown > 0) {
+      const id = setInterval(() => setSendCooldown((s) => s - 1), 1000)
+      return () => clearInterval(id)
     }
-  }, [
-    shippingInfo.phone,
-    shippingInfo.defaultPhone,
-    isSameAsDefault,
-    onToggleSameAsDefault,
-  ])
+  }, [sendCooldown])
+
+  // 30분 차단 타이머
+  useEffect(() => {
+    if (verifyBlockEnd && Date.now() < verifyBlockEnd) {
+      const id = setInterval(() => {
+        if (Date.now() >= verifyBlockEnd) {
+          setVerifyBlockEnd(null)
+        }
+      }, 1000)
+      return () => clearInterval(id)
+    }
+  }, [verifyBlockEnd])
+
+  // 인증번호 발송 핸들러
+  async function onSendClick() {
+    // 이미 차단 중이라면 바로 차단 모달
+    if (verifyBlockEnd && Date.now() < verifyBlockEnd) {
+      openSheet(<PhoneLimitModal onClose={closeSheet} />)
+      return
+    }
+
+    try {
+      const res = await handleSendAuthCode()
+      const cnt = res?.data?.try_cnt
+
+      // 발송 성공하면 180초 쿨다운 시작
+      setSendCooldown(180)
+
+      // 4회째 요청 경고
+      if (cnt === 4) {
+        openSheet(<PhoenLimitWarningModal onClose={closeSheet} />)
+      }
+      // (5회째는 API에서 차단 응답을 내려줄 것이므로, 여긴 생략)
+    } catch (err) {
+      if (err instanceof Error) {
+        const error = err as {
+          response?: { status?: number; data?: { errorCode?: string } }
+        }
+        const status = error.response?.status
+        const code = error.response?.data?.errorCode
+        if (status === 429 && Number(code) === 42901) {
+          openSheet(<PhoneLimitModal onClose={closeSheet} />)
+        }
+      }
+    }
+  }
+
+  // 인증번호 확인 핸들러
+  async function onVerifyClick() {
+    // 차단 중이라면 모달만
+    if (verifyBlockEnd && Date.now() < verifyBlockEnd) {
+      openSheet(<PhoneLimitModal onClose={closeSheet} />)
+      return
+    }
+
+    try {
+      const res = await handleVerifyAuthCode()
+      // 실패 응답에 try_cnt가 5면 30분 차단
+      if (!res.success && res.data?.try_cnt === 5) {
+        const until = Date.now() + 30 * 60 * 1000
+        setVerifyBlockEnd(until)
+        openSheet(<PhoneLimitModal onClose={closeSheet} />)
+      }
+    } catch {
+      // 훅에서 토스트 처리, 별도 로직 불필요
+    }
+  }
 
   return (
     <>
@@ -79,18 +147,24 @@ export function PhoneSection({
         description={
           <span className="flex items-center gap-1">
             실시간으로 주문 및 PDF 배송 과정을 알려드려요.
-            <button onClick={handleEditToggle}>
+            <button onClick={toggleEdit}>
               <Icon
                 id="modify"
                 width={15}
                 height={15}
-                className="flex text-gray-500"
+                className="text-gray-500"
               />
             </button>
           </span>
         }
       />
-      <div className={clsx('flex gap-2', isVerified && 'opacity-50')}>
+
+      <div
+        className={clsx(
+          'flex max-w-full justify-between gap-2',
+          isVerified && 'opacity-50'
+        )}
+      >
         <InputField
           type="phone"
           value={shippingInfo.phone}
@@ -102,17 +176,19 @@ export function PhoneSection({
         {isEditing && (
           <Button
             size="md"
-            onClick={handleSendAuthCode}
+            onClick={onSendClick}
             disabled={
               !isPhoneValid ||
               isSendingAuthCode ||
               shippingInfo.recipient.trim() === '' ||
-              (showVerificationInput && timeLeft > 0) ||
+              sendCooldown > 0 ||
               isVerified
             }
-            className="px-6 py-3"
+            className="w-6.5rem px-6 py-3"
           >
-            인증번호 발송
+            {sendCooldown > 0
+              ? `${Math.floor(sendCooldown / 60)}:${String(sendCooldown % 60).padStart(2, '0')}`
+              : '인증번호 발송'}
           </Button>
         )}
       </div>
@@ -120,7 +196,7 @@ export function PhoneSection({
       {showVerificationInput && !isVerified && (
         <>
           <InputField
-            className="w-full"
+            className="max-w-full"
             type="simple"
             value={verificationCode}
             onChange={(e) => {
@@ -128,11 +204,15 @@ export function PhoneSection({
               setVerificationCode(raw)
             }}
             placeholder="인증번호"
-            suffix={`${Math.floor(timeLeft / 60)}:${String(timeLeft % 60).padStart(2, '0')}`}
+            suffix={`${Math.floor(verifyTimer / 60)}:${String(verifyTimer % 60).padStart(2, '0')}`}
           />
           <Button
-            onClick={handleVerifyAuthCode}
-            disabled={isVerifyingAuth || !isVerificationValid}
+            onClick={onVerifyClick}
+            disabled={
+              isVerifyingAuth ||
+              !isVerificationValid ||
+              (verifyBlockEnd !== null && Date.now() < verifyBlockEnd)
+            }
             className="w-full px-6 py-3"
           >
             본인 인증하기
