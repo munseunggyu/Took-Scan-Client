@@ -24,18 +24,19 @@ export function PhoneSection({
   onToggleSameAsDefault,
 }: PhoneSectionProps) {
   const [isEditing, setIsEditing] = useState(false)
-  const [sendCooldown, setSendCooldown] = useState(0) // 발송 쿨다운(초)
-  const [verifyBlockEnd, setVerifyBlockEnd] = useState<number | null>(null) // 30분 차단 종료 시각(ms)
+  const [verifyBlockEnd, setVerifyBlockEnd] = useState<number | null>(null)
   const { open: openSheet, close: closeSheet } = useBottomSheet()
 
   const {
     isVerified,
     showVerificationInput,
-    timeLeft: verifyTimer,
     verificationCode,
     setVerificationCode,
-    isVerificationValid,
+    sendCooldown,
+    isTimeout,
+    errorMessage,
     isPhoneValid,
+    isVerificationValid,
     isSendingAuthCode,
     isVerifyingAuth,
     resetVerification,
@@ -46,9 +47,9 @@ export function PhoneSection({
     phone: shippingInfo.phone,
   })
 
-  // 입력값 변경 시 편집 모드 토글
-  function onPhoneChange(value: string) {
-    const formatted = formatPhone(value)
+  // 휴대폰 입력 변경
+  function onPhoneChange(v: string) {
+    const formatted = formatPhone(v)
     handleChange('phone', formatted)
     if (isSameAsDefault && formatted !== shippingInfo.defaultPhone) {
       onToggleSameAsDefault()
@@ -56,85 +57,76 @@ export function PhoneSection({
     resetVerification()
   }
 
+  // 수정 토글
   function toggleEdit() {
-    setIsEditing((prev) => !prev)
-    if (!isEditing && isSameAsDefault) {
-      onToggleSameAsDefault()
-    }
+    setIsEditing((p) => !p)
+    if (!isEditing && isSameAsDefault) onToggleSameAsDefault()
   }
 
-  // 3분(180초) 발송 쿨다운 타이머
+  // defaultPhone 재동기화
   useEffect(() => {
-    if (sendCooldown > 0) {
-      const id = setInterval(() => setSendCooldown((s) => s - 1), 1000)
-      return () => clearInterval(id)
+    if (!isSameAsDefault && shippingInfo.phone === shippingInfo.defaultPhone) {
+      onToggleSameAsDefault()
     }
-  }, [sendCooldown])
+  }, [
+    shippingInfo.phone,
+    shippingInfo.defaultPhone,
+    isSameAsDefault,
+    onToggleSameAsDefault,
+  ])
 
   // 30분 차단 타이머
   useEffect(() => {
     if (verifyBlockEnd && Date.now() < verifyBlockEnd) {
-      const id = setInterval(() => {
-        if (Date.now() >= verifyBlockEnd) {
-          setVerifyBlockEnd(null)
-        }
+      const iv = setInterval(() => {
+        if (Date.now() >= verifyBlockEnd) setVerifyBlockEnd(null)
       }, 1000)
-      return () => clearInterval(id)
+      return () => clearInterval(iv)
     }
   }, [verifyBlockEnd])
 
-  // 인증번호 발송 핸들러
+  // 인증번호 발송
   async function onSendClick() {
-    // 이미 차단 중이라면 바로 차단 모달
+    // 30분 차단 중
     if (verifyBlockEnd && Date.now() < verifyBlockEnd) {
       openSheet(<PhoneLimitModal onClose={closeSheet} />)
       return
     }
-
     try {
       const res = await handleSendAuthCode()
       const cnt = res?.data?.try_cnt
-
-      // 발송 성공하면 180초 쿨다운 시작
-      setSendCooldown(180)
-
-      // 4회째 요청 경고
       if (cnt === 4) {
         openSheet(<PhoenLimitWarningModal onClose={closeSheet} />)
       }
-      // (5회째는 API에서 차단 응답을 내려줄 것이므로, 여긴 생략)
     } catch (err) {
-      if (err instanceof Error) {
-        const error = err as {
-          response?: { status?: number; data?: { errorCode?: string } }
-        }
-        const status = error.response?.status
-        const code = error.response?.data?.errorCode
-        if (status === 429 && Number(code) === 42901) {
+      if (err && typeof err === 'object' && 'response' in err) {
+        // @ts-expect-error: 타입 좁히기
+        const status = err.response?.status
+        // @ts-expect-error: 타입 좁히기
+        const code = Number(err.response?.data?.errorCode)
+        if (status === 429 && code === 42901) {
           openSheet(<PhoneLimitModal onClose={closeSheet} />)
         }
       }
     }
   }
 
-  // 인증번호 확인 핸들러
+  // 인증번호 확인
   async function onVerifyClick() {
-    // 차단 중이라면 모달만
+    // 30분 차단 중
     if (verifyBlockEnd && Date.now() < verifyBlockEnd) {
       openSheet(<PhoneLimitModal onClose={closeSheet} />)
       return
     }
-
     try {
       const res = await handleVerifyAuthCode()
-      // 실패 응답에 try_cnt가 5면 30분 차단
       if (!res.success && res.data?.try_cnt === 5) {
         const until = Date.now() + 30 * 60 * 1000
         setVerifyBlockEnd(until)
         openSheet(<PhoneLimitModal onClose={closeSheet} />)
       }
     } catch {
-      // 훅에서 토스트 처리, 별도 로직 불필요
+      // 에러 메시지는 hook에서 처리
     }
   }
 
@@ -159,18 +151,13 @@ export function PhoneSection({
         }
       />
 
-      <div
-        className={clsx(
-          'flex max-w-full justify-between gap-2',
-          isVerified && 'opacity-50'
-        )}
-      >
+      <div className={clsx('flex gap-2', isVerified && 'opacity-50')}>
         <InputField
           type="phone"
           value={shippingInfo.phone}
           onChange={(e) => onPhoneChange(e.target.value)}
           placeholder="휴대폰 번호 입력"
-          readOnly={!isEditing}
+          readOnly={isVerified || !isEditing}
           className="max-w-full"
         />
         {isEditing && (
@@ -186,36 +173,49 @@ export function PhoneSection({
             }
             className="w-6.5rem px-6 py-3"
           >
-            {sendCooldown > 0
-              ? `${Math.floor(sendCooldown / 60)}:${String(sendCooldown % 60).padStart(2, '0')}`
-              : '인증번호 발송'}
+            {sendCooldown > 0 ? '인증번호 재발송' : '인증번호 발송'}
           </Button>
         )}
       </div>
 
-      {showVerificationInput && !isVerified && (
+      {showVerificationInput && (
         <>
           <InputField
             className="max-w-full"
             type="simple"
             value={verificationCode}
-            onChange={(e) => {
-              const raw = e.target.value.replace(/\D/g, '').slice(0, 6)
-              setVerificationCode(raw)
-            }}
+            onChange={(e) =>
+              setVerificationCode(e.target.value.replace(/\D/g, '').slice(0, 6))
+            }
             placeholder="인증번호"
-            suffix={`${Math.floor(verifyTimer / 60)}:${String(verifyTimer % 60).padStart(2, '0')}`}
+            readOnly={isVerified}
+            suffix={
+              sendCooldown > 0 && (
+                <span className={clsx(sendCooldown === 0 && 'text-error')}>
+                  {`${Math.floor(sendCooldown / 60)}:${String(
+                    sendCooldown % 60
+                  ).padStart(2, '0')}`}
+                </span>
+              )
+            }
           />
+
+          {/* 에러 메시지 or 시간 초과 메시지 */}
+          {(errorMessage || isTimeout) && (
+            <div className="mt-1 text-error caption1">
+              {errorMessage ||
+                '입력할 수 있는 시간이 지났어요. 인증번호를 다시 발송해주세요.'}
+            </div>
+          )}
+
           <Button
             onClick={onVerifyClick}
             disabled={
-              isVerifyingAuth ||
-              !isVerificationValid ||
-              (verifyBlockEnd !== null && Date.now() < verifyBlockEnd)
+              isVerifyingAuth || !isVerificationValid || isTimeout || isVerified
             }
             className="w-full px-6 py-3"
           >
-            본인 인증하기
+            {isVerified ? '본인인증 완료' : '본인 인증하기'}
           </Button>
         </>
       )}

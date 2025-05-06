@@ -2,7 +2,7 @@
 
 import { sendAuthCode, verifyAuthCode } from '@tookscan/api'
 import { useToast } from '@tookscan/hooks'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 interface UsePhoneVerificationParams {
   recipient: string
@@ -15,32 +15,71 @@ export function usePhoneVerification({
 }: UsePhoneVerificationParams) {
   const { showToast } = useToast()
 
+  // 인증 상태
   const [isVerified, setIsVerified] = useState(false)
   const [showVerificationInput, setShowVerificationInput] = useState(false)
-  const [timeLeft, setTimeLeft] = useState(90) // 인증 입력시간(초)
+
+  // 입력값
   const [verificationCode, setVerificationCode] = useState('')
-  const [isVerificationValid, setIsVerificationValid] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
+
+  // 유효성 상태
   const [isPhoneValid, setIsPhoneValid] = useState(false)
+  const [isVerificationValid, setIsVerificationValid] = useState(false)
+
+  // API 호출 상태
   const [isSendingAuthCode, setIsSendingAuthCode] = useState(false)
   const [isVerifyingAuth, setIsVerifyingAuth] = useState(false)
 
-  // 전화번호 유효성 체크
+  // 3분(180초) 쿨다운 타이머
+  const [sendCooldown, setSendCooldown] = useState(0)
+  useEffect(() => {
+    if (sendCooldown > 0) {
+      const iv = setInterval(() => setSendCooldown((s) => s - 1), 1000)
+      return () => clearInterval(iv)
+    }
+  }, [sendCooldown])
+
+  // 타임아웃 상태: 발송 후 3분 경과했고, 아직 인증 안 된 경우
+  const isTimeout = showVerificationInput && sendCooldown === 0 && !isVerified
+
+  // 전화번호 형식 유효성(숫자만 11자리)
   useEffect(() => {
     setIsPhoneValid(phone.replace(/\D/g, '').length === 11)
   }, [phone])
 
-  // 인증번호 6자리 체크
+  // 인증번호 6자리 유효성
   useEffect(() => {
     setIsVerificationValid(verificationCode.length === 6)
   }, [verificationCode])
 
-  // 인증 입력 제한 타이머
+  // 6자리 입력 시 debounce 검증
+  const debounceRef = useRef<NodeJS.Timeout | null>(null)
   useEffect(() => {
-    if (showVerificationInput && !isVerified && timeLeft > 0) {
-      const timer = setInterval(() => setTimeLeft((prev) => prev - 1), 1000)
-      return () => clearInterval(timer)
+    if (!showVerificationInput || isVerified || isTimeout) return
+
+    // 에러 메시지 초기화
+    setErrorMessage('')
+
+    // 이전 타이머 취소
+    debounceRef.current && clearTimeout(debounceRef.current)
+
+    if (verificationCode.length === 6) {
+      debounceRef.current = setTimeout(async () => {
+        setIsVerifyingAuth(true)
+        try {
+          const res = await verifyAuthCode(phone, verificationCode)
+          if (!res.success) {
+            setErrorMessage('인증번호를 다시 확인해주세요.')
+          }
+        } catch {
+          setErrorMessage('인증번호를 다시 확인해주세요.')
+        } finally {
+          setIsVerifyingAuth(false)
+        }
+      }, 500)
     }
-  }, [showVerificationInput, isVerified, timeLeft])
+  }, [verificationCode, showVerificationInput, isVerified, isTimeout, phone])
 
   // 인증번호 발송
   const handleSendAuthCode = useCallback(async () => {
@@ -50,7 +89,9 @@ export function usePhoneVerification({
       const res = await sendAuthCode(recipient, phone)
       showToast('인증번호가 전송되었습니다', 'success', 'check')
       setShowVerificationInput(true)
-      setTimeLeft(90)
+      setSendCooldown(180) // 3분 쿨다운 시작
+      setVerificationCode('') // 입력칸 초기화
+      setErrorMessage('') // 에러 초기화
       return res
     } catch (err) {
       showToast('인증번호 발송 실패', 'error', 'warning-2')
@@ -60,7 +101,7 @@ export function usePhoneVerification({
     }
   }, [recipient, phone, showToast])
 
-  // 인증번호 확인
+  // 인증번호 검증(버튼 클릭)
   const handleVerifyAuthCode = useCallback(async () => {
     setIsVerifyingAuth(true)
     try {
@@ -69,39 +110,49 @@ export function usePhoneVerification({
         setIsVerified(true)
         showToast('휴대폰 인증이 완료되었습니다.', 'success', 'check')
       } else {
-        showToast(res.error?.message || '인증 실패', 'error', 'warning-2')
+        setErrorMessage('인증번호를 다시 확인해주세요.')
       }
       return res
     } catch (err) {
-      showToast(
-        err instanceof Error ? err.message : '인증 실패',
-        'error',
-        'warning-2'
-      )
+      const msg = err instanceof Error ? err.message : '인증 실패'
+      setErrorMessage(msg)
+      showToast(msg, 'error', 'warning-2')
       throw err
     } finally {
       setIsVerifyingAuth(false)
     }
   }, [phone, verificationCode, showToast])
 
-  // 인증 상태 초기화
+  // 리셋
   const resetVerification = useCallback(() => {
     setIsVerified(false)
     setShowVerificationInput(false)
     setVerificationCode('')
-    setTimeLeft(90)
+    setErrorMessage('')
+    setSendCooldown(0)
   }, [])
 
   return {
+    // 상태
     isVerified,
     showVerificationInput,
-    timeLeft,
+    isTimeout,
+    errorMessage,
+
+    // 값
     verificationCode,
     setVerificationCode,
-    isVerificationValid,
+    sendCooldown,
+
+    // 유효성
     isPhoneValid,
+    isVerificationValid,
+
+    // API 상태
     isSendingAuthCode,
     isVerifyingAuth,
+
+    // 핸들러
     handleSendAuthCode,
     handleVerifyAuthCode,
     resetVerification,

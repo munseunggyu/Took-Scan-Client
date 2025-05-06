@@ -8,7 +8,10 @@ import { HelperLabel, Icon } from '../../components'
 interface InputFieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
   type?: 'simple' | 'number' | 'search' | 'password' | 'phone' | 'authcode'
   inputRef?: React.RefObject<HTMLInputElement | null>
-  suffix?: string
+  name?: string
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void
+  suffix?: string | React.ReactNode
+  placeholder?: string
   helperText?: string
   isError?: boolean
   isSuccess?: boolean
