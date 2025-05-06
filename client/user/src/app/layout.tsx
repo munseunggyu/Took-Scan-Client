@@ -4,11 +4,12 @@ import { CommonLayout, Providers } from '@/app/_components'
 import Maintenance from '@/app/_components/Layout/Maintenance'
 import { GoogleTagManager, GoogleTagManagerNoScript } from '@/components'
 import type { LayoutProps } from '@/types/common'
-import { generateMetadata } from '@/utils'
+import { generateMetadata, generateViewport } from '@/utils'
+
 import '@tookscan/styles/globals.css'
 import '@tookscan/styles/reset.css'
 
-export { generateMetadata }
+export { generateMetadata, generateViewport }
 
 export default async function RootLayout({ children }: LayoutProps) {
   const isMaintenanceMode = process.env.NEXT_PUBLIC_MAINTENANCE_MODE === 'true'
