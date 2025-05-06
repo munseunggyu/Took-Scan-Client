@@ -1,9 +1,7 @@
 import clsx from 'clsx'
 import { Icon, InputField } from '.'
 
-interface Props {
-  value: string
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
+interface Props extends React.InputHTMLAttributes<HTMLInputElement> {
   validationList: {
     label: string
     validationType: number // 1. 유효성 검증전(default) 2. 에러 3. 성공
@@ -11,30 +9,21 @@ interface Props {
   allValidTxt?: string
   errTxt?: string
   type?: 'simple' | 'number' | 'search' | 'password' | 'phone'
-  placeholder: string
   isSuccess?: boolean
 }
 
 const ValidationInput = ({
-  value,
-  onChange,
   validationList,
   allValidTxt,
   errTxt,
   type,
-  placeholder,
   isSuccess,
+  ...rest
 }: Props) => {
   return (
     <div>
       <div className="flex items-center space-x-2">
-        <InputField
-          type={type}
-          value={value}
-          onChange={onChange}
-          isSuccess={isSuccess}
-          placeholder={placeholder}
-        />
+        <InputField type={type} isSuccess={isSuccess} {...rest} />
       </div>
       <div className="caption1 mt-1 flex gap-1 py-[2px]">
         {errTxt ? (

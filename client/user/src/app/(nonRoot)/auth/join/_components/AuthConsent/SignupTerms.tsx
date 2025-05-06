@@ -1,69 +1,121 @@
 'use client'
 
+import { termsData } from '@/components'
 import { CheckButton, Icon } from '@tookscan/components'
 import { useIsMobile } from '@tookscan/hooks'
-import { type Term } from '@tookscan/types'
+import { TermsType, type Term } from '@tookscan/types'
 import clsx from 'clsx'
-import type { Dispatch, SetStateAction } from 'react'
-import { useState } from 'react'
+import type { ChangeEvent } from 'react'
+import { useEffect, useState } from 'react'
+import { useFormContext } from 'react-hook-form'
 import { ConsentItem } from '.'
-import type { AgreementState } from '../../_context/JoinContext'
+import type { SignupFormData } from '../JoinForm'
+
+const JOIN_TERMS: Term[] = [
+  {
+    id: 'joinTerms1',
+    title: termsData.joinTerms1.title,
+    content: termsData.joinTerms1.contents,
+    is_required: true,
+    is_visible: true,
+    type: TermsType.SIGN_UP,
+  },
+  {
+    id: 'joinTerms2',
+    title: termsData.joinTerms2.title,
+    content: termsData.joinTerms2.contents,
+    is_required: true,
+    is_visible: true,
+    type: TermsType.SIGN_UP,
+  },
+  {
+    id: 'joinTerms3',
+    title: termsData.joinTerms3.title,
+    content: termsData.joinTerms3.contents,
+    is_required: true,
+    is_visible: true,
+    type: TermsType.SIGN_UP,
+  },
+  {
+    id: 'emailConsent',
+    title: 'EMAIL',
+    content: '',
+    is_required: false,
+    is_visible: true,
+    type: TermsType.SIGN_UP,
+  },
+  {
+    id: 'smsConsent',
+    title: 'SMS',
+    content: '',
+    is_required: false,
+    is_visible: true,
+    type: TermsType.SIGN_UP,
+  },
+]
+
+const REQUIRED_TERMS = JOIN_TERMS.filter((term) => term.is_required)
+const OPTIONAL_TERMS = JOIN_TERMS.filter((term) => !term.is_required)
 
 interface Props {
-  allChecked: boolean
-  setAgreement: Dispatch<SetStateAction<AgreementState>>
-  agreement: AgreementState
-  additionalTerm: Term
-  joinTerms: Term[]
   disabled?: boolean
 }
 
-const SignupTerms = ({
-  allChecked,
-  setAgreement,
-  agreement,
-  additionalTerm,
-  joinTerms,
-  disabled = false,
-}: Props) => {
+const SignupTerms = ({ disabled }: Props) => {
   const [isOpen, setIsOpen] = useState(true)
-  const optionalTerms = ['email', 'sms'] as const
+  const { register, watch, setValue } = useFormContext<SignupFormData>()
 
-  const isAnyOptionalChecked = optionalTerms.some(
-    (id) => agreement[id]?.checked
-  )
+  const joinTerms1 = watch('joinTerms1')
+  const joinTerms2 = watch('joinTerms2')
+  const joinTerms3 = watch('joinTerms3')
+  const emailConsent = watch('emailConsent')
+  const smsConsent = watch('smsConsent')
+  const allTermsAgreed = watch('allTermsAgreed')
 
-  const allTerms: Term[] = [...joinTerms, additionalTerm]
   const { isLargeScreen } = useIsMobile()
 
   const buttonSize = isLargeScreen ? 'lg' : 'sm'
+
+  const handleAllTermsChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const checked = e.target.checked
+    JOIN_TERMS.forEach((term) => {
+      setValue(term.id as keyof SignupFormData, checked, {
+        shouldValidate: true,
+      })
+    })
+    setValue('allTermsAgreed', checked, { shouldValidate: true })
+  }
+
+  useEffect(() => {
+    // 모든 약관이 체크되었는지 확인
+    const allChecked = JOIN_TERMS.every((term) => {
+      return watch(term.id as keyof SignupFormData)
+    })
+
+    if (allTermsAgreed !== allChecked) {
+      setValue('allTermsAgreed', allChecked, { shouldValidate: false })
+    }
+  }, [
+    joinTerms1,
+    joinTerms2,
+    joinTerms3,
+    emailConsent,
+    smsConsent,
+    setValue,
+    watch,
+    allTermsAgreed,
+  ])
+
   return (
     <div>
       {/* 전체 동의 버튼 */}
       <div className="mt-8 flex items-center">
         <CheckButton
           size={buttonSize}
-          isChecked={allChecked}
+          {...register('allTermsAgreed')}
+          isChecked={allTermsAgreed}
+          onChange={handleAllTermsChange}
           disabled={disabled}
-          onClick={() => {
-            if (disabled) return
-            setAgreement((prev: AgreementState): AgreementState => {
-              const shouldCheckAll = !allChecked
-              const updated: AgreementState = { ...prev }
-
-              allTerms.forEach((term) => {
-                updated[term.id] = {
-                  required: term.is_required || false,
-                  checked: shouldCheckAll,
-                }
-              })
-              optionalTerms.forEach((id) => {
-                updated[id] = { required: false, checked: shouldCheckAll }
-              })
-
-              return updated
-            })
-          }}
         />
         <span
           className="ml-2 flex w-full cursor-pointer items-center text-text-normal btn1"
@@ -86,61 +138,30 @@ const SignupTerms = ({
           {/* 구분선 */}
           <div className="mt-2 h-[1px] w-full bg-black-100" />
           <div className="mt-2 flex flex-col gap-2">
-            {joinTerms.map((term) => (
-              <ConsentItem key={term.id} term={term} disabled={disabled} />
+            {REQUIRED_TERMS.map((term) => (
+              <ConsentItem
+                key={term.id}
+                term={term}
+                isChecked={!!watch(term.id as keyof SignupFormData)}
+                {...register(term.id as keyof SignupFormData)}
+                disabled={disabled}
+              />
             ))}
-
-            <ConsentItem
-              key={additionalTerm.id}
-              term={additionalTerm}
-              isChecked={isAnyOptionalChecked}
-              disabled={disabled}
-              onClick={() => {
-                if (disabled) return
-                const newState = !isAnyOptionalChecked
-                setAgreement((prev: AgreementState) => {
-                  const updated = { ...prev }
-
-                  updated['privacy'] = { required: false, checked: newState }
-                  optionalTerms.forEach((id) => {
-                    updated[id] = { required: false, checked: newState }
-                  })
-
-                  return updated
-                })
-              }}
-            />
           </div>
           <div className="mt-1 px-6">
             <div className="flex items-center gap-x-4">
-              {optionalTerms.map((id) => (
-                <div key={id} className="flex items-center gap-x-2">
+              {OPTIONAL_TERMS.map((term) => (
+                <div key={term.id} className="flex items-center gap-x-2">
                   <div className="size-[16px] lg:size-[24px]">
                     <CheckButton
                       size={buttonSize}
-                      isChecked={agreement[id]?.checked ?? false}
+                      isChecked={!!watch(term.id as keyof SignupFormData)}
+                      {...register(term.id as keyof SignupFormData)}
                       disabled={disabled}
-                      onClick={() => {
-                        if (disabled) return
-                        setAgreement((prev: AgreementState) => {
-                          const updated = { ...prev }
-                          const newState = !prev[id]?.checked
-
-                          updated[id] = { required: false, checked: newState }
-                          updated['privacy'] = {
-                            required: false,
-                            checked: optionalTerms.some(
-                              (t) => updated[t]?.checked
-                            ),
-                          }
-
-                          return updated
-                        })
-                      }}
                     />
                   </div>
                   <span className="text-text-alternative caption1">
-                    {id.toUpperCase()}
+                    {term.title}
                   </span>
                 </div>
               ))}

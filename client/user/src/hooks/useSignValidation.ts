@@ -1,10 +1,15 @@
 import { signUpIDCheck } from '@/api'
-import { useJoinContext } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
+import type { SignupFormData } from '@/app/(nonRoot)/auth/join/_components'
 import { useMutation } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
+import { useFormContext } from 'react-hook-form'
 
 export const useSignValidation = () => {
-  const { userInfo, setUserInfo, agreement } = useJoinContext()
+  const { watch, setValue } = useFormContext<SignupFormData>()
+
+  const serialId = watch('serialId')
+  const password = watch('password')
+  const confirmPassword = watch('confirmPassword')
 
   const initialIdValidationList = [
     {
@@ -30,18 +35,17 @@ export const useSignValidation = () => {
 
   const { mutateAsync: checkSerialIdMutate } = useMutation({
     mutationKey: ['checkSerialId'],
-    mutationFn: () => signUpIDCheck(userInfo.serialId),
+    mutationFn: () => signUpIDCheck(serialId),
   })
 
   useEffect(() => {
-    if (!userInfo.serialId) {
+    if (!serialId) {
       setIdValidationList(initialIdValidationList)
       return
     }
 
     // 길이 체크 (6~20자)
-    const lengthValid =
-      userInfo.serialId.length >= 6 && userInfo.serialId.length <= 20
+    const lengthValid = serialId.length >= 6 && serialId.length <= 20
     setIdValidationList((prev) =>
       prev.map((item, index) => {
         if (index === 0) {
@@ -56,8 +60,8 @@ export const useSignValidation = () => {
     )
 
     // 영문/숫자만 허용 체크
-    const hasEnglish = /[a-z]/.test(userInfo.serialId)
-    const hasNumber = /[0-9]/.test(userInfo.serialId)
+    const hasEnglish = /[a-z]/.test(serialId)
+    const hasNumber = /[0-9]/.test(serialId)
     setIdValidationList((prev) =>
       prev.map((item, index) => {
         if (index === 1) {
@@ -108,7 +112,7 @@ export const useSignValidation = () => {
     }, 300)
 
     return () => clearTimeout(handler)
-  }, [userInfo.serialId, checkSerialIdMutate])
+  }, [serialId, checkSerialIdMutate])
 
   const initialPwValidationList = [
     {
@@ -141,14 +145,11 @@ export const useSignValidation = () => {
 
   const failPasswordValidation = (content: string) => {
     setPwValidationMessage(() => ({ error: content, success: '' }))
-    setUserInfo({ ...userInfo, confirmPassword: '' })
+    setValue('confirmPassword', '')
     setDoPasswordsMatch(1)
   }
 
   useEffect(() => {
-    const password = userInfo.password
-    const confirmPassword = userInfo.confirmPassword
-
     if (!password) {
       setPwValidationList(initialPwValidationList)
       failPasswordValidation('')
@@ -201,7 +202,7 @@ export const useSignValidation = () => {
       )
     )
     if (!hasMinLength || !hasEnglish || !hasNumber || !hasSpecialChar) {
-      setUserInfo({ ...userInfo, confirmPassword: '' })
+      setValue('confirmPassword', '')
       setPwValidationMessage((prev) => ({ ...prev, success: '' }))
       return
     }
@@ -270,23 +271,20 @@ export const useSignValidation = () => {
     } else {
       setDoPasswordsMatch(2)
     }
-  }, [userInfo.password, userInfo.confirmPassword])
+  }, [password, confirmPassword])
 
   const isFormValid =
-    userInfo.serialId &&
+    serialId &&
     !!idValidationMessage.success &&
     !!pwValidationMessage.success &&
     doPasswordsMatch === 3
 
   return {
-    userInfo,
-    setUserInfo,
     idValidationMessage,
     doPasswordsMatch,
     setIdValidationMessage,
     isFormValid,
     idValidationList,
-    agreement,
     pwValidationList,
     pwValidationMessage,
   }

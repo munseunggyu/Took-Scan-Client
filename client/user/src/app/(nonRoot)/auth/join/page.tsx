@@ -3,10 +3,13 @@
 import { JoinForm } from '@/app/(nonRoot)/auth/join/_components'
 import SetpSection from '@/components/SetpSection'
 import { useRouter } from 'next/navigation'
-import { useJoinContext } from './_context/JoinContext'
+import { useState } from 'react'
+
 const JoinPage = () => {
   const router = useRouter()
-  const stepDetails = {
+  const [step, setStep] = useState<number>(1)
+
+  const stepDetails: Record<typeof step, { title: string }> = {
     '1': {
       title: '회원가입을 위해\n정보를 입력해주세요',
     },
@@ -15,7 +18,9 @@ const JoinPage = () => {
     },
   }
 
-  const { step, setStep } = useJoinContext()
+  const handleStep = (step: number) => {
+    setStep(step)
+  }
 
   return (
     <div className="flex w-full flex-col items-center bg-blue-secondary px-4 py-8">
@@ -27,11 +32,11 @@ const JoinPage = () => {
           if (step === 1) {
             router.back()
           } else {
-            setStep(step - 1)
+            setStep((prev) => prev - 1)
           }
         }}
       />
-      <JoinForm />
+      <JoinForm step={step} handleStep={handleStep} />
     </div>
   )
 }

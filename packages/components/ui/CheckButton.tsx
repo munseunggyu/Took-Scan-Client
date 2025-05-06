@@ -1,28 +1,30 @@
 import clsx from 'clsx'
 import { Icon } from '../../components'
 
-interface CheckButtonProps {
+interface CheckButtonProps
+  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
   isChecked?: boolean
-  onClick: () => void
   size: 'sm' | 'lg'
-  disabled?: boolean
 }
 
 export const CheckButton = ({
+  id,
   isChecked,
-  onClick,
   size,
   disabled,
+  ...rest
 }: CheckButtonProps) => {
   const buttonSize = size === 'lg' ? 'h-[24px] w-[24px]' : 'h-[16px] w-[16px]'
   const iconSize =
     size === 'lg' ? { width: 16, height: 16 } : { width: 10, height: 10 }
 
   return (
-    <div className="z-10 flex">
-      <button
+    <label className="relative z-10 flex">
+      <input
+        id={id}
+        type="checkbox"
         className={clsx(
-          'flex items-center justify-center rounded-full',
+          'flex appearance-none items-center justify-center rounded-full',
           buttonSize,
           isChecked
             ? disabled
@@ -30,11 +32,16 @@ export const CheckButton = ({
               : 'bg-blue-primary text-white'
             : 'border border-gray-300 bg-white'
         )}
-        onClick={onClick}
         disabled={disabled}
-      >
-        {isChecked && <Icon id="check" {...iconSize} className="text-white" />}
-      </button>
-    </div>
+        {...rest}
+      />
+      {isChecked && (
+        <Icon
+          id="check"
+          {...iconSize}
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transform text-white"
+        />
+      )}
+    </label>
   )
 }

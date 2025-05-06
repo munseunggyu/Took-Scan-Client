@@ -1,37 +1,68 @@
 'use client'
 
-import { signUpOAuth } from '@/api'
-import { useJoinContext } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
+import { useMutation } from '@tanstack/react-query'
+import { sendAuthCode } from '@tookscan/api'
+import { Button, InputField } from '@tookscan/components'
+import { useToast } from '@tookscan/hooks'
+import { useTimer } from '@tookscan/hooks/useTimer'
+import type { ErrorRes, SendAuthCodeRes } from '@tookscan/types'
+import { useEffect, useState } from 'react'
+import { useFormContext } from 'react-hook-form'
 import {
   verifyAuthcode,
   verifyPhone,
   verifyUsername,
-} from '@/app/(nonRoot)/auth/join/_utils/validate'
-import { additionalTerm, termsData } from '@/components'
-import { useMutation } from '@tanstack/react-query'
-import { Button, InputField } from '@tookscan/components'
-import { usePhoneAuth, useToast } from '@tookscan/hooks'
-import { TermsType, type Term } from '@tookscan/types'
-import { useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
+} from '../../_utils/validate'
+import type { SignupFormData } from '../JoinForm'
 import SignupTerms from './SignupTerms'
 
-export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
-  const { agreement, setAgreement, setStep, userInfo, setUserInfo } =
-    useJoinContext()
-  const {
-    formValues,
-    setFormValues,
-    sendAuth,
-    verifyAuth,
-    timeLeft,
-    formattedTime,
-  } = usePhoneAuth()
+const AUTH_CODE_TIMEOUT = 180 // 3 minutes
 
+interface AuthConsentProps {
+  isEasyLogin: boolean
+  onComplete: () => void
+}
+
+export const AuthConsent = ({ isEasyLogin, onComplete }: AuthConsentProps) => {
   const [isAuthCodeInputEnabled, setAuthCodeInputEnabled] = useState(false)
+  const { timeLeft, startTimer, formattedTime } = useTimer(AUTH_CODE_TIMEOUT)
 
+  const { register, watch, setValue, handleSubmit } =
+    useFormContext<SignupFormData>()
   const { showToast } = useToast()
-  const router = useRouter()
+
+  const username = watch('username')
+  const phone = watch('phone')
+  const verificationCode = watch('verificationCode')
+  const joinTerms1 = watch('joinTerms1')
+  const joinTerms2 = watch('joinTerms2')
+  const joinTerms3 = watch('joinTerms3')
+
+  const requiredAllChecked = joinTerms1 && joinTerms2 && joinTerms3
+
+  const verify = {
+    certification:
+      verifyUsername(username) && verifyPhone(phone) && requiredAllChecked,
+    next:
+      verifyUsername(username) &&
+      verifyPhone(phone) &&
+      requiredAllChecked &&
+      verifyAuthcode(verificationCode),
+  }
+
+  const { mutateAsync: sendAuth } = useMutation<SendAuthCodeRes, ErrorRes>({
+    mutationKey: ['sendAuthCode'],
+    mutationFn: () => sendAuthCode(username, phone),
+    onSuccess: () => {
+      startTimer() // 타이머 시작
+      showToast('인증번호가 발송되었습니다.', 'success', 'check')
+      return true
+    },
+    onError: (err) => {
+      showToast(err.error.message, 'error', 'warning-2')
+      return false
+    },
+  })
 
   useEffect(() => {
     if (timeLeft <= 0) {
@@ -39,103 +70,32 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
     }
   }, [timeLeft])
 
-  const { mutateAsync: signUpMutate } = useMutation({
-    mutationKey: ['signUpOAuth'],
-    mutationFn: () =>
-      signUpOAuth({
-        name: formValues.username,
-        phone_number: formValues.phone,
-        is_receive_email: agreement.email.checked || false,
-        is_receive_sms: agreement.sms.checked || false,
-      }),
-  })
-
-  const joinTerms: Term[] = [
-    {
-      id: 'joinTerms1',
-      title: termsData.joinTerms1.title,
-      content: termsData.joinTerms1.contents,
-      is_required: true,
-      is_visible: true,
-      type: TermsType.SIGN_UP,
-    },
-    {
-      id: 'joinTerms2',
-      title: termsData.joinTerms2.title,
-      content: termsData.joinTerms2.contents,
-      is_required: true,
-      is_visible: true,
-      type: TermsType.SIGN_UP,
-    },
-    {
-      id: 'joinTerms3',
-      title: termsData.joinTerms3.title,
-      content: termsData.joinTerms3.contents,
-      is_required: true,
-      is_visible: true,
-      type: TermsType.SIGN_UP,
-    },
-  ]
-
-  const optionalTerms = ['email', 'sms'] as const
-
-  const allTerms: Term[] = [...joinTerms, additionalTerm]
-
-  const requiredAllChecked = joinTerms
-    .filter((term) => term.is_required)
-    .every((term) => agreement[term.id]?.checked ?? false)
-
-  const allChecked =
-    allTerms.every((term) => agreement[term.id]?.checked ?? false) &&
-    optionalTerms.every((id) => agreement[id]?.checked ?? false)
-
-  const verify = {
-    certification:
-      verifyUsername(formValues.username) &&
-      verifyPhone(formValues.phone) &&
-      requiredAllChecked,
-    next:
-      verifyUsername(formValues.username) &&
-      verifyPhone(formValues.phone) &&
-      requiredAllChecked &&
-      verifyAuthcode(formValues.verificationCode),
-    isAuthCodeInputEnabled,
-  }
-
   return (
-    <div className="flex w-full flex-col gap-4">
+    <form
+      onSubmit={handleSubmit(onComplete)}
+      className="flex w-full flex-col gap-4"
+    >
       {/* 입력 필드 */}
       <div className="flex flex-col gap-2 lg:gap-4">
         <InputField
           type="simple"
           placeholder="이름"
-          value={formValues.username}
-          onChange={(e) =>
-            setFormValues({ ...formValues, username: e.target.value })
-          }
+          {...register('username')}
           disabled={isAuthCodeInputEnabled}
         />
         <InputField
           type="phone"
           placeholder="전화번호"
-          value={formValues.phone}
-          onChange={(e) =>
-            setFormValues({ ...formValues, phone: e.target.value })
-          }
+          {...(register('phone'),
+          { onChange: (e) => setValue('phone', e.target.value) })}
           disabled={isAuthCodeInputEnabled}
         />
       </div>
 
-      <SignupTerms
-        allChecked={allChecked}
-        setAgreement={setAgreement}
-        agreement={agreement}
-        additionalTerm={additionalTerm}
-        joinTerms={joinTerms}
-        disabled={isAuthCodeInputEnabled}
-      />
+      <SignupTerms disabled={isAuthCodeInputEnabled} />
       <Button
-        variant={verify.certification ? 'primary' : 'disabled'}
+        type="button"
+        variant="primary"
         size="md"
         className="w-full"
         onClick={() => {
@@ -150,52 +110,20 @@ export const AuthConsent = ({ isEasyLogin }: { isEasyLogin: boolean }) => {
       <InputField
         type="authcode"
         placeholder="인증번호"
-        value={formValues.verificationCode}
-        onChange={(e) =>
-          setFormValues({ ...formValues, verificationCode: e.target.value })
-        }
+        {...register('verificationCode')}
         disabled={!isAuthCodeInputEnabled}
         suffix={isAuthCodeInputEnabled ? formattedTime : ''}
       />
       {/* 다음 버튼 */}
       <Button
-        variant={verify.next ? 'primary' : 'disabled'}
+        type="submit"
+        variant="primary"
         size="md"
         disabled={!verify.next}
-        onClick={() =>
-          verifyAuth()
-            .then((result) => {
-              if (result.success && isEasyLogin) {
-                signUpMutate()
-                  .then((res) => {
-                    if (res.success) {
-                      router.push('/join/success')
-                    } else {
-                      showToast(res.error.message, 'error', 'warning-2')
-                    }
-                  })
-                  .catch((error) => {
-                    showToast(error?.error?.message, 'error', 'warning-2')
-                  })
-              } else if (result.success) {
-                setUserInfo({
-                  ...userInfo,
-                  phone: formValues.phone,
-                  username: formValues.username,
-                })
-                setStep(2)
-              } else if (result.error) {
-                showToast(result.error.message, 'error', 'warning-2')
-              }
-            })
-            .catch((error) =>
-              showToast(error.error.message, 'error', 'warning-2')
-            )
-        }
         className="mt-4 w-full"
       >
         {isEasyLogin ? '가입 하기' : '다음'}
       </Button>
-    </div>
+    </form>
   )
 }

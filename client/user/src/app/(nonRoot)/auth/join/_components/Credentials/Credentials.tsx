@@ -1,55 +1,38 @@
 'use client'
 
-import { signUpDefault } from '@/api'
 import { useSignValidation } from '@/hooks/useSignValidation'
-import { useMutation } from '@tanstack/react-query'
 import { Button, InputField } from '@tookscan/components'
 import ValidationInput from '@tookscan/components/ValidationInput'
-import { useToast } from '@tookscan/hooks'
-import { useRouter } from 'next/navigation'
+import { useFormContext } from 'react-hook-form'
+import type { SignupFormData } from '../JoinForm'
 
-export const Credentials = () => {
+interface CredentialsProps {
+  onComplete: () => void
+}
+
+export const Credentials = ({ onComplete }: CredentialsProps) => {
+  const { register, setValue, handleSubmit } = useFormContext<SignupFormData>()
+
   const {
-    userInfo,
-    setUserInfo,
     idValidationMessage,
     doPasswordsMatch,
-    agreement,
     isFormValid,
     idValidationList,
     pwValidationList,
     pwValidationMessage,
   } = useSignValidation()
 
-  const { mutateAsync: signUpMutate } = useMutation({
-    mutationKey: ['checkSerialId'],
-    mutationFn: () =>
-      signUpDefault({
-        name: userInfo.username,
-        serial_id: userInfo.serialId,
-        password: userInfo.password,
-        phone_number: userInfo.phone,
-        is_receive_email: agreement.email.checked || false,
-        is_receive_sms: agreement.sms.checked || false,
-      }),
-  })
-
-  const router = useRouter()
-  const { showToast } = useToast()
-
   return (
-    <div className="flex w-full flex-col">
+    <form onSubmit={handleSubmit(onComplete)} className="flex w-full flex-col">
       <div className="space-y-4">
         <ValidationInput
-          value={userInfo.serialId}
-          onChange={(e) => {
-            const value = e.target.value
-
-            const hasSpecialOrKorean = /[^a-z0-9]/.test(value)
-            if (hasSpecialOrKorean) return
-
-            setUserInfo({ ...userInfo, serialId: value })
-          }}
+          {...register('serialId', {
+            onChange: (e) => {
+              const filtered = e.target.value.replace(/[^a-z0-9]/g, '')
+              setValue('serialId', filtered)
+            },
+          })}
+          pattern="[a-z0-9]*"
           allValidTxt={idValidationMessage.success}
           validationList={idValidationList}
           placeholder="아이디"
@@ -60,18 +43,13 @@ export const Credentials = () => {
         />
 
         <ValidationInput
-          value={userInfo.password}
-          onChange={(e) => {
-            let value = e.target.value
-            if (value === ' ') return
-
-            if (value.endsWith(' ')) {
-              const trimmed = value.replace(/\s+/g, '')
-              if (!trimmed) return
-              value = trimmed
-            }
-            setUserInfo({ ...userInfo, password: value })
-          }}
+          {...register('password', {
+            onChange: (e) => {
+              let val = e.target.value
+              val = val.replace(/\s+/g, '')
+              setValue('password', val)
+            },
+          })}
           allValidTxt={pwValidationMessage.success}
           validationList={pwValidationList}
           placeholder="비밀번호 입력"
@@ -82,10 +60,7 @@ export const Credentials = () => {
         <InputField
           type="password"
           placeholder="비밀번호 확인"
-          value={userInfo.confirmPassword}
-          onChange={(e) => {
-            setUserInfo({ ...userInfo, confirmPassword: e.target.value })
-          }}
+          {...register('confirmPassword')}
           readOnly={!pwValidationMessage.success}
         />
         <p className="!mt-1 px-1 py-0.5 text-error caption1">
@@ -94,26 +69,14 @@ export const Credentials = () => {
       </div>
 
       <Button
+        type="submit"
         variant="primary"
         size="lg"
         className="mt-8 w-full"
-        onClick={() => {
-          signUpMutate()
-            .then((res) => {
-              if (res.success) {
-                router.push('/join/success')
-              } else {
-                showToast(res.error.message, 'error', 'warning-2')
-              }
-            })
-            .catch((error) => {
-              showToast(error.error.message, 'error', 'warning-2')
-            })
-        }}
         disabled={!isFormValid}
       >
         가입하기
       </Button>
-    </div>
+    </form>
   )
 }

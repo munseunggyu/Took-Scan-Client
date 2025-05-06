@@ -1,24 +1,15 @@
-import type { AgreementState } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
-import { useJoinContext } from '@/app/(nonRoot)/auth/join/_context/JoinContext'
 import { CheckButton, Icon } from '@tookscan/components'
 import { useIsMobile, useModal } from '@tookscan/hooks'
 import type { Term } from '@tookscan/types'
 
-interface ConsentItemProps {
+interface ConsentItemProps
+  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
   term: Term
   isChecked?: boolean
-  onClick?: () => void
-  disabled?: boolean
 }
 
-export const ConsentItem = ({
-  term,
-  isChecked,
-  onClick,
-  disabled,
-}: ConsentItemProps) => {
+export const ConsentItem = ({ term, isChecked, ...rest }: ConsentItemProps) => {
   const { openModal, closeModal, setFullScreen } = useModal()
-  const { agreement, setAgreement } = useJoinContext()
 
   const { isLargeScreen } = useIsMobile()
 
@@ -30,7 +21,7 @@ export const ConsentItem = ({
       <div role="dialog" aria-labelledby="modal-title">
         <h3 id="modal-title" className="flex items-center px-5 py-4 h3">
           <span className="relative top-[1.5px] truncate">{term.title}</span>
-          <button className="ml-auto" onClick={closeModal}>
+          <button type="button" className="ml-auto" onClick={closeModal}>
             <Icon
               id="close"
               className="text-text-normal"
@@ -58,32 +49,9 @@ export const ConsentItem = ({
 
   return (
     <div key={term.id} className="flex items-center py-1">
-      <CheckButton
-        size={buttonSize}
-        isChecked={isChecked ?? (agreement[term.id]?.checked || false)}
-        disabled={disabled}
-        onClick={() => {
-          if (onClick) {
-            // 커스텀 onClick이 제공되면 사용 (개인정보 처리방침 같은 특수 로직)
-            onClick()
-          } else {
-            // 기본적으로 동작하는 체크 박스 토글 기능
-            setAgreement(
-              (prev: AgreementState): AgreementState => ({
-                ...prev,
-                [String(term.id)]: {
-                  ...(prev[String(term.id)] || {
-                    required: false,
-                    checked: false,
-                  }),
-                  checked: !prev[String(term.id)]?.checked,
-                },
-              })
-            )
-          }
-        }}
-      />
+      <CheckButton size={buttonSize} isChecked={isChecked} {...rest} />
       <button
+        type="button"
         className="flex h-full w-full flex-row items-center caption1"
         onClick={openTermModal}
       >
