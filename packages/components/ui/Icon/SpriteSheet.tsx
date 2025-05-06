@@ -1,5 +1,5 @@
 export const SpriteSheet = (
-  <svg xmlns="http://www.w3.org/2000/svg" style={{ display: 'none' }}>
+  <svg xmlns="http://www.w3.org/2000/svg" style={{ display: "none" }}>
     <symbol
       id="search"
       viewBox="0 0 20 20"
@@ -30,6 +30,21 @@ export const SpriteSheet = (
           />
         </clipPath>
       </defs>
+    </symbol>
+    <symbol id="modify" viewBox="0 0 16 16" fill="none">
+      <rect
+        x="7.10156"
+        y="11.4961"
+        width="3.95175"
+        height="9.48421"
+        rx="0.790351"
+        transform="rotate(-135 7.10156 11.4961)"
+        fill="#ADB3BE"
+      />
+      <path
+        d="M3.79678 12.2923C3.61264 12.3391 3.44544 12.1719 3.49228 11.9878L4.08684 9.65072C4.13473 9.46249 4.36936 9.39802 4.5067 9.53536L6.24922 11.2779C6.38656 11.4152 6.3221 11.6499 6.13386 11.6977L3.79678 12.2923Z"
+        fill="#ADB3BE"
+      />
     </symbol>
     <symbol id="chat" viewBox="0 0 27 27" fill="none">
       <path
@@ -948,7 +963,7 @@ export const SpriteSheet = (
         x="1"
         y="0"
         maskUnits="userSpaceOnUse"
-        style={{ maskType: 'luminance' }}
+        style={{ maskType: "luminance" }}
       >
         <path fill="#fff" d="M25 .59H1v24h24v-24z" />
       </mask>
@@ -960,7 +975,7 @@ export const SpriteSheet = (
           x="1"
           y="0"
           maskUnits="userSpaceOnUse"
-          style={{ maskType: 'luminance' }}
+          style={{ maskType: "luminance" }}
         >
           <path fill="#fff" d="M25 .59H1v24h24v-24z" />
         </mask>
@@ -1078,4 +1093,4 @@ export const SpriteSheet = (
       />
     </symbol>
   </svg>
-)
+);

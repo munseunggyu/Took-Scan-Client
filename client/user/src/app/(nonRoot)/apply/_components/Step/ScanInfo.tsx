@@ -219,7 +219,7 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
             >
               {!isShowPrice && hasBooks
                 ? '더 '
-                : `${formatWon(calculatePrice(currentBook))}원 `}
+                : `${formatWon(calculatePrice(currentBook))} `}
               담기
             </Button>
           )}

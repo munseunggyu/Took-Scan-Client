@@ -27,12 +27,14 @@ export function RecipientSection({
       />
 
       {/* 받는 이 */}
-      <TitleLabel size="lg" type="required" title="받는 이" />
+      <TitleLabel size="lg" title="받는 이" />
       <InputField
         type="simple"
         value={shippingInfo.recipient}
         onChange={(e) => handleChange('recipient', e.target.value)}
-        placeholder="홍길동"
+        placeholder="수령인"
+        readOnly
+        className="max-w-full"
       />
     </>
   )

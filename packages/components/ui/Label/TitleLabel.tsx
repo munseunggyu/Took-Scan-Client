@@ -1,17 +1,17 @@
-import clsx from 'clsx'
+import clsx from "clsx";
 
 interface TitleLabelProps {
-  size?: 'lg' | 'sm'
-  type?: 'default' | 'required' | 'disabled'
-  title?: string
-  description?: string
+  size?: "lg" | "sm";
+  type?: "default" | "required" | "disabled";
+  title?: string;
+  description?: string | React.ReactNode;
 }
 
 export const TitleLabel = ({
-  size = 'lg',
-  type = 'default',
-  title = '',
-  description = '',
+  size = "lg",
+  type = "default",
+  title = "",
+  description = "",
 }: TitleLabelProps) => {
   return (
     <div
@@ -29,11 +29,11 @@ export const TitleLabel = ({
         )}
       >
         <span>{title}</span>
-        {type === 'required' && <span className="text-blue-primary">*</span>}
+        {type === "required" && <span className="text-blue-primary">*</span>}
       </h2>
       {description && (
         <p className={clsx('text-black-600 caption1')}>{description}</p>
       )}
     </div>
-  )
-}
+  );
+};

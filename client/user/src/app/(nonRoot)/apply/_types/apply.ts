@@ -5,6 +5,10 @@ export interface ShippingInfo {
   email: string
   address: string
   addressDetail: string
+  defaultPhone: string
+  defaultEmail: string
+  defaultAddress: string
+  defaultAddressDetail: string
   region_1depth_name: string
   region_2depth_name: string
   region_3depth_name: string
@@ -13,6 +17,7 @@ export interface ShippingInfo {
   latitude: number
   request: string
   coupon: string
+  zonecode: string
 }
 
 export interface Terms {

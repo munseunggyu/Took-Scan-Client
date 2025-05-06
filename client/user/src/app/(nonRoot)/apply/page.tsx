@@ -22,16 +22,16 @@ const Apply = () => {
   const stepDetails: Record<ApplyStep, { title: string; description: string }> =
     {
       Step1: {
-        title: '주문 내역과\n예상 금액을 확인해 주세요',
+        title: '주문서를 작성해주세요.',
         description: 'PDF로 변환할 책 정보를 입력해주세요.',
       },
       Step2: {
-        title: '주문하신 상품을\n어디로 보내드릴까요?',
-        description: '정확한 금액은 책 받은 후 견적으로 받을 수 있어요.',
+        title: '주문 내역과\n예상 금액을 확인해 주세요',
+        description: '정확한 금액은 책 받은 후 견적으로 받을 수 있어요',
       },
       Step3: {
         title: '주문하신 상품을\n어디로 보내드릴까요?',
-        description: '정확한 금액은 책 받은 후 견적으로 받을 수 있어요.',
+        description: 'PDF와 책 받을 정보를 입력해주세요.',
       },
     }
 

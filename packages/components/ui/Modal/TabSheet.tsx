@@ -32,7 +32,7 @@ export function TabSheet({}: PropsWithChildren) {
       <div
         className={clsx(
           'absolute bottom-0 left-0 right-0 w-full bg-white shadow-[0_-4px_24px_rgba(0,0,0,0.2)]',
-          'rounded-t-2xl px-4 pb-8 pt-5'
+          'rounded-t-[40px] overflow-hidden p-0'
         )}
         onClick={(e) => e.stopPropagation()}
       >

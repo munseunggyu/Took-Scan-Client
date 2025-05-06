@@ -5,6 +5,7 @@ import clsx from 'clsx'
 import { ShoppingInfo } from '..'
 import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 import type { ApplyStep } from '../../_types/funnel'
+import { ShippingInfo } from '../ShippingInfo/ShippingInfo'
 import MaxBookNotice from './MaxBookNotice'
 import ScanInfo from './ScanInfo'
 import TermsAgreement from './TermsAgreement'
@@ -37,6 +38,7 @@ const StepSheet = ({ step, goToNextStep }: StepSheetProps) => {
       // 작은 화면 뷰 - 3개의 분리된 스텝
       if (step === 'Step1') return <ScanInfo goToNextStep={goToNextStep} />
       if (step === 'Step2') return <ShoppingInfo goToNextStep={goToNextStep} />
+      if (step === 'Step3') return <ShippingInfo goToNextStep={goToNextStep} />
       return <TermsAgreement />
     }
   }

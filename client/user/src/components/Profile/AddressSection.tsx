@@ -4,12 +4,13 @@ import { hasNonDropBooks } from '@/app/(nonRoot)/apply/_utils/calculateBookPrice
 import type { Books, ShippingInfo as ShippingInfoType } from '@/types/book'
 import {
   Button,
+  Icon,
   InputField,
   SearchAddress,
   TitleLabel,
 } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
-import { useCallback } from 'react'
+import { useCallback, useState } from 'react'
 
 interface AddressSectionProps {
   shippingInfo: ShippingInfoType
@@ -17,14 +18,26 @@ interface AddressSectionProps {
   context: {
     books: Books[]
   }
+  isSameAsDefault: boolean
+  onToggleSameAsDefault: () => void
 }
 
 export function AddressSection({
   shippingInfo,
   handleChange,
   context,
+  isSameAsDefault,
+  onToggleSameAsDefault,
 }: AddressSectionProps) {
   const { openModal, closeModal } = useModal()
+  const [isEditing, setIsEditing] = useState(false)
+
+  const handleEditToggle = () => {
+    setIsEditing((prev) => !prev)
+    if (!isEditing && isSameAsDefault) {
+      onToggleSameAsDefault()
+    }
+  }
 
   // 주소 검색 모달
   const handleSearchAddress = useCallback(() => {
@@ -44,9 +57,20 @@ export function AddressSection({
     <>
       <TitleLabel
         size="lg"
-        type="required"
         title="주소"
-        description="스캔 완료 후 책을 돌려받을 주소"
+        description={
+          <span className="flex items-center gap-1">
+            스캔 완료 후 책을 돌려받을 주소
+            <button onClick={handleEditToggle}>
+              <Icon
+                id="modify"
+                width={15}
+                height={15}
+                className="flex text-gray-500"
+              />
+            </button>
+          </span>
+        }
       />
       <div className="flex flex-row gap-2">
         <InputField
@@ -54,9 +78,15 @@ export function AddressSection({
           value={shippingInfo.address}
           onChange={() => {}}
           placeholder="주소"
-          disabled
+          readOnly={!isEditing}
+          className="max-w-full"
         />
-        <Button size="md" className="px-6 py-3" onClick={handleSearchAddress}>
+        <Button
+          size="md"
+          className="px-6 py-3"
+          onClick={handleSearchAddress}
+          disabled={!isEditing}
+        >
           주소 검색
         </Button>
       </div>
@@ -66,6 +96,8 @@ export function AddressSection({
         value={shippingInfo.addressDetail}
         onChange={(e) => handleChange('addressDetail', e.target.value)}
         placeholder="아파트 동/호수 등"
+        readOnly={!isEditing}
+        className="max-w-full"
       />
     </>
   )
