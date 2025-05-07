@@ -9,7 +9,7 @@ export function EditInfoModal({
 }) {
   return (
     <div>
-      <div className="px-8 pt-8 ">
+      <div className="px-8 pt-8">
         <div className="mb-2 h1">
           수정한 정보로
           <br />
@@ -19,15 +19,15 @@ export function EditInfoModal({
           회원 정보는 마이페이지에서 확인할 수 있어요.
         </div>
       </div>
-      <div className="flex w-full border-t border-gray-100">
+      <div className="flex w-full border-gray-100">
         <Button
-          className="w-1/2 rounded-bl-2xl bg-gray-100 py-4 text-lg font-bold text-gray-400"
+          className="w-1/2 rounded-none rounded-bl-2xl bg-gray-100 py-4 text-lg font-bold text-gray-400"
           onClick={onCancel}
         >
           아니요, 저장 안할게요
         </Button>
         <Button
-          className="w-1/2 rounded-br-2xl bg-blue-primary py-4 text-lg font-bold text-blue-primary text-white"
+          className="w-1/2 rounded-none rounded-br-2xl bg-blue-primary py-4 text-lg font-bold text-white"
           onClick={onConfirm}
         >
           네, 저장할게요

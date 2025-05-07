@@ -158,7 +158,7 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
           <BottomActionBar>
             <Button
               size="md"
-              className="w-full font-semibold"
+              className="w-full rounded-none font-semibold"
               onClick={handleNext}
               disabled={!isEmailTested}
             >

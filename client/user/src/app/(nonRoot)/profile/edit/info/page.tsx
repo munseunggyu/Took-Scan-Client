@@ -283,7 +283,7 @@ const EditInfoPage = () => {
           title="이메일"
           description="PDF 파일을 전달받을 이메일 주소를 입력해 주세요"
         />
-        <div className="flex flex-row gap-2">
+        <div className="w-max-full flex w-full flex-col gap-2">
           <InputField
             type="simple"
             name="email"

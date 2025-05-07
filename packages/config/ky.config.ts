@@ -10,6 +10,7 @@ const createApiClient = (
     timeout: 60 * 2 * 1000,
     retry: 0,
     headers,
+    credentials: 'include',
     hooks: {
       beforeRequest: [
         (req) => {

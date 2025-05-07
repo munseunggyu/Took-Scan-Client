@@ -90,8 +90,8 @@ export function EmailSection({
           </span>
         }
       />
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-row gap-2">
+      <div className="flex w-full flex-col gap-2">
+        <div className="flex flex-col gap-2">
           <InputField
             type="simple"
             value={shippingInfo.email}
@@ -102,7 +102,7 @@ export function EmailSection({
           />
           <Button
             size="md"
-            className="whitespace-nowrap px-6 py-3"
+            className="w-max-full w-full whitespace-nowrap px-6 py-3"
             onClick={handleTestEmail}
             disabled={
               !shippingInfo.email ||

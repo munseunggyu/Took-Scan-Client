@@ -36,7 +36,7 @@ export const PhoneLimitModal = ({
 
   return (
     <div className="flex w-full flex-col overflow-hidden rounded-t-[20px] bg-white">
-      <div className="flex w-full flex-col items-center px-8 py-12">
+      <div className="flex w-full flex-col px-8 py-12">
         <h1 className="mb-4 font-bold h1">{title}</h1>
         <p className="text-black-800 body2">{message}</p>
       </div>
