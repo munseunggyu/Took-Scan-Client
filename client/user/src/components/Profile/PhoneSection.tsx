@@ -59,7 +59,6 @@ export function PhoneSection({
           <PhoneLimitModal
             onClose={() => {
               setIsModalOpen(false)
-              setVerificationCode('')
               closeSheet()
             }}
             variant="wrongAttempts"
