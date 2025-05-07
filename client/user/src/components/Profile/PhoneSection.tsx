@@ -28,6 +28,8 @@ export function PhoneSection({
   const { open: openSheet, close: closeSheet } = useBottomSheet()
   const [blockEnd, setBlockEnd] = useState<number | null>(null)
 
+  const isBlockActive = !!(verifyBlockEnd && Date.now() < verifyBlockEnd)
+
   const {
     isVerified,
     showVerificationInput,
@@ -47,6 +49,16 @@ export function PhoneSection({
   } = usePhoneVerification({
     recipient: shippingInfo.recipient,
     phone: shippingInfo.phone,
+    isBlockActive,
+    onFail: (type) => {
+      if (type === 'wrongAttempts') {
+        openSheet(
+          <PhoneLimitModal onClose={closeSheet} variant="wrongAttempts" />
+        )
+      } else if (type === 'timeout') {
+        openSheet(<PhoneLimitModal onClose={closeSheet} variant="timeout" />)
+      }
+    },
   })
 
   // 휴대폰 입력 변경
@@ -100,8 +112,9 @@ export function PhoneSection({
         openSheet(<PhoenLimitWarningModal onClose={closeSheet} />)
       }
       if (cnt === 5) {
-        // 5회 제한: 30분 차단 시작
+        // 5회 제한: 30분 차단 시작 + 3분 검증 타이머 시작
         setBlockEnd(Date.now() + 30 * 60 * 1000)
+        setVerifyBlockEnd(Date.now() + 3 * 60 * 1000)
       }
     } catch (err) {
       // 429 등 에러 응답에서 차단 처리
@@ -118,11 +131,8 @@ export function PhoneSection({
 
   // 인증번호 확인
   async function onVerifyClick() {
-    if (blockEnd && Date.now() < blockEnd) {
-      if (isTimeout) {
-        openSheet(<PhoneLimitModal onClose={closeSheet} variant="timeout" />)
-        return
-      }
+    // 5회 전송 후 3분 검증 타이머 분기
+    if (verifyBlockEnd && Date.now() < verifyBlockEnd) {
       try {
         const res = await handleVerifyAuthCode()
         if (!res.success) {
@@ -131,10 +141,18 @@ export function PhoneSection({
           )
         }
       } catch {
-        // 에러 메시지는 hook에서 처리
+        openSheet(
+          <PhoneLimitModal onClose={closeSheet} variant="wrongAttempts" />
+        )
       }
       return
     }
+    // 3분 경과 후(타임아웃)
+    if (verifyBlockEnd && Date.now() >= verifyBlockEnd) {
+      openSheet(<PhoneLimitModal onClose={closeSheet} variant="timeout" />)
+      return
+    }
+    // 정상 검증 플로우
     try {
       await handleVerifyAuthCode()
     } catch {
@@ -224,11 +242,7 @@ export function PhoneSection({
           <Button
             onClick={onVerifyClick}
             disabled={
-              isVerifyingAuth ||
-              !isVerificationValid ||
-              isTimeout ||
-              isVerified ||
-              (!errorMessage && !isVerified) // 6자리 입력 후 검증이 끝나기 전까지 비활성화
+              isVerifyingAuth || !isVerificationValid || isTimeout || isVerified
             }
             className="w-full px-6 py-3"
           >

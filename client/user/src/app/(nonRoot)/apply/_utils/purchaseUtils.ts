@@ -16,6 +16,11 @@ export const defaultShippingInfo: ShippingInfo = {
   latitude: 0,
   request: '',
   coupon: '',
+  defaultPhone: '',
+  defaultEmail: '',
+  defaultAddress: '',
+  defaultAddressDetail: '',
+  zonecode: '',
 }
 
 export const defaultTerms: Terms = {

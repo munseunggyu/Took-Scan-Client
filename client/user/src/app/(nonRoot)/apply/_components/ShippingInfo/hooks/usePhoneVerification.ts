@@ -7,11 +7,15 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 interface UsePhoneVerificationParams {
   recipient: string
   phone: string
+  onFail?: (type: 'wrongAttempts' | 'timeout') => void
+  isBlockActive?: boolean
 }
 
 export function usePhoneVerification({
   recipient,
   phone,
+  onFail,
+  isBlockActive,
 }: UsePhoneVerificationParams) {
   const { showToast } = useToast()
 
@@ -74,15 +78,30 @@ export function usePhoneVerification({
           const res = await verifyAuthCode(phone, verificationCode)
           if (!res.success) {
             setErrorMessage('인증번호를 다시 확인해주세요.')
+            // 5회째(블록 중)라면 모달 콜백
+            if (onFail && isBlockActive) {
+              onFail('wrongAttempts')
+            }
           }
         } catch {
           setErrorMessage('인증번호를 다시 확인해주세요.')
+          if (onFail && isBlockActive) {
+            onFail('wrongAttempts')
+          }
         } finally {
           setIsVerifyingAuth(false)
         }
       }, 500)
     }
-  }, [verificationCode, showVerificationInput, isVerified, isTimeout, phone])
+  }, [
+    verificationCode,
+    showVerificationInput,
+    isVerified,
+    isTimeout,
+    phone,
+    onFail,
+    isBlockActive,
+  ])
 
   // 인증번호 발송
   const handleSendAuthCode = useCallback(async () => {

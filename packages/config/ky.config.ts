@@ -29,28 +29,16 @@ const createApiClient = (
             throw new Error('No response received')
           }
 
-          try {
-            const responseData = await res.clone().json()
-
-            if (!res.ok) {
-              devConsole.error('[Response Error]:', {
-                url: req.url,
-                status: res.status,
-                statusText: res.statusText,
-                body: responseData,
-              })
-              throw { ...responseData, status: res.status }
-            }
-
-            devConsole.log('[Response Data]:', responseData)
-            return responseData
-          } catch (error) {
-            devConsole.error(
-              '[Response Error]: Failed to parse response',
-              error
-            )
-            throw error
+          devConsole.log('[Response Status]:', res.status, res.statusText)
+          if (!res.ok) {
+            devConsole.error('[Response Error]:', {
+              url: req.url,
+              status: res.status,
+              statusText: res.statusText,
+            })
+            throw new Error(`[Response Error]: ${res.status} ${res.statusText}`)
           }
+          return res
         },
       ],
     },
