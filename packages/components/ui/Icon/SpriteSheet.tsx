@@ -31,6 +31,9 @@ export const SpriteSheet = (
         </clipPath>
       </defs>
     </symbol>
+    <symbol id="arrowButton"width="8" height="12" viewBox="0 0 8 12" fill="none">
+  <path d="M1.5 1L6.5 6L1.5 11" stroke="#ADB3BE" strokeWidth="1.33333" strokeLinecap="round" strokeLinejoin="round"/>
+</symbol>
     <symbol id="modify" viewBox="0 0 16 16" fill="none">
       <rect
         x="7.10156"

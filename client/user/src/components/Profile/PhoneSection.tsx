@@ -26,6 +26,7 @@ export function PhoneSection({
   const [isEditing, setIsEditing] = useState(false)
   const [verifyBlockEnd, setVerifyBlockEnd] = useState<number | null>(null)
   const { open: openSheet, close: closeSheet } = useBottomSheet()
+  const [blockEnd, setBlockEnd] = useState<number | null>(null)
 
   const {
     isVerified,
@@ -89,18 +90,32 @@ export function PhoneSection({
   // 인증번호 발송
   async function onSendClick() {
     // 30분 차단 중
-    if (verifyBlockEnd && Date.now() < verifyBlockEnd) {
+    if (blockEnd && Date.now() < blockEnd) {
       openSheet(<PhoneLimitModal onClose={closeSheet} />)
       return
     }
     try {
       const res = await handleSendAuthCode()
-      const cnt = res?.data?.try_cnt
+      const cnt = res?.data?.tryCnt
       if (cnt === 4) {
         openSheet(<PhoenLimitWarningModal onClose={closeSheet} />)
       }
+      if (cnt === 5) {
+        // 5회 제한: 30분 차단 시작
+        setBlockEnd(Date.now() + 30 * 60 * 1000)
+        openSheet(<PhoneLimitModal onClose={closeSheet} />)
+      }
     } catch (err) {
-      throw err
+      // 429 등 에러 응답에서 차단 처리
+      if (
+        err &&
+        typeof err === 'object' &&
+        'status' in err &&
+        (err as { status?: number }).status === 429
+      ) {
+        setBlockEnd(Date.now() + 30 * 60 * 1000)
+        openSheet(<PhoneLimitModal onClose={closeSheet} />)
+      }
     }
   }
 
@@ -113,7 +128,7 @@ export function PhoneSection({
     }
     try {
       const res = await handleVerifyAuthCode()
-      const cnt = res.data.try_cnt
+      const cnt = res.data.tryCnt
 
       if (!res.success && cnt === 5) {
         if (!isTimeout) {
@@ -140,9 +155,9 @@ export function PhoneSection({
         type="default"
         title="휴대폰 번호"
         description={
-          <span className="flex items-center gap-1">
+          <span className="flex w-full items-center justify-between">
             실시간으로 주문 및 PDF 배송 과정을 알려드려요.
-            <button onClick={toggleEdit}>
+            <button onClick={toggleEdit} className="flex">
               <Icon
                 id="modify"
                 width={15}
@@ -173,7 +188,7 @@ export function PhoneSection({
               shippingInfo.recipient.trim() === '' ||
               isVerified ||
               isSendButtonCooldown ||
-              (verifyBlockEnd !== null && Date.now() < verifyBlockEnd)
+              !!(blockEnd && Date.now() < blockEnd)
             }
             className="w-6.5rem px-6 py-3"
           >

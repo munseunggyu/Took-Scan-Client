@@ -59,7 +59,7 @@ export function AddressSection({
         size="lg"
         title="주소"
         description={
-          <span className="flex items-center gap-1">
+          <span className="flex w-full items-center justify-between">
             스캔 완료 후 책을 돌려받을 주소
             <button onClick={handleEditToggle}>
               <Icon

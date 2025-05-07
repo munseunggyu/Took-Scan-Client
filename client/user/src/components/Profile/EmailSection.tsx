@@ -77,7 +77,7 @@ export function EmailSection({
         size="lg"
         title="이메일"
         description={
-          <span className="flex items-center gap-1">
+          <span className="flex w-full items-center justify-between">
             {isFirstOrder ? '첫 주문시 이메일 테스트가 필수입니다.' : undefined}
             <button onClick={handleEditToggle}>
               <Icon

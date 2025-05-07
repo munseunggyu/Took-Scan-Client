@@ -32,7 +32,7 @@ export const TitleLabel = ({
         {type === "required" && <span className="text-blue-primary">*</span>}
       </h2>
       {description && (
-        <p className={clsx('text-black-600 caption1')}>{description}</p>
+        <p className={clsx('text-black-600 caption1 w-full')}>{description}</p>
       )}
     </div>
   );

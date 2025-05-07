@@ -6,7 +6,7 @@ export interface PhoneAuthRequest {
 export interface PhoneAuthResponse {
   success: boolean
   data: {
-    try_cnt: number
+    tryCnt: number
   }
   error: string | null
 }

@@ -15,13 +15,13 @@ export type UserInfoRes = Common<{
 }>
 
 export type SendAuthCodeRes = Common<{
-  try_cnt: number
+  tryCnt: number
 }>
 
 export type VerifyAuthCodeRes = {
   success: boolean
   data: {
-    try_cnt: number
+    tryCnt: number
   }
   error: {
     code?: number 

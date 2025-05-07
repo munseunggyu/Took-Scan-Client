@@ -1,5 +1,5 @@
 interface ConfirmType {
-  title: string
+  title: string | React.ReactNode
   children?: React.ReactNode
 }
 
