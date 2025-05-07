@@ -63,7 +63,7 @@ export const OrderInfo = ({
       label: '상세 정보',
       value:
         orderData.order_status === 'APPLY_COMPLETED' ? (
-          <span className="text-xs text-error">
+          <span className="text-error text-xs">
             * 아래 제시된 견적은 예상 금액이며, 최종 결제 금액과는 다를 수
             있습니다.
           </span>
@@ -89,7 +89,7 @@ export const OrderInfo = ({
             {
               label: (
                 <div>
-                  <div className="flex flex-row items-center gap-2 text-blue-primary caption1">
+                  <div className="text-blue-primary caption1 flex flex-row items-center gap-2">
                     할인 금액
                   </div>
                   <div className="flex flex-row">
@@ -109,7 +109,7 @@ export const OrderInfo = ({
         : []),
       {
         label: (
-          <div className="flex flex-row items-center gap-2 caption1">
+          <div className="caption1 flex flex-row items-center gap-2">
             배송비
           </div>
         ),
@@ -186,9 +186,9 @@ export const OrderInfo = ({
     >
       {/* 주문번호 */}
       <div className="flex items-center justify-between">
-        <h2 className="whitespace-nowrap font-bold h3">주문번호</h2>
+        <h2 className="h3 whitespace-nowrap font-bold">주문번호</h2>
         <div className="flex flex-row gap-2">
-          <span className="font-bold text-blue-primary h3">
+          <span className="text-blue-primary h3 font-bold">
             {orderData.order_number}
           </span>
           <button onClick={() => copy(orderData.order_number)}>
@@ -196,7 +196,7 @@ export const OrderInfo = ({
               id="duplicate"
               width={26}
               height={26}
-              className="relative bottom-[1px] text-blue-primary"
+              className="text-blue-primary relative bottom-[1px]"
             />
           </button>
         </div>
@@ -229,7 +229,7 @@ export const OrderInfo = ({
 
         {/* 상세 정보 */}
         <div className="-mt-4 flex flex-col items-end justify-end">
-          <div className="flex w-full flex-col items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-blue-secondary p-6">
+          <div className="bg-blue-secondary flex w-full flex-col items-center justify-center gap-2 whitespace-nowrap rounded-lg p-6">
             {orderData.documents.map((item, idx) => (
               <div
                 key={idx}
@@ -241,7 +241,7 @@ export const OrderInfo = ({
                     (opt) => opt.type === item.recovery_option
                   )?.title || item.recovery_option}
                 </p>
-                <p className="whitespace-nowrap text-blue-primary caption1">
+                <p className="text-blue-primary caption1 whitespace-nowrap">
                   {formatWon(item.price)}
                 </p>
               </div>
@@ -250,7 +250,7 @@ export const OrderInfo = ({
 
           {/* 결제 정보 */}
           <div className="flex w-full flex-col justify-between">
-            <div className="flex w-full flex-col gap-2 pt-4 caption1">
+            <div className="caption1 flex w-full flex-col gap-2 pt-4">
               {payment.detail.map((detail, idx) => (
                 <div
                   key={idx}
@@ -269,8 +269,8 @@ export const OrderInfo = ({
                   key={idx}
                   className="flex items-center justify-between gap-4"
                 >
-                  <span className="flex h-full btn1">{detail.label}</span>
-                  <span className="flex h-full items-center justify-center whitespace-nowrap text-blue-primary h3">
+                  <span className="btn1 flex h-full">{detail.label}</span>
+                  <span className="text-blue-primary h3 flex h-full items-center justify-center whitespace-nowrap">
                     {detail.value}
                   </span>
                 </div>

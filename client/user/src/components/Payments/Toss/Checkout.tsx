@@ -91,7 +91,7 @@ export function CheckoutPage({ lastPath, data }: CheckoutPageProps) {
 
         {/* 결제하기 버튼 */}
         <button
-          className="w-full rounded-2xl bg-toss-secondary py-4 text-white btn1"
+          className="bg-toss-secondary btn1 w-full rounded-2xl py-4 text-white"
           disabled={!ready}
           onClick={async () => {
             try {

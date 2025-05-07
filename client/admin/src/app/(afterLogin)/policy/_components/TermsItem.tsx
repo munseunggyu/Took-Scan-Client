@@ -58,7 +58,7 @@ const TermItem = ({
             <Icon id="git2" width={24} height={24} />
           </button>
         )}
-        <div className="text-nowrap text-blue-primary btn1">
+        <div className="text-blue-primary btn1 text-nowrap">
           문항 {index + 1}.
         </div>
       </div>
@@ -66,7 +66,7 @@ const TermItem = ({
         <div className={clsx('w-full space-y-3', editModeColor.boxBorder)}>
           <input
             className={clsx(
-              'w-full bg-transparent pb-[6px] outline-none placeholder:text-text-alternative',
+              'placeholder:text-text-alternative w-full bg-transparent pb-[6px] outline-none',
               editModeColor.border_b,
               editModeColor.title,
               editModeColor.textColor
@@ -87,7 +87,7 @@ const TermItem = ({
           <textarea
             value={content}
             className={clsx(
-              'w-full resize-none bg-transparent pb-[6px] outline-none caption2 placeholder:text-text-alternative',
+              'caption2 placeholder:text-text-alternative w-full resize-none bg-transparent pb-[6px] outline-none',
               editModeColor.textColor
             )}
             disabled={!isEditMode}
@@ -103,7 +103,7 @@ const TermItem = ({
           />
         </div>
         {isEditMode && (
-          <div className="mt-1 flex gap-x-6 text-black caption2">
+          <div className="caption2 mt-1 flex gap-x-6 text-black">
             <div className="flex items-center">
               <CheckButton
                 size="sm"
@@ -132,12 +132,12 @@ const TermItem = ({
               <span>약관사용</span>
             </div>
             <button
-              className="ml-auto flex items-center text-error"
+              className="text-error ml-auto flex items-center"
               onClick={() => handleDeleteTerm(id)}
             >
               삭제
               <Icon
-                className="relative top-[-2px] text-error"
+                className="text-error relative top-[-2px]"
                 id="trash"
                 width={18}
                 height={18}

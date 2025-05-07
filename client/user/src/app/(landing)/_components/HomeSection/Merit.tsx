@@ -93,7 +93,7 @@ export const Merit = () => {
           <div className="text-blue-primary title1">
             더 나은 품질과 시간 절약까지!
           </div>
-          <div className="mt-2 text-black-400 body1">
+          <div className="text-black-400 body1 mt-2">
             잠깐! 500페이지 스캔, <br className="lg:hidden" /> 정말 한장씩 직접
             찍으시려구요...? <br />
             툭스캔을 사용하는게 훨씬 합리적이에요!
@@ -115,7 +115,7 @@ export const Merit = () => {
                       isActive ? 'text-blue-primary' : 'text-gray-500'
                     }`}
                   >
-                    <div className="flex flex-row gap-2 text-xl btn1">
+                    <div className="btn1 flex flex-row gap-2 text-xl">
                       <Icon
                         id="barcode-read"
                         width={22}
@@ -126,7 +126,7 @@ export const Merit = () => {
                       />
                       {feature.title}
                     </div>
-                    <p className="whitespace-pre-line leading-relaxed body2">
+                    <p className="body2 whitespace-pre-line leading-relaxed">
                       {feature.desc}
                     </p>
                   </button>
@@ -160,7 +160,7 @@ export const Merit = () => {
               {[...features, ...features].map((feature, index) => (
                 <div key={index} className="flex-shrink-0 p-4">
                   <div className="h-[26rem] w-[21rem] overflow-hidden p-4">
-                    <h3 className="mt-4 flex flex-row items-center text-lg font-bold text-blue-primary">
+                    <h3 className="text-blue-primary mt-4 flex flex-row items-center text-lg font-bold">
                       <Icon
                         id="barcode-read"
                         width={22}

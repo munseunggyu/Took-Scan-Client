@@ -137,7 +137,7 @@ export const ParticularColumns = (
         ]
 
         return !editMode ? (
-          <div className="flex w-fit items-center justify-center rounded-lg bg-blue-secondary p-[0.5rem] text-blue-primary">
+          <div className="bg-blue-secondary text-blue-primary flex w-fit items-center justify-center rounded-lg p-[0.5rem]">
             {getRecoveryLabel(recovery_option)}
           </div>
         ) : (
@@ -152,7 +152,7 @@ export const ParticularColumns = (
                 {getRecoveryLabel(recovery_option)}
                 <Icon
                   id="control"
-                  className="relative bottom-[2px] rotate-180 text-text-assistive"
+                  className="text-text-assistive relative bottom-[2px] rotate-180"
                   width={16}
                   height={16}
                 />
@@ -224,7 +224,7 @@ export const ParticularColumns = (
               <ScanStatusTag status={scan_status} />
               <Icon
                 id="control"
-                className="relative bottom-[2px] rotate-180 text-text-assistive"
+                className="text-text-assistive relative bottom-[2px] rotate-180"
                 width={16}
                 height={16}
               />

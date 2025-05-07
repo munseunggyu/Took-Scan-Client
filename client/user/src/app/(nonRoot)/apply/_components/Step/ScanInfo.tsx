@@ -132,7 +132,7 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
           suffix={`${currentBook.name.length}/20`}
           onChange={(e) => handleChange('name', e.target.value.slice(0, 30))}
           placeholder="2글자 이상 입력, 특수분자 불가"
-          className="mt-1 max-w-full body2"
+          className="body2 mt-1 max-w-full"
           suffixColor={
             currentBook.name.length === 20
               ? 'text-error'
@@ -141,7 +141,7 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
                 : 'text-black-400'
           }
         />
-        <p className="px-1 text-error caption1">
+        <p className="text-error caption1 px-1">
           {bookNameError
             ? '책 이름은 2글자 이상 입력, 특수분자 불가합니다.'
             : '\u00A0'}
@@ -170,7 +170,7 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
           placeholder="10,000페이지 까지 신청 가능"
           className="mt-1 max-w-full"
         />
-        <p className="px-1 text-error caption1">
+        <p className="text-error caption1 px-1">
           {bookPagesError
             ? currentBook.pages === 0
               ? '1페이지 이상 주문할 수 있어요.'
@@ -196,7 +196,7 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
             />
           ))}
         </div>
-        <p className="mt-2.5 text-text-assistive caption1">
+        <p className="text-text-assistive caption1 mt-2.5">
           *스프링으로 묶어서 받을 경우, 스프링 제단 비용이 발생해요.
         </p>
       </Section>
@@ -214,7 +214,7 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
                   : 'disabled'
               }
               onClick={handleCart}
-              className="w-full rounded-none font-semibold h2"
+              className="h2 w-full rounded-none font-semibold"
               disabled={!isAddBookValid}
             >
               {!isShowPrice && hasBooks
@@ -227,7 +227,7 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
             <Button
               size="md"
               variant="primary"
-              className="w-full rounded-none h2"
+              className="h2 w-full rounded-none"
               onClick={goToNextStep}
             >
               주문 확인하기 ({context.books?.length})

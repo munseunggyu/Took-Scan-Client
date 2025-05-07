@@ -28,7 +28,7 @@ const BookInCart = ({
     >
       <div className="flex flex-col gap-3">
         <div className={clsx('flex flex-row justify-between text-sm')}>
-          <h2 className="font-semibold btn2">{book.name}</h2>
+          <h2 className="btn2 font-semibold">{book.name}</h2>
           <button
             className="flex py-0.5"
             onClick={() => {
@@ -50,7 +50,7 @@ const BookInCart = ({
 
         <div
           className={clsx(
-            'flex flex-row flex-wrap justify-start gap-1 caption2'
+            'caption2 flex flex-row flex-wrap justify-start gap-1'
           )}
         >
           <Tag type="default" size="sm" variant="secondary">
@@ -71,7 +71,7 @@ const BookInCart = ({
         </div>
       </div>
 
-      <h3 className="text-end font-semibold btn2">
+      <h3 className="btn2 text-end font-semibold">
         {formatWon(calculatePrice(book))}
       </h3>
     </div>

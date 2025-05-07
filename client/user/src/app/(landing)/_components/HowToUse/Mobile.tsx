@@ -22,13 +22,13 @@ export const Mobile = () => {
 
         {/* 오른쪽: 텍스트 영역 */}
         <div className="w-full">
-          <h2 className="mb-4 font-bold leading-snug text-blue-400 title1">
+          <h2 className="title1 mb-4 font-bold leading-snug text-blue-400">
             비대면으로 <br />
             간편하게 접수하고
             <br />
             빠르게 PDF를 제작해요
           </h2>
-          <p className="text-gray-300 body1">
+          <p className="body1 text-gray-300">
             신청부터 완료까지 쉽고 빠르게!
             <br />
             스캔 진행 상황을 실시간으로 확인할 수 있어요!

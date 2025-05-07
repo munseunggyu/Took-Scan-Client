@@ -18,10 +18,10 @@ export const PainPoints = () => {
           <span className="text-[1.25rem] font-semibold text-blue-500">
             서비스 소개
           </span>
-          <h2 className="mt-2 title1">
+          <h2 className="title1 mt-2">
             이런점이 <br /> 너무 불편해요!
           </h2>
-          <p className="mt-2 text-gray-600 body1">
+          <p className="body1 mt-2 text-gray-600">
             이런 경험, 한 번쯤 있지 않나요? <br className="hidden sm:block" />
             툭스캔이 해결해드릴게요.
           </p>

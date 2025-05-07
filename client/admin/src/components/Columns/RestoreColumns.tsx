@@ -148,7 +148,7 @@ export const RestoreColumns = ({
 
         return (
           <div
-            className="relative flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-blue-primary bg-blue-secondary text-blue-primary"
+            className="border-blue-primary bg-blue-secondary text-blue-primary relative flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border"
             onMouseOver={(e) => {
               handleMouseEnter(e)
             }}
@@ -161,7 +161,7 @@ export const RestoreColumns = ({
               createPortal(
                 <div
                   ref={tooltipRef}
-                  className="absolute right-2 flex min-w-[296px] max-w-[350px] flex-col rounded-2xl border border-text-disable bg-white px-2 py-4"
+                  className="border-text-disable absolute right-2 flex min-w-[296px] max-w-[350px] flex-col rounded-2xl border bg-white px-2 py-4"
                   style={{
                     position: 'absolute',
                     top: `${tooltip.y}px`,
@@ -169,7 +169,7 @@ export const RestoreColumns = ({
                     zIndex: 10,
                   }}
                 >
-                  <div className="flex w-full items-center gap-1 border-b border-text-disable py-[10px]">
+                  <div className="border-text-disable flex w-full items-center gap-1 border-b py-[10px]">
                     <Icon id="info-circle" width={26} height={26} />{' '}
                     <span>총{documents.total_count}권</span>
                   </div>
@@ -178,7 +178,7 @@ export const RestoreColumns = ({
                     {documents.documents.map((document, idx) => (
                       <div
                         key={document.name}
-                        className="px-4 py-2 text-text-alternative"
+                        className="text-text-alternative px-4 py-2"
                       >
                         {idx + 1}. {document.name} / {document.page_count} Page{' '}
                         / {document.recovery_option} /{' '}

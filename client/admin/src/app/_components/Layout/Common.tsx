@@ -2,7 +2,7 @@ import type { LayoutProps } from '@/types'
 
 const Common = ({ children }: LayoutProps) => {
   return (
-    <div className="flex min-h-screen flex-col bg-blue-secondary">
+    <div className="bg-blue-secondary flex min-h-screen flex-col">
       {children}
     </div>
   )

@@ -103,7 +103,7 @@ const OrderDetailPage = () => {
         </div>
 
         {/* 탭 별 내용 렌더링 */}
-        <div className="flex-1 rounded-md bg-blue-secondary p-4">
+        <div className="bg-blue-secondary flex-1 rounded-md p-4">
           {activeTab === '상품내역' && <OrderList />}
 
           {activeTab === '결제내역' && (

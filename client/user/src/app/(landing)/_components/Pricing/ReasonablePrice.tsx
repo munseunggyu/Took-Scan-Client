@@ -31,11 +31,11 @@ export const ReasonablePrice = () => {
 
           {/* 가격 옵션 */}
           <div className="flex justify-center space-x-2">
-            <div className="flex w-full flex-col items-center justify-center rounded-md bg-blue-secondary p-8 font-bold">
+            <div className="bg-blue-secondary flex w-full flex-col items-center justify-center rounded-md p-8 font-bold">
               <div className="text-sm text-gray-400">페이지당</div>
               <div className="text-lg text-blue-600">10원</div>
             </div>
-            <div className="flex w-full flex-col items-center justify-center rounded-md bg-blue-secondary p-4 font-bold">
+            <div className="bg-blue-secondary flex w-full flex-col items-center justify-center rounded-md p-4 font-bold">
               <div className="flex items-center text-sm text-black">
                 OCR
                 <div className="group relative ml-1 inline-block">

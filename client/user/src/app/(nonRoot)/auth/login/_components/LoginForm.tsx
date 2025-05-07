@@ -131,7 +131,7 @@ export const LoginForm = () => {
       {ENV.IS_DEV ||
       process.env.NEXT_PUBLIC_APP_URL === 'http://localhost:3000' ||
       process.env.NEXT_PUBLIC_APP_URL === 'https://client.dev.tookscan.com' ? (
-        <div className="text-xs text-error">
+        <div className="text-error text-xs">
           개발 환경에서는 쿠키 도메인 문제로 소셜 로그인 기능을 제공하지
           않습니다.
         </div>
@@ -142,7 +142,7 @@ export const LoginForm = () => {
       {/* 회원가입 안내 영역 */}
       <div className="w-full text-center">
         <div className="text-sm font-semibold">아직 계정이 없으신가요?</div>
-        <div className="mt-2 text-xs text-black-600">
+        <div className="text-black-600 mt-2 text-xs">
           회원가입을 통해 툭스캔의 모든 서비스를 이용할 수 있습니다.
         </div>
         <Link href="/auth/join" className="w-full">

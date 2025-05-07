@@ -22,7 +22,7 @@ const ScanFailModal = ({ onClose, errorMessage, time }: ScanFailModalProps) => {
         <div className="flex flex-col gap-2 text-left text-base">
           <div className="flex items-center gap-2">
             <Tag
-              className="flex w-20 min-w-[3rem] flex-shrink-0 items-center justify-center whitespace-nowrap bg-red-100 py-1 leading-none text-error"
+              className="text-error flex w-20 min-w-[3rem] flex-shrink-0 items-center justify-center whitespace-nowrap bg-red-100 py-1 leading-none"
               size="md"
             >
               실패사유
@@ -32,7 +32,7 @@ const ScanFailModal = ({ onClose, errorMessage, time }: ScanFailModalProps) => {
 
           <div className="flex items-center gap-2">
             <Tag
-              className="flex w-20 min-w-[3rem] flex-shrink-0 items-center justify-center whitespace-nowrap bg-red-100 py-1 leading-none text-error"
+              className="text-error flex w-20 min-w-[3rem] flex-shrink-0 items-center justify-center whitespace-nowrap bg-red-100 py-1 leading-none"
               size="md"
             >
               오류시간

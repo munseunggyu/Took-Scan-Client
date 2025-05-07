@@ -88,7 +88,7 @@ export const SearchBar = ({
           <span className="text-sm font-semibold">{selectedOption.label}</span>
           <Icon
             id="control"
-            className="relative bottom-[2px] rotate-180 text-text-assistive"
+            className="text-text-assistive relative bottom-[2px] rotate-180"
             width={16}
             height={16}
           />
@@ -121,12 +121,12 @@ export const SearchBar = ({
           }
         >
           <div className="flex flex-col items-start">
-            <span className="text-sm text-text-normal">시작일</span>
+            <span className="text-text-normal text-sm">시작일</span>
             <span className="font-semibold">{startDate}</span>
           </div>
           <Icon
             id="control"
-            className="relative bottom-[2px] rotate-180 text-text-assistive"
+            className="text-text-assistive relative bottom-[2px] rotate-180"
             width={16}
             height={16}
           />
@@ -155,12 +155,12 @@ export const SearchBar = ({
           }
         >
           <div className="flex flex-col items-start">
-            <span className="text-sm text-text-normal">종료일</span>
+            <span className="text-text-normal text-sm">종료일</span>
             <span className="font-semibold">{endDate}</span>
           </div>
           <Icon
             id="control"
-            className="relative bottom-[2px] rotate-180 text-text-assistive"
+            className="text-text-assistive relative bottom-[2px] rotate-180"
             width={16}
             height={16}
           />
@@ -189,7 +189,7 @@ export const SearchBar = ({
       />
 
       <button
-        className="rounded-md bg-blue-primary px-4 py-2 text-white"
+        className="bg-blue-primary rounded-md px-4 py-2 text-white"
         onClick={handleSearch}
       >
         조회

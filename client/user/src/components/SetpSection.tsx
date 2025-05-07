@@ -28,7 +28,7 @@ const SetpSection = ({
         'mx-auto mb-2 flex w-full max-w-[32rem] flex-col justify-start gap-2 px-2'
       )}
     >
-      <div className="flex items-center justify-between text-blue-primary btn2">
+      <div className="text-blue-primary btn2 flex items-center justify-between">
         <button
           className={clsx('flex items-center py-2.5')}
           onClick={handlePrevPage}
@@ -48,17 +48,17 @@ const SetpSection = ({
       </div>
       <div className="space-y-2 pb-4">
         {title && (
-          <h2 className={clsx('font-semibold text-blue-primary btn1')}>
+          <h2 className={clsx('text-blue-primary btn1 font-semibold')}>
             {title}
           </h2>
         )}
-        <p className={clsx('whitespace-break-spaces font-bold title2')}>
+        <p className={clsx('title2 whitespace-break-spaces font-bold')}>
           {stepData[currentStep].title || '잘못된 단계입니다.'}
         </p>
         {stepData[currentStep]?.description && (
           <p
             className={clsx(
-              '!mt-1 whitespace-break-spaces text-text-alternative body2'
+              'text-text-alternative body2 !mt-1 whitespace-break-spaces'
             )}
           >
             {stepData[currentStep].description}

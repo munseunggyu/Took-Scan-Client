@@ -97,7 +97,7 @@ const FindIdPage = () => {
         <>
           <Confirm title="아이디 찾기 실패">
             <div className="flex flex-col gap-4">
-              <p className="flex body2">{err.error.message}</p>
+              <p className="body2 flex">{err.error.message}</p>
               <Button
                 variant="primary"
                 size="md"

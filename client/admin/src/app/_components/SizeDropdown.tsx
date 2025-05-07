@@ -33,7 +33,7 @@ const SizeDropdown = ({ size, onChangSize }: Props) => {
           <span className="text-sm font-semibold">{size}개씩 보기</span>
           <Icon
             id="control"
-            className="relative bottom-[2px] rotate-180 text-text-assistive"
+            className="text-text-assistive relative bottom-[2px] rotate-180"
             width={16}
             height={16}
           />

@@ -47,10 +47,10 @@ export const Exclusive = () => {
           <span className="text-[1.25rem] font-semibold text-blue-500">
             서비스 소개
           </span>
-          <h2 className="mt-2 title1">
+          <h2 className="title1 mt-2">
             이런점이 <br /> 우리만 할 수 있어요
           </h2>
-          <p className="mt-2 text-gray-600 body1">
+          <p className="body1 mt-2 text-gray-600">
             툭스캔에서 자신있게 소개드려요.
           </p>
         </div>
@@ -70,16 +70,16 @@ export const Exclusive = () => {
                     {feature.tag.split('|').map((tagItem, i) => (
                       <span
                         key={i}
-                        className="inline-block rounded-full bg-white px-3 py-1 text-sm font-semibold text-blue-primary shadow md:text-base lg:text-lg"
+                        className="text-blue-primary inline-block rounded-full bg-white px-3 py-1 text-sm font-semibold shadow md:text-base lg:text-lg"
                       >
                         {tagItem.trim()}
                       </span>
                     ))}
                   </div>
-                  <h3 className="whitespace-pre-line text-base font-semibold text-white h1 md:text-lg lg:text-xl">
+                  <h3 className="h1 whitespace-pre-line text-base font-semibold text-white md:text-lg lg:text-xl">
                     {feature.title}
                   </h3>
-                  <p className="mb-4 whitespace-pre-line text-xs text-white body2 md:text-sm lg:text-base">
+                  <p className="body2 mb-4 whitespace-pre-line text-xs text-white md:text-sm lg:text-base">
                     {feature.desc}
                   </p>
                 </div>

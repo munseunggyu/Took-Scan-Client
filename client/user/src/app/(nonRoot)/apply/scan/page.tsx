@@ -58,7 +58,7 @@ const ScanAgreePage = () => {
       {/* 상단 안내 문구 영역 */}
       <div className="flex flex-col items-center">
         <div className="text-blue-primary title2">스캔을 시작해주세요!</div>
-        <div className="mb-[3.12rem] mt-[0.75rem] btn1">
+        <div className="btn1 mb-[3.12rem] mt-[0.75rem]">
           안녕하세요 <span className="text-blue-primary">{name}</span>님,
           의뢰해주신 스캔 준비를 완료했어요.
           <br />

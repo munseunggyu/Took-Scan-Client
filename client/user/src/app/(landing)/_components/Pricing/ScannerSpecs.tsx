@@ -15,7 +15,7 @@ export const ScannerSpecs = () => {
           <span className="text-[1.25rem] font-semibold text-blue-500">
             서비스 소개
           </span>
-          <h2 className="mt-2 title1">
+          <h2 className="title1 mt-2">
             최상의 품질을 자랑하는 툭스캔, <br />
             스캐너 스펙을 확인해보세요!
           </h2>

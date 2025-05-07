@@ -186,7 +186,7 @@ const ConsumerListPage = () => {
             ))}
           </ul>
           <button
-            className="mt-4 w-full rounded-md py-2 text-start font-semibold text-blue-primary"
+            className="text-blue-primary mt-4 w-full rounded-md py-2 text-start font-semibold"
             onClick={handleOpenCreateGroupModal}
           >
             + 새로운 그룹 만들기

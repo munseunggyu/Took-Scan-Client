@@ -925,7 +925,7 @@ export const termsData = {
 
 export const policyTerms = {
   terms: (
-    <div className="flex flex-col gap-4 p-4 body2">
+    <div className="body2 flex flex-col gap-4 p-4">
       <h2 className="h2">서비스 이용약관</h2>
       <h3 className="h3">제1조 (목적)</h3>
       <p className="body2">

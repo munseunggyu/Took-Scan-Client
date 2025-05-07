@@ -27,7 +27,7 @@ export const OrderCard = ({ data }: { data: Order }) => {
 
         {/* 제목 */}
         <div className="mb-4">
-          <h1 className="font-semibold btn1 md:text-xl">
+          <h1 className="btn1 font-semibold md:text-xl">
             {data.receiver_name} | {data.order_date}
           </h1>
         </div>
@@ -39,11 +39,11 @@ export const OrderCard = ({ data }: { data: Order }) => {
         <div className="mb-4 space-y-2">
           {orderInfo(data).map(({ label, value }, index) => (
             <div key={index} className="flex flex-row items-center">
-              <span className="mr-3 whitespace-nowrap text-black-400 caption2 md:text-sm">
+              <span className="text-black-400 caption2 mr-3 whitespace-nowrap md:text-sm">
                 {label}
               </span>
 
-              <span className="truncate btn2">
+              <span className="btn2 truncate">
                 {label === '결제 수단' ? (
                   value ? (
                     <PaymentLabel

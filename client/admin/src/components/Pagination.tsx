@@ -70,7 +70,7 @@ export const Pagination = ({
       <button
         onClick={() => handlePageChange(1)}
         disabled={currentPage === 1}
-        className="text-black-normal flex h-[1.5625rem] w-[1.5625rem] items-center justify-center rounded-md bg-blue-secondary disabled:opacity-50"
+        className="text-black-normal bg-blue-secondary flex h-[1.5625rem] w-[1.5625rem] items-center justify-center rounded-md disabled:opacity-50"
       >
         <Icon id="backArrow" width={14} height={14} />
         <Icon id="backArrow" width={14} height={14} />
@@ -78,7 +78,7 @@ export const Pagination = ({
       <button
         onClick={handlePrevGroup}
         disabled={currentPage === 1}
-        className="text-black-normal flex h-[1.5625rem] w-[1.5625rem] items-center justify-center rounded-md bg-blue-secondary disabled:opacity-50"
+        className="text-black-normal bg-blue-secondary flex h-[1.5625rem] w-[1.5625rem] items-center justify-center rounded-md disabled:opacity-50"
       >
         <Icon id="backArrow" width={14} height={14} />
       </button>
@@ -111,7 +111,7 @@ export const Pagination = ({
                   setInputPage(null)
                 }
               }}
-              className="text-black-normal h-[1.5625rem] w-[1.5625rem] rounded-md bg-blue-secondary text-center focus:outline-none"
+              className="text-black-normal bg-blue-secondary h-[1.5625rem] w-[1.5625rem] rounded-md text-center focus:outline-none"
             />
           ) : (
             <button
@@ -133,14 +133,14 @@ export const Pagination = ({
       <button
         onClick={handleNextGroup}
         disabled={currentPage === totalPages}
-        className="text-black-normal flex h-[1.5625rem] w-[1.5625rem] items-center justify-center rounded-md bg-blue-secondary disabled:opacity-50"
+        className="text-black-normal bg-blue-secondary flex h-[1.5625rem] w-[1.5625rem] items-center justify-center rounded-md disabled:opacity-50"
       >
         <Icon id="backArrow" width={14} height={14} className="rotate-180" />
       </button>
       <button
         onClick={() => handlePageChange(totalPages)}
         disabled={currentPage === totalPages}
-        className="text-black-normal flex h-[1.5625rem] w-[1.5625rem] items-center justify-center rounded-md bg-blue-secondary disabled:opacity-50"
+        className="text-black-normal bg-blue-secondary flex h-[1.5625rem] w-[1.5625rem] items-center justify-center rounded-md disabled:opacity-50"
       >
         <Icon id="backArrow" width={14} height={14} className="rotate-180" />
         <Icon id="backArrow" width={14} height={14} className="rotate-180" />

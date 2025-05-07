@@ -84,7 +84,7 @@ export const Sidebar = () => {
                   <span>{menu.name}</span>
                 </Link>
                 {active && (
-                  <div className="absolute -right-4 top-0 h-full w-1 bg-blue-primary"></div>
+                  <div className="bg-blue-primary absolute -right-4 top-0 h-full w-1"></div>
                 )}
               </div>
               {menu.hasSubmenu && active && (
@@ -111,7 +111,7 @@ export const Sidebar = () => {
 
       <div className="mt-auto flex flex-col pb-6">
         <Link href="/auth/login" onClick={() => logoutMutate()}>
-          <div className="flex items-center gap-3 rounded-md py-2 font-bold text-error">
+          <div className="text-error flex items-center gap-3 rounded-md py-2 font-bold">
             <Icon id="user" width={16} height={16} />
             <span>로그아웃</span>
           </div>

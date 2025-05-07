@@ -11,7 +11,7 @@ export const Maintenance = () => {
 
   return (
     <html lang="ko">
-      <body className="flex min-h-screen flex-col items-center justify-center bg-blue-shadow px-4 text-center">
+      <body className="bg-blue-shadow flex min-h-screen flex-col items-center justify-center px-4 text-center">
         <Image
           src={serverMaintenance}
           alt="Server Maintenance"

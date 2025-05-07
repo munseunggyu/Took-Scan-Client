@@ -49,7 +49,7 @@ export const CommonLayout = ({ children }: LayoutProps) => {
 
   return (
     <Suspense fallback={<div>Loading...</div>}>
-      <div className="flex max-h-screen w-full flex-row overflow-hidden bg-blue-secondary">
+      <div className="bg-blue-secondary flex max-h-screen w-full flex-row overflow-hidden">
         <Sidebar />
         <main className="flex flex-1 flex-col gap-4 overflow-auto px-12 py-16">
           <Header title={headerTitle} category={headerCategory} />

@@ -65,7 +65,7 @@ export const useRecovery = (handleClearSelect?: (type: number) => void) => {
             <p className="btn1">
               {isComplete ? '복원작업을 완료!' : '복원작업을 완료할까요?'}
             </p>
-            <p className="font-[400] text-text-alternative btn2">
+            <p className="text-text-alternative btn2 font-[400]">
               {isComplete
                 ? '“복원작업”이 완료되어,\n“배송대기” 상태로 변경되었습니다.'
                 : '주문상태를 “발송대기” 상태로 변경합니다.'}

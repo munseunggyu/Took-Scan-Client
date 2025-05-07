@@ -39,7 +39,7 @@ const OrderHistory = () => {
       {/* 정렬 드롭다운 */}
       <div className="mb-4 flex justify-end">
         <select
-          className="bg-transparent px-4 text-sm text-blue-primary focus:border-blue-400 focus:outline-none"
+          className="text-blue-primary bg-transparent px-4 text-sm focus:border-blue-400 focus:outline-none"
           value={sortOption}
           onChange={(e) => setSortOption(e.target.value as 'desc' | 'asc')}
         >

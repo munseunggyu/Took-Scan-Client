@@ -19,7 +19,7 @@ export const ConsentItem = ({ term, isChecked, ...rest }: ConsentItemProps) => {
     setFullScreen(true)
     openModal(
       <div role="dialog" aria-labelledby="modal-title">
-        <h3 id="modal-title" className="flex items-center px-5 py-4 h3">
+        <h3 id="modal-title" className="h3 flex items-center px-5 py-4">
           <span className="relative top-[1.5px] truncate">{term.title}</span>
           <button type="button" className="ml-auto" onClick={closeModal}>
             <Icon
@@ -33,13 +33,13 @@ export const ConsentItem = ({ term, isChecked, ...rest }: ConsentItemProps) => {
 
         <div className="my-8 flex h-[calc(100vh-118px)] flex-col gap-4 overflow-y-scroll px-4 text-[#504D4D]">
           <div className="flex flex-col gap-2">
-            <span className="font-semibold text-blue-primary btn1">
+            <span className="text-blue-primary btn1 font-semibold">
               툭스캔 이용약관
             </span>
             <span className="title2">{term.title}</span>
           </div>
-          <div className="flex h-full flex-col gap-4 body2">
-            <span className="mb-[-16px] mt-4 btn1">회원가입 약관</span>
+          <div className="body2 flex h-full flex-col gap-4">
+            <span className="btn1 mb-[-16px] mt-4">회원가입 약관</span>
             {term.content}
           </div>
         </div>
@@ -52,10 +52,10 @@ export const ConsentItem = ({ term, isChecked, ...rest }: ConsentItemProps) => {
       <CheckButton size={buttonSize} isChecked={isChecked} {...rest} />
       <button
         type="button"
-        className="flex h-full w-full flex-row items-center caption1"
+        className="caption1 flex h-full w-full flex-row items-center"
         onClick={openTermModal}
       >
-        <span className="ml-1.5 w-full text-left text-black-600">
+        <span className="text-black-600 ml-1.5 w-full text-left">
           {term.is_required ? '[필수]' : '[선택]'} {term.title}
         </span>
         <Icon

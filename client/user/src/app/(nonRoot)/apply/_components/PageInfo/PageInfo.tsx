@@ -50,10 +50,10 @@ const PageInfo = ({
         ))}
       </div>
       <div className="gap-2">
-        <h2 className={clsx('font-semibold text-blue-primary h2')}>
+        <h2 className={clsx('text-blue-primary h2 font-semibold')}>
           STEP {stepIndex + 1}.
         </h2>
-        <h2 className={clsx('font-bold title2')}>
+        <h2 className={clsx('title2 font-bold')}>
           {stepDetails[step].title || '잘못된 단계입니다.'}
         </h2>
       </div>
@@ -62,7 +62,7 @@ const PageInfo = ({
       </p>
       {step !== 'Step1' && (
         <button
-          className={clsx('flex text-blue-primary btn2')}
+          className={clsx('text-blue-primary btn2 flex')}
           onClick={() => {
             setIsDropdownOpen(false)
             handlePrevPage()

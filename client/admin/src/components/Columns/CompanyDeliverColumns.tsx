@@ -160,7 +160,7 @@ export const CompanyDeliverColumns = (
         return (
           <button
             onClick={handleClick}
-            className="rounded bg-blue-primary px-[1.25rem] py-[0.62rem] text-white"
+            className="bg-blue-primary rounded px-[1.25rem] py-[0.62rem] text-white"
           >
             {row.getValue('buttonText')}
           </button>

@@ -73,10 +73,10 @@ export const PurchaseButton: React.FC<PurchaseButtonProps> = ({
         <Confirm title="신청하기">
           <div className="flex w-full flex-col items-center gap-6">
             <Image src={orderCheck} alt="orderCheck" width={72} height={72} />
-            <p className="text-center text-gray-900 h3">
+            <p className="h3 text-center text-gray-900">
               해당 주문을 신청할까요?
             </p>
-            <p className="text-center text-gray-500 body2">
+            <p className="body2 text-center text-gray-500">
               주문목록을 확인하고, 신청해주세요.
             </p>
             <div className="flex w-full gap-3">

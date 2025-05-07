@@ -70,7 +70,7 @@ export const DataTable = <T,>({ data, columns }: DataTableProps<T>) => {
                   <th
                     key={header.id}
                     className={[
-                      'relative border border-gray-100 bg-blue-secondary p-2 text-left align-middle text-blue-primary',
+                      'bg-blue-secondary text-blue-primary relative border border-gray-100 p-2 text-left align-middle',
                       isFirstHeader ? 'rounded-tl-xl' : '',
                       isLastHeader ? 'rounded-tr-xl' : '',
                       // 정렬 가능 컬럼이면 마우스 포인터
@@ -130,7 +130,7 @@ export const DataTable = <T,>({ data, columns }: DataTableProps<T>) => {
                     <td
                       key={cell.id}
                       className={[
-                        'border border-gray-100 p-2 align-middle caption1',
+                        'caption1 border border-gray-100 p-2 align-middle',
                         // 마지막 행의 첫 번째 셀 -> 왼쪽 아래 모서리 둥글게
                         isLastRow && isFirstCell ? 'rounded-bl-xl' : '',
                         // 마지막 행의 마지막 셀 -> 오른쪽 아래 모서리 둥글게

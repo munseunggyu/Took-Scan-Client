@@ -30,10 +30,10 @@ const ScanLoadingPage = () => {
 
   return (
     <div className="flex w-full flex-col items-center justify-center p-8">
-      <h2 className="font-bold text-blue-primary title2">
+      <h2 className="text-blue-primary title2 font-bold">
         스캔이 시작되었어요!
       </h2>
-      <p className="mb-[2rem] mt-2 text-gray-500 btn1">
+      <p className="btn1 mb-[2rem] mt-2 text-gray-500">
         스캔 작업이 완료되면 알려드릴게요 :)
       </p>
       <div className="w-full max-w-[55rem] rounded-lg bg-white p-8 text-center shadow-md">
@@ -45,13 +45,13 @@ const ScanLoadingPage = () => {
             height={260}
           />
 
-          <p className="mt-4 text-blue-primary btn1">스캔 중이에요.</p>
+          <p className="text-blue-primary btn1 mt-4">스캔 중이에요.</p>
           <div className="flex h-[100px] w-[100px] items-center justify-center">
             <div className="loading"></div>
           </div>
         </div>
 
-        <p className="mt-4 text-gray-400 caption1">
+        <p className="caption1 mt-4 text-gray-400">
           *후처리 및 보정 작업으로 인해 영업일 기준 1~3일 소요될 수 있습니다.
           <br />
           <br />

@@ -32,7 +32,7 @@ const ProfileLayout = ({ children }: LayoutProps) => {
   return (
     <div>
       <Banner type={3} />
-      <main className="flex flex-col overflow-hidden bg-blue-secondary p-[2rem] lg:p-[5rem]">
+      <main className="bg-blue-secondary flex flex-col overflow-hidden p-[2rem] lg:p-[5rem]">
         <div className="mx-auto mb-[2rem] flex w-full max-w-lg flex-col gap-6 lg:max-w-full lg:flex-row">
           {/*  1024px 미만에서는 Tab과 라벨을 상단 배치 */}
           <div className="w-full flex-col lg:hidden">
@@ -49,7 +49,7 @@ const ProfileLayout = ({ children }: LayoutProps) => {
             </div>
             {/*  선택된 라벨*/}
             {currentLabel && (
-              <h2 className="mt-[1rem] self-start title2">{currentLabel}</h2>
+              <h2 className="title2 mt-[1rem] self-start">{currentLabel}</h2>
             )}
           </div>
 
@@ -62,7 +62,7 @@ const ProfileLayout = ({ children }: LayoutProps) => {
               {profileItems.map((item, index) => (
                 <Link href={item.link} key={index}>
                   <li
-                    className={`flex cursor-pointer border-b border-blue-primary p-4 text-start ${
+                    className={`border-blue-primary flex cursor-pointer border-b p-4 text-start ${
                       pathname === item.link
                         ? 'bg-blue-primary text-white'
                         : 'text-blue-primary'

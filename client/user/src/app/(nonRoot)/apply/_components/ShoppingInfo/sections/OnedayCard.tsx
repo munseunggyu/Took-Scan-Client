@@ -15,7 +15,7 @@ const OnedayCard = () => {
     >
       <div>
         <strong className="text-blue-primary btn1">하루 더 빠르게!</strong>
-        <p className="flex items-center gap-0.5 h2">
+        <p className="h2 flex items-center gap-0.5">
           <span className="relative top-[0.5px]">원데이 스캔 신청하기</span>
           <svg
             xmlns="http://www.w3.org/2000/svg"

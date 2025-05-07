@@ -9,7 +9,7 @@ export const TimeComparison = () => {
       className="z-10 flex w-full items-center justify-center bg-[#262932] px-[1rem] py-[4rem] lg:py-[6.25rem]"
     >
       <div className="mt-[3rem] w-full max-w-[72rem] flex-1 flex-col items-center justify-center">
-        <div className="text-white h1">500페이지 스캔, 직접 하면 60분?</div>
+        <div className="h1 text-white">500페이지 스캔, 직접 하면 60분?</div>
         <div className="text-blue-primary title1">
           툭스캔에 맡기는 시간은 단 2분!
         </div>
@@ -20,16 +20,16 @@ export const TimeComparison = () => {
               <div className="text-[1.5rem] font-semibold text-white">
                 직접 촬영
               </div>
-              <div className="text-white body2">
+              <div className="body2 text-white">
                 60분 소요 + 10,030원 시간 비용 + 낮은 품질
               </div>
             </div>
             <Image src={Picture} alt="툭스캔" width={400} height={300} />
           </div>
-          <div className="max-h-[23rem] w-full overflow-hidden rounded-[2rem] bg-blue-primary lg:max-w-[40rem]">
+          <div className="bg-blue-primary max-h-[23rem] w-full overflow-hidden rounded-[2rem] lg:max-w-[40rem]">
             <div className="p-[2rem]">
-              <div className="text-white title2">최고의 선택, 툭스캔</div>
-              <div className="text-white body2">
+              <div className="title2 text-white">최고의 선택, 툭스캔</div>
+              <div className="body2 text-white">
                 2분 신청 + 페이지당 10원! + 최고 품질
               </div>
             </div>

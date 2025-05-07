@@ -34,7 +34,7 @@ const Success = () => {
           width={160}
           height={66}
         />
-        <h1 className="text-2xl font-bold text-blue-primary">
+        <h1 className="text-blue-primary text-2xl font-bold">
           신청이 완료되었습니다!
         </h1>
         <div className="flex flex-col items-center text-lg font-semibold text-black">
@@ -47,7 +47,7 @@ const Success = () => {
             에서 볼 수 있어요!
           </div>
         </div>
-        <div className="flex w-full flex-row justify-center gap-3 rounded-full bg-black p-2 text-white body2">
+        <div className="body2 flex w-full flex-row justify-center gap-3 rounded-full bg-black p-2 text-white">
           <Image src={truck} className="w-10" alt="truck" />
           <span>
             카카오톡으로 <strong>전송된 부스 위치</strong>에 방문하여 책을

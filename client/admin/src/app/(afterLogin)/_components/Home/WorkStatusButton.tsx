@@ -19,7 +19,7 @@ export const WorkStatusButton = ({
   return (
     <Link
       href={`/orders/list${status ? `?order-status=${status}` : ''}`}
-      className="relative flex w-24 flex-col items-center justify-center gap-3 rounded-2xl p-4 transition-colors duration-300 hover:bg-blue-pressed"
+      className="hover:bg-blue-pressed relative flex w-24 flex-col items-center justify-center gap-3 rounded-2xl p-4 transition-colors duration-300"
     >
       <Icon
         id={iconId}
@@ -36,7 +36,7 @@ export const WorkStatusButton = ({
         size="sm"
         variant="secondary"
         type="default"
-        className="absolute -right-1.5 -top-2 flex rounded-full bg-error p-0 text-white"
+        className="bg-error absolute -right-1.5 -top-2 flex rounded-full p-0 text-white"
       >
         {alert}
       </Tag>

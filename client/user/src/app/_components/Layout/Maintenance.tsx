@@ -7,7 +7,7 @@ import Image from 'next/image'
 const Maintenance = () => {
   return (
     <html lang="ko">
-      <body className="flex min-h-screen flex-col items-center justify-center gap-12 bg-blue-secondary px-4 text-center">
+      <body className="bg-blue-secondary flex min-h-screen flex-col items-center justify-center gap-12 px-4 text-center">
         <div>
           <Image
             src={serverMaintenance}

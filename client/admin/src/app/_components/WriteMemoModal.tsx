@@ -33,7 +33,7 @@ const WriteMemoModal = ({
   return (
     <Confirm title="메모">
       <div className="flex w-full flex-col items-center justify-center gap-6">
-        <div className="h-64 w-64 overflow-auto rounded-md bg-blue-secondary p-2">
+        <div className="bg-blue-secondary h-64 w-64 overflow-auto rounded-md p-2">
           <textarea
             className="h-full w-full resize-none whitespace-pre-wrap break-words bg-transparent text-sm text-gray-800 outline-none"
             value={content}

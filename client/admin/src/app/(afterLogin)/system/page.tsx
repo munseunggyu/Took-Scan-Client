@@ -76,7 +76,7 @@ const SystemPage = () => {
 
         <div className="flex flex-col gap-6 pt-6">
           <div className="flex flex-col gap-1">
-            <span className="text-lg font-bold text-black-700">
+            <span className="text-black-700 text-lg font-bold">
               사용자 이름
             </span>
             <div className="cursor-not-allowed opacity-50">
@@ -90,7 +90,7 @@ const SystemPage = () => {
           </div>
 
           <div className="flex flex-col gap-1">
-            <span className="text-lg font-bold text-black-700">전화번호</span>
+            <span className="text-black-700 text-lg font-bold">전화번호</span>
             <div className="cursor-not-allowed opacity-50">
               <InputField
                 type="simple"
@@ -102,7 +102,7 @@ const SystemPage = () => {
           </div>
 
           <div className="flex flex-col gap-1">
-            <span className="text-lg font-bold text-black-700">주문번호</span>
+            <span className="text-black-700 text-lg font-bold">주문번호</span>
             <div className="cursor-not-allowed opacity-50">
               <InputField
                 type="simple"
@@ -114,7 +114,7 @@ const SystemPage = () => {
           </div>
 
           <div className="flex flex-col gap-1">
-            <span className="text-lg font-bold text-black-700">
+            <span className="text-black-700 text-lg font-bold">
               파일 생성일시
             </span>
             <div className="cursor-not-allowed opacity-50">

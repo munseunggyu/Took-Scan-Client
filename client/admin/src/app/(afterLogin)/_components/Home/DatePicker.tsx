@@ -93,7 +93,7 @@ export const DatePicker = () => {
       <button onClick={openDateModal}>
         <Icon
           id="calendar"
-          className="text-blue-primary duration-200 hover:scale-110 hover:text-blue-dark"
+          className="text-blue-primary hover:text-blue-dark duration-200 hover:scale-110"
           width={16}
           height={16}
         />

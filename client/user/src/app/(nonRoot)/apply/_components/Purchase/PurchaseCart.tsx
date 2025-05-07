@@ -22,7 +22,7 @@ export function PurchaseCart({
   return (
     <div
       className={clsx(
-        'w-full rounded-xl bg-blue-secondary',
+        'bg-blue-secondary w-full rounded-xl',
         'p-4 md:p-6 lg:p-8',
         'lg:block',
         isDropdownOpen ? 'block' : 'hidden'
@@ -44,7 +44,7 @@ export function PurchaseCart({
       </div>
 
       {/* 배송비 */}
-      <div className="flex items-center justify-between px-2 pt-4 btn2 lg:pt-6">
+      <div className="btn2 flex items-center justify-between px-2 pt-4 lg:pt-6">
         <p>배송비</p>
         <p>
           {hasNonDropBooks(books) ? (

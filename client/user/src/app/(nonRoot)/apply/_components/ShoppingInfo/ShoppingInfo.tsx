@@ -23,7 +23,7 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
         <Button
           size="md"
           variant="primary"
-          className="w-full rounded-none h2"
+          className="h2 w-full rounded-none"
           onClick={goToNextStep}
         >
           {formatWon(

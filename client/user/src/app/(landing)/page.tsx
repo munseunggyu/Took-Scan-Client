@@ -13,7 +13,7 @@ const Landing = async () => {
 
       <Link
         href="/apply"
-        className="group fixed bottom-8 right-8 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-blue-primary text-sm font-bold text-white transition-transform duration-500 ease-in-out lg:hidden"
+        className="bg-blue-primary group fixed bottom-8 right-8 z-30 flex h-14 w-14 items-center justify-center rounded-full text-sm font-bold text-white transition-transform duration-500 ease-in-out lg:hidden"
         style={{ boxShadow: '0 10px 30px rgba(0, 0, 0, 0.7)' }}
       >
         <div className="relative h-full w-full">
@@ -51,10 +51,10 @@ const Landing = async () => {
                 className="h-[100px] w-[160px] transform lg:h-[150px] lg:w-[240px]"
               />
               <div className="z-10 flex w-full flex-col items-center justify-center">
-                <div className="font-bold text-white title1">
+                <div className="title1 font-bold text-white">
                   가벼운 대학생활
                 </div>
-                <div className="font-bold text-white title1">
+                <div className="title1 font-bold text-white">
                   툭스캔으로 시작하자!
                 </div>
               </div>

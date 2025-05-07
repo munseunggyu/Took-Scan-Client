@@ -112,7 +112,7 @@ const FindPwPage = () => {
                           openModal(
                             <Confirm title="회원님의 임시 비밀번호입니다.">
                               <div className="flex flex-col items-center gap-4">
-                                <p className="flex w-full items-center justify-center body2">
+                                <p className="body2 flex w-full items-center justify-center">
                                   안전을 위해 비밀번호를 변경해 주세요
                                 </p>
                                 <SuccessField
@@ -147,7 +147,7 @@ const FindPwPage = () => {
                       .catch((err) => {
                         openModal(
                           <Confirm title="비밀번호 찾기 실패">
-                            <p className="flex body2">{err.error.message}</p>
+                            <p className="body2 flex">{err.error.message}</p>
                             <div className="flex w-full gap-3">
                               <Button
                                 variant="secondary"

@@ -118,14 +118,14 @@ const SignupTerms = ({ disabled }: Props) => {
           disabled={disabled}
         />
         <span
-          className="ml-2 flex w-full cursor-pointer items-center text-text-normal btn1"
+          className="text-text-normal btn1 ml-2 flex w-full cursor-pointer items-center"
           onClick={() => setIsOpen((prev) => !prev)}
         >
           툭스캔 약관 전체 동의
           <Icon
             id="arrow"
             className={clsx(
-              'ml-auto text-text-alternative transition-transform',
+              'text-text-alternative ml-auto transition-transform',
               isOpen ? 'rotate-180' : 'rotate-0',
               isLargeScreen ? 'h-6 w-6' : 'h-4 w-4'
             )}
@@ -136,7 +136,7 @@ const SignupTerms = ({ disabled }: Props) => {
       {isOpen && (
         <>
           {/* 구분선 */}
-          <div className="mt-2 h-[1px] w-full bg-black-100" />
+          <div className="bg-black-100 mt-2 h-[1px] w-full" />
           <div className="mt-2 flex flex-col gap-2">
             {REQUIRED_TERMS.map((term) => (
               <ConsentItem
@@ -166,7 +166,7 @@ const SignupTerms = ({ disabled }: Props) => {
                 </div>
               ))}
             </div>
-            <p className="mt-1 text-text-alternative caption1">
+            <p className="text-text-alternative caption1 mt-1">
               툭스캔의 이벤트를 가장 빠르게 받아볼 수 있어요!
             </p>
           </div>

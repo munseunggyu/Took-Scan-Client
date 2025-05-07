@@ -13,7 +13,7 @@ const page = async () => {
           width={150}
           height={66}
         />
-        <div className="w-full max-w-[25rem] border-b-2 border-blue-primary py-4 text-center text-lg font-semibold text-blue-primary">
+        <div className="border-blue-primary text-blue-primary w-full max-w-[25rem] border-b-2 py-4 text-center text-lg font-semibold">
           관리자 로그인
         </div>
         <LoginForm />

@@ -20,9 +20,9 @@ const ShoppingCard = () => {
   const buttonSize = isLargeScreen ? 'lg' : 'sm'
   return (
     <div className="rounded-xl bg-white p-4">
-      <p className="mb-4 btn1">주문 내역</p>
+      <p className="btn1 mb-4">주문 내역</p>
       <div className="flex flex-col gap-2">
-        <div className="flex items-center gap-2 btn1">
+        <div className="btn1 flex items-center gap-2">
           <CheckButton
             size={buttonSize}
             isChecked={context.books.every((book) => book.isChecked)}
@@ -33,7 +33,7 @@ const ShoppingCard = () => {
         <Divider />
         <ul className="flex list-none flex-col gap-2 p-0">
           {books.map((book) => (
-            <li key={book.id} className="rounded-md bg-blue-secondary p-3">
+            <li key={book.id} className="bg-blue-secondary rounded-md p-3">
               <ShoppingItem book={book} toggleBookChecked={toggleBookChecked} />
             </li>
           ))}
@@ -46,14 +46,14 @@ const ShoppingCard = () => {
         )}
         {context.books.length > 5 && (
           <div className="flex items-center justify-between">
-            <div className="rounded-[100px] bg-black-50 px-2 py-1 text-black-500 body2">
+            <div className="bg-black-50 text-black-500 body2 rounded-[100px] px-2 py-1">
               <span className="text-text-normal">{page}</span> /{' '}
               {Math.ceil(context.books.length / 5)}
             </div>
             <div className="flex items-center gap-2">
               <button
                 className={clsx(
-                  'rounded-full border border-black-100 p-2.5',
+                  'border-black-100 rounded-full border p-2.5',
                   page === 1 && 'text-text-disable'
                 )}
                 disabled={page === 1}
@@ -70,7 +70,7 @@ const ShoppingCard = () => {
               </button>
               <button
                 className={clsx(
-                  'rounded-full border border-black-100 p-2.5',
+                  'border-black-100 rounded-full border p-2.5',
                   page === Math.ceil(context.books.length / 5) &&
                     'text-text-disable'
                 )}
@@ -83,7 +83,7 @@ const ShoppingCard = () => {
           </div>
         )}
         <Divider />
-        <div className="ml-auto flex items-center gap-1 btn1">
+        <div className="btn1 ml-auto flex items-center gap-1">
           <span className="text-text-alternative caption1">
             ({context.books.length}권)
           </span>{' '}

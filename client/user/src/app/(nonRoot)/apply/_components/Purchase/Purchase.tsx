@@ -111,8 +111,8 @@ export default function Purchase({
           'flex items-center justify-between',
           'px-3 font-bold lg:pb-4',
           isDropdownOpen
-            ? 'border-b border-black-200 pb-4'
-            : 'lg:border-b lg:border-black-200 lg:pb-4'
+            ? 'border-black-200 border-b pb-4'
+            : 'lg:border-black-200 lg:border-b lg:pb-4'
         )}
       >
         <h2 className="h3">예상 총 금액</h2>
@@ -146,7 +146,7 @@ export default function Purchase({
       {/* 재단비 안내 */}
       <div
         className={clsx(
-          'flex w-full rounded-lg bg-black-100 px-4 py-3 text-black-600 opacity-70 btn2',
+          'bg-black-100 text-black-600 btn2 flex w-full rounded-lg px-4 py-3 opacity-70',
           isDropdownOpen ? 'block' : 'hidden lg:block'
         )}
       >
@@ -165,7 +165,7 @@ export default function Purchase({
           goToNextStep={goToNextStep}
         />
       ) : (
-        <div className="flex w-full flex-row items-center justify-center gap-2 py-12 text-black-400 btn1">
+        <div className="text-black-400 btn1 flex w-full flex-row items-center justify-center gap-2 py-12">
           <Icon id="cart1" width={24} height={24} />
           아직 담긴 상품이 없어요!
         </div>

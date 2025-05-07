@@ -31,11 +31,11 @@ export const DeliveryTracking = ({ orderData }: { orderData: Order }) => {
   return (
     <div className="flex flex-col gap-6">
       <div className="mt-4 border-b pb-4 text-gray-500">
-        <div className="flex justify-between caption1">
+        <div className="caption1 flex justify-between">
           <span>송장번호</span>
           <span className="caption1">{data?.data.tracking_number}</span>
         </div>
-        <div className="mt-2 flex justify-between text-gray-500 caption1">
+        <div className="caption1 mt-2 flex justify-between text-gray-500">
           <span>택배사</span>
           <span className="caption1">{data?.data.carrier_name}</span>
         </div>
@@ -63,7 +63,7 @@ export const DeliveryTracking = ({ orderData }: { orderData: Order }) => {
                     : 'bg-blue-secondary'
                 }`}
               />
-              <span className="mt-1 whitespace-nowrap text-gray-600 caption2">
+              <span className="caption2 mt-1 whitespace-nowrap text-gray-600">
                 {status.label}
               </span>
             </div>
@@ -71,7 +71,7 @@ export const DeliveryTracking = ({ orderData }: { orderData: Order }) => {
             {index < deliveryStatus.length - 1 && (
               <span className="flex w-full flex-col items-center text-gray-500">
                 &gt;
-                <span className="mt-1 whitespace-nowrap text-white caption2">
+                <span className="caption2 mt-1 whitespace-nowrap text-white">
                   .
                 </span>
               </span>
@@ -108,10 +108,10 @@ export const DeliveryTracking = ({ orderData }: { orderData: Order }) => {
                 >
                   {item.status.name}
                 </p>
-                <p className="font-bold text-gray-500 caption2">
+                <p className="caption2 font-bold text-gray-500">
                   {item.description}
                 </p>
-                <p className="text-gray-400 caption2">{item.time}</p>
+                <p className="caption2 text-gray-400">{item.time}</p>
               </div>
             </div>
           )

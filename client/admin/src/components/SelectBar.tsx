@@ -16,16 +16,16 @@ export const SelectBar = ({
   onDelete,
 }: SelectBarProps) => {
   return (
-    <div className="flex h-[3.375rem] items-center gap-2 rounded-[3.13rem] bg-blue-shadow px-6 py-4">
+    <div className="bg-blue-shadow flex h-[3.375rem] items-center gap-2 rounded-[3.13rem] px-6 py-4">
       <>
-        <div className="rounded-[2.8rem] bg-white px-3 py-1 text-sm font-semibold text-blue-primary">
+        <div className="text-blue-primary rounded-[2.8rem] bg-white px-3 py-1 text-sm font-semibold">
           {selectedCount}개 선택
         </div>
 
         {extraActionText && (
           <button
             onClick={onExtraAction}
-            className="px-3 py-1 text-sm font-semibold text-blue-primary"
+            className="text-blue-primary px-3 py-1 text-sm font-semibold"
           >
             {extraActionText}
           </button>
@@ -34,14 +34,14 @@ export const SelectBar = ({
         {onDelete && (
           <button
             onClick={onDelete}
-            className="flex items-center gap-[0.25rem] px-3 py-1 text-sm font-semibold text-error"
+            className="text-error flex items-center gap-[0.25rem] px-3 py-1 text-sm font-semibold"
           >
             <span>삭제</span>
             <Icon
               id="delete"
               width={18}
               height={18}
-              className="relative top-[-1px] text-error"
+              className="text-error relative top-[-1px]"
             />
           </button>
         )}

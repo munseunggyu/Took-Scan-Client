@@ -63,7 +63,7 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
           {...register('confirmPassword')}
           readOnly={!pwValidationMessage.success}
         />
-        <p className="!mt-1 px-1 py-0.5 text-error caption1">
+        <p className="text-error caption1 !mt-1 px-1 py-0.5">
           {doPasswordsMatch === 2 ? '비밀번호가 일치하지 않습니다.' : '\u00A0'}
         </p>
       </div>

@@ -150,7 +150,7 @@ const UserDetailModal = ({
           <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-1">
               <TitleLabel size="lg" title="아이디" type="disabled" />
-              <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
+              <div className="bg-blue-secondary flex w-full justify-between rounded-md p-4">
                 <input
                   disabled
                   type="text"
@@ -161,7 +161,7 @@ const UserDetailModal = ({
             </div>
             <div className="flex flex-col gap-1">
               <TitleLabel size="lg" type="required" title="이름" />
-              <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
+              <div className="bg-blue-secondary flex w-full justify-between rounded-md p-4">
                 <input
                   type="text"
                   className="w-full border-none bg-transparent focus:outline-none"
@@ -173,7 +173,7 @@ const UserDetailModal = ({
             </div>
             <div className="flex flex-col gap-1">
               <TitleLabel size="lg" type="required" title="전화번호" />
-              <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
+              <div className="bg-blue-secondary flex w-full justify-between rounded-md p-4">
                 <input
                   type="text"
                   className="w-full border-none bg-transparent focus:outline-none"
@@ -185,7 +185,7 @@ const UserDetailModal = ({
             </div>
             <div className="flex flex-col gap-1">
               <TitleLabel size="lg" type="required" title="이메일" />
-              <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
+              <div className="bg-blue-secondary flex w-full justify-between rounded-md p-4">
                 <input
                   type="text"
                   className="w-full border-none bg-transparent focus:outline-none"
@@ -197,7 +197,7 @@ const UserDetailModal = ({
             </div>
             <div className="flex flex-col gap-1">
               <TitleLabel size="lg" title="메모" type="disabled" />
-              <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
+              <div className="bg-blue-secondary flex w-full justify-between rounded-md p-4">
                 <input
                   type="text"
                   className="w-full border-none bg-transparent focus:outline-none"
@@ -209,7 +209,7 @@ const UserDetailModal = ({
             </div>
             <div className="flex flex-col gap-1">
               <TitleLabel size="lg" type="required" title="주소" />
-              <div className="flex w-full items-center justify-between gap-2 rounded-md bg-blue-secondary p-4">
+              <div className="bg-blue-secondary flex w-full items-center justify-between gap-2 rounded-md p-4">
                 <input
                   type="text"
                   className="flex-1 border-none bg-transparent focus:outline-none"
@@ -243,7 +243,7 @@ const UserDetailModal = ({
             </div>
             <div className="flex flex-col gap-1">
               <TitleLabel size="lg" title="상세주소" type="disabled" />
-              <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
+              <div className="bg-blue-secondary flex w-full justify-between rounded-md p-4">
                 <input
                   type="text"
                   className="w-full border-none bg-transparent focus:outline-none"

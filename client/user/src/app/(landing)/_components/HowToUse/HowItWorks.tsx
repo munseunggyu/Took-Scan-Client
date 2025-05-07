@@ -51,7 +51,7 @@ export const HowItWorks = () => {
           <span className="text-[1.25rem] font-semibold text-blue-500">
             서비스 소개
           </span>
-          <h2 className="mt-2 title1">
+          <h2 className="title1 mt-2">
             불필요한 시간은 줄이고 <br />
             안전하게 이용 가능한 툭스캔,
             <br /> 이렇게 사용하세요!
@@ -66,10 +66,10 @@ export const HowItWorks = () => {
                 className="relative flex max-h-[35rem] w-full max-w-[33rem] flex-shrink-0 overflow-hidden rounded-2xl bg-[#F2F7FF] px-[1.5rem] pt-[1.5rem] text-start shadow-md"
               >
                 <div className="flex flex-col">
-                  <h3 className="whitespace-pre-line font-semibold text-black h1">
+                  <h3 className="h1 whitespace-pre-line font-semibold text-black">
                     {feature.title}
                   </h3>
-                  <p className="mb-4 whitespace-pre-line text-black body2">
+                  <p className="body2 mb-4 whitespace-pre-line text-black">
                     {feature.desc}
                   </p>
                   <div className="items-ce relative flex h-[20rem] w-full max-w-[20rem] justify-center lg:h-[25rem] lg:w-[25rem]">
@@ -98,10 +98,10 @@ export const HowItWorks = () => {
                 className="relative flex max-h-[35rem] w-full max-w-[35rem] flex-shrink-0 overflow-hidden rounded-2xl bg-[#F2F7FF] px-6 pt-8 shadow-md"
               >
                 <div className="flex w-full flex-col items-center">
-                  <h3 className="w-full whitespace-pre-line text-start font-semibold text-black h1">
+                  <h3 className="h1 w-full whitespace-pre-line text-start font-semibold text-black">
                     {feature.title}
                   </h3>
-                  <p className="mb-4 w-full whitespace-pre-line text-start text-black body2">
+                  <p className="body2 mb-4 w-full whitespace-pre-line text-start text-black">
                     {feature.desc}
                   </p>
                   <div className="relative mt-[1rem] flex h-full max-h-[18rem] w-full max-w-[18rem] items-end justify-end lg:h-[30rem] lg:w-[25rem]">

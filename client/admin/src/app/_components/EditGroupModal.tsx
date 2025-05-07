@@ -35,11 +35,11 @@ const EditGroupModal = ({ group, onClose, onSuccess }: EditGroupModalProps) => {
 
   return (
     <Confirm title="그룹 수정">
-      <div className="flex w-full justify-end text-red-600 underline caption2">
+      <div className="caption2 flex w-full justify-end text-red-600 underline">
         <button onClick={handleDeleteGroup}>그룹 제거</button>
       </div>
       <div className="flex w-full flex-col gap-6">
-        <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
+        <div className="bg-blue-secondary flex w-full justify-between rounded-md p-4">
           <input
             type="text"
             placeholder="그룹 이름"

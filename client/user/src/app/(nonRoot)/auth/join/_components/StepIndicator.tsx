@@ -8,7 +8,7 @@ export const StepIndicator = ({ currentStep }: StepIndicatorProps) => {
   return (
     <div className="flex justify-center space-x-4">
       <div className="flex flex-col items-center">
-        <div className="flex items-center justify-center body2">
+        <div className="body2 flex items-center justify-center">
           {[1, 2].map((step, index, arr) => (
             <React.Fragment key={step}>
               <div
@@ -19,7 +19,7 @@ export const StepIndicator = ({ currentStep }: StepIndicatorProps) => {
                 {step}
               </div>
               {index < arr.length - 1 && (
-                <hr className="flex w-8 border-t-2 border-blue-primary lg:w-12" />
+                <hr className="border-blue-primary flex w-8 border-t-2 lg:w-12" />
               )}
             </React.Fragment>
           ))}

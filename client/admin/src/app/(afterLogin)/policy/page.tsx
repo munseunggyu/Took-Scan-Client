@@ -158,7 +158,7 @@ const PolicyPage = () => {
           />
           {!isEditMode && (
             <button
-              className="mx-atuo mx-auto flex text-blue-primary btn2"
+              className="mx-atuo text-blue-primary btn2 mx-auto flex"
               onClick={handleAddMode}
             >
               약관추가

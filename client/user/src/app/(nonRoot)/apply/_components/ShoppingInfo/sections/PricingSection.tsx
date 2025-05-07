@@ -17,7 +17,7 @@ const PricingSection = () => {
     <div className="mt-4 flex flex-col gap-3 bg-white p-8">
       <p className="btn1">최종 예상 금액</p>
       <Divider />
-      <div className="flex flex-col gap-2 text-text-alternative body2">
+      <div className="text-text-alternative body2 flex flex-col gap-2">
         <p className="flex justify-between">
           <span>상품금액</span>
           <span>
@@ -39,7 +39,7 @@ const PricingSection = () => {
                 </span>
               }
             >
-              <div className="px-4 py-2 text-text-alternative">
+              <div className="text-text-alternative px-4 py-2">
                 <div className="flex items-center gap-1 py-2.5">
                   <Icon
                     id="infoCircle"
@@ -55,7 +55,7 @@ const PricingSection = () => {
                   </button>
                 </div>
                 <Divider />
-                <ul className="mt-1 body2">
+                <ul className="body2 mt-1">
                   <li>0~5kg : 3,000원</li>
                   <li>5~10kg : 4,000원</li>
                   <li>10~15kg : 5,000원</li>
@@ -84,9 +84,9 @@ const PricingSection = () => {
         </p>
       </div>
       <Divider />
-      <p className="flex btn1">
+      <p className="btn1 flex">
         최종 예상 금액
-        <span className="ml-auto text-blue-primary">
+        <span className="text-blue-primary ml-auto">
           {formatWon(
             finalCost(context.books, context.couponInfo, onedayScan),
             false

@@ -6,7 +6,7 @@ import { LoginForm } from './_components/LoginForm'
 
 const LoginPage = () => {
   return (
-    <div className="flex w-full flex-col items-center gap-12 bg-blue-secondary">
+    <div className="bg-blue-secondary flex w-full flex-col items-center gap-12">
       <Banner type={1} />
 
       <div className="flex w-full max-w-[32rem] flex-col items-center gap-12 px-4 py-12 lg:px-8">

@@ -25,7 +25,7 @@ export const Header = ({ title, category, onBack }: HeaderProps) => {
         <div className="flex flex-col gap-0.5">
           {/* 카테고리가 있는 경우 (서브 헤더) */}
           {category && (
-            <p className="text-sm font-bold text-blue-primary">{category}</p>
+            <p className="text-blue-primary text-sm font-bold">{category}</p>
           )}
           <h1 className="text-lg font-bold">{title}</h1>
         </div>

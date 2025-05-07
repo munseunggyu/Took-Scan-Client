@@ -145,7 +145,7 @@ const orderViewsPage = () => {
                 </span>
                 <Icon
                   id="control"
-                  className="relative bottom-[2px] rotate-180 text-text-assistive"
+                  className="text-text-assistive relative bottom-[2px] rotate-180"
                   width={16}
                   height={16}
                 />

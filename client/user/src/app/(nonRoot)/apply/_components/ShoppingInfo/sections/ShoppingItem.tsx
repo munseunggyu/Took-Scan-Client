@@ -48,7 +48,7 @@ const ShoppingItem = ({ book, toggleBookChecked }: Props) => {
         </div>
       </div>
       <Divider />
-      <div className="flex text-text-alternative caption1">
+      <div className="text-text-alternative caption1 flex">
         <p className="">
           {book.pages}페이지/(+{formatWon(oneBookPrice(book))}) /{' '}
           {{
@@ -59,7 +59,7 @@ const ShoppingItem = ({ book, toggleBookChecked }: Props) => {
           }[book.restoreOption ?? ''] || ''}
         </p>
       </div>
-      <div className="text-end btn1">{formatWon(calculatePrice(book))}</div>
+      <div className="btn1 text-end">{formatWon(calculatePrice(book))}</div>
     </div>
   )
 }

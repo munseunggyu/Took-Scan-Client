@@ -23,7 +23,7 @@ const CreateGroupModal = ({ onClose, onSuccess }: CreateGroupModalProps) => {
   return (
     <Confirm title="새 그룹 만들기">
       <div className="flex w-full flex-col gap-6">
-        <div className="flex w-full justify-between rounded-md bg-blue-secondary p-4">
+        <div className="bg-blue-secondary flex w-full justify-between rounded-md p-4">
           <input
             type="text"
             placeholder="그룹 이름"

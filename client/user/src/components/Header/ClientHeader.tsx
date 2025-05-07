@@ -97,16 +97,16 @@ export const ClientHeader = () => {
               2) 중앙(absolute): 네비게이션
               md 이상일 때만 표시
           ------------------------ */}
-          <nav className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 gap-[1.5rem] text-[0.875rem] btn1 lg:flex">
+          <nav className="btn1 absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 gap-[1.5rem] text-[0.875rem] lg:flex">
             <NavigationLink
-              className="text-black hover:text-blue-primary"
+              className="hover:text-blue-primary text-black"
               href="/price"
             >
               가격안내
             </NavigationLink>
 
             <NavigationLink
-              className="text-black hover:text-blue-primary"
+              className="hover:text-blue-primary text-black"
               href="/apply"
             >
               스캔하기
@@ -114,7 +114,7 @@ export const ClientHeader = () => {
 
             {isLogin && (
               <NavigationLink
-                className="text-black hover:text-blue-primary"
+                className="hover:text-blue-primary text-black"
                 href="/profile/order"
               >
                 주문조회
@@ -129,7 +129,7 @@ export const ClientHeader = () => {
             {!isLogin ? (
               <>
                 <button
-                  className="flex items-center text-black hover:text-blue-primary"
+                  className="hover:text-blue-primary flex items-center text-black"
                   onClick={() => {
                     router.push('/auth/login')
                   }}
@@ -144,7 +144,7 @@ export const ClientHeader = () => {
                     id="menu"
                     width={24}
                     height={24}
-                    className="flex items-center justify-center text-blue-primary hover:text-blue-primary"
+                    className="text-blue-primary hover:text-blue-primary flex items-center justify-center"
                   />
                 </button>
               </>
@@ -153,13 +153,13 @@ export const ClientHeader = () => {
                 <span className="text-blue-primary">{username}</span>
                 <span className="hidden text-black lg:flex">|</span>
                 <NavigationLink
-                  className="hidden text-black hover:text-blue-primary lg:flex"
+                  className="hover:text-blue-primary hidden text-black lg:flex"
                   href="/profile"
                 >
                   마이페이지
                 </NavigationLink>
                 <button
-                  className="hidden text-black hover:text-blue-primary lg:flex"
+                  className="hover:text-blue-primary hidden text-black lg:flex"
                   onClick={() => logoutMutate()}
                 >
                   로그아웃
@@ -191,7 +191,7 @@ export const ClientHeader = () => {
                     id="close"
                     width={30}
                     height={30}
-                    className="text-black hover:text-blue-primary"
+                    className="hover:text-blue-primary text-black"
                   />
                 </button>
 
@@ -199,7 +199,7 @@ export const ClientHeader = () => {
                 {!isLogin ? (
                   <div className="flex w-full flex-col items-center justify-center gap-6 text-black">
                     <button
-                      className="w-full py-4 text-center hover:text-blue-primary"
+                      className="hover:text-blue-primary w-full py-4 text-center"
                       onClick={() => {
                         router.push('/auth/login')
                         setMenuOpen(false)
@@ -210,7 +210,7 @@ export const ClientHeader = () => {
                     <div className="w-4/5 border-t border-gray-400"></div>
 
                     <button
-                      className="w-full py-4 text-center hover:text-blue-primary"
+                      className="hover:text-blue-primary w-full py-4 text-center"
                       onClick={() => {
                         router.push('/apply')
                         setMenuOpen(false)
@@ -222,7 +222,7 @@ export const ClientHeader = () => {
                     <div className="w-4/5 border-t border-gray-400"></div>
 
                     <button
-                      className="w-full py-4 text-center hover:text-blue-primary"
+                      className="hover:text-blue-primary w-full py-4 text-center"
                       onClick={() => {
                         router.push('/price')
                         setMenuOpen(false)
@@ -234,7 +234,7 @@ export const ClientHeader = () => {
                 ) : (
                   <div className="flex w-full flex-col items-center justify-center gap-6 text-black">
                     <NavigationLink
-                      className="w-full py-4 text-center hover:text-blue-primary"
+                      className="hover:text-blue-primary w-full py-4 text-center"
                       href="/profile"
                     >
                       마이페이지
@@ -242,7 +242,7 @@ export const ClientHeader = () => {
                     <div className="w-4/5 border-t border-gray-400"></div>
 
                     <NavigationLink
-                      className="w-full py-4 text-center hover:text-blue-primary"
+                      className="hover:text-blue-primary w-full py-4 text-center"
                       href="/apply"
                       onClick={() => {
                         setMenuOpen(false)
@@ -254,7 +254,7 @@ export const ClientHeader = () => {
                     <div className="w-4/5 border-t border-gray-400"></div>
 
                     <NavigationLink
-                      className="w-full py-4 text-center hover:text-blue-primary"
+                      className="hover:text-blue-primary w-full py-4 text-center"
                       href="/price"
                       onClick={() => {
                         setMenuOpen(false)
@@ -265,7 +265,7 @@ export const ClientHeader = () => {
                     <div className="w-4/5 border-t border-gray-400"></div>
 
                     <button
-                      className="w-full py-4 text-center hover:text-blue-primary"
+                      className="hover:text-blue-primary w-full py-4 text-center"
                       onClick={() => logoutMutate()}
                     >
                       로그아웃

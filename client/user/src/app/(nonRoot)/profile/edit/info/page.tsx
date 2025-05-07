@@ -325,7 +325,7 @@ const EditInfoPage = () => {
           <div className="flex flex-row gap-2">
             <input
               name="address"
-              className="h-12 w-full overflow-hidden text-ellipsis whitespace-nowrap rounded-md bg-blue-secondary px-4 focus:outline-none"
+              className="bg-blue-secondary h-12 w-full overflow-hidden text-ellipsis whitespace-nowrap rounded-md px-4 focus:outline-none"
               onChange={(e) => handleInputChange('address', e.target.value)}
               placeholder="주소입력"
               readOnly={true}

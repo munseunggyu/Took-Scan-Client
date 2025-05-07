@@ -11,7 +11,7 @@ interface ErrorProps {
 }
 export const Error = ({ title, description }: ErrorProps) => {
   return (
-    <div className="flex h-full w-full items-center justify-center bg-blue-secondary p-8">
+    <div className="bg-blue-secondary flex h-full w-full items-center justify-center p-8">
       <div className="flex flex-col justify-center gap-12">
         <div className="flex flex-col items-center">
           <Image src={error} alt="404 Not Found" width={280} height={280} />

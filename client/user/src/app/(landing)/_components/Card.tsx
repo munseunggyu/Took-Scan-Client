@@ -28,8 +28,8 @@ export const Card = ({
       className={`flex max-h-[25rem] min-h-[25rem] w-full max-w-[18rem] flex-col overflow-hidden rounded-xl bg-[#F2F7FF] shadow-sm sm:max-w-[21rem] lg:max-w-[23rem] ${containerClassName} [@media(max-width:639px)]:max-h-[15rem] [@media(max-width:639px)]:min-h-[12rem] [@media(max-width:639px)]:flex-row [@media(max-width:639px)]:items-center [@media(max-width:639px)]:justify-between`}
     >
       <div className="p-6">
-        <h3 className="mb-2 btn1">{title}</h3>
-        <p className="mb-4 text-gray-700 body2">{description}</p>
+        <h3 className="btn1 mb-2">{title}</h3>
+        <p className="body2 mb-4 text-gray-700">{description}</p>
       </div>
       <div
         className={`relative flex h-40 items-end justify-center sm:h-40 ${imageWrapperClassName} [@media(max-width:639px)]:mt-0 [@media(max-width:639px)]:h-auto [@media(max-width:639px)]:w-auto [@media(max-width:639px)]:items-center [@media(max-width:639px)]:justify-center [@media(max-width:639px)]:pr-4`}

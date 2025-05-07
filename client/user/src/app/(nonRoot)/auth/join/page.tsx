@@ -23,7 +23,7 @@ const JoinPage = () => {
   }
 
   return (
-    <div className="flex w-full flex-col items-center bg-blue-secondary px-4 py-8">
+    <div className="bg-blue-secondary flex w-full flex-col items-center px-4 py-8">
       <SetpSection
         title={'회원가입'}
         stepData={stepDetails}

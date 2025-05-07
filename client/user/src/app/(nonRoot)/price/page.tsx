@@ -7,7 +7,7 @@ const Price = () => {
       <Banner type={1} />
       <div className="flex flex-col items-center justify-center px-[1rem] md:px-[6rem] md:py-[6.25rem]">
         <div className="flex h-auto w-full max-w-[72rem] flex-col items-start justify-start py-[3.125rem] text-start">
-          <h2 className="mb-2 text-[1.125rem] font-medium text-blue-primary">
+          <h2 className="text-blue-primary mb-2 text-[1.125rem] font-medium">
             가격안내
           </h2>
           <h1 className="mb-6 text-[2rem] font-bold text-gray-800">
@@ -25,21 +25,21 @@ const Price = () => {
               </h2>
               <p className="mb-6 text-[1.25rem] text-black">10원 / 1페이지</p>
               <div className="flex flex-col gap-2">
-                <div className="flex h-[2.5rem] w-[9rem] items-center justify-center rounded-3xl bg-blue-secondary px-4 py-2 text-blue-primary md:w-[12.5rem]">
+                <div className="bg-blue-secondary text-blue-primary flex h-[2.5rem] w-[9rem] items-center justify-center rounded-3xl px-4 py-2 md:w-[12.5rem]">
                   <Icon id="600dpi" className="mr-2 h-6 w-6" />
                   <span className="text-sm font-medium"> 600 DPI</span>
                 </div>
-                <div className="mb-[3.125rem] flex h-[2.5rem] w-[9rem] items-center justify-center rounded-3xl bg-blue-secondary px-4 py-2 text-blue-primary md:w-[12.5rem]">
+                <div className="bg-blue-secondary text-blue-primary mb-[3.125rem] flex h-[2.5rem] w-[9rem] items-center justify-center rounded-3xl px-4 py-2 md:w-[12.5rem]">
                   <Icon id="price" className="mr-2 h-6 w-6" />
                   <span className="text-sm font-medium"> 합리적인 가격 </span>
                 </div>
               </div>
             </div>
             <div className="w-full max-w-[37.5rem] overflow-hidden rounded-lg">
-              <table className="w-full border-collapse border border-gray-100 body2 [border-style:solid]">
+              <table className="body2 w-full border-collapse border border-gray-100 [border-style:solid]">
                 <thead>
                   <tr>
-                    <th className="h-[3.5rem] w-[9.375rem] border border-gray-100 bg-blue-secondary px-4 py-2 text-center align-middle text-blue-primary [border-style:solid]">
+                    <th className="bg-blue-secondary text-blue-primary h-[3.5rem] w-[9.375rem] border border-gray-100 px-4 py-2 text-center align-middle [border-style:solid]">
                       항목
                     </th>
                     <th className="h-[3.5rem] w-[15.625rem] border border-gray-100 px-4 py-2 text-center align-middle text-gray-500 [border-style:solid]">
@@ -49,7 +49,7 @@ const Price = () => {
                 </thead>
                 <tbody>
                   <tr>
-                    <td className="h-[3.5rem] w-[12.75rem] border border-gray-100 bg-blue-secondary px-4 py-2 text-center align-middle text-blue-primary [border-style:solid]">
+                    <td className="bg-blue-secondary text-blue-primary h-[3.5rem] w-[12.75rem] border border-gray-100 px-4 py-2 text-center align-middle [border-style:solid]">
                       품질
                     </td>
                     <td className="h-[3.5rem] w-[21.625rem] border border-gray-100 px-4 py-2 text-center align-middle text-gray-500 [border-style:solid]">
@@ -57,7 +57,7 @@ const Price = () => {
                     </td>
                   </tr>
                   <tr>
-                    <td className="h-[3.5rem] w-[12.75rem] border border-gray-100 bg-blue-secondary px-4 py-2 text-center align-middle text-blue-primary [border-style:solid]">
+                    <td className="bg-blue-secondary text-blue-primary h-[3.5rem] w-[12.75rem] border border-gray-100 px-4 py-2 text-center align-middle [border-style:solid]">
                       DPI
                     </td>
                     <td className="h-[3.5rem] w-[21.625rem] border border-gray-100 px-4 py-2 text-center align-middle text-gray-500 [border-style:solid]">
@@ -65,7 +65,7 @@ const Price = () => {
                     </td>
                   </tr>
                   <tr>
-                    <td className="h-[3.5rem] w-[12.75rem] border border-gray-100 bg-blue-secondary px-4 py-2 text-center align-middle text-blue-primary [border-style:solid]">
+                    <td className="bg-blue-secondary text-blue-primary h-[3.5rem] w-[12.75rem] border border-gray-100 px-4 py-2 text-center align-middle [border-style:solid]">
                       색감
                     </td>
                     <td className="h-[3.5rem] w-[21.625rem] border border-gray-100 px-4 py-2 text-center align-middle text-gray-500 [border-style:solid]">
@@ -73,7 +73,7 @@ const Price = () => {
                     </td>
                   </tr>
                   <tr>
-                    <td className="h-[3.5rem] w-[12.75rem] border border-gray-100 bg-blue-secondary px-4 py-2 text-center align-middle text-blue-primary [border-style:solid]">
+                    <td className="bg-blue-secondary text-blue-primary h-[3.5rem] w-[12.75rem] border border-gray-100 px-4 py-2 text-center align-middle [border-style:solid]">
                       선명도
                     </td>
                     <td className="h-[3.5rem] w-[21.625rem] border border-gray-100 px-4 py-2 text-center align-middle text-gray-500 [border-style:solid]">
@@ -81,7 +81,7 @@ const Price = () => {
                     </td>
                   </tr>
                   <tr>
-                    <td className="h-[3.5rem] w-[12.75rem] border border-gray-100 bg-blue-secondary px-4 py-2 text-center align-middle text-blue-primary [border-style:solid]">
+                    <td className="bg-blue-secondary text-blue-primary h-[3.5rem] w-[12.75rem] border border-gray-100 px-4 py-2 text-center align-middle [border-style:solid]">
                       검수작업
                     </td>
                     <td className="h-[3.5rem] w-[21.625rem] border border-gray-100 px-4 py-2 text-center align-middle text-gray-500 [border-style:solid]">
@@ -89,7 +89,7 @@ const Price = () => {
                     </td>
                   </tr>
                   <tr>
-                    <td className="h-[3.5rem] w-[12.75rem] border border-gray-100 bg-blue-secondary px-4 py-2 text-center align-middle text-blue-primary [border-style:solid]">
+                    <td className="bg-blue-secondary text-blue-primary h-[3.5rem] w-[12.75rem] border border-gray-100 px-4 py-2 text-center align-middle [border-style:solid]">
                       기울기보정
                     </td>
                     <td className="h-[3.5rem] w-[21.625rem] border border-gray-100 px-4 py-2 text-center align-middle text-gray-500 [border-style:solid]">

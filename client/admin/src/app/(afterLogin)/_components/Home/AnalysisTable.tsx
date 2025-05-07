@@ -37,7 +37,7 @@ export const AnalysisTable = () => {
               id="angle-right"
               className={clsx(
                 sortOrder === 'asc' ? 'rotate-90' : '-rotate-90',
-                'ml-1 text-blue-primary'
+                'text-blue-primary ml-1'
               )}
               width={16}
               height={16}
@@ -57,12 +57,12 @@ export const AnalysisTable = () => {
             <td className="px-4 py-2 text-center text-purple-700">
               {item.page_view_count}
             </td>
-            <td className="px-4 py-2 text-center text-blue-primary">
+            <td className="text-blue-primary px-4 py-2 text-center">
               {item.visitant_count}
             </td>
             <td className="px-4 py-2 text-center">{item.sign_up_count}</td>
             <td className="px-4 py-2 text-center">{item.order_count}</td>
-            <td className="px-4 py-2 text-right text-success-dark">
+            <td className="text-success-dark px-4 py-2 text-right">
               {formatWon(item.sales)}
             </td>
           </tr>

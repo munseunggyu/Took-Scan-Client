@@ -8,7 +8,7 @@ interface SuccessFieldProps {
 export const SuccessField = ({ copyData }: SuccessFieldProps) => {
   const { showToast } = useToast()
   return (
-    <div className="flex w-80 items-center justify-between rounded-2xl bg-blue-secondary px-6 py-4">
+    <div className="bg-blue-secondary flex w-80 items-center justify-between rounded-2xl px-6 py-4">
       <p className="body2">{copyData}</p>
       <button
         onClick={async () => {
