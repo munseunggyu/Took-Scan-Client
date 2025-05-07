@@ -153,7 +153,7 @@ export function PhoneSection({
     if (verifyBlockEnd && Date.now() < verifyBlockEnd) {
       try {
         const res = await handleVerifyAuthCode()
-        if (!res.success) {
+        if (res !== true && !res.success) {
           openSheet(
             <PhoneLimitModal onClose={closeSheet} variant="wrongAttempts" />
           )
@@ -181,7 +181,12 @@ export function PhoneSection({
     }
     // 정상 검증 플로우
     try {
-      await handleVerifyAuthCode()
+      const res = await handleVerifyAuthCode()
+      if (res !== true && !res.success) {
+        openSheet(
+          <PhoneLimitModal onClose={closeSheet} variant="wrongAttempts" />
+        )
+      }
     } catch {
       // 에러 메시지는 hook에서 처리
     }

@@ -121,7 +121,11 @@ export function usePhoneVerification({
       setErrorMessage('') // 에러 초기화
       return res
     } catch (err) {
-      showToast('인증번호 발송 실패', 'error', 'warning-2')
+      showToast(
+        err instanceof Error ? err.message : '알 수 없는 오류가 발생했습니다.',
+        'error',
+        'warning-2'
+      )
       throw err
     } finally {
       setIsSendingAuthCode(false)
@@ -135,9 +139,14 @@ export function usePhoneVerification({
       const res = await verifyAuthCode(phone, verificationCode)
       if (res.success) {
         setIsVerified(true)
-        showToast('휴대폰 인증이 완료되었습니다.', 'success', 'check')
-      } else {
-        setErrorMessage('인증번호를 다시 확인해주세요.')
+        showToast('인증이 완료되었습니다.', 'success', 'check')
+        return true
+      } else if (!res.success && res.error) {
+        showToast(
+          res.error?.message ?? '알 수 없는 오류가 발생했습니다.',
+          'error',
+          'warning-2'
+        )
       }
       return res
     } catch (err) {

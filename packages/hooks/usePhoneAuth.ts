@@ -29,7 +29,11 @@ export const usePhoneAuth = () => {
       return true
     },
     onError: (err) => {
-      showToast(err.error.message, 'error', 'warning-2')
+      showToast(
+        err.error?.message ?? '알 수 없는 오류가 발생했습니다.',
+        'error',
+        'warning-2'
+      )
       return false
     },
   })
@@ -44,11 +48,19 @@ export const usePhoneAuth = () => {
         showToast('인증이 완료되었습니다.', 'success', 'check')
         return true
       } else if (!data.success && data.error) {
-        showToast(data.error.message, 'error', 'warning-2')
-      } // Todo : Error이지만 응답이 200이지 않은 경우에 else if 문 제거
+        showToast(
+          data.error?.message ?? '알 수 없는 오류가 발생했습니다.',
+          'error',
+          'warning-2'
+        )
+      }
     },
     onError: (err) => {
-      showToast(err.error.message, 'error', 'warning-2')
+      showToast(
+        err.error?.message ?? '알 수 없는 오류가 발생했습니다.',
+        'error',
+        'warning-2'
+      )
       return false
     },
   })

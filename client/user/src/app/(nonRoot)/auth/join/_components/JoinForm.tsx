@@ -80,11 +80,19 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
         showToast('인증이 완료되었습니다.', 'success', 'check')
         return true
       } else if (!data.success && data.error) {
-        showToast(data.error.message, 'error', 'warning-2')
-      } // Todo : Error이지만 응답이 200이지 않은 경우에 else if 문 제거
+        showToast(
+          data.error?.message ?? '알 수 없는 오류가 발생했습니다.',
+          'error',
+          'warning-2'
+        )
+      }
     },
     onError: (err) => {
-      showToast(err.error.message, 'error', 'warning-2')
+      showToast(
+        err.error?.message ?? '알 수 없는 오류가 발생했습니다.',
+        'error',
+        'warning-2'
+      )
       return false
     },
   })
@@ -116,20 +124,38 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
                 if (res.success) {
                   router.push('/join/success')
                 } else {
-                  showToast(res.error.message, 'error', 'warning-2')
+                  showToast(
+                    res.error?.message ?? '알 수 없는 오류가 발생했습니다.',
+                    'error',
+                    'warning-2'
+                  )
                 }
               })
               .catch((error) => {
-                showToast(error?.error?.message, 'error', 'warning-2')
+                showToast(
+                  error?.error?.message ?? '알 수 없는 오류가 발생했습니다.',
+                  'error',
+                  'warning-2'
+                )
               })
           } else {
             handleStep(2)
           }
         } else if (result.error) {
-          showToast(result.error.message, 'error', 'warning-2')
+          showToast(
+            result.error?.message ?? '알 수 없는 오류가 발생했습니다.',
+            'error',
+            'warning-2'
+          )
         }
       })
-      .catch((error) => showToast(error.error.message, 'error', 'warning-2'))
+      .catch((error) =>
+        showToast(
+          error?.error?.message ?? '알 수 없는 오류가 발생했습니다.',
+          'error',
+          'warning-2'
+        )
+      )
   }
 
   const { mutateAsync: signUpMutate } = useMutation<
@@ -157,11 +183,19 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
         if (res.success) {
           router.push('/join/success')
         } else {
-          showToast(res.error.message, 'error', 'warning-2')
+          showToast(
+            res.error?.message ?? '알 수 없는 오류가 발생했습니다.',
+            'error',
+            'warning-2'
+          )
         }
       })
       .catch((error) => {
-        showToast(error.error.message, 'error', 'warning-2')
+        showToast(
+          error?.error?.message ?? '알 수 없는 오류가 발생했습니다.',
+          'error',
+          'warning-2'
+        )
       })
   }
 
