@@ -9,6 +9,7 @@ interface UsePhoneVerificationParams {
   phone: string
   onFail?: (type: 'wrongAttempts' | 'timeout') => void
   isBlockActive?: boolean
+  isModalOpen?: boolean
 }
 
 export function usePhoneVerification({
@@ -16,6 +17,7 @@ export function usePhoneVerification({
   phone,
   onFail,
   isBlockActive,
+  isModalOpen,
 }: UsePhoneVerificationParams) {
   const { showToast } = useToast()
 
@@ -63,7 +65,7 @@ export function usePhoneVerification({
   // 6자리 입력 시 debounce 검증
   const debounceRef = useRef<NodeJS.Timeout | null>(null)
   useEffect(() => {
-    if (!showVerificationInput || isVerified || isTimeout) return
+    if (!showVerificationInput || isVerified || isTimeout || isModalOpen) return
 
     // 에러 메시지 초기화
     setErrorMessage('')
@@ -101,6 +103,7 @@ export function usePhoneVerification({
     phone,
     onFail,
     isBlockActive,
+    isModalOpen,
   ])
 
   // 인증번호 발송

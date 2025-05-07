@@ -51,6 +51,7 @@ export function PhoneSection({
     recipient: shippingInfo.recipient,
     phone: shippingInfo.phone,
     isBlockActive,
+    isModalOpen,
     onFail: (type) => {
       setIsModalOpen(true)
       if (type === 'wrongAttempts') {
@@ -165,7 +166,16 @@ export function PhoneSection({
     }
     // 3분 경과 후(타임아웃)
     if (verifyBlockEnd && Date.now() >= verifyBlockEnd) {
-      openSheet(<PhoneLimitModal onClose={closeSheet} variant="timeout" />)
+      setIsModalOpen(true)
+      openSheet(
+        <PhoneLimitModal
+          onClose={() => {
+            setIsModalOpen(false)
+            closeSheet()
+          }}
+          variant="timeout"
+        />
+      )
       return
     }
     // 정상 검증 플로우
