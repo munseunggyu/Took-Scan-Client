@@ -1,7 +1,7 @@
 'use client'
 
 import clsx from 'clsx'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import type { InputType } from 'zlib'
 import { HelperLabel, Icon } from '../../components'
 
@@ -38,6 +38,10 @@ export const InputField = ({
   const [isPasswordVisible, setIsPasswordVisible] = useState(
     type !== 'password'
   )
+
+  useEffect(() => {
+    setDisplayedValue(value)
+  }, [value])
 
   const getInputType = (type: InputType, isPasswordVisible: boolean) => {
     if (type === 'password') return isPasswordVisible ? 'text' : 'password'
