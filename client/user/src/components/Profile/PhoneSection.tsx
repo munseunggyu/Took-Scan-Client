@@ -27,6 +27,7 @@ export function PhoneSection({
   const [verifyBlockEnd, setVerifyBlockEnd] = useState<number | null>(null)
   const { open: openSheet, close: closeSheet } = useBottomSheet()
   const [blockEnd, setBlockEnd] = useState<number | null>(null)
+  const [isModalOpen, setIsModalOpen] = useState(false)
 
   const isBlockActive = !!(verifyBlockEnd && Date.now() < verifyBlockEnd)
 
@@ -51,12 +52,27 @@ export function PhoneSection({
     phone: shippingInfo.phone,
     isBlockActive,
     onFail: (type) => {
+      setIsModalOpen(true)
       if (type === 'wrongAttempts') {
         openSheet(
-          <PhoneLimitModal onClose={closeSheet} variant="wrongAttempts" />
+          <PhoneLimitModal
+            onClose={() => {
+              setIsModalOpen(false)
+              closeSheet()
+            }}
+            variant="wrongAttempts"
+          />
         )
       } else if (type === 'timeout') {
-        openSheet(<PhoneLimitModal onClose={closeSheet} variant="timeout" />)
+        openSheet(
+          <PhoneLimitModal
+            onClose={() => {
+              setIsModalOpen(false)
+              closeSheet()
+            }}
+            variant="timeout"
+          />
+        )
       }
     },
   })
@@ -159,6 +175,18 @@ export function PhoneSection({
       // 에러 메시지는 hook에서 처리
     }
   }
+
+  useEffect(() => {
+    if (!showVerificationInput || isVerified || isTimeout || isModalOpen) return
+    // ... 이하 생략
+  }, [
+    verificationCode,
+    showVerificationInput,
+    isVerified,
+    isTimeout,
+    isBlockActive,
+    isModalOpen,
+  ])
 
   return (
     <>
