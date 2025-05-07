@@ -17,7 +17,7 @@ export interface ShippingInfo {
   latitude: number
   request: string
   coupon: string
-  zonecode: string
+
   is_receive_email?: boolean
   is_receive_sms?: boolean
 }

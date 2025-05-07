@@ -22,7 +22,7 @@ export interface ShippingInfo {
   region_1depth_name: string
   region_2depth_name: string
   region_3depth_name: string
-  zonecode: string
+
   longitude: number
   latitude: number
   request: string
@@ -41,7 +41,7 @@ export const initialShippingInfo: ShippingInfo = {
   region_1depth_name: '',
   region_2depth_name: '',
   region_3depth_name: '',
-  zonecode: '',
+
   longitude: 0,
   latitude: 0,
   request: '',

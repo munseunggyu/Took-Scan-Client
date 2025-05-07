@@ -20,7 +20,6 @@ export const defaultShippingInfo: ShippingInfo = {
   defaultEmail: '',
   defaultAddress: '',
   defaultAddressDetail: '',
-  zonecode: '',
 }
 
 export const defaultTerms: Terms = {

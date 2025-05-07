@@ -42,7 +42,6 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
   const updateContext = useMemo(
     () =>
       debounce((newInfo: ShippingInfoType) => {
-        goToNextStep()
         setStep({
           ...context,
           shippingInfo: newInfo,
@@ -52,7 +51,6 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
   )
 
   const [isEmailTested, setIsEmailTested] = useState(false)
-
   const { open: openSheet, close: closeSheet } = useBottomSheet()
   const isInfoChanged = !isSameAsDefault
 

@@ -5,19 +5,18 @@ import type { ShippingInfo as ShippingInfoType } from '@/app/(nonRoot)/apply/_ty
 import { debounce } from 'lodash'
 import { useCallback, useEffect, useState } from 'react'
 import { INITIAL_SHIPPING_INFO } from '../utils/constants'
-import { formatPhone } from '../utils/phone'
 
 export function useUserInfoSync(
   shippingInfo: ShippingInfoType,
   setShippingInfo: (info: ShippingInfoType) => void
 ) {
-  // "회원정보와 동일" 체크 상태 (초기에 true → ON)
+  // "회원정보와 동일" 체크 상태
   const [isSameAsDefault, setIsSameAsDefault] = useState(true)
   const [defaultInfo, setDefaultInfo] = useState<ShippingInfoType>(
     INITIAL_SHIPPING_INFO
   )
 
-  // 마운트 시 자동으로 유저 정보 불러오기
+  // 서버에서 기본 정보 로드
   useEffect(() => {
     async function loadUserData() {
       try {
@@ -26,7 +25,7 @@ export function useUserInfoSync(
           const updated: ShippingInfoType = {
             ...INITIAL_SHIPPING_INFO,
             recipient: data.name || '',
-            phone: formatPhone(data.phone_number || ''),
+            phone: data.phone_number || '',
             email: data.email || '',
             address: data.address?.address_name || '',
             addressDetail: data.address?.address_detail || '',
@@ -50,30 +49,36 @@ export function useUserInfoSync(
     loadUserData()
   }, [setShippingInfo])
 
-  // 회원정보와 동일 여부 체크
+  // 기본 정보와 동일 여부 체크
   const checkIsSameAsDefault = useCallback(
-    debounce((currentInfo: ShippingInfoType) => {
-      const isSame =
-        currentInfo.recipient === defaultInfo.recipient &&
-        currentInfo.phone === defaultInfo.phone &&
-        currentInfo.email === defaultInfo.email &&
-        currentInfo.address === defaultInfo.address &&
-        currentInfo.addressDetail === defaultInfo.addressDetail
+    debounce((current: ShippingInfoType) => {
+      const same =
+        current.recipient === defaultInfo.recipient &&
+        current.phone === defaultInfo.phone &&
+        current.email === defaultInfo.email &&
+        current.address === defaultInfo.address &&
+        current.addressDetail === defaultInfo.addressDetail
 
-      setIsSameAsDefault(isSame)
+      setIsSameAsDefault(same)
     }, 300),
     [defaultInfo]
   )
 
-  // shippingInfo가 변경될 때마다 회원정보와 동일 여부 체크
   useEffect(() => {
     checkIsSameAsDefault(shippingInfo)
   }, [shippingInfo, checkIsSameAsDefault])
 
-  // ON <-> OFF 토글
+  // ON/OFF 토글
   const handleSyncUserInfoToggle = useCallback(() => {
     setIsSameAsDefault((prev) => !prev)
   }, [])
+
+  // ON일 때만 서버 정보로 덮어쓰기
+  useEffect(() => {
+    if (isSameAsDefault) {
+      setShippingInfo(defaultInfo)
+    }
+  }, [isSameAsDefault, defaultInfo, setShippingInfo])
 
   return { isSameAsDefault, handleSyncUserInfoToggle }
 }
