@@ -91,7 +91,6 @@ export function PhoneSection({
   async function onSendClick() {
     // 30분 차단 중
     if (blockEnd && Date.now() < blockEnd) {
-      openSheet(<PhoneLimitModal onClose={closeSheet} />)
       return
     }
     try {
@@ -103,7 +102,6 @@ export function PhoneSection({
       if (cnt === 5) {
         // 5회 제한: 30분 차단 시작
         setBlockEnd(Date.now() + 30 * 60 * 1000)
-        openSheet(<PhoneLimitModal onClose={closeSheet} />)
       }
     } catch (err) {
       // 429 등 에러 응답에서 차단 처리
@@ -114,35 +112,31 @@ export function PhoneSection({
         (err as { status?: number }).status === 429
       ) {
         setBlockEnd(Date.now() + 30 * 60 * 1000)
-        openSheet(<PhoneLimitModal onClose={closeSheet} />)
       }
     }
   }
 
   // 인증번호 확인
   async function onVerifyClick() {
-    // 30분 차단 중
-    if (verifyBlockEnd && Date.now() < verifyBlockEnd) {
-      openSheet(<PhoneLimitModal onClose={closeSheet} variant="timeout" />)
-      return
-    }
-    try {
-      const res = await handleVerifyAuthCode()
-      const cnt = res.data.tryCnt
-
-      if (!res.success && cnt === 5) {
-        if (!isTimeout) {
-          // 5회째 입력 오류
+    if (blockEnd && Date.now() < blockEnd) {
+      if (isTimeout) {
+        openSheet(<PhoneLimitModal onClose={closeSheet} variant="timeout" />)
+        return
+      }
+      try {
+        const res = await handleVerifyAuthCode()
+        if (!res.success) {
           openSheet(
             <PhoneLimitModal onClose={closeSheet} variant="wrongAttempts" />
           )
-        } else {
-          // 5회째 + 시간 초과
-          const until = Date.now() + 30 * 60 * 1000
-          setVerifyBlockEnd(until)
-          openSheet(<PhoneLimitModal onClose={closeSheet} variant="timeout" />)
         }
+      } catch {
+        // 에러 메시지는 hook에서 처리
       }
+      return
+    }
+    try {
+      await handleVerifyAuthCode()
     } catch {
       // 에러 메시지는 hook에서 처리
     }
