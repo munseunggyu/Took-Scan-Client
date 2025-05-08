@@ -1,10 +1,10 @@
 'use client'
 
-import { useIsMobile } from '@/hooks'
 import type { Books } from '@/types/shopping'
-import { calculatePrice, formatWon, oneBookPrice } from '@/utils'
 import { usePathname, useRouter } from 'next/navigation'
 import { CheckButton, Divider, Icon } from '..'
+import { useIsMobile } from '../../hooks/useIsMobile'
+import { calculatePrice, formatWon, oneBookPrice } from '../../utils'
 interface Props {
   book: Books
   toggleBookChecked: (id: string) => void
