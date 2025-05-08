@@ -1,7 +1,8 @@
 import type { Books } from '@/types'
-import { CheckButton, Divider } from '@tookscan/components'
+import { CheckButton, Divider, Icon } from '@tookscan/components'
 import { useIsMobile } from '@tookscan/hooks'
 import { formatWon } from '@tookscan/utils'
+import { usePathname, useRouter } from 'next/navigation'
 import {
   calculatePrice,
   oneBookPrice,
@@ -12,8 +13,15 @@ interface Props {
 }
 
 const ShoppingItem = ({ book, toggleBookChecked }: Props) => {
+  const router = useRouter()
   const { isLargeScreen } = useIsMobile()
   const buttonSize = isLargeScreen ? 'lg' : 'sm'
+  const pathName = usePathname()
+
+  const moveToEdit = () => {
+    router.push(`${pathName}?step=Step1&editMode=${book.id}`)
+  }
+
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-2">
@@ -23,29 +31,14 @@ const ShoppingItem = ({ book, toggleBookChecked }: Props) => {
           onClick={() => toggleBookChecked(book.id ?? '')}
         />
         <p>{book.name}</p>
-        <div className="ml-auto">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
-            fill="none"
-          >
-            <rect
-              x="7.10156"
-              y="11.4961"
-              width="3.95175"
-              height="9.48421"
-              rx="0.790351"
-              transform="rotate(-135 7.10156 11.4961)"
-              fill="#ADB3BE"
-            />
-            <path
-              d="M3.79678 12.2923C3.61264 12.3391 3.44544 12.1719 3.49228 11.9878L4.08684 9.65072C4.13473 9.46249 4.36936 9.39802 4.5067 9.53536L6.24922 11.2779C6.38656 11.4152 6.3221 11.6499 6.13386 11.6977L3.79678 12.2923Z"
-              fill="#ADB3BE"
-            />
-          </svg>
-        </div>
+        <button onClick={moveToEdit} className="ml-auto">
+          <Icon
+            className="text-text-alternative"
+            width={16}
+            height={16}
+            id="icongraphy"
+          />
+        </button>
       </div>
       <Divider />
       <div className="text-text-alternative caption1 flex">

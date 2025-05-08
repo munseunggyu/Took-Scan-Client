@@ -15,8 +15,8 @@ import {
   validateNumber,
 } from '@tookscan/utils'
 import clsx from 'clsx'
-import { useState } from 'react'
-import { v4 as uuidv4 } from 'uuid'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { useEffect, useState } from 'react'
 import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 import { calculatePrice } from '../../_utils/calculateBookPrice'
 
@@ -27,7 +27,10 @@ const restoreOptions = [
 ]
 
 const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
-  const { context, setStep } = useApplyFunnelStore()
+  const { context, addBook, editBook } = useApplyFunnelStore()
+  const params = useSearchParams()
+  const router = useRouter()
+  const editMode = params.get('editMode')
   const [currentBook, setCurrentBook] = useState<Books>({
     name: '',
     pages: undefined,
@@ -97,26 +100,38 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
   const handleCart = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault()
 
-    setStep({
-      ...context,
-      books: [...(context.books || []), { ...currentBook, id: uuidv4() }],
-    })
-    showToast(`${currentBook.name} 책을 담았어요.`, 'success')
+    // editMode가 있으면 수정, 아니면 추가
+    if (editMode) {
+      editBook(editMode, { ...currentBook })
+      showToast(`${currentBook.name} 책을 수정했어요.`, 'success')
+      if (context.books.length === 1) {
+        goToNextStep()
+      }
+    } else {
+      addBook({ ...currentBook })
+      showToast(`${currentBook.name} 책을 담았어요.`, 'success')
+    }
+
     handleReset()
 
     setTimeout(() => {
-      const bannerElement = document.querySelector(
-        '.apply-banner'
-      ) as HTMLElement | null
-
-      if (bannerElement) {
-        window.scrollTo({
-          top: bannerElement.offsetTop + bannerElement.offsetHeight,
-          behavior: 'smooth',
-        })
-      }
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth',
+      })
     }, 100)
   }
+
+  useEffect(() => {
+    if (editMode) {
+      const book = context.books.find((book) => book.id === editMode)
+      if (book) {
+        setCurrentBook(book)
+      } else {
+        router.replace('/apply?Step=Step1')
+      }
+    }
+  }, [editMode])
 
   return (
     <form className="flex w-full flex-col gap-[14px] px-4 py-6">
@@ -131,7 +146,7 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
           value={currentBook.name}
           suffix={`${currentBook.name.length}/20`}
           onChange={(e) => handleChange('name', e.target.value.slice(0, 30))}
-          placeholder="2글자 이상 입력, 특수분자 불가"
+          placeholder="2글자 이상 입력, 특수문자 불가"
           className="body2 mt-1 max-w-full"
           suffixColor={
             currentBook.name.length === 20
@@ -143,7 +158,7 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
         />
         <p className="text-error caption1 px-1">
           {bookNameError
-            ? '책 이름은 2글자 이상 입력, 특수분자 불가합니다.'
+            ? '책 이름은 2글자 이상 입력, 특수문자 불가합니다.'
             : '\u00A0'}
         </p>
       </Section>
@@ -201,6 +216,7 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
         </p>
       </Section>
       <BottomActionBar>
+        {/* EditMode이면서 책이 하나만 있는경우  */}
         <div className="flex">
           {context.books.length < 20 && (
             <Button
@@ -208,9 +224,9 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
               type="button"
               variant={
                 isAddBookValid
-                  ? hasBooks
-                    ? 'blue_shadow'
-                    : 'primary'
+                  ? !hasBooks || (editMode && context.books.length === 1)
+                    ? 'primary'
+                    : 'blue_shadow'
                   : 'disabled'
               }
               onClick={handleCart}
@@ -223,7 +239,7 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
               담기
             </Button>
           )}
-          {hasBooks && (
+          {(editMode ? context.books.length > 1 : hasBooks) && (
             <Button
               size="md"
               variant="primary"

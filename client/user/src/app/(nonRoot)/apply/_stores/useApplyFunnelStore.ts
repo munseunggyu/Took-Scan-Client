@@ -1,6 +1,8 @@
 // src/stores/useApplyFunnelStore.ts
 import type { FunnelContext } from '@/app/(nonRoot)/apply/_types/funnel'
+import type { Books } from '@/types'
 import type { Coupon } from '@/types/order'
+import { v4 as uuidv4 } from 'uuid'
 import { create } from 'zustand'
 
 export interface ApplyFunnelState {
@@ -16,6 +18,8 @@ export interface ApplyFunnelState {
   onedayScan: boolean
   setOnedayScan: (onedayScan: boolean) => void
   updateCoupon: (coupon: Coupon) => void
+  editBook: (id: string, book: Books) => void
+  addBook: (newBook: Books) => void
 }
 
 export const useApplyFunnelStore = create<ApplyFunnelState>((set) => ({
@@ -39,6 +43,26 @@ export const useApplyFunnelStore = create<ApplyFunnelState>((set) => ({
         }
       }
       return { context: merged }
+    }),
+  addBook: (newBook: Books) =>
+    set((state) => {
+      return {
+        context: {
+          ...state.context,
+          books: [...state.context.books, { ...newBook, id: uuidv4() }],
+        },
+      }
+    }),
+  editBook: (id: string, newBook: Books) =>
+    set((state) => {
+      return {
+        context: {
+          ...state.context,
+          books: state.context.books.map((book) =>
+            book.id === id ? newBook : book
+          ),
+        },
+      }
     }),
   toggleBookChecked: (id: string) =>
     set((state) => {
