@@ -12,7 +12,6 @@ import { useExitPreventionStore } from './_stores/useExitPreventionStore'
 import type { ApplyStep } from './_types/funnel'
 
 const Apply = () => {
-  // Zustand 스토어로부터 상태와 업데이트 함수 사용
   const { step, goToPrevStep, totalSteps, currentStepNumber, goToNextStep } =
     useStepNavigation()
   const { setShowExitModal, setTargetPath } = useExitPreventionStore()
@@ -56,10 +55,8 @@ const Apply = () => {
 
   return (
     <div className="flex w-full flex-col items-center">
-      {/* 상단 배너 */}
       {isOnboarding && <Onboarding onClose={() => setIsOnboarding(false)} />}
 
-      {/* 메인 컨테이너: 화면 크기에 맞춰 최대 72rem, 패딩 조절 */}
       <div
         className={clsx(
           'flex w-full max-w-[72rem] flex-col items-center',
@@ -67,12 +64,14 @@ const Apply = () => {
           'py-8 sm:py-16 md:py-20'
         )}
       >
-        <SetpSection
-          stepData={stepDetails}
-          currentStep={step}
-          handlePrevPage={handlePrevPage}
-          totalStep={totalSteps}
-        />
+        <div className={clsx('w-full', step === 'Step2' ? 'px-4' : '')}>
+          <SetpSection
+            stepData={stepDetails}
+            currentStep={step}
+            handlePrevPage={handlePrevPage}
+            totalStep={totalSteps}
+          />
+        </div>
 
         {/* 데스크톱(LG 이상)에서 row 레이아웃 */}
         <div className="flex w-full flex-col items-start lg:flex-row lg:gap-4 xl:gap-12">
@@ -83,7 +82,6 @@ const Apply = () => {
               transitionState === 'exiting' && '-translate-x-10 opacity-0'
             )}
           >
-            {/* 왼쪽 영역 (StepSheet) */}
             <StepSheet step={step} goToNextStep={goToNextStep} />
           </div>
         </div>
