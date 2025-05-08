@@ -1,18 +1,16 @@
-import type { Books } from '@/types'
-import { CheckButton, Divider, Icon } from '@tookscan/components'
-import { useIsMobile } from '@tookscan/hooks'
-import { formatWon } from '@tookscan/utils'
+'use client'
+
+import { useIsMobile } from '@/hooks'
+import type { Books } from '@/types/shopping'
+import { calculatePrice, formatWon, oneBookPrice } from '@/utils'
 import { usePathname, useRouter } from 'next/navigation'
-import {
-  calculatePrice,
-  oneBookPrice,
-} from '../../../_utils/calculateBookPrice'
+import { CheckButton, Divider, Icon } from '..'
 interface Props {
   book: Books
   toggleBookChecked: (id: string) => void
 }
 
-const ShoppingItem = ({ book, toggleBookChecked }: Props) => {
+export const ShoppingItem = ({ book, toggleBookChecked }: Props) => {
   const router = useRouter()
   const { isLargeScreen } = useIsMobile()
   const buttonSize = isLargeScreen ? 'lg' : 'sm'
@@ -56,5 +54,3 @@ const ShoppingItem = ({ book, toggleBookChecked }: Props) => {
     </div>
   )
 }
-
-export default ShoppingItem
