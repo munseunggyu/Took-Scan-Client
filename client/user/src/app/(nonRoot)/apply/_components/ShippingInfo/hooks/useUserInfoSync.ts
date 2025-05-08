@@ -2,10 +2,13 @@
 
 import { getUserSummaries } from '@/api'
 import type { ShippingInfo as ShippingInfoType } from '@/app/(nonRoot)/apply/_types/apply'
+import type { UserSummariesResponse } from '@/types/api/user'
+import { useQuery } from '@tanstack/react-query'
 import { debounce } from 'lodash'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { INITIAL_SHIPPING_INFO } from '../utils/constants'
 import { formatPhone } from '../utils/phone'
+
 export function useUserInfoSync(
   shippingInfo: ShippingInfoType,
   setShippingInfo: (info: ShippingInfoType) => void
@@ -19,35 +22,21 @@ export function useUserInfoSync(
     defaultRef.current = defaultInfo
   }, [defaultInfo])
 
-  // 서버에서 기본 정보 로드
+  // 1. useQuery로 회원정보 fetch
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ['userSummaries'],
+    queryFn: getUserSummaries,
+    staleTime: 5 * 60_000,
+    select: (data) => (data ? mapToShippingInfo(data) : INITIAL_SHIPPING_INFO),
+  })
+
   useEffect(() => {
-    getUserSummaries()
-      .then((data) => {
-        if (!data) return
-        const updated: ShippingInfoType = {
-          ...INITIAL_SHIPPING_INFO,
-          recipient: data.name || '',
-          phone: formatPhone(data.phone_number) || '',
-          email: data.email || '',
-          address: data.address?.address_name || '',
-          addressDetail: data.address?.address_detail || '',
-          region_1depth_name: data.address?.region_1depth_name || '',
-          region_2depth_name: data.address?.region_2depth_name || '',
-          region_3depth_name: data.address?.region_3depth_name || '',
-          region_4depth_name: data.address?.region_4depth_name || '',
-          longitude: data.address?.longitude || 0,
-          latitude: data.address?.latitude || 0,
-          request: '',
-          coupon: '',
-        }
-        setDefaultInfo(updated)
-        setShippingInfo(updated)
-        setIsSameAsDefault(true)
-      })
-      .catch((err) => {
-        console.error('Failed to load user info:', err)
-      })
-  }, [setShippingInfo])
+    if (data) {
+      setDefaultInfo(data)
+      setShippingInfo(data)
+      setIsSameAsDefault(true)
+    }
+  }, [data, setShippingInfo])
 
   // ① debounce 콜백 (한 번만 만들고)
   const check = useRef(
@@ -95,5 +84,26 @@ export function useUserInfoSync(
     })
   }, [setShippingInfo])
 
-  return { isSameAsDefault, handleSyncUserInfoToggle }
+  return { isSameAsDefault, handleSyncUserInfoToggle, isLoading, isError }
+}
+
+function mapToShippingInfo(
+  data: UserSummariesResponse['data']
+): ShippingInfoType {
+  return {
+    ...INITIAL_SHIPPING_INFO,
+    recipient: data?.name || '',
+    phone: formatPhone(data?.phone_number) || '',
+    email: data?.email || '',
+    address: data?.address?.address_name || '',
+    addressDetail: data?.address?.address_detail || '',
+    region_1depth_name: data?.address?.region_1depth_name || '',
+    region_2depth_name: data?.address?.region_2depth_name || '',
+    region_3depth_name: data?.address?.region_3depth_name || '',
+    region_4depth_name: data?.address?.region_4depth_name || '',
+    longitude: data?.address?.longitude || 0,
+    latitude: data?.address?.latitude || 0,
+    request: '',
+    coupon: '',
+  }
 }
