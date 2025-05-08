@@ -1,9 +1,15 @@
-import { ToggleButton } from '@tookscan/components/ui'
-import { useToast } from '@tookscan/hooks'
+'use client'
+
 import clsx from 'clsx'
-import { useApplyFunnelStore } from '../../../_stores/useApplyFunnelStore'
-const OnedayCard = () => {
-  const { onedayScan, setOnedayScan } = useApplyFunnelStore()
+import { ToggleButton } from '..'
+import { useToast } from '../../hooks'
+
+interface Props {
+  onedayScan: boolean
+  setOnedayScan: (value: boolean) => void
+}
+
+export const OnedayCard = ({ onedayScan, setOnedayScan }: Props) => {
   const { showToast } = useToast()
 
   return (
@@ -47,5 +53,3 @@ const OnedayCard = () => {
     </div>
   )
 }
-
-export default OnedayCard
