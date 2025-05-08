@@ -1,6 +1,6 @@
-import { RestoreIcon } from '@/app/(nonRoot)/apply/_components/Step/RestoreIcon'
-import { formatWon } from '@tookscan/utils'
 import clsx from 'clsx'
+import { RestoreIcon } from '..'
+import { formatWon } from '../../utils'
 
 interface RestoreProps {
   title: string
@@ -10,7 +10,13 @@ interface RestoreProps {
   onClick: () => void
 }
 
-const Restore = ({ title, price, type, isClicked, onClick }: RestoreProps) => {
+export const Restore = ({
+  title,
+  price,
+  type,
+  isClicked,
+  onClick,
+}: RestoreProps) => {
   return (
     <button
       type="button"
@@ -37,5 +43,3 @@ const Restore = ({ title, price, type, isClicked, onClick }: RestoreProps) => {
     </button>
   )
 }
-
-export default Restore
