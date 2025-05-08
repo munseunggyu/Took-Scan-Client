@@ -37,3 +37,13 @@ export type EasyPaymentProvider =
   | 'PIN_PAY'
   | 'PAYCO'
   | 'SSG_PAY'
+
+export interface Coupon {
+  id: number
+  name: string
+  description: string
+  type: 'PERCENTAGE' | 'AMOUNT' | 'DELIVERY_PRICE_FREE'
+  discount_price: number
+  discount_percent: number
+  expiration_date: string // ISO 8601 format (yyyy-MM-dd HH:mm)
+}

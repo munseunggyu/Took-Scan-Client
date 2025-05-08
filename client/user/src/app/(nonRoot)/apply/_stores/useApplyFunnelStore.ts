@@ -1,7 +1,7 @@
 // src/stores/useApplyFunnelStore.ts
 import type { FunnelContext } from '@/app/(nonRoot)/apply/_types/funnel'
-import type { Books } from '@/types'
 import type { Coupon } from '@/types/order'
+import type { Books } from '@tookscan/types'
 import { v4 as uuidv4 } from 'uuid'
 import { create } from 'zustand'
 

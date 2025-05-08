@@ -1,4 +1,4 @@
-import type { Books } from '@/types/book'
+import type { Books } from '@tookscan/types'
 import { useMemo } from 'react'
 import { hasNonDropBooks } from '../_utils/calculateBookPrice'
 

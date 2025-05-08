@@ -1,9 +1,9 @@
 // useMakeOrderRequest.ts
 'use client'
 
-import type { Books } from '@/types/book'
-import type { OrderRequest } from '@/types/api/order'
 import type { ShippingInfo } from '@/app/(nonRoot)/apply/_types/apply'
+import type { OrderRequest } from '@/types/api/order'
+import type { Books } from '@tookscan/types'
 
 export function useMakeOrderRequest(
   books: Books[],
