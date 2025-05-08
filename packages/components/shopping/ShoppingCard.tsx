@@ -1,9 +1,9 @@
 'use client'
-import type { Books } from '@/types'
 import clsx from 'clsx'
 import { useMemo, useState } from 'react'
 import { CheckButton, Divider, Icon, ShoppingItem } from '..'
 import { useIsMobile } from '../../hooks/useIsMobile'
+import type { Books } from '../../types'
 import { calculateTotalPrice } from '../../utils'
 
 interface ShoppingCardProps {

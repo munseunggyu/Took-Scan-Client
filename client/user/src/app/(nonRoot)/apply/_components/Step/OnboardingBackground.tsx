@@ -1,7 +1,6 @@
 'use client'
 import { Section } from '@/app/(nonRoot)/apply/_components'
-import { RestoreIcon } from '@/app/(nonRoot)/apply/_components/Step/RestoreIcon'
-import { InputField, TitleLabel } from '@tookscan/components'
+import { InputField, RestoreIcon, TitleLabel } from '@tookscan/components'
 import { useState } from 'react'
 import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 

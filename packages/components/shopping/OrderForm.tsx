@@ -1,6 +1,6 @@
-import type { Books } from '@/types'
 import clsx from 'clsx'
 import { InputField, Restore, TitleLabel } from '..'
+import type { Books } from '../../types'
 import { formatWon } from '../../utils'
 
 interface Props {

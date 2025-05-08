@@ -1,9 +1,9 @@
 'use client'
 
-import type { Books } from '@/types/shopping'
 import { usePathname, useRouter } from 'next/navigation'
 import { CheckButton, Divider, Icon } from '..'
 import { useIsMobile } from '../../hooks/useIsMobile'
+import type { Books } from '../../types'
 import { calculatePrice, formatWon, oneBookPrice } from '../../utils'
 interface Props {
   book: Books
