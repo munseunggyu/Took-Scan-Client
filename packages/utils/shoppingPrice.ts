@@ -1,4 +1,4 @@
-import type { Books, RestoreOption } from '@/types/book'
+import type { Books, RestoreOption } from '@/types'
 import type { Coupon } from '@/types/order'
 
 const PRICE_PER_PAGE = 10

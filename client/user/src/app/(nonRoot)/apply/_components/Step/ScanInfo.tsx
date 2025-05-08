@@ -1,7 +1,6 @@
 'use client'
 
 import { Restore, Section } from '@/app/(nonRoot)/apply/_components'
-import type { Books, RestoreOption } from '@/types/book'
 import {
   BottomActionBar,
   Button,
@@ -9,7 +8,9 @@ import {
   TitleLabel,
 } from '@tookscan/components'
 import { useToast } from '@tookscan/hooks'
+import type { Books, RestoreOption } from '@tookscan/types'
 import {
+  calculatePrice,
   formatWon,
   validateKR_EN_NUM_SPACE,
   validateNumber,
@@ -18,7 +19,6 @@ import clsx from 'clsx'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
-import { calculatePrice } from '../../_utils/calculateBookPrice'
 
 const restoreOptions = [
   { type: 'DISCARD', title: '받지 않음', price: 0 },

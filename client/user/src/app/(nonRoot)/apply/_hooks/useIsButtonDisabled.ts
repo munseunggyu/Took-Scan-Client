@@ -1,8 +1,7 @@
 'use client'
 
 import type { ApplyStep, ApplySteps } from '@/app/(nonRoot)/apply/_types/funnel'
-import { hasNonDropBooks } from '@/app/(nonRoot)/apply/_utils/calculateBookPrice'
-import { validateEmail } from '@tookscan/utils'
+import { hasNonDropBooks, validateEmail } from '@tookscan/utils'
 import { useMemo } from 'react'
 
 export function useIsButtonDisabled(

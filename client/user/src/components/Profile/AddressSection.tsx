@@ -1,7 +1,6 @@
 'use client'
 
-import { hasNonDropBooks } from '@/app/(nonRoot)/apply/_utils/calculateBookPrice'
-import type { Books, ShippingInfo as ShippingInfoType } from '@/types/book'
+import type { ShippingInfo as ShippingInfoType } from '@/types/book'
 import {
   Button,
   Icon,
@@ -10,6 +9,8 @@ import {
   TitleLabel,
 } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
+import type { Books } from '@tookscan/types'
+import { hasNonDropBooks } from '@tookscan/utils'
 import { useCallback, useState } from 'react'
 
 interface AddressSectionProps {

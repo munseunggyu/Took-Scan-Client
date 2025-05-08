@@ -1,15 +1,15 @@
 import { Divider, Icon, Tooltip } from '@tookscan/components/ui'
-import { formatWon } from '@tookscan/utils'
-import { useState } from 'react'
-import { useApplyFunnelStore } from '../../../_stores/useApplyFunnelStore'
 import {
   calculateTotalPrice,
   deliveryCost,
   discountCost,
   finalCost,
+  formatWon,
   foundationFee,
   onedayScanPrice,
-} from '../../../_utils/calculateBookPrice'
+} from '@tookscan/utils'
+import { useState } from 'react'
+import { useApplyFunnelStore } from '../../../_stores/useApplyFunnelStore'
 const PricingSection = () => {
   const [tooltip, setTooltip] = useState(false)
   const { context, onedayScan } = useApplyFunnelStore()

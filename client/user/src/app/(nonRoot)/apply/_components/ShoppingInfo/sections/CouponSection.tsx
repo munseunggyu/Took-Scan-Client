@@ -2,11 +2,10 @@
 
 import { applyCoupon } from '@/api'
 import { Button, InputField } from '@tookscan/components'
-import { formatWon } from '@tookscan/utils'
+import { discountCost, formatWon } from '@tookscan/utils'
 import clsx from 'clsx'
 import { useState } from 'react'
 import { useApplyFunnelStore } from '../../../_stores/useApplyFunnelStore'
-import { discountCost } from '../../../_utils/calculateBookPrice'
 
 export function CouponSection() {
   const [coupon, setCoupon] = useState('')

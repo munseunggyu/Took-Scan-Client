@@ -1,6 +1,6 @@
 import type { Books } from '@tookscan/types'
+import { hasNonDropBooks } from '@tookscan/utils'
 import { useMemo } from 'react'
-import { hasNonDropBooks } from '../_utils/calculateBookPrice'
 
 interface CouponInfo {
   id: number

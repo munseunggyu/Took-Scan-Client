@@ -2,11 +2,10 @@
 
 import { BottomActionBar, Button } from '@tookscan/components'
 import { useIsMobile } from '@tookscan/hooks'
-import { formatWon } from '@tookscan/utils'
+import { finalCost, formatWon } from '@tookscan/utils'
 import { useEffect, useMemo, useState } from 'react'
 import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 import type { ApplyStep } from '../../_types/funnel'
-import { finalCost } from '../../_utils/calculateBookPrice'
 
 interface StepSheetProps {
   step: ApplyStep
