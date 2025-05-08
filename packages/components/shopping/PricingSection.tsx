@@ -1,4 +1,8 @@
-import { Divider, Icon, Tooltip } from '@tookscan/components/ui'
+'use client'
+
+import { useState } from 'react'
+import { Divider, Icon, Tooltip } from '..'
+import type { Books, Coupon } from '../../types'
 import {
   calculateTotalPrice,
   deliveryCost,
@@ -7,12 +11,16 @@ import {
   formatWon,
   foundationFee,
   onedayScanPrice,
-} from '@tookscan/utils'
-import { useState } from 'react'
-import { useApplyFunnelStore } from '../../../_stores/useApplyFunnelStore'
-const PricingSection = () => {
+} from '../../utils'
+
+interface Props {
+  onedayScan: boolean
+  books: Books[]
+  couponInfo?: Coupon
+}
+
+export const PricingSection = ({ onedayScan, books, couponInfo }: Props) => {
   const [tooltip, setTooltip] = useState(false)
-  const { context, onedayScan } = useApplyFunnelStore()
   return (
     <div className="mt-4 flex flex-col gap-3 bg-white p-8">
       <p className="btn1">최종 예상 금액</p>
@@ -20,9 +28,7 @@ const PricingSection = () => {
       <div className="text-text-alternative body2 flex flex-col gap-2">
         <p className="flex justify-between">
           <span>상품금액</span>
-          <span>
-            +{formatWon(calculateTotalPrice({ books: context.books }))}
-          </span>
+          <span>+{formatWon(calculateTotalPrice({ books: books }))}</span>
         </p>
         <div className="flex justify-between">
           <div>
@@ -63,23 +69,23 @@ const PricingSection = () => {
               </div>
             </Tooltip>
           </div>
-          <span>+{formatWon(deliveryCost(context.books))}</span>
+          <span>+{formatWon(deliveryCost(books))}</span>
         </div>
 
         {onedayScan && (
           <p className="flex justify-between">
             <span>원데이 스캔</span>
-            <span>+{formatWon(onedayScanPrice(context.books))}</span>
+            <span>+{formatWon(onedayScanPrice(books))}</span>
           </p>
         )}
         <p className="flex justify-between">
           <span>재단비</span>
-          <span>+{formatWon(foundationFee(context.books))}</span>
+          <span>+{formatWon(foundationFee(books))}</span>
         </p>
         <p className="flex justify-between">
           <span>쿠폰 할인</span>
           <span className="text-error">
-            -{formatWon(discountCost(context.books, context.couponInfo))}
+            -{formatWon(discountCost(books, couponInfo))}
           </span>
         </p>
       </div>
@@ -87,15 +93,10 @@ const PricingSection = () => {
       <p className="btn1 flex">
         최종 예상 금액
         <span className="text-blue-primary ml-auto">
-          {formatWon(
-            finalCost(context.books, context.couponInfo, onedayScan),
-            false
-          )}
+          {formatWon(finalCost(books, couponInfo, onedayScan), false)}
         </span>
         원
       </p>
     </div>
   )
 }
-
-export default PricingSection
