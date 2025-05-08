@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { ApplyStep } from '../_types/funnel'
 
 const MOBILE_STEPS: ApplyStep[] = ['Step1', 'Step2', 'Step3']
-const PC_STEPS: ApplyStep[] = ['Step1', 'Step2']
+const PC_STEPS: ApplyStep[] = ['Step1', 'Step2', 'Step3']
 
 export function useStepNavigation() {
   const searchParams = useSearchParams()
