@@ -1,3 +1,5 @@
+/* eslint-disable max-lines */
+
 export const CommonSpriteSheet = (
   <svg xmlns="http://www.w3.org/2000/svg" style={{ display: 'none' }}>
     <symbol id="active-call" viewBox="0 0 26 26">
@@ -1978,6 +1980,21 @@ export const CommonSpriteSheet = (
       <path
         opacity="0.3"
         d="M21.6666 11.918H3.24996C2.65165 11.918 2.16663 12.403 2.16663 13.0013V21.668C2.16663 22.2663 2.65165 22.7513 3.24996 22.7513H21.6666C22.2649 22.7513 22.75 22.2663 22.75 21.668V13.0013C22.75 12.403 22.2649 11.918 21.6666 11.918Z"
+        fill="currentColor"
+      />
+    </symbol>
+    <symbol id="icongraphy" viewBox="0 0 16 16">
+      <rect
+        x="7.10156"
+        y="11.4961"
+        width="3.95175"
+        height="9.48421"
+        rx="0.790351"
+        transform="rotate(-135 7.10156 11.4961)"
+        fill="currentColor"
+      />
+      <path
+        d="M3.79678 12.2923C3.61264 12.3391 3.44544 12.1719 3.49228 11.9878L4.08684 9.65072C4.13473 9.46249 4.36936 9.39802 4.5067 9.53536L6.24922 11.2779C6.38656 11.4152 6.3221 11.6499 6.13386 11.6977L3.79678 12.2923Z"
         fill="currentColor"
       />
     </symbol>
