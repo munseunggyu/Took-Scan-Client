@@ -2,8 +2,8 @@
 
 import type { ApplyStep, ApplySteps } from '@/app/(nonRoot)/apply/_types/funnel'
 import { hasNonDropBooks } from '@/app/(nonRoot)/apply/_utils/calculateBookPrice'
+import { validateEmail } from '@tookscan/utils'
 import { useMemo } from 'react'
-import { isValidEmail } from '../_utils/purchaseUtils'
 
 export function useIsButtonDisabled(
   step: ApplyStep,
@@ -29,7 +29,7 @@ export function useIsButtonDisabled(
           shippingInfo.recipient &&
           shippingInfo.phone &&
           shippingInfo.email &&
-          isValidEmail(shippingInfo.email) &&
+          validateEmail(shippingInfo.email) &&
           shippingInfo.address &&
           shippingInfo.addressDetail
         )
@@ -38,7 +38,7 @@ export function useIsButtonDisabled(
         shippingInfo.recipient &&
         shippingInfo.phone &&
         shippingInfo.email &&
-        isValidEmail(shippingInfo.email)
+        validateEmail(shippingInfo.email)
       )
     }
 

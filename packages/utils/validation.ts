@@ -6,3 +6,7 @@ export const validateKR_EN_NUM_SPACE = (value: string) => {
 export const validateNumber = (value: string) => {
   return /^[0-9]*$/.test(value)
 }
+
+export function validateEmail(email: string): boolean {
+  return /\S+@\S+\.\S+/.test(email)
+}

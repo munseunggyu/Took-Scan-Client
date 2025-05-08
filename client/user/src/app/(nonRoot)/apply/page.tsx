@@ -86,14 +86,6 @@ const Apply = () => {
             {/* 왼쪽 영역 (StepSheet) */}
             <StepSheet step={step} goToNextStep={goToNextStep} />
           </div>
-
-          {/* 데스크톱에서만 보이는 Purchase */}
-          {/* <div className="hidden w-full lg:block">
-            <Purchase
-              isDropdownOpen={isDropdownOpen}
-              setIsDropdownOpen={setIsDropdownOpen}
-            />
-          </div> */}
         </div>
       </div>
     </div>

@@ -1,9 +1,9 @@
 'use client'
 
 import { testEmail } from '@/api'
-import { isValidEmail } from '@/app/(nonRoot)/apply/_utils/purchaseUtils'
 import type { ShippingInfo as ShippingInfoType } from '@/types/book'
 import { Button, Icon, InputField, TitleLabel } from '@tookscan/components'
+import { validateEmail } from '@tookscan/utils'
 import { useCallback, useEffect, useState } from 'react'
 
 interface EmailSectionProps {
@@ -49,7 +49,7 @@ export function EmailSection({
     }
   }, [blockUntil])
 
-  const isEmailValid = isValidEmail(shippingInfo.email)
+  const isEmailValid = validateEmail(shippingInfo.email)
   const isBlocked = !!(blockUntil && blockUntil > Date.now())
   const isButtonDisabled =
     !isEmailValid ||
@@ -173,7 +173,7 @@ export function EmailSection({
       </div>
       {toastOpen && (
         <div
-          className="fixed bottom-20 left-1/2 z-[9999] flex -translate-x-1/2 items-center justify-center rounded-3xl bg-black/60 px-8 py-2 text-white body2"
+          className="body2 fixed bottom-20 left-1/2 z-[9999] flex -translate-x-1/2 items-center justify-center rounded-3xl bg-black/60 px-8 py-2 text-white"
           style={{ minWidth: 220, textAlign: 'center' }}
         >
           테스트 메일을 발송했어요!
