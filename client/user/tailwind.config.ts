@@ -6,7 +6,7 @@ const config: Config = {
   content: [
     ...((sharedConfig.content as string[]) ?? []),
     './src/**/*.{js,ts,jsx,tsx}',
-    '../../packages/components/app/**/*.{js,ts,jsx,tsx}',
+    '../../packages/components/**/*.{js,ts,jsx,tsx}',
   ],
 }
 
