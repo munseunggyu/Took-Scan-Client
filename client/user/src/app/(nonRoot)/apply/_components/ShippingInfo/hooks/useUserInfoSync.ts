@@ -4,8 +4,7 @@ import { getUserSummaries } from '@/api'
 import type { ShippingInfo as ShippingInfoType } from '@/app/(nonRoot)/apply/_types/apply'
 import type { UserSummariesResponse } from '@/types/api/user'
 import { useQuery } from '@tanstack/react-query'
-import { debounce } from 'lodash'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { INITIAL_SHIPPING_INFO } from '../utils/constants'
 import { formatPhone } from '../utils/phone'
 
@@ -17,12 +16,10 @@ export function useUserInfoSync(
   const [defaultInfo, setDefaultInfo] = useState<ShippingInfoType>(
     INITIAL_SHIPPING_INFO
   )
-  const defaultRef = useRef(defaultInfo)
   useEffect(() => {
-    defaultRef.current = defaultInfo
-  }, [defaultInfo])
+    setDefaultInfo(INITIAL_SHIPPING_INFO)
+  }, [])
 
-  // 1. useQuery로 회원정보 fetch
   const { data, isLoading, isError } = useQuery({
     queryKey: ['userSummaries'],
     queryFn: getUserSummaries,
@@ -33,56 +30,23 @@ export function useUserInfoSync(
   useEffect(() => {
     if (data) {
       setDefaultInfo(data)
-      setShippingInfo(data)
-      setIsSameAsDefault(true)
-    }
-  }, [data, setShippingInfo])
-
-  // ① debounce 콜백 (한 번만 만들고)
-  const check = useRef(
-    debounce((current: ShippingInfoType) => {
-      const def = defaultRef.current
-      const same =
-        current.recipient === def.recipient &&
-        current.phone === def.phone &&
-        current.email === def.email &&
-        current.address === def.address &&
-        current.addressDetail === def.addressDetail &&
-        current.region_1depth_name === def.region_1depth_name &&
-        current.region_2depth_name === def.region_2depth_name &&
-        current.region_3depth_name === def.region_3depth_name &&
-        current.region_4depth_name === def.region_4depth_name &&
-        current.longitude === def.longitude &&
-        current.latitude === def.latitude
-      if (same) {
-        setShippingInfo(def)
-        setIsSameAsDefault(true)
-      } else {
-        setIsSameAsDefault(false)
+      if (isSameAsDefault) {
+        setShippingInfo(data)
       }
-    }, 300)
-  ).current
-
-  // ② 오직 토글이 OFF 상태일 때만 비교
-  useEffect(() => {
-    if (!isSameAsDefault) {
-      check(shippingInfo)
     }
-    return () => {
-      check.cancel()
-    }
-  }, [shippingInfo, isSameAsDefault, check])
+  }, [data, isSameAsDefault, setShippingInfo])
 
-  // ③ 사용자가 토글 버튼 누르면 ON/OFF 전환
   const handleSyncUserInfoToggle = useCallback(() => {
     setIsSameAsDefault((prev) => {
       const next = !prev
       if (next) {
-        setShippingInfo(defaultRef.current)
+        setShippingInfo(defaultInfo)
+      } else {
+        setShippingInfo(INITIAL_SHIPPING_INFO)
       }
       return next
     })
-  }, [setShippingInfo])
+  }, [defaultInfo, setShippingInfo])
 
   return { isSameAsDefault, handleSyncUserInfoToggle, isLoading, isError }
 }
