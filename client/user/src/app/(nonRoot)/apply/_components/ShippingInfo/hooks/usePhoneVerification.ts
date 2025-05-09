@@ -64,8 +64,12 @@ export function usePhoneVerification({
 
   // 6자리 입력 시 debounce 검증
   const debounceRef = useRef<NodeJS.Timeout | null>(null)
+  const [hasVerified, setHasVerified] = useState(false)
+  const lastVerifiedCode = useRef('')
+
   useEffect(() => {
     if (!showVerificationInput || isVerified || isTimeout || isModalOpen) return
+    if (hasVerified && lastVerifiedCode.current === verificationCode) return
 
     // 에러 메시지 초기화
     setErrorMessage('')
@@ -85,6 +89,8 @@ export function usePhoneVerification({
               onFail('wrongAttempts')
             }
           }
+          setHasVerified(true)
+          lastVerifiedCode.current = verificationCode
         } catch {
           setErrorMessage('인증번호를 다시 확인해주세요.')
           if (onFail && isBlockActive) {
@@ -104,6 +110,7 @@ export function usePhoneVerification({
     onFail,
     isBlockActive,
     isModalOpen,
+    hasVerified,
   ])
 
   // 인증번호 발송
@@ -166,6 +173,8 @@ export function usePhoneVerification({
     setVerificationCode('')
     setErrorMessage('')
     setSendCooldown(0)
+    setHasVerified(false)
+    lastVerifiedCode.current = ''
   }, [])
 
   return {
