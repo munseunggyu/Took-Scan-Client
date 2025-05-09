@@ -14,14 +14,14 @@ interface PhoneSectionProps {
   shippingInfo: ShippingInfoType
   handleChange: (key: keyof ShippingInfoType, value: string) => void
   isSameAsDefault: boolean
-  onToggleSameAsDefault: () => void
+  onEditClick: () => void
 }
 
 export function PhoneSection({
   shippingInfo,
   handleChange,
   isSameAsDefault,
-  onToggleSameAsDefault,
+  onEditClick,
 }: PhoneSectionProps) {
   const [isEditing, setIsEditing] = useState(false)
   const [verifyBlockEnd, setVerifyBlockEnd] = useState<number | null>(null)
@@ -84,7 +84,7 @@ export function PhoneSection({
     const formatted = formatPhone(v)
     handleChange('phone', formatted)
     if (isSameAsDefault && formatted !== shippingInfo.defaultPhone) {
-      onToggleSameAsDefault()
+      onEditClick()
     }
     resetVerification()
   }
@@ -92,19 +92,19 @@ export function PhoneSection({
   // 수정 토글
   function toggleEdit() {
     setIsEditing((p) => !p)
-    if (!isEditing && isSameAsDefault) onToggleSameAsDefault()
+    if (!isEditing && isSameAsDefault) onEditClick()
   }
 
   // defaultPhone 재동기화
   useEffect(() => {
     if (!isSameAsDefault && shippingInfo.phone === shippingInfo.defaultPhone) {
-      onToggleSameAsDefault()
+      onEditClick()
     }
   }, [
     shippingInfo.phone,
     shippingInfo.defaultPhone,
     isSameAsDefault,
-    onToggleSameAsDefault,
+    onEditClick,
   ])
 
   // 30분 차단 타이머

@@ -1,31 +1,21 @@
 'use client'
 
 import type { ShippingInfo as ShippingInfoType } from '@/types/book'
-import { ConsentLabel, InputField, TitleLabel } from '@tookscan/components'
+import { InputField, TitleLabel } from '@tookscan/components'
 
 interface RecipientSectionProps {
   shippingInfo: ShippingInfoType
   handleChange: (key: keyof ShippingInfoType, value: string) => void
-  isSameAsDefault: boolean
-  onToggleSameAsDefault: () => void
+  onEditClick: () => void
 }
 
 export function RecipientSection({
   shippingInfo,
   handleChange,
-  isSameAsDefault,
-  onToggleSameAsDefault,
+  onEditClick,
 }: RecipientSectionProps) {
   return (
     <>
-      {/* 회원정보와 동일 */}
-      <ConsentLabel
-        content="회원정보와 동일"
-        consentStatus={isSameAsDefault}
-        size="lg"
-        onClick={onToggleSameAsDefault}
-      />
-
       {/* 받는 이 */}
       <TitleLabel size="lg" title="받는 이" />
       <InputField
@@ -36,6 +26,8 @@ export function RecipientSection({
         readOnly
         className="max-w-full"
       />
+
+      <button onClick={onEditClick}>...</button>
     </>
   )
 }

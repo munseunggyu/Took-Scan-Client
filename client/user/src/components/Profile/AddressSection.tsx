@@ -20,7 +20,7 @@ interface AddressSectionProps {
     books: Books[]
   }
   isSameAsDefault: boolean
-  onToggleSameAsDefault: () => void
+  onEditClick: () => void
 }
 
 export function AddressSection({
@@ -28,7 +28,7 @@ export function AddressSection({
   handleChange,
   context,
   isSameAsDefault,
-  onToggleSameAsDefault,
+  onEditClick,
 }: AddressSectionProps) {
   const { openModal, closeModal } = useModal()
   const [isEditing, setIsEditing] = useState(false)
@@ -36,7 +36,7 @@ export function AddressSection({
   const handleEditToggle = () => {
     setIsEditing((prev) => !prev)
     if (!isEditing && isSameAsDefault) {
-      onToggleSameAsDefault()
+      onEditClick()
     }
   }
 

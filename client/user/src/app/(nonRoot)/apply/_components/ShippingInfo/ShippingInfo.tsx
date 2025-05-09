@@ -7,17 +7,20 @@ import {
   PhoneSection,
   RecipientSection,
 } from '@/components'
+import { useQuery } from '@tanstack/react-query'
 import { BottomActionBar, Button } from '@tookscan/components'
 import { debounce } from 'lodash'
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 
+import { getUserSummaries } from '@/api'
 import { updateUserDetail } from '@/api/user'
+import { ConsentLabel } from '@tookscan/components'
 import { useBottomSheet } from '@tookscan/hooks/useBottomSheet'
 import { EditInfoModal } from '../Modal/EditInfoModal'
 import { TermsAgreementModal } from '../Modal/TermsAgreementModal'
 import Section from '../Step/Section'
-import { useUserInfoSync } from './hooks/useUserInfoSync'
+import { mapToShippingInfo, useUserInfoSync } from './hooks/useUserInfoSync'
 import { INITIAL_SHIPPING_INFO } from './utils/constants'
 
 interface ShippingInfoProps {
@@ -25,20 +28,26 @@ interface ShippingInfoProps {
 }
 
 export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
-  // Zustand 스토어에서 shippingInfo와 업데이트 함수 가져오기
   const { context, setStep } = useApplyFunnelStore()
-  // store에 shippingInfo가 없는 경우 INITIAL_SHIPPING_INFO로 local state 초기화
   const [shippingInfo, setShippingInfo] = useState<ShippingInfoType>(
     context.shippingInfo ?? INITIAL_SHIPPING_INFO
   )
 
-  // "회원정보와 동일" 로직
-  const { isSameAsDefault, handleSyncUserInfoToggle } = useUserInfoSync(
-    shippingInfo,
-    setShippingInfo
-  )
+  const { data } = useQuery({
+    queryKey: ['userSummaries'],
+    queryFn: getUserSummaries,
+    select: (data) => (data ? mapToShippingInfo(data) : INITIAL_SHIPPING_INFO),
+  })
 
-  // debounced 방식으로 shippingInfo 업데이트를 store에 반영
+  useEffect(() => {
+    if (data) {
+      setShippingInfo(data)
+    }
+  }, [data])
+
+  const { isSameAsDefault, handleSyncUserInfoToggle, handleEditClick } =
+    useUserInfoSync(shippingInfo, setShippingInfo)
+
   const updateContext = useMemo(
     () =>
       debounce((newInfo: ShippingInfoType) => {
@@ -54,11 +63,14 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
   const { open: openSheet, close: closeSheet } = useBottomSheet()
   const isInfoChanged = !isSameAsDefault
 
-  // 인풋 변경 핸들러: local state와 store 동기화
   const handleChange = (key: keyof ShippingInfoType, value: string) => {
     const updated = { ...shippingInfo, [key]: value }
     setShippingInfo(updated)
     updateContext(updated)
+  }
+
+  const handleCheckboxToggle = () => {
+    handleSyncUserInfoToggle()
   }
 
   async function handleUpdateUserDetail() {
@@ -117,39 +129,46 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
     >
       <Section>
         <div className="flex w-full flex-col gap-4">
-          {/* (1) 수령인 & 회원정보 동기화 */}
+          {/* (1) 수령인 & 회원정보 동일 토글 */}
+          <ConsentLabel
+            content="회원정보와 동일"
+            consentStatus={isSameAsDefault}
+            size="lg"
+            onClick={handleCheckboxToggle}
+          />
+
+          {/* (2) 수령인 & 회원정보 동기화 */}
           <RecipientSection
             shippingInfo={shippingInfo}
             handleChange={handleChange}
-            isSameAsDefault={isSameAsDefault}
-            onToggleSameAsDefault={handleSyncUserInfoToggle}
+            onEditClick={handleEditClick}
           />
 
-          {/* (2) 전화번호 */}
+          {/* (3) 전화번호 */}
           <PhoneSection
             shippingInfo={shippingInfo}
             handleChange={handleChange}
             isSameAsDefault={isSameAsDefault}
-            onToggleSameAsDefault={handleSyncUserInfoToggle}
+            onEditClick={handleEditClick}
           />
 
-          {/* (3) 이메일 */}
+          {/* (4) 이메일 */}
           <EmailSection
             shippingInfo={shippingInfo}
             handleChange={handleChange}
+            isSameAsDefault={isSameAsDefault}
+            onEditClick={handleEditClick}
             isFirstOrder={true}
             onEmailTested={setIsEmailTested}
-            isSameAsDefault={isSameAsDefault}
-            onToggleSameAsDefault={handleSyncUserInfoToggle}
           />
 
-          {/* (4) 주소 입력 */}
+          {/* (5) 주소 입력 */}
           <AddressSection
             shippingInfo={shippingInfo}
             handleChange={handleChange}
-            context={context}
             isSameAsDefault={isSameAsDefault}
-            onToggleSameAsDefault={handleSyncUserInfoToggle}
+            onEditClick={handleEditClick}
+            context={context}
           />
 
           {/* 해당 영역에서 버튼 클릭 시 다음 단계로 이동 */}

@@ -48,10 +48,22 @@ export function useUserInfoSync(
     })
   }, [defaultInfo, setShippingInfo])
 
-  return { isSameAsDefault, handleSyncUserInfoToggle, isLoading, isError }
+  const handleEditClick = useCallback(() => {
+    if (isSameAsDefault) {
+      setIsSameAsDefault(false)
+    }
+  }, [isSameAsDefault])
+
+  return {
+    isSameAsDefault,
+    handleSyncUserInfoToggle,
+    handleEditClick,
+    isLoading,
+    isError,
+  }
 }
 
-function mapToShippingInfo(
+export function mapToShippingInfo(
   data: UserSummariesResponse['data']
 ): ShippingInfoType {
   return {

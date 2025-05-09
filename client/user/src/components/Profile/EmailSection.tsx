@@ -12,7 +12,7 @@ interface EmailSectionProps {
   isFirstOrder: boolean
   onEmailTested: (isTested: boolean) => void
   isSameAsDefault: boolean
-  onToggleSameAsDefault: () => void
+  onEditClick: () => void
 }
 
 export function EmailSection({
@@ -21,7 +21,7 @@ export function EmailSection({
   isFirstOrder,
   onEmailTested,
   isSameAsDefault,
-  onToggleSameAsDefault,
+  onEditClick,
 }: EmailSectionProps) {
   const [isTestEmailSent, setIsTestEmailSent] = useState(false)
   const [isEmailTested, setIsEmailTested] = useState(false)
@@ -61,27 +61,27 @@ export function EmailSection({
   const handleEditToggle = () => {
     setIsEditing((prev) => !prev)
     if (!isEditing && isSameAsDefault) {
-      onToggleSameAsDefault()
+      onEditClick()
     }
   }
 
   // 이메일이 회원정보와 동일한지 체크
   useEffect(() => {
     if (!isSameAsDefault && shippingInfo.email === shippingInfo.defaultEmail) {
-      onToggleSameAsDefault()
+      onEditClick()
     }
   }, [
     shippingInfo.email,
     shippingInfo.defaultEmail,
     isSameAsDefault,
-    onToggleSameAsDefault,
+    onEditClick,
   ])
 
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newEmail = e.target.value
     handleChange('email', newEmail)
     if (isSameAsDefault && newEmail !== shippingInfo.defaultEmail) {
-      onToggleSameAsDefault()
+      onEditClick()
     }
   }
 
