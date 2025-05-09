@@ -1,5 +1,5 @@
 export const SpriteSheet = (
-  <svg xmlns="http://www.w3.org/2000/svg" style={{ display: "none" }}>
+  <svg xmlns="http://www.w3.org/2000/svg" style={{ display: 'none' }}>
     <symbol
       id="search"
       viewBox="0 0 20 20"
@@ -31,9 +31,35 @@ export const SpriteSheet = (
         </clipPath>
       </defs>
     </symbol>
-    <symbol id="arrowButton"width="8" height="12" viewBox="0 0 8 12" fill="none">
-  <path d="M1.5 1L6.5 6L1.5 11" stroke="#ADB3BE" strokeWidth="1.33333" strokeLinecap="round" strokeLinejoin="round"/>
-</symbol>
+    <symbol
+      id="arrowDown"
+      viewBox="0 0 20 20"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M7 8L10 11L13 8"
+        stroke="#B0B8C1"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </symbol>
+    <symbol
+      id="arrowButton"
+      width="8"
+      height="12"
+      viewBox="0 0 8 12"
+      fill="none"
+    >
+      <path
+        d="M1.5 1L6.5 6L1.5 11"
+        stroke="#ADB3BE"
+        strokeWidth="1.33333"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </symbol>
     <symbol id="modify" viewBox="0 0 16 16" fill="none">
       <rect
         x="7.10156"
@@ -966,7 +992,7 @@ export const SpriteSheet = (
         x="1"
         y="0"
         maskUnits="userSpaceOnUse"
-        style={{ maskType: "luminance" }}
+        style={{ maskType: 'luminance' }}
       >
         <path fill="#fff" d="M25 .59H1v24h24v-24z" />
       </mask>
@@ -978,7 +1004,7 @@ export const SpriteSheet = (
           x="1"
           y="0"
           maskUnits="userSpaceOnUse"
-          style={{ maskType: "luminance" }}
+          style={{ maskType: 'luminance' }}
         >
           <path fill="#fff" d="M25 .59H1v24h24v-24z" />
         </mask>
@@ -1096,4 +1122,4 @@ export const SpriteSheet = (
       />
     </symbol>
   </svg>
-);
+)

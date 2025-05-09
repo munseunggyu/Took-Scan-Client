@@ -23,13 +23,12 @@ export function EmailSection({
   isSameAsDefault,
   onEditClick,
 }: EmailSectionProps) {
-  const [isTestEmailSent, setIsTestEmailSent] = useState(false)
-  const [isEmailTested, setIsEmailTested] = useState(false)
   const [isEditing, setIsEditing] = useState(false)
   const [testEmailCount, setTestEmailCount] = useState(0)
   const [cooldown, setCooldown] = useState(0) // 10초 쿨다운
   const [blockUntil, setBlockUntil] = useState<number | null>(null) // 10분 블록
   const [toastOpen, setToastOpen] = useState(false)
+  const [toastMessage, setToastMessage] = useState('')
 
   // 10초 쿨다운 타이머
   useEffect(() => {
@@ -37,13 +36,17 @@ export function EmailSection({
       const timer = setInterval(() => setCooldown((c) => c - 1), 1000)
       return () => clearInterval(timer)
     }
+    console.log('cooldown:', cooldown)
   }, [cooldown])
 
   // 10분 블록 타이머
   useEffect(() => {
     if (blockUntil && blockUntil > Date.now()) {
       const timer = setInterval(() => {
-        if (blockUntil <= Date.now()) setBlockUntil(null)
+        if (blockUntil <= Date.now()) {
+          setBlockUntil(null)
+          setTestEmailCount(0) // 10분 블록 해제 시 카운트 초기화
+        }
       }, 1000)
       return () => clearInterval(timer)
     }
@@ -51,12 +54,7 @@ export function EmailSection({
 
   const isEmailValid = validateEmail(shippingInfo.email)
   const isBlocked = !!(blockUntil && blockUntil > Date.now())
-  const isButtonDisabled =
-    !isEmailValid ||
-    isTestEmailSent ||
-    (isFirstOrder && isEmailTested) ||
-    isBlocked ||
-    cooldown > 0
+  const isButtonDisabled = !isEmailValid || isBlocked || cooldown > 0
 
   const handleEditToggle = () => {
     setIsEditing((prev) => !prev)
@@ -86,33 +84,32 @@ export function EmailSection({
   }
 
   const handleTestEmail = useCallback(async () => {
-    setIsTestEmailSent(true)
     setTestEmailCount((prev) => {
-      // 1,2회차는 prev+1, 3회차 이상은 무조건 3으로 고정
       const next = Math.min(prev + 1, 3)
       if (next <= 2) {
         // 1·2번째: 10초 쿨다운
         setCooldown(10)
-        setTimeout(() => setIsTestEmailSent(false), 10000)
+        setToastMessage('테스트 메일을 발송했어요!')
+        setToastOpen(true)
+        setTimeout(() => setToastOpen(false), 2000)
       } else {
         // 3번째(및 그 이후): 10분 블록
         setBlockUntil(Date.now() + 10 * 60 * 1000)
-        // 버튼 비활성화는 isBlocked 로직에만 맡기기 위해
-        setIsTestEmailSent(false)
+        setToastMessage(
+          '중복 오류를 방지하기 위해 잠시 쉬어가요.\n10분 후에 테스트 메일을 보낼 수 있어요.'
+        )
+        setToastOpen(true)
+        setTimeout(() => setToastOpen(false), 2000)
       }
       return next
     })
     try {
       await testEmail(shippingInfo.email)
-      setIsEmailTested(true)
       onEmailTested(true)
-      setToastOpen(true)
-      setTimeout(() => setToastOpen(false), 2000)
     } catch {
-      setIsEmailTested(false)
       onEmailTested(false)
     }
-  }, [shippingInfo.email, onEmailTested])
+  }, [shippingInfo.email, onEmailTested, isFirstOrder])
 
   // 버튼 텍스트
   let buttonText =
@@ -121,7 +118,7 @@ export function EmailSection({
     const remain = Math.ceil((blockUntil! - Date.now()) / 1000)
     const min = Math.floor(remain / 60)
     const sec = remain % 60
-    buttonText = `재발송 (${min}:${sec.toString().padStart(2, '0')})`
+    buttonText = `테스트 메일 재발송 ${min}:${sec.toString().padStart(2, '0')}`
   }
 
   return (
@@ -173,10 +170,13 @@ export function EmailSection({
       </div>
       {toastOpen && (
         <div
-          className="body2 fixed bottom-20 left-1/2 z-[9999] flex -translate-x-1/2 items-center justify-center rounded-3xl bg-black/60 px-8 py-2 text-white"
-          style={{ minWidth: 220, textAlign: 'center' }}
+          className="body2 fixed bottom-20 left-1/2 z-[9999] flex w-fit -translate-x-1/2 items-center justify-center rounded-3xl bg-black/60 px-8 py-2 text-white"
+          style={{
+            textAlign: 'center',
+            whiteSpace: 'pre',
+          }}
         >
-          테스트 메일을 발송했어요!
+          {toastMessage}
         </div>
       )}
     </>

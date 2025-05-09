@@ -21,14 +21,18 @@ interface AddressSectionProps {
   }
   isSameAsDefault: boolean
   onEditClick: () => void
+  onRequestClick: () => void
+  deliveryRequest: string
 }
 
 export function AddressSection({
   shippingInfo,
   handleChange,
   context,
-  isSameAsDefault,
+  onRequestClick,
   onEditClick,
+  isSameAsDefault,
+  deliveryRequest,
 }: AddressSectionProps) {
   const { openModal, closeModal } = useModal()
   const [isEditing, setIsEditing] = useState(false)
@@ -55,13 +59,13 @@ export function AddressSection({
   }
 
   return (
-    <>
+    <div className="flex flex-col gap-2">
       <TitleLabel
         size="lg"
-        title="주소"
+        title="책 받을 주소"
         description={
-          <span className="flex w-full items-center justify-between">
-            스캔 완료 후 책을 돌려받을 주소
+          <span>
+            "스캔한 책을 돌려받을 주소에요."
             <button onClick={handleEditToggle}>
               <Icon
                 id="modify"
@@ -76,9 +80,9 @@ export function AddressSection({
       <div className="flex flex-row gap-2">
         <InputField
           type="simple"
-          value={shippingInfo.address}
+          value={''} //백엔드에서 넘겨주면 넣으면됨
           onChange={() => {}}
-          placeholder="주소"
+          placeholder="우편번호"
           readOnly={!isEditing}
           className="max-w-full"
         />
@@ -91,15 +95,34 @@ export function AddressSection({
           주소 검색
         </Button>
       </div>
-
+      <InputField
+        type="simple"
+        value={shippingInfo.address}
+        onChange={() => {}}
+        placeholder="주소 입력"
+        readOnly={!isEditing}
+        className="max-w-full"
+      />
       <InputField
         type="simple"
         value={shippingInfo.addressDetail}
         onChange={(e) => handleChange('addressDetail', e.target.value)}
-        placeholder="아파트 동/호수 등"
+        placeholder="상세주소 입력"
         readOnly={!isEditing}
         className="max-w-full"
       />
-    </>
+
+      <div
+        className={`body2 flex h-[3.125rem] w-full max-w-full items-center rounded-md px-[1.12rem] py-3 ${
+          isEditing
+            ? 'bg-blue-secondary text-text-alternative cursor-pointer'
+            : 'bg-black-50 text-text-disable cursor-not-allowed'
+        }`}
+        onClick={isEditing ? onRequestClick : undefined}
+      >
+        {deliveryRequest || '배송 요청 사항 선택'}
+        <Icon id="arrowDown" width={20} height={20} className="ml-auto" />
+      </div>
+    </div>
   )
 }

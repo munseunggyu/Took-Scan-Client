@@ -17,6 +17,7 @@ import { getUserSummaries } from '@/api'
 import { updateUserDetail } from '@/api/user'
 import { ConsentLabel } from '@tookscan/components'
 import { useBottomSheet } from '@tookscan/hooks/useBottomSheet'
+import { DeliveryRequestModal } from '../Modal/DeliveryRequest'
 import { EditInfoModal } from '../Modal/EditInfoModal'
 import { TermsAgreementModal } from '../Modal/TermsAgreementModal'
 import Section from '../Step/Section'
@@ -32,6 +33,7 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
   const [shippingInfo, setShippingInfo] = useState<ShippingInfoType>(
     context.shippingInfo ?? INITIAL_SHIPPING_INFO
   )
+  const [deliveryRequest, setDeliveryRequest] = useState('')
 
   const { data } = useQuery({
     queryKey: ['userSummaries'],
@@ -96,6 +98,20 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
           ? shippingInfo.is_receive_sms
           : false,
     })
+  }
+
+  const handleDeliveryRequest = (value: string) => {
+    setDeliveryRequest(value)
+  }
+
+  const handleDeliveryRequestClick = () => {
+    openSheet(
+      <DeliveryRequestModal
+        onSelect={handleDeliveryRequest}
+        onClose={closeSheet}
+        initialValue={deliveryRequest}
+      />
+    )
   }
 
   const handleNext = () => {
@@ -168,6 +184,8 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
             isSameAsDefault={isSameAsDefault}
             onEditClick={handleEditClick}
             context={context}
+            onRequestClick={handleDeliveryRequestClick}
+            deliveryRequest={deliveryRequest}
           />
 
           {/* 해당 영역에서 버튼 클릭 시 다음 단계로 이동 */}
