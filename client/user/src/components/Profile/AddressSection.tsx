@@ -64,8 +64,8 @@ export function AddressSection({
         size="lg"
         title="책 받을 주소"
         description={
-          <span>
-            "스캔한 책을 돌려받을 주소에요."
+          <span className="flex flex-row justify-between">
+            스캔한 책을 돌려받을 주소에요.
             <button onClick={handleEditToggle}>
               <Icon
                 id="modify"
