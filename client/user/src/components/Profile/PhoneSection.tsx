@@ -89,7 +89,6 @@ export function PhoneSection({
     resetVerification()
   }
 
-  // 수정 토글
   function toggleEdit() {
     setIsEditing((p) => !p)
     if (!isEditing && isSameAsDefault) onEditClick()
@@ -152,46 +151,20 @@ export function PhoneSection({
     // 5회 전송 후 3분 검증 타이머 분기
     if (verifyBlockEnd && Date.now() < verifyBlockEnd) {
       try {
-        const res = await handleVerifyAuthCode()
-        if (res !== true && !res.success) {
-          openSheet(
-            <PhoneLimitModal onClose={closeSheet} variant="wrongAttempts" />
-          )
-        }
+        await handleVerifyAuthCode()
       } catch {
-        openSheet(
-          <PhoneLimitModal onClose={closeSheet} variant="wrongAttempts" />
-        )
+        // 에러는 onFail 콜백에서 처리됨
       }
       return
     }
-    // 3분 경과 후(타임아웃)
-    if (verifyBlockEnd && Date.now() >= verifyBlockEnd) {
-      setIsModalOpen(true)
-      openSheet(
-        <PhoneLimitModal
-          onClose={() => {
-            setIsModalOpen(false)
-            closeSheet()
-          }}
-          variant="timeout"
-        />
-      )
-      return
-    }
+
     // 정상 검증 플로우
     try {
-      const res = await handleVerifyAuthCode()
-      if (res !== true && !res.success) {
-        openSheet(
-          <PhoneLimitModal onClose={closeSheet} variant="wrongAttempts" />
-        )
-      }
+      await handleVerifyAuthCode()
     } catch {
-      // 에러 메시지는 hook에서 처리
+      // 에러는 onFail 콜백에서 처리됨
     }
   }
-
   useEffect(() => {
     if (!showVerificationInput || isVerified || isTimeout || isModalOpen) return
     // ... 이하 생략
@@ -203,7 +176,6 @@ export function PhoneSection({
     isBlockActive,
     isModalOpen,
   ])
-
   return (
     <>
       <TitleLabel
@@ -224,7 +196,6 @@ export function PhoneSection({
           </span>
         }
       />
-
       <div className={clsx('flex gap-2', isVerified && 'opacity-50')}>
         <InputField
           type="phone"
@@ -252,7 +223,6 @@ export function PhoneSection({
           </Button>
         )}
       </div>
-
       {showVerificationInput && (
         <>
           <InputField
@@ -274,15 +244,13 @@ export function PhoneSection({
               )
             }
           />
-
           {/* 에러 메시지 or 시간 초과 메시지 */}
           {(errorMessage || isTimeout) && (
-            <div className="mt-1 text-error caption1">
+            <div className="text-error caption1 mt-1">
               {errorMessage ||
                 '입력할 수 있는 시간이 지났어요. 인증번호를 다시 발송해주세요.'}
             </div>
           )}
-
           <Button
             onClick={onVerifyClick}
             disabled={

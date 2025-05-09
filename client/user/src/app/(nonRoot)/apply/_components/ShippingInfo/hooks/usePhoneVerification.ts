@@ -39,18 +39,34 @@ export function usePhoneVerification({
 
   // 3분(180초) 쿨다운 타이머
   const [sendCooldown, setSendCooldown] = useState(0)
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null)
+  const [hasShownTimeout, setHasShownTimeout] = useState(false)
+
   useEffect(() => {
     if (sendCooldown > 0) {
       const iv = setInterval(() => setSendCooldown((s) => s - 1), 1000)
       return () => clearInterval(iv)
+    } else if (showVerificationInput && !isVerified && !hasShownTimeout) {
+      // 쿨다운이 끝나고 아직 인증이 안된 경우 timeout 상태로 전환
+      timeoutRef.current = setTimeout(() => {
+        if (onFail) {
+          onFail('timeout')
+          setHasShownTimeout(true)
+        }
+      }, 1000) // 1초 후 timeout 콜백 호출
     }
-  }, [sendCooldown])
-
-  // 인증번호 발송 버튼 3초 쿨다운
-  const [isSendButtonCooldown, setIsSendButtonCooldown] = useState(false)
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current)
+      }
+    }
+  }, [sendCooldown, showVerificationInput, isVerified, onFail, hasShownTimeout])
 
   // 타임아웃 상태: 발송 후 3분 경과했고, 아직 인증 안 된 경우
   const isTimeout = showVerificationInput && sendCooldown === 0 && !isVerified
+
+  // 인증번호 발송 버튼 3초 쿨다운
+  const [isSendButtonCooldown, setIsSendButtonCooldown] = useState(false)
 
   // 전화번호 형식 유효성(숫자만 11자리)
   useEffect(() => {
@@ -126,6 +142,9 @@ export function usePhoneVerification({
       setSendCooldown(180) // 3분 쿨다운 시작
       setVerificationCode('') // 입력칸 초기화
       setErrorMessage('') // 에러 초기화
+      setHasVerified(false) // 검증 상태 초기화
+      lastVerifiedCode.current = '' // 마지막 검증 코드 초기화
+      setHasShownTimeout(false) // timeout 모달 표시 상태 초기화
       return res
     } catch (err) {
       showToast(
@@ -175,6 +194,7 @@ export function usePhoneVerification({
     setSendCooldown(0)
     setHasVerified(false)
     lastVerifiedCode.current = ''
+    setHasShownTimeout(false)
   }, [])
 
   return {

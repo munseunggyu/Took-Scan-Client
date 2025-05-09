@@ -141,7 +141,6 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
           <RecipientSection
             shippingInfo={shippingInfo}
             handleChange={handleChange}
-            onEditClick={handleEditClick}
           />
 
           {/* (3) 전화번호 */}

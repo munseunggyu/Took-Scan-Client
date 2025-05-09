@@ -6,13 +6,11 @@ import { InputField, TitleLabel } from '@tookscan/components'
 interface RecipientSectionProps {
   shippingInfo: ShippingInfoType
   handleChange: (key: keyof ShippingInfoType, value: string) => void
-  onEditClick: () => void
 }
 
 export function RecipientSection({
   shippingInfo,
   handleChange,
-  onEditClick,
 }: RecipientSectionProps) {
   return (
     <>
@@ -26,8 +24,6 @@ export function RecipientSection({
         readOnly
         className="max-w-full"
       />
-
-      <button onClick={onEditClick}>...</button>
     </>
   )
 }
