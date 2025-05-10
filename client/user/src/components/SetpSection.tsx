@@ -21,7 +21,6 @@ const SetpSection = ({
   const stepLength = Object.keys(stepData).length
   const currentStepIndex = Object.keys(stepData).indexOf(currentStep) + 1
 
-  stepData
   return (
     <div
       className={clsx(

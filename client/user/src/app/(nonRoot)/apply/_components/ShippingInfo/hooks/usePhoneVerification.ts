@@ -91,7 +91,9 @@ export function usePhoneVerification({
     setErrorMessage('')
 
     // 이전 타이머 취소
-    debounceRef.current && clearTimeout(debounceRef.current)
+    if (debounceRef.current) {
+      clearTimeout(debounceRef.current)
+    }
 
     if (verificationCode.length === 6) {
       debounceRef.current = setTimeout(async () => {
