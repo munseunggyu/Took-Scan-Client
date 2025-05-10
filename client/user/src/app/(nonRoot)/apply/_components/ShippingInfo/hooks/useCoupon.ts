@@ -23,7 +23,6 @@ export function useCoupon({ onSuccess, setMsg }: UseCouponParams = {}) {
         }
       },
       onError: (error) => {
-        console.log(error.message)
         setMsg?.(error.message)
       },
     })

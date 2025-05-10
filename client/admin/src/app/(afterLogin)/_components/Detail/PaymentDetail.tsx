@@ -41,7 +41,6 @@ export const PaymentDetail = ({ orderId, status }: PaymentDetailProps) => {
       setIsLoading(true)
       try {
         const result = await getPaymentOverview(orderId)
-        console.log('결제 정보 API 응답:', result)
 
         if (result?.data) {
           const {

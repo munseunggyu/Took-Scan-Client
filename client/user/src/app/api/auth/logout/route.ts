@@ -30,7 +30,6 @@ export async function POST() {
 
     // ✅ 로그아웃 성공 시 쿠키 삭제 (HttpOnly 쿠키 만료)
     if (backendResponse.ok) {
-      console.log('✅ 로그아웃 성공, 쿠키 삭제 중...')
       const response = NextResponse.json(
         { message: '로그아웃 완료' },
         { status: 200 }

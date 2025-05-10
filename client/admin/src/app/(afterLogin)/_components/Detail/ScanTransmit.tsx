@@ -1,9 +1,8 @@
 'use client'
 import { sendPDF } from '@/api'
-import { getOrderDeliverOverviews } from '@/api/order'
+import { getOrderDeliverOverviews, orderScanBriefs } from '@/api/order'
 import { Button } from '@tookscan/components'
 import { useParams } from 'next/navigation'
-import { orderScanBriefs } from '@/api/order'
 import { useEffect, useState } from 'react'
 
 export const ScanTransmit = () => {
@@ -23,7 +22,6 @@ export const ScanTransmit = () => {
         setCount(res.data.files_count)
         setEmail(res.data.email)
         setStatus(res.data.status)
-        console.log('res:', res)
       } catch (error) {
         console.error('사용자 정보 조회 실패:', error)
         alert('사용자 조회 실패')

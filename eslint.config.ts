@@ -44,6 +44,7 @@ export default [
       ],
       '@next/next/no-html-link-for-pages': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { caughtErrors: 'none' }],
+      'no-console': ['error', { allow: ['warn', 'error'] }],
     },
   },
 

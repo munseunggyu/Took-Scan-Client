@@ -66,7 +66,6 @@ export const ConfirmLeaveSheet = ({
   }, [])
 
   useEffect(() => {
-    console.log('handlePopState')
     window.addEventListener('popstate', handlePopState)
     return () => {
       window.removeEventListener('popstate', handlePopState)

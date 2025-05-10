@@ -36,7 +36,6 @@ export function EmailSection({
       const timer = setInterval(() => setCooldown((c) => c - 1), 1000)
       return () => clearInterval(timer)
     }
-    console.log('cooldown:', cooldown)
   }, [cooldown])
 
   // 10분 블록 타이머

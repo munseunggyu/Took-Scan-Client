@@ -1,7 +1,6 @@
-import { useState, useEffect } from 'react'
-import { Button, Confirm } from '@tookscan/components'
 import { getGroupsBriefs, putGroups } from '@/api/group'
-import { CheckButton } from '@tookscan/components'
+import { Button, CheckButton, Confirm } from '@tookscan/components'
+import { useEffect, useState } from 'react'
 
 interface SelectedGroupModalProps {
   onClose: () => void
@@ -26,7 +25,7 @@ const SelectedGroupModal = ({
     const fetchGroups = async () => {
       try {
         const groupsData = await getGroupsBriefs()
-        console.log('Fetched groups:', groupsData)
+
         if (!Array.isArray(groupsData)) {
           throw new Error('getGroupsBriefs did not return an array')
         }

@@ -48,7 +48,7 @@ const UserDetailModal = ({
       try {
         setLoading(true)
         const detail = await getUserDetail(userId)
-        console.log('아이디', userId)
+
         if (detail) {
           setUserData(detail)
           // 기본 값 세팅
