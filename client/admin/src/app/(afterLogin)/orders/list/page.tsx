@@ -12,7 +12,7 @@ import { useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { orderSearchParams } from '../../_hooks'
 
-const orderViewsPage = () => {
+const OrderViewsPage = () => {
   const queryClient = useQueryClient()
   const { searchParams, setSearchParams, reset } = orderSearchParams()
   const [pageInfo, setPageInfo] = useState({
@@ -192,4 +192,4 @@ const orderViewsPage = () => {
   )
 }
 
-export default orderViewsPage
+export default OrderViewsPage

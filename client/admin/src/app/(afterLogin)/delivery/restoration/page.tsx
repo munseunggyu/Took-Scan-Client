@@ -7,7 +7,7 @@ import { formatDate, Icon } from '@tookscan/components'
 import { useState } from 'react'
 import { useRecovery } from './_hooks/useRecovery'
 
-const restorationPage = () => {
+const RestorationPage = () => {
   const startDate = formatDate(
     new Date(new Date().setMonth(new Date().getMonth() - 1))
   )
@@ -174,4 +174,4 @@ const restorationPage = () => {
   )
 }
 
-export default restorationPage
+export default RestorationPage

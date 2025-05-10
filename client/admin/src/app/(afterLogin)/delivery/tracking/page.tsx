@@ -43,7 +43,7 @@ export interface SearchParams {
   searchQuery: string
 }
 
-const trackingPage = () => {
+const TrackingPage = () => {
   const [size, setSize] = useState<number>(10)
   const [currentPage, setCurrentPage] = useState<number>(1)
   const [searchParams, setSearchParams] = useState<SearchParams>({
@@ -123,4 +123,4 @@ const trackingPage = () => {
   )
 }
 
-export default trackingPage
+export default TrackingPage
