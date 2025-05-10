@@ -3,6 +3,8 @@ import js from '@eslint/js'
 import tsPlugin from '@typescript-eslint/eslint-plugin'
 import tsParser from '@typescript-eslint/parser'
 import prettierFlat from 'eslint-config-prettier/flat'
+import reactPlugin from 'eslint-plugin-react'
+import reactHooksPlugin from 'eslint-plugin-react-hooks'
 
 const compat = new FlatCompat({
   recommendedConfig: js.configs.recommended,
@@ -34,9 +36,12 @@ export default [
     },
     plugins: {
       '@typescript-eslint': tsPlugin,
+      react: reactPlugin,
+      'react-hooks': reactHooksPlugin,
     },
     rules: {
       ...tsPlugin.configs.recommended.rules,
+      ...reactHooksPlugin.configs.recommended.rules,
       '@typescript-eslint/consistent-type-imports': 'error',
       'max-lines': [
         'warn',
@@ -45,6 +50,7 @@ export default [
       '@next/next/no-html-link-for-pages': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { caughtErrors: 'none' }],
       'no-console': ['error', { allow: ['warn', 'error'] }],
+      'react-hooks/rules-of-hooks': 'warn',
     },
   },
 
