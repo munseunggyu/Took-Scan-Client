@@ -17,6 +17,6 @@
     ],
     "moduleResolution": "node"
   },
-  "include": ["src/**/*", ".next/types/**/*.ts"],
+  "include": ["src/**/*", ".next/types/**/*.ts", "cypress/**/*"],
   "exclude": ["node_modules"]
 }
