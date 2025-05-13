@@ -13,6 +13,7 @@ export type UserSummariesResponse = Common<{
     address_detail: string
     longitude: number
     latitude: number
+    zone_code: string
   }
 }>
 
@@ -31,6 +32,7 @@ export type UserDetailRes = Common<{
     address_detail: string
     longitude: number
     latitude: number
+    zone_code: string
   }
   is_receive_email: boolean
   is_receive_sms: boolean
@@ -48,6 +50,7 @@ export interface UserDetailFetchRequest {
     address_detail: string
     longitude: number
     latitude: number
+    zone_code: string
   }
   is_receive_email: boolean
   is_receive_sms: boolean
@@ -58,3 +61,11 @@ export type UserDetailFetchRes = Common<null>
 export type PWFetchRes = Common<null>
 
 export type testEmailRes = Common<null>
+
+export type testedEmailRes = {
+  success: true
+  data: {
+    is_sent: boolean
+  }
+  error: null
+}

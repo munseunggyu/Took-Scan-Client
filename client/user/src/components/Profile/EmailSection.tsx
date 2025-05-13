@@ -1,6 +1,6 @@
 'use client'
 
-import { testEmail } from '@/api'
+import { testEmail, testedEmail } from '@/api'
 import type { ShippingInfo as ShippingInfoType } from '@/types/book'
 import { Button, Icon, InputField, TitleLabel } from '@tookscan/components'
 import { validateEmail } from '@tookscan/utils'
@@ -9,7 +9,7 @@ import { useCallback, useEffect, useState } from 'react'
 interface EmailSectionProps {
   shippingInfo: ShippingInfoType
   handleChange: (key: keyof ShippingInfoType, value: string) => void
-  isFirstOrder: boolean
+
   onEmailTested: (isTested: boolean) => void
   isSameAsDefault: boolean
   onEditClick: () => void
@@ -18,7 +18,7 @@ interface EmailSectionProps {
 export function EmailSection({
   shippingInfo,
   handleChange,
-  isFirstOrder,
+
   onEmailTested,
   isSameAsDefault,
   onEditClick,
@@ -51,7 +51,18 @@ export function EmailSection({
     }
   }, [blockUntil])
 
-  const isEmailValid = validateEmail(shippingInfo.email)
+  // 이메일이 바뀔 때마다 testedEmail API로 인증 여부 확인
+  useEffect(() => {
+    if (shippingInfo.email) {
+      testedEmail(shippingInfo.email).then((res) => {
+        onEmailTested(res?.data?.is_sent === true)
+      })
+    } else {
+      onEmailTested(false)
+    }
+  }, [shippingInfo.email, onEmailTested])
+
+  const isEmailValid = validateEmail(shippingInfo.email || '')
   const isBlocked = !!(blockUntil && blockUntil > Date.now())
   const isButtonDisabled = !isEmailValid || isBlocked || cooldown > 0
 
@@ -103,12 +114,12 @@ export function EmailSection({
       return next
     })
     try {
-      await testEmail(shippingInfo.email)
+      await testEmail(shippingInfo.email || '')
       onEmailTested(true)
     } catch {
       onEmailTested(false)
     }
-  }, [shippingInfo.email, onEmailTested, isFirstOrder])
+  }, [shippingInfo.email, onEmailTested])
 
   // 버튼 텍스트
   let buttonText =
@@ -127,7 +138,7 @@ export function EmailSection({
         title="이메일"
         description={
           <span className="flex w-full items-center justify-between">
-            {isFirstOrder ? '첫 주문시 이메일 테스트가 필수입니다.' : undefined}
+            첫 주문시 이메일 테스트가 필수입니다.
             <button onClick={handleEditToggle}>
               <Icon
                 id="modify"

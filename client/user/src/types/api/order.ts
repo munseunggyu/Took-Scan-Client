@@ -22,6 +22,7 @@ export interface OrderRequest {
       address_detail: string
       longitude: number
       latitude: number
+      zone_code: string
     }
   }
   coupon_id?: number | null
