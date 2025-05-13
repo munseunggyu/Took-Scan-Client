@@ -1,7 +1,7 @@
 class SignupPage {
   // 페이지 방문
   visit() {
-    cy.visit('/signup')
+    cy.visit('/auth/join')
     return this
   }
 
@@ -52,7 +52,8 @@ class SignupPage {
 
   // 다음 단계로 이동
   goToNextStep() {
-    cy.contains('다음 단계로').should('not.be.disabled').click()
+    cy.contains('다음').should('not.be.disabled', { timeout: 10000 }).click()
+    cy.wait('@verifyCode')
     return this
   }
 
@@ -92,7 +93,6 @@ class SignupPage {
       .agreeToTerms()
       .sendVerificationCode()
       .enterVerificationCode(code)
-      .verifyCode()
       .goToNextStep()
     return this
   }
@@ -102,7 +102,7 @@ class SignupPage {
     username = 'testuser123',
     password = 'Password123!'
   ) {
-    this.fillConfirmPassword(username)
+    this.fillSerialId(username)
       .fillPassword(password)
       .fillConfirmPassword(password)
       .submit()

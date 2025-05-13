@@ -33,29 +33,9 @@ declare namespace Cypress {
      * @param username - 사용할 아이디 (기본값: 'testuser123')
      * @param password - 사용할 비밀번호 (기본값: 'Password123!')
      */
-    completeRegistrationStep(username?: string, password?: string): Chainable<void>
-
-    /**
-     * 비밀번호 필드의 가시성을 토글합니다
-     * @param fieldId - 비밀번호 필드의 ID
-     * @example cy.togglePasswordVisibility('password')
-     */
-    togglePasswordVisibility(fieldId: string): Chainable<Element>
-
-    /**
-     * 현재 화면의 스크린샷을 캡처합니다
-     * @param name - 스크린샷 이름
-     */
-    captureScreenshot(name: string): Chainable<void>
-
-    /**
-     * 현재 DOM 상태를 로깅합니다
-     */
-    logDom(): Chainable<void>
-
-    /**
-     * 디버깅 정보를 로깅합니다 (URL, DOM, 스크린샷)
-     */
-    debugInfo(): Chainable<void>
+    completeRegistrationStep(
+      username?: string,
+      password?: string
+    ): Chainable<void>
   }
 }

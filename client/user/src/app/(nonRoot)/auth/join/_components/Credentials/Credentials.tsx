@@ -26,6 +26,7 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
     <form onSubmit={handleSubmit(onComplete)} className="flex w-full flex-col">
       <div className="space-y-4">
         <ValidationInput
+          id="serialId"
           {...register('serialId', {
             onChange: (e) => {
               const filtered = e.target.value.replace(/[^a-z0-9]/g, '')
@@ -43,6 +44,7 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
         />
 
         <ValidationInput
+          id="password"
           {...register('password', {
             onChange: (e) => {
               let val = e.target.value
@@ -58,6 +60,7 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
         />
 
         <InputField
+          id="confirmPassword"
           type="password"
           placeholder="비밀번호 확인"
           {...register('confirmPassword')}

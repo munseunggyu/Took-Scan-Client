@@ -37,7 +37,7 @@
 // }
 // 인증번호 발송 API 모킹
 Cypress.Commands.add('mockVerificationCodeSend', () => {
-  cy.intercept('POST', '/api/auth/verify', {
+  cy.intercept('POST', 'api/auth/authentication-code', {
     statusCode: 200,
     body: { success: true },
   }).as('sendVerificationCode')
@@ -45,10 +45,10 @@ Cypress.Commands.add('mockVerificationCodeSend', () => {
 
 // 인증번호 확인 API 모킹
 Cypress.Commands.add('mockVerificationCodeVerify', (code = '123456') => {
-  cy.intercept('PUT', '/api/auth/verify', (req) => {
+  cy.intercept('PATCH', 'api/auth/authentication-code', (req) => {
     const requestBody = req.body
 
-    if (requestBody.code === code) {
+    if (requestBody.authentication_code === code) {
       req.reply({
         statusCode: 200,
         body: { success: true },
@@ -64,14 +64,17 @@ Cypress.Commands.add('mockVerificationCodeVerify', (code = '123456') => {
 
 // 회원가입 API 모킹
 Cypress.Commands.add('mockSignupApi', () => {
-  cy.intercept('POST', '/api/auth/register', {
+  cy.intercept('POST', '/api/auth/users/sign-up-default', {
     statusCode: 200,
     body: {
       success: true,
       user: {
-        id: '1',
         name: '김테스트',
-        username: 'testuser123',
+        serial_id: 'testuser123',
+        password: 'Password123!',
+        phone_number: '01012345678',
+        is_receive_email: true,
+        is_receive_sms: true,
       },
     },
   }).as('registerUser')
@@ -82,32 +85,4 @@ Cypress.Commands.add('mockAllApis', () => {
   cy.mockVerificationCodeSend()
   cy.mockVerificationCodeVerify()
   cy.mockSignupApi()
-})
-
-// 비밀번호 가시성 토글
-Cypress.Commands.add('togglePasswordVisibility', (fieldId: string) => {
-  cy.get(`[data-testid="toggle-password-${fieldId}"]`).click()
-})
-
-// 스크린샷 캡처
-Cypress.Commands.add('captureScreenshot', (name: string) => {
-  cy.screenshot(name, { capture: 'viewport' })
-})
-
-// DOM 상태 로깅
-Cypress.Commands.add('logDom', () => {
-  cy.document().then((doc) => {
-    const html = doc.body.innerHTML
-    cy.log('Current DOM:')
-    console.log(html)
-  })
-})
-
-// 디버깅 정보 로깅 (이름 변경: debug -> debugInfo)
-Cypress.Commands.add('debugInfo', () => {
-  cy.url().then((url) => {
-    cy.log(`Current URL: ${url}`)
-  })
-  cy.logDom()
-  cy.captureScreenshot('debug-screenshot')
 })

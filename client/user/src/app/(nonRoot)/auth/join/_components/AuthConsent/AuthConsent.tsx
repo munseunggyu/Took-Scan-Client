@@ -78,12 +78,14 @@ export const AuthConsent = ({ isEasyLogin, onComplete }: AuthConsentProps) => {
       {/* 입력 필드 */}
       <div className="flex flex-col gap-2 lg:gap-4">
         <InputField
+          id="username"
           type="simple"
           placeholder="이름"
           {...register('username')}
           disabled={isAuthCodeInputEnabled}
         />
         <InputField
+          id="phone"
           type="phone"
           placeholder="전화번호"
           {...(register('phone'),
@@ -111,6 +113,7 @@ export const AuthConsent = ({ isEasyLogin, onComplete }: AuthConsentProps) => {
         type="authcode"
         placeholder="인증번호"
         {...register('verificationCode')}
+        onChange={(e) => setValue('verificationCode', e.target.value)}
         disabled={!isAuthCodeInputEnabled}
         suffix={isAuthCodeInputEnabled ? formattedTime : ''}
       />

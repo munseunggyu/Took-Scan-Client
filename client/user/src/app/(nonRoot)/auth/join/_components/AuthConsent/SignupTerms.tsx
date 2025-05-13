@@ -110,27 +110,29 @@ const SignupTerms = ({ disabled }: Props) => {
     <div>
       {/* 전체 동의 버튼 */}
       <div className="mt-8 flex items-center">
-        <CheckButton
-          size={buttonSize}
-          {...register('allTermsAgreed')}
-          isChecked={allTermsAgreed}
-          onChange={handleAllTermsChange}
-          disabled={disabled}
-        />
-        <span
-          className="text-text-normal btn1 ml-2 flex w-full cursor-pointer items-center"
-          onClick={() => setIsOpen((prev) => !prev)}
-        >
-          툭스캔 약관 전체 동의
-          <Icon
-            id="arrow"
-            className={clsx(
-              'text-text-alternative ml-auto transition-transform',
-              isOpen ? 'rotate-180' : 'rotate-0',
-              isLargeScreen ? 'h-6 w-6' : 'h-4 w-4'
-            )}
+        <label className="flex w-full items-center">
+          <CheckButton
+            size={buttonSize}
+            {...register('allTermsAgreed')}
+            isChecked={allTermsAgreed}
+            onChange={handleAllTermsChange}
+            disabled={disabled}
           />
-        </span>
+          <span
+            className="text-text-normal btn1 ml-2 flex w-full cursor-pointer items-center"
+            onClick={() => setIsOpen((prev) => !prev)}
+          >
+            툭스캔 약관 전체 동의
+            <Icon
+              id="arrow"
+              className={clsx(
+                'text-text-alternative ml-auto transition-transform',
+                isOpen ? 'rotate-180' : 'rotate-0',
+                isLargeScreen ? 'h-6 w-6' : 'h-4 w-4'
+              )}
+            />
+          </span>
+        </label>
       </div>
 
       {isOpen && (
