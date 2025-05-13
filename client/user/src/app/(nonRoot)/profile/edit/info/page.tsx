@@ -73,6 +73,7 @@ const EditInfoPage = () => {
   useEffect(() => {
     const fetchUserData = async () => {
       const data = await getUserDetail()
+      
       if (data) {
         const fetchedInfo = {
           recipient: data.name || '',
@@ -157,6 +158,7 @@ const EditInfoPage = () => {
               address_detail: formInfo.addressDetail,
               longitude: 0,
               latitude: 0,
+              zone_code: '',
             },
           }
         : {}),

@@ -1,21 +1,23 @@
 'use client'
 
-import type { ShippingInfo as ShippingInfoType } from '@/types/book'
-import {
-  Button,
-  Icon,
-  InputField,
-  SearchAddress,
-  TitleLabel,
-} from '@tookscan/components'
+import type {
+  AddressPayload,
+  ShippingInfo as ShippingInfoType,
+} from '@/types/book'
+import { fetchKakaoAddress } from '@tookscan/api/kakao'
+import { Button, Icon, InputField, TitleLabel } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
 import type { Books } from '@tookscan/types'
 import { hasNonDropBooks } from '@tookscan/utils'
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import DaumPostcodeEmbed from 'react-daum-postcode'
 
 interface AddressSectionProps {
   shippingInfo: ShippingInfoType
-  handleChange: (key: keyof ShippingInfoType, value: string) => void
+  handleChange: (
+    key: keyof ShippingInfoType,
+    value: string | AddressPayload
+  ) => void
   context: {
     books: Books[]
   }
@@ -47,12 +49,42 @@ export function AddressSection({
   // 주소 검색 모달
   const handleSearchAddress = useCallback(() => {
     openModal(
-      <SearchAddress
-        closeModal={closeModal}
-        onChange={(e) => handleChange('address', e.target.value)}
+      <DaumPostcodeEmbed
+        style={{ width: '100%', height: 400 }}
+        onComplete={async (data) => {
+          const baseAddr = data.roadAddress || data.address
+          try {
+            const doc = await fetchKakaoAddress(baseAddr)
+            if (doc) {
+              handleChange('address', {
+                address_name: doc.address_name,
+                region_1depth_name: doc.region_1depth_name,
+                region_2depth_name: doc.region_2depth_name,
+                region_3depth_name: doc.region_3depth_name,
+                region_4depth_name: doc.region_4depth_name || '',
+                zone_code: doc.zone_code,
+                address_detail: '', // 상세주소는 별도 입력
+                longitude: doc.longitude,
+                latitude: doc.latitude,
+              })
+            }
+          } catch (e) {
+            console.error('카카오 주소 API 실패', e)
+          } finally {
+            closeModal()
+          }
+        }}
+        autoClose={false}
       />
     )
   }, [openModal, closeModal, handleChange])
+
+  useEffect(() => {
+    console.log(
+      'ShippingInfo에서 shippingInfo.zone_code:',
+      shippingInfo.zone_code
+    )
+  }, [shippingInfo.zone_code])
 
   if (!hasNonDropBooks(context.books)) {
     return null
@@ -80,8 +112,15 @@ export function AddressSection({
       <div className="flex flex-row gap-2">
         <InputField
           type="simple"
-          value={''} //백엔드에서 넘겨주면 넣으면됨
-          onChange={() => {}}
+          value={shippingInfo.address?.zone_code || ''}
+          onChange={(e) => {
+            if (shippingInfo.address) {
+              handleChange('address', {
+                ...shippingInfo.address,
+                zone_code: e.target.value,
+              })
+            }
+          }}
           placeholder="우편번호"
           readOnly={!isEditing}
           className="max-w-full"
@@ -97,16 +136,30 @@ export function AddressSection({
       </div>
       <InputField
         type="simple"
-        value={shippingInfo.address}
-        onChange={() => {}}
+        value={shippingInfo.address?.address_name || ''}
+        onChange={(e) => {
+          if (shippingInfo.address) {
+            handleChange('address', {
+              ...shippingInfo.address,
+              address_name: e.target.value,
+            })
+          }
+        }}
         placeholder="주소 입력"
         readOnly={!isEditing}
         className="max-w-full"
       />
       <InputField
         type="simple"
-        value={shippingInfo.addressDetail}
-        onChange={(e) => handleChange('addressDetail', e.target.value)}
+        value={shippingInfo.address?.address_detail || ''}
+        onChange={(e) => {
+          if (shippingInfo.address) {
+            handleChange('address', {
+              ...shippingInfo.address,
+              address_detail: e.target.value,
+            })
+          }
+        }}
         placeholder="상세주소 입력"
         readOnly={!isEditing}
         className="max-w-full"

@@ -1,6 +1,6 @@
 // _types/funnel.ts (예시)
-import type { ShippingInfo } from '@/app/(nonRoot)/apply/_types/apply'
 import type { Coupon } from '@/types'
+import type { ShippingInfo } from '@/types/book'
 import type { Books } from '@tookscan/types'
 
 export interface ApplyTerms {

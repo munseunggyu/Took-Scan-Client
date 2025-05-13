@@ -1,8 +1,8 @@
 // useMakeOrderRequest.ts
 'use client'
 
-import type { ShippingInfo } from '@/app/(nonRoot)/apply/_types/apply'
 import type { OrderRequest } from '@/types/api/order'
+import type { ShippingInfo } from '@/types/book'
 import type { Books } from '@tookscan/types'
 
 export function useMakeOrderRequest(
@@ -23,17 +23,18 @@ export function useMakeOrderRequest(
     delivery_info: {
       receiver_name: shippingInfo.recipient,
       phone_number: shippingInfo.phone.replace(/-/g, ''),
-      email: shippingInfo.email,
+      email: shippingInfo.email || '',
       request: shippingInfo.request,
       address: {
-        address_name: shippingInfo.address,
-        region_1depth_name: shippingInfo.region_1depth_name,
-        region_2depth_name: shippingInfo.region_2depth_name,
-        region_3depth_name: shippingInfo.region_3depth_name,
-        region_4depth_name: shippingInfo.region_4depth_name,
-        address_detail: shippingInfo.addressDetail,
-        longitude: shippingInfo.longitude,
-        latitude: shippingInfo.latitude,
+        address_name: shippingInfo.address?.address_name || '',
+        address_detail: shippingInfo.address?.address_detail || '',
+        region_1depth_name: shippingInfo.address?.region_1depth_name || '',
+        region_2depth_name: shippingInfo.address?.region_2depth_name || '',
+        region_3depth_name: shippingInfo.address?.region_3depth_name || '',
+        region_4depth_name: shippingInfo.address?.region_4depth_name || '',
+        longitude: shippingInfo.address?.longitude ?? 0,
+        latitude: shippingInfo.address?.latitude ?? 0,
+        zone_code: shippingInfo.address?.zone_code || '',
       },
     },
   }

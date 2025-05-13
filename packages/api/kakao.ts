@@ -30,6 +30,41 @@ export interface KakaoAddressResponse {
   }[]
 }
 
+export interface KakaoAddressDoc {
+  address_name: string
+  region_1depth_name: string
+  region_2depth_name: string
+  region_3depth_name: string
+  region_4depth_name?: string
+  zone_code: string
+  longitude: number
+  latitude: number
+}
+
+interface KakaoAddressApiResponse {
+  documents: Array<{
+    address_name: string
+    road_address?: {
+      address_name: string
+      region_1depth_name: string
+      region_2depth_name: string
+      region_3depth_name: string
+      region_4depth_name?: string
+      zone_no: string
+    }
+    address?: {
+      address_name: string
+      region_1depth_name: string
+      region_2depth_name: string
+      region_3depth_name: string
+      region_4depth_name?: string
+      zone_no: string
+    }
+    x: string
+    y: string
+  }>
+}
+
 export async function searchAddress(
   keyword: string,
   lat: number,
@@ -89,5 +124,40 @@ export async function searchAddress(
   } catch (error) {
     console.error('Kakao API 요청 실패:', error)
     return { keywordResults: [], addressResults: [] }
+  }
+}
+
+export async function fetchKakaoAddress(
+  query: string
+): Promise<KakaoAddressDoc | null> {
+  if (!query) return null
+  try {
+    const res = await ky
+      .get('https://dapi.kakao.com/v2/local/search/address.json', {
+        headers: {
+          Authorization: `KakaoAK ${process.env.NEXT_PUBLIC_KAKAO_REST_API_KEY}`,
+        },
+        searchParams: { query },
+      })
+      .json<KakaoAddressApiResponse>()
+
+    const doc = res.documents?.[0]
+    if (!doc) return null
+
+    // road_address가 있으면 road_address 기준, 없으면 address 기준
+    const base = doc.road_address || doc.address
+    return {
+      address_name: doc.address_name,
+      region_1depth_name: base?.region_1depth_name || '',
+      region_2depth_name: base?.region_2depth_name || '',
+      region_3depth_name: base?.region_3depth_name || '',
+      region_4depth_name: base?.region_4depth_name || '',
+      zone_code: base?.zone_no || '',
+      longitude: parseFloat(doc.x),
+      latitude: parseFloat(doc.y),
+    }
+  } catch (e) {
+    console.error('카카오 주소 API 실패', e)
+    return null
   }
 }
