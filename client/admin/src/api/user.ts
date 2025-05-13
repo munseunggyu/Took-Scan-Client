@@ -30,6 +30,7 @@ export interface DetailUser {
     address_detail: string
     longitude: number
     latitude: number
+    zone_code: string
   }
   memo: string
 }
@@ -64,6 +65,7 @@ export const getUserDetail = async (id: string): Promise<DetailUser | null> => {
         address_detail: '',
         longitude: 0,
         latitude: 0,
+        zone_code: '',
       },
       memo: '',
     }

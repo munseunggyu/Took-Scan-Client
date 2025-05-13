@@ -31,6 +31,7 @@ export type UserDetailRes = Common<{
     address_detail: string
     longitude: number
     latitude: number
+    zone_code: string
   }
   memo: string
 }>
