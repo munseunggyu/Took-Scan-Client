@@ -186,8 +186,11 @@ async function proxyRequest(
 }
 
 // HTTP 메서드별 프록시 핸들러 (GET, POST, PUT, DELETE, PATCH)
-export async function GET(request: Request, { params }: any) {
-  return proxyRequest(request, params.slug)
+type SlugParams = { params: Promise<{ slug: string[] }> }
+
+export async function GET(request: Request, { params }: SlugParams) {
+  const { slug } = await params
+  return proxyRequest(request, slug)
 }
 
 export async function POST(request: Request, { params }: any) {
