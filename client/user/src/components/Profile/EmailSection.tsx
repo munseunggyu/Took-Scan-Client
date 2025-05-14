@@ -2,6 +2,7 @@
 
 import { testEmail, testedEmail } from '@/api'
 import type { ShippingInfo as ShippingInfoType } from '@/types/book'
+import { INITIAL_SHIPPING_INFO } from '@/types/book'
 import { Button, Icon, InputField, TitleLabel } from '@tookscan/components'
 import { validateEmail } from '@tookscan/utils'
 import { useCallback, useEffect, useState } from 'react'
@@ -9,24 +10,22 @@ import { useCallback, useEffect, useState } from 'react'
 interface EmailSectionProps {
   shippingInfo: ShippingInfoType
   handleChange: (key: keyof ShippingInfoType, value: string) => void
-
   onEmailTested: (isTested: boolean) => void
   isSameAsDefault: boolean
   onEditClick: () => void
 }
 
 export function EmailSection({
-  shippingInfo,
+  shippingInfo = INITIAL_SHIPPING_INFO,
   handleChange,
-
   onEmailTested,
   isSameAsDefault,
   onEditClick,
 }: EmailSectionProps) {
   const [isEditing, setIsEditing] = useState(false)
   const [testEmailCount, setTestEmailCount] = useState(0)
-  const [cooldown, setCooldown] = useState(0) // 10초 쿨다운
-  const [blockUntil, setBlockUntil] = useState<number | null>(null) // 10분 블록
+  const [cooldown, setCooldown] = useState(0)
+  const [blockUntil, setBlockUntil] = useState<number | null>(null)
   const [toastOpen, setToastOpen] = useState(false)
   const [toastMessage, setToastMessage] = useState('')
 
@@ -44,7 +43,7 @@ export function EmailSection({
       const timer = setInterval(() => {
         if (blockUntil <= Date.now()) {
           setBlockUntil(null)
-          setTestEmailCount(0) // 10분 블록 해제 시 카운트 초기화
+          setTestEmailCount(0)
         }
       }, 1000)
       return () => clearInterval(timer)
@@ -53,16 +52,17 @@ export function EmailSection({
 
   // 이메일이 바뀔 때마다 testedEmail API로 인증 여부 확인
   useEffect(() => {
-    if (shippingInfo.email) {
-      testedEmail(shippingInfo.email).then((res) => {
+    const email = shippingInfo?.email || ''
+    if (email) {
+      testedEmail(email).then((res) => {
         onEmailTested(res?.data?.is_sent === true)
       })
     } else {
       onEmailTested(false)
     }
-  }, [shippingInfo.email, onEmailTested])
+  }, [shippingInfo?.email, onEmailTested])
 
-  const isEmailValid = validateEmail(shippingInfo.email || '')
+  const isEmailValid = validateEmail(shippingInfo?.email || '')
   const isBlocked = !!(blockUntil && blockUntil > Date.now())
   const isButtonDisabled = !isEmailValid || isBlocked || cooldown > 0
 
@@ -75,12 +75,15 @@ export function EmailSection({
 
   // 이메일이 회원정보와 동일한지 체크
   useEffect(() => {
-    if (!isSameAsDefault && shippingInfo.email === shippingInfo.defaultEmail) {
+    if (
+      !isSameAsDefault &&
+      shippingInfo?.email === shippingInfo?.defaultEmail
+    ) {
       onEditClick()
     }
   }, [
-    shippingInfo.email,
-    shippingInfo.defaultEmail,
+    shippingInfo?.email,
+    shippingInfo?.defaultEmail,
     isSameAsDefault,
     onEditClick,
   ])
@@ -88,7 +91,7 @@ export function EmailSection({
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newEmail = e.target.value
     handleChange('email', newEmail)
-    if (isSameAsDefault && newEmail !== shippingInfo.defaultEmail) {
+    if (isSameAsDefault && newEmail !== shippingInfo?.defaultEmail) {
       onEditClick()
     }
   }
@@ -97,13 +100,11 @@ export function EmailSection({
     setTestEmailCount((prev) => {
       const next = Math.min(prev + 1, 3)
       if (next <= 2) {
-        // 1·2번째: 10초 쿨다운
         setCooldown(10)
         setToastMessage('테스트 메일을 발송했어요!')
         setToastOpen(true)
         setTimeout(() => setToastOpen(false), 2000)
       } else {
-        // 3번째(및 그 이후): 10분 블록
         setBlockUntil(Date.now() + 10 * 60 * 1000)
         setToastMessage(
           '중복 오류를 방지하기 위해 잠시 쉬어가요.\n10분 후에 테스트 메일을 보낼 수 있어요.'
@@ -114,21 +115,20 @@ export function EmailSection({
       return next
     })
     try {
-      await testEmail(shippingInfo.email || '')
+      await testEmail(shippingInfo?.email || '')
       onEmailTested(true)
     } catch {
       onEmailTested(false)
     }
-  }, [shippingInfo.email, onEmailTested])
+  }, [shippingInfo?.email, onEmailTested])
 
-  // 버튼 텍스트
   let buttonText =
     testEmailCount === 0 ? '테스트 메일 발송' : '테스트 메일 재발송'
   if (isBlocked) {
     const remain = Math.ceil((blockUntil! - Date.now()) / 1000)
     const min = Math.floor(remain / 60)
     const sec = remain % 60
-    buttonText = `테스트 메일 재발송 ${min}:${sec.toString().padStart(2, '0')}`
+    buttonText = `${min}분 ${sec}초 후에 다시 시도해주세요`
   }
 
   return (
@@ -154,13 +154,13 @@ export function EmailSection({
         <div className="flex flex-col gap-2">
           <InputField
             type="simple"
-            value={shippingInfo.email}
+            value={shippingInfo?.email || ''}
             onChange={handleEmailChange}
             placeholder="email@example.com"
             readOnly={!isEditing}
             className="max-w-full"
           />
-          {!isEmailValid && shippingInfo.email && (
+          {!isEmailValid && shippingInfo?.email && (
             <div className="text-error caption1">
               이메일 주소를 정확하게 입력해주세요
             </div>

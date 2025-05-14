@@ -55,7 +55,7 @@ export function TermsAgreementModal({
 
           <hr className="h-[1px] w-full bg-gray-300 px-8" />
         </div>
-        <div className="pt-2 text-blue-primary">
+        <div className="text-blue-primary pt-2">
           {TERMS.map((term) => (
             <div key={term.id} className="flex items-center py-1">
               <CheckButton
@@ -63,7 +63,7 @@ export function TermsAgreementModal({
                 onClick={() => handleCheck(term.id)}
                 size="sm"
               />
-              <span className="ml-3 flex-1 body2">{term.label}</span>
+              <span className="body2 ml-3 flex-1">{term.label}</span>
               <button className="ml-2" type="button">
                 <Icon id="arrowButton" width={20} height={20} />
               </button>
@@ -77,7 +77,7 @@ export function TermsAgreementModal({
         onClick={onComplete}
         disabled={!allChecked}
       >
-        다음
+        주문 완료하기
       </Button>
     </div>
   )

@@ -4,6 +4,7 @@ import type {
   AddressPayload,
   ShippingInfo as ShippingInfoType,
 } from '@/types/book'
+import { INITIAL_SHIPPING_INFO } from '@/types/book'
 import { fetchKakaoAddress } from '@tookscan/api/kakao'
 import { Button, Icon, InputField, TitleLabel } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
@@ -25,19 +26,22 @@ interface AddressSectionProps {
   onEditClick: () => void
   onRequestClick: () => void
   deliveryRequest: string
+  isDirectInput: boolean
 }
 
 export function AddressSection({
-  shippingInfo,
+  shippingInfo = INITIAL_SHIPPING_INFO,
   handleChange,
   context,
   onRequestClick,
   onEditClick,
   isSameAsDefault,
   deliveryRequest,
+  isDirectInput,
 }: AddressSectionProps) {
   const { openModal, closeModal } = useModal()
   const [isEditing, setIsEditing] = useState(false)
+  const [customRequest, setCustomRequest] = useState('')
 
   const handleEditToggle = () => {
     setIsEditing((prev) => !prev)
@@ -79,12 +83,25 @@ export function AddressSection({
     )
   }, [openModal, closeModal, handleChange])
 
+  // '직접 입력'이 해제되면 customRequest 초기화
   useEffect(() => {
-    console.log(
-      'ShippingInfo에서 shippingInfo.zone_code:',
-      shippingInfo.zone_code
-    )
-  }, [shippingInfo.zone_code])
+    if (!isDirectInput) setCustomRequest('')
+  }, [isDirectInput])
+
+  const handleCustomRequestChange = (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    setCustomRequest(e.target.value)
+    handleChange('request', e.target.value)
+  }
+
+  // '직접 입력'이 아닐 때는 선택된 옵션을 바로 반영 (최초 마운트/옵션 변경 시에만)
+  useEffect(() => {
+    if (!isDirectInput) {
+      handleChange('request', deliveryRequest)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isDirectInput]) // deliveryRequest는 의도적으로 제외
 
   if (!hasNonDropBooks(context.books)) {
     return null
@@ -112,9 +129,9 @@ export function AddressSection({
       <div className="flex flex-row gap-2">
         <InputField
           type="simple"
-          value={shippingInfo.address?.zone_code || ''}
+          value={shippingInfo?.address?.zone_code || ''}
           onChange={(e) => {
-            if (shippingInfo.address) {
+            if (shippingInfo?.address) {
               handleChange('address', {
                 ...shippingInfo.address,
                 zone_code: e.target.value,
@@ -136,9 +153,9 @@ export function AddressSection({
       </div>
       <InputField
         type="simple"
-        value={shippingInfo.address?.address_name || ''}
+        value={shippingInfo?.address?.address_name || ''}
         onChange={(e) => {
-          if (shippingInfo.address) {
+          if (shippingInfo?.address) {
             handleChange('address', {
               ...shippingInfo.address,
               address_name: e.target.value,
@@ -151,9 +168,9 @@ export function AddressSection({
       />
       <InputField
         type="simple"
-        value={shippingInfo.address?.address_detail || ''}
+        value={shippingInfo?.address?.address_detail || ''}
         onChange={(e) => {
-          if (shippingInfo.address) {
+          if (shippingInfo?.address) {
             handleChange('address', {
               ...shippingInfo.address,
               address_detail: e.target.value,
@@ -165,16 +182,29 @@ export function AddressSection({
         className="max-w-full"
       />
 
-      <div
-        className={`body2 flex h-[3.125rem] w-full max-w-full items-center rounded-md px-[1.12rem] py-3 ${
-          isEditing
-            ? 'bg-blue-secondary text-text-alternative cursor-pointer'
-            : 'bg-black-50 text-text-disable cursor-not-allowed'
-        }`}
-        onClick={isEditing ? onRequestClick : undefined}
-      >
-        {deliveryRequest || '배송 요청 사항 선택'}
-        <Icon id="arrowDown" width={20} height={20} className="ml-auto" />
+      <div>
+        <div
+          className={`body2 flex h-[3.125rem] w-full max-w-full items-center rounded-md px-[1.12rem] py-3 ${
+            isEditing
+              ? 'bg-blue-secondary text-text-alternative cursor-pointer'
+              : 'bg-black-50 text-text-disable cursor-not-allowed'
+          }`}
+          onClick={isEditing ? onRequestClick : undefined}
+        >
+          {deliveryRequest || '배송 요청 사항 선택'}
+          <Icon id="arrowDown" width={20} height={20} className="ml-auto" />
+        </div>
+        {isDirectInput && (
+          <div className="mt-2">
+            <InputField
+              type="simple"
+              className="max-w-full"
+              placeholder="요청 사항을 입력하세요"
+              value={customRequest}
+              onChange={handleCustomRequestChange}
+            />
+          </div>
+        )}
       </div>
     </div>
   )

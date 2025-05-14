@@ -1,6 +1,9 @@
 'use client'
 
-import type { ShippingInfo as ShippingInfoType } from '@/types/book'
+import {
+  INITIAL_SHIPPING_INFO,
+  type ShippingInfo as ShippingInfoType,
+} from '@/types/book'
 import { Button, Icon, InputField, TitleLabel } from '@tookscan/components'
 import { useBottomSheet } from '@tookscan/hooks/useBottomSheet'
 import clsx from 'clsx'
@@ -18,7 +21,7 @@ interface PhoneSectionProps {
 }
 
 export function PhoneSection({
-  shippingInfo,
+  shippingInfo = INITIAL_SHIPPING_INFO,
   handleChange,
   isSameAsDefault,
   onEditClick,

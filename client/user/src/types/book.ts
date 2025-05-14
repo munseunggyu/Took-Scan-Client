@@ -29,7 +29,7 @@ export interface ShippingInfo {
   is_receive_sms?: boolean
 }
 
-export const initialShippingInfo: ShippingInfo = {
+export const INITIAL_SHIPPING_INFO: ShippingInfo = {
   phone_number: '',
   email: '',
   address: undefined,

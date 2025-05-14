@@ -1,12 +1,15 @@
 'use client'
 
-import type { ShippingInfo as ShippingInfoType } from '@/app/(nonRoot)/apply/_types/apply'
 import {
   AddressSection,
   EmailSection,
   PhoneSection,
   RecipientSection,
 } from '@/components'
+import type {
+  AddressPayload,
+  ShippingInfo as ShippingInfoType,
+} from '@/types/book'
 import { useQuery } from '@tanstack/react-query'
 import { BottomActionBar, Button } from '@tookscan/components'
 import { debounce } from 'lodash'
@@ -15,6 +18,10 @@ import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 
 import { getUserSummaries } from '@/api'
 import { updateUserDetail } from '@/api/user'
+import { makeOrderRequest } from '@/app/(nonRoot)/apply/_hooks/MakeOrderRequest'
+import { useOrderMutation } from '@/app/(nonRoot)/apply/_hooks/useOrderMutation'
+import type { UserDetailFetchRequest } from '@/types/api/user'
+import { INITIAL_SHIPPING_INFO } from '@/types/book'
 import { ConsentLabel } from '@tookscan/components'
 import { useBottomSheet } from '@tookscan/hooks/useBottomSheet'
 import { DeliveryRequestModal } from '../Modal/DeliveryRequest'
@@ -22,7 +29,6 @@ import { EditInfoModal } from '../Modal/EditInfoModal'
 import { TermsAgreementModal } from '../Modal/TermsAgreementModal'
 import Section from '../Step/Section'
 import { mapToShippingInfo, useUserInfoSync } from './hooks/useUserInfoSync'
-import { INITIAL_SHIPPING_INFO } from './utils/constants'
 
 interface ShippingInfoProps {
   goToNextStep: () => void
@@ -30,14 +36,18 @@ interface ShippingInfoProps {
 
 export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
   const { context, setStep } = useApplyFunnelStore()
-  const [shippingInfo, setShippingInfo] = useState<ShippingInfoType>(
-    context.shippingInfo ?? INITIAL_SHIPPING_INFO
-  )
+  const [shippingInfo, setShippingInfo] = useState<ShippingInfoType>(() => {
+    return INITIAL_SHIPPING_INFO
+  })
   const [deliveryRequest, setDeliveryRequest] = useState('')
 
   const { data } = useQuery({
     queryKey: ['userSummaries'],
-    queryFn: getUserSummaries,
+    queryFn: async () => {
+      const res = await getUserSummaries()
+
+      return res
+    },
     select: (data) => (data ? mapToShippingInfo(data) : INITIAL_SHIPPING_INFO),
   })
 
@@ -55,7 +65,10 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
       debounce((newInfo: ShippingInfoType) => {
         setStep({
           ...context,
-          shippingInfo: newInfo,
+          shippingInfo: {
+            ...newInfo,
+            coupon: newInfo.coupon ?? '',
+          },
         })
       }, 300),
     [context, setStep]
@@ -65,10 +78,17 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
   const { open: openSheet, close: closeSheet } = useBottomSheet()
   const isInfoChanged = !isSameAsDefault
 
-  const handleChange = (key: keyof ShippingInfoType, value: string) => {
-    const updated = { ...shippingInfo, [key]: value }
-    setShippingInfo(updated)
-    updateContext(updated)
+  const handleChange = (
+    key: keyof ShippingInfoType,
+    value: string | AddressPayload
+  ) => {
+    if (key === 'address') {
+      setShippingInfo((prev) => ({ ...prev, address: value as AddressPayload }))
+      updateContext({ ...shippingInfo, address: value as AddressPayload })
+    } else {
+      setShippingInfo((prev) => ({ ...prev, [key]: value }))
+      updateContext({ ...shippingInfo, [key]: value })
+    }
   }
 
   const handleCheckboxToggle = () => {
@@ -76,19 +96,17 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
   }
 
   async function handleUpdateUserDetail() {
-    await updateUserDetail({
+    // 주소 필드가 모두 비어있으면 address를 undefined로 처리
+    const hasAddress =
+      shippingInfo.address &&
+      shippingInfo.address?.region_1depth_name &&
+      shippingInfo.address?.region_2depth_name &&
+      shippingInfo.address?.region_3depth_name &&
+      shippingInfo.address?.zone_code
+
+    const requestBody: UserDetailFetchRequest = {
       phone_number: shippingInfo.phone.replace(/\D/g, ''),
       email: shippingInfo.email,
-      address: {
-        address_name: shippingInfo.address,
-        address_detail: shippingInfo.addressDetail,
-        region_1depth_name: shippingInfo.region_1depth_name,
-        region_2depth_name: shippingInfo.region_2depth_name,
-        region_3depth_name: shippingInfo.region_3depth_name,
-        region_4depth_name: shippingInfo.region_4depth_name,
-        longitude: shippingInfo.longitude,
-        latitude: shippingInfo.latitude,
-      },
       is_receive_email:
         typeof shippingInfo.is_receive_email === 'boolean'
           ? shippingInfo.is_receive_email
@@ -97,7 +115,23 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
         typeof shippingInfo.is_receive_sms === 'boolean'
           ? shippingInfo.is_receive_sms
           : false,
-    })
+    }
+
+    if (hasAddress) {
+      requestBody.address = {
+        address_name: shippingInfo.address?.address_name || '',
+        address_detail: shippingInfo.address?.address_detail || '',
+        region_1depth_name: shippingInfo.address?.region_1depth_name || '',
+        region_2depth_name: shippingInfo.address?.region_2depth_name || '',
+        region_3depth_name: shippingInfo.address?.region_3depth_name || '',
+        region_4depth_name: shippingInfo.address?.region_4depth_name || '',
+        longitude: shippingInfo.address?.longitude ?? 0,
+        latitude: shippingInfo.address?.latitude ?? 0,
+        zone_code: shippingInfo.address?.zone_code || '',
+      }
+    }
+
+    await updateUserDetail(requestBody)
   }
 
   const handleDeliveryRequest = (value: string) => {
@@ -114,6 +148,20 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
     )
   }
 
+  // 컴포넌트 최상위에서 선언
+  const orderMutation = useOrderMutation({
+    onSuccess: () => {
+      goToNextStep()
+      window.location.href = '/profile/order'
+    },
+    onError: () => alert('주문에 실패했습니다.'),
+  })
+
+  const handleOrder = () => {
+    const orderRequest = makeOrderRequest(context.books, shippingInfo)
+    orderMutation.mutate(orderRequest)
+  }
+
   const handleNext = () => {
     if (isInfoChanged) {
       openSheet(
@@ -121,16 +169,16 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
           onConfirm={async () => {
             await handleUpdateUserDetail()
             closeSheet()
-            openSheet(<TermsAgreementModal onComplete={goToNextStep} />)
+            openSheet(<TermsAgreementModal onComplete={handleOrder} />)
           }}
           onCancel={() => {
             closeSheet()
-            openSheet(<TermsAgreementModal onComplete={goToNextStep} />)
+            openSheet(<TermsAgreementModal onComplete={handleOrder} />)
           }}
         />
       )
     } else {
-      openSheet(<TermsAgreementModal onComplete={goToNextStep} />)
+      openSheet(<TermsAgreementModal onComplete={handleOrder} />)
     }
   }
 
@@ -173,7 +221,6 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
             handleChange={handleChange}
             isSameAsDefault={isSameAsDefault}
             onEditClick={handleEditClick}
-            isFirstOrder={true}
             onEmailTested={setIsEmailTested}
           />
 
@@ -186,6 +233,7 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
             context={context}
             onRequestClick={handleDeliveryRequestClick}
             deliveryRequest={deliveryRequest}
+            isDirectInput={deliveryRequest === '직접 입력'}
           />
 
           {/* 해당 영역에서 버튼 클릭 시 다음 단계로 이동 */}

@@ -3,7 +3,7 @@
 import { getUserSummaries } from '@/api'
 import type { UserSummariesResponse } from '@/types/api/user'
 import type { ShippingInfo as ShippingInfoType } from '@/types/book'
-import { initialShippingInfo } from '@/types/book'
+import { INITIAL_SHIPPING_INFO } from '@/types/book'
 import { useQuery } from '@tanstack/react-query'
 import { useCallback, useEffect, useState } from 'react'
 import { formatPhone } from '../utils/phone'
@@ -13,17 +13,18 @@ export function useUserInfoSync(
   setShippingInfo: (info: ShippingInfoType) => void
 ) {
   const [isSameAsDefault, setIsSameAsDefault] = useState(true)
-  const [defaultInfo, setDefaultInfo] =
-    useState<ShippingInfoType>(initialShippingInfo)
+  const [defaultInfo, setDefaultInfo] = useState<ShippingInfoType>(
+    INITIAL_SHIPPING_INFO
+  )
   useEffect(() => {
-    setDefaultInfo(initialShippingInfo)
+    setDefaultInfo(INITIAL_SHIPPING_INFO)
   }, [])
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ['userSummaries'],
     queryFn: getUserSummaries,
     staleTime: 5 * 60_000,
-    select: (data) => (data ? mapToShippingInfo(data) : initialShippingInfo),
+    select: (data) => (data ? mapToShippingInfo(data) : INITIAL_SHIPPING_INFO),
   })
 
   useEffect(() => {
@@ -41,7 +42,7 @@ export function useUserInfoSync(
       if (next) {
         setShippingInfo(defaultInfo)
       } else {
-        setShippingInfo(initialShippingInfo)
+        setShippingInfo(INITIAL_SHIPPING_INFO)
       }
       return next
     })
@@ -66,26 +67,22 @@ export function mapToShippingInfo(
   data: UserSummariesResponse['data']
 ): ShippingInfoType {
   return {
-    ...initialShippingInfo,
+    ...INITIAL_SHIPPING_INFO,
     recipient: data?.name || '',
     phone: formatPhone(data?.phone_number) || '',
     email: data?.email || '',
-    address: data?.address
-      ? {
-          address_name: data.address.address_name || '',
-          address_detail: data.address.address_detail || '',
-          region_1depth_name: data.address.region_1depth_name || '',
-          region_2depth_name: data.address.region_2depth_name || '',
-          region_3depth_name: data.address.region_3depth_name || '',
-          region_4depth_name: data.address.region_4depth_name || '',
-          zone_code: data.address.zone_code || '',
-          longitude: data.address.longitude ?? 0,
-          latitude: data.address.latitude ?? 0,
-        }
-      : undefined,
+    address: {
+      address_name: data?.address?.address_name || '',
+      region_1depth_name: data?.address?.region_1depth_name || '',
+      region_2depth_name: data?.address?.region_2depth_name || '',
+      region_3depth_name: data?.address?.region_3depth_name || '',
+      region_4depth_name: data?.address?.region_4depth_name || '',
+      longitude: data?.address?.longitude || 0,
+      latitude: data?.address?.latitude || 0,
+      zone_code: data?.address?.zone_code || '',
+      address_detail: data?.address?.address_detail || '',
+    },
     request: '',
     coupon: '',
-    is_receive_email: false,
-    is_receive_sms: false,
   }
 }
