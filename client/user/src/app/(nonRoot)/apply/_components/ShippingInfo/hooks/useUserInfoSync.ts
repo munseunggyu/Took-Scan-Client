@@ -16,9 +16,6 @@ export function useUserInfoSync(
   const [defaultInfo, setDefaultInfo] = useState<ShippingInfoType>(
     INITIAL_SHIPPING_INFO
   )
-  useEffect(() => {
-    setDefaultInfo(INITIAL_SHIPPING_INFO)
-  }, [])
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ['userSummaries'],

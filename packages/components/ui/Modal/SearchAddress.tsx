@@ -2,18 +2,16 @@
 
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { debounce } from 'lodash'
-import type { ChangeEvent } from 'react'
 import { useEffect, useRef, useState } from 'react'
-import { Icon } from '../'
 import { searchAddress } from '../../../api'
-import { devConsole } from '../../../utils'
+import type { KakaoAddressDoc } from '../../../api/kakao'
 
 interface SearchAddressProps {
-  onChange: (e: ChangeEvent<HTMLInputElement>) => void
-  closeModal: () => void
+  onSelect: (doc: KakaoAddressDoc) => void
+  onClose: () => void
 }
 
-export const SearchAddress = ({ onChange, closeModal }: SearchAddressProps) => {
+export function SearchAddress({ onSelect, onClose }: SearchAddressProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const loadMoreRef = useRef<HTMLDivElement>(null)
 
@@ -29,24 +27,8 @@ export const SearchAddress = ({ onChange, closeModal }: SearchAddressProps) => {
     initialPageParam: 1,
   })
 
-  const uniqueResults = (() => {
-    const allResults =
-      data?.pages?.flatMap((page) => [
-        ...(page.keywordResults || []),
-        ...(page.addressResults || []),
-      ]) || []
-
-    const map = new Map<string, (typeof allResults)[0]>()
-    allResults.forEach((item) => {
-      const key = (
-        'road_address_name' in item ? item.road_address_name : item.address_name
-      ) as string
-      if (key && !map.has(key)) {
-        map.set(key, item)
-      }
-    })
-    return Array.from(map.values())
-  })()
+  const uniqueResults =
+    data?.pages?.flatMap((page) => page.addressResults || []) || []
 
   useEffect(() => {
     if (inputRef.current) inputRef.current.focus()
@@ -58,8 +40,20 @@ export const SearchAddress = ({ onChange, closeModal }: SearchAddressProps) => {
             lng: position.coords.longitude,
           })
         },
-        (error) => console.error(`Geolocation Error: ${error.message}`)
+        () => {
+          // 위치 정보 접근이 거부되면 서울 좌표 사용
+          setCenter({
+            lat: 37.5665,
+            lng: 126.978,
+          })
+        }
       )
+    } else {
+      // Geolocation을 지원하지 않는 경우 서울 좌표 사용
+      setCenter({
+        lat: 37.5665,
+        lng: 126.978,
+      })
     }
   }, [])
 
@@ -81,89 +75,52 @@ export const SearchAddress = ({ onChange, closeModal }: SearchAddressProps) => {
   }, [fetchNextPage, hasNextPage])
 
   const debouncedSetKeyword = debounce((value: string) => {
-    devConsole.log(`🔍 입력한 검색어: ${value}`)
     setKeyword(value)
   }, 500)
 
   return (
-    <div className="z-50 flex h-96 w-full flex-col">
-      <div className="border-blue-secondary flex h-14 w-full flex-row items-center justify-start rounded-lg border-2">
-        <Icon
-          id="search"
-          width={20}
-          height={20}
-          className="text-blue-primary ml-2"
-        />
-        <input
-          ref={inputRef}
-          type="text"
-          className="mx-2 h-full w-full focus:outline-none"
-          placeholder="주소를 입력하세요"
-          onChange={(e) => debouncedSetKeyword(e.target.value)}
-        />
+    <div className="h-full w-full">
+      <header className="flex h-12 items-center border-b px-4">
+        <button onClick={onClose}>X</button>
+        <h1 className="flex-1 text-center">주소 검색</h1>
+      </header>
+      <input
+        autoFocus
+        className="w-full p-3"
+        placeholder="도로명, 지번, 건물명 검색"
+        value={keyword}
+        onChange={(e) => {
+          debouncedSetKeyword(e.target.value)
+        }}
+      />
+      <div className="px-4 py-2 text-xs text-gray-500">
+        이렇게 검색해보세요.
+        <br />• 도로명 + 건물번호{' '}
+        <span className="text-blue-500">예) 청학로29번길</span>
+        <br />• 동/읍/리/리 + 번지{' '}
+        <span className="text-blue-500">예) 청학동 149-2</span>
+        <br />• 건물명, 아파트명{' '}
+        <span className="text-blue-500">예) 반포 자이, 분당 주공 1차</span>
       </div>
-
-      <div className="bg-blue-secondary text-blue-primary border-blue-secondary mt-2 flex w-full flex-row items-center justify-start rounded-t-lg border-2 px-4 py-1 font-semibold">
-        검색 결과
-      </div>
-
-      <div className="hide-scrollbar border-blue-secondary relative flex h-full w-full flex-col overflow-y-scroll rounded-b-lg border-2">
-        {uniqueResults.length > 0 ? (
-          uniqueResults.map((doc, docIndex) => (
+      <div className="flex-1 overflow-y-auto">
+        {uniqueResults.length ? (
+          uniqueResults.map((doc) => (
             <button
-              key={docIndex}
-              className="hover:bg-blue-secondary w-full border-b border-gray-200 p-3 text-left"
-              onClick={() => {
-                const addressValue =
-                  'road_address_name' in doc
-                    ? doc.road_address_name
-                    : doc.address_name
-                onChange({
-                  target: { name: 'address', value: addressValue },
-                } as ChangeEvent<HTMLInputElement>)
-                closeModal()
-              }}
+              key={doc.address_name + doc.zone_code}
+              className="block w-full border-b px-4 py-3 text-left"
+              onClick={() => onSelect(doc)}
             >
-              <div className="flex w-full cursor-pointer flex-row items-center justify-start p-1 py-4">
-                <Icon
-                  id="place"
-                  width={24}
-                  height={24}
-                  className="text-blue-primary mx-2"
-                />
-                <div className="flex w-full flex-col items-start justify-center">
-                  <p className="font-semibold text-black">
-                    {'place_name' in doc ? doc.place_name : doc.address_name}
-                  </p>
-                  <p className="text-sm text-zinc-500">
-                    {'road_address_name' in doc
-                      ? doc.road_address_name
-                      : doc.address_name}
-                  </p>
-                </div>
-              </div>
+              <div className="font-semibold">{doc.address_name}</div>
+              <div className="text-xs text-blue-500">{doc.zone_code}</div>
             </button>
           ))
-        ) : (
-          <div className="flex flex-col items-center justify-center py-4">
-            <p className="text-gray-500">검색 결과가 없습니다.</p>
-            {keyword && (
-              <button
-                onClick={() => {
-                  onChange({
-                    target: { name: 'address', value: keyword },
-                  } as ChangeEvent<HTMLInputElement>)
-                  closeModal()
-                }}
-                className="mt-4 flex items-center gap-2 rounded-md bg-blue-500 px-4 py-2 text-white"
-              >
-                <Icon id="edit" width={20} height={20} />"{keyword}" 직접
-                입력하기
-              </button>
-            )}
+        ) : keyword ? (
+          <div className="py-8 text-center text-gray-400">
+            검색 결과가 없어요 😢
+            <br />
+            검색하신 주소가 맞는지 다시 확인해주세요.
           </div>
-        )}
-        <div ref={loadMoreRef} className="text-center" />
+        ) : null}
       </div>
     </div>
   )

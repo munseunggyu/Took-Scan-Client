@@ -1,16 +1,11 @@
 'use client'
 
-import {
-  Button,
-  Confirm,
-  SearchAddress,
-  TitleLabel,
-} from '@tookscan/components'
+import { Button, Confirm, TitleLabel } from '@tookscan/components'
 import { useEffect, useState } from 'react'
 
 import type { DetailUser } from '@/api/user'
 import { getUserDetail, putUserDetail } from '@/api/user'
-import { useModal } from '@tookscan/hooks'
+// import { useModal } from '@tookscan/hooks'
 
 const formatPartialPhone = (raw: string) => {
   if (!raw) return ''
@@ -40,7 +35,7 @@ const UserDetailModal = ({
   const [memo, setMemo] = useState('')
   const [addressName, setAddressName] = useState('')
   const [addressDetail, setAddressDetail] = useState('')
-  const { openModal, closeModal } = useModal()
+  // const { openModal, closeModal } = useModal()
 
   // 최초 마운트 시 사용자 상세 정보 가져오기
   useEffect(() => {
@@ -220,22 +215,22 @@ const UserDetailModal = ({
                 <Button
                   size="md"
                   className="whitespace-nowrap px-4 py-2"
-                  onClick={() =>
-                    openModal(
-                      <SearchAddress
-                        closeModal={closeModal}
-                        onChange={(e) => {
-                          const addressInput =
-                            document.querySelector<HTMLInputElement>(
-                              'input[name="address"]'
-                            )
-                          if (addressInput) {
-                            addressInput.value = e.target.value
-                          }
-                        }}
-                      />
-                    )
-                  }
+                  // onClick={() =>
+                  // openModal(
+                  // <SearchAddress
+                  //   closeModal={closeModal}
+                  //   onChange={(e) => {
+                  //     const addressInput =
+                  //       document.querySelector<HTMLInputElement>(
+                  //         'input[name="address"]'
+                  //       )
+                  //     if (addressInput) {
+                  //       addressInput.value = e.target.value
+                  //     }
+                  //   }}
+                  // />
+                  // )
+                  // }
                 >
                   주소 검색
                 </Button>

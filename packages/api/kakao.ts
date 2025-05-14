@@ -18,12 +18,16 @@ export interface KakaoAddressResponse {
       region_1depth_name: string
       region_2depth_name: string
       region_3depth_name: string
+      region_4depth_name?: string
+      zone_no: string
     }
     address?: {
       address_name: string
       region_1depth_name: string
       region_2depth_name: string
       region_3depth_name: string
+      region_4depth_name?: string
+      zone_no: string
     }
     x: string
     y: string
@@ -111,11 +115,25 @@ export async function searchAddress(
         keywordResults: [],
         addressResults: addressResponse.documents.map((doc) => ({
           address_name: doc.address_name,
-          region_1depth_name: doc.road_address?.region_1depth_name || '',
-          region_2depth_name: doc.road_address?.region_2depth_name || '',
-          region_3depth_name: doc.road_address?.region_3depth_name || '',
-          longitude: doc.x,
-          latitude: doc.y,
+          region_1depth_name:
+            doc.road_address?.region_1depth_name ||
+            doc.address?.region_1depth_name ||
+            '',
+          region_2depth_name:
+            doc.road_address?.region_2depth_name ||
+            doc.address?.region_2depth_name ||
+            '',
+          region_3depth_name:
+            doc.road_address?.region_3depth_name ||
+            doc.address?.region_3depth_name ||
+            '',
+          region_4depth_name:
+            doc.road_address?.region_4depth_name ||
+            doc.address?.region_4depth_name ||
+            '',
+          zone_code: doc.road_address?.zone_no || doc.address?.zone_no || '',
+          longitude: parseFloat(doc.x),
+          latitude: parseFloat(doc.y),
         })),
       }
     }

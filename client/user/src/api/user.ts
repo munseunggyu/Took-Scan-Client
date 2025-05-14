@@ -14,7 +14,7 @@ export const getUserSummaries = async (): Promise<
 > => {
   const response = await httpInstance.get('users/summaries')
   const result: UserSummariesResponse = await response.json()
-  return result?.data?? null
+  return result?.data ?? null
 }
 export const getUserDetail = async (): Promise<
   UserDetailRes['data'] | null
@@ -46,4 +46,4 @@ export const testEmail = async (email: string): Promise<testEmailRes> =>
   httpInstance.post('test-email', { json: { email } }).json()
 
 export const testedEmail = async (email: string): Promise<testedEmailRes> =>
-  httpInstance.get('test-email', { searchParams: { email } }).json()
+  httpInstance.get('validation/test-email', { searchParams: { email } }).json()
