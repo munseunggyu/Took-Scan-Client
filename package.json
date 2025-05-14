@@ -19,7 +19,10 @@
     "clean": "pnpm clean && turbo clean && rm -rf node_modules",
     "test": "turbo run test",
     "analyze": "ANALYZE=true pnpm run build",
-    "tailwind-format": "prettier '**/*.{js,ts,tsx,jsx,html}' --write --config .prettierrc-tailwind.json"
+    "tailwind-format": "prettier '**/*.{js,ts,tsx,jsx,html}' --write --config .prettierrc-tailwind.json",
+    "test:e2e": "playwright test",
+    "test:e2e:user": "playwright test --project=user",
+    "test:e2e:admin": "playwright test --project=admin"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.62.7",
@@ -38,6 +41,7 @@
     "@eslint/eslintrc": "^3.3.1",
     "@eslint/js": "^9.26.0",
     "@next/eslint-plugin-next": "^15.3.2",
+    "@playwright/test": "^1.52.0",
     "@svgr/webpack": "^8.1.0",
     "@tanstack/react-query-devtools": "^5.62.9",
     "@types/eslint": "^9.6.1",
