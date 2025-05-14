@@ -69,81 +69,81 @@ interface KakaoAddressApiResponse {
   }>
 }
 
-export async function searchAddress(
-  keyword: string,
-  lat: number,
-  lng: number,
-  page: string | number = 1,
-  size: string | number = 10
-) {
-  if (!keyword) return { keywordResults: [], addressResults: [] }
+// export async function searchAddress(
+//   keyword: string,
+//   lat: number,
+//   lng: number,
+//   page: string | number = 1,
+//   size: string | number = 10
+// ) {
+//   if (!keyword) return { keywordResults: [], addressResults: [] }
 
-  try {
-    const validPage = Number(page) > 0 ? Number(page) : 1
-    const validSize = Number(size) > 0 ? Number(size) : 10
+//   try {
+//     const validPage = Number(page) > 0 ? Number(page) : 1
+//     const validSize = Number(size) > 0 ? Number(size) : 10
 
-    const keywordResponse = await ky
-      .get('https://dapi.kakao.com/v2/local/search/keyword.json', {
-        headers: {
-          Authorization: `KakaoAK ${process.env.NEXT_PUBLIC_KAKAO_REST_API_KEY}`,
-        },
-        searchParams: {
-          query: keyword,
-          x: lng.toString(),
-          y: lat.toString(),
-          page: validPage.toString(),
-          size: validSize.toString(),
-        },
-      })
-      .json<KakaoKeywordResponse>()
+//     const keywordResponse = await ky
+//       .get('https://dapi.kakao.com/v2/local/search/keyword.json', {
+//         headers: {
+//           Authorization: `KakaoAK ${process.env.NEXT_PUBLIC_KAKAO_REST_API_KEY}`,
+//         },
+//         searchParams: {
+//           query: keyword,
+//           x: lng.toString(),
+//           y: lat.toString(),
+//           page: validPage.toString(),
+//           size: validSize.toString(),
+//         },
+//       })
+//       .json<KakaoKeywordResponse>()
 
-    if (keywordResponse.documents && keywordResponse.documents.length > 0) {
-      return { keywordResults: keywordResponse.documents, addressResults: [] }
-    }
+//     if (keywordResponse.documents && keywordResponse.documents.length > 0) {
+//       return { keywordResults: keywordResponse.documents, addressResults: [] }
+//     }
 
-    const addressResponse = await ky
-      .get('https://dapi.kakao.com/v2/local/search/address.json', {
-        headers: {
-          Authorization: `KakaoAK ${process.env.NEXT_PUBLIC_KAKAO_REST_API_KEY}`,
-        },
-        searchParams: { query: keyword },
-      })
-      .json<KakaoAddressResponse>()
+//     const addressResponse = await ky
+//       .get('https://dapi.kakao.com/v2/local/search/address.json', {
+//         headers: {
+//           Authorization: `KakaoAK ${process.env.NEXT_PUBLIC_KAKAO_REST_API_KEY}`,
+//         },
+//         searchParams: { query: keyword },
+//       })
+//       .json<KakaoAddressResponse>()
 
-    if (addressResponse.documents && addressResponse.documents.length > 0) {
-      return {
-        keywordResults: [],
-        addressResults: addressResponse.documents.map((doc) => ({
-          address_name: doc.address_name,
-          region_1depth_name:
-            doc.road_address?.region_1depth_name ||
-            doc.address?.region_1depth_name ||
-            '',
-          region_2depth_name:
-            doc.road_address?.region_2depth_name ||
-            doc.address?.region_2depth_name ||
-            '',
-          region_3depth_name:
-            doc.road_address?.region_3depth_name ||
-            doc.address?.region_3depth_name ||
-            '',
-          region_4depth_name:
-            doc.road_address?.region_4depth_name ||
-            doc.address?.region_4depth_name ||
-            '',
-          zone_code: doc.road_address?.zone_no || doc.address?.zone_no || '',
-          longitude: parseFloat(doc.x),
-          latitude: parseFloat(doc.y),
-        })),
-      }
-    }
+//     if (addressResponse.documents && addressResponse.documents.length > 0) {
+//       return {
+//         keywordResults: [],
+//         addressResults: addressResponse.documents.map((doc) => ({
+//           address_name: doc.address_name,
+//           region_1depth_name:
+//             doc.road_address?.region_1depth_name ||
+//             doc.address?.region_1depth_name ||
+//             '',
+//           region_2depth_name:
+//             doc.road_address?.region_2depth_name ||
+//             doc.address?.region_2depth_name ||
+//             '',
+//           region_3depth_name:
+//             doc.road_address?.region_3depth_name ||
+//             doc.address?.region_3depth_name ||
+//             '',
+//           region_4depth_name:
+//             doc.road_address?.region_4depth_name ||
+//             doc.address?.region_4depth_name ||
+//             '',
+//           zone_code: doc.road_address?.zone_no || doc.address?.zone_no || '',
+//           longitude: parseFloat(doc.x),
+//           latitude: parseFloat(doc.y),
+//         })),
+//       }
+//     }
 
-    return { keywordResults: [], addressResults: [] }
-  } catch (error) {
-    console.error('Kakao API 요청 실패:', error)
-    return { keywordResults: [], addressResults: [] }
-  }
-}
+//     return { keywordResults: [], addressResults: [] }
+//   } catch (error) {
+//     console.error('Kakao API 요청 실패:', error)
+//     return { keywordResults: [], addressResults: [] }
+//   }
+// }
 
 export async function fetchKakaoAddress(
   query: string

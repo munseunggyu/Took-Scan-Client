@@ -30,7 +30,7 @@ export function useIsButtonDisabled(
           shippingInfo.email &&
           validateEmail(shippingInfo.email) &&
           shippingInfo.address &&
-          shippingInfo.addressDetail
+          shippingInfo.address_detail
         )
       }
       return !(

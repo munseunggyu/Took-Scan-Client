@@ -6,10 +6,9 @@ import {
   Button,
   CheckButton,
   InputField,
-  SearchAddress,
   TitleLabel,
 } from '@tookscan/components'
-import { useAuth, useModal, useToast } from '@tookscan/hooks'
+import { useAuth, useToast } from '@tookscan/hooks'
 import { useEffect, useState } from 'react'
 
 const formatPhone = (phone: string) => {
@@ -68,12 +67,12 @@ const EditInfoPage = () => {
     setState((prev) => ({ ...prev, [key]: value }))
   }
   const { showToast } = useToast()
-  const { openModal, closeModal } = useModal()
+  // const { openModal, closeModal } = useModal()
 
   useEffect(() => {
     const fetchUserData = async () => {
       const data = await getUserDetail()
-      
+
       if (data) {
         const fetchedInfo = {
           recipient: data.name || '',
@@ -336,23 +335,23 @@ const EditInfoPage = () => {
             <Button
               size="md"
               className="whitespace-nowrap px-6 py-3"
-              onClick={() =>
-                openModal(
-                  <SearchAddress
-                    closeModal={closeModal}
-                    onChange={(e) => {
-                      const addressInput =
-                        document.querySelector<HTMLInputElement>(
-                          'input[name="address"]'
-                        )
-                      if (addressInput) {
-                        addressInput.value = e.target.value
-                      }
-                      handleInputChange('address', e.target.value)
-                    }}
-                  />
-                )
-              }
+              // onClick={() =>
+              //   openModal(
+              //     <SearchAddress
+              //       closeModal={closeModal}
+              //       onChange={(e) => {
+              //         const addressInput =
+              //           document.querySelector<HTMLInputElement>(
+              //             'input[name="address"]'
+              //           )
+              //         if (addressInput) {
+              //           addressInput.value = e.target.value
+              //         }
+              //         handleInputChange('address', e.target.value)
+              //       }}
+              //     // />
+              //   )
+              // }
             >
               주소 검색
             </Button>
