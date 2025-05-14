@@ -5,7 +5,7 @@ import { Error } from '@/components'
 import { termsData } from '@/components/Terms'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { Accordion, Button } from '@tookscan/components'
-import { useToast } from '@tookscan/hooks'
+
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useState } from 'react'
 
@@ -14,7 +14,9 @@ const ScanAgreePage = () => {
   const router = useRouter()
   const order = searchParams.get('order') || ''
   const name = searchParams.get('name') || ''
-  const { showToast } = useToast()
+
+  const [toastOpen, setToastOpen] = useState(false)
+  const [toastMessage, setToastMessage] = useState('')
 
   const [accepted, setAccepted] = useState(false)
 
@@ -33,11 +35,9 @@ const ScanAgreePage = () => {
         )
     },
     onError: (error) => {
-      showToast(
-        error.message || '스캔을 시작할 수 없습니다.',
-        'error',
-        'warning-2'
-      )
+      setToastMessage(error.message || '스캔을 시작할 수 없습니다.')
+      setToastOpen(true)
+      setTimeout(() => setToastOpen(false), 2000)
     },
   })
 
@@ -55,6 +55,17 @@ const ScanAgreePage = () => {
 
   return (
     <div className="mx-auto w-full items-center justify-center px-[1rem] py-[5rem] lg:px-[9rem]">
+      {toastOpen && (
+        <div
+          className="body2 fixed bottom-20 left-1/2 z-[9999] flex w-fit -translate-x-1/2 items-center justify-center rounded-3xl bg-black/60 px-8 py-2 text-white"
+          style={{
+            textAlign: 'center',
+            whiteSpace: 'pre',
+          }}
+        >
+          {toastMessage}
+        </div>
+      )}
       {/* 상단 안내 문구 영역 */}
       <div className="flex flex-col items-center">
         <div className="text-blue-primary title2">스캔을 시작해주세요!</div>

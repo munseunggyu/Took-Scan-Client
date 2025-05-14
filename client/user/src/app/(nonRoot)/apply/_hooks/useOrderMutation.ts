@@ -1,9 +1,21 @@
 // /app/(nonRoot)/apply/_hooks/useOrderMutation.ts
 'use client'
 
-import { useMutation } from '@tanstack/react-query'
 import { postOrder } from '@/api/order'
-import type { OrderRequest, OrderResponse } from '@/types/api/order'
+import type { OrderRequest } from '@/types/api/order'
+import { useMutation } from '@tanstack/react-query'
+
+interface OrderResponse {
+  success: boolean
+  data: {
+    order_id: string
+    order_number: string
+  }
+  error?: {
+    code: number
+    message: string
+  }
+}
 
 interface UseOrderMutationParams {
   onSuccess: (response: OrderResponse) => void

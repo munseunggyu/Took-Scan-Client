@@ -150,11 +150,22 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
 
   // 컴포넌트 최상위에서 선언
   const orderMutation = useOrderMutation({
-    onSuccess: () => {
-      goToNextStep()
-      window.location.href = '/profile/order'
+    onSuccess: (response) => {
+      if (response.success) {
+        const orderNumber = response.data?.order_number
+        alert(`주문이 성공적으로 완료되었습니다.\n주문번호: ${orderNumber}`)
+        goToNextStep()
+        window.location.href = '/profile/order'
+      } else {
+        alert(
+          `주문 실패: ${response.error?.message || '알 수 없는 오류가 발생했습니다.'}`
+        )
+      }
     },
-    onError: () => alert('주문에 실패했습니다.'),
+    onError: (error) => {
+      console.error('Order error:', error)
+      alert('주문 처리 중 오류가 발생했습니다. 다시 시도해주세요.')
+    },
   })
 
   const handleOrder = () => {

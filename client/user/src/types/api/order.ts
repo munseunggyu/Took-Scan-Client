@@ -4,7 +4,6 @@ import type { Common, PageInfo } from '@tookscan/types'
 export interface OrderRequest {
   documents: {
     name: string
-    request: string
     page_prediction: number
     recovery_option: 'DISCARD' | 'RAW' | 'SPRING'
   }[]
@@ -26,14 +25,12 @@ export interface OrderRequest {
     }
   }
   coupon_id?: number | null
+  is_one_day_scan?: boolean
 }
 
 export type OrderResponse = Common<{
   order_number: string
-  name: string
-  payment_prediction: number
-  email: string
-  address: string
+  order_id: string
 }>
 
 export type GetOrderListRes = Common<{

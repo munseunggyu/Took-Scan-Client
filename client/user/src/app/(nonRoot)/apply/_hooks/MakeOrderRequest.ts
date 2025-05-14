@@ -10,7 +10,6 @@ export function makeOrderRequest(books: Books[], shippingInfo: ShippingInfo) {
   const orderRequest: OrderRequest = {
     documents: books.map((book) => ({
       name: book.name,
-      request: '',
       page_prediction: book.pages ?? 0,
       recovery_option: book.restoreOption?.toUpperCase() as
         | 'DISCARD'
@@ -19,9 +18,9 @@ export function makeOrderRequest(books: Books[], shippingInfo: ShippingInfo) {
     })),
     delivery_info: {
       receiver_name: shippingInfo.recipient,
-      phone_number: shippingInfo.phone.replace(/-/g, ''),
+      phone_number: shippingInfo.phone.replace(/\D/g, ''),
       email: shippingInfo.email || '',
-      request: shippingInfo.request,
+      request: shippingInfo.request || '',
       address: {
         address_name: shippingInfo.address?.address_name || '',
         address_detail: shippingInfo.address?.address_detail || '',
@@ -34,6 +33,8 @@ export function makeOrderRequest(books: Books[], shippingInfo: ShippingInfo) {
         zone_code: shippingInfo.address?.zone_code || '',
       },
     },
+    coupon_id: 0,
+    is_one_day_scan: true,
   }
   return orderRequest
 }

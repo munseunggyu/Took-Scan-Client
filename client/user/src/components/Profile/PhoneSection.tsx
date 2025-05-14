@@ -50,6 +50,8 @@ export function PhoneSection({
     handleSendAuthCode,
     handleVerifyAuthCode,
     isSendButtonCooldown,
+    toastOpen,
+    toastMessage,
   } = usePhoneVerification({
     recipient: shippingInfo.recipient,
     phone: shippingInfo.phone,
@@ -181,6 +183,17 @@ export function PhoneSection({
   ])
   return (
     <>
+      {toastOpen && (
+        <div
+          className="body2 fixed bottom-20 left-1/2 z-[9999] flex w-fit -translate-x-1/2 items-center justify-center rounded-3xl bg-black/60 px-8 py-2 text-white"
+          style={{
+            textAlign: 'center',
+            whiteSpace: 'pre',
+          }}
+        >
+          {toastMessage}
+        </div>
+      )}
       <TitleLabel
         size="lg"
         type="default"

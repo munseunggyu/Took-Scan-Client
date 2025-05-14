@@ -38,8 +38,6 @@ export function useUserInfoSync(
       const next = !prev
       if (next) {
         setShippingInfo(defaultInfo)
-      } else {
-        setShippingInfo(INITIAL_SHIPPING_INFO)
       }
       return next
     })
