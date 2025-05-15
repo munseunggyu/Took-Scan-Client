@@ -4,7 +4,7 @@ import { applyCoupon } from '@/api'
 import { Button, InputField } from '@tookscan/components'
 import { discountCost, formatWon } from '@tookscan/utils'
 import clsx from 'clsx'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useApplyFunnelStore } from '../../../_stores/useApplyFunnelStore'
 
 export function CouponSection() {
@@ -23,7 +23,7 @@ export function CouponSection() {
     try {
       const res = await applyCoupon(coupon)
       if (res.success) {
-        updateCoupon(res.data)
+        updateCoupon(res.data, coupon)
 
         setMsg(
           `쿠폰을 적용해서 ${formatWon(discountCost(context.books, res.data))} 할인 받았어요!`
@@ -41,8 +41,17 @@ export function CouponSection() {
   }
 
   {
-    /* TUK1LQFHKR */
+    /* strinVYOE6 */
   }
+
+  useEffect(() => {
+    if (couponInfo) {
+      setCoupon(couponInfo.code)
+      setMsg(
+        `쿠폰을 적용해서 ${formatWon(discountCost(context.books, couponInfo))} 할인 받았어요!`
+      )
+    }
+  }, [couponInfo, context.books])
   return (
     <div className="space-y-2 rounded-xl bg-white p-4">
       <div className="space-y-[2px]">

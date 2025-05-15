@@ -15,7 +15,7 @@ export interface FunnelContext {
   books: Books[]
   shippingInfo?: ShippingInfo // ShippingInfo.coupon은 string이어야 함
   terms?: ApplyTerms
-  couponInfo?: Coupon
+  couponInfo?: Coupon & { code: string }
   user?: {
     name: string
     phone: string

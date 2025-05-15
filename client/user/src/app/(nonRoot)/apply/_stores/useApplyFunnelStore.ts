@@ -17,7 +17,7 @@ export interface ApplyFunnelState {
   toggleAllBookChecked: () => void
   onedayScan: boolean
   setOnedayScan: (onedayScan: boolean) => void
-  updateCoupon: (coupon: Coupon) => void
+  updateCoupon: (coupon: Coupon, code: string) => void
   editBook: (id: string, book: Books) => void
   addBook: (newBook: Books) => void
 }
@@ -85,9 +85,12 @@ export const useApplyFunnelStore = create<ApplyFunnelState>((set) => ({
         },
       }
     }),
-  updateCoupon: (coupon) =>
+  updateCoupon: (coupon, code) =>
     set((state) => ({
-      context: { ...state.context, couponInfo: coupon },
+      context: {
+        ...state.context,
+        couponInfo: { ...coupon, code },
+      },
     })),
   reset: () =>
     set(() => ({ step: 'Step1', context: { books: [] }, onedayScan: false })),
