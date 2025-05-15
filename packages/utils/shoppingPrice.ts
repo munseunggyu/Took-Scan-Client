@@ -77,6 +77,9 @@ export const discountCost = (books: Books[], couponInfo?: Coupon) => {
   if (couponInfo.type === 'AMOUNT') {
     return Math.max(totalCost - couponInfo.discount_price, 0)
   }
+  if (couponInfo.type === 'DELIVERY_PRICE_FREE') {
+    return deliveryCost(books) > 0 ? DELIVERY_PRICE : 0
+  }
   return 0
 }
 
