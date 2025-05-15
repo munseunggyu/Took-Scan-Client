@@ -5,7 +5,17 @@ import type { OrderRequest } from '@/types/api/order'
 import type { ShippingInfo } from '@/types/book'
 import type { Books } from '@tookscan/types'
 
-export function makeOrderRequest(books: Books[], shippingInfo: ShippingInfo) {
+export function makeOrderRequest({
+  books,
+  shippingInfo,
+  onedayScan,
+  couponId,
+}: {
+  books: Books[]
+  shippingInfo: ShippingInfo
+  onedayScan: boolean
+  couponId?: number
+}) {
   // 만약 더 복잡한 로직이 생긴다면 여기에 작성
   const orderRequest: OrderRequest = {
     documents: books.map((book) => ({
@@ -33,8 +43,8 @@ export function makeOrderRequest(books: Books[], shippingInfo: ShippingInfo) {
         zone_code: shippingInfo.address?.zone_code || '',
       },
     },
-    coupon_id: 0,
-    is_one_day_scan: true,
+    coupon_id: couponId,
+    is_one_day_scan: onedayScan,
   }
   return orderRequest
 }

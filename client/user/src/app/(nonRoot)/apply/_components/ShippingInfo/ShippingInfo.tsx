@@ -18,12 +18,12 @@ import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 
 import { getUserSummaries } from '@/api'
 import { updateUserDetail } from '@/api/user'
-import { makeOrderRequest } from '@/app/(nonRoot)/apply/_hooks/MakeOrderRequest'
 import { useOrderMutation } from '@/app/(nonRoot)/apply/_hooks/useOrderMutation'
 import type { UserDetailFetchRequest } from '@/types/api/user'
 import { INITIAL_SHIPPING_INFO } from '@/types/book'
 import { ConsentLabel } from '@tookscan/components'
 import { useBottomSheet } from '@tookscan/hooks/useBottomSheet'
+import { makeOrderRequest } from '../../_hooks/MakeOrderRequest'
 import { DeliveryRequestModal } from '../Modal/DeliveryRequest'
 import { EditInfoModal } from '../Modal/EditInfoModal'
 import { TermsAgreementModal } from '../Modal/TermsAgreementModal'
@@ -35,7 +35,7 @@ interface ShippingInfoProps {
 }
 
 export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
-  const { context, setStep } = useApplyFunnelStore()
+  const { context, setStep, onedayScan } = useApplyFunnelStore()
   const [shippingInfo, setShippingInfo] = useState<ShippingInfoType>(() => {
     return INITIAL_SHIPPING_INFO
   })
@@ -173,7 +173,12 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
   })
 
   const handleOrder = () => {
-    const orderRequest = makeOrderRequest(context.books, shippingInfo)
+    const orderRequest = makeOrderRequest({
+      books: context.books,
+      shippingInfo,
+      onedayScan: onedayScan,
+      couponId: context.couponInfo?.id,
+    })
     orderMutation.mutate(orderRequest)
   }
 
