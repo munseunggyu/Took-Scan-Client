@@ -13,6 +13,7 @@ interface EmailSectionProps {
   onEmailTested: (isTested: boolean) => void
   isSameAsDefault: boolean
   onEditClick: () => void
+  defaultInfo: ShippingInfoType
 }
 
 export function EmailSection({
@@ -21,8 +22,11 @@ export function EmailSection({
   onEmailTested,
   isSameAsDefault,
   onEditClick,
+  defaultInfo,
 }: EmailSectionProps) {
-  const [isEditing, setIsEditing] = useState(false)
+  const [isEditing, setIsEditing] = useState(
+    isSameAsDefault && !defaultInfo?.email
+  )
   const [testEmailCount, setTestEmailCount] = useState(0)
   const [cooldown, setCooldown] = useState(0)
   const [blockUntil, setBlockUntil] = useState<number | null>(null)
@@ -131,6 +135,13 @@ export function EmailSection({
     buttonText = `${min}분 ${sec}초 후에 다시 시도해주세요`
   }
 
+  useEffect(() => {
+    if (isSameAsDefault) {
+      if (!defaultInfo?.email) setIsEditing(true)
+      else setIsEditing(false)
+    }
+  }, [isSameAsDefault, defaultInfo?.email])
+
   return (
     <>
       <TitleLabel
@@ -154,7 +165,7 @@ export function EmailSection({
         <div className="flex flex-col gap-2">
           <InputField
             type="simple"
-            value={shippingInfo?.email || ''}
+            value={shippingInfo?.email ?? ''}
             onChange={handleEmailChange}
             placeholder="email@example.com"
             readOnly={!isEditing}

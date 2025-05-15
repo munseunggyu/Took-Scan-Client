@@ -57,8 +57,12 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
     }
   }, [data])
 
-  const { isSameAsDefault, handleSyncUserInfoToggle, handleEditClick } =
-    useUserInfoSync(shippingInfo, setShippingInfo)
+  const {
+    isSameAsDefault,
+    handleSyncUserInfoToggle,
+    handleEditClick,
+    defaultInfo,
+  } = useUserInfoSync(shippingInfo, setShippingInfo)
 
   const updateContext = useMemo(
     () =>
@@ -233,6 +237,7 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
             isSameAsDefault={isSameAsDefault}
             onEditClick={handleEditClick}
             onEmailTested={setIsEmailTested}
+            defaultInfo={defaultInfo}
           />
 
           {/* (5) 주소 입력 */}
@@ -245,6 +250,7 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
             onRequestClick={handleDeliveryRequestClick}
             deliveryRequest={deliveryRequest}
             isDirectInput={deliveryRequest === '직접 입력'}
+            defaultInfo={defaultInfo}
           />
 
           {/* 해당 영역에서 버튼 클릭 시 다음 단계로 이동 */}

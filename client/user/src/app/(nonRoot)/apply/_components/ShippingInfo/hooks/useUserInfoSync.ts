@@ -55,6 +55,7 @@ export function useUserInfoSync(
     handleEditClick,
     isLoading,
     isError,
+    defaultInfo,
   }
 }
 

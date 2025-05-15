@@ -27,6 +27,7 @@ interface AddressSectionProps {
   onRequestClick: () => void
   deliveryRequest: string
   isDirectInput: boolean
+  defaultInfo: ShippingInfoType
 }
 
 export function AddressSection({
@@ -38,9 +39,17 @@ export function AddressSection({
   isSameAsDefault,
   deliveryRequest,
   isDirectInput,
+  defaultInfo,
 }: AddressSectionProps) {
   const { openModal, closeModal } = useModal()
-  const [isEditing, setIsEditing] = useState(false)
+  const addressMissing =
+    !defaultInfo?.address?.address_name ||
+    !defaultInfo?.address?.zone_code ||
+    !defaultInfo?.address?.region_1depth_name ||
+    !defaultInfo?.address?.region_2depth_name ||
+    !defaultInfo?.address?.region_3depth_name
+
+  const [isEditing, setIsEditing] = useState(isSameAsDefault && addressMissing)
   const [customRequest, setCustomRequest] = useState('')
 
   const handleEditToggle = () => {
@@ -103,6 +112,13 @@ export function AddressSection({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isDirectInput]) // deliveryRequest는 의도적으로 제외
 
+  useEffect(() => {
+    if (isSameAsDefault) {
+      if (addressMissing) setIsEditing(true)
+      else setIsEditing(false)
+    }
+  }, [isSameAsDefault, addressMissing])
+
   if (!hasNonDropBooks(context.books)) {
     return null
   }
@@ -129,7 +145,7 @@ export function AddressSection({
       <div className="flex flex-row gap-2">
         <InputField
           type="simple"
-          value={shippingInfo?.address?.zone_code || ''}
+          value={shippingInfo?.address?.zone_code ?? ''}
           onChange={(e) => {
             if (shippingInfo?.address) {
               handleChange('address', {
@@ -153,7 +169,7 @@ export function AddressSection({
       </div>
       <InputField
         type="simple"
-        value={shippingInfo?.address?.address_name || ''}
+        value={shippingInfo?.address?.address_name ?? ''}
         onChange={(e) => {
           if (shippingInfo?.address) {
             handleChange('address', {
@@ -168,7 +184,7 @@ export function AddressSection({
       />
       <InputField
         type="simple"
-        value={shippingInfo?.address?.address_detail || ''}
+        value={shippingInfo?.address?.address_detail ?? ''}
         onChange={(e) => {
           if (shippingInfo?.address) {
             handleChange('address', {
