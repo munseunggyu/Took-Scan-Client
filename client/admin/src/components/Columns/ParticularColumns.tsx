@@ -72,6 +72,8 @@ export const ParticularColumns = (
             onBlur={() => {
               changeDocumentsData('name', localValue, id)
             }}
+            type="text"
+            inputMode="text"
           />
         )
       },
@@ -91,6 +93,7 @@ export const ParticularColumns = (
             className={'w-full rounded-md border p-2 outline-none'}
             disabled={!editMode}
             type="number"
+            inputMode="numeric"
             onChange={(e) => {
               setLocalValue(Number(e.target.value))
             }}

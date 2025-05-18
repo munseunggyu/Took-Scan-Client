@@ -43,10 +43,7 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
           className="h2 w-full rounded-none"
           onClick={goToNextStep}
         >
-          {formatWon(
-            finalCost(context.books, context.couponInfo, onedayScan),
-            false
-          )}{' '}
+          {formatWon(finalCost(context.books, context.couponInfo, onedayScan))}
           주문하기
         </Button>
       </BottomActionBar>
