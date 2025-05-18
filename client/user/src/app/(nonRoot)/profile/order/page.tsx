@@ -1,38 +1,37 @@
 'use client'
 
-import { getOrderList } from '@/api'
 import type { Order } from '@/types'
-import { useQuery } from '@tanstack/react-query'
-import { Icon } from '@tookscan/components'
-import { useMemo, useState } from 'react'
+import { Icon, Skeleton } from '@tookscan/components'
+import { useEffect, useState } from 'react'
+import { useInView } from 'react-intersection-observer'
 import { OrderCard } from './_components/OrderCard'
-
-const PAGE_SIZE = 12
+import { useInfiniteGetOrderList } from './_hooks/useInfiniteGetOrderList'
 
 const OrderHistory = () => {
   const [sortOption, setSortOption] = useState<'desc' | 'asc'>('desc')
-  const [currentPage, setCurrentPage] = useState(1)
-  const keyword = ''
+  const {
+    orderList,
+    isLoading,
+    showMoreContent,
+    isMoreContent,
+    isMoreBtnClick,
+  } = useInfiniteGetOrderList()
 
-  const { data: ordersResponse, isLoading } = useQuery({
-    queryKey: ['orderList', sortOption, currentPage],
-    queryFn: () =>
-      getOrderList(currentPage, PAGE_SIZE, keyword, 'createdAt', sortOption),
+  // Intersection Observer 설정
+  const { ref, inView } = useInView({
+    threshold: 0.1,
+    triggerOnce: true,
   })
 
-  const orders = ordersResponse?.data?.orders || []
-  const pageInfo = ordersResponse?.data?.page_info
-  const totalPages = pageInfo?.total_page ?? 0
+  // inView가 true이고 더 불러올 콘텐츠가 있을 때 다음 콘텐츠 로드
+  useEffect(() => {
+    if (inView && isMoreContent && !isLoading) {
+      showMoreContent()
+    }
+  }, [inView, isMoreContent, isLoading, showMoreContent])
 
-  const pages = useMemo(
-    () => Array.from({ length: totalPages }, (_, i) => i + 1),
-    [totalPages]
-  )
-
-  const handlePageClick = (page: number) => setCurrentPage(page)
-  const handlePrev = () => currentPage > 1 && setCurrentPage(currentPage - 1)
-  const handleNext = () =>
-    currentPage < totalPages && setCurrentPage(currentPage + 1)
+  const orders = orderList || []
+  const skeletonArr = new Array(10).fill(1)
 
   return (
     <div className="mx-auto w-full px-4">
@@ -53,50 +52,40 @@ const OrderHistory = () => {
       </div>
 
       {/* 주문 카드들 */}
-      <div className="w-full space-y-4">
+      <div className="w-full">
         {orders.length === 0 && !isLoading && (
           <div className="flex w-full flex-row items-center gap-3 rounded-3xl bg-white p-[24px] shadow md:p-[32px]">
             <Icon id="clipboard-list" width={24} height={24} />
             주문 내역이 없습니다.
           </div>
         )}
-        {orders?.map((order: Order) => (
-          <OrderCard key={order.id} data={order} />
-        ))}
-      </div>
-
-      {/* 페이지네이션 */}
-      {totalPages > 1 && (
-        <div className="mt-6 flex items-center justify-center space-x-4">
-          <button
-            onClick={handlePrev}
-            disabled={currentPage === 1}
-            className="text-gray-500 hover:text-blue-500"
-          >
-            Prev
-          </button>
-          {pages.map((pageNum) => (
-            <button
-              key={pageNum}
-              onClick={() => handlePageClick(pageNum)}
-              className={`cursor-pointer text-sm ${
-                currentPage === pageNum
-                  ? 'font-semibold text-blue-500'
-                  : 'text-gray-700 hover:text-blue-500'
-              }`}
-            >
-              {pageNum}
-            </button>
+        <ul className="list-none space-y-2">
+          {orders?.map((order: Order, idx) => (
+            <li key={order.id}>
+              {idx === 0 ? (
+                <div className="btn1 text-text-alternative mb-2">
+                  {order.order_date.split(' ')[0]}
+                </div>
+              ) : orders[idx - 1].order_date.split(' ')[0] ===
+                order.order_date.split(' ')[0] ? null : (
+                <div className="btn1 text-text-alternative mb-2 mt-4">
+                  {order.order_date.split(' ')[0]}
+                </div>
+              )}
+              <OrderCard data={order} />
+            </li>
           ))}
-          <button
-            onClick={handleNext}
-            disabled={currentPage === totalPages}
-            className="text-gray-500 hover:text-blue-500"
-          >
-            Next
-          </button>
-        </div>
-      )}
+          {(isLoading || isMoreBtnClick) &&
+            skeletonArr.map((_, index) => (
+              <li key={index}>
+                <Skeleton className="h-[235px] w-full" />
+              </li>
+            ))}
+        </ul>
+
+        {/* Intersection Observer 타겟 요소 */}
+        {isMoreContent && <div ref={ref} className="h-4 w-full" />}
+      </div>
     </div>
   )
 }

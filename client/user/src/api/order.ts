@@ -24,18 +24,21 @@ export const postOrder = async (
   }
 }
 
-export const getOrderList = async (
-  page: number,
-  size: number,
-  search: string | null = '',
-  sort: 'createdAt' = 'createdAt',
-  direction: 'desc' | 'asc' = 'desc'
-): Promise<GetOrderListRes> => {
+export const getOrderList = async ({
+  page,
+  size,
+  sort,
+  direction,
+}: {
+  page: number
+  size: number
+  sort: 'createdAt'
+  direction: 'desc' | 'asc'
+}): Promise<GetOrderListRes> => {
   const response = await httpInstance.get('users/orders/overviews', {
     searchParams: {
       page,
       size,
-      search: search ?? '',
       sort,
       direction,
     },
