@@ -36,7 +36,7 @@ const createApiClient = (
               status: res.status,
               statusText: res.statusText,
             })
-            throw new Error(`[Response Error]: ${res.status} ${res.statusText}`)
+            throw res
           }
           return res
         },

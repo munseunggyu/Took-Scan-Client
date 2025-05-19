@@ -142,6 +142,12 @@ async function proxyRequest(
         )
         return NextResponse.redirect(new URL('/auth/login', request.url))
       }
+    } else if (error instanceof Response) {
+      // kyInstance에서 에러로 Response 객체를 던진 경우
+      return new NextResponse(error.body, {
+        status: error.status,
+        headers: error.headers,
+      })
     } else if (error) {
       backendResponse = error
       return NextResponse.json(error, { status: error.status })
