@@ -94,6 +94,7 @@ export const ParticularColumns = (
             disabled={!editMode}
             type="number"
             inputMode="numeric"
+            pattern="[0-9]*"
             onChange={(e) => {
               setLocalValue(Number(e.target.value))
             }}
