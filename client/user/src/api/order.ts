@@ -2,6 +2,7 @@ import type {
   ApplyCouponRes,
   DeliveryRes,
   GetOrderDetailRes,
+  GetOrderListParams,
   GetOrderListRes,
   OrderRequest,
   OrderResponse,
@@ -28,20 +29,26 @@ export const getOrderList = async ({
   page,
   size,
   sort,
-  direction,
-}: {
-  page: number
-  size: number
-  sort: 'createdAt'
-  direction: 'desc' | 'asc'
+  startDate,
+  endDate,
+  orderStatus,
+}: GetOrderListParams & {
+  page?: number
 }): Promise<GetOrderListRes> => {
+  const searchParams: Record<string, string | number | boolean> = {
+    page: page!,
+    size,
+    sort,
+    direction: 'desc',
+    ...(startDate && { startDate }),
+    ...(endDate && { endDate }),
+    ...(orderStatus &&
+      orderStatus !== 'all' && {
+        'order-status': orderStatus,
+      }),
+  }
   const response = await httpInstance.get('users/orders/overviews', {
-    searchParams: {
-      page,
-      size,
-      sort,
-      direction,
-    },
+    searchParams,
   })
   return response.json()
 }

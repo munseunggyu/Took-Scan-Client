@@ -52,6 +52,29 @@ export const steps = [
   },
 ]
 
+export const orderStatusSteps = [
+  {
+    label: '주문 완료',
+    value: 'APPLY_COMPLETED',
+  },
+  {
+    label: '결제 대기',
+    value: 'PAYMENT_WAITING',
+  },
+  {
+    label: '결제 완료',
+    value: 'PAYMENT_COMPLETED',
+  },
+  {
+    label: '스캔 완료',
+    value: 'ALL_COMPLETED',
+  },
+  {
+    label: '주문 취소',
+    value: 'CANCEL',
+  },
+]
+
 export const orderInfo = (data: {
   document_description: string
   order_number: string

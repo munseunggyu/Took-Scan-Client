@@ -1,4 +1,4 @@
-import type { Coupon, Order } from '@/types/order'
+import type { Coupon, Order, OrderStatus } from '@/types/order'
 import type { Common, PageInfo } from '@tookscan/types'
 
 export interface OrderRequest {
@@ -32,6 +32,15 @@ export type OrderResponse = Common<{
   order_number: string
   order_id: string
 }>
+
+export type GetOrderListParams = {
+  size: number
+  sort: string
+  orderStatus: OrderStatus | 'all'
+  searchDuration: string
+  startDate?: string
+  endDate?: string
+}
 
 export type GetOrderListRes = Common<{
   orders: Order[]
