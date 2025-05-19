@@ -92,7 +92,7 @@ export const ParticularColumns = (
             value={localValue}
             className={'w-full rounded-md border p-2 outline-none'}
             disabled={!editMode}
-            type="number"
+            type="tel"
             inputMode="numeric"
             pattern="[0-9]*"
             onChange={(e) => {
