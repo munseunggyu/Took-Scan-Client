@@ -6,7 +6,7 @@ interface Props {
   handlePrevPage: () => void
   stepData: Record<string, { title?: string; description?: string }>
   title?: string
-  currentStep: string
+  currentStep?: string
   totalStep?: number
 }
 
@@ -18,8 +18,10 @@ const SetpSection = ({
   totalStep,
 }: Props) => {
   const { isLargeScreen } = useIsMobile()
-  const stepLength = Object.keys(stepData).length
-  const currentStepIndex = Object.keys(stepData).indexOf(currentStep) + 1
+  const stepKeys = Object.keys(stepData)
+  const stepLength = stepKeys.length
+  const currentStepKey = currentStep ?? stepKeys[0]
+  const currentStepIndex = stepKeys.indexOf(currentStepKey) + 1
 
   return (
     <div
@@ -41,9 +43,11 @@ const SetpSection = ({
           />{' '}
           <span className="relative top-0.5">이전</span>
         </button>
-        <span>
-          {currentStepIndex}/{totalStep ?? stepLength}
-        </span>
+        {stepLength > 1 && currentStep && (
+          <span>
+            {currentStepIndex}/{totalStep ?? stepLength}
+          </span>
+        )}
       </div>
       <div className="space-y-2 pb-4">
         {title && (
@@ -52,15 +56,15 @@ const SetpSection = ({
           </h2>
         )}
         <p className={clsx('title2 whitespace-break-spaces font-bold')}>
-          {stepData[currentStep].title || '잘못된 단계입니다.'}
+          {stepData[currentStepKey].title || '잘못된 단계입니다.'}
         </p>
-        {stepData[currentStep]?.description && (
+        {stepData[currentStepKey]?.description && (
           <p
             className={clsx(
               'text-text-alternative body2 !mt-1 whitespace-break-spaces'
             )}
           >
-            {stepData[currentStep].description}
+            {stepData[currentStepKey].description}
           </p>
         )}
       </div>
