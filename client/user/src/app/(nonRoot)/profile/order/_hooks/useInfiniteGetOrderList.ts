@@ -1,14 +1,14 @@
 import { getOrderList } from '@/api'
-import type { Order, OrderStatus } from '@/types'
+import type { GetOrderListParams, Order, OrderStatus } from '@/types'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
 
 export const useInfiniteGetOrderList = () => {
   const [isMoreBtnClick, setIsMoreBtnClick] = useState(false)
-  const [searchParams, setSearchParams] = useState({
+
+  const [searchParams, setSearchParams] = useState<GetOrderListParams>({
     size: 12,
     sort: 'createdAt' as const,
-    direction: 'desc' as const,
     orderStatus: 'all' as OrderStatus | 'all',
     searchDuration: 'all',
   })
@@ -31,53 +31,9 @@ export const useInfiniteGetOrderList = () => {
       searchParams.searchDuration,
     ],
     queryFn: ({ pageParam }) => {
-      let startDate = undefined
-      let endDate = undefined
-      if (searchParams.searchDuration === 'all') {
-        startDate = undefined
-        endDate = undefined
-      }
-      if (searchParams.searchDuration === 'week') {
-        startDate = new Date().toISOString().split('T')[0]
-        endDate = new Date(new Date().setDate(new Date().getDate() + 7))
-          .toISOString()
-          .split('T')[0]
-      }
-      if (searchParams.searchDuration === '1month') {
-        startDate = new Date().toISOString().split('T')[0]
-        endDate = new Date(new Date().setMonth(new Date().getMonth() + 1))
-          .toISOString()
-          .split('T')[0]
-      }
-      if (searchParams.searchDuration === '3months') {
-        startDate = new Date().toISOString().split('T')[0]
-        endDate = new Date(new Date().setMonth(new Date().getMonth() + 3))
-          .toISOString()
-          .split('T')[0]
-      }
-      if (searchParams.searchDuration === '6months') {
-        startDate = new Date().toISOString().split('T')[0]
-        endDate = new Date(new Date().setMonth(new Date().getMonth() + 6))
-          .toISOString()
-          .split('T')[0]
-      }
-      if (searchParams.searchDuration === '1year') {
-        startDate = new Date().toISOString().split('T')[0]
-        endDate = new Date(new Date().setFullYear(new Date().getFullYear() + 1))
-          .toISOString()
-          .split('T')[0]
-      }
-      if (searchParams.searchDuration === '3years') {
-        startDate = new Date().toISOString().split('T')[0]
-        endDate = new Date(new Date().setFullYear(new Date().getFullYear() + 3))
-          .toISOString()
-          .split('T')[0]
-      }
       return getOrderList({
         ...searchParams,
         page: pageParam,
-        startDate,
-        endDate,
       })
     },
     getNextPageParam: (_, allPages) => {
@@ -108,6 +64,12 @@ export const useInfiniteGetOrderList = () => {
 
   const totalCount = pageInfo?.total_item || 0
 
+  const statusCount = data?.pages[0]?.data?.status_count || {
+    scan_waiting: 0,
+    scan_in_progress: 0,
+    scan_completed: 0,
+  }
+
   const isMoreContent = (orderList?.length || 0) < totalCount
 
   return {
@@ -125,5 +87,6 @@ export const useInfiniteGetOrderList = () => {
     setSearchParams,
     pageInfo,
     searchParams,
+    statusCount,
   }
 }

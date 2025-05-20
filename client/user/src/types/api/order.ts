@@ -42,9 +42,16 @@ export type GetOrderListParams = {
   endDate?: string
 }
 
+export interface GetOrderStatusCount {
+  scan_completed: number
+  scan_in_progress: number
+  scan_waiting: number
+}
+
 export type GetOrderListRes = Common<{
   orders: Order[]
   page_info: PageInfo
+  status_count: GetOrderStatusCount
 }>
 
 export type GetOrderDetailRes = Common<Order>
