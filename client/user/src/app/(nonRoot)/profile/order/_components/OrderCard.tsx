@@ -3,16 +3,54 @@
 import { CheckoutPage, StatusMessage } from '@/components'
 import type { Order } from '@/types'
 import { Button, Divider, Icon } from '@tookscan/components'
-import { useCopy, useModal } from '@tookscan/hooks'
+import { useBottomSheet, useCopy, useModal } from '@tookscan/hooks'
 import { formatWon, restoreOptions } from '@tookscan/utils'
 import { StatusSection } from '.'
+import { useDeleteOrder } from '../../_hooks'
 
 export const OrderCard = ({ data }: { data: Order }) => {
+  const { mutate: cancelOrder } = useDeleteOrder()
   const copy = useCopy()
   const { openModal } = useModal()
+  const { open, close } = useBottomSheet()
 
   const handlePayment = () => {
     openModal(<CheckoutPage data={data} />)
+  }
+
+  const handleCancelOrder = () => {
+    open(
+      <div className="">
+        <div className="min-h-[184px] space-y-4 p-8">
+          <strong className="h1">주문을 취소 하시겠어요?</strong>
+          <p className="body2">
+            주문을 취소하시면 작성하신 내용이 모두 사라져서 처음부터 다시
+            작성해야 해요.
+          </p>
+        </div>
+        <div className="flex">
+          <Button
+            onClick={close}
+            variant="secondary"
+            size="md"
+            className="btn1 w-full rounded-none"
+          >
+            유지하기
+          </Button>
+          <Button
+            variant="primary"
+            size="md"
+            className="btn1 w-full rounded-none"
+            onClick={() => {
+              cancelOrder(data.id)
+              close()
+            }}
+          >
+            삭제하기
+          </Button>
+        </div>
+      </div>
+    )
   }
 
   const orderStatusSteps = [
@@ -117,9 +155,11 @@ export const OrderCard = ({ data }: { data: Order }) => {
             </div>
           )}
         </div>
-        <button>
-          <Icon width={16} height={16} id="close" className="text-black" />
-        </button>
+        {data.order_status === 'APPLY_COMPLETED' && (
+          <button onClick={handleCancelOrder}>
+            <Icon width={16} height={16} id="close" className="text-black" />
+          </button>
+        )}
       </div>
 
       <Divider />

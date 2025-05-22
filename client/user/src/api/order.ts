@@ -93,3 +93,8 @@ export const applyCoupon = async (coupon: string): Promise<ApplyCouponRes> => {
   })
   return response.json()
 }
+
+export const cancelOrder = async (orderId: string) => {
+  const response = await httpInstance.patch(`users/orders/${orderId}/cancel`)
+  return response.json()
+}
