@@ -74,15 +74,3 @@ export const orderStatusSteps = [
     value: 'CANCEL',
   },
 ]
-
-export const orderInfo = (data: {
-  document_description: string
-  order_number: string
-  address: string
-  payment_method?: string
-}) => [
-  { label: '주문 상품', value: data.document_description },
-  { label: '주문 번호', value: data.order_number.toString() },
-  { label: '배송 정보', value: data.address },
-  { label: '결제 수단', value: data.payment_method },
-]

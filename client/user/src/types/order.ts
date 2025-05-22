@@ -2,6 +2,7 @@ import type { EasyPaymentProvider, PaymentMethod } from '@tookscan/types'
 
 export type OrderStatus =
   | 'APPLY_COMPLETED'
+  | 'COMPANY_ARRIVED'
   | 'PAYMENT_WAITING'
   | 'PAYMENT_COMPLETED'
   | 'SCAN_IN_PROGRESS'
@@ -30,14 +31,23 @@ export interface Order {
   tracking_number: string
   delivery_price: number
   address: string
-  documents: Document[]
+  documents: (Document & {
+    page_count: number
+  })[]
   document_description: string
   payment_method?: PaymentMethod
   easy_payment_provider?: EasyPaymentProvider
   payment_total?: number
-  user_info: CustomerInfo
+  user_info: CustomerInfo // 추후 삭제 예정
+  delivery_info: {
+    email: string
+    phone_number: string
+    receiver_name: string
+  }
   coupon_name?: string
   discount_price?: number
+  delivery_expiration_date?: string
+  payment_expiration_date?: string
 }
 
 export interface Coupon {

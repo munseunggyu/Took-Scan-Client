@@ -1,8 +1,6 @@
 'use client'
 
-import { getGuestOrder } from '@/api'
 import type { Order } from '@/types'
-import { useQuery } from '@tanstack/react-query'
 import { devConsole } from '@tookscan/utils'
 import type { TossPaymentsWidgets } from '@tosspayments/tosspayments-sdk'
 import { ANONYMOUS, loadTossPayments } from '@tosspayments/tosspayments-sdk'
@@ -11,30 +9,20 @@ import { useEffect, useState } from 'react'
 const clientKey = process.env.NEXT_PUBLIC_TOSS_PAYMENT_CLIENT_KEY ?? ''
 
 interface CheckoutPageProps {
-  lastPath: string
   data: Order
 }
 
-export function CheckoutPage({ lastPath, data }: CheckoutPageProps) {
-  const [amount, setAmount] = useState({
-    currency: 'KRW',
-    value: 50_000,
-  })
+export function CheckoutPage({ data }: CheckoutPageProps) {
   const [ready, setReady] = useState(false)
   const [widgets, setWidgets] = useState<TossPaymentsWidgets | null>(null)
 
   const customerKey = 'tookscan_customer_key' // TODO: 고객 식별자로 교체
-
-  const { data: orderData } = useQuery({
-    queryKey: ['order', data.id],
-    queryFn: () => getGuestOrder(data.receiver_name, data.order_number),
-  })
+  const amount = {
+    currency: 'KRW',
+    value: data.payment_total ?? 0,
+  }
 
   useEffect(() => {
-    setAmount({
-      currency: 'KRW',
-      value: data.payment_total ?? 0,
-    })
     async function fetchPaymentWidgets() {
       const tossPayments = await loadTossPayments(clientKey)
       const widgets = tossPayments.widgets({
@@ -100,19 +88,15 @@ export function CheckoutPage({ lastPath, data }: CheckoutPageProps) {
               // 결제 과정에서 악의적으로 결제 금액이 바뀌는 것을 확인하는 용도입니다.
               await widgets?.requestPayment({
                 orderId: data.order_number,
-                orderName: data.document_description,
-                successUrl:
-                  window.location.origin +
-                  `${lastPath}/${encodeURIComponent(data.receiver_name)}/${data.id}/success`,
-                failUrl:
-                  window.location.origin +
-                  `${lastPath}/${encodeURIComponent(data.receiver_name)}/${data.id}/fail`,
-                customerEmail: orderData?.data.user_info.email ?? '',
-                customerName: orderData?.data.user_info.name ?? '',
-                customerMobilePhone: String(
-                  orderData?.data.user_info.phone_number
-                ),
+                orderName: data.documents[0].name,
+                customerEmail: data.delivery_info.email,
+                customerName: data.delivery_info.receiver_name,
+                customerMobilePhone: data.delivery_info.phone_number,
+                // 추후 상세페이지 이동
+                successUrl: `${window.location.origin}/`,
+                failUrl: `${window.location.origin}/`,
               })
+              // 결제창 닫기
             } catch (error) {
               // 에러 처리하기
               devConsole.error(error)

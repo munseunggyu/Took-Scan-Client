@@ -1,83 +1,158 @@
 'use client'
 
-import { StepNav } from '@/components'
-import { OrderActionButton } from '@/components/Order/OrderActionButton'
+import { CheckoutPage, StatusMessage } from '@/components'
 import type { Order } from '@/types'
-import { orderInfo, steps } from '@/utils/order'
-import { PaymentLabel } from '@tookscan/components'
-import { formatWon } from '@tookscan/utils'
+import { Button, Divider, Icon } from '@tookscan/components'
+import { useCopy, useModal } from '@tookscan/hooks'
+import { formatWon, restoreOptions } from '@tookscan/utils'
+import { StatusSection } from '.'
 
 export const OrderCard = ({ data }: { data: Order }) => {
-  const currentStatus = data.order_status
-    ? data.order_status.trim().toUpperCase()
-    : ''
+  const copy = useCopy()
+  const { openModal } = useModal()
 
-  const currentStepIndex = Math.max(
-    steps.findIndex(
-      (step) => step.value.trim().toUpperCase() === currentStatus
-    ),
-    0
-  )
+  const handlePayment = () => {
+    openModal(<CheckoutPage data={data} />)
+  }
+
+  const orderStatusSteps = [
+    {
+      label: '주문 완료',
+      value: 'APPLY_COMPLETED',
+    },
+    {
+      label: '결제 대기',
+      value: 'PAYMENT_WAITING',
+    },
+    {
+      label: '결제 완료',
+      value: 'PAYMENT_COMPLETED',
+    },
+    {
+      label: '스캔 완료',
+      value: 'ALL_COMPLETED',
+    },
+    {
+      label: '주문 취소',
+      value: 'CANCEL',
+    },
+  ]
+
+  const renderStatusSection = (data: Order, handlePayment: () => void) => {
+    switch (data.order_status) {
+      case 'APPLY_COMPLETED':
+        return (
+          <StatusSection
+            label="예상 금액"
+            amount={data.payment_total}
+            amountClass="text-error"
+            messageColor="red"
+            message={
+              <span className="caption2 text-error self-center">
+                {data.delivery_expiration_date} 까지 책을 꼭 보내주세요!
+              </span>
+            }
+          />
+        )
+      case 'COMPANY_ARRIVED':
+        return (
+          <StatusSection
+            label="예상 금액"
+            amount={data.payment_total}
+            amountClass="text-error"
+            messageColor="blue"
+            message={
+              <span className="caption2 self-center text-[#3550FF]">
+                보내주신 책이 툭스캔 사무실에 잘 도착했어요.
+                <br />
+                책을 확인하고 견적 금액을 보내드릴 예정이니, 조금만
+                기다려주세요!
+              </span>
+            }
+          />
+        )
+      case 'PAYMENT_WAITING':
+        return (
+          <div className="space-y-2">
+            <Button onClick={handlePayment} size="md" className="btn1 w-full">
+              {formatWon(data.payment_total)} 결제 하기
+            </Button>
+            <StatusMessage color="red">
+              <span className="caption2 text-error self-center">
+                {data.payment_expiration_date} 까지 꼭 결제해주세요!
+              </span>
+            </StatusMessage>
+          </div>
+        )
+      default:
+        return (
+          <StatusSection
+            label="결제 금액"
+            amount={data.payment_total}
+            amountClass="text-blue-primary"
+            messageColor={undefined}
+            message={
+              <Button className="w-full" variant="tertiary">
+                배송조회
+              </Button>
+            }
+          />
+        )
+    }
+  }
 
   return (
-    <div className="flex w-full">
-      <div className="w-full rounded-3xl bg-white p-[24px] shadow md:p-[32px]">
-        {/* 상단 경로(진행단계) */}
-        <StepNav currentStepIndex={currentStepIndex} />
-
-        {/* 제목 */}
-        <div className="mb-4">
-          <h1 className="btn1 font-semibold md:text-xl">
-            {data.receiver_name} | {data.order_date}
-          </h1>
-        </div>
-
-        {/* 구분선 */}
-        <hr className="mb-4" />
-
-        {/* 주문 상세 정보 */}
-        <div className="mb-4 space-y-2">
-          {orderInfo(data).map(({ label, value }, index) => (
-            <div key={index} className="flex flex-row items-center">
-              <span className="text-black-400 caption2 mr-3 whitespace-nowrap md:text-sm">
-                {label}
-              </span>
-
-              <span className="btn2 truncate">
-                {label === '결제 수단' ? (
-                  value ? (
-                    <PaymentLabel
-                      label="결제수단"
-                      value={
-                        data.payment_method ? data.payment_method : undefined
-                      }
-                      easyPayment={data.easy_payment_provider}
-                    />
-                  ) : (
-                    '결제 필요'
-                  )
-                ) : (
-                  value
-                )}
-              </span>
+    <div className="w-full space-y-4 rounded-xl bg-white p-4">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-1">
+          <strong className="h3">
+            {
+              orderStatusSteps.find((step) => step.value === data.order_status)
+                ?.label
+            }
+          </strong>
+          {data.order_status === 'PAYMENT_COMPLETED' && (
+            <div className="text-success-dark btn2 rounded-[100px] bg-[#00E6761F]/20 px-2 py-0.5">
+              스캔 중
             </div>
-          ))}
+          )}
         </div>
-
-        {/* 가격 & 버튼 영역 */}
-        <div className="flex flex-col justify-between">
-          <div className="flex flex-col items-end">
-            <div className="mb-4 text-lg font-bold text-red-500">
-              {data.payment_total
-                ? formatWon(data.payment_total)
-                : '최종 견적 금액 확인 중'}
-            </div>
-          </div>
-
-          {/* 버튼 그룹 (가로 정렬 유지) */}
-          <OrderActionButton data={data} />
-        </div>
+        <button>
+          <Icon width={16} height={16} id="close" className="text-black" />
+        </button>
       </div>
+
+      <Divider />
+
+      <div className="flex items-center justify-between">
+        <span className="btn1 flex items-center gap-[2px]">
+          {data.order_number}
+          <button onClick={() => copy(data.order_number)}>
+            <Icon width={9} height={11} id="duplicate-2" />
+          </button>
+        </span>
+        <button className="caption1 text-text-alternative flex items-center gap-[2px]">
+          상세보기
+          <Icon
+            width={12}
+            height={12}
+            id="arrow"
+            className={'rotate-[-90deg]'}
+          />
+        </button>
+      </div>
+      <ul className="list-none p-0">
+        {data.documents?.slice(0, 5).map((document, index) => (
+          <li key={index} className="caption1 text-text-alternative">
+            <div className="btn2 w-full truncate">
+              {document.name} / {formatWon(document.page_count, false)}P /{' '}
+              {restoreOptions.get(document.recovery_option)?.label}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <Divider />
+      {renderStatusSection(data, handlePayment)}
     </div>
   )
 }
