@@ -5,6 +5,7 @@ import type { Order } from '@/types'
 import { Button, Divider, Icon } from '@tookscan/components'
 import { useBottomSheet, useCopy, useModal } from '@tookscan/hooks'
 import { formatWon, restoreOptions } from '@tookscan/utils'
+import clsx from 'clsx'
 import { StatusSection, TrackingModal } from '.'
 import { useDeleteOrder } from '../../_hooks'
 
@@ -57,26 +58,32 @@ export const OrderCard = ({ data }: { data: Order }) => {
     {
       label: '주문 완료',
       value: 'APPLY_COMPLETED',
+      color: 'normal',
     },
     {
       label: '주문 완료',
       value: 'COMPANY_ARRIVED',
+      color: 'normal',
     },
     {
       label: '결제 대기',
       value: 'PAYMENT_WAITING',
+      color: 'error',
     },
     {
       label: '결제 완료',
       value: 'PAYMENT_COMPLETED',
+      color: 'blue-primary',
     },
     {
       label: '스캔 완료',
       value: 'ALL_COMPLETED',
+      color: 'success-dark',
     },
     {
       label: '주문 취소',
       value: 'CANCEL',
+      color: 'text-assistive',
     },
   ]
 
@@ -153,15 +160,16 @@ export const OrderCard = ({ data }: { data: Order }) => {
     }
   }
 
+  const statusUi = orderStatusSteps.find(
+    (step) => step.value === data.order_status
+  )
+
   return (
     <div className="w-full space-y-4 rounded-xl bg-white p-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-1">
-          <strong className="h3">
-            {
-              orderStatusSteps.find((step) => step.value === data.order_status)
-                ?.label
-            }
+          <strong className={clsx('h3', `text-${statusUi?.color}`)}>
+            {statusUi?.label}
           </strong>
           {data.order_status === 'PAYMENT_COMPLETED' && (
             <div className="text-success-dark btn2 rounded-[100px] bg-[#00E6761F]/20 px-2 py-0.5">
