@@ -20,7 +20,7 @@ export function makeOrderRequest({
   const orderRequest: OrderRequest = {
     documents: books.map((book) => ({
       name: book.name,
-      page_prediction: book.pages ?? 0,
+      page_count: book.pages ?? 0,
       recovery_option: book.restoreOption?.toUpperCase() as
         | 'DISCARD'
         | 'RAW'

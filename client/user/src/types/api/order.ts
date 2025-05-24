@@ -4,7 +4,7 @@ import type { Common, PageInfo } from '@tookscan/types'
 export interface OrderRequest {
   documents: {
     name: string
-    page_prediction: number
+    page_count: number
     recovery_option: 'DISCARD' | 'RAW' | 'SPRING'
   }[]
   delivery_info: {
