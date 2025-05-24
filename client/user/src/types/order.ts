@@ -48,6 +48,7 @@ export interface Order {
   discount_price?: number
   delivery_expiration_date?: string
   payment_expiration_date?: string
+  is_delivery?: boolean
 }
 
 export interface Coupon {

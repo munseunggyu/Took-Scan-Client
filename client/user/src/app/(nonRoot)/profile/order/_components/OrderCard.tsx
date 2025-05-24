@@ -5,7 +5,7 @@ import type { Order } from '@/types'
 import { Button, Divider, Icon } from '@tookscan/components'
 import { useBottomSheet, useCopy, useModal } from '@tookscan/hooks'
 import { formatWon, restoreOptions } from '@tookscan/utils'
-import { StatusSection } from '.'
+import { StatusSection, TrackingModal } from '.'
 import { useDeleteOrder } from '../../_hooks'
 
 export const OrderCard = ({ data }: { data: Order }) => {
@@ -57,6 +57,10 @@ export const OrderCard = ({ data }: { data: Order }) => {
     {
       label: '주문 완료',
       value: 'APPLY_COMPLETED',
+    },
+    {
+      label: '주문 완료',
+      value: 'COMPANY_ARRIVED',
     },
     {
       label: '결제 대기',
@@ -130,9 +134,19 @@ export const OrderCard = ({ data }: { data: Order }) => {
             amountClass="text-blue-primary"
             messageColor={undefined}
             message={
-              <Button className="w-full" variant="tertiary">
-                배송조회
-              </Button>
+              data.is_delivery && (
+                <Button
+                  className="w-full"
+                  variant="tertiary"
+                  onClick={() => {
+                    open(
+                      <TrackingModal orderId={data.id} isDelivering={true} />
+                    )
+                  }}
+                >
+                  배송조회
+                </Button>
+              )
             }
           />
         )

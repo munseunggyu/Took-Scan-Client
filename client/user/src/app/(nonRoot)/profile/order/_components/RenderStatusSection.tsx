@@ -12,7 +12,7 @@ export const StatusSection = ({
   amount?: number
   amountClass: string
   messageColor?: 'red' | 'blue'
-  message: React.ReactNode
+  message?: React.ReactNode
 }) => {
   return (
     <div className="space-y-4">
