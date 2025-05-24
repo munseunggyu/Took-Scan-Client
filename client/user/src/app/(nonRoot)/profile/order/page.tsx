@@ -13,9 +13,9 @@ const OrderHistory = () => {
   const {
     orderList,
     isLoading,
-    showMoreContent,
+    fetchNextPage,
     isMoreContent,
-    isMoreBtnClick,
+    isFetchingNextPage,
     searchParams,
     setSearchParams,
     statusCount,
@@ -34,9 +34,9 @@ const OrderHistory = () => {
 
   useEffect(() => {
     if (inView && isMoreContent && !isLoading) {
-      showMoreContent()
+      fetchNextPage()
     }
-  }, [inView, isMoreContent, isLoading, showMoreContent])
+  }, [inView, isMoreContent, isLoading, fetchNextPage])
 
   const orders = orderList || []
   const skeletonArr = new Array(10).fill(1)
@@ -85,7 +85,7 @@ const OrderHistory = () => {
                 <OrderCard data={order} />
               </li>
             ))}
-            {(isLoading || isMoreBtnClick) &&
+            {(isLoading || isFetchingNextPage) &&
               skeletonArr.map((_, index) => (
                 <li key={index}>
                   <Skeleton className="h-[235px] w-full" />

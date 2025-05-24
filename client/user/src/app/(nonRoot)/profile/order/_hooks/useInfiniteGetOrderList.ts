@@ -4,8 +4,6 @@ import { useInfiniteQuery } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
 
 export const useInfiniteGetOrderList = () => {
-  const [isMoreBtnClick, setIsMoreBtnClick] = useState(false)
-
   const [searchParams, setSearchParams] = useState<GetOrderListParams>({
     size: 12,
     sort: 'createdAt' as const,
@@ -22,6 +20,7 @@ export const useInfiniteGetOrderList = () => {
     isError,
     error,
     refetch,
+    isFetchingNextPage,
   } = useInfiniteQuery({
     queryKey: [
       'order',
@@ -42,13 +41,6 @@ export const useInfiniteGetOrderList = () => {
     initialPageParam: 1,
     staleTime: STALE_TIME,
   })
-
-  const showMoreContent = async () => {
-    if (isMoreBtnClick) return
-    setIsMoreBtnClick(true)
-    await fetchNextPage()
-    setIsMoreBtnClick(false)
-  }
 
   // 값을 보기 편하도록 1차원 배열로 수정
   const orderList = useMemo(() => {
@@ -79,8 +71,7 @@ export const useInfiniteGetOrderList = () => {
     isMoreContent,
     fetchNextPage,
     isFetching,
-    isMoreBtnClick,
-    showMoreContent,
+    isFetchingNextPage,
     isError,
     error,
     refetch,
