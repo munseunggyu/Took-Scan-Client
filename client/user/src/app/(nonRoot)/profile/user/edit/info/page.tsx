@@ -1,6 +1,7 @@
 'use client'
 import { updateUserDetail } from '@/api'
 import { getUserDetail } from '@/api/user'
+import { DeliveryRequestModal } from '@/app/(nonRoot)/apply/_components/Modal/DeliveryRequest'
 import { AddressSection, EmailSection, PhoneSection } from '@/components'
 import StepSection from '@/components/SetpSection'
 import type { UserDetailFetchRequest } from '@/types/api/user'
@@ -11,7 +12,7 @@ import type {
 import { INITIAL_SHIPPING_INFO } from '@/types/book'
 import { useQuery } from '@tanstack/react-query'
 import { Button } from '@tookscan/components'
-import { useToast } from '@tookscan/hooks'
+import { useBottomSheet, useToast } from '@tookscan/hooks'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
@@ -42,6 +43,7 @@ const getInitialFormInfo = (): ShippingInfoType => ({
 const EditInfoPage = () => {
   const router = useRouter()
   const { showToast } = useToast()
+  const { open: openSheet, close: closeSheet } = useBottomSheet()
   const { data: userDetail, isLoading } = useQuery({
     queryKey: ['userDetail'],
     queryFn: getUserDetail,
@@ -49,6 +51,8 @@ const EditInfoPage = () => {
 
   const [formInfo, setFormInfo] =
     useState<ShippingInfoType>(getInitialFormInfo())
+  const [deliveryRequest, setDeliveryRequest] = useState('')
+  const [isDirectInput, setIsDirectInput] = useState(false)
 
   useEffect(() => {
     if (userDetail) {
@@ -72,6 +76,7 @@ const EditInfoPage = () => {
         email: userDetail.email || '',
         address,
       })
+      setDeliveryRequest(userDetail.delivery_request || '')
     }
   }, [userDetail])
 
@@ -85,6 +90,21 @@ const EditInfoPage = () => {
     }))
   }
 
+  const handleDeliveryRequest = (request: string) => {
+    setDeliveryRequest(request)
+    setIsDirectInput(false)
+  }
+
+  const handleDeliveryRequestClick = () => {
+    openSheet(
+      <DeliveryRequestModal
+        onSelect={handleDeliveryRequest}
+        onClose={closeSheet}
+        initialValue={deliveryRequest}
+      />
+    )
+  }
+
   const handleUpdate = async () => {
     if (!userDetail) return
 
@@ -93,6 +113,7 @@ const EditInfoPage = () => {
       email: formInfo.email,
       is_receive_email: userDetail.is_receive_email ?? false,
       is_receive_sms: userDetail.is_receive_sms ?? false,
+      delivery_request: deliveryRequest,
     }
 
     const addr = formInfo.address
@@ -160,16 +181,16 @@ const EditInfoPage = () => {
           handleChange={handleChange}
           isSameAsDefault={false}
           onEditClick={() => {}}
-          onRequestClick={() => {}}
+          onRequestClick={handleDeliveryRequestClick}
           context={{ books: [] }}
-          deliveryRequest=""
-          isDirectInput={false}
+          deliveryRequest={deliveryRequest}
+          isDirectInput={isDirectInput}
           defaultInfo={formInfo}
           skipBooksCheck={true}
           hideEditButton={true}
         />
       </div>
-      <div className="flex">
+      <div className="flex w-full">
         <Button
           type="button"
           variant="blue_shadow"
@@ -183,7 +204,7 @@ const EditInfoPage = () => {
           type="button"
           variant="primary"
           size="md"
-          className="mt-[100px] h-[60px] w-full rounded-none"
+          className="mt-[100px] h-[60px] w-2/3 rounded-none"
           onClick={handleUpdate}
         >
           저장

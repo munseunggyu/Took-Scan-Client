@@ -296,7 +296,7 @@ const UserPage = () => {
           <div className="flex gap-4 p-2">
             <label className="flex items-center gap-1">
               <CheckButton
-                size="lg"
+                size="sm"
                 isChecked={emailConsent}
                 onClick={handleEmailCheck}
               />
@@ -304,7 +304,7 @@ const UserPage = () => {
             </label>
             <label className="flex items-center gap-1">
               <CheckButton
-                size="lg"
+                size="sm"
                 isChecked={smsConsent}
                 onClick={handleSmsCheck}
               />

@@ -214,7 +214,7 @@ const PasswordManagement = () => {
           type="button"
           variant="primary"
           size="md"
-          className="mt-[100px] h-[60px] w-full rounded-none"
+          className="mt-[100px] h-[60px] w-2/3 rounded-none"
           onClick={handleSubmit}
           disabled={!canSubmit}
         >
