@@ -5,6 +5,7 @@ import type {
   UserDetailRes,
   UserSummariesResponse,
   testEmailRes,
+  testPWRes,
   testedEmailRes,
 } from '@/types'
 import { httpInstance } from '@tookscan/config'
@@ -41,6 +42,9 @@ export const updatePW = async (
   })
   return response.json()
 }
+
+export const testPW = async (password: string): Promise<testPWRes> =>
+  httpInstance.post('auth/verification/password', { json: { password } }).json()
 
 export const testEmail = async (email: string): Promise<testEmailRes> =>
   httpInstance.post('test-email', { json: { email } }).json()

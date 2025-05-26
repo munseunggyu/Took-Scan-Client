@@ -22,17 +22,19 @@ export const ToastSheet = () => {
 
   return (
     <div
-      style={{ position: 'fixed', top: '20px', right: '20px', zIndex: 9999 }}
+      style={{ position: 'fixed', bottom: '20px', left: '50%', zIndex: 9999 }}
     >
       {toasts?.map((toast) => (
         <div
           key={toast.id}
           className={clsx(
-            'mb-2 flex flex-row gap-2 rounded-lg border-2 px-6 py-8 font-semibold text-black transition-transform duration-300 ease-in-out',
-            visible ? 'translate-y-0 opacity-100' : '-translate-y-5 opacity-0',
-            toast.type === 'success' ? 'bg-blue-secondary' : 'bg-red-200',
-            'shadow-[0_4px_8px_0_rgba(0,0,0,0.1),0_-4px_8px_0_rgba(0,0,0,0.1)]'
+            'body2 fixed bottom-20 left-1/2 z-[9999] flex w-fit -translate-x-1/2 items-center justify-center rounded-3xl bg-black/60 px-8 py-2 text-white',
+            visible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
           )}
+          style={{
+            textAlign: 'center',
+            whiteSpace: 'pre',
+          }}
         >
           {toast.icon && <Icon id={toast.icon} width={20} height={20} />}
           {toast.message}

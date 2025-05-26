@@ -19,7 +19,7 @@ export type UserSummariesResponse = Common<{
 
 export type UserDetailRes = Common<{
   name: string
-  provider: 'DEFAULT' | 'KAKAO' | 'GOOGLE'
+  provider: 'DEFAULT' | 'KAKAO' | 'GOOGLE' | 'NAVER'
   serial_id?: string
   phone_number: string
   email?: string
@@ -66,6 +66,14 @@ export type testedEmailRes = {
   success: true
   data: {
     is_sent: boolean
+  }
+  error: null
+}
+
+export type testPWRes = {
+  success: true
+  data: {
+    is_valid: boolean
   }
   error: null
 }

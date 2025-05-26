@@ -154,7 +154,7 @@ export const ClientHeader = () => {
                 <span className="hidden text-black lg:flex">|</span>
                 <NavigationLink
                   className="hover:text-blue-primary hidden text-black lg:flex"
-                  href="/profile"
+                  href="/profile/user"
                 >
                   마이페이지
                 </NavigationLink>
@@ -235,7 +235,7 @@ export const ClientHeader = () => {
                   <div className="flex w-full flex-col items-center justify-center gap-6 text-black">
                     <NavigationLink
                       className="hover:text-blue-primary w-full py-4 text-center"
-                      href="/profile"
+                      href="/profile/user"
                     >
                       마이페이지
                     </NavigationLink>

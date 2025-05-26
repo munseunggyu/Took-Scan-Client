@@ -41,7 +41,7 @@ const Success = () => {
           툭스캔을 이용해 주셔서 감사합니다. <br />
           <div>
             신청 내역은{' '}
-            <Link href={'/profile'} className="text-blue-primary">
+            <Link href={'/profile/user'} className="text-blue-primary">
               {'마이페이지'}
             </Link>
             에서 볼 수 있어요!
@@ -63,7 +63,7 @@ const Success = () => {
           className="flex w-full"
           variant="primary"
           size="lg"
-          onClick={() => router.push('/profile')}
+          onClick={() => router.push('/profile/user')}
         >
           {'마이페이지'}
         </Button>

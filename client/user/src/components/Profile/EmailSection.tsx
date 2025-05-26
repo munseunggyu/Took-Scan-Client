@@ -15,6 +15,7 @@ interface EmailSectionProps {
   isSameAsDefault: boolean
   onEditClick: () => void
   defaultInfo: ShippingInfoType
+  hideEditButton?: boolean
 }
 
 export function EmailSection({
@@ -24,6 +25,7 @@ export function EmailSection({
   isSameAsDefault,
   onEditClick,
   defaultInfo,
+  hideEditButton = false,
 }: EmailSectionProps) {
   const [isEditing, setIsEditing] = useState(
     isSameAsDefault && !defaultInfo?.email
@@ -159,6 +161,12 @@ export function EmailSection({
     }
   }, [isSameAsDefault, defaultInfo?.email])
 
+  useEffect(() => {
+    if (hideEditButton) {
+      setIsEditing(true)
+    }
+  }, [hideEditButton])
+
   return (
     <>
       <TitleLabel
@@ -166,15 +174,17 @@ export function EmailSection({
         title="이메일"
         description={
           <span className="flex w-full items-center justify-between">
-            첫 주문시 이메일 테스트가 필수입니다.
-            <button onClick={handleEditToggle}>
-              <Icon
-                id="modify"
-                width={15}
-                height={15}
-                className="flex text-gray-500"
-              />
-            </button>
+            PDF를 받을 이메일 주소에요.
+            {!hideEditButton && (
+              <button onClick={handleEditToggle}>
+                <Icon
+                  id="modify"
+                  width={15}
+                  height={15}
+                  className="flex text-gray-500"
+                />
+              </button>
+            )}
           </span>
         }
       />

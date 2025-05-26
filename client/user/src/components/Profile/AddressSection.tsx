@@ -28,6 +28,8 @@ interface AddressSectionProps {
   deliveryRequest: string
   isDirectInput: boolean
   defaultInfo: ShippingInfoType
+  skipBooksCheck?: boolean
+  hideEditButton?: boolean
 }
 
 export function AddressSection({
@@ -40,6 +42,8 @@ export function AddressSection({
   deliveryRequest,
   isDirectInput,
   defaultInfo,
+  skipBooksCheck = false,
+  hideEditButton = false,
 }: AddressSectionProps) {
   const { openModal, closeModal } = useModal()
   const addressMissing =
@@ -119,7 +123,13 @@ export function AddressSection({
     }
   }, [isSameAsDefault, addressMissing])
 
-  if (!hasNonDropBooks(context.books)) {
+  useEffect(() => {
+    if (hideEditButton) {
+      setIsEditing(true)
+    }
+  }, [hideEditButton])
+
+  if (!skipBooksCheck && !hasNonDropBooks(context.books)) {
     return null
   }
 
@@ -131,14 +141,16 @@ export function AddressSection({
         description={
           <span className="flex flex-row justify-between">
             스캔한 책을 돌려받을 주소에요.
-            <button onClick={handleEditToggle}>
-              <Icon
-                id="modify"
-                width={15}
-                height={15}
-                className="flex text-gray-500"
-              />
-            </button>
+            {!hideEditButton && (
+              <button onClick={handleEditToggle}>
+                <Icon
+                  id="modify"
+                  width={15}
+                  height={15}
+                  className="flex text-gray-500"
+                />
+              </button>
+            )}
           </span>
         }
       />

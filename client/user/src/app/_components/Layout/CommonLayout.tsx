@@ -1,4 +1,5 @@
 import { Footer, Header } from '@/components'
+
 import type { LayoutProps } from '@/types'
 import { Suspense } from 'react'
 
