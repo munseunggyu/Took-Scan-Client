@@ -200,12 +200,12 @@ const PasswordManagement = () => {
           </div>
         </div>
       </div>
-      <div className="flex">
+      <div className="flex w-full">
         <Button
           type="button"
           variant="blue_shadow"
           size="md"
-          className="mt-[100px] h-[60px] w-1/3 rounded-none"
+          className="mt-[100px] h-[60px] min-w-0 flex-[1_1_0%] rounded-none"
           onClick={handlePrevPage}
         >
           닫기
@@ -214,7 +214,7 @@ const PasswordManagement = () => {
           type="button"
           variant="primary"
           size="md"
-          className="mt-[100px] h-[60px] w-2/3 rounded-none"
+          className="mt-[100px] h-[60px] min-w-0 flex-[2_2_0%] rounded-none"
           onClick={handleSubmit}
           disabled={!canSubmit}
         >

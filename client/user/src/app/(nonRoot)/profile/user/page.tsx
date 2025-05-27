@@ -7,6 +7,7 @@ import StepSection from '@/components/SetpSection'
 import { useQuery } from '@tanstack/react-query'
 import { CheckButton, Icon } from '@tookscan/components'
 import { ToggleButton } from '@tookscan/components/ui/ToggleButton'
+import { useToast } from '@tookscan/hooks'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -115,9 +116,8 @@ function AddressAndRequestBox({
 const UserPage = () => {
   const [emailConsent, setEmailConsent] = useState(false)
   const [smsConsent, setSmsConsent] = useState(false)
-  const [toastOpen, setToastOpen] = useState(false)
-  const [toastMessage, setToastMessage] = useState('')
   const router = useRouter()
+  const { showToast } = useToast()
 
   const { data: userDetail } = useQuery({
     queryKey: ['userDetail'],
@@ -154,40 +154,46 @@ const UserPage = () => {
     if (eventOn) {
       setEmailConsent(false)
       setSmsConsent(false)
-      showToast(`${now}\n툭스캔의 문자/이메일 알림에 거부했어요.`)
+      showToast(
+        `${now}\n툭스캔의 문자/이메일 알림에 거부했어요.`,
+        'default',
+        undefined,
+        'mobile'
+      )
     } else {
       setEmailConsent(true)
       setSmsConsent(true)
-      showToast(`${now}\n툭스캔의 문자/이메일 알림에 동의했어요.`)
+      showToast(
+        `${now}\n툭스캔의 문자/이메일 알림에 동의했어요.`,
+        'default',
+        undefined,
+        'mobile'
+      )
     }
   }
 
-  // 이메일 체크
   const handleEmailCheck = () => {
     const now = getNowString()
-    setEmailConsent((prev) => {
-      showToast(
-        `${now}\n툭스캔의 문자 알림에 ${!prev ? '동의했어요.' : '거부했어요.'}`
-      )
-      return !prev
-    })
+    const next = !emailConsent
+    setEmailConsent(next)
+    showToast(
+      `${now}\n툭스캔의 문자 알림에 ${next ? '동의했어요.' : '거부했어요.'}`,
+      'default',
+      undefined,
+      'mobile'
+    )
   }
 
-  // SMS 체크
   const handleSmsCheck = () => {
     const now = getNowString()
-    setSmsConsent((prev) => {
-      showToast(
-        `${now}\n툭스캔의 이메일 알림에 ${!prev ? '동의했어요.' : '거부했어요.'}`
-      )
-      return !prev
-    })
-  }
-
-  function showToast(message: string) {
-    setToastMessage(message)
-    setToastOpen(true)
-    setTimeout(() => setToastOpen(false), 2000) // 2초(2000ms) 동안 표시
+    const next = !smsConsent
+    setSmsConsent(next)
+    showToast(
+      `${now}\n툭스캔의 이메일 알림에 ${next ? '동의했어요.' : '거부했어요.'}`,
+      'default',
+      undefined,
+      'mobile'
+    )
   }
 
   const provider = userDetail?.provider ?? 'DEFAULT'
@@ -270,7 +276,7 @@ const UserPage = () => {
             />
             <AddressAndRequestBox
               addressLines={addressLines}
-              request="경비실에 맡겨주세요."
+              request={userDetail?.delivery_request ?? '경비실에 맡겨주세요.'}
             />
           </div>
         </div>
@@ -313,18 +319,6 @@ const UserPage = () => {
           </div>
         </div>
       </div>
-
-      {toastOpen && (
-        <div
-          className="body2 fixed bottom-20 left-1/2 z-[9999] flex w-fit -translate-x-1/2 items-center justify-center rounded-3xl bg-black/60 px-8 py-2 text-white"
-          style={{
-            textAlign: 'center',
-            whiteSpace: 'pre',
-          }}
-        >
-          {toastMessage}
-        </div>
-      )}
     </div>
   )
 }
