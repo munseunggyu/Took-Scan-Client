@@ -1,5 +1,4 @@
 import ky from 'ky'
-import { devConsole } from '../utils/devConsole'
 
 const createApiClient = (
   prefixUrl: string,
@@ -11,37 +10,6 @@ const createApiClient = (
     retry: 0,
     headers,
     credentials: 'include',
-    hooks: {
-      beforeRequest: [
-        (req) => {
-          devConsole.log('[Request Config]:', {
-            url: req.url,
-            method: req.method,
-            headers: req.headers,
-            body: req.body,
-          })
-        },
-      ],
-      afterResponse: [
-        async (req, _options, res) => {
-          if (!res) {
-            devConsole.error('[Response Error]: No response received')
-            throw new Error('No response received')
-          }
-
-          devConsole.log('[Response Status]:', res.status, res.statusText)
-          if (!res.ok) {
-            devConsole.error('[Response Error]:', {
-              url: req.url,
-              status: res.status,
-              statusText: res.statusText,
-            })
-            throw res
-          }
-          return res
-        },
-      ],
-    },
     throwHttpErrors: false,
   })
 }
