@@ -7,7 +7,7 @@ import { Button, InputField, TitleLabel } from '@tookscan/components'
 import { useToast } from '@tookscan/hooks'
 import { debounce } from 'lodash'
 import { useRouter } from 'next/navigation'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const PasswordManagement = () => {
   const router = useRouter()
@@ -58,6 +58,13 @@ const PasswordManagement = () => {
     }, 3000)
   )
 
+  useEffect(() => {
+    const debounced = debouncedTestPW.current
+    return () => {
+      debounced.cancel()
+    }
+  }, [])
+
   const handleSubmit = async () => {
     const { current, new: newPassword } = passwordInfo
     try {
@@ -66,18 +73,12 @@ const PasswordManagement = () => {
       setIsCurrentPwValid(false)
       showToast('비밀번호를 수정했어요', 'success')
     } catch (error: unknown) {
-      let errorMessage = '비밀번호 변경 중 오류가 발생했습니다.'
-      if (error instanceof Error) {
-        errorMessage = error.message
-      } else if (
-        typeof error === 'object' &&
-        error !== null &&
-        'message' in error &&
-        typeof (error as { message: string }).message === 'string'
-      ) {
-        errorMessage = (error as { message: string }).message
-      }
+      const errorMessage =
+        error instanceof Error
+          ? error.message
+          : '비밀번호 변경 중 오류가 발생했습니다.'
       setCurrentPwError(errorMessage)
+      showToast(errorMessage, 'error')
     }
   }
   const handleInputChange = (key: keyof typeof passwordInfo, value: string) => {

@@ -177,7 +177,7 @@ const UserPage = () => {
     const next = !emailConsent
     setEmailConsent(next)
     showToast(
-      `${now}\n툭스캔의 문자 알림에 ${next ? '동의했어요.' : '거부했어요.'}`,
+      `${now}\n툭스캔의 이메일 알림에 ${next ? '동의했어요.' : '거부했어요.'}`,
       'default',
       undefined,
       'mobile'
@@ -189,7 +189,7 @@ const UserPage = () => {
     const next = !smsConsent
     setSmsConsent(next)
     showToast(
-      `${now}\n툭스캔의 이메일 알림에 ${next ? '동의했어요.' : '거부했어요.'}`,
+      `${now}\n툭스캔의 문자 알림에 ${next ? '동의했어요.' : '거부했어요.'}`,
       'default',
       undefined,
       'mobile'

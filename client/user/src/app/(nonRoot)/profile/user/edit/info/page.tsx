@@ -105,46 +105,29 @@ const EditInfoPage = () => {
     )
   }
 
+  const mergeAddressField = (field: keyof AddressPayload) =>
+    String(formInfo.address?.[field] || userDetail?.address?.[field] || '')
+
+  const mergedInfo = {
+    phone: formInfo.phone || userDetail?.phone_number || '',
+    email: formInfo.email || userDetail?.email || '',
+    address: {
+      address_name: mergeAddressField('address_name'),
+      address_detail: mergeAddressField('address_detail'),
+      region_1depth_name: mergeAddressField('region_1depth_name'),
+      region_2depth_name: mergeAddressField('region_2depth_name'),
+      region_3depth_name: mergeAddressField('region_3depth_name'),
+      region_4depth_name: mergeAddressField('region_4depth_name'),
+      longitude:
+        formInfo.address?.longitude ?? userDetail?.address?.longitude ?? 0,
+      latitude:
+        formInfo.address?.latitude ?? userDetail?.address?.latitude ?? 0,
+      zone_code: mergeAddressField('zone_code'),
+    },
+  }
+
   const handleUpdate = async () => {
     if (!userDetail) return
-
-    // 기존 값과 formInfo를 병합
-    const mergedInfo = {
-      phone: formInfo.phone || userDetail.phone_number || '',
-      email: formInfo.email || userDetail.email || '',
-      address: {
-        address_name:
-          formInfo.address?.address_name ||
-          userDetail.address?.address_name ||
-          '',
-        address_detail:
-          formInfo.address?.address_detail ||
-          userDetail.address?.address_detail ||
-          '',
-        region_1depth_name:
-          formInfo.address?.region_1depth_name ||
-          userDetail.address?.region_1depth_name ||
-          '',
-        region_2depth_name:
-          formInfo.address?.region_2depth_name ||
-          userDetail.address?.region_2depth_name ||
-          '',
-        region_3depth_name:
-          formInfo.address?.region_3depth_name ||
-          userDetail.address?.region_3depth_name ||
-          '',
-        region_4depth_name:
-          formInfo.address?.region_4depth_name ||
-          userDetail.address?.region_4depth_name ||
-          '',
-        longitude:
-          formInfo.address?.longitude ?? userDetail.address?.longitude ?? 0,
-        latitude:
-          formInfo.address?.latitude ?? userDetail.address?.latitude ?? 0,
-        zone_code:
-          formInfo.address?.zone_code || userDetail.address?.zone_code || '',
-      },
-    }
 
     const requestBody: UserDetailFetchRequest = {
       phone_number: mergedInfo.phone.replace(/\D/g, ''),
@@ -157,12 +140,11 @@ const EditInfoPage = () => {
     // 주소가 모두 비어있지 않으면 address 포함
     const addr = mergedInfo.address
     const hasAddress =
-      addr &&
-      addr.address_name &&
-      addr.region_1depth_name &&
-      addr.region_2depth_name &&
-      addr.region_3depth_name &&
-      addr.zone_code
+      addr?.address_name &&
+      addr?.region_1depth_name &&
+      addr?.region_2depth_name &&
+      addr?.region_3depth_name &&
+      addr?.zone_code
 
     if (hasAddress) {
       requestBody.address = { ...addr }
