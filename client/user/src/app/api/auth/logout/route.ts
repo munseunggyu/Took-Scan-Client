@@ -35,8 +35,9 @@ export async function POST() {
         { status: 200 }
       )
 
-      response.cookies.set('access_token', '', cookieOptions(0))
-      response.cookies.set('refresh_token', '', cookieOptions(0))
+      response.cookies.set('access_token', '', cookieOptions())
+      response.cookies.set('refresh_token', '', cookieOptions())
+      response.cookies.delete('isAutoLogin')
 
       return response
     }

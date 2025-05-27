@@ -7,6 +7,7 @@ import { NextResponse } from 'next/server'
 export async function middleware(req: NextRequest) {
   const accessToken = req.cookies.get('access_token')?.value
   const refreshToken = req.cookies.get('refresh_token')?.value
+  const isAutoLogin = req.cookies.get('isAutoLogin')?.value
   const protectedRoutes = ['/profile']
   const excludedPaths = ['/auth/briefs', '/auth/reissue/token']
 
@@ -60,15 +61,16 @@ export async function middleware(req: NextRequest) {
 
           if (reissueRes.success) {
             const response = NextResponse.next()
+
             response.cookies.set(
               'access_token',
               reissueRes.data.access_token,
-              cookieOptions(3600)
+              cookieOptions(!!isAutoLogin)
             )
             response.cookies.set(
               'refresh_token',
               reissueRes.data.refresh_token,
-              cookieOptions()
+              cookieOptions(!!isAutoLogin)
             )
             return response
           }

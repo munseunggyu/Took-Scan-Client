@@ -25,6 +25,8 @@ async function proxyRequest(
   let accessToken = cookieStore.get('access_token')?.value
   let refreshToken = cookieStore.get('refresh_token')?.value
 
+  let isAutoLogin = cookieStore.get('isAutoLogin')?.value
+
   // 백엔드 API 경로 생성 (ex: /api/v1/auth/login)
   const backendPath = slug.join('/')
   const url = new URL(`${BACKEND_API_URL}/api/v1/${backendPath}`)
@@ -130,8 +132,18 @@ async function proxyRequest(
         devConsole.log('✅ Access Token refreshed successfully')
 
         // 새 Access Token & Refresh Token을 쿠키에 저장
-        cookieStore.set('access_token', accessToken, cookieOptions())
-        cookieStore.set('refresh_token', refreshToken, cookieOptions())
+        const isAutoLoginCookie = isAutoLogin
+          ? cookieOptions(true)
+          : cookieOptions(false)
+        cookieStore.set('access_token', accessToken, isAutoLoginCookie)
+        cookieStore.set('refresh_token', refreshToken, isAutoLoginCookie)
+        if (isAutoLogin) {
+          cookieStore.set(
+            'isAutoLogin',
+            isAutoLogin.toString(),
+            isAutoLoginCookie
+          )
+        }
 
         // 새로운 Access Token으로 헤더 업데이트 후 재요청 (재귀 호출)
         headers.set('Authorization', `Bearer ${accessToken}`)

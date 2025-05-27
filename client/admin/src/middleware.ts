@@ -56,12 +56,12 @@ export async function middleware(req: NextRequest) {
           response.cookies.set(
             'access_token',
             reissueRes.data.access_token,
-            cookieOptions(3600)
+            cookieOptions(true)
           )
           response.cookies.set(
             'refresh_token',
             reissueRes.data.refresh_token,
-            cookieOptions()
+            cookieOptions(true)
           )
           return response
         }

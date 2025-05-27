@@ -35,8 +35,8 @@ export async function POST() {
         { status: 200 }
       )
 
-      response.cookies.set('access_token', '', cookieOptions(0))
-      response.cookies.set('refresh_token', '', cookieOptions(0))
+      response.cookies.set('access_token', '', cookieOptions(true))
+      response.cookies.set('refresh_token', '', cookieOptions(true))
 
       return response
     }

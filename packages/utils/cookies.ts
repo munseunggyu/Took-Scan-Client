@@ -70,10 +70,11 @@ export const resetCookies = (): void => {
   }
 }
 
-export const cookieOptions = (time?: number) => ({
+export const cookieOptions = (isAutoLogin = true) => ({
   httpOnly: true,
   secure: process.env.NODE_ENV === 'production',
   sameSite: 'lax' as const,
-  maxAge: time,
+
+  maxAge: isAutoLogin ? 30 * 24 * 60 * 60 : undefined, // 기본 값 30일로 잡음
   domain: process.env.NEXT_PUBLIC_DOMAIN,
 })

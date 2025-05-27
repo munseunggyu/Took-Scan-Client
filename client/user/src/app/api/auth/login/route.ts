@@ -12,10 +12,12 @@ export async function POST(request: Request) {
 
     // ✅ 요청의 Content-Type 확인 후 JSON or FormData 변환
     const contentType = request.headers.get('content-type')
+    let isAutoLogin = false
 
     if (contentType?.includes('application/json')) {
       // JSON 요청을 받아 FormData로 변환
       const requestBody = await request.json()
+      isAutoLogin = requestBody.isAutoLogin
       Object.entries(requestBody).forEach(([key, value]) => {
         formData.append(key, value as string)
       })
@@ -40,31 +42,35 @@ export async function POST(request: Request) {
     const accessToken = data?.data?.access_token
     const refreshToken = data?.data?.refresh_token
 
-    if (!accessToken || !refreshToken) {
-      // 토큰이 없으면 400 에러 반환
-      return NextResponse.json(
-        {
-          error: {
-            message: '토큰이 포함되지 않은 응답입니다.',
-            code: '40044',
-          },
-        },
-        { status: 400 }
-      )
-    }
-
     // ✅ HttpOnly 쿠키로 Access Token 및 Refresh Token 설정 (보안 강화)
     const response = NextResponse.json(data, {
       status: backendResponse.status,
     })
 
-    response.cookies.set('access_token', accessToken, cookieOptions())
+    response.cookies.set(
+      'access_token',
+      accessToken,
+      cookieOptions(isAutoLogin)
+    )
 
-    response.cookies.set('refresh_token', refreshToken, cookieOptions())
+    response.cookies.set(
+      'refresh_token',
+      refreshToken,
+      cookieOptions(isAutoLogin)
+    )
+
+    response.cookies.set(
+      'isAutoLogin',
+      isAutoLogin.toString(),
+      cookieOptions(isAutoLogin)
+    )
 
     return response
   } catch (error: unknown) {
     const err = error as ErrorRes // ErrorRes로 단언
-    return NextResponse.json(err, { status: 401 })
+
+    // 에러시 그대로 에러를 던지도록 수정
+    // 에러 메시지도 던지도록 수정
+    return NextResponse.json({ message: err.error.message }, { status: 401 })
   }
 }
