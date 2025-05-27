@@ -5,7 +5,8 @@ import type { ShippingInfo as ShippingInfoType } from '@/types/book'
 import { INITIAL_SHIPPING_INFO } from '@/types/book'
 import { Button, Icon, InputField, TitleLabel } from '@tookscan/components'
 import { validateEmail } from '@tookscan/utils'
-import { useCallback, useEffect, useState } from 'react'
+import { debounce } from 'lodash'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 
 interface EmailSectionProps {
   shippingInfo: ShippingInfoType
@@ -54,17 +55,33 @@ export function EmailSection({
     }
   }, [blockUntil])
 
-  // 이메일이 바뀔 때마다 testedEmail API로 인증 여부 확인
+  // 이메일 유효성 검사 API 호출을 위한 debounce 함수
+  const debouncedTestEmail = useMemo(
+    () =>
+      debounce(async (email: string) => {
+        if (validateEmail(email)) {
+          const res = await testedEmail(email)
+          onEmailTested(res?.data?.is_sent === true)
+        } else {
+          onEmailTested(false)
+        }
+      }, 3000),
+    [onEmailTested]
+  )
+
   useEffect(() => {
     const email = shippingInfo?.email || ''
-    if (email) {
-      testedEmail(email).then((res) => {
-        onEmailTested(res?.data?.is_sent === true)
-      })
+    if (email && validateEmail(email)) {
+      debouncedTestEmail(email)
     } else {
       onEmailTested(false)
+      debouncedTestEmail.cancel() // 유효하지 않은 경우 진행 중인 debounce 취소
     }
-  }, [shippingInfo?.email, onEmailTested])
+
+    return () => {
+      debouncedTestEmail.cancel()
+    }
+  }, [shippingInfo?.email, debouncedTestEmail, onEmailTested])
 
   const isEmailValid = validateEmail(shippingInfo?.email || '')
   const isBlocked = !!(blockUntil && blockUntil > Date.now())
