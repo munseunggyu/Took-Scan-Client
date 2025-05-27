@@ -5,6 +5,7 @@ import {
   type ShippingInfo as ShippingInfoType,
 } from '@/types/book'
 import { Button, Icon, InputField, TitleLabel } from '@tookscan/components'
+import { useToast } from '@tookscan/hooks'
 import { useBottomSheet } from '@tookscan/hooks/useBottomSheet'
 import clsx from 'clsx'
 import { useEffect, useState } from 'react'
@@ -31,6 +32,7 @@ export function PhoneSection({
   const { open: openSheet, close: closeSheet } = useBottomSheet()
   const [blockEnd, setBlockEnd] = useState<number | null>(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const { showToast } = useToast()
 
   const isBlockActive = !!(verifyBlockEnd && Date.now() < verifyBlockEnd)
 
@@ -50,8 +52,6 @@ export function PhoneSection({
     handleSendAuthCode,
     handleVerifyAuthCode,
     isSendButtonCooldown,
-    toastOpen,
-    toastMessage,
   } = usePhoneVerification({
     recipient: shippingInfo.recipient,
     phone: shippingInfo.phone,
@@ -125,6 +125,12 @@ export function PhoneSection({
   async function onSendClick() {
     // 30분 차단 중
     if (blockEnd && Date.now() < blockEnd) {
+      showToast(
+        '30분 동안 인증번호 발송이 제한됩니다.',
+        'default',
+        undefined,
+        'mobile'
+      )
       return
     }
     try {
@@ -134,12 +140,16 @@ export function PhoneSection({
         openSheet(<PhoenLimitWarningModal onClose={closeSheet} />)
       }
       if (cnt === 5) {
-        // 5회 제한: 30분 차단 시작 + 3분 검증 타이머 시작
         setBlockEnd(Date.now() + 30 * 60 * 1000)
         setVerifyBlockEnd(Date.now() + 3 * 60 * 1000)
+        showToast(
+          '5회 시도하여 30분 동안 제한됩니다.',
+          'default',
+          undefined,
+          'mobile'
+        )
       }
     } catch (err) {
-      // 429 등 에러 응답에서 차단 처리
       if (
         err &&
         typeof err === 'object' &&
@@ -147,6 +157,12 @@ export function PhoneSection({
         (err as { status?: number }).status === 429
       ) {
         setBlockEnd(Date.now() + 30 * 60 * 1000)
+        showToast(
+          '너무 많은 시도입니다. 30분 후 다시 시도해주세요.',
+          'default',
+          undefined,
+          'mobile'
+        )
       }
     }
   }
@@ -183,17 +199,6 @@ export function PhoneSection({
   ])
   return (
     <>
-      {toastOpen && (
-        <div
-          className="body2 fixed bottom-20 left-1/2 z-[9999] flex w-fit -translate-x-1/2 items-center justify-center rounded-3xl bg-black/60 px-8 py-2 text-white"
-          style={{
-            textAlign: 'center',
-            whiteSpace: 'pre',
-          }}
-        >
-          {toastMessage}
-        </div>
-      )}
       <TitleLabel
         size="lg"
         type="default"
