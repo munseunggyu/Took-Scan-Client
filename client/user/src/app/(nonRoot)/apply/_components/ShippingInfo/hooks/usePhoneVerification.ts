@@ -1,6 +1,7 @@
 'use client'
 
 import { sendAuthCode, verifyAuthCode } from '@tookscan/api'
+import { useToast } from '@tookscan/hooks'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 interface UsePhoneVerificationParams {
@@ -39,9 +40,7 @@ export function usePhoneVerification({
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
   const [hasShownTimeout, setHasShownTimeout] = useState(false)
 
-  // 토스트 상태 추가
-  const [toastOpen, setToastOpen] = useState(false)
-  const [toastMessage, setToastMessage] = useState('')
+  const { showToast } = useToast()
 
   useEffect(() => {
     if (sendCooldown > 0) {
@@ -140,9 +139,7 @@ export function usePhoneVerification({
     setTimeout(() => setIsSendButtonCooldown(false), 3000)
     try {
       const res = await sendAuthCode(recipient, phone)
-      setToastMessage('인증번호가 전송되었습니다')
-      setToastOpen(true)
-      setTimeout(() => setToastOpen(false), 2000)
+      showToast('인증번호가 전송되었습니다', 'default', undefined, 'mobile')
       setShowVerificationInput(true)
       setSendCooldown(180) // 3분 쿨다운 시작
       setVerificationCode('') // 입력칸 초기화
@@ -152,16 +149,17 @@ export function usePhoneVerification({
       setHasShownTimeout(false) // timeout 모달 표시 상태 초기화
       return res
     } catch (err) {
-      setToastMessage(
-        err instanceof Error ? err.message : '알 수 없는 오류가 발생했습니다.'
+      showToast(
+        err instanceof Error ? err.message : '알 수 없는 오류가 발생했습니다.',
+        'default',
+        undefined,
+        'mobile'
       )
-      setToastOpen(true)
-      setTimeout(() => setToastOpen(false), 2000)
       throw err
     } finally {
       setIsSendingAuthCode(false)
     }
-  }, [recipient, phone])
+  }, [recipient, phone, showToast])
 
   // 인증번호 검증(버튼 클릭)
   const handleVerifyAuthCode = useCallback(async () => {
@@ -170,27 +168,26 @@ export function usePhoneVerification({
       const res = await verifyAuthCode(phone, verificationCode)
       if (res.success) {
         setIsVerified(true)
-        setToastMessage('인증이 완료되었습니다.') //사용하는 곳에서 토스트 ui 추가
-        setToastOpen(true)
-        setTimeout(() => setToastOpen(false), 2000)
+        showToast('인증이 완료되었습니다.', 'default', undefined, 'mobile')
         return true
       } else if (!res.success && res.error) {
-        setToastMessage(res.error?.message ?? '알 수 없는 오류가 발생했습니다.')
-        setToastOpen(true)
-        setTimeout(() => setToastOpen(false), 2000)
+        showToast(
+          res.error?.message ?? '알 수 없는 오류가 발생했습니다.',
+          'default',
+          undefined,
+          'mobile'
+        )
       }
       return res
     } catch (err) {
       const msg = err instanceof Error ? err.message : '인증 실패'
       setErrorMessage(msg)
-      setToastMessage(msg)
-      setToastOpen(true)
-      setTimeout(() => setToastOpen(false), 2000)
+      showToast(msg, 'default', undefined, 'mobile')
       throw err
     } finally {
       setIsVerifyingAuth(false)
     }
-  }, [phone, verificationCode])
+  }, [phone, verificationCode, showToast])
 
   // 리셋
   const resetVerification = useCallback(() => {
@@ -229,11 +226,5 @@ export function usePhoneVerification({
     handleSendAuthCode,
     handleVerifyAuthCode,
     resetVerification,
-
-    // 토스트 상태
-    toastOpen,
-    toastMessage,
-    setToastOpen,
-    setToastMessage,
   }
 }

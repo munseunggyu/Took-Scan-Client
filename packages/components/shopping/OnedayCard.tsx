@@ -1,7 +1,7 @@
 'use client'
 
+import { useToast } from '@tookscan/hooks'
 import clsx from 'clsx'
-import { useState } from 'react'
 import { ToggleButton } from '..'
 
 interface Props {
@@ -10,8 +10,7 @@ interface Props {
 }
 
 export const OnedayCard = ({ onedayScan, setOnedayScan }: Props) => {
-  const [toastOpen, setToastOpen] = useState(false)
-  const [toastMessage, setToastMessage] = useState('')
+  const { showToast } = useToast()
 
   return (
     <div
@@ -48,24 +47,11 @@ export const OnedayCard = ({ onedayScan, setOnedayScan }: Props) => {
           onChange={() => {
             setOnedayScan(!onedayScan)
             if (!onedayScan) {
-              setToastMessage('원데이 스캔 신청 완료')
-              setToastOpen(true)
-              setTimeout(() => setToastOpen(false), 2000)
+              showToast('원데이 스캔 신청 완료', 'default', undefined, 'mobile')
             }
           }}
         />
       </div>
-      {toastOpen && (
-        <div
-          className="body2 fixed bottom-20 left-1/2 z-[9999] flex w-fit -translate-x-1/2 items-center justify-center rounded-3xl bg-black/60 px-8 py-2 text-white"
-          style={{
-            textAlign: 'center',
-            whiteSpace: 'pre',
-          }}
-        >
-          {toastMessage}
-        </div>
-      )}
     </div>
   )
 }

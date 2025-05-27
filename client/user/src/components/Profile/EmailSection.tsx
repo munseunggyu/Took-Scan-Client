@@ -4,6 +4,7 @@ import { testEmail, testedEmail } from '@/api'
 import type { ShippingInfo as ShippingInfoType } from '@/types/book'
 import { INITIAL_SHIPPING_INFO } from '@/types/book'
 import { Button, Icon, InputField, TitleLabel } from '@tookscan/components'
+import { useToast } from '@tookscan/hooks'
 import { validateEmail } from '@tookscan/utils'
 import { debounce } from 'lodash'
 import { useCallback, useEffect, useMemo, useState } from 'react'
@@ -33,8 +34,7 @@ export function EmailSection({
   const [testEmailCount, setTestEmailCount] = useState(0)
   const [cooldown, setCooldown] = useState(0)
   const [blockUntil, setBlockUntil] = useState<number | null>(null)
-  const [toastOpen, setToastOpen] = useState(false)
-  const [toastMessage, setToastMessage] = useState('')
+  const { showToast } = useToast()
 
   // 10초 쿨다운 타이머
   useEffect(() => {
@@ -124,16 +124,15 @@ export function EmailSection({
       const next = Math.min(prev + 1, 3)
       if (next <= 2) {
         setCooldown(10)
-        setToastMessage('테스트 메일을 발송했어요!')
-        setToastOpen(true)
-        setTimeout(() => setToastOpen(false), 2000)
+        showToast('테스트 메일을 발송했어요!', 'default', undefined, 'mobile')
       } else {
         setBlockUntil(Date.now() + 10 * 60 * 1000)
-        setToastMessage(
-          '중복 오류를 방지하기 위해 잠시 쉬어가요.\n10분 후에 테스트 메일을 보낼 수 있어요.'
+        showToast(
+          '중복 오류를 방지하기 위해 잠시 쉬어가요.\n10분 후에 테스트 메일을 보낼 수 있어요.',
+          'default',
+          undefined,
+          'mobile'
         )
-        setToastOpen(true)
-        setTimeout(() => setToastOpen(false), 2000)
       }
       return next
     })
@@ -143,7 +142,7 @@ export function EmailSection({
     } catch {
       onEmailTested(false)
     }
-  }, [shippingInfo?.email, onEmailTested])
+  }, [shippingInfo?.email, onEmailTested, showToast])
 
   let buttonText =
     testEmailCount === 0 ? '테스트 메일 발송' : '테스트 메일 재발송'
@@ -216,17 +215,6 @@ export function EmailSection({
           테스트 메일을 발송해서 메일이 잘 왔는지 꼭 확인해주세요!
         </div>
       </div>
-      {toastOpen && (
-        <div
-          className="body2 fixed bottom-20 left-1/2 z-[9999] flex w-fit -translate-x-1/2 items-center justify-center rounded-3xl bg-black/60 px-8 py-2 text-white"
-          style={{
-            textAlign: 'center',
-            whiteSpace: 'pre',
-          }}
-        >
-          {toastMessage}
-        </div>
-      )}
     </>
   )
 }
