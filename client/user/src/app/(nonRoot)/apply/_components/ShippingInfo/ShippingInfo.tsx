@@ -12,6 +12,7 @@ import type {
 } from '@/types/book'
 import { useQuery } from '@tanstack/react-query'
 import { BottomActionBar, Button } from '@tookscan/components'
+import { hasNonDropBooks } from '@tookscan/utils'
 import { debounce } from 'lodash'
 import React, { useEffect, useMemo, useState } from 'react'
 import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
@@ -175,7 +176,9 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
   const handleOrder = () => {
     const orderRequest = makeOrderRequest({
       books: context.books,
-      shippingInfo,
+      shippingInfo: hasNonDropBooks(context.books)
+        ? shippingInfo
+        : { ...shippingInfo, address: undefined },
       onedayScan: onedayScan,
       couponId: context.couponInfo?.id,
     })
