@@ -1,8 +1,13 @@
 'use server'
 
-import { FormProvider } from '@/app/(nonRoot)/auth/_components'
 import type { LayoutProps } from '@/types/common'
+import { AuthHeader } from './_components'
 
 export default async function Layout({ children }: LayoutProps) {
-  return <FormProvider>{children}</FormProvider>
+  return (
+    <div className="bg-white">
+      <AuthHeader />
+      {children}
+    </div>
+  )
 }
