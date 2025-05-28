@@ -9,7 +9,12 @@ export const useCopy = () => {
       navigator.clipboard
         .writeText(text)
         .then(() => {
-          showToast('클립보드에 복사되었습니다.', 'success', 'check')
+          showToast(
+            '클립보드에 복사되었습니다.',
+            'default',
+            undefined,
+            'mobile'
+          )
         })
         .catch((error) => {
           showToast(
