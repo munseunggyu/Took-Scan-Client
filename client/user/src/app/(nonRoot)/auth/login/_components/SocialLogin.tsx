@@ -1,12 +1,10 @@
 'use client'
 
-import React, { useCallback } from 'react'
-import GoogleIcon from '@/assets/images/signup/Google.svg'
-import KakaoIcon from '@/assets/images/signup/Kakao.svg'
+import { Icon } from '@tookscan/components'
 import { useLastPath } from '@tookscan/hooks'
 import { devConsole } from '@tookscan/utils'
-import Image from 'next/image'
 import Link from 'next/link'
+import React, { useCallback } from 'react'
 
 const SocialLogin = () => {
   const OAUTH_BASE_URL = process.env.NEXT_PUBLIC_API_URL
@@ -50,35 +48,26 @@ const SocialLogin = () => {
   )
 
   return (
-    <div className="mx-auto flex w-full max-w-[25rem] flex-col space-y-2">
-      {/* 카카오 로그인 버튼 */}
-      <Link
-        className="w-full"
-        href={`${OAUTH_BASE_URL}/kakao?redirect-path=${lastPath}`}
-        onClick={() => devConsole.log('lastPath=', lastPath)}
-      >
-        <Image
-          src={KakaoIcon}
-          alt="카카오 로그인"
-          width={440}
-          height={48}
-          className="w-full"
-        />
-      </Link>
-      {/* 구글 로그인 버튼 */}
-      <Link
-        className="w-full"
-        href={`${OAUTH_BASE_URL}/google?redirect-path=${lastPath}`}
-        onClick={handleGoogleLogin}
-      >
-        <Image
-          src={GoogleIcon}
-          alt="구글 로그인"
-          width={440}
-          height={48}
-          className="w-full"
-        />
-      </Link>
+    <div className="w-full px-6 py-1">
+      <h3 className="h3 mb-4">SNS 로그인</h3>
+      <div className="flex flex-col gap-3">
+        <Link
+          className="flex h-[54px] w-full items-center justify-center gap-2 rounded-xl bg-[#FEE500]"
+          href={`${OAUTH_BASE_URL}/kakao?redirect-path=${lastPath}`}
+          onClick={() => devConsole.log('lastPath=', lastPath)}
+        >
+          <Icon id="kakao" width={18} height={18} />
+          카카오 로그인
+        </Link>
+        <Link
+          className="flex h-[54px] w-full items-center justify-center gap-2 rounded-xl border border-black"
+          href={`${OAUTH_BASE_URL}/google?redirect-path=${lastPath}`}
+          onClick={handleGoogleLogin}
+        >
+          <Icon id="google" width={24} height={24} />
+          카카오 로그인
+        </Link>
+      </div>
     </div>
   )
 }
