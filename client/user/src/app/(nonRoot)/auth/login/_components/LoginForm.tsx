@@ -1,156 +1,128 @@
 'use client'
 
-import { FormHeader } from '@/app/(nonRoot)/auth/_components'
-import { useMutation } from '@tanstack/react-query'
-import { login } from '@tookscan/api'
-import { Button, ConsentLabel, InputField } from '@tookscan/components'
-import { ENV } from '@tookscan/config'
-import { useAuth, useLastPath } from '@tookscan/hooks'
-import type { ErrorRes, LoginRes } from '@tookscan/types'
-import { deleteCookie, devConsole, getCookie, setCookie } from '@tookscan/utils'
+import { useLoginMutation } from '@/api/auth'
+import { Button, CheckButton, Icon, InputField } from '@tookscan/components'
+import { validateId, validatePassword } from '@tookscan/utils'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
-import SocialLogin from './SocialLogin'
+import { Fragment } from 'react'
+import { useForm } from 'react-hook-form'
+
+interface LoginFormData {
+  id: string
+  password: string
+  isAutoLogin: boolean
+}
 
 export const LoginForm = () => {
-  const { lastPath } = useLastPath()
-  const [authPreference, setAuthPreference] = useState({
-    saveId: false,
-    autoLogin: false,
-  })
-
-  const [credentials, setCredentials] = useState({
-    id: '',
-    password: '',
-  })
-
-  const { refetchAuth } = useAuth()
-
-  useEffect(() => {
-    const serialId = getCookie('serial_id')
-    if (serialId) {
-      setCredentials((prev) => ({ ...prev, id: serialId }))
-      setAuthPreference((prev) => ({ ...prev, saveId: true }))
-    }
-  }, [])
-
-  const { mutate: loginMutate, error } = useMutation<LoginRes, ErrorRes>({
-    mutationFn: () => login(credentials.id, credentials.password),
-    onSuccess: (data: LoginRes) => {
-      if (data.success && !data.error) {
-        if (authPreference.saveId) {
-          setCookie('serial_id', credentials.id, 1)
-        } else {
-          deleteCookie('serial_id')
-        }
-        refetchAuth()
-        window.location.href = lastPath || '/apply'
-      }
-    },
-    onError: (err) => {
-      devConsole.log('로그인 실패:', err)
+  const { register, handleSubmit, watch, setValue } = useForm<LoginFormData>({
+    defaultValues: {
+      id: '',
+      password: '',
+      isAutoLogin: false,
     },
   })
+
+  const { mutate: loginMutate } = useLoginMutation()
+  const isAutoLogin = watch('isAutoLogin')
+
+  const linkList = [
+    {
+      label: '아이디 찾기',
+      href: '/auth/id',
+    },
+    {
+      label: '비밀번호 찾기',
+      href: '/auth/password',
+    },
+    {
+      label: '회원가입',
+      href: '/auth/join',
+    },
+  ]
+
+  const onSubmit = (data: LoginFormData) => {
+    loginMutate(data)
+  }
+
+  const handleIdChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value
+    const filteredId = validateId(value)
+    setValue('id', filteredId)
+  }
+
+  const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value
+    const filteredPassword = validatePassword(value)
+    setValue('password', filteredPassword)
+  }
 
   return (
-    <div className="flex w-full flex-col items-center gap-4">
-      {/* 로그인 헤더 */}
-      <FormHeader title="로그인" />
-
-      {/* 입력 영역 */}
-      <div className="flex w-full flex-col gap-4">
-        {/* 아이디, 비밀번호 입력 필드 */}
-        <div className="mt-4 space-y-4">
-          <InputField
-            type="simple"
-            placeholder="아이디"
-            value={credentials.id}
-            onChange={(e) =>
-              setCredentials((prev) => ({ ...prev, id: e.target.value }))
-            }
-            className="max-w-full"
-          />
-          <InputField
-            type="password"
-            placeholder="비밀번호"
-            value={credentials.password}
-            onChange={(e) =>
-              setCredentials((prev) => ({ ...prev, password: e.target.value }))
-            }
-            className="max-w-full"
-          />
-          {error?.error && (
-            <p className="text-xs text-red-500">
-              {error?.error?.message || '로그인에 실패했습니다.'}
-            </p>
-          )}
-        </div>
-
-        <div className="flex w-full">
-          {/* 아이디 저장 */}
-          <div className="flex-1 space-x-1">
-            <ConsentLabel
-              content="아이디 저장"
-              consentStatus={authPreference.saveId}
-              size="lg"
-              onClick={() =>
-                setAuthPreference((prev) => ({
-                  ...prev,
-                  saveId: !prev.saveId,
-                }))
-              }
-            />
-          </div>
-        </div>
-
-        {/* 아이디/비밀번호 찾기 링크 */}
-        <div className="flex w-full justify-end text-xs text-gray-500">
-          <Link href="/auth/id/find">아이디 · 비밀번호 찾기</Link>
-        </div>
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="flex w-full flex-col gap-4 px-6 py-8"
+    >
+      <div className="flex items-center justify-between">
+        <h3 className="h3">툭스캔 계정 로그인</h3>
+        <button
+          type="button"
+          className="btn2 text-text-alternative flex items-center gap-2"
+          onClick={() => setValue('isAutoLogin', !isAutoLogin)}
+        >
+          <CheckButton size="sm" isChecked={isAutoLogin} />
+          로그인 유지
+        </button>
+      </div>
+      {/* 아이디, 비밀번호 입력 필드 */}
+      <div className="space-y-3">
+        <InputField
+          type="simple"
+          placeholder="아이디"
+          {...register('id', {
+            required: true,
+            maxLength: 20,
+          })}
+          maxLength={20}
+          onChange={handleIdChange}
+          className="max-w-full"
+        />
+        <InputField
+          type="password"
+          placeholder="비밀번호"
+          {...register('password', { required: true })}
+          className="max-w-full"
+          onChange={handlePasswordChange}
+          maxLength={20}
+        />
       </div>
 
       {/* 로그인 버튼 */}
       <Button
+        type="submit"
         className="w-full"
         variant="primary"
         size="md"
-        disabled={!credentials.id || !credentials.password} // TODO: 입력값 유효성 검사를 위해 React Hook Form, Zod, Formik, Yup 등을 사용하여 리팩토링
-        onClick={() => loginMutate()}
+        disabled={!watch('id') || !watch('password')}
       >
         로그인
       </Button>
-
-      {/* SNS 로그인 구분선 */}
-      <div className="mx-auto flex w-full max-w-[30rem] items-center space-x-4">
-        <hr className="h-px flex-grow bg-gray-300" />
-        <span className="text-sm text-gray-500">SNS 로그인</span>
-        <hr className="h-px flex-grow bg-gray-300" />
+      <div className="flex justify-around">
+        {linkList.map((link, index) => (
+          <Fragment key={link.label}>
+            <Link className={'flex items-center gap-1'} href={link.href}>
+              <span className="btn2 text-text-alternative">{link.label}</span>
+              <Icon
+                id="arrow"
+                className="text-blue-primary rotate-[-90deg]"
+                width={14}
+                height={14}
+              />
+            </Link>
+            {index !== linkList.length - 1 && (
+              <div className="bg-blue-disable h-[16px] w-[1px]" />
+            )}
+          </Fragment>
+        ))}
       </div>
-
-      {/* SNS 로그인 버튼 컴포넌트 */}
-      {ENV.IS_DEV ||
-      process.env.NEXT_PUBLIC_APP_URL === 'http://localhost:3000' ||
-      process.env.NEXT_PUBLIC_APP_URL === 'https://client.dev.tookscan.com' ? (
-        <div className="text-error text-xs">
-          개발 환경에서는 쿠키 도메인 문제로 소셜 로그인 기능을 제공하지
-          않습니다.
-        </div>
-      ) : (
-        <SocialLogin />
-      )}
-
-      {/* 회원가입 안내 영역 */}
-      <div className="w-full text-center">
-        <div className="text-sm font-semibold">아직 계정이 없으신가요?</div>
-        <div className="text-black-600 mt-2 text-xs">
-          회원가입을 통해 툭스캔의 모든 서비스를 이용할 수 있습니다.
-        </div>
-        <Link href="/auth/join" className="w-full">
-          <Button className="mt-4 w-full" variant="secondary" size="md">
-            회원가입
-          </Button>
-        </Link>
-      </div>
-    </div>
+    </form>
   )
 }
