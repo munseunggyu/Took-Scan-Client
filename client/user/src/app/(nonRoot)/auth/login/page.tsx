@@ -8,7 +8,7 @@ const LoginPage = () => {
   return (
     <div className="w-full">
       <SocialLogin />
-      <Divider className="mt-8 h-[20px] bg-[#eee]" />
+      <Divider className="mt-8" size="md" />
       <LoginForm />
     </div>
   )

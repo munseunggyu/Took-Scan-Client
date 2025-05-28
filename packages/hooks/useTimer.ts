@@ -35,5 +35,11 @@ export const useTimer = (initialSeconds: number) => {
     return `${mm}:${ss}`
   }
 
-  return { timeLeft, reset, startTimer, formattedTime: formaTime() }
+  return {
+    timeLeft,
+    reset,
+    startTimer,
+    formattedTime: formaTime(),
+    setTimeLeft,
+  }
 }

@@ -24,7 +24,7 @@ export type VerifyAuthCodeRes = {
     tryCnt: number
   }
   error: {
-    code?: number 
+    code?: number
     message?: string
   } | null
 }
@@ -32,6 +32,7 @@ export type VerifyAuthCodeRes = {
 export type FindSerialIdRes = Common<{
   provider: Provider
   serial_id: string
+  name: string
 }>
 
 export type FindPasswordRes = Common<{

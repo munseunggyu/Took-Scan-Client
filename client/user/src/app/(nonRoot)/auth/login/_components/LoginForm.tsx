@@ -28,11 +28,11 @@ export const LoginForm = () => {
   const linkList = [
     {
       label: '아이디 찾기',
-      href: '/auth/id',
+      href: '/auth/id/find',
     },
     {
       label: '비밀번호 찾기',
-      href: '/auth/password',
+      href: '/auth/password/find',
     },
     {
       label: '회원가입',
