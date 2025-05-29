@@ -199,18 +199,22 @@ export async function GET(request: Request, { params }: SlugParams) {
   return proxyRequest(request, slug)
 }
 
-export async function POST(request: Request, { params }: any) {
-  return proxyRequest(request, params.slug)
+export async function POST(request: Request, { params }: SlugParams) {
+  const { slug } = await params
+  return proxyRequest(request, slug)
 }
 
-export async function PUT(request: Request, { params }: any) {
-  return proxyRequest(request, params.slug)
+export async function PUT(request: Request, { params }: SlugParams) {
+  const { slug } = await params
+  return proxyRequest(request, slug)
 }
 
-export async function DELETE(request: Request, { params }: any) {
-  return proxyRequest(request, params.slug)
+export async function DELETE(request: Request, { params }: SlugParams) {
+  const { slug } = await params
+  return proxyRequest(request, slug)
 }
 
-export async function PATCH(request: Request, { params }: any) {
-  return proxyRequest(request, params.slug)
+export async function PATCH(request: Request, { params }: SlugParams) {
+  const { slug } = await params
+  return proxyRequest(request, slug)
 }
