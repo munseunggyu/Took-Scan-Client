@@ -1,12 +1,16 @@
 import type {
   ApplyCouponRes,
   DeliveryRes,
+  EstimateOrderPriceRequest,
+  EstimateOrderPriceResponse,
   GetOrderDetailRes,
   GetOrderListParams,
   GetOrderListRes,
   OrderRequest,
   OrderResponse,
   StartScanRes,
+  UpdateOrderHistoryRequest,
+  UpdateOrderInfoRequest,
 } from '@/types'
 import { httpInstance } from '@tookscan/config'
 
@@ -23,6 +27,35 @@ export const postOrder = async (
   } catch (error) {
     throw error
   }
+}
+
+export const estimateOrderPrice = async (
+  body: EstimateOrderPriceRequest
+): Promise<EstimateOrderPriceResponse> => {
+  const response = await httpInstance.post('users/orders/estimate', {
+    json: body,
+  })
+  return response.json()
+}
+
+export const updateOrderInfo = async (
+  orderId: string,
+  body: UpdateOrderInfoRequest
+) => {
+  const response = await httpInstance.patch(`users/orders/${orderId}/info`, {
+    json: body,
+  })
+  return response.json()
+}
+
+export const updateOrderHistory = async (
+  orderId: string,
+  body: UpdateOrderHistoryRequest
+) => {
+  const response = await httpInstance.patch(`users/orders/${orderId}/history`, {
+    json: body,
+  })
+  return response.json()
 }
 
 export const getOrderList = async ({
@@ -60,21 +93,10 @@ export const getOrderDetail = async (
   return response.json()
 }
 
-export const getGuestOrder = async (
-  name: string,
-  orderNumber: string
-): Promise<GetOrderDetailRes> => {
-  const response = await httpInstance.get('guests/orders/details', {
-    searchParams: {
-      name,
-      'order-number': orderNumber,
-    },
-  })
-  return response.json()
-}
-
-export const startScan = async (order: string): Promise<StartScanRes> => {
-  const response = await httpInstance.patch(`users/orders/${order}/scan`)
+export const startScan = async (
+  orderId: string | number
+): Promise<StartScanRes> => {
+  const response = await httpInstance.patch(`users/orders/${orderId}/scan`)
   return response.json()
 }
 

@@ -4,12 +4,15 @@ import type { Order } from '@/types'
 import { devConsole } from '@tookscan/utils'
 import type { TossPaymentsWidgets } from '@tosspayments/tosspayments-sdk'
 import { ANONYMOUS, loadTossPayments } from '@tosspayments/tosspayments-sdk'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 const clientKey = process.env.NEXT_PUBLIC_TOSS_PAYMENT_CLIENT_KEY ?? ''
 
 interface CheckoutPageProps {
-  data: Order
+  data: Pick<
+    Order,
+    'payment_total' | 'order_number' | 'documents' | 'delivery_info' | 'id'
+  >
 }
 
 export function CheckoutPage({ data }: CheckoutPageProps) {
@@ -17,10 +20,14 @@ export function CheckoutPage({ data }: CheckoutPageProps) {
   const [widgets, setWidgets] = useState<TossPaymentsWidgets | null>(null)
 
   const customerKey = 'tookscan_customer_key' // TODO: 고객 식별자로 교체
-  const amount = {
-    currency: 'KRW',
-    value: data.payment_total ?? 0,
-  }
+
+  const amount = useMemo(
+    () => ({
+      currency: 'KRW',
+      value: data.payment_total ?? 0,
+    }),
+    [data.payment_total]
+  )
 
   useEffect(() => {
     async function fetchPaymentWidgets() {
@@ -93,7 +100,7 @@ export function CheckoutPage({ data }: CheckoutPageProps) {
                 customerName: data.delivery_info.receiver_name,
                 customerMobilePhone: data.delivery_info.phone_number,
                 // 추후 상세페이지 이동
-                successUrl: `${window.location.origin}/`,
+                successUrl: `${window.location.origin}/profile/order/${data.id}`,
                 failUrl: `${window.location.origin}/`,
               })
               // 결제창 닫기

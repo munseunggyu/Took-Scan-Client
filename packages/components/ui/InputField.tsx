@@ -102,7 +102,7 @@ export const InputField = ({
 
   return (
     <div
-      className={clsx('flex w-full max-w-[30rem] flex-col gap-2', className)}
+      className={clsx('flex w-full max-w-[30rem] flex-col gap-1', className)}
     >
       <div
         className={clsx(
@@ -129,7 +129,7 @@ export const InputField = ({
         )}
         <input
           ref={inputRef}
-          value={displayedValue}
+          value={value || displayedValue}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           onChange={handleOnChange}
@@ -174,11 +174,7 @@ export const InputField = ({
         <span
           className={clsx(
             'text-[0.75rem]',
-            isError
-              ? 'text-status-error'
-              : isSuccess
-                ? 'text-status-success'
-                : ''
+            isError ? 'text-error' : isSuccess ? 'text-status-success' : ''
           )}
         >
           <HelperLabel

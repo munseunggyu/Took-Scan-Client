@@ -1,4 +1,10 @@
-import type { Coupon, Order, OrderStatus } from '@/types/order'
+import type {
+  Coupon,
+  Order,
+  OrderDetail,
+  OrderStatus,
+  RecoveryOption,
+} from '@/types/order'
 import type { Common, PageInfo } from '@tookscan/types'
 
 export interface OrderRequest {
@@ -54,7 +60,7 @@ export type GetOrderListRes = Common<{
   status_count: GetOrderStatusCount
 }>
 
-export type GetOrderDetailRes = Common<Order>
+export type GetOrderDetailRes = Common<OrderDetail>
 
 export type StartScanRes = Common<null>
 
@@ -88,3 +94,28 @@ export type DeliveryRes = Common<{
 }>
 
 export type ApplyCouponRes = Common<Coupon>
+
+export interface EstimateOrderPriceRequest {
+  documents: {
+    name: string
+    page_count: number
+    recovery_option: RecoveryOption
+  }[]
+  is_one_day_scan: boolean
+  coupon_id?: number
+}
+
+export type EstimateOrderPriceResponse = Common<
+  Pick<
+    OrderDetail,
+    | 'documents'
+    | 'documents_price'
+    | 'one_day_scan_price'
+    | 'delivery_price'
+    | 'cutting_price'
+    | 'coupon_type'
+    | 'coupon_price'
+    | 'coupon_percentage'
+    | 'payment_total'
+  > & { recovery_price: number }
+>

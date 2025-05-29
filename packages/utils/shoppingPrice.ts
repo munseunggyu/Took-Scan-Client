@@ -1,8 +1,8 @@
 import type { Books, RestoreOption } from '../types'
 import type { Coupon } from '../types/order'
 
-const PRICE_PER_PAGE = 10
-const PRICE_PER_ONEDAY_SCAN = 5
+export const PRICE_PER_PAGE = 10
+export const PRICE_PER_ONEDAY_SCAN = 5
 const BASE_PRICE = 1000
 export const DELIVERY_PRICE = 3000
 

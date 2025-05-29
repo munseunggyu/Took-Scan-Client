@@ -6,12 +6,14 @@ import { Button, Divider, Icon } from '@tookscan/components'
 import { useBottomSheet, useCopy, useModal } from '@tookscan/hooks'
 import { formatWon, restoreOptions } from '@tookscan/utils'
 import clsx from 'clsx'
+import { useRouter } from 'next/navigation'
 import { StatusSection, TrackingModal } from '.'
 import { useDeleteOrder } from '../../_hooks'
 
 export const OrderCard = ({ data }: { data: Order }) => {
   const { mutate: cancelOrder } = useDeleteOrder()
   const copy = useCopy()
+  const router = useRouter()
   const { openModal } = useModal()
   const { open, close } = useBottomSheet()
 
@@ -193,7 +195,11 @@ export const OrderCard = ({ data }: { data: Order }) => {
             <Icon width={9} height={11} id="duplicate-2" />
           </button>
         </span>
-        <button className="caption1 text-text-alternative flex items-center gap-[2px]">
+        <button
+          type="button"
+          className="caption1 text-text-alternative flex items-center gap-[2px]"
+          onClick={() => router.push(`/profile/order/${data.id}`)}
+        >
           상세보기
           <Icon
             width={12}
