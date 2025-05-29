@@ -1,8 +1,19 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useLastPath, useToast } from '@tookscan/hooks'
 import type { ErrorRes } from '@tookscan/types'
-import type { FindSerialIdRes, LoginRes, SendAuthCodeRes } from '.'
-import { findSerialId, postLogin, sendAuthCode } from '.'
+import type {
+  FindPasswordRes,
+  FindSerialIdRes,
+  LoginRes,
+  SendAuthCodeRes,
+} from '.'
+import {
+  authKeys,
+  findPassword,
+  findSerialId,
+  postLogin,
+  sendAuthCode,
+} from '.'
 
 export const useLoginMutation = () => {
   const { lastPath } = useLastPath()
@@ -55,10 +66,37 @@ export const useFindSerialIdMutation = () => {
     mutationKey: ['findSerialId'],
     mutationFn: ({ username, phone }) => findSerialId(username, phone),
     onSuccess: (data) => {
-      queryClient.setQueryData(['findSerialId', 'result'], data)
+      queryClient.setQueryData(authKeys.findSerialId(), data)
     },
     onError: (err) => {
-      queryClient.removeQueries({ queryKey: ['findSerialId', 'result'] })
+      queryClient.removeQueries({ queryKey: [authKeys.findSerialId()] })
+      showToast(
+        err.error?.message ?? '알 수 없는 오류가 발생했습니다.',
+        'error',
+        'warning-2'
+      )
+      throw err
+    },
+  })
+}
+
+export const useFindPasswordMutation = () => {
+  const { showToast } = useToast()
+  const queryClient = useQueryClient()
+
+  return useMutation<
+    FindPasswordRes,
+    ErrorRes,
+    { serial_id: string; phone_number: string }
+  >({
+    mutationKey: [authKeys.findPassword()],
+    mutationFn: ({ serial_id, phone_number }) =>
+      findPassword(serial_id, phone_number),
+    onSuccess: (data) => {
+      queryClient.setQueryData(authKeys.findPassword(), data)
+    },
+    onError: (err) => {
+      queryClient.removeQueries({ queryKey: [authKeys.findPassword()] })
       showToast(
         err.error?.message ?? '알 수 없는 오류가 발생했습니다.',
         'error',

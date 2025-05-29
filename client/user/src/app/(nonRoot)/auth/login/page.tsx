@@ -8,8 +8,8 @@ const LoginPage = () => {
   return (
     <div className="w-full">
       <SocialLogin />
-      <Divider className="mt-8" size="md" />
-      <LoginForm />
+      <Divider className="my-8" size="md" />
+      <LoginForm isLoginPage={true} />
     </div>
   )
 }

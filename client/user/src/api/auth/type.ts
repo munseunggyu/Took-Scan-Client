@@ -15,3 +15,20 @@ export type FindSerialIdRes = Common<{
   serial_id: string
   name: string
 }>
+
+export type VerifyAuthCodeRes = {
+  success: boolean
+  data: {
+    tryCnt: number
+  }
+  error: {
+    code?: number
+    message?: string
+  } | null
+}
+
+export type FindPasswordRes = Common<{
+  temporary_password: string
+}>
+
+export type PWFetchRes = Common<null>

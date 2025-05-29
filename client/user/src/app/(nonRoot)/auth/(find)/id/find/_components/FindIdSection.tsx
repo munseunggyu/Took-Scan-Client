@@ -1,9 +1,8 @@
 'use client'
 
-import { useFindSerialIdMutation } from '@/api/auth'
+import { useFindSerialIdMutation, verifyAuthCode } from '@/api/auth'
 import { usePhoneVerfication } from '@/hooks/usePhoneVerfication'
 import { Button, InputField } from '@tookscan/components'
-import { httpInstance } from '@tookscan/config'
 import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 
@@ -35,30 +34,18 @@ export const FindIdSection = () => {
 
   const handleFindSerialId = async () => {
     try {
-      await findSerialId({ username, phone })
-
-      router.replace(`/auth/id/find?step=foundId`)
+      const res = await verifyAuthCode(phone, verificationCode)
+      if (res.success) {
+        await findSerialId({ username, phone })
+        router.replace(`/auth/id/find?step=foundId`)
+      }
     } catch (err) {
       console.error(err)
     }
   }
-  const verifyAuthCode = async (phone: string, authCode: string) => {
-    const response = await httpInstance.patch('auth/authentication-code', {
-      json: {
-        phone_number: phone.replace(/-/g, ''),
-        authentication_code: authCode,
-      },
-    })
-
-    return response.json()
-  }
-  const test = async () => {
-    await verifyAuthCode(phone, '350574')
-  }
 
   return (
     <div className="flex w-full flex-col px-6">
-      <Button onClick={test}>test</Button>
       {/* 입력 필드 */}
       <form
         className="flex w-full flex-col gap-4"

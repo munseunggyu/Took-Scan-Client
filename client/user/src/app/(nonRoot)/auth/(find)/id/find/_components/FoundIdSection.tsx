@@ -8,7 +8,7 @@ export const FoundIdSection = () => {
   return (
     <div>
       <FoundUserInfo />
-      <Divider className="mt-8" size="md" />
+      <Divider className="my-8" size="md" />
       <LoginForm />
     </div>
   )

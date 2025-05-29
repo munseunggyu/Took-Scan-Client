@@ -13,7 +13,11 @@ interface LoginFormData {
   isAutoLogin: boolean
 }
 
-export const LoginForm = () => {
+export const LoginForm = ({
+  isLoginPage = false,
+}: {
+  isLoginPage?: boolean
+}) => {
   const { register, handleSubmit, watch, setValue } = useForm<LoginFormData>({
     defaultValues: {
       id: '',
@@ -32,7 +36,7 @@ export const LoginForm = () => {
     },
     {
       label: '비밀번호 찾기',
-      href: '/auth/password/find',
+      href: '/auth/password/reset',
     },
     {
       label: '회원가입',
@@ -59,7 +63,7 @@ export const LoginForm = () => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex w-full flex-col gap-4 px-6 py-8"
+      className="flex w-full flex-col gap-4 px-6"
     >
       <div className="flex items-center justify-between">
         <h3 className="h3">툭스캔 계정 로그인</h3>
@@ -105,24 +109,26 @@ export const LoginForm = () => {
       >
         로그인
       </Button>
-      <div className="flex justify-around">
-        {linkList.map((link, index) => (
-          <Fragment key={link.label}>
-            <Link className={'flex items-center gap-1'} href={link.href}>
-              <span className="btn2 text-text-alternative">{link.label}</span>
-              <Icon
-                id="arrow"
-                className="text-blue-primary rotate-[-90deg]"
-                width={14}
-                height={14}
-              />
-            </Link>
-            {index !== linkList.length - 1 && (
-              <div className="bg-blue-disable h-[16px] w-[1px]" />
-            )}
-          </Fragment>
-        ))}
-      </div>
+      {isLoginPage && (
+        <div className="flex justify-around">
+          {linkList.map((link, index) => (
+            <Fragment key={link.label}>
+              <Link className={'flex items-center gap-1'} href={link.href}>
+                <span className="btn2 text-text-alternative">{link.label}</span>
+                <Icon
+                  id="arrow"
+                  className="text-blue-primary rotate-[-90deg]"
+                  width={14}
+                  height={14}
+                />
+              </Link>
+              {index !== linkList.length - 1 && (
+                <div className="bg-blue-disable h-[16px] w-[1px]" />
+              )}
+            </Fragment>
+          ))}
+        </div>
+      )}
     </form>
   )
 }

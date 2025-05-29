@@ -203,13 +203,13 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
     <FormProvider {...methods}>
       <div className="flex w-full max-w-[32rem] flex-col items-center justify-center gap-10 rounded-lg bg-white p-4">
         {/* {!isEasyLogin && <StepIndicator currentStep={step} />} */}
-        {step === 1 && (
+        {step === 2 && (
           <AuthConsent
             isEasyLogin={isEasyLogin}
             onComplete={handleStepOneComplete}
           />
         )}
-        {step === 2 && <Credentials onComplete={handleStepTwoComplete} />}
+        {step === 1 && <Credentials onComplete={handleStepTwoComplete} />}
       </div>
     </FormProvider>
   )

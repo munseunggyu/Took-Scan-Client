@@ -1,4 +1,4 @@
-import type { FindSerialIdRes } from '@/api/auth'
+import { authKeys, type FindSerialIdRes } from '@/api/auth'
 import { useQueryClient } from '@tanstack/react-query'
 import { Icon } from '@tookscan/components'
 import { useCopy } from '@tookscan/hooks'
@@ -23,8 +23,7 @@ export const FoundUserInfo = () => {
 
   useEffect(() => {
     const cachedData: FindSerialIdRes | undefined = queryClient.getQueryData([
-      'findSerialId',
-      'result',
+      ...authKeys.findSerialId(),
     ])
     if (!cachedData || !cachedData.success) return
     setFindData(cachedData.data)
