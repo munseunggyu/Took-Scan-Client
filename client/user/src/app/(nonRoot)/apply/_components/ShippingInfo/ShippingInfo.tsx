@@ -24,6 +24,7 @@ import type { UserDetailFetchRequest } from '@/types/api/user'
 import { INITIAL_SHIPPING_INFO } from '@/types/book'
 import { ConsentLabel } from '@tookscan/components'
 import { useBottomSheet } from '@tookscan/hooks/useBottomSheet'
+import { useRouter } from 'next/navigation'
 import { makeOrderRequest } from '../../_hooks/MakeOrderRequest'
 import { DeliveryRequestModal } from '../Modal/DeliveryRequest'
 import { EditInfoModal } from '../Modal/EditInfoModal'
@@ -36,6 +37,7 @@ interface ShippingInfoProps {
 }
 
 export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
+  const router = useRouter()
   const { context, setStep, onedayScan } = useApplyFunnelStore()
   const [shippingInfo, setShippingInfo] = useState<ShippingInfoType>(() => {
     return INITIAL_SHIPPING_INFO
@@ -157,10 +159,9 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
   const orderMutation = useOrderMutation({
     onSuccess: (response) => {
       if (response.success) {
-        const orderNumber = response.data?.order_number
-        alert(`주문이 성공적으로 완료되었습니다.\n주문번호: ${orderNumber}`)
         goToNextStep()
-        window.location.href = '/profile/order'
+        router.replace(`/profile/order/${response.data?.order_id}`)
+        closeSheet()
       } else {
         alert(
           `주문 실패: ${response.error?.message || '알 수 없는 오류가 발생했습니다.'}`
