@@ -101,7 +101,7 @@ export function CheckoutPage({ data }: CheckoutPageProps) {
                 customerMobilePhone: data.delivery_info.phone_number,
                 // 추후 상세페이지 이동
                 successUrl: `${window.location.origin}/profile/order/${data.id}`,
-                failUrl: `${window.location.origin}/`,
+                failUrl: `${window.location.origin}/profile/order/${data.id}`,
               })
               // 결제창 닫기
             } catch (error) {

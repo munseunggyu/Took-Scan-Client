@@ -5,6 +5,7 @@ import { CheckoutPage } from '@/components'
 import { useQuery } from '@tanstack/react-query'
 import { Button, Icon } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
+import { TossPaymentResult } from '../[orderId]/_components/TossPaymentResult.tsx'
 import { OrderInfo } from './OrderInfo'
 import { OrderItems } from './OrderItems'
 import { OrderPayment } from './OrderPayment'
@@ -157,6 +158,7 @@ export function OrderDetailContent({ orderId }: OrderDetailContentProps) {
           </Button>
         </div>
       )}
+      <TossPaymentResult orderId={orderId} orderNumber={order.order_number} />
     </div>
   )
 }

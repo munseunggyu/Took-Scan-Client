@@ -13,6 +13,10 @@ export const loadTossPayments = async ({
       amount,
     },
   })
+  if (!response.ok) {
+    const error = await response.json()
+    throw error
+  }
 
   return response.json()
 }
