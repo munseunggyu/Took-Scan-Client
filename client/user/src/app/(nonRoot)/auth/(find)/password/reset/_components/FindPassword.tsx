@@ -1,8 +1,10 @@
 'use client'
 
 import { useFindPasswordMutation, verifyAuthCode } from '@/api/auth'
+import { useNoTookScanUser } from '@/app/(nonRoot)/auth/_hook/useNoTookScanUser'
 import { usePhoneVerfication } from '@/hooks/usePhoneVerfication'
 import { Button, InputField } from '@tookscan/components'
+import type { ErrorRes } from '@tookscan/types'
 import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 
@@ -16,7 +18,7 @@ interface FindPasswordForm {
 export const FindPassword = () => {
   const { sendAuth, timeLeft, formattedTime } = usePhoneVerfication()
   const router = useRouter()
-
+  const { notTookScanUser } = useNoTookScanUser()
   const { register, handleSubmit, watch, setValue } = useForm<FindPasswordForm>(
     {
       defaultValues: {
@@ -50,8 +52,11 @@ export const FindPassword = () => {
           router.replace('/auth/password/reset?step=foundPassword')
         }
       }
-    } catch (error) {
-      console.error(error)
+    } catch (err) {
+      console.error(err)
+      if ((err as ErrorRes)?.error.code === 40402) {
+        notTookScanUser()
+      }
     }
   }
 

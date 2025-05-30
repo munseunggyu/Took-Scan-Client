@@ -1,13 +1,17 @@
 'use client'
 
 import { useFindSerialIdMutation, verifyAuthCode } from '@/api/auth'
+import { useNoTookScanUser } from '@/app/(nonRoot)/auth/_hook/useNoTookScanUser'
 import { usePhoneVerfication } from '@/hooks/usePhoneVerfication'
 import { Button, InputField } from '@tookscan/components'
+import type { ErrorRes } from '@tookscan/types'
 import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 
 export const FindIdSection = () => {
   const router = useRouter()
+
+  const { notTookScanUser } = useNoTookScanUser()
 
   const { register, handleSubmit, watch, setValue } = useForm({
     defaultValues: {
@@ -41,12 +45,14 @@ export const FindIdSection = () => {
       }
     } catch (err) {
       console.error(err)
+      if ((err as ErrorRes)?.error.code === 40402) {
+        notTookScanUser()
+      }
     }
   }
 
   return (
     <div className="flex w-full flex-col px-6">
-      {/* 입력 필드 */}
       <form
         className="flex w-full flex-col gap-4"
         onSubmit={handleSubmit(handleFindSerialId)}
