@@ -1,6 +1,7 @@
 'use client'
 
 import { useFindSerialIdMutation, verifyAuthCode } from '@/api/auth'
+import { useAlreadySocialUser } from '@/app/(nonRoot)/auth/_hook/useAlreadySocialUser'
 import { useNoTookScanUser } from '@/app/(nonRoot)/auth/_hook/useNoTookScanUser'
 import { usePhoneVerfication } from '@/hooks/usePhoneVerfication'
 import { Button, InputField } from '@tookscan/components'
@@ -12,6 +13,7 @@ export const FindIdSection = () => {
   const router = useRouter()
 
   const { notTookScanUser } = useNoTookScanUser()
+  const { alreadySocialUser } = useAlreadySocialUser()
 
   const { register, handleSubmit, watch, setValue } = useForm({
     defaultValues: {
@@ -39,8 +41,12 @@ export const FindIdSection = () => {
   const handleFindSerialId = async () => {
     try {
       const res = await verifyAuthCode(phone, verificationCode)
-      if (res.success) {
-        await findSerialId({ username, phone })
+      if (!res.success) return
+
+      const idData = await findSerialId({ username, phone })
+      if (idData.data.provider !== 'DEFAULT') {
+        alreadySocialUser()
+      } else {
         router.replace(`/auth/id/find?step=foundId`)
       }
     } catch (err) {
