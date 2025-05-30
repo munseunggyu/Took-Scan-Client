@@ -165,38 +165,43 @@ const EditInfoPage = () => {
   if (isLoading) return <div>로딩중...</div>
 
   return (
-    <div className="mx-auto flex w-full flex-col gap-4 bg-white">
-      <StepSection stepData={stepData} handlePrevPage={handlePrevPage} />
-      <div className="flex flex-col gap-4 px-4">
-        <PhoneSection
-          shippingInfo={formInfo}
-          handleChange={handleChange}
-          isSameAsDefault={false}
-          onEditClick={() => {}}
-        />
-        <EmailSection
-          shippingInfo={formInfo}
-          handleChange={handleChange}
-          isSameAsDefault={false}
-          onEditClick={() => {}}
-          onEmailTested={() => {}}
-          defaultInfo={formInfo}
-          hideEditButton={true}
-        />
-        <AddressSection
-          shippingInfo={formInfo}
-          handleChange={handleChange}
-          isSameAsDefault={false}
-          onEditClick={() => {}}
-          onRequestClick={handleDeliveryRequestClick}
-          context={{ books: [] }}
-          deliveryRequest={deliveryRequest}
-          isDirectInput={isDirectInput}
-          defaultInfo={formInfo}
-          skipBooksCheck={true}
-          hideEditButton={true}
-        />
+    <div>
+      <div className="flex h-full w-full flex-col bg-white px-6 pt-8">
+        <div className="mx-auto flex w-full flex-col gap-8">
+          <StepSection stepData={stepData} handlePrevPage={handlePrevPage} />
+          <div className="flex flex-col gap-4">
+            <PhoneSection
+              shippingInfo={formInfo}
+              handleChange={handleChange}
+              isSameAsDefault={false}
+              onEditClick={() => {}}
+            />
+            <EmailSection
+              shippingInfo={formInfo}
+              handleChange={handleChange}
+              isSameAsDefault={false}
+              onEditClick={() => {}}
+              onEmailTested={() => {}}
+              defaultInfo={formInfo}
+              hideEditButton={true}
+            />
+            <AddressSection
+              shippingInfo={formInfo}
+              handleChange={handleChange}
+              isSameAsDefault={false}
+              onEditClick={() => {}}
+              onRequestClick={handleDeliveryRequestClick}
+              context={{ books: [] }}
+              deliveryRequest={deliveryRequest}
+              isDirectInput={isDirectInput}
+              defaultInfo={formInfo}
+              skipBooksCheck={true}
+              hideEditButton={true}
+            />
+          </div>
+        </div>
       </div>
+
       <div className="flex w-full">
         <Button
           type="button"
