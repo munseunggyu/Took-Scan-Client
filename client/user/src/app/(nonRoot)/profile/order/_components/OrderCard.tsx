@@ -143,7 +143,8 @@ export const OrderCard = ({ data }: { data: Order }) => {
             amountClass="text-blue-primary"
             messageColor={undefined}
             message={
-              data.is_delivery && (
+              data.is_delivery &&
+              data.order_status !== 'CANCEL' && (
                 <Button
                   className="w-full"
                   variant="tertiary"
