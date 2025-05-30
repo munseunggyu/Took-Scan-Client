@@ -240,6 +240,13 @@ export const ClientHeader = () => {
                       마이페이지
                     </NavigationLink>
                     <div className="w-4/5 border-t border-gray-400"></div>
+                    <NavigationLink
+                      className="hover:text-blue-primary w-full py-4 text-center"
+                      href="/profile/order"
+                    >
+                      주문목록
+                    </NavigationLink>
+                    <div className="w-4/5 border-t border-gray-400"></div>
 
                     <NavigationLink
                       className="hover:text-blue-primary w-full py-4 text-center"
