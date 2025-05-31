@@ -62,7 +62,7 @@ export function CouponSection() {
       </div>
       <div className="flex w-full flex-row gap-2">
         <InputField
-          type="simple"
+          type="text"
           className="max-w-full"
           value={coupon}
           onChange={handleChangeCoupon}

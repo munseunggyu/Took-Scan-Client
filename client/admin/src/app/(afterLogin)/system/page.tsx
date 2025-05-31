@@ -81,7 +81,7 @@ const SystemPage = () => {
             </span>
             <div className="cursor-not-allowed opacity-50">
               <InputField
-                type="simple"
+                type="text"
                 value="입력값"
                 disabled
                 onChange={() => {}}
@@ -93,7 +93,7 @@ const SystemPage = () => {
             <span className="text-black-700 text-lg font-bold">전화번호</span>
             <div className="cursor-not-allowed opacity-50">
               <InputField
-                type="simple"
+                type="text"
                 value="010-0000-0000"
                 disabled
                 onChange={() => {}}
@@ -105,7 +105,7 @@ const SystemPage = () => {
             <span className="text-black-700 text-lg font-bold">주문번호</span>
             <div className="cursor-not-allowed opacity-50">
               <InputField
-                type="simple"
+                type="text"
                 value="주문번호 값"
                 disabled
                 onChange={() => {}}
@@ -119,7 +119,7 @@ const SystemPage = () => {
             </span>
             <div className="cursor-not-allowed opacity-50">
               <InputField
-                type="simple"
+                type="text"
                 value="2025-03-05 22:11"
                 disabled
                 onChange={() => {}}

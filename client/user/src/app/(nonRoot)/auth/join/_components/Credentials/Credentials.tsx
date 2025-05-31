@@ -39,7 +39,7 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
           placeholder="아이디"
           aria-label="아이디 입력"
           aria-describedby="id-validation-message"
-          type="simple"
+          type="text"
           errTxt={idValidationMessage.error}
         />
 

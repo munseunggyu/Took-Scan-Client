@@ -31,7 +31,7 @@ export const OrderForm = ({
           description="PDF로 변환하려는 책 이름을 입력해주세요."
         />
         <InputField
-          type="simple"
+          type="text"
           value={currentBook.name}
           suffix={`${currentBook.name.length}/20`}
           onChange={(e) => handleChange('name', e.target.value.slice(0, 30))}

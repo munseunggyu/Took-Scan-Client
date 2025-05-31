@@ -17,7 +17,7 @@ export function RecipientSection({
       {/* 받는 이 */}
       <TitleLabel size="lg" title="받는 이" />
       <InputField
-        type="simple"
+        type="text"
         value={shippingInfo?.recipient ?? ''}
         onChange={(e) => handleChange('recipient', e.target.value)}
         placeholder="수령인"

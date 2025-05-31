@@ -156,7 +156,7 @@ export function AddressSection({
       />
       <div className="flex flex-row gap-2">
         <InputField
-          type="simple"
+          type="text"
           value={shippingInfo?.address?.zone_code ?? ''}
           onChange={(e) => {
             if (shippingInfo?.address) {
@@ -180,7 +180,7 @@ export function AddressSection({
         </Button>
       </div>
       <InputField
-        type="simple"
+        type="text"
         value={shippingInfo?.address?.address_name ?? ''}
         onChange={(e) => {
           if (shippingInfo?.address) {
@@ -195,7 +195,7 @@ export function AddressSection({
         className="max-w-full"
       />
       <InputField
-        type="simple"
+        type="text"
         value={shippingInfo?.address?.address_detail ?? ''}
         onChange={(e) => {
           if (shippingInfo?.address) {
@@ -225,7 +225,7 @@ export function AddressSection({
         {isDirectInput && (
           <div className="mt-2">
             <InputField
-              type="simple"
+              type="text"
               className="max-w-full"
               placeholder="요청 사항을 입력하세요"
               value={customRequest}

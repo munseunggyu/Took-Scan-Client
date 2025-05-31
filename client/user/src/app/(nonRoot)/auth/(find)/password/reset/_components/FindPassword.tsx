@@ -90,7 +90,7 @@ export const FindPassword = () => {
           인증번호 발송
         </Button>
         <InputField
-          type="simple"
+          type="text"
           placeholder="인증번호 입력"
           {...register('authCode', {
             onChange: (e) => {

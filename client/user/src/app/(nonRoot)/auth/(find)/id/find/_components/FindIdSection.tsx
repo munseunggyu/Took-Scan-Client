@@ -65,7 +65,7 @@ export const FindIdSection = () => {
       >
         <div className="space-y-3">
           <InputField
-            type="simple"
+            type="text"
             placeholder="이름"
             {...register('username', {
               onChange: (e) => {
@@ -76,7 +76,7 @@ export const FindIdSection = () => {
           />
 
           <InputField
-            type="simple"
+            type="text"
             placeholder="전화번호"
             {...register('phone', {
               onChange: (e) => {
@@ -98,7 +98,7 @@ export const FindIdSection = () => {
         </Button>
         <div className="flex items-center">
           <InputField
-            type="simple"
+            type="text"
             placeholder="인증번호 입력"
             {...register('verificationCode', {
               onChange: (e) => {

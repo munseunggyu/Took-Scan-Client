@@ -70,7 +70,7 @@ const OnboardingBackground = ({ goToPrevStep }: OnboardingBackgroundProps) => {
                 title="책 별명을 지어주세요."
               />
               <InputField
-                type="simple"
+                type="text"
                 value={currentBook.name}
                 suffix={`${currentBook.name.length}/30`}
                 onChange={(e) =>
@@ -88,7 +88,7 @@ const OnboardingBackground = ({ goToPrevStep }: OnboardingBackgroundProps) => {
                 description="정확하지 않아도 상관없어요! 1800페이지 이상 넘어서면 제한이 있을 수 있어요."
               />
               <InputField
-                type="simple"
+                type="text"
                 value={currentBook.pages}
                 suffix="Page"
                 onChange={(e) => {
@@ -103,7 +103,7 @@ const OnboardingBackground = ({ goToPrevStep }: OnboardingBackgroundProps) => {
             <Section>
               <TitleLabel size="lg" type="default" title="요청사항" />
               <InputField
-                type="simple"
+                type="text"
                 value={currentBook.request}
                 onChange={(e) => handleChange('request', e.target.value)}
                 placeholder="요청사항이 있다면 적어주세요"

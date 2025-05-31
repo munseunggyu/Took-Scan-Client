@@ -182,7 +182,7 @@ export const SearchBar = ({
       <span className="text-black-300">|</span>
 
       <InputField
-        type="search"
+        type="text"
         placeholder="검색"
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}

@@ -190,7 +190,7 @@ export function EmailSection({
       <div className="flex w-full flex-col gap-2">
         <div className="flex flex-col gap-2">
           <InputField
-            type="simple"
+            type="text"
             value={shippingInfo?.email ?? ''}
             onChange={handleEmailChange}
             placeholder="email@example.com"

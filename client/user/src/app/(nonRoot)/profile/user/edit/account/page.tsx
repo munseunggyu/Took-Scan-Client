@@ -116,7 +116,7 @@ const PasswordManagement = () => {
           <div className="flex flex-col gap-2">
             <TitleLabel size="lg" title="아이디" />
             <InputField
-              type="simple"
+              type="text"
               value={userDetail?.serial_id ?? ''}
               readOnly
               className="max-w-full"

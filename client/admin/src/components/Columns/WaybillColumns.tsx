@@ -23,7 +23,7 @@ const TrackingEditModal = ({
       <div className="w-full max-w-md rounded-lg p-6">
         <h2 className="mb-6 text-center text-2xl font-bold">운송장번호 입력</h2>
         <InputField
-          type="simple"
+          type="text"
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="운송장번호 입력"
