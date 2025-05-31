@@ -5,6 +5,7 @@ import tsParser from '@typescript-eslint/parser'
 import prettierFlat from 'eslint-config-prettier/flat'
 import reactPlugin from 'eslint-plugin-react'
 import reactHooksPlugin from 'eslint-plugin-react-hooks'
+import storybook from 'eslint-plugin-storybook'
 
 const compat = new FlatCompat({
   recommendedConfig: js.configs.recommended,
@@ -13,11 +14,8 @@ const compat = new FlatCompat({
 
 export default [
   { ignores: ['**/.next/**', '**/node_modules/**'] },
-
   ...compat.extends(require.resolve('@vercel/style-guide/eslint/next')),
-
   prettierFlat,
-
   {
     languageOptions: {
       parser: tsParser,
@@ -53,14 +51,13 @@ export default [
       'react-hooks/rules-of-hooks': 'warn',
     },
   },
-
   {
     files: ['client/**/src/**/*.{js,jsx,ts,tsx}'],
     rules: {},
   },
-
   {
     files: ['packages/**/*.{js,jsx,ts,tsx}'],
     rules: {},
   },
+  ...storybook.configs['flat/recommended'],
 ]

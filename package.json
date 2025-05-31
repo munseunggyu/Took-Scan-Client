@@ -22,7 +22,9 @@
     "tailwind-format": "prettier '**/*.{js,ts,tsx,jsx,html}' --write --config .prettierrc-tailwind.json",
     "test:e2e": "playwright test",
     "test:e2e:user": "playwright test --project=user",
-    "test:e2e:admin": "playwright test --project=admin"
+    "test:e2e:admin": "playwright test --project=admin",
+    "storybook": "pnpm --filter storybook storybook",
+    "test:storybook": "pnpm --filter storybook test"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.62.7",

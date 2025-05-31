@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Storybook specific styles */
+.sb-show-main {
+  background-color: #f9fafb;
+}
+
+/* Component container styles */
+.sb-story {
+  padding: 2rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Dark mode support */
+.dark .sb-show-main {
+  background-color: #111827;
+}
+
+.dark .sb-story {
+  color: #f9fafb;
+}
