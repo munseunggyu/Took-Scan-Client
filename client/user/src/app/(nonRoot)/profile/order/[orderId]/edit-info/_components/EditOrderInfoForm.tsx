@@ -1,9 +1,10 @@
 'use client'
 
-import { getOrderDetail, getUserSummaries, updateOrderInfo } from '@/api'
-import type { Address, UpdateOrderInfoRequest } from '@/types'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { getUserSummaries, useOrderDetail, useUpdateOrderInfo } from '@/api'
+import type { Address } from '@/types'
+import { useQuery } from '@tanstack/react-query'
 import { Icon, InputField } from '@tookscan/components'
+import { useBottomSheet, useToast } from '@tookscan/hooks'
 import { DELIVERY_OPTIONS } from '@tookscan/utils'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
@@ -12,6 +13,7 @@ import { ActionButtons } from '../../../_components/ActionButtons'
 import { OrderSummary } from '../../../_components/OrderSummary'
 import { AddressInput } from '../../_components/AddressInput'
 import { DeliveryRequestSelect } from '../../_components/DeleveryRequest'
+import OrderEditBlockedModal from '../../_components/OrderEditBlockedModal'
 import { EmailInput } from './form/EmailInput'
 
 const formatPhone = (phone?: string): string => {
@@ -40,12 +42,10 @@ interface Props {
 
 export default function EditOrderInfoForm({ orderId }: Props) {
   const router = useRouter()
-  const queryClient = useQueryClient()
+  const { showToast } = useToast()
+  const { open: openSheet } = useBottomSheet()
 
-  const { data } = useQuery({
-    queryKey: ['order', orderId],
-    queryFn: () => getOrderDetail(orderId),
-  })
+  const { data } = useOrderDetail(orderId)
 
   const { data: userInfo } = useQuery({
     queryKey: ['user'],
@@ -101,12 +101,12 @@ export default function EditOrderInfoForm({ orderId }: Props) {
 
   const useUserInfo = watch('sameAsMemberInfo')
 
-  const updateOrderMutation = useMutation({
-    mutationFn: (data: UpdateOrderInfoRequest) =>
-      updateOrderInfo(orderId, data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['order', orderId] })
-      router.push(`/profile/order/${orderId}`)
+  const { mutate: updateOrderInfo } = useUpdateOrderInfo(orderId, {
+    onError: (error) => {
+      if (error.error.code === 40052) {
+        openSheet(<OrderEditBlockedModal />)
+      }
+      showToast('주문 수정 중 오류가 발생했습니다.', 'default')
     },
   })
 
@@ -137,7 +137,7 @@ export default function EditOrderInfoForm({ orderId }: Props) {
   }
 
   const onSubmit = (data: FormValues) => {
-    updateOrderMutation.mutate(
+    updateOrderInfo(
       {
         email: data.email,
         address: data.address,
@@ -146,7 +146,11 @@ export default function EditOrderInfoForm({ orderId }: Props) {
             ? ''
             : data.deliveryRequest,
       },
-      { onError: () => {} }
+      {
+        onSuccess: () => {
+          router.push(`/profile/order/${orderId}`)
+        },
+      }
     )
   }
 

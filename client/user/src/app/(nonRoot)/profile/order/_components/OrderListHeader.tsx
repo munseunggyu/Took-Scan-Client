@@ -1,5 +1,5 @@
 'use client'
-import type { GetOrderStatusCount } from '@/types'
+import type { GetOrderStatusCount } from '@/api'
 import { Icon } from '@tookscan/components'
 import clsx from 'clsx'
 import Image from 'next/image'

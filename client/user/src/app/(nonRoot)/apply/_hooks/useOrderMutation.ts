@@ -1,8 +1,8 @@
 // /app/(nonRoot)/apply/_hooks/useOrderMutation.ts
 'use client'
 
+import type { OrderRequest } from '@/api/order'
 import { postOrder } from '@/api/order'
-import type { OrderRequest } from '@/types/api/order'
 import { useMutation } from '@tanstack/react-query'
 
 interface OrderResponse {

@@ -1,8 +1,7 @@
 'use client'
 
-import { getOrderDetail } from '@/api'
+import { useOrderDetail } from '@/api'
 import { CheckoutPage } from '@/components'
-import { useQuery } from '@tanstack/react-query'
 import { Button, Icon } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
 import { TossPaymentResult } from '../[orderId]/_components/TossPaymentResult.tsx'
@@ -17,10 +16,7 @@ interface OrderDetailContentProps {
 
 export function OrderDetailContent({ orderId }: OrderDetailContentProps) {
   const { openModal } = useModal()
-  const { data } = useQuery({
-    queryKey: ['order', orderId],
-    queryFn: () => getOrderDetail(orderId),
-  })
+  const { data } = useOrderDetail(orderId)
 
   if (!data) {
     return

@@ -1,0 +1,45 @@
+import type { UseMutationOptions } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import type { ErrorRes } from '@tookscan/types'
+import { cancelOrder, updateOrderHistory, updateOrderInfo } from './apis'
+import { orderKeys } from './keys'
+import type { UpdateOrderHistoryRequest, UpdateOrderInfoRequest } from './type'
+
+export const useUpdateOrderHistory = (
+  orderId: string,
+  options?: UseMutationOptions<unknown, ErrorRes, UpdateOrderHistoryRequest>
+) => {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: (data) => updateOrderHistory(orderId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: orderKeys.detail(orderId) })
+    },
+    ...options,
+  })
+}
+
+export const useCancelOrder = (
+  options?: UseMutationOptions<unknown, ErrorRes, string>
+) => {
+  return useMutation({
+    mutationFn: cancelOrder,
+    ...options,
+  })
+}
+
+export const useUpdateOrderInfo = (
+  orderId: string,
+  options?: UseMutationOptions<unknown, ErrorRes, UpdateOrderInfoRequest>
+) => {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: (data) => updateOrderInfo(orderId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: orderKeys.detail(orderId) })
+    },
+    ...options,
+  })
+}

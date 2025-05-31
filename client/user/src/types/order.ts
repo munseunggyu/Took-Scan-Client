@@ -105,21 +105,3 @@ export interface Coupon {
   discount_percent: number
   expiration_date: string // ISO 8601 format (yyyy-MM-dd HH:mm)
 }
-
-export interface UpdateOrderInfoRequest {
-  email: string
-  address: Address
-  delivery_request?: string
-}
-
-export interface UpdateOrderHistoryRequest {
-  documents: {
-    name: string
-    page_count: number
-    recovery_option: RecoveryOption
-  }[]
-
-  is_one_day_scan: boolean
-  address?: Address
-  delivery_request?: string
-}

@@ -1,5 +1,6 @@
+import type { GetOrderListParams } from '@/api'
 import { getOrderList } from '@/api'
-import type { GetOrderListParams, Order, OrderStatus } from '@/types'
+import type { Order, OrderStatus } from '@/types'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
 

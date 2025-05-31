@@ -1,4 +1,5 @@
-import type { GetOrderListParams, OrderStatus } from '@/types'
+import type { GetOrderListParams } from '@/api'
+import type { OrderStatus } from '@/types'
 import { orderStatusSteps } from '@/utils'
 import { useBottomSheet } from '@tookscan/hooks'
 import { OrderFilterBottomSheetContainer } from '../_components'

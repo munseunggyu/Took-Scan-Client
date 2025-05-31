@@ -1,3 +1,4 @@
+import { httpInstance } from '@tookscan/config'
 import type {
   ApplyCouponRes,
   DeliveryRes,
@@ -11,8 +12,7 @@ import type {
   StartScanRes,
   UpdateOrderHistoryRequest,
   UpdateOrderInfoRequest,
-} from '@/types'
-import { httpInstance } from '@tookscan/config'
+} from './type'
 
 // 회원 주문 API 호출 함수
 export const postOrder = async (

@@ -1,10 +1,11 @@
 import type {
+  Address,
   Coupon,
   Order,
   OrderDetail,
   OrderStatus,
   RecoveryOption,
-} from '@/types/order'
+} from '@/types'
 import type { Common, PageInfo } from '@tookscan/types'
 
 export interface OrderRequest {
@@ -119,3 +120,21 @@ export type EstimateOrderPriceResponse = Common<
     | 'payment_total'
   > & { recovery_price: number }
 >
+
+export interface UpdateOrderInfoRequest {
+  email: string
+  address: Address
+  delivery_request?: string
+}
+
+export interface UpdateOrderHistoryRequest {
+  documents: {
+    name: string
+    page_count: number
+    recovery_option: RecoveryOption
+  }[]
+
+  is_one_day_scan: boolean
+  address?: Address
+  delivery_request?: string
+}

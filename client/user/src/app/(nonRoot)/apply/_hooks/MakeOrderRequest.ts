@@ -1,7 +1,7 @@
 // useMakeOrderRequest.ts
 'use client'
 
-import type { OrderRequest } from '@/types/api/order'
+import type { OrderRequest } from '@/api'
 import type { ShippingInfo } from '@/types/book'
 import type { Books } from '@tookscan/types'
 

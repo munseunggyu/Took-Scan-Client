@@ -1,8 +1,7 @@
 'use client'
 
-import { getOrderDetail } from '@/api'
+import { useOrderDetail } from '@/api'
 import type { Address } from '@/types'
-import { useQuery } from '@tanstack/react-query'
 import { Button } from '@tookscan/components'
 import { DELIVERY_OPTIONS } from '@tookscan/utils'
 import { useParams } from 'next/navigation'
@@ -25,11 +24,7 @@ export default function ShippingInfoForm({ onSubmit }: ShippingInfoFormProps) {
   const params = useParams()
   const orderId = params.orderId as string
 
-  const { data, isLoading } = useQuery({
-    queryKey: ['order', orderId],
-    ...(orderId && { queryFn: () => getOrderDetail(orderId) }),
-    enabled: !!orderId,
-  })
+  const { data, isLoading } = useOrderDetail(orderId)
 
   const order = data?.data
 

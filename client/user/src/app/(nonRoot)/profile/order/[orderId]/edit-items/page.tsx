@@ -1,18 +1,14 @@
 /* eslint-disable max-lines */
 'use client'
 
+import type { UpdateOrderHistoryRequest } from '@/api'
 import {
-  cancelOrder,
-  estimateOrderPrice,
-  getOrderDetail,
-  updateOrderHistory,
+  useCancelOrder,
+  useEstimatedOrderPrice,
+  useOrderDetail,
+  useUpdateOrderHistory,
 } from '@/api'
-import type {
-  OrderDocuments,
-  RecoveryOption,
-  UpdateOrderHistoryRequest,
-} from '@/types'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import type { OrderDocuments, RecoveryOption } from '@/types'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
 import {
   PRICE_PER_ONEDAY_SCAN,
@@ -28,6 +24,7 @@ import { FullScreenModal } from '../../_components/FullScreenModal'
 import OrderDetailBackButton from '../../_components/OrderDetailBackButton'
 import { OrderPayment } from '../../_components/OrderPayment'
 import { OrderSummary } from '../../_components/OrderSummary'
+import OrderEditBlockedModal from '../_components/OrderEditBlockedModal'
 import { useFullScreenModal } from '../_hooks/useFullScreenModal'
 import AddItemForm from './_components/form/AddItemForm'
 import type { ShippingInfoFormValues } from './_components/form/ShippingInfoForm'
@@ -57,13 +54,8 @@ export default function OrderModificationForm() {
     closeModal: closeShippingInfoModal,
   } = useFullScreenModal()
   const { open: openSheet, close: closeSheet } = useBottomSheet()
-  const queryClient = useQueryClient()
 
-  const { data, isLoading } = useQuery({
-    queryKey: ['order', orderId],
-    ...(orderId && { queryFn: () => getOrderDetail(orderId) }),
-    enabled: !!orderId,
-  })
+  const { data, isLoading } = useOrderDetail(orderId)
 
   const orderData = data?.data
 
@@ -77,11 +69,13 @@ export default function OrderModificationForm() {
     is_one_day_scan: false,
   }
 
-  const { mutate: updateOrder } = useMutation({
-    mutationFn: (data: UpdateOrderHistoryRequest) =>
-      updateOrderHistory(orderId, data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['order', orderId] })
+  const { mutate: updateOrder } = useUpdateOrderHistory(orderId, {
+    onError: (error) => {
+      if (error.error.code === 40052) {
+        openSheet(<OrderEditBlockedModal />)
+        return
+      }
+      showToast('주문 수정 중 오류가 발생했습니다.', 'default')
     },
   })
 
@@ -96,19 +90,14 @@ export default function OrderModificationForm() {
   const documents = watch('documents')
   const isOneDayScan = watch('is_one_day_scan')
 
-  const { data: estimatedPrice } = useQuery({
-    queryFn: () =>
-      estimateOrderPrice({
-        documents: documents.map((doc) => ({
-          name: doc.name,
-          page_count: doc.page_count,
-          recovery_option: doc.recovery_option,
-        })),
-        is_one_day_scan: isOneDayScan,
-        ...(orderData?.coupon_id && { coupon_id: orderData.coupon_id }),
-      }),
-    queryKey: [...documents, isOneDayScan],
-    enabled: documents.length > 0,
+  const { data: estimatedPrice } = useEstimatedOrderPrice({
+    documents: documents.map((doc) => ({
+      name: doc.name,
+      page_count: doc.page_count,
+      recovery_option: doc.recovery_option,
+    })),
+    is_one_day_scan: isOneDayScan,
+    ...(orderData?.coupon_id && { coupon_id: orderData.coupon_id }),
   })
 
   const estimated =
@@ -124,7 +113,13 @@ export default function OrderModificationForm() {
           payment_total: 0,
         }
 
-  const cancelOrderMutation = useMutation({ mutationFn: cancelOrder })
+  const { mutate: cancelOrder } = useCancelOrder({
+    onError: (error) => {
+      if (error.error.code === 40052) {
+        openSheet(<OrderEditBlockedModal />)
+      }
+    },
+  })
 
   useEffect(() => {
     if (!orderData) return
@@ -138,7 +133,7 @@ export default function OrderModificationForm() {
   }
 
   const onCancelOrder = () => {
-    cancelOrderMutation.mutate(orderId, {
+    cancelOrder(orderId, {
       onSuccess: () => {
         router.push('/profile/order')
         showToast('주문을 취소했어요.', 'default')
@@ -203,9 +198,6 @@ export default function OrderModificationForm() {
         showToast('주문이 성공적으로 수정되었습니다.', 'default')
         router.push(`/profile/order/${orderId}`)
       },
-      onError: () => {
-        showToast('주문 수정 중 오류가 발생했습니다.', 'default')
-      },
     })
   }
 
@@ -233,9 +225,6 @@ export default function OrderModificationForm() {
         showToast('주문이 성공적으로 수정되었습니다.', 'default')
         closeShippingInfoModal()
         router.push(`/profile/order/${orderId}`)
-      },
-      onError: () => {
-        showToast('주문 수정 중 오류가 발생했습니다.', 'default')
       },
     })
   }
