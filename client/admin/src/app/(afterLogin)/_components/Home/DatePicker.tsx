@@ -28,7 +28,7 @@ export const DatePicker = () => {
             <div className="flex flex-col gap-1">
               <TitleLabel title="시작일" />
               <InputField
-                inputRef={currentSDateRef}
+                ref={currentSDateRef}
                 placeholder={sDate}
                 defaultValue={sDate}
               />
@@ -36,7 +36,7 @@ export const DatePicker = () => {
             <div className="flex flex-col gap-1">
               <TitleLabel title="종료일" />
               <InputField
-                inputRef={currentEDateRef}
+                ref={currentEDateRef}
                 placeholder={eDate}
                 defaultValue={eDate}
               />
