@@ -6,8 +6,9 @@ import { Button, InputField } from '@tookscan/components'
 import { useToast } from '@tookscan/hooks'
 import { useTimer } from '@tookscan/hooks/useTimer'
 import type { ErrorRes, SendAuthCodeRes } from '@tookscan/types'
+import { formatPhone } from '@tookscan/utils'
 import { useEffect, useState } from 'react'
-import { useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 import {
   verifyAuthcode,
   verifyPhone,
@@ -27,7 +28,7 @@ export const AuthConsent = ({ isEasyLogin, onComplete }: AuthConsentProps) => {
   const [isAuthCodeInputEnabled, setAuthCodeInputEnabled] = useState(false)
   const { timeLeft, startTimer, formattedTime } = useTimer(AUTH_CODE_TIMEOUT)
 
-  const { register, watch, setValue, handleSubmit } =
+  const { control, register, watch, handleSubmit } =
     useFormContext<SignupFormData>()
   const { showToast } = useToast()
 
@@ -79,18 +80,28 @@ export const AuthConsent = ({ isEasyLogin, onComplete }: AuthConsentProps) => {
       <div className="flex flex-col gap-2 lg:gap-4">
         <InputField
           id="username"
-          type="simple"
+          type="text"
           placeholder="이름"
           {...register('username')}
           disabled={isAuthCodeInputEnabled}
         />
-        <InputField
-          id="phone"
-          type="phone"
-          placeholder="전화번호"
-          {...(register('phone'),
-          { onChange: (e) => setValue('phone', e.target.value) })}
-          disabled={isAuthCodeInputEnabled}
+        <Controller
+          name="phone"
+          control={control}
+          render={({ field: { onChange, ...field } }) => (
+            <InputField
+              {...field}
+              id="phone"
+              type="tel"
+              placeholder="전화번호"
+              inputMode="numeric"
+              onChange={(e) => {
+                const formatted = formatPhone(e.target.value)
+                onChange(formatted)
+              }}
+              disabled={isAuthCodeInputEnabled}
+            />
+          )}
         />
       </div>
 
@@ -109,14 +120,25 @@ export const AuthConsent = ({ isEasyLogin, onComplete }: AuthConsentProps) => {
         인증번호 발송
       </Button>
 
-      <InputField
-        type="authcode"
-        placeholder="인증번호"
-        {...register('verificationCode')}
-        onChange={(e) => setValue('verificationCode', e.target.value)}
-        disabled={!isAuthCodeInputEnabled}
-        suffix={isAuthCodeInputEnabled ? formattedTime : ''}
+      <Controller
+        name="verificationCode"
+        control={control}
+        render={({ field: { onChange, ...field } }) => (
+          <InputField
+            {...field}
+            placeholder="인증번호"
+            inputMode="numeric"
+            maxLength={6}
+            suffix={isAuthCodeInputEnabled ? formattedTime : ''}
+            onChange={(e) => {
+              const filtered = e.target.value.replace(/\D/g, '')
+              const limited = filtered.slice(0, 6)
+              onChange(limited)
+            }}
+          />
+        )}
       />
+
       {/* 다음 버튼 */}
       <Button
         type="submit"

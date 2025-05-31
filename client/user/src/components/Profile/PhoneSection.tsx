@@ -7,12 +7,12 @@ import {
 import { Button, Icon, InputField, TitleLabel } from '@tookscan/components'
 import { useToast } from '@tookscan/hooks'
 import { useBottomSheet } from '@tookscan/hooks/useBottomSheet'
+import { formatPhone } from '@tookscan/utils'
 import clsx from 'clsx'
 import { useEffect, useState } from 'react'
 import { PhoenLimitWarningModal } from '../../app/(nonRoot)/apply/_components/Modal/PhoenLimitWarningModal'
 import { PhoneLimitModal } from '../../app/(nonRoot)/apply/_components/Modal/PhoneLimitModal'
 import { usePhoneVerification } from '../../app/(nonRoot)/apply/_components/ShippingInfo/hooks/usePhoneVerification'
-import { formatPhone } from '../../app/(nonRoot)/apply/_components/ShippingInfo/utils/phone'
 
 interface PhoneSectionProps {
   shippingInfo: ShippingInfoType
@@ -219,12 +219,12 @@ export function PhoneSection({
       />
       <div className={clsx('flex gap-2', isVerified && 'opacity-50')}>
         <InputField
-          type="phone"
+          type="tel"
           value={shippingInfo.phone}
           onChange={(e) => onPhoneChange(e.target.value)}
           placeholder="휴대폰 번호 입력"
           readOnly={isVerified || !isEditing}
-          className="max-w-full"
+          inputMode="numeric"
         />
         {isEditing && (
           <Button
@@ -248,7 +248,7 @@ export function PhoneSection({
         <>
           <InputField
             className="max-w-full"
-            type="simple"
+            type="text"
             value={verificationCode}
             onChange={(e) =>
               setVerificationCode(e.target.value.replace(/\D/g, '').slice(0, 6))

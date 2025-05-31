@@ -1,190 +1,215 @@
 'use client'
 
+import type { ClassValue } from 'clsx'
 import clsx from 'clsx'
-import React, { useEffect, useState } from 'react'
-import type { InputType } from 'zlib'
-import { HelperLabel, Icon } from '../../components'
+import type React from 'react'
+import { forwardRef, useState } from 'react'
+import { twMerge } from 'tailwind-merge'
+import { Icon } from './Icon'
+
+function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs))
+}
 
 interface InputFieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
-  type?: 'simple' | 'number' | 'search' | 'password' | 'phone' | 'authcode'
-  inputRef?: React.RefObject<HTMLInputElement | null>
-  name?: string
-  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void
-  suffix?: string | React.ReactNode
-  placeholder?: string
+  error?: boolean
+  errorMessage?: string
+  success?: boolean
+  successMessage?: string
   helperText?: string
-  isError?: boolean
-  isSuccess?: boolean
-  suffixColor?: string
+  suffix?: React.ReactNode
+  suffixColor?: string | 'auto'
+  label?: string
+  labelDescription?: string
+  required?: boolean
 }
 
-export const InputField = ({
-  type = 'simple',
-  value,
-  inputRef,
-  onChange,
-  suffix,
-  disabled,
-  readOnly,
-  helperText,
-  isError,
-  isSuccess,
-  className,
-  suffixColor,
-  ...rest
-}: InputFieldProps) => {
-  const [isFocused, setIsFocused] = useState(false)
-  const [displayedValue, setDisplayedValue] = useState(value)
-  const [isPasswordVisible, setIsPasswordVisible] = useState(
-    type !== 'password'
-  )
+export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(
+  (
+    {
+      error = false,
+      errorMessage,
+      success = false,
+      successMessage,
+      helperText,
+      suffix,
+      suffixColor = 'auto',
+      label,
+      labelDescription,
+      className,
+      disabled,
+      readOnly,
+      type = 'text',
+      onFocus,
+      onBlur,
+      required,
+      ...rest
+    },
+    ref
+  ) => {
+    const [focused, setFocused] = useState(false)
+    const [showPassword, setShowPassword] = useState(false)
 
-  useEffect(() => {
-    setDisplayedValue(value)
-  }, [value])
+    const inputType = type === 'password' && showPassword ? 'text' : type
 
-  const getInputType = (type: InputType, isPasswordVisible: boolean) => {
-    if (type === 'password') return isPasswordVisible ? 'text' : 'password'
-    if (type === 'number' || type === 'authcode') return 'text'
-    return 'text'
-  }
-
-  const formatPhone = (phone: string): string => {
-    const raw = phone.replace(/\D/g, '').slice(0, 11)
-    if (raw.length === 11) {
-      return raw.replace(/^(\d{3})(\d{4})(\d{4})$/, '$1-$2-$3')
+    const getInputStyles = () => {
+      return cn(
+        'placeholder-text-assistive body2 w-full appearance-none rounded-md border px-4 py-[14px] outline-none transition-all duration-200 md:rounded-lg md:px-[18px] md:py-3',
+        {
+          'cursor-not-allowed border-black-200 bg-blue-disable text-black-300':
+            disabled,
+          'cursor-default border-black-200 bg-black-50 text-text-normal':
+            readOnly && !disabled,
+          'border-error bg-white text-text-normal': error && !disabled,
+          'border-blue-primary text-text-normal caret-blue-primary bg-blue-50':
+            focused && !error && !disabled,
+          'border-black-200 bg-white':
+            !focused && !error && !disabled && !readOnly,
+          'pr-10': suffix || type === 'password',
+        }
+      )
     }
-    return raw.replace(/^(\d{3})(\d{0,4})(\d{0,4})$/, (_, p1, p2, p3) =>
-      [p1, p2, p3].filter(Boolean).join('-')
-    )
-  }
 
-  const handleOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (type === 'phone') {
-      const rawValue = e.target.value.replace(/\D/g, '').slice(0, 11)
-      const formatted = formatPhone(e.target.value)
-      setDisplayedValue(formatted)
-
-      if (onChange) {
-        const syntheticEvent = {
-          ...e,
-          target: { ...e.target, value: rawValue },
-        } as React.ChangeEvent<HTMLInputElement>
-        onChange(syntheticEvent)
+    const getSuffixStyles = (hasValue: boolean) => {
+      if (suffixColor && suffixColor !== 'auto') {
+        return cn(
+          'body2 absolute right-4 top-1/2 -translate-y-1/2 transform md:right-[18px]',
+          suffixColor
+        )
       }
-      return
+
+      return cn(
+        'body2 absolute right-4 top-1/2 -translate-y-1/2 transform md:right-[18px]',
+        {
+          'text-text-alternative': (hasValue && !focused) || readOnly,
+          'text-text-assistive':
+            !hasValue || (hasValue && focused && !readOnly),
+        }
+      )
     }
 
-    if (type === 'authcode') {
-      const rawValue = e.target.value.replace(/\D/g, '').slice(0, 6)
-      setDisplayedValue(rawValue)
-      if (onChange) {
-        const syntheticEvent = {
-          ...e,
-          target: { ...e.target, value: rawValue },
-        } as React.ChangeEvent<HTMLInputElement>
-        onChange(syntheticEvent)
-      }
-      return
+    const handleFocus = (e: React.FocusEvent<HTMLInputElement>) => {
+      setFocused(true)
+      onFocus?.(e)
     }
 
-    if (onChange) {
-      onChange(e)
-      setDisplayedValue(e.target.value)
+    const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+      setFocused(false)
+      onBlur?.(e)
     }
-  }
 
-  const style = disabled
-    ? { bg: 'bg-black-100', txtColor: 'text-text-disable' }
-    : readOnly
-      ? { bg: 'bg-black-50', txtColor: 'text-text-normal' }
-      : { bg: 'bg-blue-secondary', txtColor: 'text-text-alternative' }
-
-  return (
-    <div
-      className={clsx('flex w-full max-w-[30rem] flex-col gap-1', className)}
-    >
-      <div
-        className={clsx(
-          'flex h-[3.125rem] items-center gap-1 rounded-md px-[1.12rem] py-3',
-          'w-auto max-w-full sm:w-full',
-          style.bg,
-          isError && !disabled && 'border-status-error border',
-          isSuccess && !disabled && 'border-status-success border'
-        )}
-      >
-        {type === 'search' && (
-          <Icon
-            id="search"
-            width={16}
-            height={16}
-            className={clsx(
-              disabled
-                ? 'text-black-800'
-                : isFocused
-                  ? 'text-blue-primary'
-                  : 'text-black-600'
+    return (
+      <div className={cn('w-full', className)}>
+        {label && (
+          <div className="mb-1">
+            <div className="flex items-center gap-[2px]">
+              <label htmlFor={rest.id} className="text-text-normal btn1">
+                {label}
+              </label>
+              {required && <span className="text-blue-primary btn1">*</span>}
+            </div>
+            {labelDescription && (
+              <p className="text-text-alternative caption1 mt-[2px]">
+                {labelDescription}
+              </p>
             )}
+          </div>
+        )}
+
+        <div className="relative">
+          <input
+            {...rest}
+            ref={ref}
+            type={inputType}
+            disabled={disabled}
+            readOnly={readOnly}
+            required={required}
+            onFocus={handleFocus}
+            onBlur={handleBlur}
+            className={getInputStyles()}
+            aria-invalid={error}
           />
-        )}
-        <input
-          ref={inputRef}
-          value={value || displayedValue}
-          onFocus={() => setIsFocused(true)}
-          onBlur={() => setIsFocused(false)}
-          onChange={handleOnChange}
-          disabled={disabled}
-          type={getInputType(type, isPasswordVisible)}
-          inputMode={type === 'authcode' ? 'numeric' : undefined}
-          className={clsx(
-            'body2 text-normal w-full bg-transparent outline-none',
-            style.txtColor
+
+          {/* Password toggle button */}
+          {type === 'password' && (
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              disabled={disabled}
+              className="absolute right-4 top-1/2 -translate-y-1/2 md:right-[18px]"
+              aria-label={showPassword ? '비밀번호 숨기기' : '비밀번호 보기'}
+              tabIndex={-1}
+            >
+              {showPassword ? (
+                <>
+                  <Icon
+                    id="openEyes"
+                    width={20}
+                    height={20}
+                    aria-hidden="true"
+                    className="hidden md:block"
+                  />
+                  <Icon
+                    id="openEyes"
+                    width={16}
+                    height={16}
+                    aria-hidden="true"
+                    className="block md:hidden"
+                  />
+                </>
+              ) : (
+                <>
+                  <Icon
+                    id="closeEyes"
+                    width={20}
+                    height={20}
+                    aria-hidden="true"
+                    className="hidden md:block"
+                  />
+                  <Icon
+                    id="closeEyes"
+                    width={16}
+                    height={16}
+                    aria-hidden="true"
+                    className="block md:hidden"
+                  />
+                </>
+              )}
+            </button>
           )}
-          readOnly={readOnly}
-          {...rest}
-        />
-        {suffix && (
-          <p
-            className={clsx(
-              suffixColor ? suffixColor : 'text-black-400',
-              'caption1'
-            )}
-          >
-            {suffix}
+
+          {/* Suffix */}
+          {suffix && type !== 'password' && (
+            <div
+              className={getSuffixStyles(!!rest.value || !!rest.defaultValue)}
+            >
+              {suffix}
+            </div>
+          )}
+        </div>
+
+        {/* 우선순위: Error > Success > Helper Text */}
+        {/* Error message - 최우선 */}
+        {error && errorMessage && (
+          <p className="caption1 text-error mt-1 px-1 py-[2px]">
+            {errorMessage}
           </p>
         )}
-        {type === 'password' && (
-          <button
-            type="button"
-            onClick={() => setIsPasswordVisible(!isPasswordVisible)}
-            aria-label={isPasswordVisible ? '비밀번호 숨기기' : '비밀번호 표시'}
-            aria-pressed={isPasswordVisible}
-          >
-            <Icon
-              id={isPasswordVisible ? 'openEyes' : 'closeEyes'}
-              width={24}
-              height={24}
-              className="text-black-800"
-              aria-hidden="true"
-            />
-          </button>
+
+        {/* Success message - 에러가 없을 때만 표시 */}
+        {!error && success && successMessage && (
+          <p className="caption1 text-blue-primary mt-1 px-1 py-[2px]">
+            {successMessage}
+          </p>
+        )}
+
+        {/* Helper text - 에러도 성공도 없을 때만 표시 */}
+        {!error && !success && helperText && (
+          <p className="caption1 text-text-alternative mt-1 px-1 py-[2px]">
+            {helperText}
+          </p>
         )}
       </div>
-      {helperText && (
-        <span
-          className={clsx(
-            'text-[0.75rem]',
-            isError ? 'text-error' : isSuccess ? 'text-status-success' : ''
-          )}
-        >
-          <HelperLabel
-            size="sm"
-            type={isError ? 'error' : isSuccess ? 'success' : 'default'}
-          >
-            {helperText}
-          </HelperLabel>
-        </span>
-      )}
-    </div>
-  )
-}
+    )
+  }
+)

@@ -5,8 +5,8 @@ import type { UserSummariesResponse } from '@/types/api/user'
 import type { ShippingInfo as ShippingInfoType } from '@/types/book'
 import { INITIAL_SHIPPING_INFO } from '@/types/book'
 import { useQuery } from '@tanstack/react-query'
+import { formatPhone } from '@tookscan/utils'
 import { useCallback, useEffect, useState } from 'react'
-import { formatPhone } from '../utils/phone'
 
 export function useUserInfoSync(
   shippingInfo: ShippingInfoType,

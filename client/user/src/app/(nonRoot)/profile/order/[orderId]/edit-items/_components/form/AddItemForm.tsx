@@ -1,3 +1,4 @@
+/* eslint-disable max-lines */
 'use client'
 
 import type { Document, RecoveryOption } from '@/types'
@@ -139,8 +140,8 @@ const AddItemForm = ({ onAddItem }: AddItemFormProps) => {
               suffix={`${name?.length || 0}/20`}
               className="mb-[14px] max-w-full"
               placeholder="2글자 이상 입력, 특수문자 불가"
-              isError={!!errors.name}
-              helperText={errors.name?.message || ' '}
+              error={!!errors.name}
+              errorMessage={errors.name?.message}
             />
 
             <div className="mb-2">
@@ -151,25 +152,49 @@ const AddItemForm = ({ onAddItem }: AddItemFormProps) => {
                 신청하는 책의 총 페이지 수를 입력해주세요.
               </p>
             </div>
-            <InputField
-              id="page"
-              type="number"
-              min={1}
-              max={10000}
-              placeholder="10,000페이지 까지 신청 가능"
-              className="mb-[14px] max-w-full"
-              suffix={`${page.toLocaleString()}/10,000`}
-              isError={!!errors.page}
-              helperText={errors.page?.message || ' '}
-              {...register('page', {
+
+            <Controller
+              name="page"
+              control={control}
+              rules={{
                 required: true,
                 min: { value: 1, message: '1페이지 이상 주문할 수 있어요.' },
                 max: {
                   value: 10000,
                   message: '10,000페이지 이하만 주문할 수 있어요.',
                 },
-                valueAsNumber: true,
-              })}
+              }}
+              render={({ field: { onChange, ...field } }) => (
+                <InputField
+                  {...field}
+                  id="page"
+                  type="number"
+                  min={1}
+                  max={10000}
+                  placeholder="10,000페이지 까지 신청 가능"
+                  className="mb-[14px] max-w-full"
+                  suffix={`${page.toLocaleString()}/10,000`}
+                  error={!!errors.page}
+                  errorMessage={errors.page?.message}
+                  onChange={(e) => {
+                    let inputValue = e.target.value.replace(/[^\d]/g, '')
+
+                    if (inputValue === '') {
+                      onChange('')
+                      return
+                    }
+
+                    const num = Number.parseInt(inputValue)
+                    if (num > 10000) {
+                      inputValue = '10000'
+                    } else if (num < 1 && inputValue !== '') {
+                      inputValue = '1'
+                    }
+
+                    onChange(inputValue)
+                  }}
+                />
+              )}
             />
 
             <div className="mb-2">

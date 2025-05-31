@@ -83,8 +83,8 @@ export function EmailInput() {
             autoComplete="email"
             required
             className="mb-2 max-w-full"
-            isError={!!fieldState.error}
-            helperText={fieldState.error?.message}
+            error={!!fieldState.error}
+            errorMessage={fieldState.error?.message}
           />
           <Button
             type="button"

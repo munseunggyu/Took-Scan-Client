@@ -8,7 +8,6 @@ interface Props extends React.InputHTMLAttributes<HTMLInputElement> {
   }[]
   allValidTxt?: string
   errTxt?: string
-  type?: 'simple' | 'number' | 'search' | 'password' | 'phone'
   isSuccess?: boolean
 }
 
@@ -23,7 +22,7 @@ const ValidationInput = ({
   return (
     <div>
       <div className="flex items-center space-x-2">
-        <InputField type={type} isSuccess={isSuccess} {...rest} />
+        <InputField type={type} success={isSuccess} {...rest} />
       </div>
       <div className="caption1 mt-1 flex gap-1 py-[2px]">
         {errTxt ? (

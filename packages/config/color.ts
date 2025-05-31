@@ -9,6 +9,7 @@ export const colors = {
     pressed: '#DDEAFF',
     disable: '#ECEEF0',
     muted: '#61769C',
+    50: '#F2F7FF',
   },
   toss: {
     primary: '#1F4EF5',

@@ -5,7 +5,7 @@ import type { Address } from '@/types'
 import { useQuery } from '@tanstack/react-query'
 import { Icon, InputField } from '@tookscan/components'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
-import { DELIVERY_OPTIONS } from '@tookscan/utils'
+import { DELIVERY_OPTIONS, formatPhone } from '@tookscan/utils'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 import { Controller, FormProvider, useForm } from 'react-hook-form'
@@ -15,17 +15,6 @@ import { AddressInput } from '../../_components/AddressInput'
 import { DeliveryRequestSelect } from '../../_components/DeleveryRequest'
 import OrderEditBlockedModal from '../../_components/OrderEditBlockedModal'
 import { EmailInput } from './form/EmailInput'
-
-const formatPhone = (phone?: string): string => {
-  if (!phone) return ''
-  const raw = phone.replace(/\D/g, '').slice(0, 11)
-  if (raw.length === 11) {
-    return raw.replace(/^(\d{3})(\d{4})(\d{4})$/, '$1-$2-$3')
-  }
-  return raw.replace(/^(\d{3})(\d{0,4})(\d{0,4})$/, (_, p1, p2, p3) =>
-    [p1, p2, p3].filter(Boolean).join('-')
-  )
-}
 
 type FormValues = {
   phoneNumber: string
@@ -59,36 +48,36 @@ export default function EditOrderInfoForm({ orderId }: Props) {
 
   const methods = useForm<FormValues>({
     mode: 'onChange',
-    defaultValues: {
-      address: order?.address,
-      phoneNumber: formatPhone(order?.phone_number),
-      email: order?.email,
-      deliveryRequest: isDeleveryOption
-        ? order?.delivery_request
-        : order?.delivery_request
-          ? '직접 입력'
-          : '선택안함',
-      customDeliveryRequest: isDeleveryOption
-        ? undefined
-        : order?.delivery_request,
-      sameAsMemberInfo: false,
-    },
-    values: order
-      ? {
-          address: order.address,
-          phoneNumber: formatPhone(order.phone_number),
-          email: order.email,
-          deliveryRequest: isDeleveryOption
-            ? order.delivery_request
-            : order.delivery_request
-              ? '직접 입력'
-              : '선택안함',
-          customDeliveryRequest: isDeleveryOption
-            ? undefined
-            : order.delivery_request,
-          sameAsMemberInfo: false,
-        }
-      : undefined,
+    ...(order && {
+      defaultValues: {
+        address: order.address,
+        phoneNumber: formatPhone(order.phone_number),
+        email: order.email,
+        deliveryRequest: isDeleveryOption
+          ? order.delivery_request
+          : order.delivery_request
+            ? '직접 입력'
+            : '선택안함',
+        customDeliveryRequest: isDeleveryOption
+          ? undefined
+          : order.delivery_request,
+        sameAsMemberInfo: false,
+      },
+      values: {
+        address: order.address,
+        phoneNumber: formatPhone(order.phone_number),
+        email: order.email,
+        deliveryRequest: isDeleveryOption
+          ? order.delivery_request
+          : order.delivery_request
+            ? '직접 입력'
+            : '선택안함',
+        customDeliveryRequest: isDeleveryOption
+          ? undefined
+          : order.delivery_request,
+        sameAsMemberInfo: false,
+      },
+    }),
   })
 
   const {
@@ -210,7 +199,7 @@ export default function EditOrderInfoForm({ orderId }: Props) {
                     </p>
                     <InputField
                       {...field}
-                      type="phone"
+                      type="tel"
                       readOnly
                       className="mt-2 max-w-full"
                       helperText="휴대폰 번호는 수정할 수 없어요."
