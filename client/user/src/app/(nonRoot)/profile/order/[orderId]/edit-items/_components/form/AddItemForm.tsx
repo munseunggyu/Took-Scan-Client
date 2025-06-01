@@ -131,7 +131,7 @@ const AddItemForm = ({ onAddItem }: AddItemFormProps) => {
               {...register('name', {
                 required: '1글자 이상 입력해야 해요.',
                 pattern: {
-                  value: /^(?=[^ㄱ-ㅎㅏ-ㅣ]*$)[a-zA-Z가-힣0-9]+$/,
+                  value: /^(?=[^ㄱ-ㅎㅏ-ㅣ]*$)[a-zA-Z가-힣0-9 ]+$/,
                   message: '완성된 한글, 영문자, 숫자만 입력해야 해요.',
                 },
               })}
