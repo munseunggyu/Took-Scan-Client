@@ -1,6 +1,5 @@
 import { InputField } from '@/components'
 import type { Meta, StoryObj } from '@storybook/react'
-import { fn } from '@storybook/test'
 
 const meta = {
   title: 'Components/InputField',
@@ -21,55 +20,22 @@ const meta = {
     ),
   ],
   argTypes: {
-    label: {
-      control: 'text',
-      description: '입력 필드의 메인 라벨',
-    },
-    labelDescription: {
-      control: 'text',
-      description: '라벨 하단에 표시되는 안내 문구',
-    },
-    placeholder: {
-      control: 'text',
-      description: '입력 필드의 플레이스홀더 텍스트',
-    },
+    label: { control: 'text', description: '입력 필드의 메인 라벨' },
+    labelDescription: { control: 'text', description: '라벨 하단 안내 문구' },
+    placeholder: { control: 'text', description: '플레이스홀더 텍스트' },
     type: {
       control: 'select',
       options: ['text', 'email', 'password', 'number', 'tel', 'url', 'date'],
-      description: '입력 필드의 타입',
+      description: '입력 필드 타입',
     },
-    error: {
-      control: 'boolean',
-      description: '에러 상태 표시',
-    },
-    success: {
-      control: 'boolean',
-      description: '성공 상태 표시',
-    },
-    disabled: {
-      control: 'boolean',
-      description: '비활성화 상태',
-    },
-    readOnly: {
-      control: 'boolean',
-      description: '읽기 전용 상태',
-    },
-    required: {
-      control: 'boolean',
-      description: '필수 입력 필드 표시',
-    },
-    errorMessage: {
-      control: 'text',
-      description: '에러 상태일 때 표시되는 메시지',
-    },
-    successMessage: {
-      control: 'text',
-      description: '성공 상태일 때 표시되는 메시지',
-    },
-    helperText: {
-      control: 'text',
-      description: '기본 상태에서 표시되는 도움말 텍스트',
-    },
+    error: { control: 'boolean', description: '에러 상태 표시' },
+    success: { control: 'boolean', description: '성공 상태 표시' },
+    disabled: { control: 'boolean', description: '비활성화 상태' },
+    readOnly: { control: 'boolean', description: '읽기 전용 상태' },
+    required: { control: 'boolean', description: '필수 입력 필드 표시' },
+    errorMessage: { control: 'text', description: '에러 메시지' },
+    successMessage: { control: 'text', description: '성공 메시지' },
+    helperText: { control: 'text', description: '기본 도움말 텍스트' },
     suffixColor: {
       control: 'select',
       options: [
@@ -80,16 +46,11 @@ const meta = {
         'text-purple-600',
         'text-amber-500',
       ],
-      description: 'Suffix 요소의 색상',
+      description: 'Suffix 요소 색상',
     },
     onFocus: { action: 'focused' },
     onBlur: { action: 'blurred' },
     onChange: { action: 'changed' },
-  },
-  args: {
-    onFocus: fn(),
-    onBlur: fn(),
-    onChange: fn(),
   },
 } satisfies Meta<typeof InputField>
 
