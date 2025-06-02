@@ -169,7 +169,7 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
         name: data.username,
         serial_id: data.serialId,
         password: data.password,
-        phone_number: data.phone,
+        phone_number: data.phone.replace(/-/g, ''),
         is_receive_email: data.emailConsent || false,
         is_receive_sms: data.smsConsent || false,
       }),
@@ -203,13 +203,13 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
     <FormProvider {...methods}>
       <div className="flex w-full max-w-[32rem] flex-col items-center justify-center gap-10 rounded-lg bg-white p-4">
         {/* {!isEasyLogin && <StepIndicator currentStep={step} />} */}
-        {step === 2 && (
+        {step === 1 && (
           <AuthConsent
             isEasyLogin={isEasyLogin}
             onComplete={handleStepOneComplete}
           />
         )}
-        {step === 1 && <Credentials onComplete={handleStepTwoComplete} />}
+        {step === 2 && <Credentials onComplete={handleStepTwoComplete} />}
       </div>
     </FormProvider>
   )

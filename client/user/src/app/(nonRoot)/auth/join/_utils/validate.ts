@@ -22,8 +22,9 @@ export const verifyUsername = (username: string) => {
   return true // 모든 조건을 통과하면 true
 }
 
-export const verifyPhone = (phone: string): boolean => {
+export const verifyPhone = (formattedPhone: string): boolean => {
   // 1. 숫자만 허용
+  const phone = formattedPhone.replace(/-/g, '')
   if (!/^\d+$/.test(phone)) return false
 
   // 2. 길이 제한
