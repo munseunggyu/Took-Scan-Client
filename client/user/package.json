@@ -26,6 +26,7 @@
     "@tosspayments/tosspayments-sdk": "^2.3.4",
     "dom-to-image": "^2.6.0",
     "html2canvas": "^1.4.1",
+    "js-cookie": "^3.0.5",
     "lodash": "^4.17.21",
     "react-fullpage": "^0.1.19",
     "react-hook-form": "^7.56.2",
@@ -33,6 +34,7 @@
     "uuid": "^11.0.5"
   },
   "devDependencies": {
+    "@types/js-cookie": "^3.0.6",
     "@types/lodash": "^4.17.14",
     "@types/uuid": "^10.0.0"
   }

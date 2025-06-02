@@ -1,3 +1,4 @@
+import Cookies from 'js-cookie'
 import { httpInstance } from '../config'
 import type {
   FindPasswordRes,
@@ -85,4 +86,6 @@ export const findPassword = async (
 
 export const logout = async () => {
   await httpInstance.post('auth/logout')
+  Cookies.remove('access_token')
+  Cookies.remove('refresh_token')
 }
