@@ -13,7 +13,8 @@ const createApiClient = (
     throwHttpErrors: false,
   })
 }
-const httpInstance = createApiClient(`${process.env.NEXT_PUBLIC_APP_URL}/api`)
+// process.env.NEXT_PUBLIC_API_URL
+const httpInstance = createApiClient(`${process.env.NEXT_PUBLIC_APP_URL}/v1`)
 
 const kyInstance = createApiClient('')
 

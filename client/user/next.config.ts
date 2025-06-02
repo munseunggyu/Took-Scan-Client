@@ -12,6 +12,14 @@ const nextConfig: NextConfig = {
     domains: ['ibb.co'],
     formats: ['image/webp'],
   },
+  async rewrites() {
+    return [
+      {
+        source: '/v1/:path*',
+        destination: `${process.env.NEXT_PUBLIC_API_URL}/v1/:path*`,
+      },
+    ]
+  },
 
   webpack: (config) => {
     config.cache = {
