@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { CheckButton } from '../CheckButton'
+import { Checkbox } from '../Checkbox'
 import { Icon } from '../Icon'
 
 interface ConsentLabelProps {
@@ -31,11 +31,7 @@ export const ConsentLabel = ({
           consentStatus ? 'text-blue-primary' : 'text-black-600'
         )}
       >
-        <CheckButton
-          size={size}
-          isChecked={consentStatus}
-          onClick={onClick ?? (() => {})}
-        />
+        <Checkbox checked={consentStatus} onClick={onClick ?? (() => {})} />
         <p>{content}</p>
       </div>
       {moreContent && (

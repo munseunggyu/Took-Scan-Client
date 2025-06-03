@@ -3,7 +3,7 @@
 import CountRow from '@/app/_components/CountRow'
 import type { ColumnDef } from '@tanstack/react-table'
 import { OrderStatusTag } from '@tookscan/components'
-import { CheckButton } from '@tookscan/components/ui/CheckButton'
+import { Checkbox } from '@tookscan/components/ui/Checkbox'
 import type { OrderStatus } from '@tookscan/types'
 import { postOrderStatus } from '../../api/order'
 import { usePhoneFormatter } from './usePhoneFormatter'
@@ -34,22 +34,20 @@ export const CompanyDeliverColumns = (
       enableSorting: false,
       size: 50,
       header: ({ table }) => (
-        <CheckButton
-          isChecked={table.getIsAllPageRowsSelected()}
+        <Checkbox
+          checked={table.getIsAllPageRowsSelected()}
           onClick={() => table.toggleAllPageRowsSelected()}
-          size="lg"
         />
       ),
       cell: ({ row }) => {
         const isSelected = row.getIsSelected()
         return (
-          <CheckButton
-            isChecked={isSelected}
+          <Checkbox
+            checked={isSelected}
             onClick={() => {
               row.toggleSelected()
               onSelectOrder(row.original.orderId, !isSelected)
             }}
-            size="lg"
           />
         )
       },

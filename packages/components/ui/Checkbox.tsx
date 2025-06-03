@@ -10,7 +10,7 @@ interface CheckboxProps
   indeterminate?: boolean
 }
 
-export const CheckButton = forwardRef<HTMLInputElement, CheckboxProps>(
+export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
   ({ indeterminate = false, ...props }, ref) => {
     const internalRef = useRef<HTMLInputElement>(null)
     const checkboxRef =

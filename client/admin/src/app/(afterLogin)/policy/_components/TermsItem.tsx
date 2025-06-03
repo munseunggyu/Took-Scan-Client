@@ -1,7 +1,7 @@
 import type { Term } from '@/types'
 import { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { CheckButton, Icon } from '@tookscan/components'
+import { Checkbox, Icon } from '@tookscan/components'
 import clsx from 'clsx'
 import type { Dispatch, SetStateAction } from 'react'
 import { useUpdateTerms } from '../_hooks'
@@ -105,9 +105,8 @@ const TermItem = ({
         {isEditMode && (
           <div className="caption2 mt-1 flex gap-x-6 text-black">
             <div className="flex items-center">
-              <CheckButton
-                size="sm"
-                isChecked={is_required}
+              <Checkbox
+                checked={is_required}
                 onClick={() => {
                   handleUpdateTermsData({
                     id: id,
@@ -119,9 +118,8 @@ const TermItem = ({
               <span>필수항목</span>
             </div>
             <div className="flex items-center">
-              <CheckButton
-                size="sm"
-                isChecked={is_visible}
+              <Checkbox
+                checked={is_visible}
                 onClick={() => {
                   handleDisabledTerm({
                     id,

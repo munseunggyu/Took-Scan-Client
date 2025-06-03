@@ -3,7 +3,7 @@
 import clsx from 'clsx'
 import type { JSX } from 'react'
 import { useState } from 'react'
-import { CheckButton, Icon } from '../../components'
+import { Checkbox, Icon } from '../../components'
 
 interface AccordionProps {
   title: string
@@ -22,7 +22,7 @@ export const Accordion = ({
   return (
     <div className="bg-blue-secondary mx-auto w-full max-w-[50rem] rounded-xl">
       <div className="flex items-center justify-between gap-2 py-5 pl-2 pr-6 font-semibold">
-        <CheckButton size="lg" isChecked={isCheck} onClick={onClick} />
+        <Checkbox checked={isCheck} onClick={onClick} />
         <h2 className="btn1 flex-1 text-start text-gray-700">{title}</h2>
         {contents && (
           <button

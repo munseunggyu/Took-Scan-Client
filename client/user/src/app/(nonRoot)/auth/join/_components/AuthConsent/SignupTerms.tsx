@@ -1,7 +1,7 @@
 'use client'
 
 import { termsData } from '@/components'
-import { CheckButton, Icon } from '@tookscan/components'
+import { Checkbox, Icon } from '@tookscan/components'
 import { useIsMobile } from '@tookscan/hooks'
 import { TermsType, type Term } from '@tookscan/types'
 import clsx from 'clsx'
@@ -74,8 +74,6 @@ const SignupTerms = ({ disabled }: Props) => {
 
   const { isLargeScreen } = useIsMobile()
 
-  const buttonSize = isLargeScreen ? 'lg' : 'sm'
-
   const handleAllTermsChange = (e: ChangeEvent<HTMLInputElement>) => {
     const checked = e.target.checked
     JOIN_TERMS.forEach((term) => {
@@ -111,10 +109,9 @@ const SignupTerms = ({ disabled }: Props) => {
       {/* 전체 동의 버튼 */}
       <div className="mt-8 flex items-center">
         <label className="flex w-full items-center">
-          <CheckButton
-            size={buttonSize}
+          <Checkbox
             {...register('allTermsAgreed')}
-            isChecked={allTermsAgreed}
+            checked={allTermsAgreed}
             onChange={handleAllTermsChange}
             disabled={disabled}
           />
@@ -155,9 +152,8 @@ const SignupTerms = ({ disabled }: Props) => {
               {OPTIONAL_TERMS.map((term) => (
                 <div key={term.id} className="flex items-center gap-x-2">
                   <div className="size-[16px] lg:size-[24px]">
-                    <CheckButton
-                      size={buttonSize}
-                      isChecked={!!watch(term.id as keyof SignupFormData)}
+                    <Checkbox
+                      checked={!!watch(term.id as keyof SignupFormData)}
                       {...register(term.id as keyof SignupFormData)}
                       disabled={disabled}
                     />

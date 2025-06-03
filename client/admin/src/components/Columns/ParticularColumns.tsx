@@ -5,7 +5,7 @@ import FileUploadModal from '@/app/(afterLogin)/system/FileUploadModal'
 import type { RealDocument } from '@/types/api'
 import type { ColumnDef } from '@tanstack/react-table'
 import { Button, Icon, ScanStatusTag } from '@tookscan/components'
-import { CheckButton } from '@tookscan/components/ui/CheckButton'
+import { Checkbox } from '@tookscan/components/ui/Checkbox'
 import { useModal } from '@tookscan/hooks'
 import type { ScanStatus } from '@tookscan/types'
 import { memo, useEffect, useState } from 'react'
@@ -31,22 +31,20 @@ export const ParticularColumns = (
       accessorKey: 'isChecked',
       enableSorting: false,
       header: ({ table }) => (
-        <CheckButton
-          isChecked={table.getIsAllPageRowsSelected()}
+        <Checkbox
+          checked={table.getIsAllPageRowsSelected()}
           onClick={() => table.toggleAllPageRowsSelected()}
-          size="lg"
         />
       ),
       cell: ({ row }) => {
         const isSelected = row.getIsSelected()
         return (
-          <CheckButton
-            isChecked={isSelected}
+          <Checkbox
+            checked={isSelected}
             onClick={() => {
               row.toggleSelected()
               onSelectDocument(row.original.id, !isSelected)
             }}
-            size="lg"
           />
         )
       },

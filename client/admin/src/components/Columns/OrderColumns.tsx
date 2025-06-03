@@ -8,7 +8,7 @@ import type { Document, OrderOverView } from '@/types/api'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { ColumnDef } from '@tanstack/react-table'
 import { Icon, OrderStatusTag, PaymentLabel } from '@tookscan/components'
-import { CheckButton } from '@tookscan/components/ui/CheckButton'
+import { Checkbox } from '@tookscan/components/ui/Checkbox'
 import type { OrderStatus, PaymentMethod } from '@tookscan/types'
 import { formatWon } from '@tookscan/utils'
 import Link from 'next/link'
@@ -100,10 +100,9 @@ export const OrderColumns = ({
         }, [selectedOrder])
 
         return (
-          <CheckButton
-            isChecked={table.getIsAllPageRowsSelected()}
+          <Checkbox
+            checked={table.getIsAllPageRowsSelected()}
             onClick={onClick}
-            size="lg"
           />
         )
       },
@@ -124,11 +123,7 @@ export const OrderColumns = ({
           })
         }, [isChecked])
         return (
-          <CheckButton
-            isChecked={isChecked}
-            onClick={() => row.toggleSelected()}
-            size="lg"
-          />
+          <Checkbox checked={isChecked} onClick={() => row.toggleSelected()} />
         )
       },
       size: 50,

@@ -1,5 +1,5 @@
-import { CheckButton, Icon } from '@tookscan/components'
-import { useIsMobile, useModal } from '@tookscan/hooks'
+import { Checkbox, Icon } from '@tookscan/components'
+import { useModal } from '@tookscan/hooks'
 import type { Term } from '@tookscan/types'
 
 interface ConsentItemProps
@@ -10,10 +10,6 @@ interface ConsentItemProps
 
 export const ConsentItem = ({ term, isChecked, ...rest }: ConsentItemProps) => {
   const { openModal, closeModal, setFullScreen } = useModal()
-
-  const { isLargeScreen } = useIsMobile()
-
-  const buttonSize = isLargeScreen ? 'lg' : 'sm'
 
   const openTermModal = () => {
     setFullScreen(true)
@@ -49,7 +45,7 @@ export const ConsentItem = ({ term, isChecked, ...rest }: ConsentItemProps) => {
 
   return (
     <div key={term.id} className="flex items-center py-1">
-      <CheckButton size={buttonSize} isChecked={isChecked} {...rest} />
+      <Checkbox checked={isChecked} {...rest} />
       <button
         type="button"
         className="caption1 flex h-full w-full flex-row items-center"

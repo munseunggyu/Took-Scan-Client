@@ -4,7 +4,7 @@ import { useRecovery } from '@/app/(afterLogin)/delivery/restoration/_hooks/useR
 import type { Document, RestoreTableOption } from '@/types/api'
 import type { ColumnDef } from '@tanstack/react-table'
 import { Icon, OrderStatusTag } from '@tookscan/components'
-import { CheckButton } from '@tookscan/components/ui/CheckButton'
+import { Checkbox } from '@tookscan/components/ui/Checkbox'
 import type { OrderStatus } from '@tookscan/types'
 import { formatWon } from '@tookscan/utils'
 import Link from 'next/link'
@@ -46,10 +46,9 @@ export const RestoreColumns = ({
         }, [selectedOrder])
 
         return (
-          <CheckButton
-            isChecked={table.getIsAllPageRowsSelected()}
+          <Checkbox
+            checked={table.getIsAllPageRowsSelected()}
             onClick={onClick}
-            size="lg"
           />
         )
       },
@@ -70,11 +69,7 @@ export const RestoreColumns = ({
           })
         }, [isChecked])
         return (
-          <CheckButton
-            isChecked={isChecked}
-            onClick={() => row.toggleSelected()}
-            size="lg"
-          />
+          <Checkbox checked={isChecked} onClick={() => row.toggleSelected()} />
         )
       },
       size: 50,

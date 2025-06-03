@@ -1,7 +1,7 @@
 'use client'
 
 import { useLoginMutation } from '@/api/auth'
-import { Button, CheckButton, InputField } from '@tookscan/components'
+import { Button, Checkbox, InputField } from '@tookscan/components'
 import { validateId, validatePassword } from '@tookscan/utils'
 import Link from 'next/link'
 import { Fragment } from 'react'
@@ -93,7 +93,7 @@ export const LoginForm = ({
         className="btn1 text-text-alternative flex items-center gap-1.5"
         onClick={() => setValue('isAutoLogin', !isAutoLogin)}
       >
-        <CheckButton size="sm" isChecked={isAutoLogin} />
+        <Checkbox checked={isAutoLogin} />
         로그인 유지
       </button>
 

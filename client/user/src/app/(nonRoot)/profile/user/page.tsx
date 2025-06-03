@@ -5,7 +5,7 @@ import KakaoCircle from '@/assets/images/login/KakaoCircle.svg'
 import NaverCircle from '@/assets/images/login/NaverCircle.svg'
 import StepSection from '@/components/SetpSection'
 import { useQuery } from '@tanstack/react-query'
-import { CheckButton, Icon } from '@tookscan/components'
+import { Checkbox, Icon } from '@tookscan/components'
 import { ToggleButton } from '@tookscan/components/ui/ToggleButton'
 import { useToast } from '@tookscan/hooks'
 import Image from 'next/image'
@@ -301,19 +301,11 @@ const UserPage = () => {
           </div>
           <div className="flex gap-4 p-2">
             <label className="flex items-center gap-1">
-              <CheckButton
-                size="sm"
-                isChecked={emailConsent}
-                onClick={handleEmailCheck}
-              />
+              <Checkbox checked={emailConsent} onClick={handleEmailCheck} />
               <span className="caption1 text-text-alternative">E-Mail</span>
             </label>
             <label className="flex items-center gap-1">
-              <CheckButton
-                size="sm"
-                isChecked={smsConsent}
-                onClick={handleSmsCheck}
-              />
+              <Checkbox checked={smsConsent} onClick={handleSmsCheck} />
               <span className="caption1 text-text-alternative">SMS</span>
             </label>
           </div>

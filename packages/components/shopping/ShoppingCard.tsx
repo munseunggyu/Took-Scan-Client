@@ -1,8 +1,7 @@
 'use client'
 import clsx from 'clsx'
 import { useMemo, useState } from 'react'
-import { CheckButton, Divider, Icon, ShoppingItem } from '..'
-import { useIsMobile } from '../../hooks/useIsMobile'
+import { Checkbox, Divider, Icon, ShoppingItem } from '..'
 import type { Books } from '../../types'
 import { calculateTotalPrice } from '../../utils'
 
@@ -22,17 +21,14 @@ export const ShoppingCard = ({
   const books = useMemo(() => {
     return allBooks.slice((page - 1) * 5, page * 5)
   }, [allBooks, page])
-  const { isLargeScreen } = useIsMobile()
 
-  const buttonSize = isLargeScreen ? 'lg' : 'sm'
   return (
     <div className="rounded-xl bg-white p-4">
       <p className="btn1 mb-4">주문 내역</p>
       <div className="flex flex-col gap-2">
         <div className="btn1 flex items-center gap-2">
-          <CheckButton
-            size={buttonSize}
-            isChecked={allBooks.every((book) => book.isChecked)}
+          <Checkbox
+            checked={allBooks.every((book) => book.isChecked)}
             onClick={toggleAllBookChecked}
           />
           전체 선택

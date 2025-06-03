@@ -1,8 +1,7 @@
 'use client'
 
 import { usePathname, useRouter } from 'next/navigation'
-import { CheckButton, Divider, Icon } from '..'
-import { useIsMobile } from '../../hooks/useIsMobile'
+import { Checkbox, Divider, Icon } from '..'
 import type { Books } from '../../types'
 import { calculatePrice, formatWon, oneBookPrice } from '../../utils'
 interface Props {
@@ -12,8 +11,6 @@ interface Props {
 
 export const ShoppingItem = ({ book, toggleBookChecked }: Props) => {
   const router = useRouter()
-  const { isLargeScreen } = useIsMobile()
-  const buttonSize = isLargeScreen ? 'lg' : 'sm'
   const pathName = usePathname()
 
   const moveToEdit = () => {
@@ -23,9 +20,8 @@ export const ShoppingItem = ({ book, toggleBookChecked }: Props) => {
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-2">
-        <CheckButton
-          size={buttonSize}
-          isChecked={book.isChecked}
+        <Checkbox
+          checked={book.isChecked}
           onClick={() => toggleBookChecked(book.id ?? '')}
         />
         <p>{book.name}</p>

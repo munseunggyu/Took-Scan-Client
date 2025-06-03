@@ -3,7 +3,7 @@
 import UserDetailModal from '@/app/_components/UserDetailModal'
 import type { ColumnDef } from '@tanstack/react-table'
 import { Icon } from '@tookscan/components'
-import { CheckButton } from '@tookscan/components/ui/CheckButton'
+import { Checkbox } from '@tookscan/components/ui/Checkbox'
 import { useModal } from '@tookscan/hooks'
 import { usePhoneFormatter } from './usePhoneFormatter'
 
@@ -31,20 +31,18 @@ export const MemberColumns = (
       enableSorting: false,
       size: 50,
       header: ({ table }) => (
-        <CheckButton
-          isChecked={table.getIsAllPageRowsSelected()}
+        <Checkbox
+          checked={table.getIsAllPageRowsSelected()}
           onClick={() => table.toggleAllPageRowsSelected()}
-          size="lg"
         />
       ),
       cell: ({ row }) => (
-        <CheckButton
-          isChecked={row.getIsSelected()}
+        <Checkbox
+          checked={row.getIsSelected()}
           onClick={() => {
             row.toggleSelected()
             onSelectMember(row.original.userId, !row.getIsSelected())
           }}
-          size="lg"
         />
       ),
     },

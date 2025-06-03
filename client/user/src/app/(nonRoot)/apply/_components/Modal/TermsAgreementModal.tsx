@@ -1,4 +1,4 @@
-import { Button, CheckButton, Icon } from '@tookscan/components'
+import { Button, Checkbox, Icon } from '@tookscan/components'
 import { useState } from 'react'
 
 const TERMS = [
@@ -45,11 +45,7 @@ export function TermsAgreementModal({
       <div className="flex w-full flex-col px-6 py-3">
         <div className="flex w-full flex-col items-start">
           <div className="flex flex-row items-center gap-2 py-3">
-            <CheckButton
-              isChecked={allChecked}
-              onClick={handleAllCheck}
-              size="sm"
-            />
+            <Checkbox checked={allChecked} onClick={handleAllCheck} />
             <span className="h2">툭스캔 주문 약관 전체 동의</span>
           </div>
 
@@ -58,10 +54,9 @@ export function TermsAgreementModal({
         <div className="text-blue-primary pt-2">
           {TERMS.map((term) => (
             <div key={term.id} className="flex items-center py-1">
-              <CheckButton
-                isChecked={checked[term.id]}
+              <Checkbox
+                checked={checked[term.id]}
                 onClick={() => handleCheck(term.id)}
-                size="sm"
               />
               <span className="body2 ml-3 flex-1">{term.label}</span>
               <button className="ml-2" type="button">

@@ -1,5 +1,5 @@
 import { getGroupsBriefs, putGroups } from '@/api/group'
-import { Button, CheckButton, Confirm } from '@tookscan/components'
+import { Button, Checkbox, Confirm } from '@tookscan/components'
 import { useEffect, useState } from 'react'
 
 interface SelectedGroupModalProps {
@@ -72,9 +72,8 @@ const SelectedGroupModal = ({
               onClick={() => handleGroupSelection(group.id)}
             >
               <span>{group.name}</span>
-              <CheckButton
-                isChecked={selectedGroupId === group.id}
-                size="lg"
+              <Checkbox
+                checked={selectedGroupId === group.id}
                 onClick={() => {
                   handleGroupSelection(group.id)
                 }}
