@@ -2,6 +2,18 @@
 
 export const CommonSpriteSheet = (
   <svg xmlns="http://www.w3.org/2000/svg" style={{ display: 'none' }}>
+    <symbol id="chevron-left" viewBox="0 0 21 20">
+      <path
+        fill="currentColor"
+        d="M12.47 4.47a.75.75 0 1 1 1.06 1.06L9.06 10l4.47 4.47.052.056a.75.75 0 0 1-1.056 1.056l-.056-.052-5-5a.75.75 0 0 1 0-1.06z"
+      ></path>
+    </symbol>
+    <symbol id="chevron-right" viewBox="0 0 20 20">
+      <path
+        fill="currentColor"
+        d="M6.97 4.47a.75.75 0 0 1 1.004-.052l.056.052 5 5 .052.056a.75.75 0 0 1 0 .948l-.052.056-5 5a.75.75 0 1 1-1.06-1.06L11.44 10 6.97 5.53l-.052-.056A.75.75 0 0 1 6.97 4.47"
+      ></path>
+    </symbol>
     <symbol id="active-call" viewBox="0 0 26 26">
       <path
         fill="currentColor"
