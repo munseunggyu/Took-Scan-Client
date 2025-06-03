@@ -1,13 +1,8 @@
 'use client'
 
-import clsx, { ClassValue } from 'clsx'
 import type React from 'react'
 import { forwardRef, memo, useCallback } from 'react'
-import { twMerge } from 'tailwind-merge'
-
-function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
-}
+import { cn } from './lib/cn'
 
 interface ToggleStyleProps {
   checked: boolean

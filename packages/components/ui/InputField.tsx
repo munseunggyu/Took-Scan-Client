@@ -1,15 +1,9 @@
 'use client'
 
-import type { ClassValue } from 'clsx'
-import clsx from 'clsx'
 import type React from 'react'
 import { forwardRef, useState } from 'react'
-import { twMerge } from 'tailwind-merge'
 import { Icon } from './Icon'
-
-function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
-}
+import { cn } from './lib/cn'
 
 interface InputFieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
   error?: boolean

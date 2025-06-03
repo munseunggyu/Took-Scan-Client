@@ -1,13 +1,8 @@
-import clsx, { ClassValue } from 'clsx'
 import type React from 'react'
 import type { ButtonHTMLAttributes } from 'react'
 import { cloneElement, forwardRef, isValidElement } from 'react'
-import { twMerge } from 'tailwind-merge'
 import { Icon } from './Icon'
-
-function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
-}
+import { cn } from './lib/cn'
 
 export type ButtonSize = 'lg' | 'md' | 'sm'
 export type ButtonVariant = 'primary' | 'secondary' | 'transparent' | 'back'
