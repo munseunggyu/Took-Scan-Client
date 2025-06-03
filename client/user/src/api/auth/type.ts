@@ -1,10 +1,4 @@
-import type { AccountType, Common, Provider } from '@tookscan/types'
-
-export type LoginRes = Common<{
-  access_token: string
-  refresh_token: string
-  account_type: AccountType
-}>
+import type { Common, Provider } from '@tookscan/types'
 
 export type SendAuthCodeRes = Common<{
   tryCnt: number

@@ -14,21 +14,6 @@ export type UserInfoRes = Common<{
   provider: Provider
 }>
 
-export type SendAuthCodeRes = Common<{
-  tryCnt: number
-}>
-
-export type VerifyAuthCodeRes = {
-  success: boolean
-  data: {
-    tryCnt: number
-  }
-  error: {
-    code?: number
-    message?: string
-  } | null
-}
-
 export type FindSerialIdRes = Common<{
   provider: Provider
   serial_id: string

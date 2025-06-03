@@ -1,5 +1,6 @@
 'use client'
-import { testPW, updatePW } from '@/api'
+import { testPW } from '@/api'
+import { updatePW } from '@/api/auth'
 import { getUserDetail } from '@/api/user'
 import StepSection from '@/components/SetpSection'
 import { useQuery } from '@tanstack/react-query'

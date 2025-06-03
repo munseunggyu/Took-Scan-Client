@@ -1,5 +1,4 @@
 import type {
-  PWFetchRes,
   UserDetailFetchRequest,
   UserDetailFetchRes,
   UserDetailRes,
@@ -29,19 +28,6 @@ export const updateUserDetail = async (
   requestBody: UserDetailFetchRequest
 ): Promise<UserDetailFetchRes> =>
   httpInstance.put('users', { json: requestBody }).json()
-
-export const updatePW = async (
-  old_password: string,
-  new_password: string
-): Promise<PWFetchRes> => {
-  const response = await httpInstance.patch('auth/password', {
-    json: {
-      old_password: old_password,
-      new_password: new_password,
-    },
-  })
-  return response.json()
-}
 
 export const testPW = async (password: string): Promise<testPWRes> =>
   httpInstance.post('auth/verification/password', { json: { password } }).json()

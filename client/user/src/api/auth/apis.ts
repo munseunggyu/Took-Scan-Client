@@ -1,3 +1,4 @@
+import { login } from '@tookscan/api'
 import { httpInstance } from '@tookscan/config'
 import type { LoginRes } from '@tookscan/types'
 import Cookies from 'js-cookie'
@@ -19,19 +20,8 @@ export const postLogin = async ({
   password: string
   isAutoLogin: boolean
 }): Promise<LoginRes> => {
-  const formData = new FormData()
-  formData.append('serial_id', id)
-  formData.append('password', password)
-
-  const response = await httpInstance.post('auth/login', {
-    body: formData,
-  })
-
-  if (!response.ok) {
-    const error = await response.json()
-    throw error
-  }
-  const data: LoginRes = await response.json()
+  isAutoLogin
+  const data = await login(id, password)
 
   // 임시 추후 서버에서 쿠키 관리 예정
   Cookies.set('access_token', data.data.access_token)
@@ -40,7 +30,7 @@ export const postLogin = async ({
   return data
 }
 
-// 인증번호 발송
+// 휴대폰 인증번호 발송
 export const sendAuthCode = async (
   username: string,
   phone: string
@@ -100,6 +90,7 @@ export const findPassword = async (
   return response.json()
 }
 
+// 휴대폰 인증번호 검증
 export const verifyAuthCode = async (
   phone: string,
   authCode: string
@@ -119,6 +110,7 @@ export const verifyAuthCode = async (
   return response.json()
 }
 
+// 비밀번호 변경
 export const updatePW = async (
   old_password: string,
   new_password: string

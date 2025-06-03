@@ -1,6 +1,6 @@
 'use client'
 
-import { sendAuthCode, verifyAuthCode } from '@tookscan/api'
+import { sendAuthCode, verifyAuthCode } from '@/api/auth'
 import { useToast } from '@tookscan/hooks'
 import { useCallback, useEffect, useRef, useState } from 'react'
 

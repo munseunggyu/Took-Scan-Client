@@ -1,11 +1,11 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useLastPath, useToast } from '@tookscan/hooks'
-import type { ErrorRes } from '@tookscan/types'
+import type { ErrorRes, LoginRes } from '@tookscan/types'
 import type {
   FindPasswordRes,
   FindSerialIdRes,
-  LoginRes,
   SendAuthCodeRes,
+  VerifyAuthCodeRes,
 } from '.'
 import {
   authKeys,
@@ -13,6 +13,7 @@ import {
   findSerialId,
   postLogin,
   sendAuthCode,
+  verifyAuthCode,
 } from '.'
 
 export const useLoginMutation = () => {
@@ -103,6 +104,28 @@ export const useFindPasswordMutation = () => {
         'warning-2'
       )
       throw err
+    },
+  })
+}
+
+export const useVerifyAuthCodeMutation = () => {
+  const { showToast } = useToast()
+  return useMutation<
+    VerifyAuthCodeRes,
+    ErrorRes,
+    { phone: string; verificationCode: string }
+  >({
+    mutationKey: ['verifyAuthCode'],
+    mutationFn: (data) => verifyAuthCode(data.phone, data.verificationCode),
+    onSuccess: () => {
+      showToast('인증이 완료되었습니다.', 'success', 'check')
+    },
+    onError: (err) => {
+      showToast(
+        err.error?.message ?? '알 수 없는 오류가 발생했습니다.',
+        'error',
+        'warning-2'
+      )
     },
   })
 }

@@ -1,12 +1,11 @@
 'use client'
 
 import { signUpDefault, signUpOAuth } from '@/api'
+import { useVerifyAuthCodeMutation } from '@/api/auth'
 import { AuthConsent, Credentials } from '@/app/(nonRoot)/auth/join/_components'
 import type { SignUpRes } from '@/types'
 import { useMutation } from '@tanstack/react-query'
-import { verifyAuthCode } from '@tookscan/api'
 import { useToast } from '@tookscan/hooks'
-import type { ErrorRes, VerifyAuthCodeRes } from '@tookscan/types'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { FormProvider, useForm } from 'react-hook-form'
 
@@ -67,35 +66,7 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
       confirmPassword: '',
     },
   })
-
-  const { mutateAsync: verifyAuth } = useMutation<
-    VerifyAuthCodeRes,
-    ErrorRes,
-    SignupFormData
-  >({
-    mutationKey: ['verifyAuthCode'],
-    mutationFn: (data) => verifyAuthCode(data.phone, data.verificationCode),
-    onSuccess: (data) => {
-      if (data.success) {
-        showToast('인증이 완료되었습니다.', 'success', 'check')
-        return true
-      } else if (!data.success && data.error) {
-        showToast(
-          data.error?.message ?? '알 수 없는 오류가 발생했습니다.',
-          'error',
-          'warning-2'
-        )
-      }
-    },
-    onError: (err) => {
-      showToast(
-        err.error?.message ?? '알 수 없는 오류가 발생했습니다.',
-        'error',
-        'warning-2'
-      )
-      return false
-    },
-  })
+  const { mutateAsync: verifyAuth } = useVerifyAuthCodeMutation()
 
   const { mutateAsync: signUpOauthMutate } = useMutation<
     SignUpRes,
@@ -115,7 +86,10 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
   const handleStepOneComplete = () => {
     const formData = methods.getValues()
 
-    verifyAuth(formData)
+    verifyAuth({
+      phone: formData.phone,
+      verificationCode: formData.verificationCode,
+    })
       .then((result) => {
         if (result.success) {
           if (isEasyLogin) {

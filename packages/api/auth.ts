@@ -4,9 +4,7 @@ import type {
   FindPasswordRes,
   FindSerialIdRes,
   LoginRes,
-  SendAuthCodeRes,
   UserInfoRes,
-  VerifyAuthCodeRes,
 } from '../types/api'
 
 export const userInfo = async (): Promise<UserInfoRes> => {
@@ -25,33 +23,10 @@ export const login = async (
 
   const response = await httpInstance.post('auth/login', { body: formData })
 
-  return response.json()
-}
-
-export const sendAuthCode = async (
-  username: string,
-  phone: string
-): Promise<SendAuthCodeRes> => {
-  const response = await httpInstance.post('auth/authentication-code', {
-    json: {
-      name: username,
-      phone_number: phone.replace(/-/g, ''),
-    },
-  })
-
-  return response.json()
-}
-
-export const verifyAuthCode = async (
-  phone: string,
-  authCode: string
-): Promise<VerifyAuthCodeRes> => {
-  const response = await httpInstance.patch('auth/authentication-code', {
-    json: {
-      phone_number: phone.replace(/-/g, ''),
-      authentication_code: authCode,
-    },
-  })
+  if (!response.ok) {
+    const error = await response.json()
+    throw error
+  }
 
   return response.json()
 }

@@ -1,11 +1,9 @@
 'use client'
 
-import { useMutation } from '@tanstack/react-query'
-import { sendAuthCode } from '@tookscan/api'
+import { useSendAuthCodeMutation } from '@/api/auth'
 import { Button, InputField } from '@tookscan/components'
 import { useToast } from '@tookscan/hooks'
 import { useTimer } from '@tookscan/hooks/useTimer'
-import type { ErrorRes, SendAuthCodeRes } from '@tookscan/types'
 import { formatPhone } from '@tookscan/utils'
 import { useEffect, useState } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
@@ -51,19 +49,17 @@ export const AuthConsent = ({ isEasyLogin, onComplete }: AuthConsentProps) => {
       verifyAuthcode(verificationCode),
   }
 
-  const { mutateAsync: sendAuth } = useMutation<SendAuthCodeRes, ErrorRes>({
-    mutationKey: ['sendAuthCode'],
-    mutationFn: () => sendAuthCode(username, phone),
-    onSuccess: () => {
-      startTimer() // 타이머 시작
-      showToast('인증번호가 발송되었습니다.', 'success', 'check')
-      return true
-    },
-    onError: (err) => {
-      showToast(err.error.message, 'error', 'warning-2')
-      return false
-    },
-  })
+  const { mutateAsync: sendAuth } = useSendAuthCodeMutation()
+
+  const handleSendAuthCode = async () => {
+    try {
+      startTimer()
+      await sendAuth({ username, phone })
+      setAuthCodeInputEnabled(true)
+    } catch (err) {
+      console.error(err)
+    }
+  }
 
   useEffect(() => {
     if (timeLeft <= 0) {
@@ -111,10 +107,7 @@ export const AuthConsent = ({ isEasyLogin, onComplete }: AuthConsentProps) => {
         variant="primary"
         size="md"
         className="w-full"
-        onClick={() => {
-          sendAuth()
-          setAuthCodeInputEnabled(true)
-        }}
+        onClick={handleSendAuthCode}
         disabled={!verify.certification}
       >
         인증번호 발송
