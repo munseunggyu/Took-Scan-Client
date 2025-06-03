@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { userEvent, waitFor, within } from '@storybook/testing-library'
 
 const meta = {
-  title: 'Tests/InputField/Interaction',
+  title: 'Components/InputField/Interaction',
   component: InputField,
   parameters: {
     layout: 'centered',

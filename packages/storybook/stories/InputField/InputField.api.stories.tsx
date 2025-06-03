@@ -4,7 +4,7 @@ import { InputField } from '@/components'
 import type { Meta, StoryObj } from '@storybook/react'
 
 const meta = {
-  title: 'Documentation/InputField/Component API',
+  title: 'Components/InputField/API',
   component: InputField,
   parameters: {
     layout: 'centered',
@@ -193,7 +193,7 @@ const meta = {
       },
     },
     onBlur: {
-      description: '블러 ���벤트 핸들러',
+      description: '블러 이이벤트 핸들러',
       type: { name: 'function' },
       table: {
         type: { summary: '(event: FocusEvent) => void' },
