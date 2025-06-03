@@ -1,7 +1,7 @@
 'use client'
 
 import { useLoginMutation } from '@/api/auth'
-import { Button, CheckButton, Icon, InputField } from '@tookscan/components'
+import { Button, CheckButton, InputField } from '@tookscan/components'
 import { validateId, validatePassword } from '@tookscan/utils'
 import Link from 'next/link'
 import { Fragment } from 'react'
@@ -65,19 +65,9 @@ export const LoginForm = ({
       onSubmit={handleSubmit(onSubmit)}
       className="flex w-full flex-col gap-4 px-6"
     >
-      <div className="flex items-center justify-between">
-        <h3 className="h3">툭스캔 계정 로그인</h3>
-        <button
-          type="button"
-          className="btn2 text-text-alternative flex items-center gap-2"
-          onClick={() => setValue('isAutoLogin', !isAutoLogin)}
-        >
-          <CheckButton size="sm" isChecked={isAutoLogin} />
-          로그인 유지
-        </button>
-      </div>
+      <h2 className="h2 px-0.5">툭스캔 계정 로그인</h2>
       {/* 아이디, 비밀번호 입력 필드 */}
-      <div className="space-y-3">
+      <div className="space-y-2">
         <InputField
           type="text"
           placeholder="아이디"
@@ -98,6 +88,14 @@ export const LoginForm = ({
           maxLength={20}
         />
       </div>
+      <button
+        type="button"
+        className="btn1 text-text-alternative flex items-center gap-1.5"
+        onClick={() => setValue('isAutoLogin', !isAutoLogin)}
+      >
+        <CheckButton size="sm" isChecked={isAutoLogin} />
+        로그인 유지
+      </button>
 
       {/* 로그인 버튼 */}
       <Button
@@ -115,12 +113,6 @@ export const LoginForm = ({
             <Fragment key={link.label}>
               <Link className={'flex items-center gap-1'} href={link.href}>
                 <span className="btn2 text-text-alternative">{link.label}</span>
-                <Icon
-                  id="arrow"
-                  className="text-blue-primary rotate-[-90deg]"
-                  width={14}
-                  height={14}
-                />
               </Link>
               {index !== linkList.length - 1 && (
                 <div className="bg-blue-disable h-[16px] w-[1px]" />
