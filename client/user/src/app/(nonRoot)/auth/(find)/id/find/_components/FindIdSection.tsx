@@ -58,12 +58,12 @@ export const FindIdSection = () => {
   }
 
   return (
-    <div className="flex w-full flex-col px-6">
+    <div className="flex w-full flex-1 flex-col px-6">
       <form
-        className="flex w-full flex-col gap-4"
+        className="flex w-full flex-1 flex-col gap-4"
         onSubmit={handleSubmit(handleFindSerialId)}
       >
-        <div className="space-y-3">
+        <div className="space-y-2">
           <InputField
             type="text"
             placeholder="이름"
@@ -111,7 +111,7 @@ export const FindIdSection = () => {
           />
         </div>
         <Button
-          className="w-full"
+          className="mb-5 mt-auto w-full"
           variant="primary"
           size="md"
           // onClick={() => verifyAuth().then((res) => res.success && findId())}

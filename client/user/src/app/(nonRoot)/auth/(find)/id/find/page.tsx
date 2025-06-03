@@ -7,10 +7,10 @@ const FindIdPage = () => {
   const params = useSearchParams()
   const idStep = params.get('step')
   return (
-    <div>
+    <>
       {(!idStep || idStep === 'findId') && <FindIdSection />}
       {idStep === 'foundId' && <FoundIdSection />}
-    </div>
+    </>
   )
 }
 

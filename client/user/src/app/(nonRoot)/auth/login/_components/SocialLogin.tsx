@@ -48,11 +48,11 @@ const SocialLogin = () => {
   )
 
   return (
-    <div className="w-full px-6 py-1">
+    <div className="w-full px-6">
       <h3 className="h3 mb-4">SNS 로그인</h3>
       <div className="flex flex-col gap-3">
         <Link
-          className="flex h-[54px] w-full items-center justify-center gap-2 rounded-xl bg-[#FEE500]"
+          className="flex h-[54px] w-full items-center justify-center gap-2 rounded-md bg-[#FEE500]"
           href={`${OAUTH_BASE_URL}/kakao?redirect-path=${lastPath}`}
           onClick={() => devConsole.log('lastPath=', lastPath)}
         >
@@ -60,12 +60,12 @@ const SocialLogin = () => {
           카카오 로그인
         </Link>
         <Link
-          className="flex h-[54px] w-full items-center justify-center gap-2 rounded-xl border border-black"
+          className="flex h-[54px] w-full items-center justify-center gap-2 rounded-md border border-black"
           href={`${OAUTH_BASE_URL}/google?redirect-path=${lastPath}`}
           onClick={handleGoogleLogin}
         >
           <Icon id="google" width={24} height={24} />
-          카카오 로그인
+          <span className="font-semibold">Google</span> 로그인
         </Link>
       </div>
     </div>

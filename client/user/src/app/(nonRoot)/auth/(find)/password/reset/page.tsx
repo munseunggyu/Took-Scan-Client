@@ -11,7 +11,7 @@ const FindPwPage = () => {
   const params = useSearchParams()
   const passwordStep = params.get('step')
   return (
-    <div className="flex w-full flex-col gap-8">
+    <div className="flex w-full flex-1 flex-col gap-8">
       {(!passwordStep || passwordStep === 'findPassword') && <FindPassword />}
       {passwordStep === 'foundPassword' && <FoundPassword />}
       {passwordStep === 'foundedLoginPassword' && <FoundedLoginPassword />}

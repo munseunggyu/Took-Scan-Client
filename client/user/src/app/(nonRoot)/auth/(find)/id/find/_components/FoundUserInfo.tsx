@@ -13,8 +13,8 @@ export const FoundUserInfo = () => {
     serial_id: string
     name: string
   }>({
-    serial_id: 'test123',
-    name: '문승규',
+    serial_id: '',
+    name: '',
   })
 
   const copySerialId = () => {

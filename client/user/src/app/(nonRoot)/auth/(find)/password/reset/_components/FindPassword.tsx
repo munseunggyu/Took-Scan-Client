@@ -61,46 +61,47 @@ export const FindPassword = () => {
   }
 
   return (
-    <div className="px-6">
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-        <div className="space-y-3">
-          <InputField
-            placeholder="아이디 입력"
-            {...register('serial_id', { required: true })}
-          />
-          <InputField
-            placeholder="이름 입력"
-            {...register('username', { required: true })}
-          />
-          <InputField
-            placeholder="휴대폰 번호 입력"
-            {...register('phone', { required: true })}
-          />
-        </div>
-        <Button
-          type="button"
-          variant="primary"
-          size="md"
-          className="w-full"
-          onClick={handleSendAuth}
-          disabled={
-            !watch('serial_id') || !watch('username') || !watch('phone')
-          }
-        >
-          인증번호 발송
-        </Button>
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="flex flex-1 flex-col space-y-4 px-6"
+    >
+      <div className="space-y-2">
         <InputField
-          type="text"
-          placeholder="인증번호 입력"
-          {...register('authCode', {
-            onChange: (e) => {
-              const value = e.target.value
-              setValue('authCode', value)
-            },
-          })}
-          disabled={timeLeft <= 0}
-          suffix={timeLeft > 0 ? formattedTime : null}
+          placeholder="아이디 입력"
+          {...register('serial_id', { required: true })}
         />
+        <InputField
+          placeholder="이름 입력"
+          {...register('username', { required: true })}
+        />
+        <InputField
+          placeholder="휴대폰 번호 입력"
+          {...register('phone', { required: true })}
+        />
+      </div>
+      <Button
+        type="button"
+        variant="primary"
+        size="md"
+        className="w-full"
+        onClick={handleSendAuth}
+        disabled={!watch('serial_id') || !watch('username') || !watch('phone')}
+      >
+        인증번호 발송
+      </Button>
+      <InputField
+        type="text"
+        placeholder="인증번호 입력"
+        {...register('authCode', {
+          onChange: (e) => {
+            const value = e.target.value
+            setValue('authCode', value)
+          },
+        })}
+        disabled={timeLeft <= 0}
+        suffix={timeLeft > 0 ? formattedTime : null}
+      />
+      <div style={{ marginTop: 'auto', marginBottom: '20px' }}>
         <Button
           type="submit"
           variant="primary"
@@ -110,7 +111,7 @@ export const FindPassword = () => {
         >
           다음
         </Button>
-      </form>
-    </div>
+      </div>
+    </form>
   )
 }

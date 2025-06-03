@@ -63,7 +63,7 @@ export const LoginForm = ({
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex w-full flex-col gap-4 px-6"
+      className="flex w-full flex-col gap-4 px-6 pb-8"
     >
       <h2 className="h2 px-0.5">툭스캔 계정 로그인</h2>
       {/* 아이디, 비밀번호 입력 필드 */}

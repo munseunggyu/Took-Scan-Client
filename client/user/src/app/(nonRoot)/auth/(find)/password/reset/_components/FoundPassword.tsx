@@ -190,7 +190,10 @@ export const FoundPassword = () => {
   }, [queryClient])
 
   return (
-    <form onSubmit={handleSubmit(handleChangePw)} className="space-y-2 px-6">
+    <form
+      onSubmit={handleSubmit(handleChangePw)}
+      className="flex flex-1 flex-col gap-2 px-6"
+    >
       <ValidationInput
         id="password"
         {...register('password', {
@@ -220,7 +223,7 @@ export const FoundPassword = () => {
         type="submit"
         disabled={!isFormValid}
         size="md"
-        className="w-full"
+        className="mb-5 mt-auto w-full"
       >
         확인
       </Button>
