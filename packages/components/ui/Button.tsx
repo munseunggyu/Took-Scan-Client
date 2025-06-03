@@ -1,8 +1,8 @@
 import type React from 'react'
 import type { ButtonHTMLAttributes } from 'react'
 import { cloneElement, forwardRef, isValidElement } from 'react'
+import { cn } from '../utils/cn'
 import { Icon } from './Icon'
-import { cn } from './lib/cn'
 
 export type ButtonSize = 'lg' | 'md' | 'sm'
 export type ButtonVariant = 'primary' | 'secondary' | 'transparent' | 'back'

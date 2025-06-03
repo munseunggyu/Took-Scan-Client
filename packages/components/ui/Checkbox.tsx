@@ -2,8 +2,8 @@
 
 import type React from 'react'
 import { forwardRef, useEffect, useRef } from 'react'
+import { cn } from '../utils/cn'
 import { Icon } from './Icon'
-import { cn } from './lib/cn'
 
 interface CheckboxProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'> {

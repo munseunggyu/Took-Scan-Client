@@ -2,8 +2,8 @@
 
 import type React from 'react'
 import { forwardRef, useState } from 'react'
+import { cn } from '../utils/cn'
 import { Icon } from './Icon'
-import { cn } from './lib/cn'
 
 interface InputFieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
   error?: boolean
