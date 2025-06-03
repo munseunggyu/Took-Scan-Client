@@ -353,6 +353,9 @@ importers:
       '@storybook/testing-library':
         specifier: ^0.2.2
         version: 0.2.2
+      '@tookscan/components':
+        specifier: workspace:*
+        version: link:../components
     devDependencies:
       '@storybook/addon-onboarding':
         specifier: 9.0.2
