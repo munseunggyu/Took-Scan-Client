@@ -147,7 +147,7 @@ export const OrderCard = ({ data }: { data: Order }) => {
               data.order_status !== 'CANCEL' && (
                 <Button
                   className="w-full"
-                  variant="tertiary"
+                  variant="secondary"
                   onClick={() => {
                     open(
                       <TrackingModal orderId={data.id} isDelivering={true} />

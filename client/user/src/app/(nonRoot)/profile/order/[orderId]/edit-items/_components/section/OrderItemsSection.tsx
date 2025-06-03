@@ -194,7 +194,7 @@ export const OrderItemsSection = memo(function OrderItemsSection({
       {documents.length < 20 && (
         <Button
           type="button"
-          variant="tertiary"
+          variant="secondary"
           size="md"
           className="mt-2 w-full"
           onClick={onAddItem}

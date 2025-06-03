@@ -64,7 +64,7 @@ export function ExitPreventionModal() {
               <Button
                 size="md"
                 type="button"
-                variant="blue_shadow"
+                variant="secondary"
                 className="h2 w-1/2 flex-1 rounded-none py-4"
                 onClick={handleCancel}
               >

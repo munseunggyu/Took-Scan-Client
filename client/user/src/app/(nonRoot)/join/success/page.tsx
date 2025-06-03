@@ -40,7 +40,7 @@ const SuccessPage = () => {
 
         {/* 홈으로 버튼 */}
         <Link href="/" className="w-full max-w-96">
-          <Button className="w-full" variant="tertiary" size="md">
+          <Button className="w-full" variant="secondary" size="md">
             홈으로
           </Button>
         </Link>

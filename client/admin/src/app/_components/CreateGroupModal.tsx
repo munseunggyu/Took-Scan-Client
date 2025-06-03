@@ -1,6 +1,6 @@
-import { useState } from 'react'
-import { Button, Confirm } from '@tookscan/components'
 import { postGroups } from '@/api/group'
+import { Button, Confirm } from '@tookscan/components'
+import { useState } from 'react'
 
 interface CreateGroupModalProps {
   onClose: () => void
@@ -35,7 +35,7 @@ const CreateGroupModal = ({ onClose, onSuccess }: CreateGroupModalProps) => {
         <div className="flex w-full gap-3">
           <Button
             className="flex-1"
-            variant="disabled"
+            variant="secondary"
             size="md"
             onClick={onClose}
           >

@@ -75,7 +75,7 @@ export const useRecovery = (handleClearSelect?: (type: number) => void) => {
             <Button
               className="w-full cursor-pointer"
               size="lg"
-              variant="disabled"
+              variant="primary"
               onClick={isComplete ? closeCompleteModal : closeRecoveryModal}
             >
               취소

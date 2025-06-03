@@ -188,7 +188,7 @@ export const OrderList = () => {
         {editMode && (
           <Button
             className="flex w-full items-center border-none"
-            variant="tertiary"
+            variant="secondary"
             onClick={addDocument}
           >
             상품추가
@@ -238,7 +238,8 @@ export const OrderList = () => {
         <div className="flex flex-row gap-2">
           {editMode && (
             <Button
-              variant={'error'}
+              variant="secondary"
+              isError
               size="sm"
               className="cursor-pointer"
               onClick={() => {
@@ -249,7 +250,7 @@ export const OrderList = () => {
             </Button>
           )}
           <Button
-            variant="tertiary"
+            variant="secondary"
             size="sm"
             onClick={() => {
               if (!editMode) {

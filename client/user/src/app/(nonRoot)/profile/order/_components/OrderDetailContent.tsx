@@ -129,7 +129,7 @@ export function OrderDetailContent({ orderId }: OrderDetailContentProps) {
         <OrderPayment order={order} />
         {order.receipt_url && (
           <Button
-            variant="tertiary"
+            variant="secondary"
             type="button"
             size="md"
             className="mt-4 w-full"

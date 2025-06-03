@@ -148,11 +148,9 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
               size="md"
               type="button"
               variant={
-                isAddBookValid
-                  ? !hasBooks || (editMode && context.books.length === 1)
-                    ? 'primary'
-                    : 'blue_shadow'
-                  : 'disabled'
+                !hasBooks || (editMode && context.books.length === 1)
+                  ? 'primary'
+                  : 'secondary'
               }
               onClick={handleCart}
               className="h2 w-full rounded-none font-semibold"

@@ -121,7 +121,7 @@ const PolicyPage = () => {
           {isEditMode && (
             <Button
               onClick={cancelEditMode}
-              variant="disabled"
+              variant="secondary"
               disabled={false}
               size="sm"
               className="cursor-pointer"

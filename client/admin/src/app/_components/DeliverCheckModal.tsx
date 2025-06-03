@@ -44,7 +44,7 @@ const DeliverCheckModal = ({
         <div className="flex w-full gap-3">
           <Button
             className="flex-1"
-            variant="disabled"
+            variant="secondary"
             size="md"
             onClick={onClose}
           >

@@ -205,7 +205,7 @@ const EditInfoPage = () => {
       <div className="flex w-full">
         <Button
           type="button"
-          variant="blue_shadow"
+          variant="secondary"
           size="md"
           className="mt-[100px] h-[60px] min-w-0 flex-[1_1_0%] rounded-none"
           onClick={handlePrevPage}
