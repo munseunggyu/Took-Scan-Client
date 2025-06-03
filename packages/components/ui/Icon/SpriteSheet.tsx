@@ -1,6 +1,12 @@
 /* eslint-disable max-lines */
 export const SpriteSheet = (
   <svg xmlns="http://www.w3.org/2000/svg" style={{ display: 'none' }}>
+    <symbol id="minus" viewBox="0 0 15 14" fill="none">
+      <path
+        fill="currentColor"
+        d="M11.637 6.477a.525.525 0 0 1 0 1.045l-.053.003H3.417a.525.525 0 1 1 0-1.05h8.167z"
+      ></path>
+    </symbol>
     <symbol
       id="search"
       viewBox="0 0 20 20"
