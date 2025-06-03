@@ -42,7 +42,7 @@ export const OnedayCard = ({ onedayScan, setOnedayScan }: Props) => {
           PDF를 하루 일찍 받아볼 수 있어요.
         </p>
         <ToggleButton
-          isChecked={onedayScan}
+          checked={onedayScan}
           onChange={() => {
             setOnedayScan(!onedayScan)
             if (!onedayScan) {

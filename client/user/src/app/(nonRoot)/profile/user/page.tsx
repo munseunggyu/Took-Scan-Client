@@ -290,7 +290,7 @@ const UserPage = () => {
             <br />
             남들보다 더 빠르게 받기
           </span>
-          <ToggleButton isChecked={eventOn} onChange={handleToggle} />
+          <ToggleButton checked={eventOn} onChange={handleToggle} />
         </div>
         <div className="rounded bg-white p-4">
           <div className="text-text-normal body2 mb-2 flex flex-row items-center gap-2">
