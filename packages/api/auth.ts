@@ -1,11 +1,6 @@
 import Cookies from 'js-cookie'
 import { httpInstance } from '../config'
-import type {
-  FindPasswordRes,
-  FindSerialIdRes,
-  LoginRes,
-  UserInfoRes,
-} from '../types/api'
+import type { LoginRes, UserInfoRes } from '../types/api'
 
 export const userInfo = async (): Promise<UserInfoRes> => {
   const response = await httpInstance.get('auth/briefs')
@@ -27,34 +22,6 @@ export const login = async (
     const error = await response.json()
     throw error
   }
-
-  return response.json()
-}
-
-export const findSerialId = async (
-  username: string,
-  phone: string
-): Promise<FindSerialIdRes> => {
-  const response = await httpInstance.post('auth/verification/serial-id', {
-    json: {
-      name: username,
-      phone_number: phone.replace(/-/g, ''),
-    },
-  })
-
-  return response.json()
-}
-
-export const findPassword = async (
-  id: string,
-  phone: string
-): Promise<FindPasswordRes> => {
-  const response = await httpInstance.patch('auth/reissue/password', {
-    json: {
-      serial_id: id,
-      phone_number: phone.replace(/-/g, ''),
-    },
-  })
 
   return response.json()
 }

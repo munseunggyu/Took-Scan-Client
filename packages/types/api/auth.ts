@@ -14,16 +14,6 @@ export type UserInfoRes = Common<{
   provider: Provider
 }>
 
-export type FindSerialIdRes = Common<{
-  provider: Provider
-  serial_id: string
-  name: string
-}>
-
-export type FindPasswordRes = Common<{
-  temporary_password: string
-}>
-
 export type ReissueTokenRes = Common<{
   access_token: string
   refresh_token: string
