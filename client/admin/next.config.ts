@@ -7,11 +7,24 @@ const withBundleAnalyzer = bundleAnalyzer({
   enabled: process.env.ANALYZE === 'true',
   openAnalyzer: true,
 })
+const apiUrl = process.env.NEXT_PUBLIC_API_URL
+
+const isLocal = process.env.NEXT_PUBLIC_IS_LOCAL === 'true'
+
+const apiFullUrl = isLocal ? apiUrl + '/v1' : apiUrl + '/api/v1'
 
 const nextConfig: NextConfig = {
   images: {
     domains: ['ibb.co'],
     formats: ['image/webp'],
+  },
+  async rewrites() {
+    return [
+      {
+        source: isLocal ? '/v1/:path*' : '/api/v1/:path*',
+        destination: `${apiFullUrl}/:path*`,
+      },
+    ]
   },
 
   webpack: (config) => {
