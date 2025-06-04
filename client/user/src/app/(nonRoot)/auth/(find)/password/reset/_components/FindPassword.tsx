@@ -29,7 +29,9 @@ export const FindPassword = () => {
       },
     }
   )
-  const { mutateAsync: findPassword } = useFindPasswordMutation()
+  const { mutateAsync: findPassword } = useFindPasswordMutation(
+    watch('serial_id')
+  )
 
   const username = watch('username')
   const phone = watch('phone')

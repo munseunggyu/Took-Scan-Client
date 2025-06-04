@@ -1,6 +1,7 @@
 import type { FindPasswordRes } from '@/api/auth'
 import { authKeys, updatePW } from '@/api/auth'
 import { useQueryClient } from '@tanstack/react-query'
+import { login } from '@tookscan/api'
 import { Button, InputField } from '@tookscan/components'
 import ValidationInput from '@tookscan/components/ValidationInput'
 import { useRouter } from 'next/navigation'
@@ -10,6 +11,7 @@ import { useForm } from 'react-hook-form'
 export const FoundPassword = () => {
   const router = useRouter()
   const [oldPassword, setOldPassword] = useState('')
+  const [serialId, setSerialId] = useState('')
   const { register, setValue, watch, handleSubmit } = useForm()
   const password = watch('password')
   const confirmPassword = watch('confirmPassword')
@@ -175,18 +177,24 @@ export const FoundPassword = () => {
   const isFormValid = !!pwValidationMessage.success && doPasswordsMatch === 3
 
   const handleChangePw = async () => {
-    const res = await updatePW(oldPassword, password)
+    // 로그인 이후 access token을 삽입한 후 적용
+    const response = await login(serialId, oldPassword)
+    const res = await updatePW(
+      oldPassword,
+      password,
+      response.data.access_token
+    )
     if (res.success) {
       router.replace('/auth/password/reset?step=foundedLoginPassword')
     }
   }
 
   useEffect(() => {
-    const cachedData: FindPasswordRes | undefined = queryClient.getQueryData([
-      ...authKeys.findPassword(),
-    ])
+    const cachedData: (FindPasswordRes & { serial_id: string }) | undefined =
+      queryClient.getQueryData([...authKeys.findPassword()])
     if (!cachedData || !cachedData.success) return
     setOldPassword(cachedData?.data.temporary_password)
+    setSerialId(cachedData?.serial_id)
   }, [queryClient])
 
   return (

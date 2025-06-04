@@ -81,7 +81,7 @@ export const useFindSerialIdMutation = () => {
   })
 }
 
-export const useFindPasswordMutation = () => {
+export const useFindPasswordMutation = (serial_id: string) => {
   const { showToast } = useToast()
   const queryClient = useQueryClient()
 
@@ -94,7 +94,10 @@ export const useFindPasswordMutation = () => {
     mutationFn: ({ serial_id, phone_number }) =>
       findPassword(serial_id, phone_number),
     onSuccess: (data) => {
-      queryClient.setQueryData(authKeys.findPassword(), data)
+      queryClient.setQueryData(authKeys.findPassword(), {
+        ...data,
+        serial_id: serial_id,
+      })
     },
     onError: (err) => {
       queryClient.removeQueries({ queryKey: [authKeys.findPassword()] })

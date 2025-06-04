@@ -113,12 +113,16 @@ export const verifyAuthCode = async (
 // 비밀번호 변경
 export const updatePW = async (
   old_password: string,
-  new_password: string
+  new_password: string,
+  access_token: string
 ): Promise<PWFetchRes> => {
   const response = await httpInstance.patch('auth/password', {
     json: {
       old_password: old_password,
       new_password: new_password,
+    },
+    headers: {
+      Authorization: `Bearer ${access_token}`,
     },
   })
   return response.json()
