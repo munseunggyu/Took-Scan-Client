@@ -51,7 +51,6 @@ export async function HydrationProvider({
   }
 
   if (queryFn && queryKey) {
-    console.log('this')
     if (isInfiniteQuery)
       await queryClient.prefetchInfiniteQuery({
         queryKey,

@@ -1,12 +1,9 @@
-import Cookies from 'js-cookie'
 import ky from 'ky'
 
 const createApiClient = (
   prefixUrl: string,
   headers?: Record<string, string>
 ) => {
-  const accessToken = Cookies.get('access_token')
-
   return ky.create({
     prefixUrl: prefixUrl,
     timeout: 60 * 2 * 1000,
@@ -14,7 +11,6 @@ const createApiClient = (
     headers: {
       ...headers,
       // 임시 추후 서버에서 쿠키 관리 예정
-      ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
     },
     credentials: 'include',
     throwHttpErrors: false,
