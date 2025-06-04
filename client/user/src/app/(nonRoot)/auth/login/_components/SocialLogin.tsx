@@ -60,6 +60,14 @@ const SocialLogin = () => {
           카카오 로그인
         </Link>
         <Link
+          className="flex h-[54px] w-full items-center justify-center gap-2 rounded-md bg-[#03C75A] text-[18px] leading-6 text-white"
+          href={`${OAUTH_BASE_URL}/naver?redirect-path=${lastPath}`}
+          onClick={() => devConsole.log('lastPath=', lastPath)}
+        >
+          <Icon id="naver" width={18} height={18} />
+          네이버 로그인
+        </Link>
+        <Link
           className="flex h-[54px] w-full items-center justify-center gap-2 rounded-md border border-black"
           href={`${OAUTH_BASE_URL}/google?redirect-path=${lastPath}`}
           onClick={handleGoogleLogin}

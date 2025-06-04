@@ -2066,5 +2066,23 @@ export const CommonSpriteSheet = (
         fill="#EA4335"
       />
     </symbol>
+    <symbol id="naver" viewBox="0 0 17 16" fill="none">
+      <g clipPath="url(#clip0_10559_22684)">
+        <path
+          d="M11.3491 8.56267L5.41687 0H0.5V16H5.65088V7.436L11.5831 16H16.5V0H11.3491V8.56267Z"
+          fill="white"
+        />
+      </g>
+      <defs>
+        <clipPath id="clip0_10559_22684">
+          <rect
+            width="16"
+            height="16"
+            fill="white"
+            transform="translate(0.5)"
+          />
+        </clipPath>
+      </defs>
+    </symbol>
   </svg>
 )
