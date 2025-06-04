@@ -69,7 +69,7 @@ export const LoginForm = ({
       {/* 아이디, 비밀번호 입력 필드 */}
       <div className="space-y-2">
         <InputField
-          type="text"
+          type="email"
           placeholder="아이디"
           {...register('id', {
             required: true,
