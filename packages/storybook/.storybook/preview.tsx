@@ -17,6 +17,7 @@ export const decorators = [
 const preview = {
   decorators,
   parameters: {
+    layout: 'centered',
     controls: {
       matchers: {
         color: /(background|color)$/i,
