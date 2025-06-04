@@ -88,14 +88,13 @@ export const LoginForm = ({
           maxLength={20}
         />
       </div>
-      <button
-        type="button"
-        className="btn1 text-text-alternative flex items-center gap-1.5"
-        onClick={() => setValue('isAutoLogin', !isAutoLogin)}
-      >
-        <Checkbox checked={isAutoLogin} />
+      <div className="btn1 text-text-alternative flex items-center gap-1.5">
+        <Checkbox
+          checked={isAutoLogin}
+          onChange={() => setValue('isAutoLogin', !isAutoLogin)}
+        />
         로그인 유지
-      </button>
+      </div>
 
       {/* 로그인 버튼 */}
       <Button
