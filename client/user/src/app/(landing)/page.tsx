@@ -35,9 +35,11 @@ const Landing = async () => {
           <Image
             src={Background}
             alt="배경"
-            layout="fill" // 이미지가 부모 div를 가득 채움
-            objectFit="cover" // 화면 크기에 맞게 조정
-            objectPosition="center" // 중앙 정렬
+            fill // 부모 요소를 가득 채움
+            style={{
+              objectFit: 'cover', // 화면 크기에 맞게 조정
+              objectPosition: 'center', // 중앙 정렬
+            }}
             priority // 성능 최적화를 위해 우선 로드
           />
           <div className="flex h-full w-full items-center justify-center">
