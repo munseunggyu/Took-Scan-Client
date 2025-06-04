@@ -125,12 +125,7 @@ export function PhoneSection({
   async function onSendClick() {
     // 30분 차단 중
     if (blockEnd && Date.now() < blockEnd) {
-      showToast(
-        '30분 동안 인증번호 발송이 제한됩니다.',
-        'default',
-        undefined,
-        'mobile'
-      )
+      showToast('30분 동안 인증번호 발송이 제한됩니다.')
       return
     }
     try {
@@ -142,12 +137,7 @@ export function PhoneSection({
       if (cnt === 5) {
         setBlockEnd(Date.now() + 30 * 60 * 1000)
         setVerifyBlockEnd(Date.now() + 3 * 60 * 1000)
-        showToast(
-          '5회 시도하여 30분 동안 제한됩니다.',
-          'default',
-          undefined,
-          'mobile'
-        )
+        showToast('5회 시도하여 30분 동안 제한됩니다.')
       }
     } catch (err) {
       if (
@@ -157,12 +147,7 @@ export function PhoneSection({
         (err as { status?: number }).status === 429
       ) {
         setBlockEnd(Date.now() + 30 * 60 * 1000)
-        showToast(
-          '너무 많은 시도입니다. 30분 후 다시 시도해주세요.',
-          'default',
-          undefined,
-          'mobile'
-        )
+        showToast('너무 많은 시도입니다. 30분 후 다시 시도해주세요.')
       }
     }
   }

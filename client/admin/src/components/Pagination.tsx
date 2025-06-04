@@ -99,11 +99,7 @@ export const Pagination = ({
                   ) {
                     handlePageChange(pageNumber)
                   } else {
-                    showToast(
-                      '올바른 페이지 번호를 입력하세요.',
-                      'error',
-                      'alert-circle'
-                    )
+                    showToast('올바른 페이지 번호를 입력하세요.', 'error')
                     setInputPage('')
                   }
                 }

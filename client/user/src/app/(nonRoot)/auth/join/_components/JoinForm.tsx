@@ -100,16 +100,14 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
                 } else {
                   showToast(
                     res.error?.message ?? '알 수 없는 오류가 발생했습니다.',
-                    'error',
-                    'warning-2'
+                    'error'
                   )
                 }
               })
               .catch((error) => {
                 showToast(
                   error?.error?.message ?? '알 수 없는 오류가 발생했습니다.',
-                  'error',
-                  'warning-2'
+                  'error'
                 )
               })
           } else {
@@ -118,16 +116,14 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
         } else if (result.error) {
           showToast(
             result.error?.message ?? '알 수 없는 오류가 발생했습니다.',
-            'error',
-            'warning-2'
+            'error'
           )
         }
       })
       .catch((error) =>
         showToast(
           error?.error?.message ?? '알 수 없는 오류가 발생했습니다.',
-          'error',
-          'warning-2'
+          'error'
         )
       )
   }
@@ -159,16 +155,14 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
         } else {
           showToast(
             res.error?.message ?? '알 수 없는 오류가 발생했습니다.',
-            'error',
-            'warning-2'
+            'error'
           )
         }
       })
       .catch((error) => {
         showToast(
           error?.error?.message ?? '알 수 없는 오류가 발생했습니다.',
-          'error',
-          'warning-2'
+          'error'
         )
       })
   }

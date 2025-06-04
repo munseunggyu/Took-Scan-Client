@@ -152,9 +152,9 @@ const EditInfoPage = () => {
 
     try {
       await updateUserDetail(requestBody)
-      showToast('정보가 업데이트되었습니다.', 'default', 'check', 'mobile')
+      showToast('정보가 업데이트되었습니다.')
     } catch (e) {
-      showToast('업데이트 실패', 'default', 'warning-2', 'mobile')
+      showToast('업데이트 실패')
     }
   }
 

@@ -14,13 +14,9 @@ export const SuccessField = ({ copyData }: SuccessFieldProps) => {
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(copyData)
-            showToast('클립보드에 복사되었습니다.', 'success', 'check')
+            showToast('클립보드에 복사되었습니다.', 'success')
           } catch (err) {
-            showToast(
-              '클립보드에 복사를 실패했습니다.: ' + err,
-              'error',
-              'warning-2'
-            )
+            showToast('클립보드에 복사를 실패했습니다.: ' + err, 'error')
           }
         }}
       >

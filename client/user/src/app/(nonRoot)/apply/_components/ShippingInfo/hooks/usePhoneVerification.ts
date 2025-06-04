@@ -139,7 +139,7 @@ export function usePhoneVerification({
     setTimeout(() => setIsSendButtonCooldown(false), 3000)
     try {
       const res = await sendAuthCode(recipient, phone)
-      showToast('인증번호가 전송되었습니다', 'default', undefined, 'mobile')
+      showToast('인증번호가 전송되었습니다')
       setShowVerificationInput(true)
       setSendCooldown(180) // 3분 쿨다운 시작
       setVerificationCode('') // 입력칸 초기화
@@ -150,10 +150,7 @@ export function usePhoneVerification({
       return res
     } catch (err) {
       showToast(
-        err instanceof Error ? err.message : '알 수 없는 오류가 발생했습니다.',
-        'default',
-        undefined,
-        'mobile'
+        err instanceof Error ? err.message : '알 수 없는 오류가 발생했습니다.'
       )
       throw err
     } finally {
@@ -168,21 +165,16 @@ export function usePhoneVerification({
       const res = await verifyAuthCode(phone, verificationCode)
       if (res.success) {
         setIsVerified(true)
-        showToast('인증이 완료되었습니다.', 'default', undefined, 'mobile')
+        showToast('인증이 완료되었습니다.')
         return true
       } else if (!res.success && res.error) {
-        showToast(
-          res.error?.message ?? '알 수 없는 오류가 발생했습니다.',
-          'default',
-          undefined,
-          'mobile'
-        )
+        showToast(res.error?.message ?? '알 수 없는 오류가 발생했습니다.')
       }
       return res
     } catch (err) {
       const msg = err instanceof Error ? err.message : '인증 실패'
       setErrorMessage(msg)
-      showToast(msg, 'default', undefined, 'mobile')
+      showToast(msg)
       throw err
     } finally {
       setIsVerifyingAuth(false)

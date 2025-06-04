@@ -154,21 +154,11 @@ const UserPage = () => {
     if (eventOn) {
       setEmailConsent(false)
       setSmsConsent(false)
-      showToast(
-        `${now}\n툭스캔의 문자/이메일 알림에 거부했어요.`,
-        'default',
-        undefined,
-        'mobile'
-      )
+      showToast(`${now}\n툭스캔의 문자/이메일 알림에 거부했어요.`)
     } else {
       setEmailConsent(true)
       setSmsConsent(true)
-      showToast(
-        `${now}\n툭스캔의 문자/이메일 알림에 동의했어요.`,
-        'default',
-        undefined,
-        'mobile'
-      )
+      showToast(`${now}\n툭스캔의 문자/이메일 알림에 동의했어요.`)
     }
   }
 
@@ -177,10 +167,7 @@ const UserPage = () => {
     const next = !emailConsent
     setEmailConsent(next)
     showToast(
-      `${now}\n툭스캔의 이메일 알림에 ${next ? '동의했어요.' : '거부했어요.'}`,
-      'default',
-      undefined,
-      'mobile'
+      `${now}\n툭스캔의 이메일 알림에 ${next ? '동의했어요.' : '거부했어요.'}`
     )
   }
 
@@ -189,10 +176,7 @@ const UserPage = () => {
     const next = !smsConsent
     setSmsConsent(next)
     showToast(
-      `${now}\n툭스캔의 문자 알림에 ${next ? '동의했어요.' : '거부했어요.'}`,
-      'default',
-      undefined,
-      'mobile'
+      `${now}\n툭스캔의 문자 알림에 ${next ? '동의했어요.' : '거부했어요.'}`
     )
   }
 

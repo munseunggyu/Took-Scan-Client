@@ -42,13 +42,12 @@ export const useSendAuthCodeMutation = () => {
     mutationKey: ['sendAuthCode'],
     mutationFn: ({ username, phone }) => sendAuthCode(username, phone),
     onSuccess: () => {
-      showToast('인증번호가 발송되었습니다.', 'success', 'check')
+      showToast('인증번호가 발송되었습니다.', 'success')
     },
     onError: (err) => {
       showToast(
         err.error?.message ?? '알 수 없는 오류가 발생했습니다.',
-        'error',
-        'warning-2'
+        'error'
       )
       throw err
     },
@@ -73,8 +72,7 @@ export const useFindSerialIdMutation = () => {
       queryClient.removeQueries({ queryKey: [authKeys.findSerialId()] })
       showToast(
         err.error?.message ?? '알 수 없는 오류가 발생했습니다.',
-        'error',
-        'warning-2'
+        'error'
       )
       throw err
     },
@@ -103,8 +101,7 @@ export const useFindPasswordMutation = (serial_id: string) => {
       queryClient.removeQueries({ queryKey: [authKeys.findPassword()] })
       showToast(
         err.error?.message ?? '알 수 없는 오류가 발생했습니다.',
-        'error',
-        'warning-2'
+        'error'
       )
       throw err
     },
@@ -121,13 +118,12 @@ export const useVerifyAuthCodeMutation = () => {
     mutationKey: ['verifyAuthCode'],
     mutationFn: (data) => verifyAuthCode(data.phone, data.verificationCode),
     onSuccess: () => {
-      showToast('인증이 완료되었습니다.', 'success', 'check')
+      showToast('인증이 완료되었습니다.', 'success')
     },
     onError: (err) => {
       showToast(
         err.error?.message ?? '알 수 없는 오류가 발생했습니다.',
-        'error',
-        'warning-2'
+        'error'
       )
     },
   })

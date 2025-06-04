@@ -92,23 +92,13 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
     // editMode가 있으면 수정, 아니면 추가
     if (editMode) {
       editBook(editMode, { ...currentBook })
-      showToast(
-        `${currentBook.name} 책을 수정했어요`,
-        'default',
-        undefined,
-        'mobile'
-      )
+      showToast(`${currentBook.name} 책을 수정했어요`)
       if (context.books.length === 1) {
         goToNextStep()
       }
     } else {
       addBook({ ...currentBook })
-      showToast(
-        `${currentBook.name} 책을 담았어요`,
-        'default',
-        undefined,
-        'mobile'
-      )
+      showToast(`${currentBook.name} 책을 담았어요`)
     }
 
     handleReset()

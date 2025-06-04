@@ -46,7 +46,7 @@ export const OnedayCard = ({ onedayScan, setOnedayScan }: Props) => {
           onChange={() => {
             setOnedayScan(!onedayScan)
             if (!onedayScan) {
-              showToast('원데이 스캔 신청 완료', 'default', undefined, 'mobile')
+              showToast('원데이 스캔 신청 완료')
             }
           }}
         />

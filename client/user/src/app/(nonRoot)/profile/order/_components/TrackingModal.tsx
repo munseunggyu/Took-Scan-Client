@@ -34,7 +34,7 @@ export const TrackingModal = ({
                   <button
                     className="underline"
                     onClick={() => {
-                      showToast('운송장번호를 복사했어요', 'info', 'copy')
+                      showToast('운송장번호를 복사했어요', 'info')
 
                       copy(data?.data.tracking_number || '-')
                     }}
