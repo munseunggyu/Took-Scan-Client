@@ -14,7 +14,6 @@
   },
   "dependencies": {
     "@next/bundle-analyzer": "^15.2.4",
-    "@shared/tailwind": "workspace:*",
     "@shared/typescript": "workspace:*",
     "@tookscan/api": "workspace:*",
     "@tookscan/components": "workspace:*",

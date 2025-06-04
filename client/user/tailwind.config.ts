@@ -1,13 +1,6 @@
-import sharedConfig from '@shared/tailwind/tailwind.config'
+import sharedConfig from '@tookscan/config/tailwind.config.js'
 import type { Config } from 'tailwindcss'
 
-const config: Config = {
-  ...sharedConfig,
-  content: [
-    ...((sharedConfig.content as string[]) ?? []),
-    './src/**/*.{js,ts,jsx,tsx}',
-    '../../packages/components/**/*.{js,ts,jsx,tsx}',
-  ],
-}
+const config: Config = sharedConfig
 
 export default config

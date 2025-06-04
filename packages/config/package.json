@@ -9,7 +9,6 @@
     "format": "pnpm prettier && pnpm lint"
   },
   "devDependencies": {
-    "@shared/tailwind": "workspace:*",
     "typescript": "^5"
   }
 }

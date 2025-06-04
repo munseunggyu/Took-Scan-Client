@@ -138,9 +138,6 @@ importers:
       '@next/bundle-analyzer':
         specifier: ^15.2.4
         version: 15.3.1
-      '@shared/tailwind':
-        specifier: workspace:*
-        version: link:../../packages/shared/tailwind
       '@shared/typescript':
         specifier: workspace:*
         version: link:../../packages/shared/typescript
@@ -205,9 +202,6 @@ importers:
       '@next/bundle-analyzer':
         specifier: ^15.2.4
         version: 15.3.1
-      '@shared/tailwind':
-        specifier: workspace:*
-        version: link:../../packages/shared/tailwind
       '@shared/typescript':
         specifier: workspace:*
         version: link:../../packages/shared/typescript
@@ -272,15 +266,15 @@ importers:
 
   packages/api:
     devDependencies:
-      '@shared/tailwind':
-        specifier: workspace:*
-        version: link:../shared/tailwind
       typescript:
         specifier: ^5
         version: 5.8.3
 
   packages/components:
     dependencies:
+      '@tookscan/config':
+        specifier: workspace:*
+        version: link:../config
       react:
         specifier: 19.0.0
         version: 19.0.0
@@ -294,9 +288,6 @@ importers:
         specifier: ^3.4.17
         version: 3.4.17
     devDependencies:
-      '@shared/tailwind':
-        specifier: workspace:*
-        version: link:../shared/tailwind
       '@types/react':
         specifier: ^19.0.2
         version: 19.1.2
@@ -321,27 +312,15 @@ importers:
 
   packages/config:
     devDependencies:
-      '@shared/tailwind':
-        specifier: workspace:*
-        version: link:../shared/tailwind
       typescript:
         specifier: ^5
         version: 5.8.3
 
   packages/hooks:
     devDependencies:
-      '@shared/tailwind':
-        specifier: workspace:*
-        version: link:../shared/tailwind
       typescript:
         specifier: ^5
         version: 5.8.3
-
-  packages/shared/tailwind:
-    devDependencies:
-      tailwindcss:
-        specifier: ^3.4.17
-        version: 3.4.17
 
   packages/shared/typescript: {}
 
@@ -356,6 +335,9 @@ importers:
       '@tookscan/components':
         specifier: workspace:*
         version: link:../components
+      '@tookscan/config':
+        specifier: workspace:*
+        version: link:../config
     devDependencies:
       '@storybook/addon-onboarding':
         specifier: 9.0.2
@@ -377,18 +359,16 @@ importers:
 
   packages/types:
     devDependencies:
-      '@shared/tailwind':
-        specifier: workspace:*
-        version: link:../shared/tailwind
       typescript:
         specifier: ^5
         version: 5.8.3
 
   packages/utils:
-    devDependencies:
-      '@shared/tailwind':
+    dependencies:
+      '@tookscan/config':
         specifier: workspace:*
-        version: link:../shared/tailwind
+        version: link:../config
+    devDependencies:
       typescript:
         specifier: ^5
         version: 5.8.3

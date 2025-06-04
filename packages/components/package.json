@@ -7,7 +7,8 @@
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "tailwind-merge": "^2.6.0",
-    "tailwindcss": "^3.4.17"
+    "tailwindcss": "^3.4.17",
+    "@tookscan/config": "workspace:*"
   },
   "scripts": {
     "lint": "eslint . --fix",
@@ -15,7 +16,6 @@
     "format": "pnpm prettier && pnpm lint"
   },
   "devDependencies": {
-    "@shared/tailwind": "workspace:*",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
     "autoprefixer": "^10.4.20",

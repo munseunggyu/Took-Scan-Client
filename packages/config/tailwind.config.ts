@@ -1,11 +1,13 @@
 import type { Config } from 'tailwindcss'
 import plugin from 'tailwindcss/plugin'
-import { colors } from '../../config/color'
+import { colors } from './color'
 
 const sharedConfig: Config = {
   content: [
     './src/**/*.{js,ts,jsx,tsx}',
-    // ...프로젝트 내 사용하는 모든 파일 경로
+    '../../packages/components/app/**/*.{js,ts,jsx,tsx}',
+    '../../packages/components/ui/**/*.{js,ts,jsx,tsx}',
+    '../../packages/components/shopping/**/*.{js,ts,jsx,tsx}',
   ],
   theme: {
     extend: {
