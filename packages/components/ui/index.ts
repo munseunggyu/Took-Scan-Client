@@ -11,6 +11,6 @@ export * from './Radio'
 export * from './Skeleton'
 export * from './Tab'
 export * from './Tag'
-
+export * from './Toast'
 export * from './ToggleButton'
 export * from './Tooltip'
