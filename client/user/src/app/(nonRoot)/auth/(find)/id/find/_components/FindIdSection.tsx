@@ -6,6 +6,7 @@ import { useNoTookScanUser } from '@/app/(nonRoot)/auth/_hook/useNoTookScanUser'
 import { usePhoneVerfication } from '@/hooks/usePhoneVerfication'
 import { Button, InputField } from '@tookscan/components'
 import type { ErrorRes } from '@tookscan/types'
+import { formatPhone } from '@tookscan/utils'
 import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 
@@ -76,12 +77,13 @@ export const FindIdSection = () => {
           />
 
           <InputField
-            type="text"
+            type="tel"
+            inputMode="numeric"
             placeholder="전화번호"
             {...register('phone', {
               onChange: (e) => {
-                const value = e.target.value
-                setValue('phone', value)
+                const formatted = formatPhone(e.target.value)
+                setValue('phone', formatted)
               },
             })}
           />

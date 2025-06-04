@@ -5,6 +5,7 @@ import { useNoTookScanUser } from '@/app/(nonRoot)/auth/_hook/useNoTookScanUser'
 import { usePhoneVerfication } from '@/hooks/usePhoneVerfication'
 import { Button, InputField } from '@tookscan/components'
 import type { ErrorRes } from '@tookscan/types'
+import { formatPhone } from '@tookscan/utils'
 import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 
@@ -78,7 +79,13 @@ export const FindPassword = () => {
         />
         <InputField
           placeholder="휴대폰 번호 입력"
-          {...register('phone', { required: true })}
+          {...register('phone', {
+            onChange: (e) => {
+              const formatted = formatPhone(e.target.value)
+              setValue('phone', formatted)
+            },
+          })}
+          inputMode="numeric"
         />
       </div>
       <Button
