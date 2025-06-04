@@ -1,5 +1,3 @@
-import { colors } from '@tookscan/config'
-
 export async function generateMetadata() {
   return {
     title: '툭스캔 대시보드',
@@ -22,6 +20,5 @@ export async function generateMetadata() {
       index: false,
       follow: false,
     },
-    themeColor: colors.blue.secondary,
   }
 }
