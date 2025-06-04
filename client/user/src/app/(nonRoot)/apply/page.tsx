@@ -2,7 +2,7 @@
 
 import { StepSheet } from '@/app/(nonRoot)/apply/_components'
 import Onboarding from '@/app/(nonRoot)/apply/_components/Onboarding/OnboardingContent'
-import SetpSection from '@/components/SetpSection'
+import StepSection from '@/components/StepSection'
 import { useAuth } from '@tookscan/hooks'
 import clsx from 'clsx'
 import { useEffect, useState } from 'react'
@@ -65,7 +65,7 @@ const Apply = () => {
         )}
       >
         <div className={clsx('w-full', step === 'Step2' ? 'px-4' : '')}>
-          <SetpSection
+          <StepSection
             stepData={stepDetails}
             currentStep={step}
             handlePrevPage={handlePrevPage}

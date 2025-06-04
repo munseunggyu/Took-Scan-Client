@@ -1,7 +1,7 @@
 'use client'
 
 import { JoinForm } from '@/app/(nonRoot)/auth/join/_components'
-import SetpSection from '@/components/SetpSection'
+import StepSection from '@/components/StepSection'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
@@ -24,7 +24,7 @@ const JoinPage = () => {
 
   return (
     <div className="bg-blue-secondary flex w-full flex-col items-center px-4 py-8">
-      <SetpSection
+      <StepSection
         title={'회원가입'}
         stepData={stepDetails}
         currentStep={step.toString()}

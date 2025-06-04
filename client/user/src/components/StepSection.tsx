@@ -10,7 +10,7 @@ interface Props {
   totalStep?: number
 }
 
-const SetpSection = ({
+const StepSection = ({
   handlePrevPage,
   title,
   stepData,
@@ -72,4 +72,4 @@ const SetpSection = ({
   )
 }
 
-export default SetpSection
+export default StepSection

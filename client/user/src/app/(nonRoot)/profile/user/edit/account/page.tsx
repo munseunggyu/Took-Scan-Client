@@ -2,7 +2,7 @@
 import { testPW } from '@/api'
 import { updatePW } from '@/api/auth'
 import { getUserDetail } from '@/api/user'
-import StepSection from '@/components/SetpSection'
+import StepSection from '@/components/StepSection'
 import { useQuery } from '@tanstack/react-query'
 import { Button, InputField, TitleLabel } from '@tookscan/components'
 import { useToast } from '@tookscan/hooks'

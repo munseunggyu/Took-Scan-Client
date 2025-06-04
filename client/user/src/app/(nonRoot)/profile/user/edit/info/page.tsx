@@ -3,7 +3,7 @@ import { updateUserDetail } from '@/api'
 import { getUserDetail } from '@/api/user'
 import { DeliveryRequestModal } from '@/app/(nonRoot)/apply/_components/Modal/DeliveryRequest'
 import { AddressSection, EmailSection, PhoneSection } from '@/components'
-import StepSection from '@/components/SetpSection'
+import StepSection from '@/components/StepSection'
 import type { UserDetailFetchRequest } from '@/types/api/user'
 import type {
   AddressPayload,
