@@ -77,7 +77,7 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
     mutationFn: (data) =>
       signUpOAuth({
         name: data.username,
-        phone_number: data.phone,
+        phone_number: data.phone.replace(/-/g, ''),
         is_receive_email: data.emailConsent || false,
         is_receive_sms: data.smsConsent || false,
       }),
@@ -87,7 +87,7 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
     const formData = methods.getValues()
 
     verifyAuth({
-      phone: formData.phone,
+      phone: formData.phone.replace(/-/g, ''),
       verificationCode: formData.verificationCode,
     })
       .then((result) => {
