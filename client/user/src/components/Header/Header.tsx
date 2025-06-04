@@ -1,6 +1,4 @@
-'use client'
-
-import type { AccountType } from '@tookscan/types'
+import { AccountType } from '@tookscan/api'
 import { ClientHeader } from './ClientHeader'
 
 export type AuthResult = {
@@ -9,11 +7,12 @@ export type AuthResult = {
   accountType: AccountType
 }
 
-export const Header = () => {
-  // return <ClientHeader initialAuth={authInfo} /> // TODO: 성능 개선을 위해 auth 함수로 대체
+export const Header = async () => {
   return (
     <div className="z-50">
+      {/* <HydrationProvider queryKey={rootAuthKeys.all} queryFn={userInfo}> */}
       <ClientHeader />
+      {/* </HydrationProvider> */}
     </div>
   )
 }
