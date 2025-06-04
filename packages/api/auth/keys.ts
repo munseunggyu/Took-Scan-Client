@@ -1,3 +1,3 @@
-export const authKeys = {
+export const rootAuthKeys = {
   all: ['auth'],
 } as const

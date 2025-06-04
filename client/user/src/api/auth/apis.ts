@@ -1,7 +1,6 @@
 import { login } from '@tookscan/api'
 import { httpInstance } from '@tookscan/config'
 import type { LoginRes } from '@tookscan/types'
-import Cookies from 'js-cookie'
 import type {
   FindPasswordRes,
   FindSerialIdRes,
@@ -22,10 +21,6 @@ export const postLogin = async ({
 }): Promise<LoginRes> => {
   isAutoLogin
   const data = await login(id, password)
-
-  // 임시 추후 서버에서 쿠키 관리 예정
-  Cookies.set('access_token', data.data.access_token)
-  Cookies.set('refresh_token', data.data.refresh_token)
 
   return data
 }

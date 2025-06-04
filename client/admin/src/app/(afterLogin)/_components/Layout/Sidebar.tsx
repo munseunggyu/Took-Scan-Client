@@ -1,7 +1,6 @@
 'use client'
 
-import { useMutation } from '@tanstack/react-query'
-import { logout } from '@tookscan/api'
+import { useLogout } from '@tookscan/api'
 import { Icon } from '@tookscan/components'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -42,13 +41,7 @@ const menuItems = [
 export const Sidebar = () => {
   const pathname = usePathname()
 
-  const { mutate: logoutMutate } = useMutation({
-    mutationFn: logout,
-    onError: (err) => {
-      alert(err.message)
-    },
-  })
-
+  const { mutate: logoutMutate } = useLogout()
   const isMenuActive = (menuPath: string) => {
     return menuPath === '/'
       ? pathname === menuPath

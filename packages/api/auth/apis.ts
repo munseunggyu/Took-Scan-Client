@@ -1,4 +1,3 @@
-import Cookies from 'js-cookie'
 import type { LoginRes, UserInfoRes } from '.'
 import { httpInstance } from '../../config'
 
@@ -27,7 +26,12 @@ export const login = async (
 }
 
 export const logout = async () => {
-  await httpInstance.post('auth/logout')
-  Cookies.remove('access_token')
-  Cookies.remove('refresh_token')
+  const response = await httpInstance.post('auth/logout')
+
+  if (!response.ok) {
+    const error = await response.json()
+    throw error
+  }
+
+  return response.json()
 }

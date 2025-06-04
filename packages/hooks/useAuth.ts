@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { useUserInfo } from '../api/auth'
+import { rootAuthKeys, useUserInfo } from '../api/auth'
 import type { AccountType } from '../types'
 
 export interface AuthState {
@@ -22,7 +22,7 @@ export const useAuth = () => {
 
   const refetchAuth = () => {
     queryClient.invalidateQueries({
-      queryKey: ['auth'],
+      queryKey: rootAuthKeys.all,
     })
   }
 
