@@ -15,14 +15,12 @@ export const useNoTookScanUser = () => {
             회원가입을 진행할까요?
           </div>
           <p className="body2">
-            툭스캔에서 회원님의 정보를 찾을 수 없어요.
-            <br />
-            회원가입을 진행할까요?
+            툭스캔에서 회원님의 정보를 찾을 수 없어요. 회원가입을 진행할까요?
           </p>
         </div>
-        <div className="flex">
+        <div className="flex gap-2 px-6 py-5">
           <Button
-            className="w-full rounded-none"
+            className="w-full"
             size="md"
             variant="secondary"
             onClick={() => {
@@ -33,7 +31,7 @@ export const useNoTookScanUser = () => {
             돌아가기
           </Button>
           <Button
-            className="w-full rounded-none"
+            className="w-full"
             size="md"
             variant="primary"
             onClick={() => {

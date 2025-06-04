@@ -8,16 +8,16 @@ export const useAlreadySocialUser = () => {
   const alreadySocialUser = () => {
     open(
       <div>
-        <div className="space-y-4 p-8 pb-[68px]">
+        <div className="space-y-4 p-8">
           <div className="h1">SNS 로그인 계정이에요</div>
           <p className="body2">
             카카오, 네이버, 구글 등 개인 계정으로 SNS 로그인을 사용하셨어요.
             SNS로 로그인해주세요.
           </p>
         </div>
-        <div className="flex">
+        <div className="flex px-6 py-5">
           <Button
-            className="w-full rounded-none"
+            className="w-full"
             size="md"
             variant="primary"
             onClick={() => {
