@@ -1,6 +1,6 @@
-import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { userInfo } from '../api'
-import type { AccountType, UserInfoRes } from '../types'
+import { useQueryClient } from '@tanstack/react-query'
+import { useUserInfo } from '../api/auth'
+import type { AccountType } from '../types'
 
 export interface AuthState {
   isLogin: boolean
@@ -14,13 +14,10 @@ export interface AuthState {
 export const useAuth = () => {
   const queryClient = useQueryClient()
 
-  const { data, isLoading, error } = useQuery<UserInfoRes>({
-    queryKey: ['auth'],
-    queryFn: userInfo,
-  })
+  const { data, isLoading, error } = useUserInfo()
 
   const isLogin = Boolean(
-    data?.data && !error && data.data.account_type !== 'GUEST'
+    data?.data && !error && data?.data?.account_type !== 'GUEST'
   )
 
   const refetchAuth = () => {
@@ -31,11 +28,11 @@ export const useAuth = () => {
 
   return {
     isLogin,
-    username: data?.data.name || 'USER',
-    accountType: data?.data.account_type || 'GUEST',
+    username: data?.data?.name || 'USER',
+    accountType: data?.data?.account_type || 'GUEST',
     refetchAuth,
     isLoading,
     error,
-    provider: data?.data.provider || 'DEFAULT',
+    provider: data?.data?.provider || 'DEFAULT',
   }
 }

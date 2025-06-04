@@ -1,6 +1,6 @@
 import Cookies from 'js-cookie'
-import { httpInstance } from '../config'
-import type { LoginRes, UserInfoRes } from '../types/api'
+import type { LoginRes, UserInfoRes } from '.'
+import { httpInstance } from '../../config'
 
 export const userInfo = async (): Promise<UserInfoRes> => {
   const response = await httpInstance.get('auth/briefs')
