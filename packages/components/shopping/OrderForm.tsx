@@ -16,12 +16,23 @@ const restoreOptions = [
   { type: 'SPRING', title: '스프링 제본', price: 4000 },
 ]
 
+// 자음이나 모음만 있는지 검사하는 정규식
+const hasSingleConsonantOrVowel = (text: string) => {
+  const consonantOnly = /[ㄱ-ㅎ]/
+
+  const vowelOnly = /[ㅏ-ㅣ]/
+
+  return consonantOnly.test(text) || vowelOnly.test(text)
+}
+
 export const OrderForm = ({
   currentBook,
   handleChange,
   bookNameError,
   bookPagesError,
 }: Props) => {
+  const hasInvalidChar = hasSingleConsonantOrVowel(currentBook.name)
+
   return (
     <>
       <div className="flex flex-col gap-1">
@@ -48,7 +59,9 @@ export const OrderForm = ({
         <p className="text-error caption1 px-1">
           {bookNameError
             ? '책 이름은 2글자 이상 입력, 특수문자 불가합니다.'
-            : '\u00A0'}
+            : hasInvalidChar
+              ? '자음이나 모음만 입력할 수 없습니다.'
+              : '\u00A0'}
         </p>
       </div>
       <div className="flex flex-col gap-1">

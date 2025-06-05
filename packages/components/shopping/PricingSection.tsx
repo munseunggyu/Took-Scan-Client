@@ -2,16 +2,9 @@
 
 import { useState } from 'react'
 import { Divider, Icon, Tooltip } from '..'
-import type { Books, Coupon } from '../../types'
-import {
-  calculateTotalPrice,
-  deliveryCost,
-  discountCost,
-  finalCost,
-  formatWon,
-  foundationFee,
-  onedayScanPrice,
-} from '../../utils'
+import type { Books } from '../../types'
+import type { Coupon } from '../../types/order'
+import { useEstimatedOrderPrice } from '../../../client/user/src/api/order/queries'
 
 interface Props {
   onedayScan: boolean
@@ -21,6 +14,23 @@ interface Props {
 
 export const PricingSection = ({ onedayScan, books, couponInfo }: Props) => {
   const [tooltip, setTooltip] = useState(false)
+
+  const { data: response } = useEstimatedOrderPrice({
+    documents: books.map((book) => ({
+      name: book.name,
+      page_count: book.pages || 0,
+      recovery_option: book.restoreOption || 'DISCARD',
+    })),
+    is_one_day_scan: onedayScan,
+    coupon_id: couponInfo?.id,
+  })
+
+  if (!response?.data) {
+    return null
+  }
+
+  const estimateData = response.data
+
   return (
     <div className="mt-4 flex flex-col gap-3 bg-white p-8">
       <p className="btn1">최종 예상 금액</p>
@@ -28,7 +38,7 @@ export const PricingSection = ({ onedayScan, books, couponInfo }: Props) => {
       <div className="text-text-alternative body2 flex flex-col gap-2">
         <p className="flex justify-between">
           <span>상품금액</span>
-          <span>+{formatWon(calculateTotalPrice({ books: books }))}</span>
+          <span>+{estimateData.documents_price.toLocaleString()}원</span>
         </p>
         <div className="flex justify-between">
           <div>
@@ -69,23 +79,23 @@ export const PricingSection = ({ onedayScan, books, couponInfo }: Props) => {
               </div>
             </Tooltip>
           </div>
-          <span>+{formatWon(deliveryCost(books))}</span>
+          <span>+{estimateData.delivery_price.toLocaleString()}원</span>
         </div>
 
         {onedayScan && (
           <p className="flex justify-between">
             <span>원데이 스캔</span>
-            <span>+{formatWon(onedayScanPrice(books))}</span>
+            <span>+{estimateData.one_day_scan_price.toLocaleString()}원</span>
           </p>
         )}
         <p className="flex justify-between">
           <span>재단비</span>
-          <span>+{formatWon(foundationFee(books))}</span>
+          <span>+{estimateData.cutting_price.toLocaleString()}원</span>
         </p>
         <p className="flex justify-between">
           <span>쿠폰 할인</span>
           <span className="text-error">
-            -{formatWon(discountCost(books, couponInfo))}
+            -{(estimateData.coupon_price || 0).toLocaleString()}원
           </span>
         </p>
       </div>
@@ -93,7 +103,7 @@ export const PricingSection = ({ onedayScan, books, couponInfo }: Props) => {
       <p className="btn1 flex">
         최종 예상 금액
         <span className="text-blue-primary ml-auto">
-          {formatWon(finalCost(books, couponInfo, onedayScan), false)}
+          {estimateData.payment_total.toLocaleString()}
         </span>
         원
       </p>

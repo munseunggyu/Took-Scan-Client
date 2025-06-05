@@ -29,7 +29,7 @@ export const ShoppingCard = ({
         <div className="btn1 flex items-center gap-2">
           <Checkbox
             checked={allBooks.every((book) => book.isChecked)}
-            onClick={toggleAllBookChecked}
+            onChange={toggleAllBookChecked}
           />
           전체 선택
         </div>

@@ -61,7 +61,7 @@ const Landing = async () => {
 
               <Link
                 href="/apply"
-                className="relative z-40 flex w-full flex-1 text-[1.125rem] font-bold"
+                className="relative z-40 flex w-full flex-1 justify-center text-[1.125rem] font-bold"
               >
                 <Button variant="primary" size="lg" className="w-full max-w-96">
                   신청하러 가기

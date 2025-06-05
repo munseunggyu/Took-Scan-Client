@@ -70,11 +70,12 @@ export function CouponSection() {
           disabled={aleadyApplied}
         />
         <Button
-          size="sm"
+          size="md"
           disabled={coupon.length < 10 || aleadyApplied}
           onClick={handleApplyCoupon}
+          className="whitespace-nowrap"
         >
-          쿠폰 적용
+          <p className="btn1">쿠폰 적용</p>
         </Button>
       </div>
       <p

@@ -22,7 +22,7 @@ export const ShoppingItem = ({ book, toggleBookChecked }: Props) => {
       <div className="flex items-center gap-2">
         <Checkbox
           checked={book.isChecked}
-          onClick={() => toggleBookChecked(book.id ?? '')}
+          onChange={() => toggleBookChecked(book.id ?? '')}
         />
         <p>{book.name}</p>
         <button onClick={moveToEdit} className="ml-auto">
