@@ -5,7 +5,7 @@ import type {
   OrderDetail,
   OrderStatus,
   RecoveryOption,
-} from '@/types'
+} from '../../types'
 import type { Common, PageInfo } from '@tookscan/types'
 
 export interface OrderRequest {
