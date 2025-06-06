@@ -178,7 +178,7 @@ export const FoundPassword = () => {
 
   const handleChangePw = async () => {
     // 로그인 이후 access token을 삽입한 후 적용
-    await login(serialId, oldPassword)
+    await login(serialId, oldPassword, false)
     const res = await updatePW(oldPassword, password)
     if (res.success) {
       router.replace('/auth/password/reset?step=foundedLoginPassword')
