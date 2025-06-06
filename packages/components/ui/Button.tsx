@@ -69,7 +69,7 @@ const getSizeClasses = (size: ButtonSize, showIcon: boolean) => {
     case 'lg':
       return 'h-[60px] px-7'
     case 'md':
-      return showIcon ? 'h-[54px] px-[14px]' : 'h-[46px] px-6'
+      return !showIcon ? 'h-[54px] px-[14px]' : 'h-[46px] px-6'
     case 'sm':
       return 'h-[38px] px-3'
     default:
