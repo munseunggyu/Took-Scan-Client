@@ -16,7 +16,7 @@ const LoginForm = () => {
   const router = useRouter()
 
   const { mutate: loginMutate } = useMutation<LoginRes, ErrorRes>({
-    mutationFn: () => login(formValues.id, formValues.password),
+    mutationFn: () => login(formValues.id, formValues.password, true),
     onSuccess: (data: LoginRes) => {
       if (data.success && !data.error) {
         router.push('/')

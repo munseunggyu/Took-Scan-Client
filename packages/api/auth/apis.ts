@@ -9,12 +9,13 @@ export const userInfo = async (): Promise<UserInfoRes> => {
 
 export const login = async (
   id: string,
-  password: string
+  password: string,
+  remember_me: boolean
 ): Promise<LoginRes> => {
   const formData = new FormData()
   formData.append('serial_id', id)
   formData.append('password', password)
-
+  formData.append('remember_me', remember_me.toString())
   const response = await httpInstance.post('auth/login', { body: formData })
 
   if (!response.ok) {

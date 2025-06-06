@@ -13,14 +13,13 @@ import type {
 export const postLogin = async ({
   id,
   password,
-  isAutoLogin,
+  remember_me,
 }: {
   id: string
   password: string
-  isAutoLogin: boolean
+  remember_me: boolean
 }): Promise<LoginRes> => {
-  isAutoLogin
-  const data = await login(id, password)
+  const data = await login(id, password, remember_me)
 
   return data
 }

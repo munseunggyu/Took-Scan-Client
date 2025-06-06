@@ -10,7 +10,7 @@ import { useForm } from 'react-hook-form'
 interface LoginFormData {
   id: string
   password: string
-  isAutoLogin: boolean
+  remember_me: boolean
 }
 
 export const LoginForm = ({
@@ -22,12 +22,12 @@ export const LoginForm = ({
     defaultValues: {
       id: '',
       password: '',
-      isAutoLogin: false,
+      remember_me: false,
     },
   })
 
   const { mutate: loginMutate } = useLoginMutation()
-  const isAutoLogin = watch('isAutoLogin')
+  const remember_me = watch('remember_me')
 
   const linkList = [
     {
@@ -90,8 +90,8 @@ export const LoginForm = ({
       </div>
       <div className="btn1 text-text-alternative flex items-center gap-1.5">
         <Checkbox
-          checked={isAutoLogin}
-          onChange={() => setValue('isAutoLogin', !isAutoLogin)}
+          checked={remember_me}
+          onChange={() => setValue('remember_me', !remember_me)}
         />
         로그인 유지
       </div>
