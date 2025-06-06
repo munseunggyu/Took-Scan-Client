@@ -66,10 +66,10 @@ export const LoginForm = ({
       className="flex w-full flex-col gap-4 px-6 pb-8"
     >
       <h2 className="h2 px-0.5">툭스캔 계정 로그인</h2>
-      {/* 아이디, 비밀번호 입력 필드 */}
       <div className="space-y-2">
         <InputField
-          type="email"
+          type="text"
+          inputMode="url"
           placeholder="아이디"
           {...register('id', {
             required: true,
