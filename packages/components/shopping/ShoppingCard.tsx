@@ -9,12 +9,14 @@ interface ShoppingCardProps {
   toggleBookChecked: (id: string) => void
   toggleAllBookChecked: () => void
   allBooks: Books[]
+  checkedBooks: Books[]
 }
 
 export const ShoppingCard = ({
   toggleBookChecked,
   toggleAllBookChecked,
   allBooks,
+  checkedBooks,
 }: ShoppingCardProps) => {
   const [page, setPage] = useState(1)
 
@@ -87,7 +89,7 @@ export const ShoppingCard = ({
         <Divider />
         <div className="btn1 ml-auto flex items-center gap-1">
           <span className="text-text-alternative caption1">
-            ({allBooks.length}권)
+            ({checkedBooks.length}권)
           </span>{' '}
           <span>총</span>{' '}
           <span>

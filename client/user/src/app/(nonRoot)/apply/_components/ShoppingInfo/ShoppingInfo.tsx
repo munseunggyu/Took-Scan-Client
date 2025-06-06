@@ -10,6 +10,7 @@ import {
 import { finalCost, formatWon } from '@tookscan/utils'
 import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 import { CouponSection } from './sections/CouponSection'
+import { useEstimatedOrderPrice } from '@/api/order/queries'
 
 const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
   const {
@@ -20,6 +21,22 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
     toggleAllBookChecked,
   } = useApplyFunnelStore()
 
+  // 체크된 책만 사용
+  const checkedBooks = context.books.filter((book) => book.isChecked)
+
+  // API로 가격 계산
+  const { data: response } = useEstimatedOrderPrice({
+    documents: checkedBooks.map((book) => ({
+      name: book.name,
+      page_count: book.pages || 0,
+      recovery_option: book.restoreOption || 'DISCARD',
+    })),
+    is_one_day_scan: onedayScan,
+    coupon_id: context.couponInfo?.id,
+  })
+
+  const paymentTotal = response?.data?.payment_total ?? 0
+
   return (
     <div>
       <div className="flex flex-col gap-2 px-4">
@@ -27,13 +44,14 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
           toggleBookChecked={toggleBookChecked}
           toggleAllBookChecked={toggleAllBookChecked}
           allBooks={context.books}
+          checkedBooks={checkedBooks}
         />
         <OnedayCard onedayScan={onedayScan} setOnedayScan={setOnedayScan} />
         <CouponSection />
       </div>
       <PricingSection
         onedayScan={onedayScan}
-        books={context.books}
+        books={checkedBooks}
         couponInfo={context.couponInfo}
       />
       <BottomActionBar>
@@ -42,9 +60,9 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
           variant="primary"
           className="h2 w-full rounded-none"
           onClick={goToNextStep}
+          disabled={!paymentTotal}
         >
-          {formatWon(finalCost(context.books, context.couponInfo, onedayScan))}
-          주문하기
+          {paymentTotal.toLocaleString()}원 주문하기
         </Button>
       </BottomActionBar>
     </div>
