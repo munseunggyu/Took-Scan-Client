@@ -35,7 +35,16 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
     coupon_id: context.couponInfo?.id,
   })
 
-  const paymentTotal = response?.data?.payment_total ?? 0
+  const zeroPrice = {
+    documents_price: 0,
+    cutting_price: 0,
+    delivery_price: 0,
+    one_day_scan_price: 0,
+    payment_total: 0,
+  }
+
+  const priceData =
+    checkedBooks.length === 0 ? zeroPrice : (response?.data ?? zeroPrice)
 
   return (
     <div>
@@ -53,6 +62,11 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
         onedayScan={onedayScan}
         books={checkedBooks}
         couponInfo={context.couponInfo}
+        documentsPrice={priceData.documents_price}
+        cuttingPrice={priceData.cutting_price}
+        deliveryPrice={priceData.delivery_price}
+        oneDayScanPrice={priceData.one_day_scan_price}
+        paymentTotal={priceData.payment_total}
       />
       <BottomActionBar>
         <Button
@@ -60,9 +74,9 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
           variant="primary"
           className="h2 w-full rounded-none"
           onClick={goToNextStep}
-          disabled={!paymentTotal}
+          disabled={priceData.payment_total === 0}
         >
-          {paymentTotal.toLocaleString()}원 주문하기
+          {priceData.payment_total.toLocaleString()}원 주문하기
         </Button>
       </BottomActionBar>
     </div>
