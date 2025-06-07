@@ -6,6 +6,5 @@ export const useUserInfo = () => {
     queryKey: rootAuthKeys.all,
     queryFn: userInfo,
     staleTime: 20 * 1000,
-    gcTime: 20 * 1000,
   })
 }

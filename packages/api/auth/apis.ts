@@ -1,7 +1,12 @@
 import type { LoginRes, UserInfoRes } from '.'
-import { httpInstance } from '../../config'
+import { httpInstance, ssrKyInstance } from '../../config'
 
 export const userInfo = async (): Promise<UserInfoRes> => {
+  if (typeof window === 'undefined') {
+    const response = await ssrKyInstance.get('auth/briefs')
+
+    return response.json()
+  }
   const response = await httpInstance.get('auth/briefs')
 
   return response.json()
