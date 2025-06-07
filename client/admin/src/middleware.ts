@@ -7,7 +7,6 @@ export async function middleware(req: NextRequest) {
   // }
 
   const accessToken = req.cookies.get('access_token')?.value
-  console.log('accessToken', accessToken)
 
   // // 1) 토큰 자체가 없으면 바로 로그인 페이지로
   if (!accessToken) {

@@ -1,4 +1,4 @@
-import { AccountType } from '@tookscan/api'
+import type { AccountType } from '@tookscan/api'
 import { ClientHeader } from './ClientHeader'
 
 export type AuthResult = {

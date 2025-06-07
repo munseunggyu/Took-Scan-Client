@@ -1,6 +1,6 @@
 'use client'
 
-import { Toast } from '@tookscan/hooks'
+import type { Toast } from '@tookscan/hooks'
 import { useEffect, useState } from 'react'
 import { cn } from '../utils/cn'
 import { Icon } from './Icon'

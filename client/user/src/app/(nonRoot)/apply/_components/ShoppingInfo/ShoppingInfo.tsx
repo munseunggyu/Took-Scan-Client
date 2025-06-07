@@ -1,5 +1,6 @@
 'use client'
 
+import { useEstimatedOrderPrice } from '@/api/order/queries'
 import {
   BottomActionBar,
   Button,
@@ -7,10 +8,8 @@ import {
   PricingSection,
   ShoppingCard,
 } from '@tookscan/components'
-import { finalCost, formatWon } from '@tookscan/utils'
 import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 import { CouponSection } from './sections/CouponSection'
-import { useEstimatedOrderPrice } from '@/api/order/queries'
 
 const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
   const {

@@ -53,6 +53,7 @@ const renderIcon = (
   if (!isValidElement(icon)) return icon
 
   const iconSize = getIconSize(size)
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const iconElement = icon as React.ReactElement<any>
 
   return cloneElement(iconElement, {
@@ -99,7 +100,7 @@ const getBackStyles = (isLine?: boolean) => {
   if (isLine)
     return 'text-text-alternative decoration-text-alternative bg-transparent underline'
 
-  return 'text-blue-primary bg-transparent hover:text-[#1F45AA]'
+  return 'text-blue-primary bg-transparent hover:text-[#1F45AA] px-0'
 }
 
 const getVariantStyles = (
