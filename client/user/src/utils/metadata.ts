@@ -3,6 +3,7 @@ export async function generateMetadata() {
     title: '툭스캔',
     description:
       '비대면으로 간편하고, 안전하게! 북스캔의 새로운 기준을 소개드려요. 한 방에 툭스캔!',
+    metadataBase: new URL('https://tookscan.com'),
     icons: {
       icon: '/images/favicon.png',
       shortcut: '/images/favicon.png',
