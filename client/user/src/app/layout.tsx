@@ -6,6 +6,7 @@ import { GoogleTagManager, GoogleTagManagerNoScript } from '@/components'
 import type { LayoutProps } from '@/types/common'
 import { generateMetadata } from '@/utils'
 import { generateViewport } from '@tookscan/utils'
+import VhScript from './_components/VhScript'
 
 import '@tookscan/styles/globals.css'
 import '@tookscan/styles/reset.css'
@@ -23,6 +24,7 @@ export default async function RootLayout({ children }: LayoutProps) {
     <html lang="ko">
       <head>
         <GoogleTagManager />
+        <VhScript />
       </head>
       <body>
         <GoogleTagManagerNoScript />
