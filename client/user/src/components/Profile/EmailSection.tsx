@@ -1,39 +1,33 @@
 'use client'
 
 import { testEmail, testedEmail } from '@/api'
-import type { ShippingInfo as ShippingInfoType } from '@/types/book'
+import type { ShippingInfo } from '@/types/book'
 import { INITIAL_SHIPPING_INFO } from '@/types/book'
 import { Button, Icon, InputField, TitleLabel } from '@tookscan/components'
 import { useToast } from '@tookscan/hooks'
 import { validateEmail } from '@tookscan/utils'
 import { debounce } from 'lodash'
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useFormContext } from 'react-hook-form'
 
 interface EmailSectionProps {
-  shippingInfo: ShippingInfoType
-  handleChange: (key: keyof ShippingInfoType, value: string) => void
+  shippingInfo: ShippingInfo
+  handleChange: (key: keyof ShippingInfo, value: string) => void
   onEmailTested: (isTested: boolean) => void
   isSameAsDefault: boolean
   onEditClick: () => void
-  defaultInfo: ShippingInfoType
+  defaultInfo: ShippingInfo
   hideEditButton?: boolean
 }
 
-export function EmailSection({
-  shippingInfo = INITIAL_SHIPPING_INFO,
-  handleChange,
-  onEmailTested,
-  isSameAsDefault,
-  onEditClick,
-  defaultInfo,
-  hideEditButton = false,
-}: EmailSectionProps) {
-  const [isEditing, setIsEditing] = useState(
-    isSameAsDefault && !defaultInfo?.email
-  )
+export function EmailSection() {
+  const { watch, setValue } = useFormContext<ShippingInfo>()
+  const email = watch('email')
+  const [isEditing, setIsEditing] = useState(false)
   const [testEmailCount, setTestEmailCount] = useState(0)
   const [cooldown, setCooldown] = useState(0)
   const [blockUntil, setBlockUntil] = useState<number | null>(null)
+  const [isTested, setIsTested] = useState(false)
   const { showToast } = useToast()
 
   // 10초 쿨다운 타이머
@@ -63,60 +57,37 @@ export function EmailSection({
       debounce(async (email: string) => {
         if (validateEmail(email)) {
           const res = await testedEmail(email)
-          onEmailTested(res?.data?.is_sent === true)
+          setIsTested(res?.data?.is_sent === true)
         } else {
-          onEmailTested(false)
+          setIsTested(false)
         }
       }, 3000),
-    [onEmailTested]
+    []
   )
 
   useEffect(() => {
-    const email = shippingInfo?.email || ''
     if (email && validateEmail(email)) {
       debouncedTestEmail(email)
     } else {
-      onEmailTested(false)
-      debouncedTestEmail.cancel() // 유효하지 않은 경우 진행 중인 debounce 취소
+      setIsTested(false)
+      debouncedTestEmail.cancel()
     }
-
     return () => {
       debouncedTestEmail.cancel()
     }
-  }, [shippingInfo?.email, debouncedTestEmail, onEmailTested])
+  }, [email, debouncedTestEmail])
 
-  const isEmailValid = validateEmail(shippingInfo?.email || '')
+  const isEmailValid = validateEmail(email || '')
   const isBlocked = !!(blockUntil && blockUntil > Date.now())
   const isButtonDisabled = !isEmailValid || isBlocked || cooldown > 0
 
   const handleEditToggle = () => {
     setIsEditing((prev) => !prev)
-    if (!isEditing && isSameAsDefault) {
-      onEditClick()
-    }
   }
-
-  // 이메일이 회원정보와 동일한지 체크
-  useEffect(() => {
-    if (
-      !isSameAsDefault &&
-      shippingInfo?.email === shippingInfo?.defaultEmail
-    ) {
-      onEditClick()
-    }
-  }, [
-    shippingInfo?.email,
-    shippingInfo?.defaultEmail,
-    isSameAsDefault,
-    onEditClick,
-  ])
 
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newEmail = e.target.value
-    handleChange('email', newEmail)
-    if (isSameAsDefault && newEmail !== shippingInfo?.defaultEmail) {
-      onEditClick()
-    }
+    setValue('email', newEmail)
   }
 
   const handleTestEmail = useCallback(async () => {
@@ -134,12 +105,12 @@ export function EmailSection({
       return next
     })
     try {
-      await testEmail(shippingInfo?.email || '')
-      onEmailTested(true)
+      await testEmail(email || '')
+      setIsTested(true)
     } catch {
-      onEmailTested(false)
+      setIsTested(false)
     }
-  }, [shippingInfo?.email, onEmailTested, showToast])
+  }, [email, showToast])
 
   let buttonText =
     testEmailCount === 0 ? '테스트 메일 발송' : '테스트 메일 재발송'
@@ -150,19 +121,6 @@ export function EmailSection({
     buttonText = `${min}분 ${sec}초 후에 다시 시도해주세요`
   }
 
-  useEffect(() => {
-    if (isSameAsDefault) {
-      if (!defaultInfo?.email) setIsEditing(true)
-      else setIsEditing(false)
-    }
-  }, [isSameAsDefault, defaultInfo?.email])
-
-  useEffect(() => {
-    if (hideEditButton) {
-      setIsEditing(true)
-    }
-  }, [hideEditButton])
-
   return (
     <>
       <TitleLabel
@@ -171,7 +129,7 @@ export function EmailSection({
         description={
           <span className="flex w-full items-center justify-between">
             PDF를 받을 이메일 주소에요.
-            {!hideEditButton && (
+            {!isEditing && (
               <button onClick={handleEditToggle}>
                 <Icon
                   id="modify"
@@ -188,20 +146,21 @@ export function EmailSection({
         <div className="flex flex-col gap-2">
           <InputField
             type="text"
-            value={shippingInfo?.email ?? ''}
+            value={email ?? ''}
             onChange={handleEmailChange}
             placeholder="email@example.com"
-            readOnly={!isEditing}
+            readOnly={isEditing}
             className="max-w-full"
           />
-          {!isEmailValid && shippingInfo?.email && (
+          {!isEmailValid && email && (
             <div className="text-error caption1">
               이메일 주소를 정확하게 입력해주세요
             </div>
           )}
           <Button
             size="md"
-            className="w-max-full w-full whitespace-nowrap px-6 py-3"
+            variant="secondary"
+            className="w-max-full h-[2.875rem] w-full whitespace-nowrap px-6 py-3"
             onClick={handleTestEmail}
             disabled={isButtonDisabled}
           >

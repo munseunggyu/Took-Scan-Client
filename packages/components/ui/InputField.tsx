@@ -48,7 +48,7 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(
 
     const getInputStyles = () => {
       return cn(
-        'placeholder-text-assistive body2 w-full appearance-none rounded-md border px-4 py-[14px] outline-none transition-all duration-200 md:rounded-lg md:px-[18px] md:py-3',
+        'h-[2.875rem] placeholder-text-assistive body2 w-full appearance-none rounded-md border px-4 py-[14px] outline-none transition-all duration-200 md:rounded-lg md:px-[18px] md:py-3',
         {
           'cursor-not-allowed border-black-200 bg-blue-disable text-black-300':
             disabled,

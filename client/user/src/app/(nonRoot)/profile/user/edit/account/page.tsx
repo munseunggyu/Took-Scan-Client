@@ -8,30 +8,18 @@ import { Button, InputField, TitleLabel } from '@tookscan/components'
 import { useToast } from '@tookscan/hooks'
 import { debounce } from 'lodash'
 import { useRouter } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
+import { useForm } from 'react-hook-form'
+
+const stepData = {
+  step1: {
+    title: '계정 정보 수정',
+    description: `저장 버튼을 눌러야 수정한 내용이 반영돼요.`,
+  },
+}
 
 const PasswordManagement = () => {
   const router = useRouter()
-
-  const [isCurrentPwValid, setIsCurrentPwValid] = useState(false)
-  const [currentPwError, setCurrentPwError] = useState('')
-
-  // 비밀번호 관련 상태 관리: 기존비밀번호, 새 비밀번호, 새 비밀번호 확인
-  const [passwordInfo, setPasswordInfo] = useState({
-    current: '',
-    new: '',
-    confirm: '',
-  })
-  const stepData = {
-    step1: {
-      title: '계정 정보 수정',
-      description: `저장 버튼을 눌러야 수정한 내용이 반영돼요.`,
-    },
-  }
-  const handlePrevPage = () => {
-    router.push('/profile/user')
-  }
-
   const { showToast } = useToast()
 
   // 유저 정보 쿼리
@@ -40,77 +28,93 @@ const PasswordManagement = () => {
     queryFn: getUserDetail,
   })
 
-  // debounce 함수 정의 (useRef로 메모이제이션)
+  // react-hook-form 사용
+  const {
+    register,
+    handleSubmit,
+    watch,
+    setError,
+    setValue,
+    formState: { errors, isValid },
+    clearErrors,
+  } = useForm({
+    defaultValues: {
+      current: '',
+      new: '',
+      confirm: '',
+    },
+    mode: 'onChange',
+  })
+
+  const current = watch('current')
+  const newPw = watch('new')
+  const confirm = watch('confirm')
+
+  // 비밀번호 유효성 체크
+  const isNewPwValid =
+    /[a-zA-Z0-9!@#$%^&*()_\-=+]{8,20}/.test(newPw) &&
+    /[a-zA-Z]/.test(newPw) &&
+    /[0-9]/.test(newPw) &&
+    /[!@#$%^&*()_\-=+]/.test(newPw)
+
+  const isConfirmMatch = newPw === confirm
+
+  // 기존 비밀번호 서버 유효성 체크 (디바운스)
   const debouncedTestPW = useRef(
     debounce(async (value: string) => {
       try {
         const res = await testPW(value)
         if (res?.data?.is_valid) {
-          setIsCurrentPwValid(true)
-          setCurrentPwError('')
+          clearErrors('current')
         } else {
-          setIsCurrentPwValid(false)
-          setCurrentPwError('비밀번호를 다시 확인해주세요')
+          setError('current', { message: '비밀번호를 다시 확인해주세요' })
         }
       } catch {
-        setIsCurrentPwValid(false)
-        setCurrentPwError('비밀번호를 다시 확인해주세요')
+        setError('current', { message: '비밀번호를 다시 확인해주세요' })
       }
     }, 3000)
   )
 
   useEffect(() => {
-    const debounced = debouncedTestPW.current
     return () => {
-      debounced.cancel()
+      debouncedTestPW.current.cancel()
     }
   }, [])
 
-  const handleSubmit = async () => {
-    const { current, new: newPassword } = passwordInfo
+  // 기존 비밀번호 입력 시 서버 유효성 체크
+  useEffect(() => {
+    if (current.length >= 8) {
+      debouncedTestPW.current(current)
+    } else {
+      debouncedTestPW.current.cancel()
+      clearErrors('current')
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [current])
+
+  const onSubmit = async (data: {
+    current: string
+    new: string
+    confirm: string
+  }) => {
     try {
-      await updatePW(current, newPassword)
-      setPasswordInfo({ current: '', new: '', confirm: '' })
-      setIsCurrentPwValid(false)
+      await updatePW(data.current, data.new)
       showToast('비밀번호를 수정했어요', 'success')
-    } catch (error: unknown) {
-      const errorMessage =
-        error instanceof Error
-          ? error.message
-          : '비밀번호 변경 중 오류가 발생했습니다.'
-      setCurrentPwError(errorMessage)
-      showToast(errorMessage, 'error')
-    }
-  }
-  const handleInputChange = (key: keyof typeof passwordInfo, value: string) => {
-    setPasswordInfo((prev) => ({ ...prev, [key]: value }))
-    if (key === 'current') {
-      setIsCurrentPwValid(false)
-      setCurrentPwError('')
-      if (value.length >= 8) {
-        debouncedTestPW.current(value)
-      } else {
-        debouncedTestPW.current.cancel()
-      }
+      setValue('current', '')
+      setValue('new', '')
+      setValue('confirm', '')
+    } catch (error) {
+      setError('current', { message: '비밀번호를 다시 확인해주세요' })
+      showToast('비밀번호 변경 중 오류가 발생했습니다.', 'error')
     }
   }
 
-  const isNewPwValid =
-    /[a-zA-Z0-9!@#$%^&*()_\-=+]{8,20}/.test(passwordInfo.new) &&
-    /[a-zA-Z]/.test(passwordInfo.new) &&
-    /[0-9]/.test(passwordInfo.new) &&
-    /[!@#$%^&*()_\-=+]/.test(passwordInfo.new)
-
-  const isConfirmMatch = passwordInfo.new === passwordInfo.confirm
-
-  const canSubmit =
-    isCurrentPwValid &&
-    isNewPwValid &&
-    isConfirmMatch &&
-    passwordInfo.current.length >= 8
+  const handlePrevPage = () => {
+    router.push('/profile/user')
+  }
 
   return (
-    <div className="flex h-full w-full flex-col bg-white">
+    <div className="flex h-[calc(100vh)] w-full flex-col bg-white">
       <div className="flex w-full flex-col gap-8 px-6 pt-8">
         <StepSection stepData={stepData} handlePrevPage={handlePrevPage} />
         <div className="flex flex-col gap-8">
@@ -125,60 +129,42 @@ const PasswordManagement = () => {
           </div>
           <div className="flex flex-col gap-2">
             <TitleLabel size="lg" title="비밀번호" />
-            {/* 기존 비밀번호 */}
             <InputField
               type="password"
-              name="current"
-              value={passwordInfo.current}
-              onChange={(e) => handleInputChange('current', e.target.value)}
+              {...register('current', { required: true, minLength: 8 })}
               placeholder="현재 비밀번호 입력"
-              className="max-w-full"
             />
-            {currentPwError && (
+            {errors.current && (
               <p className="text-error mb-2 text-xs">
-                비밀번호를 다시 확인해주세요
+                {errors.current.message || '비밀번호를 다시 확인해주세요'}
               </p>
             )}
 
             <InputField
               type="password"
-              name="new"
-              value={passwordInfo.new}
-              onChange={(e) => handleInputChange('new', e.target.value)}
+              {...register('new', { required: true, minLength: 8 })}
               placeholder="변경할 비밀번호 입력"
-              className="max-w-full"
-              disabled={!isCurrentPwValid}
+              disabled={!current}
             />
-            {/* 비밀번호 조건 체크 UI */}
             <div className="mb-2 flex gap-2 text-sm text-gray-400">
               <span
                 className={
-                  /[a-zA-Z0-9!@#$%^&*()_\-=+]{8,20}/.test(passwordInfo.new)
+                  /[a-zA-Z0-9!@#$%^&*()_\-=+]{8,20}/.test(newPw)
                     ? 'text-blue-500'
                     : ''
                 }
               >
                 ✓ 8~20자
               </span>
-              <span
-                className={
-                  /[a-zA-Z]/.test(passwordInfo.new) ? 'text-blue-500' : ''
-                }
-              >
+              <span className={/[a-zA-Z]/.test(newPw) ? 'text-blue-500' : ''}>
                 ✓ 영문
               </span>
-              <span
-                className={
-                  /[0-9]/.test(passwordInfo.new) ? 'text-blue-500' : ''
-                }
-              >
+              <span className={/[0-9]/.test(newPw) ? 'text-blue-500' : ''}>
                 ✓ 숫자
               </span>
               <span
                 className={
-                  /[!@#$%^&*()_\-=+]/.test(passwordInfo.new)
-                    ? 'text-blue-500'
-                    : ''
+                  /[!@#$%^&*()_\-=+]/.test(newPw) ? 'text-blue-500' : ''
                 }
               >
                 ✓ 특수문자
@@ -187,14 +173,11 @@ const PasswordManagement = () => {
 
             <InputField
               type="password"
-              name="confirm"
-              value={passwordInfo.confirm}
-              onChange={(e) => handleInputChange('confirm', e.target.value)}
+              {...register('confirm', { required: true, minLength: 8 })}
               placeholder="변경할 비밀번호 확인"
-              className="max-w-full"
-              disabled={!isCurrentPwValid}
+              disabled={!current}
             />
-            {passwordInfo.confirm && !isConfirmMatch && (
+            {confirm && !isConfirmMatch && (
               <p className="text-error mb-2 text-xs">
                 비밀번호가 일치하지 않습니다.
               </p>
@@ -202,27 +185,39 @@ const PasswordManagement = () => {
           </div>
         </div>
       </div>
-      <div className="flex w-full">
-        <Button
-          type="button"
-          variant="secondary"
-          size="md"
-          className="mt-[100px] h-[60px] min-w-0 flex-[1_1_0%] rounded-none"
-          onClick={handlePrevPage}
-        >
-          닫기
-        </Button>
-        <Button
-          type="button"
-          variant="primary"
-          size="md"
-          className="mt-[100px] h-[60px] min-w-0 flex-[2_2_0%] rounded-none"
-          onClick={handleSubmit}
-          disabled={!canSubmit}
-        >
-          저장
-        </Button>
-      </div>
+      <form
+        className="flex h-[100vh] w-full items-end justify-end py-5"
+        onSubmit={handleSubmit(onSubmit)}
+        autoComplete="off"
+      >
+        <div className="flex h-[3.375rem] w-full gap-2 px-6">
+          <Button
+            type="button"
+            variant="secondary"
+            size="md"
+            className="min-w-0 flex-[1_1_0%] rounded-[0.375rem]"
+            onClick={handlePrevPage}
+          >
+            취소
+          </Button>
+          <Button
+            type="submit"
+            variant="primary"
+            size="md"
+            className="min-w-0 flex-[2_2_0%] rounded-[0.375rem]"
+            disabled={
+              !isNewPwValid ||
+              !isConfirmMatch ||
+              !current ||
+              !newPw ||
+              !confirm ||
+              !!errors.current
+            }
+          >
+            저장
+          </Button>
+        </div>
+      </form>
     </div>
   )
 }

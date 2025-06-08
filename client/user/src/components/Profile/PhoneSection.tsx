@@ -13,20 +13,11 @@ import { useEffect, useState } from 'react'
 import { PhoenLimitWarningModal } from '../../app/(nonRoot)/apply/_components/Modal/PhoenLimitWarningModal'
 import { PhoneLimitModal } from '../../app/(nonRoot)/apply/_components/Modal/PhoneLimitModal'
 import { usePhoneVerification } from '../../app/(nonRoot)/apply/_components/ShippingInfo/hooks/usePhoneVerification'
+import { useFormContext } from 'react-hook-form'
 
-interface PhoneSectionProps {
-  shippingInfo: ShippingInfoType
-  handleChange: (key: keyof ShippingInfoType, value: string) => void
-  isSameAsDefault: boolean
-  onEditClick: () => void
-}
-
-export function PhoneSection({
-  shippingInfo = INITIAL_SHIPPING_INFO,
-  handleChange,
-  isSameAsDefault,
-  onEditClick,
-}: PhoneSectionProps) {
+export function PhoneSection() {
+  const { watch, setValue } = useFormContext<ShippingInfoType>()
+  const phone = watch('phone')
   const [isEditing, setIsEditing] = useState(false)
   const [verifyBlockEnd, setVerifyBlockEnd] = useState<number | null>(null)
   const { open: openSheet, close: closeSheet } = useBottomSheet()
@@ -53,8 +44,8 @@ export function PhoneSection({
     handleVerifyAuthCode,
     isSendButtonCooldown,
   } = usePhoneVerification({
-    recipient: shippingInfo.recipient,
-    phone: shippingInfo.phone,
+    recipient: INITIAL_SHIPPING_INFO.recipient,
+    phone: phone,
     isBlockActive,
     isModalOpen,
     onFail: (type) => {
@@ -87,29 +78,13 @@ export function PhoneSection({
   // 휴대폰 입력 변경
   function onPhoneChange(v: string) {
     const formatted = formatPhone(v)
-    handleChange('phone', formatted)
-    if (isSameAsDefault && formatted !== shippingInfo.defaultPhone) {
-      onEditClick()
-    }
+    setValue('phone', formatted)
     resetVerification()
   }
 
   function toggleEdit() {
     setIsEditing((p) => !p)
-    if (!isEditing && isSameAsDefault) onEditClick()
   }
-
-  // defaultPhone 재동기화
-  useEffect(() => {
-    if (!isSameAsDefault && shippingInfo.phone === shippingInfo.defaultPhone) {
-      onEditClick()
-    }
-  }, [
-    shippingInfo.phone,
-    shippingInfo.defaultPhone,
-    isSameAsDefault,
-    onEditClick,
-  ])
 
   // 30분 차단 타이머
   useEffect(() => {
@@ -205,7 +180,7 @@ export function PhoneSection({
       <div className={clsx('flex gap-2', isVerified && 'opacity-50')}>
         <InputField
           type="tel"
-          value={shippingInfo.phone}
+          value={phone}
           onChange={(e) => onPhoneChange(e.target.value)}
           placeholder="휴대폰 번호 입력"
           readOnly={isVerified || !isEditing}
@@ -218,12 +193,12 @@ export function PhoneSection({
             disabled={
               !isPhoneValid ||
               isSendingAuthCode ||
-              shippingInfo.recipient.trim() === '' ||
+              INITIAL_SHIPPING_INFO.recipient.trim() === '' ||
               isVerified ||
               isSendButtonCooldown ||
               !!(blockEnd && Date.now() < blockEnd)
             }
-            className="w-6.5rem px-6 py-3"
+            className="w-6.5rem h-[2.875rem] whitespace-nowrap px-6 py-3"
           >
             {sendCooldown > 0 ? '인증번호 재발송' : '인증번호 발송'}
           </Button>

@@ -25,53 +25,44 @@ const infoValueClass = 'body2 text-text-normal'
 const infoBoxGrayClass = 'body2 space-y-2 rounded-lg p-3 bg-gray-50'
 
 const providerInfo: Record<string, { icon: React.ReactNode; label: string }> = {
-  DEFAULT: { icon: null, label: '앱로그인' },
   KAKAO: {
     icon: (
       <Image
         src={KakaoCircle}
         alt="카카오 로그인"
-        width={440}
-        height={48}
-        className="w-full"
+        className="h-[1rem] w-[1rem]"
       />
     ),
-    label: '카카오톡으로 로그인했어요',
+    label: '카카오톡',
   },
   GOOGLE: {
     icon: (
       <Image
         src={GoogleCircle}
         alt="구글 로그인"
-        width={440}
-        height={48}
-        className="w-full"
+        className="h-[1rem] w-[1rem]"
       />
     ),
-    label: '구글로 로그인했어요',
+    label: '구글',
   },
   NAVER: {
     icon: (
       <Image
         src={NaverCircle}
         alt="네이버 로그인"
-        width={440}
-        height={48}
-        className="w-full"
+        className="h-[1rem] w-[1rem]"
       />
     ),
-    label: '네이버로 로그인했어요',
+    label: '네이버',
   },
 }
 
 function InfoRow({
-  icon,
   label,
   value,
   valueClass = infoValueClass,
   iconClass = '',
 }: {
-  icon: string
   label: string
   value: React.ReactNode
   valueClass?: string
@@ -79,7 +70,6 @@ function InfoRow({
 }) {
   return (
     <div className={infoBoxClass}>
-      <Icon id={icon} width={16} height={17} className={iconClass} />
       <span className={infoLabelClass}>{label}</span>
       <span className={valueClass}>{value}</span>
     </div>
@@ -96,7 +86,6 @@ function AddressAndRequestBox({
   return (
     <div className={infoBoxGrayClass}>
       <div className="flex items-start gap-2">
-        <Icon id="book" width={16} height={17} />
         <span className={infoLabelClass}>책 받을 주소</span>
         <div className={infoValueClass}>
           {addressLines.map((line, idx) => (
@@ -105,7 +94,6 @@ function AddressAndRequestBox({
         </div>
       </div>
       <div className="flex items-center gap-2">
-        <Icon id="message" width={16} height={17} />
         <span className={infoLabelClass}>배송요청사항</span>
         <span className={infoValueClass}>{request}</span>
       </div>
@@ -216,13 +204,13 @@ const UserPage = () => {
               </div>
             </div>
           ) : (
-            <div className="bg-blue-secondary body2 flex items-center gap-2 rounded-lg p-3">
+            <div className="body2 flex items-center gap-2 rounded-lg bg-white p-3 shadow-[0px_0px_4px_0px_rgba(38,61,139,0.20)]">
               {providerInfo[provider].icon}
               <span className="text-text-alternative">
                 {providerInfo[provider].label}
               </span>
               <span className="body2 text-text-normal ml-auto">
-                {accountEmail}
+                {providerInfo[provider].label} 로그인했어요
               </span>
             </div>
           )}
@@ -240,13 +228,8 @@ const UserPage = () => {
             </button>
           </div>
           <div className="space-y-2">
+            <InfoRow label="휴대폰 번호" value={userDetail?.phone_number} />
             <InfoRow
-              icon="call"
-              label="휴대폰 번호"
-              value={userDetail?.phone_number}
-            />
-            <InfoRow
-              icon="email"
               label="이메일 주소"
               value={
                 userDetail?.email ? (
@@ -285,11 +268,11 @@ const UserPage = () => {
           </div>
           <div className="flex gap-4 p-2">
             <label className="flex items-center gap-1">
-              <Checkbox checked={emailConsent} onClick={handleEmailCheck} />
+              <Checkbox checked={emailConsent} onChange={handleEmailCheck} />
               <span className="caption1 text-text-alternative">E-Mail</span>
             </label>
             <label className="flex items-center gap-1">
-              <Checkbox checked={smsConsent} onClick={handleSmsCheck} />
+              <Checkbox checked={smsConsent} onChange={handleSmsCheck} />
               <span className="caption1 text-text-alternative">SMS</span>
             </label>
           </div>

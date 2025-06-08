@@ -15,6 +15,7 @@ import { Button } from '@tookscan/components'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import { FormProvider, useForm } from 'react-hook-form'
 
 const stepData = {
   step1: {
@@ -44,16 +45,24 @@ const EditInfoPage = () => {
   const router = useRouter()
   const { showToast } = useToast()
   const { open: openSheet, close: closeSheet } = useBottomSheet()
+  const [shippingInfo, setShippingInfo] = useState<ShippingInfoType>(() => {
+    return INITIAL_SHIPPING_INFO
+  })
+
   const { data: userDetail, isLoading } = useQuery({
     queryKey: ['userDetail'],
     queryFn: getUserDetail,
   })
 
-  const [formInfo, setFormInfo] =
-    useState<ShippingInfoType>(getInitialFormInfo())
-  const [deliveryRequest, setDeliveryRequest] = useState('')
   const [isDirectInput, setIsDirectInput] = useState(false)
+  const [deliveryRequest, setDeliveryRequest] = useState('')
 
+  const methods = useForm<ShippingInfoType>({
+    defaultValues: getInitialFormInfo(),
+    mode: 'onChange',
+  })
+
+  // 유저 정보 받아오면 form 초기화
   useEffect(() => {
     if (userDetail) {
       const address = userDetail.address
@@ -70,24 +79,27 @@ const EditInfoPage = () => {
           }
         : getEmptyAddress()
 
-      setFormInfo({
+      const newShippingInfo = {
         ...INITIAL_SHIPPING_INFO,
         phone: userDetail.phone_number || '',
         email: userDetail.email || '',
         address,
-      })
+      }
+      setShippingInfo(newShippingInfo)
+      methods.reset(newShippingInfo)
       setDeliveryRequest(userDetail.delivery_request || '')
     }
-  }, [userDetail])
+  }, [userDetail, methods])
 
   const handleChange = (
     key: keyof ShippingInfoType,
     value: string | AddressPayload
   ) => {
-    setFormInfo((prev) => ({
-      ...prev,
-      [key]: value,
-    }))
+    if (key === 'address') {
+      setShippingInfo((prev) => ({ ...prev, address: value as AddressPayload }))
+    } else {
+      setShippingInfo((prev) => ({ ...prev, [key]: value }))
+    }
   }
 
   const handleDeliveryRequest = (request: string) => {
@@ -105,40 +117,19 @@ const EditInfoPage = () => {
     )
   }
 
-  const mergeAddressField = (field: keyof AddressPayload) =>
-    String(formInfo.address?.[field] || userDetail?.address?.[field] || '')
-
-  const mergedInfo = {
-    phone: formInfo.phone || userDetail?.phone_number || '',
-    email: formInfo.email || userDetail?.email || '',
-    address: {
-      address_name: mergeAddressField('address_name'),
-      address_detail: mergeAddressField('address_detail'),
-      region_1depth_name: mergeAddressField('region_1depth_name'),
-      region_2depth_name: mergeAddressField('region_2depth_name'),
-      region_3depth_name: mergeAddressField('region_3depth_name'),
-      region_4depth_name: mergeAddressField('region_4depth_name'),
-      longitude:
-        formInfo.address?.longitude ?? userDetail?.address?.longitude ?? 0,
-      latitude:
-        formInfo.address?.latitude ?? userDetail?.address?.latitude ?? 0,
-      zone_code: mergeAddressField('zone_code'),
-    },
-  }
-
-  const handleUpdate = async () => {
+  const onSubmit = async (data: ShippingInfoType) => {
     if (!userDetail) return
 
     const requestBody: UserDetailFetchRequest = {
-      phone_number: mergedInfo.phone.replace(/\D/g, ''),
-      email: mergedInfo.email,
+      phone_number: data.phone.replace(/\D/g, ''),
+      email: data.email,
       is_receive_email: userDetail.is_receive_email ?? false,
       is_receive_sms: userDetail.is_receive_sms ?? false,
       delivery_request: deliveryRequest,
     }
 
     // 주소가 모두 비어있지 않으면 address 포함
-    const addr = mergedInfo.address
+    const addr = data.address
     const hasAddress =
       addr?.address_name &&
       addr?.region_1depth_name &&
@@ -152,9 +143,9 @@ const EditInfoPage = () => {
 
     try {
       await updateUserDetail(requestBody)
-      showToast('정보가 업데이트되었습니다.')
+       showToast('기본정보를 수정했어요.', 'default', 'check', 'mobile')
     } catch (e) {
-      showToast('업데이트 실패')
+     
     }
   }
 
@@ -165,64 +156,54 @@ const EditInfoPage = () => {
   if (isLoading) return <div>로딩중...</div>
 
   return (
-    <div>
-      <div className="flex h-full w-full flex-col bg-white px-6 pt-8">
-        <div className="mx-auto flex w-full flex-col gap-8">
-          <StepSection stepData={stepData} handlePrevPage={handlePrevPage} />
-          <div className="flex flex-col gap-4">
-            <PhoneSection
-              shippingInfo={formInfo}
-              handleChange={handleChange}
-              isSameAsDefault={false}
-              onEditClick={() => {}}
-            />
-            <EmailSection
-              shippingInfo={formInfo}
-              handleChange={handleChange}
-              isSameAsDefault={false}
-              onEditClick={() => {}}
-              onEmailTested={() => {}}
-              defaultInfo={formInfo}
-              hideEditButton={true}
-            />
-            <AddressSection
-              shippingInfo={formInfo}
-              handleChange={handleChange}
-              isSameAsDefault={false}
-              onEditClick={() => {}}
-              onRequestClick={handleDeliveryRequestClick}
-              context={{ books: [] }}
-              deliveryRequest={deliveryRequest}
-              isDirectInput={isDirectInput}
-              defaultInfo={formInfo}
-              skipBooksCheck={true}
-              hideEditButton={true}
-            />
+    <FormProvider {...methods}>
+      <form onSubmit={methods.handleSubmit(onSubmit)}>
+        <div className="flex h-[100vh] w-full flex-col bg-white">
+          <div className="flex flex-col px-6 pt-8">
+            <div className="mx-auto flex w-full flex-col gap-8">
+              <StepSection
+                stepData={stepData}
+                handlePrevPage={handlePrevPage}
+              />
+              <div className="flex flex-col gap-4">
+                <PhoneSection />
+                <EmailSection />
+                <AddressSection
+                  shippingInfo={shippingInfo}
+                  handleChange={handleChange}
+                  isSameAsDefault={true}
+                  onEditClick={() => {}}
+                  onRequestClick={handleDeliveryRequestClick}
+                  deliveryRequest={deliveryRequest}
+                  isDirectInput={isDirectInput}
+                  defaultInfo={shippingInfo}
+                  skipBooksCheck={true}
+                />
+              </div>
+            </div>
+          </div>
+          <div className="flex h-[100vh] w-full items-end gap-2 px-6 py-5">
+            <Button
+              type="button"
+              variant="secondary"
+              size="md"
+              className="h-[3.375rem] min-w-0 flex-[1_1_0%] rounded-[0.375rem]"
+              onClick={handlePrevPage}
+            >
+              닫기
+            </Button>
+            <Button
+              variant="primary"
+              size="md"
+              className="h-[3.375rem] min-w-0 flex-[2_2_0%] rounded-[0.375rem]"
+              type="submit"
+            >
+              저장
+            </Button>
           </div>
         </div>
-      </div>
-
-      <div className="flex w-full">
-        <Button
-          type="button"
-          variant="secondary"
-          size="md"
-          className="mt-[100px] h-[60px] min-w-0 flex-[1_1_0%] rounded-none"
-          onClick={handlePrevPage}
-        >
-          닫기
-        </Button>
-        <Button
-          type="button"
-          variant="primary"
-          size="md"
-          className="mt-[100px] h-[60px] min-w-0 flex-[2_2_0%] rounded-none"
-          onClick={handleUpdate}
-        >
-          저장
-        </Button>
-      </div>
-    </div>
+      </form>
+    </FormProvider>
   )
 }
 

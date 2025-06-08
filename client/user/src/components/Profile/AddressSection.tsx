@@ -12,28 +12,30 @@ import type { Books } from '@tookscan/types'
 import { hasNonDropBooks } from '@tookscan/utils'
 import { useCallback, useEffect, useState } from 'react'
 import DaumPostcodeEmbed from 'react-daum-postcode'
+import { useFormContext } from 'react-hook-form'
 
 interface AddressSectionProps {
-  shippingInfo: ShippingInfoType
-  handleChange: (
+  shippingInfo?: ShippingInfoType
+  handleChange?: (
     key: keyof ShippingInfoType,
     value: string | AddressPayload
   ) => void
-  context: {
+  context?: {
     books: Books[]
   }
-  isSameAsDefault: boolean
-  onEditClick: () => void
+  isSameAsDefault?: boolean
+  onEditClick?: () => void
   onRequestClick: () => void
   deliveryRequest: string
   isDirectInput: boolean
-  defaultInfo: ShippingInfoType
+  defaultInfo?: ShippingInfoType
   skipBooksCheck?: boolean
   hideEditButton?: boolean
 }
 
 export function AddressSection({
   shippingInfo = INITIAL_SHIPPING_INFO,
+
   handleChange,
   context,
   onRequestClick,
@@ -46,6 +48,9 @@ export function AddressSection({
   hideEditButton = false,
 }: AddressSectionProps) {
   const { openModal, closeModal } = useModal()
+  const { watch, setValue } = useFormContext<ShippingInfoType>()
+  const address = watch('address')
+
   const addressMissing =
     !defaultInfo?.address?.address_name ||
     !defaultInfo?.address?.zone_code ||
@@ -59,7 +64,7 @@ export function AddressSection({
   const handleEditToggle = () => {
     setIsEditing((prev) => !prev)
     if (!isEditing && isSameAsDefault) {
-      onEditClick()
+      onEditClick?.()
     }
   }
 
@@ -73,7 +78,7 @@ export function AddressSection({
           try {
             const doc = await fetchKakaoAddress(baseAddr)
             if (doc) {
-              handleChange('address', {
+              handleChange?.('address', {
                 address_name: doc.address_name,
                 region_1depth_name: doc.region_1depth_name,
                 region_2depth_name: doc.region_2depth_name,
@@ -105,13 +110,13 @@ export function AddressSection({
     e: React.ChangeEvent<HTMLInputElement>
   ) => {
     setCustomRequest(e.target.value)
-    handleChange('request', e.target.value)
+    handleChange?.('request', e.target.value)
   }
 
   // '직접 입력'이 아닐 때는 선택된 옵션을 바로 반영 (최초 마운트/옵션 변경 시에만)
   useEffect(() => {
     if (!isDirectInput) {
-      handleChange('request', deliveryRequest)
+      handleChange?.('request', deliveryRequest)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isDirectInput]) // deliveryRequest는 의도적으로 제외
@@ -129,7 +134,7 @@ export function AddressSection({
     }
   }, [hideEditButton])
 
-  if (!skipBooksCheck && !hasNonDropBooks(context.books)) {
+  if (!skipBooksCheck && !hasNonDropBooks(context?.books ?? [])) {
     return null
   }
 
@@ -157,11 +162,11 @@ export function AddressSection({
       <div className="flex flex-row gap-2">
         <InputField
           type="text"
-          value={shippingInfo?.address?.zone_code ?? ''}
+          value={address?.zone_code ?? ''}
           onChange={(e) => {
-            if (shippingInfo?.address) {
-              handleChange('address', {
-                ...shippingInfo.address,
+            if (address) {
+              setValue('address', {
+                ...address,
                 zone_code: e.target.value,
               })
             }
@@ -172,7 +177,8 @@ export function AddressSection({
         />
         <Button
           size="md"
-          className="px-6 py-3"
+          variant="secondary"
+          className="h-[2.875rem] w-fit whitespace-nowrap px-6 py-3"
           onClick={handleSearchAddress}
           disabled={!isEditing}
         >
@@ -181,11 +187,11 @@ export function AddressSection({
       </div>
       <InputField
         type="text"
-        value={shippingInfo?.address?.address_name ?? ''}
+        value={address?.address_name ?? ''}
         onChange={(e) => {
-          if (shippingInfo?.address) {
-            handleChange('address', {
-              ...shippingInfo.address,
+          if (address) {
+            setValue('address', {
+              ...address,
               address_name: e.target.value,
             })
           }
@@ -196,12 +202,20 @@ export function AddressSection({
       />
       <InputField
         type="text"
-        value={shippingInfo?.address?.address_detail ?? ''}
+        value={address?.address_detail ?? ''}
         onChange={(e) => {
-          if (shippingInfo?.address) {
-            handleChange('address', {
-              ...shippingInfo.address,
+          if (address) {
+            setValue('address', {
+              ...address,
               address_detail: e.target.value,
+              address_name: address.address_name || '',
+              region_1depth_name: address.region_1depth_name || '',
+              region_2depth_name: address.region_2depth_name || '',
+              region_3depth_name: address.region_3depth_name || '',
+              region_4depth_name: address.region_4depth_name || '',
+              zone_code: address.zone_code || '',
+              longitude: address.longitude || 0,
+              latitude: address.latitude || 0,
             })
           }
         }}
@@ -212,10 +226,8 @@ export function AddressSection({
 
       <div>
         <div
-          className={`body2 flex h-[3.125rem] w-full max-w-full items-center rounded-md px-[1.12rem] py-3 ${
-            isEditing
-              ? 'bg-blue-secondary text-text-alternative cursor-pointer'
-              : 'bg-black-50 text-text-disable cursor-not-allowed'
+          className={`body2 border-black-200 bg-black-50 flex h-[2.875rem] w-full max-w-full items-center rounded-md border px-4 py-[14px] md:rounded-lg md:px-[18px] md:py-3 ${
+            isEditing ? 'cursor-pointer bg-white' : 'cursor-default'
           }`}
           onClick={isEditing ? onRequestClick : undefined}
         >
