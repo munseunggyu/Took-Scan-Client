@@ -232,34 +232,16 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
           />
 
           {/* (3) 전화번호 */}
-          <PhoneSection
-            shippingInfo={shippingInfo}
-            handleChange={handleChange}
-            isSameAsDefault={isSameAsDefault}
-            onEditClick={handleEditClick}
-          />
+          <PhoneSection />
 
           {/* (4) 이메일 */}
-          <EmailSection
-            shippingInfo={shippingInfo}
-            handleChange={handleChange}
-            isSameAsDefault={isSameAsDefault}
-            onEditClick={handleEditClick}
-            onEmailTested={setIsEmailTested}
-            defaultInfo={defaultInfo}
-          />
+          <EmailSection />
 
           {/* (5) 주소 입력 */}
           <AddressSection
-            shippingInfo={shippingInfo}
-            handleChange={handleChange}
-            isSameAsDefault={isSameAsDefault}
-            onEditClick={handleEditClick}
-            context={context}
             onRequestClick={handleDeliveryRequestClick}
             deliveryRequest={deliveryRequest}
             isDirectInput={deliveryRequest === '직접 입력'}
-            defaultInfo={defaultInfo}
           />
 
           {/* 해당 영역에서 버튼 클릭 시 다음 단계로 이동 */}
