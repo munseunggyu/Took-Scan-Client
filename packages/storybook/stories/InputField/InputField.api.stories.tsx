@@ -1,7 +1,7 @@
 'use client'
 
 import { InputField } from '@/components'
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/nextjs'
 
 const meta = {
   title: 'Components/InputField/API',

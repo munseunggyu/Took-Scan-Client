@@ -1,6 +1,6 @@
 import { Checkbox } from '@/components'
 import { expect } from '@storybook/jest'
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/nextjs'
 import { userEvent, within } from '@storybook/testing-library'
 
 const meta: Meta<typeof Checkbox> = {
@@ -23,7 +23,7 @@ export const ToggleCheck: Story = {
     const input = await canvas.getByRole('checkbox')
 
     await userEvent.click(input)
-    expect(input).toBeChecked()
+    await expect(input).toBeChecked()
   },
 }
 
@@ -40,7 +40,7 @@ export const IndeterminateClick: Story = {
 
     await userEvent.click(input)
 
-    expect(input).toBeChecked()
+    await expect(input).toBeChecked()
   },
 }
 
@@ -54,6 +54,6 @@ export const DisabledClick: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const input = await canvas.getByRole('checkbox')
-    expect(input).toBeDisabled()
+    await expect(input).toBeDisabled()
   },
 }

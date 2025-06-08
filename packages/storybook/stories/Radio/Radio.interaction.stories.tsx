@@ -1,6 +1,6 @@
 import { Radio } from '@/components'
 import { expect } from '@storybook/jest'
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/nextjs'
 import { userEvent, within } from '@storybook/testing-library'
 
 const meta: Meta<typeof Radio> = {
@@ -23,7 +23,7 @@ export const SelectRadio: Story = {
     const canvas = within(canvasElement)
     const input = await canvas.getByRole('radio')
     await userEvent.click(input)
-    expect(input).toBeChecked()
+    await expect(input).toBeChecked()
   },
 }
 
@@ -37,6 +37,6 @@ export const DisabledRadio: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const input = await canvas.getByRole('radio')
-    expect(input).toBeDisabled()
+    await expect(input).toBeDisabled()
   },
 }

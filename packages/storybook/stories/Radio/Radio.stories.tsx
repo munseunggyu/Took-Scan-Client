@@ -1,5 +1,5 @@
 import { Radio } from '@/components'
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/nextjs'
 
 const meta: Meta<typeof Radio> = {
   title: 'Components/Radio',

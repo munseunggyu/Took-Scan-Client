@@ -1,6 +1,6 @@
 import { Button } from '@/components'
 import { expect } from '@storybook/jest'
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/nextjs'
 import { userEvent, within } from '@storybook/testing-library'
 
 const meta: Meta<typeof Button> = {
@@ -36,7 +36,7 @@ export const ClickEvent: Story = {
     await userEvent.click(button)
 
     // 클릭 후 상태 검증 (필요 시)
-    expect(button).toBeEnabled()
+    await expect(button).toBeEnabled()
   },
 }
 
@@ -52,6 +52,6 @@ export const DisabledClick: Story = {
     const button = await canvas.getByRole('button', { name: '클릭 안됨' })
 
     // 비활성 버튼은 비활성 상태여야 함
-    expect(button).toBeDisabled()
+    await expect(button).toBeDisabled()
   },
 }

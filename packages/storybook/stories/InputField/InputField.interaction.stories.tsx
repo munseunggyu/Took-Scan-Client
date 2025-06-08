@@ -1,6 +1,6 @@
 import { InputField } from '@/components'
 import { expect } from '@storybook/jest'
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/nextjs'
 import { userEvent, waitFor, within } from '@storybook/testing-library'
 
 const meta = {
@@ -49,7 +49,7 @@ export const PasswordVisibilityToggle: Story = {
 
     // 초기 상태 확인 (password 타입)
     const input = canvas.getByLabelText('비밀번호')
-    expect(input).toHaveAttribute('type', 'password')
+    await expect(input).toHaveAttribute('type', 'password')
 
     // 비밀번호 표시 버튼 찾기
     const toggleButton = canvas.getByLabelText('비밀번호 보기')
@@ -58,16 +58,16 @@ export const PasswordVisibilityToggle: Story = {
     await userEvent.click(toggleButton)
 
     // 타입 변경 확인 (text 타입)
-    await waitFor(() => {
-      expect(input).toHaveAttribute('type', 'text')
+    await waitFor(async () => {
+      await expect(input).toHaveAttribute('type', 'text')
     })
 
     // 다시 클릭하여 숨기기
     await userEvent.click(toggleButton)
 
     // 다시 password 타입으로 변경 확인
-    await waitFor(() => {
-      expect(input).toHaveAttribute('type', 'password')
+    await waitFor(async () => {
+      await expect(input).toHaveAttribute('type', 'password')
     })
   },
 }
@@ -93,7 +93,7 @@ export const FocusAndBlurStates: Story = {
     await userEvent.click(input)
 
     // 포커스 상태 확인
-    expect(input).toHaveFocus()
+    await expect(input).toHaveFocus()
 
     // 다른 곳 클릭하여 블러 상태로 만들기
     await userEvent.click(canvasElement)
@@ -117,19 +117,19 @@ export const InputValueChange: Story = {
     const input = canvas.getByLabelText('사용자 이름')
 
     // 초기 상태 확인 (빈 값)
-    expect(input).toHaveValue('')
+    await expect(input).toHaveValue('')
 
     // 텍스트 입력
     await userEvent.type(input, '홍길동')
 
     // 입력된 값 확인
-    expect(input).toHaveValue('홍길동')
+    await expect(input).toHaveValue('홍길동')
 
     // 값 지우기
     await userEvent.clear(input)
 
     // 지워진 값 확인
-    expect(input).toHaveValue('')
+    await expect(input).toHaveValue('')
   },
 }
 
@@ -149,10 +149,10 @@ export const RequiredFieldValidation: Story = {
 
     // 필수 표시(*) 확인
     const requiredIndicator = canvas.getByText('*')
-    expect(requiredIndicator).toBeInTheDocument()
+    await expect(requiredIndicator).toBeInTheDocument()
 
     // required 속성 확인
-    expect(input).toHaveAttribute('required')
+    await expect(input).toHaveAttribute('required')
 
     // 빈 값으로 제출 시도 (HTML5 유효성 검사 테스트)
     // 참고: 실제 브라우저에서는 유효성 검사 메시지가 표시되지만
@@ -177,7 +177,7 @@ export const DisabledStateInteraction: Story = {
     const input = canvas.getByLabelText('계정 상태')
 
     // disabled 속성 확인
-    expect(input).toBeDisabled()
+    await expect(input).toBeDisabled()
 
     // 클릭 시도 (상호작용 불가 확인)
     await userEvent.click(input)
@@ -185,7 +185,7 @@ export const DisabledStateInteraction: Story = {
 
     // 입력 시도 (상호작용 불가 확인)
     await userEvent.type(input, '테스트')
-    expect(input).toHaveValue('비활성화됨') // 값이 변경되지 않음
+    await expect(input).toHaveValue('비활성화됨') // 값이 변경되지 않음
   },
 }
 
@@ -204,15 +204,15 @@ export const ReadOnlyStateInteraction: Story = {
     const input = canvas.getByLabelText('사용자 ID')
 
     // readonly 속성 확인
-    expect(input).toHaveAttribute('readonly')
+    await expect(input).toHaveAttribute('readonly')
 
     // 포커스는 가능
     await userEvent.click(input)
-    expect(input).toHaveFocus()
+    await expect(input).toHaveFocus()
 
     // 입력 시도 (값 변경 불가 확인)
     await userEvent.type(input, '테스트')
-    expect(input).toHaveValue('USER_12345') // 값이 변경되지 않음
+    await expect(input).toHaveValue('USER_12345') // 값이 변경되지 않음
   },
 }
 
@@ -231,10 +231,10 @@ export const SuffixInteraction: Story = {
 
     // 입력 필드에 포커스
     await userEvent.click(input)
-    expect(input).toHaveFocus()
+    await expect(input).toHaveFocus()
 
     // 값 입력
     await userEvent.type(input, 'test')
-    expect(input).toHaveValue('test')
+    await expect(input).toHaveValue('test')
   },
 }

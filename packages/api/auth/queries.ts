@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
-import { rootAuthKeys, userInfo, UserInfoRes } from '.'
+import type { UserInfoRes } from '.';
+import { rootAuthKeys, userInfo } from '.'
 
 export const useUserInfo = () => {
   return useQuery<UserInfoRes>({
