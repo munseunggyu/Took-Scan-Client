@@ -61,12 +61,10 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
     }
   }, [data])
 
-  const {
-    isSameAsDefault,
-    handleSyncUserInfoToggle,
-    handleEditClick,
-    defaultInfo,
-  } = useUserInfoSync(shippingInfo, setShippingInfo)
+  const { isSameAsDefault, handleSyncUserInfoToggle } = useUserInfoSync(
+    shippingInfo,
+    setShippingInfo
+  )
 
   const updateContext = useMemo(
     () =>

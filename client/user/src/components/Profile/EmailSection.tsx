@@ -2,23 +2,12 @@
 
 import { testEmail, testedEmail } from '@/api'
 import type { ShippingInfo } from '@/types/book'
-import { INITIAL_SHIPPING_INFO } from '@/types/book'
 import { Button, Icon, InputField, TitleLabel } from '@tookscan/components'
 import { useToast } from '@tookscan/hooks'
 import { validateEmail } from '@tookscan/utils'
 import { debounce } from 'lodash'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useFormContext } from 'react-hook-form'
-
-interface EmailSectionProps {
-  shippingInfo: ShippingInfo
-  handleChange: (key: keyof ShippingInfo, value: string) => void
-  onEmailTested: (isTested: boolean) => void
-  isSameAsDefault: boolean
-  onEditClick: () => void
-  defaultInfo: ShippingInfo
-  hideEditButton?: boolean
-}
 
 export function EmailSection({
   onEmailTested,
@@ -31,7 +20,6 @@ export function EmailSection({
   const [testEmailCount, setTestEmailCount] = useState(0)
   const [cooldown, setCooldown] = useState(0)
   const [blockUntil, setBlockUntil] = useState<number | null>(null)
-  const [isTested, setIsTested] = useState(false)
   const { showToast } = useToast()
 
   // 10초 쿨다운 타이머
@@ -62,10 +50,9 @@ export function EmailSection({
         if (validateEmail(email)) {
           const res = await testedEmail(email)
           const tested = res?.data?.is_sent === true
-          setIsTested(tested)
           onEmailTested?.(tested)
         } else {
-          setIsTested(false)
+          debouncedTestEmail.cancel()
           onEmailTested?.(false)
         }
       }, 3000),
@@ -76,7 +63,6 @@ export function EmailSection({
     if (email && validateEmail(email)) {
       debouncedTestEmail(email)
     } else {
-      setIsTested(false)
       debouncedTestEmail.cancel()
       onEmailTested?.(false)
     }
@@ -112,10 +98,7 @@ export function EmailSection({
     }
     try {
       await testEmail(email || '')
-      setIsTested(true)
-      onEmailTested?.(true)
     } catch {
-      setIsTested(false)
       onEmailTested?.(false)
     }
   }, [email, showToast, testEmailCount, onEmailTested])

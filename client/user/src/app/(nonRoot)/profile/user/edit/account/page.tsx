@@ -35,7 +35,7 @@ const PasswordManagement = () => {
     watch,
     setError,
     setValue,
-    formState: { errors, isValid },
+    formState: { errors },
     clearErrors,
   } = useForm({
     defaultValues: {

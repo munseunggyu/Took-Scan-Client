@@ -5,8 +5,14 @@ import { Button, Icon, InputField, TitleLabel } from '@tookscan/components'
 import { useToast } from '@tookscan/hooks'
 import { formatPhone } from '@tookscan/utils'
 import clsx from 'clsx'
+<<<<<<< HEAD
 import { useState, useEffect } from 'react'
 
+=======
+import { useState } from 'react'
+
+import { usePhoneVerification } from '../../app/(nonRoot)/apply/_components/ShippingInfo/hooks/usePhoneVerification'
+>>>>>>> 45f7a18 (	modified:   client/user/src/app/(nonRoot)/apply/_components/ShippingInfo/ShippingInfo.tsx)
 import { useVerificationFlow } from '../../app/(nonRoot)/auth/_hook/verification/useVerificationFlow'
 import { useFormContext } from 'react-hook-form'
 
@@ -15,6 +21,7 @@ export function PhoneSection() {
   const phone = watch('phone')
   const recipient = watch('recipient')
   const [isEditing, setIsEditing] = useState(false)
+  const [tryCnt, setTryCnt] = useState(0)
   const { open: openSheet, close: closeSheet } = useBottomSheet()
   const [verifyBlockEnd, setVerifyBlockEnd] = useState<number | null>(null)
   const [blockEnd, setBlockEnd] = useState<number | null>(null)
@@ -28,6 +35,7 @@ export function PhoneSection() {
 
   const {
     isBlocked,
+<<<<<<< HEAD
     isSending,
     isVerifying,
     isVerificationSent,
@@ -39,6 +47,10 @@ export function PhoneSection() {
     sendVerification,
     verifyCode,
     resetFlow,
+=======
+    isSending: isSendingFlow,
+    isVerifying: isVerifyingFlow,
+>>>>>>> 45f7a18 (	modified:   client/user/src/app/(nonRoot)/apply/_components/ShippingInfo/ShippingInfo.tsx)
   } = useVerificationFlow()
 
   // showVerificationInput: 인증번호 발송 후 입력창 노출
@@ -65,6 +77,7 @@ export function PhoneSection() {
     }
   }, [
     verificationCode,
+<<<<<<< HEAD
     showVerificationInput,
     isVerified,
     isVerificationExpired,
@@ -79,6 +92,29 @@ export function PhoneSection() {
     setShowVerificationInput(false)
     setVerificationCode('')
   }
+=======
+    setVerificationCode,
+    sendCooldown,
+    isTimeout,
+    errorMessage,
+    isPhoneValid,
+    isVerificationValid,
+    isSendingAuthCode,
+    isVerifyingAuth,
+    resetVerification,
+    handleSendAuthCode,
+    handleVerifyAuthCode,
+    isSendButtonCooldown,
+  } = usePhoneVerification({
+    recipient: recipient || '',
+    phone: phone || '',
+    isBlockActive: isBlocked,
+    isModalOpen: false,
+    onFail: (type) => {
+      // no-op
+    },
+  })
+>>>>>>> 45f7a18 (	modified:   client/user/src/app/(nonRoot)/apply/_components/ShippingInfo/ShippingInfo.tsx)
 
   // 휴대폰 입력 변경
   function onPhoneChange(e: React.ChangeEvent<HTMLInputElement>) {
@@ -108,10 +144,30 @@ export function PhoneSection() {
       showToast('30분 동안 인증번호 발송이 제한됩니다.')
       return
     }
+<<<<<<< HEAD
     sendVerification(recipient, phone)
     setShowVerificationInput(true)
     setIsVerified(false)
     setVerificationCode('')
+=======
+    try {
+      const res = await handleSendAuthCode()
+      const cnt = res?.data?.tryCnt ?? 0
+      setTryCnt(cnt)
+      if (cnt === 4) {
+        // no-op
+      }
+    } catch (err) {
+      if (
+        err &&
+        typeof err === 'object' &&
+        'status' in err &&
+        (err as { status?: number }).status === 429
+      ) {
+        showToast('너무 많은 시도입니다. 30분 후 다시 시도해주세요.')
+      }
+    }
+>>>>>>> 45f7a18 (	modified:   client/user/src/app/(nonRoot)/apply/_components/ShippingInfo/ShippingInfo.tsx)
   }
 
   // 인증번호 확인 (수동)

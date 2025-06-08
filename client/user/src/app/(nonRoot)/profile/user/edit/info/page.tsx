@@ -11,17 +11,11 @@ import type {
 } from '@/types/book'
 import { INITIAL_SHIPPING_INFO } from '@/types/book'
 import { useQuery } from '@tanstack/react-query'
-import { Button, Icon } from '@tookscan/components'
+import { Button } from '@tookscan/components'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { FormProvider, useForm, useFormContext } from 'react-hook-form'
-import { usePhoneVerification } from '@/app/(nonRoot)/apply/_components/ShippingInfo/hooks/usePhoneVerification'
-import { formatPhone } from '@tookscan/utils'
-import clsx from 'clsx'
-import { PhoneLimitModal } from '@/app/(nonRoot)/apply/_components/Modal/PhoneLimitModal'
-import { PhoenLimitWarningModal } from '@/app/(nonRoot)/apply/_components/Modal/PhoenLimitWarningModal'
-import { TitleLabel, InputField } from '@tookscan/components'
+import { FormProvider, useForm } from 'react-hook-form'
 
 const stepData = {
   step1: {
@@ -51,21 +45,17 @@ const EditInfoPage = () => {
   const router = useRouter()
   const { showToast } = useToast()
   const { open: openSheet, close: closeSheet } = useBottomSheet()
-  const [shippingInfo, setShippingInfo] = useState<ShippingInfoType>(() => {
-    return INITIAL_SHIPPING_INFO
-  })
-
-  const { data: userDetail, isLoading } = useQuery({
-    queryKey: ['userDetail'],
-    queryFn: getUserDetail,
-  })
-
   const [isDirectInput, setIsDirectInput] = useState(false)
   const [deliveryRequest, setDeliveryRequest] = useState('')
 
   const methods = useForm<ShippingInfoType>({
     defaultValues: getInitialFormInfo(),
     mode: 'onChange',
+  })
+
+  const { data: userDetail, isLoading } = useQuery({
+    queryKey: ['userDetail'],
+    queryFn: getUserDetail,
   })
 
   // 유저 정보 받아오면 form 초기화
@@ -92,22 +82,10 @@ const EditInfoPage = () => {
         recipient: userDetail.name || '',
         address,
       }
-      setShippingInfo(newShippingInfo)
       methods.reset(newShippingInfo)
       setDeliveryRequest(userDetail.delivery_request || '')
     }
   }, [userDetail, methods])
-
-  const handleChange = (
-    key: keyof ShippingInfoType,
-    value: string | AddressPayload
-  ) => {
-    if (key === 'address') {
-      setShippingInfo((prev) => ({ ...prev, address: value as AddressPayload }))
-    } else {
-      setShippingInfo((prev) => ({ ...prev, [key]: value }))
-    }
-  }
 
   const handleDeliveryRequest = (request: string) => {
     setDeliveryRequest(request)

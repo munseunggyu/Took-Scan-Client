@@ -61,12 +61,10 @@ function InfoRow({
   label,
   value,
   valueClass = infoValueClass,
-  iconClass = '',
 }: {
   label: string
   value: React.ReactNode
   valueClass?: string
-  iconClass?: string
 }) {
   return (
     <div className={infoBoxClass}>
@@ -169,7 +167,6 @@ const UserPage = () => {
   }
 
   const provider = userDetail?.provider ?? 'DEFAULT'
-  const accountEmail = userDetail?.email ?? ''
 
   return (
     <div>

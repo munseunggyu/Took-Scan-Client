@@ -4,7 +4,6 @@ import type {
   AddressPayload,
   ShippingInfo as ShippingInfoType,
 } from '@/types/book'
-import { INITIAL_SHIPPING_INFO } from '@/types/book'
 import { fetchKakaoAddress } from '@tookscan/api/kakao'
 import { Button, Icon, InputField, TitleLabel } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
@@ -15,7 +14,6 @@ import DaumPostcodeEmbed from 'react-daum-postcode'
 import { useFormContext } from 'react-hook-form'
 
 interface AddressSectionProps {
-  shippingInfo?: ShippingInfoType
   handleChange?: (
     key: keyof ShippingInfoType,
     value: string | AddressPayload
@@ -34,8 +32,6 @@ interface AddressSectionProps {
 }
 
 export function AddressSection({
-  shippingInfo = INITIAL_SHIPPING_INFO,
-
   handleChange,
   context,
   onRequestClick,
