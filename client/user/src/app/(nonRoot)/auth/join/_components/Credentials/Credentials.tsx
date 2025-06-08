@@ -1,10 +1,11 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable max-lines */
 'use client'
 
 import { useSignValidation } from '@/hooks/useSignValidation'
 import { sanitizeInput } from '@/utils/validation'
-import { Button, InputField } from '@tookscan/components'
+import { Button, Icon, InputField } from '@tookscan/components'
+import clsx from 'clsx'
+import type { ControllerFieldState } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
 import type { SignupFormData } from '../JoinForm'
 
@@ -15,26 +16,21 @@ interface ValidationIndicatorProps {
   }>
 }
 
-export const ValidationIndicator = ({
-  validations,
-}: ValidationIndicatorProps) => {
+const ValidationIndicator = ({ validations }: ValidationIndicatorProps) => {
   return (
-    <div className="mt-2 text-sm">
+    <div className="flex items-center gap-4">
       {validations.map((validation, index) => (
-        <span key={index}>
-          <span
-            className={
-              validation.isValid === null
-                ? 'text-black'
-                : validation.isValid
-                  ? 'text-blue-500'
-                  : 'text-red-500'
-            }
-          >
-            {validation.text}
-          </span>
-          {index < validations.length - 1 && <span className="mx-2">•</span>}
-        </span>
+        <div
+          key={index}
+          className={clsx('flex items-center gap-1', {
+            'text-blue-primary': validation.isValid,
+            'text-error': validation.isValid === false,
+            'text-text-disable': validation.isValid === null,
+          })}
+        >
+          <Icon id="check" width={12} height={12} />
+          <span className="caption1">{validation.text}</span>
+        </div>
       ))}
     </div>
   )
@@ -57,7 +53,6 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
     passwordConfirmEnabled,
     isFormValid,
     isUsernameValid,
-    isConfirmPasswordValid,
   } = useSignValidation(serialId, password, confirmPassword)
 
   // 아이디 유효성 검사 상태
@@ -67,8 +62,12 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
       isValid: serialId ? usernameValidation.length : null,
     },
     {
-      text: '영문, 숫자',
-      isValid: serialId ? usernameValidation.alphanumeric : null,
+      text: '영문',
+      isValid: serialId ? usernameValidation.hasAlpha : null,
+    },
+    {
+      text: '숫자',
+      isValid: serialId ? usernameValidation.hasNumber : null,
     },
   ]
 
@@ -79,8 +78,12 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
       isValid: password ? passwordValidation.length : null,
     },
     {
-      text: '영문, 숫자',
-      isValid: password ? passwordValidation.alphanumeric : null,
+      text: '영문',
+      isValid: password ? passwordValidation.hasAlpha : null,
+    },
+    {
+      text: '숫자',
+      isValid: password ? passwordValidation.hasNumber : null,
     },
     {
       text: '특수문자',
@@ -94,23 +97,15 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
     if (!passwordValidation.notSameAsUsername)
       return '아이디와 동일한 비밀번호는 사용할 수 없어요.'
     if (!passwordValidation.noConsecutive)
-      return '연속된 문자는 사용할 수 없어요.'
-    if (!passwordValidation.noRepeated) return '동일한 문자는 사용할 수 없어요.'
+      return '연속된 문자는 사용할 수 없어요. (ex. 12345,abcde 등)'
+    if (!passwordValidation.noRepeated)
+      return '동일한 문자는 사용할 수 없어요. (ex. 11111, aaaaa 등)'
     return undefined
   }
 
   // 아이디 필드 상태 결정
-  const getUsernameFieldState = (fieldState: any) => {
+  const getUsernameFieldState = () => {
     // 1순위: 폼 에러
-    if (fieldState.error) {
-      return {
-        error: true,
-        errorMessage: fieldState.error.message,
-        success: false,
-        successMessage: undefined,
-        showValidation: false,
-      }
-    }
 
     // 2순위: 성공 메시지
     if (isUsernameValid) {
@@ -134,14 +129,13 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
   }
 
   // 비밀번호 필드 상태 결정
-  const getPasswordFieldState = (fieldState: any) => {
+  const getPasswordFieldState = () => {
     const customError = getPasswordErrorMessage()
-
     // 1순위: 폼 에러 또는 커스텀 에러
-    if (fieldState.error || customError) {
+    if (customError) {
       return {
         error: true,
-        errorMessage: fieldState.error?.message || customError,
+        errorMessage: customError,
         success: false,
         successMessage: undefined,
         showValidation: false,
@@ -159,7 +153,7 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
   }
 
   // 비밀번호 확인 필드 상태 결정
-  const getConfirmPasswordFieldState = (fieldState: any) => {
+  const getConfirmPasswordFieldState = (fieldState: ControllerFieldState) => {
     // 1순위: 폼 에러
     if (fieldState.error) {
       return {
@@ -172,15 +166,6 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
     }
 
     // 2순위: 성공 메시지
-    if (isConfirmPasswordValid) {
-      return {
-        error: false,
-        errorMessage: undefined,
-        success: true,
-        successMessage: '비밀번호가 일치합니다.',
-        showValidation: false,
-      }
-    }
 
     // 3순위: 기본 상태 (유효성 표시 없음)
     return {
@@ -197,29 +182,20 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
       onSubmit={handleSubmit(onComplete)}
       className="flex flex-1 flex-col justify-between"
     >
-      <div className="space-y-4">
+      <div className="space-y-2">
         <Controller
           name="serialId"
           control={control}
-          // rules={{
-          //   required: '아이디를 입력해주세요',
-          //   validate: (value) => {
-          //     if (!usernameValidation.isValid && value) {
-          //       return '영문과 숫자를 모두 포함해야 합니다'
-          //     }
-          //     return true
-          //   },
-          // }}
-          render={({ field, fieldState }) => {
-            const fieldDisplayState = getUsernameFieldState(fieldState)
+          rules={{ required: true }}
+          render={({ field }) => {
+            const fieldDisplayState = getUsernameFieldState()
             return (
               <>
                 <InputField
                   id="serialId"
                   type="text"
                   maxLength={20}
-                  label="아이디"
-                  placeholder="아이디를 입력하세요"
+                  placeholder="아이디 입력"
                   autoComplete="serialId"
                   error={fieldDisplayState.error}
                   errorMessage={fieldDisplayState.errorMessage}
@@ -238,42 +214,20 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
             )
           }}
         />
-        {/* <ValidationInput
-          id="serialId"
-          {...register('serialId', {
-            onChange: (e) => {
-              const filtered = e.target.value.replace(/[^a-z0-9]/g, '')
-              setValue('serialId', filtered)
-            },
-          })}
-          maxLength={20}
-          pattern="[a-z0-9]*"
-          allValidTxt={idValidationMessage.success}
-          validationList={idValidationList}
-          placeholder="아이디 입력"
-          aria-label="아이디 입력"
-          aria-describedby="id-validation-message"
-          type="text"
-          errTxt={idValidationMessage.error}
-        /> */}
 
         <Controller
           name="password"
           control={control}
-          rules={{
-            required: '비밀번호를 입력해주세요',
-          }}
-          render={({ field, fieldState }) => {
-            const fieldDisplayState = getPasswordFieldState(fieldState)
+          rules={{ required: true }}
+          render={({ field }) => {
+            const fieldDisplayState = getPasswordFieldState()
             return (
               <>
                 <InputField
                   id="password"
                   type="password"
                   maxLength={20}
-                  label="비밀번호"
-                  placeholder="비밀번호를 입력하세요"
-                  autoComplete="new-password"
+                  placeholder="비밀번호 입력"
                   error={fieldDisplayState.error}
                   errorMessage={fieldDisplayState.errorMessage}
                   success={fieldDisplayState.success}
@@ -287,33 +241,15 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
             )
           }}
         />
-        {/* <ValidationInput
-          id="password"
-          {...register('password', {
-            onChange: (e) => {
-              let val = e.target.value
-              val = val.replace(/\s+/g, '')
-              setValue('password', val)
-            },
-          })}
-          maxLength={20}
-          allValidTxt={pwValidationMessage.success}
-          validationList={pwValidationList}
-          placeholder="비밀번호 입력"
-          type="password"
-          errTxt={pwValidationMessage.error}
-        /> */}
 
         <Controller
           name="confirmPassword"
           control={control}
           rules={{
-            required: passwordConfirmEnabled
-              ? '비밀번호 확인을 입력해주세요'
-              : false,
+            required: passwordConfirmEnabled ? true : false,
             validate: (value) => {
               if (passwordConfirmEnabled && value !== password) {
-                return '비밀번호가 일치하지 않습니다.'
+                return '비밀번호를 동일하게 입력해 주세요.'
               }
               return true
             },
@@ -325,9 +261,7 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
                 id="confirmPassword"
                 type="password"
                 maxLength={20}
-                label="비밀번호 확인"
-                placeholder="비밀번호를 다시 입력하세요"
-                autoComplete="new-password"
+                placeholder="비밀번호 확인"
                 disabled={!passwordConfirmEnabled}
                 error={fieldDisplayState.error}
                 errorMessage={fieldDisplayState.errorMessage}
@@ -338,17 +272,6 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
             )
           }}
         />
-        {/* <InputField
-          id="confirmPassword"
-          type="password"
-          placeholder="비밀번호 확인"
-          maxLength={20}
-          {...register('confirmPassword')}
-          readOnly={!pwValidationMessage.success}
-        />
-        <p className="text-error caption1 !mt-1 px-1 py-0.5">
-          {doPasswordsMatch === 2 ? '비밀번호가 일치하지 않습니다.' : '\u00A0'}
-        </p> */}
       </div>
 
       <Button

@@ -1,6 +1,8 @@
 'use client'
 
 import { additionalTerm, termsData } from '@/components'
+import { Checkbox, Icon } from '@tookscan/components'
+import clsx from 'clsx'
 import { useEffect, useState } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 import { ConsentItem } from '.'
@@ -74,28 +76,37 @@ const SignupTerms = ({ disabled }: Props) => {
   return (
     <div className="my-4">
       {/* 전체 동의 버튼 */}
-      <div className="border-b border-gray-200 pb-4">
-        <Controller
-          name="allTermsAgreed"
-          control={control}
-          render={({ field }) => (
-            <label className="flex cursor-pointer items-center space-x-3">
-              <input
-                type="checkbox"
-                checked={field.value}
-                onChange={(e) => {
-                  field.onChange(e.target.checked)
-                  handleAllTermsChange(e.target.checked)
-                }}
-                disabled={disabled}
-                className="h-5 w-5 rounded border-2 border-gray-300 text-blue-600 focus:ring-2 focus:ring-blue-500"
-              />
-              <span className="text-lg font-semibold text-gray-900">
-                전체 동의
-              </span>
-            </label>
-          )}
-        />
+      <div className="border-black-100 border-b pb-2">
+        <div className="flex items-center justify-between">
+          <Controller
+            name="allTermsAgreed"
+            control={control}
+            render={({ field }) => (
+              <label className="flex flex-1 cursor-pointer items-center space-x-2">
+                <Checkbox
+                  checked={field.value}
+                  onChange={(e) => {
+                    field.onChange(e.target.checked)
+                    handleAllTermsChange(e.target.checked)
+                  }}
+                  disabled={disabled}
+                />
+                <span className="text-text-normal text-sm font-bold">
+                  툭스캔 약관 전체 동의
+                </span>
+              </label>
+            )}
+          />
+          <Icon
+            id="chevron-up"
+            className={clsx(
+              'text-text-assistive transform transition-transform duration-300 ease-in-out',
+              { 'rotate-180': !allTermsAgreed }
+            )}
+            width={20}
+            height={20}
+          />
+        </div>
       </div>
 
       {isOpen && (
@@ -132,53 +143,78 @@ const SignupTerms = ({ disabled }: Props) => {
               onChange={handleMarketingAll}
               disabled={disabled}
             />
-            <div className="space-y-2 pt-2">
-              <div className="flex items-center justify-between">
-                {/* 개별 마케팅 선택 */}
-                <div className="ml-7 mt-2 space-y-2">
-                  <Controller
-                    name="emailConsent"
-                    control={control}
-                    render={({ field }) => (
-                      <label className="flex cursor-pointer items-center space-x-3">
-                        <input
-                          type="checkbox"
-                          checked={field.value}
-                          onChange={(e) => {
-                            field.onChange(e.target.checked)
-                          }}
-                          disabled={disabled}
-                          className="h-3.5 w-3.5 rounded border-2 border-gray-300 text-blue-600 focus:ring-2 focus:ring-blue-500"
+            <div className="ml-5">
+              {/* 개별 마케팅 선택 */}
+              <div className="flex flex-1 items-center gap-[10px]">
+                <Controller
+                  name="emailConsent"
+                  control={control}
+                  render={({ field }) => (
+                    <label className="flex cursor-pointer items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          field.onChange(!field.value)
+                        }}
+                        disabled={disabled}
+                        className="flex h-3 w-3 items-center justify-center transition-colors"
+                      >
+                        <Icon
+                          id="check"
+                          className={clsx('transition-colors', {
+                            'text-blue-primary': field.value,
+                            'text-text-alternative': !field.value,
+                          })}
                         />
-                        <span className="text-sm text-gray-700">
-                          이메일 수신 동의
-                        </span>
-                      </label>
-                    )}
-                  />
+                      </button>
+                      <span
+                        className={clsx('caption1', {
+                          'text-blue-primary': field.value,
+                          'text-text-alternative': !field.value,
+                        })}
+                      >
+                        E-Mail
+                      </span>
+                    </label>
+                  )}
+                />
 
-                  <Controller
-                    name="smsConsent"
-                    control={control}
-                    render={({ field }) => (
-                      <label className="flex cursor-pointer items-center space-x-3">
-                        <input
-                          type="checkbox"
-                          checked={field.value}
-                          onChange={(e) => {
-                            field.onChange(e.target.checked)
-                          }}
-                          disabled={disabled}
-                          className="h-3.5 w-3.5 rounded border-2 border-gray-300 text-blue-600 focus:ring-2 focus:ring-blue-500"
+                <Controller
+                  name="smsConsent"
+                  control={control}
+                  render={({ field }) => (
+                    <label className="flex cursor-pointer items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          field.onChange(!field.value)
+                        }}
+                        disabled={disabled}
+                        className="flex h-3 w-3 items-center justify-center transition-colors"
+                      >
+                        <Icon
+                          id="check"
+                          className={clsx('transition-colors', {
+                            'text-blue-primary': field.value,
+                            'text-text-alternative': !field.value,
+                          })}
                         />
-                        <span className="text-sm text-gray-700">
-                          SMS 수신 동의
-                        </span>
-                      </label>
-                    )}
-                  />
-                </div>
+                      </button>
+                      <span
+                        className={clsx('caption1', {
+                          'text-blue-primary': field.value,
+                          'text-text-alternative': !field.value,
+                        })}
+                      >
+                        SMS
+                      </span>
+                    </label>
+                  )}
+                />
               </div>
+              <p className="caption2 text-text-alternative mt-[6px]">
+                툭스캔의 이벤트를 가장 빠르게 받아볼 수 있어요!
+              </p>
             </div>
           </div>
         </>

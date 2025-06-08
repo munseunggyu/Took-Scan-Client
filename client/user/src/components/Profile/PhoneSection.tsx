@@ -130,7 +130,7 @@ export function PhoneSection({
     }
     try {
       const res = await handleSendAuthCode()
-      const cnt = res?.data?.tryCnt
+      const cnt = res?.data?.try_cnt
       if (cnt === 4) {
         openSheet(<PhoenLimitWarningModal onClose={closeSheet} />)
       }

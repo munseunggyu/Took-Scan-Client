@@ -1,22 +1,20 @@
 'use client'
 
-import { validatePassword, validateUsername } from '@/utils/validation'
 import { useEffect, useMemo, useState } from 'react'
+import { validatePassword, validateUsername } from '../utils/validation'
 
-export interface FormData {
-  username: string
-  password: string
-  confirmPassword: string
-}
-
-export interface ValidationStatus {
+interface ValidationStatus {
   length: boolean
+  hasAlpha: boolean
+  hasNumber: boolean
   alphanumeric: boolean
+  isValid: boolean
 }
 
-export interface PasswordValidationStatus extends ValidationStatus {
+interface PasswordValidationStatus extends ValidationStatus {
   hasSpecialChar: boolean
   notSameAsUsername: boolean
+  notSameAsCurrentPassword: boolean
   noConsecutive: boolean
   noRepeated: boolean
 }
@@ -26,34 +24,37 @@ export const useSignValidation = (
   password: string,
   confirmPassword: string
 ) => {
-  const [usernameValidation, setUsernameValidation] = useState<
-    ValidationStatus & { isValid: boolean }
-  >({
-    length: false,
-    alphanumeric: false,
-    isValid: false,
-  })
+  const [usernameValidation, setUsernameValidation] =
+    useState<ValidationStatus>({
+      length: false,
+      hasAlpha: false,
+      hasNumber: false,
+      alphanumeric: false,
+      isValid: false,
+    })
 
-  const [passwordValidation, setPasswordValidation] = useState<
-    PasswordValidationStatus & { isValid: boolean }
-  >({
-    length: false,
-    alphanumeric: false,
-    hasSpecialChar: false,
-    notSameAsUsername: true,
-    noConsecutive: true,
-    noRepeated: true,
-    isValid: false,
-  })
+  const [passwordValidation, setPasswordValidation] =
+    useState<PasswordValidationStatus>({
+      length: false,
+      hasAlpha: false,
+      hasNumber: false,
+      alphanumeric: false,
+      hasSpecialChar: false,
+      notSameAsUsername: true,
+      notSameAsCurrentPassword: true,
+      noConsecutive: true,
+      noRepeated: true,
+      isValid: false,
+    })
 
   // 아이디 유효성 검사
   const usernameValidationResult = useMemo(() => {
     return validateUsername(username)
   }, [username])
 
-  // 비밀번호 유효성 검사
+  // 비밀번호 유효성 검사 (아이디와 비교)
   const passwordValidationResult = useMemo(() => {
-    return validatePassword(password, username)
+    return validatePassword(password, username, undefined)
   }, [password, username])
 
   // 상태 업데이트

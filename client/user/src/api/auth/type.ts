@@ -1,7 +1,7 @@
 import type { Common, Provider } from '@tookscan/types'
 
 export type SendAuthCodeRes = Common<{
-  tryCnt: number
+  try_cnt: number
 }>
 
 export type FindSerialIdRes = Common<{

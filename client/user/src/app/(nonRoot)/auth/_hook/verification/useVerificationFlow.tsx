@@ -6,7 +6,7 @@ import type { MutateOptions } from '@tanstack/react-query'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
 import type { ErrorRes } from '@tookscan/types'
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { BottomSheetModal } from '../../_components/BottomSheetModal'
 import { useBlockTimer } from './useBlockTimer'
 import { useCooldownTimer } from './useCooldownTimer'
@@ -34,6 +34,7 @@ export function useVerificationFlow() {
   const [verificationError, setVerificationError] = useState('')
   const [isVerificationSent, setIsVerificationSent] = useState(false)
   const [lastBlockTime, setLastBlockTime] = useState<number | null>(null)
+  const previousCodeRef = useRef<string>('')
 
   const { verificationTimer, isVerificationExpired, startTimer, resetTimer } =
     useVerificationTimer()
@@ -48,10 +49,10 @@ export function useVerificationFlow() {
 
   const sendVerificationMutation = useSendAuthCodeMutation({
     onSuccess: ({ data }) => {
-      setSendCount(data.tryCnt)
+      setSendCount(data.try_cnt)
 
       // 경고 모달 표시 조건 (최대 시도 횟수 - 1)
-      if (data.tryCnt === MAX_ATTEMPTS - 1) {
+      if (data.try_cnt === MAX_ATTEMPTS - 1) {
         openSheet(
           <BottomSheetModal
             title="인증번호 재발송 기회 1번 남았어요"
@@ -98,6 +99,7 @@ export function useVerificationFlow() {
     resetBlockTimer()
     resetCooldown()
     setVerificationError('')
+    previousCodeRef.current = ''
   }
 
   const sendVerification = (username: string, phone: string) => {
@@ -185,6 +187,14 @@ export function useVerificationFlow() {
     sendVerificationMutation.mutate({ username, phone })
   }
 
+  const clearVerificationError = (currentCode: string) => {
+    // 인증번호가 변경되었을 때만 에러 클리어
+    if (currentCode !== previousCodeRef.current) {
+      setVerificationError('')
+      previousCodeRef.current = currentCode
+    }
+  }
+
   return {
     // State
     sendCount,
@@ -203,6 +213,7 @@ export function useVerificationFlow() {
     verifyCode,
     resendCode,
     resetFlow,
+    clearVerificationError,
 
     // Loading states
     isSending: sendVerificationMutation.isPending,

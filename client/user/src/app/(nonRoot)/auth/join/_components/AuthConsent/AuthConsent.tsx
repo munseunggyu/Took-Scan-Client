@@ -2,6 +2,7 @@
 
 import { Button, InputField } from '@tookscan/components'
 import { formatPhone } from '@tookscan/utils'
+import { useEffect } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 import {
   verifyAuthcode,
@@ -22,6 +23,7 @@ interface AuthConsentProps {
   isCooldown: boolean
   sendVerification: (username: string, phone: string) => void
   resendCode: (username: string, phone: string) => void
+  clearVerificationError: (code: string) => void
 }
 
 export const AuthConsent = ({
@@ -35,11 +37,11 @@ export const AuthConsent = ({
   isCooldown,
   sendVerification,
   resendCode,
+  clearVerificationError,
 }: AuthConsentProps) => {
   const {
     control,
     setValue,
-    register,
     watch,
     handleSubmit,
     formState: { errors },
@@ -78,6 +80,10 @@ export const AuthConsent = ({
       verifyAuthcode(verificationCode),
   }
 
+  useEffect(() => {
+    clearVerificationError(verificationCode)
+  }, [clearVerificationError, verificationCode])
+
   return (
     <form
       onSubmit={handleSubmit(onComplete)}
@@ -86,13 +92,26 @@ export const AuthConsent = ({
       <div className="flex w-full flex-col gap-4">
         {/* 입력 필드 */}
         <div className="flex flex-col gap-2 lg:gap-4">
-          <InputField
-            id="username"
-            type="text"
-            placeholder="이름 입력"
-            required
-            {...register('username')}
-            readOnly={isVerificationSent}
+          <Controller
+            name="username"
+            control={control}
+            rules={{ required: true, minLength: 2, maxLength: 10 }}
+            render={({ field }) => (
+              <InputField
+                {...field}
+                id="username"
+                type="text"
+                placeholder="이름 입력"
+                required
+                minLength={2}
+                maxLength={10}
+                readOnly={isVerificationSent}
+                onChange={(e) => {
+                  const value = e.target.value.replace(/[^a-zA-Z0-9가-힣]/g, '')
+                  field.onChange(value)
+                }}
+              />
+            )}
           />
           <Controller
             name="phone"
@@ -118,7 +137,7 @@ export const AuthConsent = ({
         <SignupTerms disabled={isVerificationSent} />
         <Button
           type="button"
-          variant="primary"
+          variant="secondary"
           size="md"
           className="w-full"
           onClick={handleSendAuthCode}
@@ -139,8 +158,9 @@ export const AuthConsent = ({
               required
               {...(isVerificationSent && {
                 suffix: verificationTimer,
+                suffixColor: 'text-blue-primary',
               })}
-              disabled={!isVerificationExpired}
+              disabled={!isVerificationSent || isVerificationExpired}
               error={
                 !!errors.verificationCode ||
                 !!verificationError ||

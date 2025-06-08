@@ -1,18 +1,26 @@
-// 연속된 문자 체크
+// 연속된 문자 체크 (5음절 이상)
 const hasConsecutiveChars = (str: string): boolean => {
-  if (str.length < 3) return false
+  if (str.length < 5) return false
 
   const lowerStr = str.toLowerCase()
 
-  for (let i = 0; i < lowerStr.length - 2; i++) {
+  for (let i = 0; i < lowerStr.length - 4; i++) {
     const char1 = lowerStr.charCodeAt(i)
     const char2 = lowerStr.charCodeAt(i + 1)
     const char3 = lowerStr.charCodeAt(i + 2)
+    const char4 = lowerStr.charCodeAt(i + 3)
+    const char5 = lowerStr.charCodeAt(i + 4)
 
-    // 연속된 숫자나 알파벳 체크
+    // 연속된 5개 문자 체크 (증가 또는 감소)
     if (
-      (char2 === char1 + 1 && char3 === char2 + 1) ||
-      (char2 === char1 - 1 && char3 === char2 - 1)
+      (char2 === char1 + 1 &&
+        char3 === char2 + 1 &&
+        char4 === char3 + 1 &&
+        char5 === char4 + 1) ||
+      (char2 === char1 - 1 &&
+        char3 === char2 - 1 &&
+        char4 === char3 - 1 &&
+        char5 === char4 - 1)
     ) {
       return true
     }
@@ -20,12 +28,17 @@ const hasConsecutiveChars = (str: string): boolean => {
   return false
 }
 
-// 동일한 문자 반복 체크
+// 동일한 문자 반복 체크 (5음절 이상)
 const hasRepeatedChars = (str: string): boolean => {
-  if (str.length < 3) return false
+  if (str.length < 5) return false
 
-  for (let i = 0; i < str.length - 2; i++) {
-    if (str[i] === str[i + 1] && str[i + 1] === str[i + 2]) {
+  for (let i = 0; i < str.length - 4; i++) {
+    if (
+      str[i] === str[i + 1] &&
+      str[i + 1] === str[i + 2] &&
+      str[i + 2] === str[i + 3] &&
+      str[i + 3] === str[i + 4]
+    ) {
       return true
     }
   }
@@ -45,28 +58,48 @@ export const validateUsername = (username: string) => {
 
   return {
     length: lengthValid,
+    hasAlpha: hasAlpha && noSpecialChar && trimmedUsername.length > 0,
+    hasNumber: hasNumber && noSpecialChar && trimmedUsername.length > 0,
     alphanumeric: alphanumericValid,
     isValid: lengthValid && alphanumericValid,
   }
 }
 
 // 비밀번호 유효성 검사
-export const validatePassword = (password: string, username: string) => {
+export const validatePassword = (
+  password: string,
+  username?: string,
+  currentPassword?: string
+) => {
   const trimmedPassword = password.trim()
   const lengthValid =
     trimmedPassword.length >= 8 && trimmedPassword.length <= 20
-  const alphanumericValid =
-    /[a-zA-Z]/.test(trimmedPassword) && /[0-9]/.test(trimmedPassword)
+  const hasAlpha = /[a-zA-Z]/.test(trimmedPassword)
+  const hasNumber = /[0-9]/.test(trimmedPassword)
+  const alphanumericValid = hasAlpha && hasNumber
   const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(trimmedPassword)
-  const notSameAsUsername = trimmedPassword !== username.trim()
+
+  // 아이디와 비교 (회원가입시)
+  const notSameAsUsername = username
+    ? trimmedPassword !== username.trim()
+    : true
+
+  // 기존 비밀번호와 비교 (비밀번호 변경시)
+  const notSameAsCurrentPassword = currentPassword
+    ? trimmedPassword !== currentPassword.trim()
+    : true
+
   const noConsecutive = !hasConsecutiveChars(trimmedPassword)
   const noRepeated = !hasRepeatedChars(trimmedPassword)
 
   const validation = {
     length: lengthValid,
+    hasAlpha,
+    hasNumber,
     alphanumeric: alphanumericValid,
     hasSpecialChar,
     notSameAsUsername,
+    notSameAsCurrentPassword,
     noConsecutive,
     noRepeated,
   }

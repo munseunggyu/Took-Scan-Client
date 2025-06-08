@@ -1,5 +1,6 @@
 import { Icon } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
+import clsx from 'clsx'
 import type { ReactNode } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
@@ -64,37 +65,36 @@ export const ConsentItem = ({
           rules={required ? { required: true } : undefined}
           render={({ field }) => (
             <label className="flex flex-1 cursor-pointer items-center space-x-3">
-              <input
-                type="checkbox"
-                checked={field.value}
-                onChange={(e) => {
-                  field.onChange(e.target.checked)
-                  onChange?.(e.target.checked)
+              <button
+                type="button"
+                onClick={() => {
+                  field.onChange(!field.value)
+                  onChange?.(!field.value)
                 }}
                 disabled={disabled}
-                className="h-4 w-4 rounded border-2 border-gray-300 text-blue-600 focus:ring-2 focus:ring-blue-500"
-              />
-              <span className="text-gray-900">
-                {required ? (
-                  <span className="font-semibold text-red-500">[필수]</span>
-                ) : (
-                  <span className="font-semibold text-gray-500">[선택]</span>
-                )}{' '}
-                {title}
+                className="flex h-3 w-3 items-center justify-center transition-colors"
+              >
+                <Icon
+                  id="check"
+                  className={clsx('transition-colors', {
+                    'text-blue-primary': field.value,
+                    'text-text-alternative': !field.value,
+                  })}
+                />
+              </button>
+              <span className="text-text-normal caption1">
+                {required ? <span>[필수]</span> : <span>[선택]</span>} {title}
               </span>
             </label>
           )}
         />
-        <button
-          type="button"
-          onClick={openTermModal}
-          className="rounded p-1 hover:bg-gray-100"
-        >
-          {/* {isExpanded ? (
-            <ChevronDown className="h-4 w-4 text-gray-500" />
-          ) : (
-            <ChevronRight className="h-4 w-4 text-gray-500" />
-          )} */}
+        <button type="button" onClick={openTermModal}>
+          <Icon
+            id="chevron-right"
+            className="text-text-assistive"
+            width={16}
+            height={16}
+          />
         </button>
       </div>
     </div>

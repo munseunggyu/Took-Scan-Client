@@ -54,6 +54,7 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
     sendVerification,
     verifyCode,
     resendCode,
+    clearVerificationError,
   } = useSignupVerificationFlow()
 
   const { showToast } = useToast()
@@ -169,6 +170,7 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
             isCooldown={isCooldown}
             sendVerification={sendVerification}
             resendCode={resendCode}
+            clearVerificationError={clearVerificationError}
           />
         )}
         {step === 2 && <Credentials onComplete={handleStepTwoComplete} />}

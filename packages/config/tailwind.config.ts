@@ -124,7 +124,7 @@ const sharedConfig: Config = {
         },
 
         '.caption2': {
-          fontSize: '0.5625rem', // 9px
+          fontSize: '0.625rem', // 10px
           lineHeight: '0.875rem', // 14px
           fontWeight: '400',
           '@screen lg': {
