@@ -1,3 +1,9 @@
+import type {
+  SignUpDefaultRequest,
+  SignUpOAuthRequest,
+  SignUpRes,
+} from '@/types'
+import type { UseMutationOptions } from '@tanstack/react-query'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useLastPath, useToast } from '@tookscan/hooks'
 import type { ErrorRes, LoginRes } from '@tookscan/types'
@@ -9,10 +15,14 @@ import type {
 } from '.'
 import {
   authKeys,
+  checkPhoneNumberExist,
   findPassword,
   findSerialId,
   postLogin,
   sendAuthCode,
+  signUpDefault,
+  signUpIDCheck,
+  signUpOAuth,
   verifyAuthCode,
 } from '.'
 
@@ -32,25 +42,16 @@ export const useLoginMutation = () => {
   })
 }
 
-export const useSendAuthCodeMutation = () => {
-  const { showToast } = useToast()
-  return useMutation<
+export const useSendAuthCodeMutation = (
+  options?: UseMutationOptions<
     SendAuthCodeRes,
     ErrorRes,
     { username: string; phone: string }
-  >({
-    mutationKey: ['sendAuthCode'],
+  >
+) => {
+  return useMutation({
     mutationFn: ({ username, phone }) => sendAuthCode(username, phone),
-    onSuccess: () => {
-      showToast('인증번호가 발송되었습니다.', 'success')
-    },
-    onError: (err) => {
-      showToast(
-        err.error?.message ?? '알 수 없는 오류가 발생했습니다.',
-        'error'
-      )
-      throw err
-    },
+    ...options,
   })
 }
 
@@ -108,23 +109,37 @@ export const useFindPasswordMutation = (serial_id: string) => {
   })
 }
 
-export const useVerifyAuthCodeMutation = () => {
-  const { showToast } = useToast()
-  return useMutation<
+export const useVerifyAuthCodeMutation = (
+  options?: UseMutationOptions<
     VerifyAuthCodeRes,
     ErrorRes,
     { phone: string; verificationCode: string }
-  >({
-    mutationKey: ['verifyAuthCode'],
+  >
+) => {
+  return useMutation({
     mutationFn: (data) => verifyAuthCode(data.phone, data.verificationCode),
-    onSuccess: () => {
-      showToast('인증이 완료되었습니다.', 'success')
-    },
-    onError: (err) => {
-      showToast(
-        err.error?.message ?? '알 수 없는 오류가 발생했습니다.',
-        'error'
-      )
-    },
+    ...options,
   })
+}
+
+export const useSignUpOAuth = () => {
+  return useMutation<SignUpRes, ErrorRes, SignUpOAuthRequest>({
+    mutationFn: signUpOAuth,
+  })
+}
+
+export const useSignUpDefault = () => {
+  return useMutation<SignUpRes, ErrorRes, SignUpDefaultRequest>({
+    mutationFn: signUpDefault,
+  })
+}
+
+export function useCheckSerialId() {
+  return useMutation({
+    mutationFn: signUpIDCheck,
+  })
+}
+
+export const useCheckPhoneNumberExist = () => {
+  return useMutation({ mutationFn: checkPhoneNumberExist })
 }

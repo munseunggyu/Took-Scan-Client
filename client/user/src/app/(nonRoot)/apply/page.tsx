@@ -12,7 +12,7 @@ import { useExitPreventionStore } from './_stores/useExitPreventionStore'
 import type { ApplyStep } from './_types/funnel'
 
 const Apply = () => {
-  const { step, goToPrevStep, totalSteps, currentStepNumber, goToNextStep } =
+  const { step, goToPrevStep, currentStepNumber, goToNextStep } =
     useStepNavigation()
   const { setShowExitModal, setTargetPath } = useExitPreventionStore()
   const { isLogin, isLoading: authIsLoading } = useAuth()
@@ -69,7 +69,6 @@ const Apply = () => {
             stepData={stepDetails}
             currentStep={step}
             handlePrevPage={handlePrevPage}
-            totalStep={totalSteps}
           />
         </div>
 

@@ -23,20 +23,21 @@ const JoinPage = () => {
   }
 
   return (
-    <div className="bg-blue-secondary flex w-full flex-col items-center px-4 py-8">
-      <StepSection
-        title={'회원가입'}
-        stepData={stepDetails}
-        currentStep={step.toString()}
-        handlePrevPage={() => {
-          if (step === 1) {
-            router.back()
-          } else {
-            setStep((prev) => prev - 1)
-          }
-        }}
-      />
-      <JoinForm step={step} handleStep={handleStep} />
+    <div className="bg-blue-secondary flex w-full flex-col items-center">
+      <div className="flex min-h-[calc(100vh-80px)] w-full max-w-3xl flex-col bg-white px-6 py-8">
+        <StepSection
+          stepData={stepDetails}
+          currentStep={step.toString()}
+          handlePrevPage={() => {
+            if (step === 1) {
+              router.back()
+            } else {
+              setStep((prev) => prev - 1)
+            }
+          }}
+        />
+        <JoinForm step={step} handleStep={handleStep} />
+      </div>
     </div>
   )
 }

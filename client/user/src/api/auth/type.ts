@@ -26,3 +26,5 @@ export type FindPasswordRes = Common<{
 }>
 
 export type PWFetchRes = Common<null>
+
+export type CheckPhoneNumberExistRes = Common<{ is_valid: boolean }>

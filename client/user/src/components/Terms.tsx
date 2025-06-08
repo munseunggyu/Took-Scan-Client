@@ -1,3 +1,4 @@
+/* eslint-disable max-lines */
 import { TermsType } from '@tookscan/types'
 
 export const additionalTerm = {

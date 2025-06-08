@@ -1,291 +1,104 @@
-import { signUpIDCheck } from '@/api'
-import type { SignupFormData } from '@/app/(nonRoot)/auth/join/_components'
-import { useMutation } from '@tanstack/react-query'
-import { useEffect, useState } from 'react'
-import { useFormContext } from 'react-hook-form'
+'use client'
 
-export const useSignValidation = () => {
-  const { watch, setValue } = useFormContext<SignupFormData>()
+import { validatePassword, validateUsername } from '@/utils/validation'
+import { useEffect, useMemo, useState } from 'react'
 
-  const serialId = watch('serialId')
-  const password = watch('password')
-  const confirmPassword = watch('confirmPassword')
+export interface FormData {
+  username: string
+  password: string
+  confirmPassword: string
+}
 
-  const initialIdValidationList = [
-    {
-      label: '6~20자',
-      validationType: 1,
-    },
-    {
-      label: '영문',
-      validationType: 1,
-    },
-    {
-      label: '숫자',
-      validationType: 1,
-    },
-  ]
-  const [idValidationList, setIdValidationList] = useState(
-    initialIdValidationList
-  )
-  const [idValidationMessage, setIdValidationMessage] = useState({
-    success: '',
-    error: '',
+export interface ValidationStatus {
+  length: boolean
+  alphanumeric: boolean
+}
+
+export interface PasswordValidationStatus extends ValidationStatus {
+  hasSpecialChar: boolean
+  notSameAsUsername: boolean
+  noConsecutive: boolean
+  noRepeated: boolean
+}
+
+export const useSignValidation = (
+  username: string,
+  password: string,
+  confirmPassword: string
+) => {
+  const [usernameValidation, setUsernameValidation] = useState<
+    ValidationStatus & { isValid: boolean }
+  >({
+    length: false,
+    alphanumeric: false,
+    isValid: false,
   })
 
-  const { mutateAsync: checkSerialIdMutate } = useMutation({
-    mutationKey: ['checkSerialId'],
-    mutationFn: () => signUpIDCheck(serialId),
+  const [passwordValidation, setPasswordValidation] = useState<
+    PasswordValidationStatus & { isValid: boolean }
+  >({
+    length: false,
+    alphanumeric: false,
+    hasSpecialChar: false,
+    notSameAsUsername: true,
+    noConsecutive: true,
+    noRepeated: true,
+    isValid: false,
   })
+
+  // 아이디 유효성 검사
+  const usernameValidationResult = useMemo(() => {
+    return validateUsername(username)
+  }, [username])
+
+  // 비밀번호 유효성 검사
+  const passwordValidationResult = useMemo(() => {
+    return validatePassword(password, username)
+  }, [password, username])
+
+  // 상태 업데이트
+  useEffect(() => {
+    setUsernameValidation(usernameValidationResult)
+  }, [usernameValidationResult])
 
   useEffect(() => {
-    if (!serialId) {
-      setIdValidationList(initialIdValidationList)
-      return
-    }
+    setPasswordValidation(passwordValidationResult)
+  }, [passwordValidationResult])
 
-    // 길이 체크 (6~20자)
-    const lengthValid = serialId.length >= 6 && serialId.length <= 20
-    setIdValidationList((prev) =>
-      prev.map((item, index) => {
-        if (index === 0) {
-          // 6~20자 체크
-          return {
-            ...item,
-            validationType: lengthValid ? 3 : 2,
-          }
-        }
-        return item
-      })
+  // 비밀번호 확인 필드 활성화 여부
+  const passwordConfirmEnabled = useMemo(() => {
+    return passwordValidation.isValid
+  }, [passwordValidation.isValid])
+
+  // 비밀번호 확인 유효성
+  const isConfirmPasswordValid = useMemo(() => {
+    return (
+      passwordConfirmEnabled &&
+      password === confirmPassword &&
+      confirmPassword.length > 0
     )
+  }, [passwordConfirmEnabled, password, confirmPassword])
 
-    // 영문/숫자만 허용 체크
-    const hasEnglish = /[a-z]/.test(serialId)
-    const hasNumber = /[0-9]/.test(serialId)
-    setIdValidationList((prev) =>
-      prev.map((item, index) => {
-        if (index === 1) {
-          // 영문 체크
-          return {
-            ...item,
-            validationType: hasEnglish ? 3 : 2,
-          }
-        }
-        if (index === 2) {
-          // 숫자 체크
-          return {
-            ...item,
-            validationType: hasNumber ? 3 : 2,
-          }
-        }
-        return item
-      })
+  // 전체 폼 유효성
+  const isFormValid = useMemo(() => {
+    return (
+      usernameValidation.isValid &&
+      passwordValidation.isValid &&
+      isConfirmPasswordValid
     )
-
-    if (!lengthValid || !hasEnglish || !hasNumber) {
-      setIdValidationMessage((prev) => ({ ...prev, success: '' }))
-      return
-    }
-
-    // 로컬 검증을 통과하면, debounce 후 서버 중복 체크 실행
-    const handler = setTimeout(() => {
-      checkSerialIdMutate()
-        .then((res) => {
-          if (res.success && res.data.is_valid) {
-            setIdValidationMessage((prev) => ({
-              ...prev,
-              success: '사용 가능한 아이디입니다.',
-            }))
-          } else {
-            setIdValidationMessage(() => ({
-              success: '',
-              error: '이미 사용 중인 아이디입니다.',
-            }))
-          }
-        })
-        .catch(() => {
-          setIdValidationMessage(() => ({
-            success: '',
-            error: '아이디 확인에 실패했습니다.',
-          }))
-        })
-    }, 300)
-
-    return () => clearTimeout(handler)
-  }, [serialId, checkSerialIdMutate])
-
-  const initialPwValidationList = [
-    {
-      label: '8~20자',
-      validationType: 1,
-    },
-    {
-      label: '영문',
-      validationType: 1,
-    },
-    {
-      label: '숫자',
-      validationType: 1,
-    },
-    {
-      label: '특수문자',
-      validationType: 1,
-    },
-  ]
-  const [pwValidationList, setPwValidationList] = useState(
-    initialPwValidationList
-  )
-  const [pwValidationMessage, setPwValidationMessage] = useState({
-    success: '',
-    error: '',
-  })
-
-  // 1. 비밀번호 입력안함 2. 비밀번호 불일치 3. 비밀번호 일치
-  const [doPasswordsMatch, setDoPasswordsMatch] = useState(1)
-
-  const failPasswordValidation = (content: string) => {
-    setPwValidationMessage(() => ({ error: content, success: '' }))
-    setValue('confirmPassword', '')
-    setDoPasswordsMatch(1)
-  }
-
-  useEffect(() => {
-    if (!password) {
-      setPwValidationList(initialPwValidationList)
-      failPasswordValidation('')
-      return
-    }
-
-    const hasKorean = /[ㄱ-ㅎ|ㅏ-ㅣ|가-힣]/.test(password)
-    if (hasKorean) {
-      failPasswordValidation('한글은 사용할 수 없습니다.')
-      return
-    }
-
-    // 8~20자 체크
-    const hasMinLength = password.length >= 8 && password.length <= 20
-    setPwValidationList((prev) =>
-      prev.map((item) =>
-        item.label === '8~20자'
-          ? { ...item, validationType: hasMinLength ? 3 : 2 }
-          : item
-      )
-    )
-
-    // Check for English characters
-    const hasEnglish = /[a-zA-Z]/.test(password)
-    setPwValidationList((prev) =>
-      prev.map((item) =>
-        item.label === '영문'
-          ? { ...item, validationType: hasEnglish ? 3 : 2 }
-          : item
-      )
-    )
-
-    // Check for numbers
-    const hasNumber = /[0-9]/.test(password)
-    setPwValidationList((prev) =>
-      prev.map((item) =>
-        item.label === '숫자'
-          ? { ...item, validationType: hasNumber ? 3 : 2 }
-          : item
-      )
-    )
-
-    // Check for special characters
-    const hasSpecialChar = /[!@#$%^&*()_\-=+]/.test(password)
-    setPwValidationList((prev) =>
-      prev.map((item) =>
-        item.label === '특수문자'
-          ? { ...item, validationType: hasSpecialChar ? 3 : 2 }
-          : item
-      )
-    )
-    if (!hasMinLength || !hasEnglish || !hasNumber || !hasSpecialChar) {
-      setValue('confirmPassword', '')
-      setPwValidationMessage((prev) => ({ ...prev, success: '' }))
-      return
-    }
-
-    // 영문/숫자/특수문자 중 2가지 이상 포함 체크
-    const validTypes = [hasEnglish, hasNumber, hasSpecialChar].filter(
-      Boolean
-    ).length
-    const hasMinTwoTypes = validTypes >= 2
-
-    if (!hasMinTwoTypes) {
-      failPasswordValidation(
-        '영문 / 숫자 / 특수문자 중 2가지 이상 포함되어야 합니다.'
-      )
-      return
-    }
-    // 연속된 문자 체크를 위한 정규식
-    const repeatedCharsRegex = /(.)\1{4,}/
-
-    if (repeatedCharsRegex.test(password)) {
-      failPasswordValidation(
-        '동일한 문자는 사용할 수 없어요. (ex.11111, aaaaa 등)'
-      )
-      return
-    }
-
-    // 연속된 문자열 체크 (12345, abcde 등)
-    const isSequential = (str: string) => {
-      for (let i = 0; i < str.length - 4; i++) {
-        const slice = str.slice(i, i + 5)
-        const asciiValues = slice.split('').map((char) => char.charCodeAt(0))
-
-        let isAscending = true
-        let isDescending = true
-
-        for (let j = 1; j < asciiValues.length; j++) {
-          if (asciiValues[j] !== asciiValues[j - 1] + 1) isAscending = false
-          if (asciiValues[j] !== asciiValues[j - 1] - 1) isDescending = false
-        }
-
-        if (isAscending || isDescending) {
-          return true
-        }
-      }
-      return false
-    }
-
-    if (isSequential(password)) {
-      failPasswordValidation(
-        '연속된 문자는 사용할 수 없어요. (ex.12345,abcde 등)'
-      )
-      return
-    }
-
-    setPwValidationMessage((prev) => ({
-      ...prev,
-      success: '사용 가능한 비밀번호입니다.',
-      error: '',
-    }))
-    if (!confirmPassword) {
-      setDoPasswordsMatch(1)
-      return
-    }
-    if (password === confirmPassword) {
-      setDoPasswordsMatch(3)
-    } else {
-      setDoPasswordsMatch(2)
-    }
-  }, [password, confirmPassword])
-
-  const isFormValid =
-    serialId &&
-    !!idValidationMessage.success &&
-    !!pwValidationMessage.success &&
-    doPasswordsMatch === 3
+  }, [
+    usernameValidation.isValid,
+    passwordValidation.isValid,
+    isConfirmPasswordValid,
+  ])
 
   return {
-    idValidationMessage,
-    doPasswordsMatch,
-    setIdValidationMessage,
+    usernameValidation,
+    passwordValidation,
+    passwordConfirmEnabled,
     isFormValid,
-    idValidationList,
-    pwValidationList,
-    pwValidationMessage,
+    isConfirmPasswordValid,
+    isUsernameValid: usernameValidation.isValid,
+    isPasswordValid: passwordValidation.isValid,
   }
 }

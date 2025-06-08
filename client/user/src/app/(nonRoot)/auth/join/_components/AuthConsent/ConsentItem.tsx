@@ -1,22 +1,34 @@
-import { Checkbox, Icon } from '@tookscan/components'
+import { Icon } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
-import type { Term } from '@tookscan/types'
+import type { ReactNode } from 'react'
+import { Controller, useFormContext } from 'react-hook-form'
 
-interface ConsentItemProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
-  term: Term
-  isChecked?: boolean
+interface ConsentItemProps {
+  name: string
+  title: string
+  content: ReactNode
+  required?: boolean
+  onChange?: (checked: boolean) => void
+  disabled?: boolean
 }
 
-export const ConsentItem = ({ term, isChecked, ...rest }: ConsentItemProps) => {
+export const ConsentItem = ({
+  name,
+  title,
+  content,
+  required = false,
+  onChange,
+  disabled,
+}: ConsentItemProps) => {
   const { openModal, closeModal, setFullScreen } = useModal()
+  const { control } = useFormContext()
 
   const openTermModal = () => {
     setFullScreen(true)
     openModal(
       <div role="dialog" aria-labelledby="modal-title">
         <h3 id="modal-title" className="h3 flex items-center px-5 py-4">
-          <span className="relative top-[1.5px] truncate">{term.title}</span>
+          <span className="relative top-[1.5px] truncate">{title}</span>
           <button type="button" className="ml-auto" onClick={closeModal}>
             <Icon
               id="close"
@@ -32,11 +44,11 @@ export const ConsentItem = ({ term, isChecked, ...rest }: ConsentItemProps) => {
             <span className="text-blue-primary btn1 font-semibold">
               툭스캔 이용약관
             </span>
-            <span className="title2">{term.title}</span>
+            <span className="title2">{title}</span>
           </div>
           <div className="body2 flex h-full flex-col gap-4">
             <span className="btn1 mb-[-16px] mt-4">회원가입 약관</span>
-            {term.content}
+            {content}
           </div>
         </div>
       </div>
@@ -44,23 +56,47 @@ export const ConsentItem = ({ term, isChecked, ...rest }: ConsentItemProps) => {
   }
 
   return (
-    <div key={term.id} className="flex items-center py-1">
-      <Checkbox checked={isChecked} {...rest} />
-      <button
-        type="button"
-        className="caption1 flex h-full w-full flex-row items-center"
-        onClick={openTermModal}
-      >
-        <span className="text-black-600 ml-1.5 w-full text-left">
-          {term.is_required ? '[필수]' : '[선택]'} {term.title}
-        </span>
-        <Icon
-          id="angle-right"
-          className="text-text-alternative"
-          width={16}
-          height={16}
+    <div className="space-y-2">
+      <div className="flex items-center justify-between">
+        <Controller
+          name={name}
+          control={control}
+          rules={required ? { required: true } : undefined}
+          render={({ field }) => (
+            <label className="flex flex-1 cursor-pointer items-center space-x-3">
+              <input
+                type="checkbox"
+                checked={field.value}
+                onChange={(e) => {
+                  field.onChange(e.target.checked)
+                  onChange?.(e.target.checked)
+                }}
+                disabled={disabled}
+                className="h-4 w-4 rounded border-2 border-gray-300 text-blue-600 focus:ring-2 focus:ring-blue-500"
+              />
+              <span className="text-gray-900">
+                {required ? (
+                  <span className="font-semibold text-red-500">[필수]</span>
+                ) : (
+                  <span className="font-semibold text-gray-500">[선택]</span>
+                )}{' '}
+                {title}
+              </span>
+            </label>
+          )}
         />
-      </button>
+        <button
+          type="button"
+          onClick={openTermModal}
+          className="rounded p-1 hover:bg-gray-100"
+        >
+          {/* {isExpanded ? (
+            <ChevronDown className="h-4 w-4 text-gray-500" />
+          ) : (
+            <ChevronRight className="h-4 w-4 text-gray-500" />
+          )} */}
+        </button>
+      </div>
     </div>
   )
 }

@@ -1,13 +1,13 @@
 'use client'
 
-import { signUpDefault, signUpOAuth } from '@/api'
-import { useVerifyAuthCodeMutation } from '@/api/auth'
+import { useSignUpDefault, useSignUpOAuth } from '@/api/auth'
 import { AuthConsent, Credentials } from '@/app/(nonRoot)/auth/join/_components'
-import type { SignUpRes } from '@/types'
-import { useMutation } from '@tanstack/react-query'
 import { useToast } from '@tookscan/hooks'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { FormProvider, useForm } from 'react-hook-form'
+import { useSignupVerificationFlow } from '../_hooks'
+
+const DEFAULT_ERROR_MESSAGE = '알 수 없는 오류가 발생했습니다.'
 
 export type SignupFormData = {
   // 1단계 필드
@@ -21,6 +21,7 @@ export type SignupFormData = {
   joinTerms1: boolean
   joinTerms2: boolean
   joinTerms3: boolean
+  marketingAll: boolean
   emailConsent: boolean
   smsConsent: boolean
   allTermsAgreed: boolean
@@ -39,6 +40,22 @@ interface JoinFormProps {
 export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
   const searchParams = useSearchParams()
   const isEasyLogin = searchParams.get('provider') === 'easy'
+
+  const {
+    // state
+    verificationError,
+    isVerificationSent,
+    verificationTimer,
+    isVerificationExpired,
+    isBlocked,
+    isCooldown,
+
+    // actions
+    sendVerification,
+    verifyCode,
+    resendCode,
+  } = useSignupVerificationFlow()
+
   const { showToast } = useToast()
   const router = useRouter()
 
@@ -56,6 +73,7 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
       joinTerms1: false,
       joinTerms2: false,
       joinTerms3: false,
+      marketingAll: false,
       emailConsent: false,
       smsConsent: false,
       allTermsAgreed: false,
@@ -66,115 +84,91 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
       confirmPassword: '',
     },
   })
-  const { mutateAsync: verifyAuth } = useVerifyAuthCodeMutation()
 
-  const { mutateAsync: signUpOauthMutate } = useMutation<
-    SignUpRes,
-    Error,
-    SignupFormData
-  >({
-    mutationKey: ['signUpOAuth'],
-    mutationFn: (data) =>
-      signUpOAuth({
-        name: data.username,
-        phone_number: data.phone.replace(/-/g, ''),
-        is_receive_email: data.emailConsent || false,
-        is_receive_sms: data.smsConsent || false,
-      }),
-  })
+  const { mutate: signUpOauthMutate } = useSignUpOAuth()
+  const { mutate: signUpMutate } = useSignUpDefault()
 
   const handleStepOneComplete = () => {
     const formData = methods.getValues()
 
-    verifyAuth({
+    const verificationPayload = {
       phone: formData.phone.replace(/-/g, ''),
       verificationCode: formData.verificationCode,
-    })
-      .then((result) => {
-        if (result.success) {
-          if (isEasyLogin) {
-            signUpOauthMutate(formData)
-              .then((res) => {
-                if (res.success) {
-                  router.push('/join/success')
-                } else {
-                  showToast(
-                    res.error?.message ?? '알 수 없는 오류가 발생했습니다.',
-                    'error'
-                  )
-                }
-              })
-              .catch((error) => {
-                showToast(
-                  error?.error?.message ?? '알 수 없는 오류가 발생했습니다.',
-                  'error'
-                )
-              })
-          } else {
-            handleStep(2)
-          }
-        } else if (result.error) {
-          showToast(
-            result.error?.message ?? '알 수 없는 오류가 발생했습니다.',
-            'error'
-          )
-        }
-      })
-      .catch((error) =>
-        showToast(
-          error?.error?.message ?? '알 수 없는 오류가 발생했습니다.',
-          'error'
-        )
-      )
-  }
+    }
 
-  const { mutateAsync: signUpMutate } = useMutation<
-    SignUpRes,
-    Error,
-    SignupFormData
-  >({
-    mutationKey: ['checkSerialId'],
-    mutationFn: (data) =>
-      signUpDefault({
-        name: data.username,
-        serial_id: data.serialId,
-        password: data.password,
-        phone_number: data.phone.replace(/-/g, ''),
-        is_receive_email: data.emailConsent || false,
-        is_receive_sms: data.smsConsent || false,
-      }),
-  })
+    verifyCode(verificationPayload, {
+      onSuccess: (result) => {
+        if (result.success) {
+          if (!isEasyLogin) {
+            return handleStep(2)
+          }
+
+          const signUpPayload = {
+            name: formData.username,
+            phone_number: formData.phone.replace(/-/g, ''),
+            is_receive_email: formData.emailConsent || false,
+            is_receive_sms: formData.smsConsent || false,
+          }
+
+          signUpOauthMutate(signUpPayload, {
+            onSuccess: (res) => {
+              if (res.success) {
+                return router.push('/join/success')
+              }
+              showToast(res.error?.message ?? DEFAULT_ERROR_MESSAGE, 'error')
+            },
+            onError: (error) => {
+              showToast(error?.error?.message ?? DEFAULT_ERROR_MESSAGE, 'error')
+            },
+          })
+        } else if (result.error) {
+          showToast(result.error?.message ?? DEFAULT_ERROR_MESSAGE, 'error')
+        }
+      },
+    })
+  }
 
   const handleStepTwoComplete = () => {
     const formData = methods.getValues()
 
-    signUpMutate(formData)
-      .then((res) => {
+    const signUpPayload = {
+      name: formData.username,
+      serial_id: formData.serialId,
+      password: formData.password,
+      phone_number: formData.phone.replace(/-/g, ''),
+      is_receive_email: formData.emailConsent || false,
+      is_receive_sms: formData.smsConsent || false,
+    }
+
+    signUpMutate(signUpPayload, {
+      onSuccess: (res) => {
         if (res.success) {
-          router.push('/join/success')
-        } else {
-          showToast(
-            res.error?.message ?? '알 수 없는 오류가 발생했습니다.',
-            'error'
-          )
+          return router.push('/join/success')
         }
-      })
-      .catch((error) => {
-        showToast(
-          error?.error?.message ?? '알 수 없는 오류가 발생했습니다.',
-          'error'
-        )
-      })
+        showToast(res.error?.message ?? DEFAULT_ERROR_MESSAGE, 'error')
+      },
+      onError: (error) => {
+        showToast(error?.error?.message ?? DEFAULT_ERROR_MESSAGE, 'error')
+      },
+    })
   }
 
   return (
     <FormProvider {...methods}>
-      <div className="flex w-full max-w-[32rem] flex-col items-center justify-center gap-10 rounded-lg bg-white p-4">
-        {/* {!isEasyLogin && <StepIndicator currentStep={step} />} */}
+      {/* {!isEasyLogin && <StepIndicator currentStep={step} />} */}
+      <div className="mt-4 flex flex-1 flex-col">
         {step === 1 && (
           <AuthConsent
             isEasyLogin={isEasyLogin}
             onComplete={handleStepOneComplete}
+            verificationError={verificationError}
+            isVerificationSent={isVerificationSent}
+            verificationTimer={verificationTimer}
+            isVerificationExpired={isVerificationExpired}
+            isBlocked={isBlocked}
+            isCooldown={isCooldown}
+            sendVerification={sendVerification}
+            resendCode={resendCode}
           />
         )}
         {step === 2 && <Credentials onComplete={handleStepTwoComplete} />}
