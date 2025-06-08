@@ -50,7 +50,6 @@ export function useVerificationFlow() {
   const sendVerificationMutation = useSendAuthCodeMutation({
     onSuccess: ({ data }) => {
       setSendCount(data.try_cnt)
-
       // 경고 모달 표시 조건 (최대 시도 횟수 - 1)
       if (data.try_cnt === MAX_ATTEMPTS - 1) {
         openSheet(
