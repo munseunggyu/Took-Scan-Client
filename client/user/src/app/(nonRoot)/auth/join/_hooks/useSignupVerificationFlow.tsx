@@ -2,7 +2,7 @@
 
 import { useCheckPhoneNumberExist } from '@/api/auth'
 import { useBottomSheet } from '@tookscan/hooks'
-import { useRouter } from 'next/router'
+import { useRouter } from 'next/navigation'
 import { BottomSheetModal } from '../../_components/BottomSheetModal'
 import { useVerificationFlow } from '../../_hook/verification'
 
