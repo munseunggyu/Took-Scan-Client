@@ -91,26 +91,24 @@ export function EmailSection() {
   }
 
   const handleTestEmail = useCallback(async () => {
-    setTestEmailCount((prev) => {
-      const next = Math.min(prev + 1, 3)
-      if (next <= 2) {
-        setCooldown(10)
-        showToast('테스트 메일을 발송했어요!')
-      } else {
-        setBlockUntil(Date.now() + 10 * 60 * 1000)
-        showToast(
-          '중복 오류를 방지하기 위해 잠시 쉬어가요.\n10분 후에 테스트 메일을 보낼 수 있어요.'
-        )
-      }
-      return next
-    })
+    const next = Math.min(testEmailCount + 1, 3)
+    setTestEmailCount(next)
+    if (next <= 2) {
+      setCooldown(10)
+      showToast('테스트 메일을 발송했어요!')
+    } else {
+      setBlockUntil(Date.now() + 10 * 60 * 1000)
+      showToast(
+        '중복 오류를 방지하기 위해 잠시 쉬어가요.\n10분 후에 테스트 메일을 보낼 수 있어요.'
+      )
+    }
     try {
       await testEmail(email || '')
       setIsTested(true)
     } catch {
       setIsTested(false)
     }
-  }, [email, showToast])
+  }, [email, showToast, testEmailCount])
 
   let buttonText =
     testEmailCount === 0 ? '테스트 메일 발송' : '테스트 메일 재발송'
@@ -129,16 +127,14 @@ export function EmailSection() {
         description={
           <span className="flex w-full items-center justify-between">
             PDF를 받을 이메일 주소에요.
-            {!isEditing && (
-              <button onClick={handleEditToggle}>
-                <Icon
-                  id="modify"
-                  width={15}
-                  height={15}
-                  className="flex text-gray-500"
-                />
-              </button>
-            )}
+            <button type="button" onClick={handleEditToggle}>
+              <Icon
+                id="modify"
+                width={15}
+                height={15}
+                className={isEditing ? 'text-blue-primary' : 'text-gray-500'}
+              />
+            </button>
           </span>
         }
       />
@@ -149,7 +145,7 @@ export function EmailSection() {
             value={email ?? ''}
             onChange={handleEmailChange}
             placeholder="email@example.com"
-            readOnly={isEditing}
+            readOnly={!isEditing}
             className="max-w-full"
           />
           {!isEmailValid && email && (

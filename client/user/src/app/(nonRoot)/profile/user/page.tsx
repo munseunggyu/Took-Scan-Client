@@ -180,6 +180,7 @@ const UserPage = () => {
           <div className="mb-4 flex items-center">
             <span className="h3">계정 정보</span>
             <button
+              type="button"
               onClick={() => router.push('/profile/user/edit/account')}
               className="flex"
             >
@@ -221,6 +222,7 @@ const UserPage = () => {
           <div className="mb-4 flex items-center">
             <span className="h3">기본 정보</span>
             <button
+              type="button"
               onClick={() => router.push('/profile/user/edit/info')}
               className="flex"
             >

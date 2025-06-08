@@ -24,20 +24,23 @@ const StepSection = ({ handlePrevPage, stepData, currentStep }: Props) => {
         이전
       </Button>
       <div className="py-4">
-        <div className="mb-2 flex items-center gap-2">
-          {Array.from({ length: totalSteps }, (_, index) => (
-            <div
-              key={stepKeys[index]}
-              className={clsx(
-                'h-2 w-2 rounded-full transition-colors duration-200',
-                {
-                  'bg-blue-primary': index === currentStepIndex,
-                  'bg-black-200': index !== currentStepIndex,
-                }
-              )}
-            />
-          ))}
-        </div>
+        {totalSteps > 1 && (
+          // 한 단계일 때는 표시하지 않음
+          <div className="mb-2 flex items-center gap-2">
+            {Array.from({ length: totalSteps }, (_, index) => (
+              <div
+                key={stepKeys[index]}
+                className={clsx(
+                  'h-2 w-2 rounded-full transition-colors duration-200',
+                  {
+                    'bg-blue-primary': index === currentStepIndex,
+                    'bg-black-200': index !== currentStepIndex,
+                  }
+                )}
+              />
+            ))}
+          </div>
+        )}
 
         <p className="title2 whitespace-break-spaces">
           {stepData[currentStepKey].title || '잘못된 단계입니다.'}

@@ -143,10 +143,8 @@ const EditInfoPage = () => {
 
     try {
       await updateUserDetail(requestBody)
-       showToast('기본정보를 수정했어요.', 'default', 'check', 'mobile')
-    } catch (e) {
-     
-    }
+      showToast('기본정보를 수정했어요.')
+    } catch (e) {}
   }
 
   const handlePrevPage = () => {
@@ -169,14 +167,9 @@ const EditInfoPage = () => {
                 <PhoneSection />
                 <EmailSection />
                 <AddressSection
-                  shippingInfo={shippingInfo}
-                  handleChange={handleChange}
-                  isSameAsDefault={true}
-                  onEditClick={() => {}}
                   onRequestClick={handleDeliveryRequestClick}
                   deliveryRequest={deliveryRequest}
                   isDirectInput={isDirectInput}
-                  defaultInfo={shippingInfo}
                   skipBooksCheck={true}
                 />
               </div>

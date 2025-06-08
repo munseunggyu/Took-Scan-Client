@@ -246,7 +246,10 @@ importers:
         version: 0.1.19
       react-hook-form:
         specifier: ^7.56.2
-        version: 7.56.2(react@16.4.2)
+        version: 7.56.2(react@19.0.0)
+      react-intersection-observer:
+        specifier: ^9.16.0
+        version: 9.16.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       uuid:
         specifier: ^11.0.5
         version: 11.1.0
@@ -269,6 +272,12 @@ importers:
 
   packages/components:
     dependencies:
+      '@tookscan/config':
+        specifier: workspace:*
+        version: link:../config
+      '@tookscan/hooks':
+        specifier: workspace:*
+        version: link:../hooks
       react:
         specifier: 19.0.0
         version: 19.0.0
@@ -13094,7 +13103,25 @@ snapshots:
 
   queue-microtask@1.2.3: {}
 
-  react-apexcharts@1.7.0(apexcharts@3.54.1)(react@19.0.0):
+  randombytes@2.1.0:
+    dependencies:
+      safe-buffer: 5.2.1
+
+  randomfill@1.0.4:
+    dependencies:
+      randombytes: 2.1.0
+      safe-buffer: 5.2.1
+
+  range-parser@1.2.1: {}
+
+  raw-body@3.0.0:
+    dependencies:
+      bytes: 3.1.2
+      http-errors: 2.0.0
+      iconv-lite: 0.6.3
+      unpipe: 1.0.0
+
+  react-apexcharts@1.7.0(apexcharts@3.54.1)(react@16.4.2):
     dependencies:
       apexcharts: 3.54.1
       prop-types: 15.8.1
@@ -13142,6 +13169,11 @@ snapshots:
       prop-types: 15.8.1
       react: 16.4.2
 
+  react-dom@19.0.0(react@16.4.2):
+    dependencies:
+      react: 16.4.2
+      scheduler: 0.25.0
+
   react-dom@19.0.0(react@19.0.0):
     dependencies:
       react: 19.0.0
@@ -13164,12 +13196,6 @@ snapshots:
       react: 19.0.0
     optionalDependencies:
       react-dom: 19.0.0(react@19.0.0)
-
-  react-intersection-observer@9.16.0(react-dom@19.0.0(react@16.4.2))(react@16.4.2):
-    dependencies:
-      react: 16.4.2
-    optionalDependencies:
-      react-dom: 19.0.0(react@16.4.2)
 
   react-is@16.13.1: {}
 

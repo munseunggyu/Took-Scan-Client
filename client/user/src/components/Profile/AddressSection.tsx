@@ -147,7 +147,7 @@ export function AddressSection({
           <span className="flex flex-row justify-between">
             스캔한 책을 돌려받을 주소에요.
             {!hideEditButton && (
-              <button onClick={handleEditToggle}>
+              <button type="button" onClick={handleEditToggle}>
                 <Icon
                   id="modify"
                   width={15}

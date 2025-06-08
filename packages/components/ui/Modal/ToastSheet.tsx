@@ -1,6 +1,6 @@
 'use client'
 
-import { useToast } from '@tookscan/hooks'
+import { useToast } from '@tookscan/hooks/useToast'
 import { Toast } from '../Toast'
 
 export function ToastSheet() {
