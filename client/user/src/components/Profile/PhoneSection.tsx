@@ -47,6 +47,7 @@ export function PhoneSection() {
 <<<<<<< HEAD
 =======
   const debounceRef = useRef<NodeJS.Timeout | null>(null)
+  const [autoVerifyTriggered, setAutoVerifyTriggered] = useState(false)
 
   const {
     isBlocked,
@@ -77,6 +78,7 @@ export function PhoneSection() {
   }, [isVerificationSent])
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   // 자동 인증번호 검증 (6자리 입력이 되는 순간 딱 한 번만 실행)
   useEffect(() => {
     if (!showVerificationInput || isVerified || isVerificationExpired) return
@@ -99,21 +101,30 @@ export function PhoneSection() {
 <<<<<<< HEAD
 =======
   // 자동 인증번호 검증 (6자리 입력 시 debounce)
+=======
+  // 자동 인증번호 검증 (6자리 입력 후 3초 동안 입력이 없으면 딱 한 번만 실행)
+>>>>>>> 4229ee0 (fix: 인증번호 0.5초 후 한번만 검증하도록 수정)
   useEffect(() => {
     if (!showVerificationInput || isVerified || isVerificationExpired) return
+
     if (verificationCode.length === 6) {
       if (debounceRef.current) clearTimeout(debounceRef.current)
-      debounceRef.current = setTimeout(() => {
-        verifyCode(
-          { phone: phone || '', verificationCode },
-          {
-            onSuccess: () => setIsVerified(true),
-            onError: () => setIsVerified(false),
-          }
-        )
-      }, 500)
+      if (!autoVerifyTriggered) {
+        debounceRef.current = setTimeout(() => {
+          verifyCode(
+            { phone: phone || '', verificationCode },
+            {
+              onSuccess: () => setIsVerified(true),
+              onError: () => setIsVerified(false),
+            }
+          )
+          setAutoVerifyTriggered(true)
+        }, 500)
+      }
     } else {
       setIsVerified(false)
+      setAutoVerifyTriggered(false) // 6자리 미만이 되면 다시 자동 검증 가능
+      if (debounceRef.current) clearTimeout(debounceRef.current)
     }
     return () => {
       if (debounceRef.current) clearTimeout(debounceRef.current)
@@ -127,9 +138,13 @@ export function PhoneSection() {
     phone,
     verifyCode,
 <<<<<<< HEAD
+<<<<<<< HEAD
     autoVerifyTriggered,
 =======
 >>>>>>> 0b79416 (usephoneVerification삭제)
+=======
+    autoVerifyTriggered,
+>>>>>>> 4229ee0 (fix: 인증번호 0.5초 후 한번만 검증하도록 수정)
   ])
 
   // resetVerification: 인증 상태만 리셋
