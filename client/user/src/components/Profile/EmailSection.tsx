@@ -20,7 +20,11 @@ interface EmailSectionProps {
   hideEditButton?: boolean
 }
 
-export function EmailSection() {
+export function EmailSection({
+  onEmailTested,
+}: {
+  onEmailTested?: (isTested: boolean) => void
+}) {
   const { watch, setValue } = useFormContext<ShippingInfo>()
   const email = watch('email')
   const [isEditing, setIsEditing] = useState(false)
@@ -57,12 +61,15 @@ export function EmailSection() {
       debounce(async (email: string) => {
         if (validateEmail(email)) {
           const res = await testedEmail(email)
-          setIsTested(res?.data?.is_sent === true)
+          const tested = res?.data?.is_sent === true
+          setIsTested(tested)
+          onEmailTested?.(tested)
         } else {
           setIsTested(false)
+          onEmailTested?.(false)
         }
       }, 3000),
-    []
+    [onEmailTested]
   )
 
   useEffect(() => {
@@ -71,11 +78,12 @@ export function EmailSection() {
     } else {
       setIsTested(false)
       debouncedTestEmail.cancel()
+      onEmailTested?.(false)
     }
     return () => {
       debouncedTestEmail.cancel()
     }
-  }, [email, debouncedTestEmail])
+  }, [email, debouncedTestEmail, onEmailTested])
 
   const isEmailValid = validateEmail(email || '')
   const isBlocked = !!(blockUntil && blockUntil > Date.now())
@@ -105,10 +113,12 @@ export function EmailSection() {
     try {
       await testEmail(email || '')
       setIsTested(true)
+      onEmailTested?.(true)
     } catch {
       setIsTested(false)
+      onEmailTested?.(false)
     }
-  }, [email, showToast, testEmailCount])
+  }, [email, showToast, testEmailCount, onEmailTested])
 
   let buttonText =
     testEmailCount === 0 ? '테스트 메일 발송' : '테스트 메일 재발송'

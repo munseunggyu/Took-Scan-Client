@@ -248,7 +248,7 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
             <PhoneSection />
 
             {/* (4) 이메일 */}
-            <EmailSection />
+            <EmailSection onEmailTested={setIsEmailTested} />
 
             {/* (5) 주소 입력 */}
             <AddressSection
