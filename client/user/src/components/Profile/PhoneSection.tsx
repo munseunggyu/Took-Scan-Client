@@ -6,6 +6,7 @@ import { useToast } from '@tookscan/hooks'
 import { formatPhone } from '@tookscan/utils'
 import clsx from 'clsx'
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { useState, useEffect } from 'react'
 
 =======
@@ -13,6 +14,10 @@ import { useState } from 'react'
 
 import { usePhoneVerification } from '../../app/(nonRoot)/apply/_components/ShippingInfo/hooks/usePhoneVerification'
 >>>>>>> 45f7a18 (	modified:   client/user/src/app/(nonRoot)/apply/_components/ShippingInfo/ShippingInfo.tsx)
+=======
+import { useState, useEffect, useRef } from 'react'
+
+>>>>>>> 0b79416 (usephoneVerification삭제)
 import { useVerificationFlow } from '../../app/(nonRoot)/auth/_hook/verification/useVerificationFlow'
 import { useFormContext } from 'react-hook-form'
 
@@ -21,21 +26,31 @@ export function PhoneSection() {
   const phone = watch('phone')
   const recipient = watch('recipient')
   const [isEditing, setIsEditing] = useState(false)
+<<<<<<< HEAD
   const [tryCnt, setTryCnt] = useState(0)
   const { open: openSheet, close: closeSheet } = useBottomSheet()
   const [verifyBlockEnd, setVerifyBlockEnd] = useState<number | null>(null)
   const [blockEnd, setBlockEnd] = useState<number | null>(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
+=======
+>>>>>>> 0b79416 (usephoneVerification삭제)
   const { showToast } = useToast()
 
   const [verificationCode, setVerificationCode] = useState('')
   const [isVerified, setIsVerified] = useState(false)
   const [showVerificationInput, setShowVerificationInput] = useState(false)
+<<<<<<< HEAD
   const [autoVerifyTriggered, setAutoVerifyTriggered] = useState(false)
 
   const {
     isBlocked,
 <<<<<<< HEAD
+=======
+  const debounceRef = useRef<NodeJS.Timeout | null>(null)
+
+  const {
+    isBlocked,
+>>>>>>> 0b79416 (usephoneVerification삭제)
     isSending,
     isVerifying,
     isVerificationSent,
@@ -47,10 +62,13 @@ export function PhoneSection() {
     sendVerification,
     verifyCode,
     resetFlow,
+<<<<<<< HEAD
 =======
     isSending: isSendingFlow,
     isVerifying: isVerifyingFlow,
 >>>>>>> 45f7a18 (	modified:   client/user/src/app/(nonRoot)/apply/_components/ShippingInfo/ShippingInfo.tsx)
+=======
+>>>>>>> 0b79416 (usephoneVerification삭제)
   } = useVerificationFlow()
 
   // showVerificationInput: 인증번호 발송 후 입력창 노출
@@ -58,6 +76,7 @@ export function PhoneSection() {
     setShowVerificationInput(isVerificationSent)
   }, [isVerificationSent])
 
+<<<<<<< HEAD
   // 자동 인증번호 검증 (6자리 입력이 되는 순간 딱 한 번만 실행)
   useEffect(() => {
     if (!showVerificationInput || isVerified || isVerificationExpired) return
@@ -78,12 +97,39 @@ export function PhoneSection() {
   }, [
     verificationCode,
 <<<<<<< HEAD
+=======
+  // 자동 인증번호 검증 (6자리 입력 시 debounce)
+  useEffect(() => {
+    if (!showVerificationInput || isVerified || isVerificationExpired) return
+    if (verificationCode.length === 6) {
+      if (debounceRef.current) clearTimeout(debounceRef.current)
+      debounceRef.current = setTimeout(() => {
+        verifyCode(
+          { phone: phone || '', verificationCode },
+          {
+            onSuccess: () => setIsVerified(true),
+            onError: () => setIsVerified(false),
+          }
+        )
+      }, 500)
+    } else {
+      setIsVerified(false)
+    }
+    return () => {
+      if (debounceRef.current) clearTimeout(debounceRef.current)
+    }
+  }, [
+    verificationCode,
+>>>>>>> 0b79416 (usephoneVerification삭제)
     showVerificationInput,
     isVerified,
     isVerificationExpired,
     phone,
     verifyCode,
+<<<<<<< HEAD
     autoVerifyTriggered,
+=======
+>>>>>>> 0b79416 (usephoneVerification삭제)
   ])
 
   // resetVerification: 인증 상태만 리셋
@@ -92,6 +138,7 @@ export function PhoneSection() {
     setShowVerificationInput(false)
     setVerificationCode('')
   }
+<<<<<<< HEAD
 =======
     setVerificationCode,
     sendCooldown,
@@ -115,6 +162,8 @@ export function PhoneSection() {
     },
   })
 >>>>>>> 45f7a18 (	modified:   client/user/src/app/(nonRoot)/apply/_components/ShippingInfo/ShippingInfo.tsx)
+=======
+>>>>>>> 0b79416 (usephoneVerification삭제)
 
   // 휴대폰 입력 변경
   function onPhoneChange(e: React.ChangeEvent<HTMLInputElement>) {
@@ -145,10 +194,14 @@ export function PhoneSection() {
       return
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 0b79416 (usephoneVerification삭제)
     sendVerification(recipient, phone)
     setShowVerificationInput(true)
     setIsVerified(false)
     setVerificationCode('')
+<<<<<<< HEAD
 =======
     try {
       const res = await handleSendAuthCode()
@@ -168,6 +221,8 @@ export function PhoneSection() {
       }
     }
 >>>>>>> 45f7a18 (	modified:   client/user/src/app/(nonRoot)/apply/_components/ShippingInfo/ShippingInfo.tsx)
+=======
+>>>>>>> 0b79416 (usephoneVerification삭제)
   }
 
   // 인증번호 확인 (수동)
