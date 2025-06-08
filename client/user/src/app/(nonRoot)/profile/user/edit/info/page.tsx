@@ -11,11 +11,17 @@ import type {
 } from '@/types/book'
 import { INITIAL_SHIPPING_INFO } from '@/types/book'
 import { useQuery } from '@tanstack/react-query'
-import { Button } from '@tookscan/components'
+import { Button, Icon } from '@tookscan/components'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { FormProvider, useForm } from 'react-hook-form'
+import { FormProvider, useForm, useFormContext } from 'react-hook-form'
+import { usePhoneVerification } from '@/app/(nonRoot)/apply/_components/ShippingInfo/hooks/usePhoneVerification'
+import { formatPhone } from '@tookscan/utils'
+import clsx from 'clsx'
+import { PhoneLimitModal } from '@/app/(nonRoot)/apply/_components/Modal/PhoneLimitModal'
+import { PhoenLimitWarningModal } from '@/app/(nonRoot)/apply/_components/Modal/PhoenLimitWarningModal'
+import { TitleLabel, InputField } from '@tookscan/components'
 
 const stepData = {
   step1: {
@@ -83,6 +89,7 @@ const EditInfoPage = () => {
         ...INITIAL_SHIPPING_INFO,
         phone: userDetail.phone_number || '',
         email: userDetail.email || '',
+        recipient: userDetail.name || '',
         address,
       }
       setShippingInfo(newShippingInfo)

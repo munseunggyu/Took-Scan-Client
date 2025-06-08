@@ -177,7 +177,7 @@ const UserPage = () => {
         <StepSection stepData={stepData} handlePrevPage={handlePrevPage} />
         {/* 계정 정보 */}
         <div>
-          <div className="mb-4 flex items-center">
+          <div className="mb-4 flex items-center justify-between">
             <span className="h3">계정 정보</span>
             <button
               type="button"
@@ -219,7 +219,7 @@ const UserPage = () => {
 
         {/* 기본 정보 */}
         <div>
-          <div className="mb-4 flex items-center">
+          <div className="mb-4 flex items-center justify-between">
             <span className="h3">기본 정보</span>
             <button
               type="button"

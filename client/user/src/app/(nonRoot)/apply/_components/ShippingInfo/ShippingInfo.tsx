@@ -31,6 +31,7 @@ import { EditInfoModal } from '../Modal/EditInfoModal'
 import { TermsAgreementModal } from '../Modal/TermsAgreementModal'
 import Section from '../Step/Section'
 import { mapToShippingInfo, useUserInfoSync } from './hooks/useUserInfoSync'
+import { useForm, FormProvider } from 'react-hook-form'
 
 interface ShippingInfoProps {
   goToNextStep: () => void
@@ -206,58 +207,72 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
     }
   }
 
+  const methods = useForm<ShippingInfoType>({
+    defaultValues: INITIAL_SHIPPING_INFO,
+    mode: 'onChange',
+  })
+
+  useEffect(() => {
+    if (shippingInfo) {
+      methods.reset(shippingInfo)
+    }
+  }, [shippingInfo, methods])
+
   return (
-    <form
-      id="scan-form"
-      onSubmit={(e) => {
-        e.preventDefault()
-        goToNextStep()
-      }}
-      className="flex w-full flex-col gap-4 p-4"
-    >
-      <Section>
-        <div className="flex w-full flex-col gap-4">
-          {/* (1) 수령인 & 회원정보 동일 토글 */}
-          <ConsentLabel
-            content="회원정보와 동일"
-            consentStatus={isSameAsDefault}
-            size="lg"
-            onClick={handleCheckboxToggle}
-          />
+    <FormProvider {...methods}>
+      <form
+        id="scan-form"
+        onSubmit={(e) => {
+          e.preventDefault()
+          goToNextStep()
+        }}
+        className="flex w-full flex-col gap-4 p-4"
+      >
+        <Section>
+          <div className="flex w-full flex-col gap-4">
+            {/* (1) 수령인 & 회원정보 동일 토글 */}
+            <ConsentLabel
+              content="회원정보와 동일"
+              consentStatus={isSameAsDefault}
+              size="lg"
+              onChange={handleCheckboxToggle}
+            />
 
-          {/* (2) 수령인 & 회원정보 동기화 */}
-          <RecipientSection
-            shippingInfo={shippingInfo}
-            handleChange={handleChange}
-          />
+            {/* (2) 수령인 & 회원정보 동기화 */}
+            <RecipientSection
+              shippingInfo={shippingInfo}
+              handleChange={handleChange}
+            />
 
-          {/* (3) 전화번호 */}
-          <PhoneSection />
+            {/* (3) 전화번호 */}
+            <PhoneSection />
 
-          {/* (4) 이메일 */}
-          <EmailSection />
+            {/* (4) 이메일 */}
+            <EmailSection />
 
-          {/* (5) 주소 입력 */}
-          <AddressSection
-            onRequestClick={handleDeliveryRequestClick}
-            deliveryRequest={deliveryRequest}
-            isDirectInput={deliveryRequest === '직접 입력'}
-          />
+            {/* (5) 주소 입력 */}
+            <AddressSection
+              context={context}
+              onRequestClick={handleDeliveryRequestClick}
+              deliveryRequest={deliveryRequest}
+              isDirectInput={deliveryRequest === '직접 입력'}
+            />
 
-          {/* 해당 영역에서 버튼 클릭 시 다음 단계로 이동 */}
-          <BottomActionBar>
-            <Button
-              size="md"
-              className="h2 w-full rounded-none"
-              onClick={handleNext}
-              disabled={!isEmailTested}
-            >
-              다음
-            </Button>
-          </BottomActionBar>
-        </div>
-      </Section>
-    </form>
+            {/* 해당 영역에서 버튼 클릭 시 다음 단계로 이동 */}
+            <BottomActionBar>
+              <Button
+                size="md"
+                className="h2 w-full rounded-none"
+                onClick={handleNext}
+                disabled={!isEmailTested}
+              >
+                다음
+              </Button>
+            </BottomActionBar>
+          </div>
+        </Section>
+      </form>
+    </FormProvider>
   )
 }
 

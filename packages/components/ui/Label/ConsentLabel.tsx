@@ -6,7 +6,7 @@ interface ConsentLabelProps {
   content: string
   consentStatus: boolean
   size: 'sm' | 'lg'
-  onClick?: () => void
+  onChange?: () => void
   moreContent?: string
   onMoreClick?: () => void
 }
@@ -15,7 +15,7 @@ export const ConsentLabel = ({
   content,
   consentStatus,
   size,
-  onClick,
+  onChange,
   moreContent,
   onMoreClick,
 }: ConsentLabelProps) => {
@@ -31,7 +31,7 @@ export const ConsentLabel = ({
           consentStatus ? 'text-blue-primary' : 'text-black-600'
         )}
       >
-        <Checkbox checked={consentStatus} onClick={onClick ?? (() => {})} />
+        <Checkbox checked={consentStatus} onChange={onChange ?? (() => {})} />
         <p>{content}</p>
       </div>
       {moreContent && (

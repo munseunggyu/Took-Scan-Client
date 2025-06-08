@@ -15,6 +15,10 @@ export function PhoneSection() {
   const phone = watch('phone')
   const recipient = watch('recipient')
   const [isEditing, setIsEditing] = useState(false)
+  const { open: openSheet, close: closeSheet } = useBottomSheet()
+  const [verifyBlockEnd, setVerifyBlockEnd] = useState<number | null>(null)
+  const [blockEnd, setBlockEnd] = useState<number | null>(null)
+  const [isModalOpen, setIsModalOpen] = useState(false)
   const { showToast } = useToast()
 
   const [verificationCode, setVerificationCode] = useState('')
@@ -87,6 +91,16 @@ export function PhoneSection() {
   function toggleEdit() {
     setIsEditing((p) => !p)
   }
+
+  // 30분 차단 타이머
+  useEffect(() => {
+    if (verifyBlockEnd && Date.now() < verifyBlockEnd) {
+      const iv = setInterval(() => {
+        if (Date.now() >= verifyBlockEnd) setVerifyBlockEnd(null)
+      }, 1000)
+      return () => clearInterval(iv)
+    }
+  }, [verifyBlockEnd])
 
   // 인증번호 발송
   function onSendClick() {
