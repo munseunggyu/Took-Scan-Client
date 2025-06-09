@@ -45,7 +45,7 @@ export function TermsAgreementModal({
       <div className="flex w-full flex-col px-6 py-3">
         <div className="flex w-full flex-col items-start">
           <div className="flex flex-row items-center gap-2 py-3">
-            <Checkbox checked={allChecked} onClick={handleAllCheck} />
+            <Checkbox checked={allChecked} onChange={handleAllCheck} />
             <span className="h2">툭스캔 주문 약관 전체 동의</span>
           </div>
 
@@ -56,7 +56,7 @@ export function TermsAgreementModal({
             <div key={term.id} className="flex items-center py-1">
               <Checkbox
                 checked={checked[term.id]}
-                onClick={() => handleCheck(term.id)}
+                onChange={() => handleCheck(term.id)}
               />
               <span className="body2 ml-3 flex-1">{term.label}</span>
               <button className="ml-2" type="button">

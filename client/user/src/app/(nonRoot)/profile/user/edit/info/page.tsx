@@ -152,10 +152,15 @@ const EditInfoPage = () => {
                 <PhoneSection />
                 <EmailSection />
                 <AddressSection
+                  handleChange={(key, value) => methods.setValue(key, value)}
+                  context={{ books: [] }}
                   onRequestClick={handleDeliveryRequestClick}
                   deliveryRequest={deliveryRequest}
                   isDirectInput={isDirectInput}
                   skipBooksCheck={true}
+                  isSameAsDefault={false}
+                  onEditClick={() => {}}
+                  defaultInfo={methods.getValues()}
                 />
               </div>
             </div>

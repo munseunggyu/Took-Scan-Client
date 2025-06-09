@@ -14,19 +14,19 @@ import DaumPostcodeEmbed from 'react-daum-postcode'
 import { useFormContext } from 'react-hook-form'
 
 interface AddressSectionProps {
-  handleChange?: (
+  handleChange: (
     key: keyof ShippingInfoType,
     value: string | AddressPayload
   ) => void
-  context?: {
+  context: {
     books: Books[]
   }
-  isSameAsDefault?: boolean
-  onEditClick?: () => void
+  isSameAsDefault: boolean
+  onEditClick: () => void
   onRequestClick: () => void
   deliveryRequest: string
   isDirectInput: boolean
-  defaultInfo?: ShippingInfoType
+  defaultInfo: ShippingInfoType
   skipBooksCheck?: boolean
   hideEditButton?: boolean
 }

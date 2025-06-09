@@ -121,6 +121,7 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
         typeof shippingInfo.is_receive_sms === 'boolean'
           ? shippingInfo.is_receive_sms
           : false,
+      delivery_request: deliveryRequest,
     }
 
     if (hasAddress) {
@@ -250,10 +251,14 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
 
             {/* (5) 주소 입력 */}
             <AddressSection
+              handleChange={handleChange}
               context={context}
               onRequestClick={handleDeliveryRequestClick}
               deliveryRequest={deliveryRequest}
               isDirectInput={deliveryRequest === '직접 입력'}
+              isSameAsDefault={isSameAsDefault}
+              onEditClick={handleSyncUserInfoToggle}
+              defaultInfo={shippingInfo}
             />
 
             {/* 해당 영역에서 버튼 클릭 시 다음 단계로 이동 */}
