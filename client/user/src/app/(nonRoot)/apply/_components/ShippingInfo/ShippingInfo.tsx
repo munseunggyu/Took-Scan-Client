@@ -261,14 +261,16 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
 
           {/* 해당 영역에서 버튼 클릭 시 다음 단계로 이동 */}
           <BottomActionBar>
-            <Button
-              size="md"
-              className="h2 w-full rounded-none"
-              onClick={handleNext}
-              disabled={!isEmailTested}
-            >
-              다음
-            </Button>
+            <div className="px-6 py-5">
+              <Button
+                size="md"
+                className="h2 w-full rounded-none"
+                onClick={handleNext}
+                disabled={!isEmailTested}
+              >
+                다음
+              </Button>
+            </div>
           </BottomActionBar>
         </div>
       </form>
