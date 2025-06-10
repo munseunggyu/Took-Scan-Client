@@ -8,6 +8,7 @@ import clsx from 'clsx'
 import { useEffect, useState } from 'react'
 import { useStepNavigation } from './_hooks/useStepNavigation'
 import { useStepTransition } from './_hooks/useStepTransition'
+import { useApplyFunnelStore } from './_stores/useApplyFunnelStore'
 import { useExitPreventionStore } from './_stores/useExitPreventionStore'
 import type { ApplyStep } from './_types/funnel'
 
@@ -17,6 +18,7 @@ const Apply = () => {
   const { setShowExitModal, setTargetPath } = useExitPreventionStore()
   const { isLogin, isLoading: authIsLoading } = useAuth()
   const [isOnboarding, setIsOnboarding] = useState(false)
+  const { reset } = useApplyFunnelStore()
 
   const stepDetails: Record<ApplyStep, { title: string; description: string }> =
     {
@@ -52,6 +54,12 @@ const Apply = () => {
       goToPrevStep()
     }
   }
+  // 페이지 이탈 시 초기화
+  useEffect(() => {
+    return () => {
+      reset()
+    }
+  }, [])
 
   return (
     <div className="flex w-full flex-col items-center">
