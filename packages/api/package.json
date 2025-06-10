@@ -7,5 +7,9 @@
     "lint": "eslint . --fix",
     "prettier": "prettier '**/*.{js,ts,tsx,json,yaml,md}' --write",
     "format": "pnpm prettier && pnpm lint"
+  },
+  "dependencies": {
+    "@tookscan/config": "workspace:*",
+    "@tookscan/types": "workspace:*"
   }
 }

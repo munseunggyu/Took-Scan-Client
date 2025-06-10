@@ -1,6 +1,5 @@
 export * from './OnedayCard'
 export * from './OrderForm'
-export * from './PricingSection'
 export * from './Restore'
 export * from './RestoreIcon'
 export * from './ShoppingCard'

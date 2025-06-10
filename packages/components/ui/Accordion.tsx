@@ -3,7 +3,8 @@
 import clsx from 'clsx'
 import type { JSX } from 'react'
 import { useState } from 'react'
-import { Checkbox, Icon } from '../../components'
+import { Checkbox } from './Checkbox'
+import { Icon } from './Icon'
 
 interface AccordionProps {
   title: string

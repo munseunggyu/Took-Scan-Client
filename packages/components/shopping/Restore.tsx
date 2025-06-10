@@ -1,6 +1,6 @@
+import { formatWon } from '@tookscan/utils'
 import clsx from 'clsx'
-import { RestoreIcon } from '..'
-import { formatWon } from '../../utils'
+import { RestoreIcon } from './RestoreIcon'
 
 interface RestoreProps {
   title: string

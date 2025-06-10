@@ -1,5 +1,5 @@
-import type { LoginRes, UserInfoRes } from '.'
-import { httpInstance, ssrKyInstance } from '../../config'
+import { httpInstance, ssrKyInstance } from '@tookscan/config'
+import type { LoginRes, UserInfoRes } from '@tookscan/types'
 
 export const userInfo = async (): Promise<UserInfoRes> => {
   if (typeof window === 'undefined') {

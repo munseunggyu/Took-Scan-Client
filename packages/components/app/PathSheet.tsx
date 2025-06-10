@@ -1,8 +1,8 @@
 'use client'
 
+import { useLastPath } from '@tookscan/hooks'
 import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
-import { useLastPath } from '../../hooks/useLastPath'
 
 export const PathSheet = () => {
   const { setLastPath } = useLastPath()

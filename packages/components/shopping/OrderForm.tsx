@@ -1,7 +1,8 @@
+import type { Books } from '@tookscan/types'
+import { formatWon } from '@tookscan/utils'
 import clsx from 'clsx'
-import { InputField, Restore, TitleLabel } from '..'
-import type { Books } from '../../types'
-import { formatWon } from '../../utils'
+import { InputField, TitleLabel } from '../ui'
+import { Restore } from './Restore'
 
 interface Props {
   currentBook: Books

@@ -1,4 +1,4 @@
-import type { Common } from '../../types'
+import type { Common } from '@tookscan/types'
 
 export type AccountType = 'USER' | 'ADMIN' | 'GUEST'
 export type Provider = 'DEFAULT' | 'KAKAO' | 'GOOGLE' | null

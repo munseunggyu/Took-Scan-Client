@@ -1,9 +1,9 @@
 'use client'
 
+import { useBottomSheet } from '@tookscan/hooks'
 import clsx from 'clsx'
 import type { PropsWithChildren } from 'react'
 import { useEffect } from 'react'
-import { useBottomSheet } from '../../../../packages/hooks/useBottomSheet'
 
 export function TabSheet({}: PropsWithChildren) {
   const { isOpen, content, close } = useBottomSheet()
@@ -32,7 +32,7 @@ export function TabSheet({}: PropsWithChildren) {
       <div
         className={clsx(
           'absolute bottom-0 left-0 right-0 w-full bg-white shadow-[0_-4px_24px_rgba(0,0,0,0.2)]',
-          'rounded-t-[40px] overflow-hidden p-0'
+          'overflow-hidden rounded-t-[40px] p-0'
         )}
         onClick={(e) => e.stopPropagation()}
       >

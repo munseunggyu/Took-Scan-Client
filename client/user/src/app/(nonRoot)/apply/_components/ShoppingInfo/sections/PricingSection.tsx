@@ -1,15 +1,10 @@
 'use client'
 
+import { Divider, Icon, Tooltip } from '@tookscan/components'
 import { useState } from 'react'
-import { Divider, Icon, Tooltip } from '..'
-import type { Books } from '../../types'
-import type { Coupon } from '../../types/order'
-import { useEstimatedOrderPrice } from '../../../client/user/src/api/order/queries'
 
 interface Props {
   onedayScan: boolean
-  books: Books[]
-  couponInfo?: Coupon
   documentsPrice?: number
   cuttingPrice?: number
   deliveryPrice?: number
@@ -19,8 +14,6 @@ interface Props {
 
 export const PricingSection = ({
   onedayScan,
-  books,
-  couponInfo,
   documentsPrice,
   cuttingPrice,
   deliveryPrice,
@@ -28,16 +21,6 @@ export const PricingSection = ({
   paymentTotal,
 }: Props) => {
   const [tooltip, setTooltip] = useState(false)
-
-  const { data: response } = useEstimatedOrderPrice({
-    documents: books.map((book) => ({
-      name: book.name,
-      page_count: book.pages || 0,
-      recovery_option: book.restoreOption || 'DISCARD',
-    })),
-    is_one_day_scan: onedayScan,
-    coupon_id: couponInfo?.id,
-  })
 
   return (
     <div className="mt-4 flex flex-col gap-3 bg-white p-8">

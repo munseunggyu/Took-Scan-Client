@@ -1,8 +1,9 @@
 'ues client'
 
+import { useModal } from '@tookscan/hooks'
 import { useCallback } from 'react'
-import { Button, Confirm } from '..'
-import { useModal } from '../../../hooks'
+import { Button } from '../Button'
+import { Confirm } from './Confirm'
 
 let dialogResolve: ((value: boolean) => void) | null = null
 

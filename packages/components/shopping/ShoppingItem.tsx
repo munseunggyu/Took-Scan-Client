@@ -1,9 +1,10 @@
 'use client'
 
+import type { Books } from '@tookscan/types'
+import { calculatePrice, formatWon, oneBookPrice } from '@tookscan/utils'
 import { usePathname, useRouter } from 'next/navigation'
-import { Checkbox, Divider, Icon } from '..'
-import type { Books } from '../../types'
-import { calculatePrice, formatWon, oneBookPrice } from '../../utils'
+import { Checkbox, Divider, Icon } from '../ui'
+
 interface Props {
   book: Books
   toggleBookChecked: (id: string) => void

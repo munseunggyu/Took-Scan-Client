@@ -10,7 +10,8 @@
     "tailwindcss": "^3.4.17",
     "@tookscan/config": "workspace:*",
     "@tookscan/hooks": "workspace:*",
-    "@tookscan/utils": "workspace:*"
+    "@tookscan/utils": "workspace:*",
+    "@tookscan/types": "workspace:*"
   },
   "scripts": {
     "lint": "eslint . --fix",

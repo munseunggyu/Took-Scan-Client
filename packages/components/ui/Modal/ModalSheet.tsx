@@ -1,8 +1,8 @@
 'use client'
 
+import { useModal } from '@tookscan/hooks'
 import clsx from 'clsx'
 import { useEffect } from 'react'
-import { useModal } from '../../../hooks'
 
 export const ModalSheet = () => {
   const { isOpen, content, closeModal, isFullScreen } = useModal()

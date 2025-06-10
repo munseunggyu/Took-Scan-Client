@@ -5,11 +5,11 @@ import {
   BottomActionBar,
   Button,
   OnedayCard,
-  PricingSection,
   ShoppingCard,
 } from '@tookscan/components'
 import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 import { CouponSection } from './sections/CouponSection'
+import { PricingSection } from './sections/PricingSection'
 
 const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
   const {
@@ -59,8 +59,6 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
       </div>
       <PricingSection
         onedayScan={onedayScan}
-        books={checkedBooks}
-        couponInfo={context.couponInfo}
         documentsPrice={priceData.documents_price}
         cuttingPrice={priceData.cutting_price}
         deliveryPrice={priceData.delivery_price}

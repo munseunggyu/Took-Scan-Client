@@ -1,7 +1,8 @@
 'use client'
+
+import { useToast } from '@tookscan/hooks'
 import clsx from 'clsx'
-import { ToggleButton } from '..'
-import { useToast } from '../../hooks/useToast'
+import { ToggleButton } from '../ui'
 
 interface Props {
   onedayScan: boolean

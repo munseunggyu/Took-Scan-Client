@@ -1,5 +1,6 @@
 'use client'
-import type { ScanStatus } from '../../../types/order'
+
+import type { ScanStatus } from '@tookscan/types'
 
 const tagStyles = {
   UNABLE: {
