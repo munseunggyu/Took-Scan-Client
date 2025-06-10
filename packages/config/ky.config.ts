@@ -1,4 +1,5 @@
 import ky from 'ky'
+import { CustomApiError, type ErrorRes } from '../types'
 
 const createApiClient = (
   prefixUrl: string,
@@ -14,6 +15,16 @@ const createApiClient = (
     },
     credentials: 'include',
     throwHttpErrors: false,
+    hooks: {
+      afterResponse: [
+        async (request, options, response) => {
+          if (!response.ok) {
+            const error: ErrorRes = await response.json()
+            throw new CustomApiError(error.error)
+          }
+        },
+      ],
+    },
   })
 }
 

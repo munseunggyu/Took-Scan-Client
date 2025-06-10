@@ -1,5 +1,6 @@
 export * from './api'
 export * from './common'
+export * from './error'
 export * from './order'
 export * from './shopping'
 export * from './term'
