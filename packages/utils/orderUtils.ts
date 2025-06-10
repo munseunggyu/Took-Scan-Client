@@ -18,7 +18,7 @@ export const restoreOptions = new Map([
   [
     'SPRING',
     {
-      label: '스프링 제본',
+      label: '스프링으로 묶어서 받음',
       type: 'SPRING',
       price: 4000,
     },
