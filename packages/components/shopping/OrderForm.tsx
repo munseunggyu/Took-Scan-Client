@@ -1,14 +1,17 @@
 import type { Books } from '@tookscan/types'
 import { formatWon } from '@tookscan/utils'
 import clsx from 'clsx'
-import { InputField, TitleLabel } from '../ui'
-import { Restore } from './Restore'
+import { InputField, Restore, TitleLabel } from '..'
+import MaxBookNotice from '../../../client/user/src/app/(nonRoot)/apply/_components/Step/MaxBookNotice'
+import type { Books } from '../../types'
+import { formatWon } from '../../utils'
 
 interface Props {
   currentBook: Books
   handleChange: (key: keyof Books, value: string | number | undefined) => void
   bookNameError: boolean
   bookPagesError: boolean
+  totalBooks: number
 }
 
 const restoreOptions = [
@@ -31,6 +34,7 @@ export const OrderForm = ({
   handleChange,
   bookNameError,
   bookPagesError,
+  totalBooks,
 }: Props) => {
   const hasInvalidChar = hasSingleConsonantOrVowel(currentBook.name)
 
@@ -122,6 +126,7 @@ export const OrderForm = ({
           *스프링으로 묶어서 받을 경우, 스프링 제단 비용이 발생해요.
         </p>
       </div>
+      {totalBooks === 0 && <MaxBookNotice />}
     </>
   )
 }

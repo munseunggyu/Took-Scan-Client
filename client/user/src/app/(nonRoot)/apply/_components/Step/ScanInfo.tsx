@@ -129,6 +129,7 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
         handleChange={(key, value) => handleChange(key as keyof Books, value)}
         bookNameError={bookNameError}
         bookPagesError={bookPagesError}
+        totalBooks={context.books.length}
       />
       <BottomActionBar>
         {/* EditMode이면서 책이 하나만 있는경우  */}
