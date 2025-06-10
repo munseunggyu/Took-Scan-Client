@@ -10,8 +10,5 @@
   },
   "dependencies": {
     "@tookscan/config": "workspace:*"
-  },
-  "devDependencies": {
-    "typescript": "^5"
   }
 }

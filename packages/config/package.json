@@ -7,8 +7,5 @@
     "lint": "eslint . --fix",
     "prettier": "prettier '**/*.{js,ts,tsx,json,yaml,md}' --write",
     "format": "pnpm prettier && pnpm lint"
-  },
-  "devDependencies": {
-    "typescript": "^5"
   }
 }
