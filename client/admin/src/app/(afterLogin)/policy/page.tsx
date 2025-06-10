@@ -19,10 +19,9 @@ const PolicyPage = () => {
   const queryKey = [type + '_Terms']
   const { data, isLoading } = useQuery({
     queryKey,
-    queryFn: () => {
-      return fetchTerms(type)
-    },
+    queryFn: () => fetchTerms(type),
     staleTime: 20 * 1000,
+    enabled: false, // TODO TEMP
   })
 
   const [termsData, setTermsData] = useState<Term[] | null>(null)
