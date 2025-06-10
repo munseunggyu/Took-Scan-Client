@@ -23,7 +23,7 @@ export const TitleLabel = ({
     >
       <h2
         className={clsx(
-          'btn1 flex gap-1 font-semibold leading-[1.5rem] tracking-[-0.00281rem]',
+          'h3 flex gap-1 tracking-[-0.00281rem]',
           type === 'disabled' && 'text-black-200',
           type !== 'disabled' && 'text-black-800'
         )}
