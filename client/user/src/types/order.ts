@@ -1,5 +1,5 @@
+import type { Address } from '@/api/auth'
 import type { EasyPaymentProvider, PaymentMethod } from '@tookscan/types'
-import type { Address } from './api'
 
 export type OrderStatus =
   | 'APPLY_COMPLETED'

@@ -1,10 +1,9 @@
 'use client'
 
-import { getUserSummaries } from '@/api'
-import type { UserSummariesResponse } from '@/types/api/user'
+import type { UserSummariesResponse } from '@/api/auth'
+import { useUserSummaries } from '@/api/auth/queries'
 import type { ShippingInfo as ShippingInfoType } from '@/types/book'
 import { INITIAL_SHIPPING_INFO } from '@/types/book'
-import { useQuery } from '@tanstack/react-query'
 import { formatPhone } from '@tookscan/utils'
 import { useCallback, useEffect, useState } from 'react'
 
@@ -17,19 +16,17 @@ export function useUserInfoSync(
     INITIAL_SHIPPING_INFO
   )
 
-  const { data, isLoading, isError } = useQuery({
-    queryKey: ['userSummaries'],
-    queryFn: getUserSummaries,
-    staleTime: 5 * 60_000,
-    select: (data) => (data ? mapToShippingInfo(data) : INITIAL_SHIPPING_INFO),
-  })
+  const { data, isLoading, isError } = useUserSummaries()
 
   useEffect(() => {
     if (data) {
-      setDefaultInfo(data)
+      setDefaultInfo(mapToShippingInfo(data))
       if (isSameAsDefault) {
-        setShippingInfo(data)
+        setShippingInfo(mapToShippingInfo(data))
       }
+    } else {
+      setDefaultInfo(INITIAL_SHIPPING_INFO)
+      setShippingInfo(INITIAL_SHIPPING_INFO)
     }
   }, [data, isSameAsDefault, setShippingInfo])
 

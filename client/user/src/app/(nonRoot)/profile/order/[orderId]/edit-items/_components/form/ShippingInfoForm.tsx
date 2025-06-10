@@ -1,7 +1,7 @@
 'use client'
 
 import { useOrderDetail } from '@/api'
-import type { Address } from '@/types'
+import type { Address } from '@/api/auth'
 import { Button } from '@tookscan/components'
 import { DELIVERY_OPTIONS } from '@tookscan/utils'
 import { useParams } from 'next/navigation'

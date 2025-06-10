@@ -13,6 +13,7 @@ import type {
   FindSerialIdRes,
   PWFetchRes,
   SendAuthCodeRes,
+  UserSummariesResponse,
   VerifyAuthCodeRes,
 } from '.'
 
@@ -154,4 +155,9 @@ export const signUpIDCheck = async (
   return httpInstance
     .get(`auth/existence/serial-id?${params.toString()}`)
     .json()
+}
+
+export const getUserSummaries = async (): Promise<UserSummariesResponse> => {
+  const response = await httpInstance.get('users/summaries')
+  return response.json()
 }

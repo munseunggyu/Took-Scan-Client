@@ -2,20 +2,12 @@ import type {
   UserDetailFetchRequest,
   UserDetailFetchRes,
   UserDetailRes,
-  UserSummariesResponse,
   testEmailRes,
   testPWRes,
   testedEmailRes,
 } from '@/types'
 import { httpInstance } from '@tookscan/config'
 
-export const getUserSummaries = async (): Promise<
-  UserSummariesResponse['data'] | null
-> => {
-  const response = await httpInstance.get('users/summaries')
-  const result: UserSummariesResponse = await response.json()
-  return result?.data ?? null
-}
 export const getUserDetail = async (): Promise<
   UserDetailRes['data'] | null
 > => {

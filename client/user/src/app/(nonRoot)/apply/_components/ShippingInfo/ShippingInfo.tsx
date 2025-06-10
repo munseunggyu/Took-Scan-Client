@@ -10,14 +10,13 @@ import type {
   AddressPayload,
   ShippingInfo as ShippingInfoType,
 } from '@/types/book'
-import { useQuery } from '@tanstack/react-query'
 import { BottomActionBar, Button } from '@tookscan/components'
 import { hasNonDropBooks } from '@tookscan/utils'
 import { debounce } from 'lodash'
 import React, { useEffect, useMemo, useState } from 'react'
 import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 
-import { getUserSummaries } from '@/api'
+import { useUserSummaries } from '@/api/auth/queries'
 import { updateUserDetail } from '@/api/user'
 import { useOrderMutation } from '@/app/(nonRoot)/apply/_hooks/useOrderMutation'
 import type { UserDetailFetchRequest } from '@/types/api/user'
@@ -25,13 +24,12 @@ import { INITIAL_SHIPPING_INFO } from '@/types/book'
 import { ConsentLabel } from '@tookscan/components'
 import { useBottomSheet } from '@tookscan/hooks/useBottomSheet'
 import { useRouter } from 'next/navigation'
+import { FormProvider, useForm } from 'react-hook-form'
 import { makeOrderRequest } from '../../_hooks/MakeOrderRequest'
 import { DeliveryRequestModal } from '../Modal/DeliveryRequest'
 import { EditInfoModal } from '../Modal/EditInfoModal'
 import { TermsAgreementModal } from '../Modal/TermsAgreementModal'
-import Section from '../Step/Section'
 import { mapToShippingInfo, useUserInfoSync } from './hooks/useUserInfoSync'
-import { useForm, FormProvider } from 'react-hook-form'
 
 interface ShippingInfoProps {
   goToNextStep: () => void
@@ -45,19 +43,12 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
   })
   const [deliveryRequest, setDeliveryRequest] = useState('')
 
-  const { data } = useQuery({
-    queryKey: ['userSummaries'],
-    queryFn: async () => {
-      const res = await getUserSummaries()
-
-      return res
-    },
-    select: (data) => (data ? mapToShippingInfo(data) : INITIAL_SHIPPING_INFO),
-  })
-
+  const { data } = useUserSummaries()
   useEffect(() => {
     if (data) {
-      setShippingInfo(data)
+      setShippingInfo(mapToShippingInfo(data))
+    } else {
+      setShippingInfo(INITIAL_SHIPPING_INFO)
     }
   }, [data])
 
@@ -225,18 +216,20 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
           e.preventDefault()
           goToNextStep()
         }}
-        className="flex w-full flex-col gap-4 p-4"
+        className="mb-[48px] flex w-full flex-col gap-4"
       >
-        <Section>
-          <div className="flex w-full flex-col gap-4">
-            {/* (1) 수령인 & 회원정보 동일 토글 */}
+        <div className="flex w-full flex-col gap-4">
+          {/* (1) 수령인 & 회원정보 동일 토글 */}
+          <div className="py-2">
             <ConsentLabel
               content="회원정보와 동일"
               consentStatus={isSameAsDefault}
               size="lg"
               onChange={handleCheckboxToggle}
             />
+          </div>
 
+          <div className="space-y-8 py-3">
             {/* (2) 수령인 & 회원정보 동기화 */}
             <RecipientSection
               shippingInfo={shippingInfo}
@@ -244,10 +237,14 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
             />
 
             {/* (3) 전화번호 */}
-            <PhoneSection />
+            <div className="space-y-2">
+              <PhoneSection />
+            </div>
 
             {/* (4) 이메일 */}
-            <EmailSection onEmailTested={setIsEmailTested} />
+            <div className="space-y-2">
+              <EmailSection onEmailTested={setIsEmailTested} />
+            </div>
 
             {/* (5) 주소 입력 */}
             <AddressSection
@@ -260,20 +257,20 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
               onEditClick={handleSyncUserInfoToggle}
               defaultInfo={shippingInfo}
             />
-
-            {/* 해당 영역에서 버튼 클릭 시 다음 단계로 이동 */}
-            <BottomActionBar>
-              <Button
-                size="md"
-                className="h2 w-full rounded-none"
-                onClick={handleNext}
-                disabled={!isEmailTested}
-              >
-                다음
-              </Button>
-            </BottomActionBar>
           </div>
-        </Section>
+
+          {/* 해당 영역에서 버튼 클릭 시 다음 단계로 이동 */}
+          <BottomActionBar>
+            <Button
+              size="md"
+              className="h2 w-full rounded-none"
+              onClick={handleNext}
+              disabled={!isEmailTested}
+            >
+              다음
+            </Button>
+          </BottomActionBar>
+        </div>
       </form>
     </FormProvider>
   )

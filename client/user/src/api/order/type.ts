@@ -1,12 +1,12 @@
+import type { Address } from '@/api/auth'
+import type { Common, PageInfo } from '@tookscan/types'
 import type {
-  Address,
   Coupon,
   Order,
   OrderDetail,
   OrderStatus,
   RecoveryOption,
 } from '../../types'
-import type { Common, PageInfo } from '@tookscan/types'
 
 export interface OrderRequest {
   documents: {

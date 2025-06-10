@@ -1,8 +1,8 @@
 'use client'
 
-import { getUserSummaries, useOrderDetail, useUpdateOrderInfo } from '@/api'
-import type { Address } from '@/types'
-import { useQuery } from '@tanstack/react-query'
+import { useOrderDetail, useUpdateOrderInfo } from '@/api'
+import type { Address } from '@/api/auth'
+import { useUserSummaries } from '@/api/auth/queries'
 import { Icon, InputField } from '@tookscan/components'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
 import { DELIVERY_OPTIONS, formatPhone } from '@tookscan/utils'
@@ -36,10 +36,7 @@ export default function EditOrderInfoForm({ orderId }: Props) {
 
   const { data } = useOrderDetail(orderId)
 
-  const { data: userInfo } = useQuery({
-    queryKey: ['user'],
-    queryFn: getUserSummaries,
-  })
+  const { data: userInfo } = useUserSummaries()
 
   const order = data?.data
   const isDeleveryOption = DELIVERY_OPTIONS.slice(1, -1).includes(

@@ -1,23 +1,5 @@
+import type { Address } from '@/api/auth'
 import type { Common } from '@tookscan/types'
-
-export type Address = {
-  address_name: string
-  region_1depth_name: string
-  region_2depth_name: string
-  region_3depth_name: string
-  region_4depth_name?: string
-  address_detail: string
-  longitude: number
-  latitude: number
-  zone_code: string
-}
-
-export type UserSummariesResponse = Common<{
-  name: string
-  phone_number: string
-  email?: string
-  address?: Address
-}>
 
 export type UserDetailRes = Common<{
   name: string
