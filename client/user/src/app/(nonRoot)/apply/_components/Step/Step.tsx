@@ -22,12 +22,7 @@ const StepSheet = ({ step, goToNextStep }: StepSheetProps) => {
 
   return (
     <div>
-      <div
-        className={clsx(
-          'mx-auto flex w-full flex-col gap-12 rounded-xl',
-          step === 'Step2' ? 'bg-blue-secondary' : 'bg-white'
-        )}
-      >
+      <div className={clsx('mx-auto flex w-full flex-col gap-12 rounded-xl')}>
         {renderStepContent()}
       </div>
     </div>

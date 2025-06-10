@@ -64,7 +64,7 @@ const Apply = () => {
           'py-8'
         )}
       >
-        <div className={clsx('w-full', step === 'Step2' ? 'px-4' : '')}>
+        <div className={clsx('w-full', step === 'Step2' ? 'px-6' : '')}>
           <StepSection
             stepData={stepDetails}
             currentStep={step}

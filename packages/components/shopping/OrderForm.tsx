@@ -126,7 +126,7 @@ export const OrderForm = ({
           *스프링으로 묶어서 받을 경우, 스프링 제단 비용이 발생해요.
         </p>
       </div>
-      {totalBooks === 0 && <MaxBookNotice />}
+      {totalBooks === 20 && <MaxBookNotice />}
     </>
   )
 }

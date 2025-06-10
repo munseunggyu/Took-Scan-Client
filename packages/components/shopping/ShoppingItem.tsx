@@ -3,8 +3,14 @@
 import type { Books } from '@tookscan/types'
 import { calculatePrice, formatWon, oneBookPrice } from '@tookscan/utils'
 import { usePathname, useRouter } from 'next/navigation'
-import { Checkbox, Divider, Icon } from '../ui'
-
+import { Checkbox, Divider, Icon } from '..'
+import type { Books } from '../../types'
+import {
+  calculatePrice,
+  formatWon,
+  oneBookPrice,
+  restoreOptions,
+} from '../../utils'
 interface Props {
   book: Books
   toggleBookChecked: (id: string) => void
@@ -20,12 +26,12 @@ export const ShoppingItem = ({ book, toggleBookChecked }: Props) => {
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1">
         <Checkbox
           checked={book.isChecked}
           onChange={() => toggleBookChecked(book.id ?? '')}
         />
-        <p>{book.name}</p>
+        <p className="btn1">{book.name}</p>
         <button onClick={moveToEdit} className="ml-auto">
           <Icon
             className="text-text-alternative"
@@ -36,17 +42,23 @@ export const ShoppingItem = ({ book, toggleBookChecked }: Props) => {
         </button>
       </div>
       <Divider />
-      <div className="text-text-alternative caption1 flex">
-        <p className="">
-          {book.pages}페이지/(+{formatWon(oneBookPrice(book))}) /{' '}
-          {{
-            DISCARD: '받지않음 (+0원)',
-            RAW: '낱장 (+0원)',
-            SPRING: '스프링 (+4,000원)',
-            '': '',
-          }[book.restoreOption ?? ''] || ''}
-        </p>
-      </div>
+      <ul className="text-text-alternative body2 list-none p-0">
+        <li className="flex justify-between">
+          <span>페이지수: {formatWon(book.pages, false)}P</span>
+          <span>+{formatWon(oneBookPrice(book))}</span>
+        </li>
+        <li className="flex justify-between">
+          <span>
+            복원 옵션: {restoreOptions.get(book.restoreOption ?? '')?.label}
+          </span>
+          <span>
+            +
+            {formatWon(
+              restoreOptions.get(book.restoreOption ?? '')?.price ?? 0
+            )}
+          </span>
+        </li>
+      </ul>
       <div className="btn1 text-end">{formatWon(calculatePrice(book))}</div>
     </div>
   )

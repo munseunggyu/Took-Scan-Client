@@ -2,6 +2,10 @@
 
 import { Divider, Icon, Tooltip } from '@tookscan/components'
 import { useState } from 'react'
+import { Divider, Icon, Tooltip } from '..'
+import { useEstimatedOrderPrice } from '../../../client/user/src/api/order/queries'
+import type { Books } from '../../types'
+import type { Coupon } from '../../types/order'
 
 interface Props {
   onedayScan: boolean
@@ -22,8 +26,18 @@ export const PricingSection = ({
 }: Props) => {
   const [tooltip, setTooltip] = useState(false)
 
+  useEstimatedOrderPrice({
+    documents: books.map((book) => ({
+      name: book.name,
+      page_count: book.pages || 0,
+      recovery_option: book.restoreOption || 'DISCARD',
+    })),
+    is_one_day_scan: onedayScan,
+    coupon_id: couponInfo?.id,
+  })
+
   return (
-    <div className="mt-4 flex flex-col gap-3 bg-white p-8">
+    <div className="flex flex-col gap-3 bg-white">
       <p className="btn1">최종 예상 금액</p>
       <Divider />
       <div className="text-text-alternative body2 flex flex-col gap-2">
@@ -52,7 +66,7 @@ export const PricingSection = ({
                     id="infoCircle"
                     width={16}
                     height={16}
-                    className="relative"
+                    className="text-blue-primary relative"
                   />
                   <span className="btn1">
                     택배 무게에 따라 배송비가 측정돼요

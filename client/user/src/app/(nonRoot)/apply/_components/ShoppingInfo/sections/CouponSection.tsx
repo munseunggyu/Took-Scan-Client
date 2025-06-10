@@ -2,6 +2,7 @@
 
 import { applyCoupon } from '@/api'
 import { Button, InputField } from '@tookscan/components'
+import { isCustomApiError } from '@tookscan/types'
 import { discountCost, formatWon } from '@tookscan/utils'
 import clsx from 'clsx'
 import { useEffect, useState } from 'react'
@@ -32,8 +33,12 @@ export function CouponSection() {
         setMsg('쿠폰 적용에 실패했습니다.')
       }
     } catch (error) {
-      if (error instanceof Error) {
-        setMsg(error.message)
+      if (isCustomApiError(error)) {
+        if (error.getCode() === 40415) {
+          setMsg('쿠폰 코드를 다시 확인해주세요.')
+        } else {
+          setMsg(error.getMessage())
+        }
       } else {
         setMsg('쿠폰 적용에 실패했습니다.')
       }
@@ -53,34 +58,38 @@ export function CouponSection() {
     }
   }, [couponInfo, context.books])
   return (
-    <div className="space-y-2 rounded-xl bg-white p-4">
-      <div className="space-y-[2px]">
-        <strong className="btn1">할인 쿠폰</strong>
-        <p className="text-text-alternative caption1">
-          쿠폰코드를 입력하면 즉시 할인혜택이 적용됩니다.
-        </p>
+    <div className="space-y-1 rounded-xl bg-white">
+      <div className="space-y-2">
+        <div className="space-y-[2px]">
+          <strong className="h3">할인 쿠폰</strong>
+          <p className="text-text-alternative caption1">
+            쿠폰코드를 입력하면 즉시 할인혜택이 적용됩니다.
+          </p>
+        </div>
+        <div className="flex w-full flex-row gap-2">
+          <InputField
+            type="text"
+            className="max-w-full"
+            value={coupon}
+            onChange={handleChangeCoupon}
+            placeholder="쿠폰 코드"
+            disabled={aleadyApplied}
+          />
+          <Button
+            size="md"
+            disabled={coupon.length < 10 || aleadyApplied}
+            onClick={handleApplyCoupon}
+            className="h-[46px] min-w-[104px]"
+            variant="secondary"
+          >
+            <p className="btn1">확인</p>
+          </Button>
+        </div>
       </div>
-      <div className="flex w-full flex-row gap-2">
-        <InputField
-          type="text"
-          className="max-w-full"
-          value={coupon}
-          onChange={handleChangeCoupon}
-          placeholder="쿠폰 코드"
-          disabled={aleadyApplied}
-        />
-        <Button
-          size="md"
-          disabled={coupon.length < 10 || aleadyApplied}
-          onClick={handleApplyCoupon}
-          className="whitespace-nowrap"
-        >
-          <p className="btn1">쿠폰 적용</p>
-        </Button>
-      </div>
+
       <p
         className={clsx(
-          'caption1',
+          'caption1 mt-[-4px]',
           aleadyApplied ? 'text-blue-primary' : 'text-error'
         )}
       >

@@ -15,14 +15,13 @@ export const OnedayCard = ({ onedayScan, setOnedayScan }: Props) => {
   return (
     <div
       className={clsx(
-        'space-y-[10px] rounded-[10px] border bg-white p-4',
-        onedayScan ? 'border-blue-primary' : 'border-text-disable'
+        'border-blue-primary bg-blue-secondary space-y-[10px] rounded-[10px] border p-4'
       )}
     >
       <div>
         <strong className="text-blue-primary btn1">하루 더 빠르게!</strong>
         <p className="h2 flex items-center gap-0.5">
-          <span className="relative top-[0.5px]">원데이 스캔 신청하기</span>
+          <span className="h2 relative top-[0.5px]">원데이 스캔 신청하기</span>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="12"
@@ -39,8 +38,8 @@ export const OnedayCard = ({ onedayScan, setOnedayScan }: Props) => {
       </div>
       <div className="flex items-center justify-between">
         <p className="text-text-alternative caption1">
-          페이지당 5원 추가 시 <br />
-          PDF를 하루 일찍 받아볼 수 있어요.
+          페이지당 5원 추가 시 PDF를 <br />
+          하루 일찍 받아볼 수 있어요.
         </p>
         <ToggleButton
           checked={onedayScan}
