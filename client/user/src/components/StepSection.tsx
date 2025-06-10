@@ -23,10 +23,10 @@ const StepSection = ({ handlePrevPage, stepData, currentStep }: Props) => {
       >
         이전
       </Button>
-      <div className="py-4">
+      <div className="space-y-2 py-4">
         {totalSteps > 1 && (
           // 한 단계일 때는 표시하지 않음
-          <div className="mb-2 flex items-center gap-2">
+          <div className="flex items-center gap-2">
             {Array.from({ length: totalSteps }, (_, index) => (
               <div
                 key={stepKeys[index]}
@@ -46,7 +46,7 @@ const StepSection = ({ handlePrevPage, stepData, currentStep }: Props) => {
           {stepData[currentStepKey].title || '잘못된 단계입니다.'}
         </p>
         {stepData[currentStepKey]?.description && (
-          <p className="text-text-alternative body2 !mt-1 whitespace-break-spaces">
+          <p className="text-text-alternative body2 whitespace-break-spaces">
             {stepData[currentStepKey].description}
           </p>
         )}

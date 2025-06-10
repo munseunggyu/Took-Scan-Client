@@ -21,7 +21,7 @@ const Apply = () => {
   const stepDetails: Record<ApplyStep, { title: string; description: string }> =
     {
       Step1: {
-        title: '주문서를 작성해주세요.',
+        title: '주문서를\n작성해주세요',
         description: 'PDF로 변환할 책 정보를 입력해주세요.',
       },
       Step2: {
@@ -60,8 +60,8 @@ const Apply = () => {
       <div
         className={clsx(
           'flex w-full max-w-[72rem] flex-col items-center',
-          step === 'Step2' ? '' : 'px-4',
-          'py-8 sm:py-16 md:py-20'
+          step === 'Step2' ? '' : 'px-6',
+          'py-8'
         )}
       >
         <div className={clsx('w-full', step === 'Step2' ? 'px-4' : '')}>
@@ -72,8 +72,7 @@ const Apply = () => {
           />
         </div>
 
-        {/* 데스크톱(LG 이상)에서 row 레이아웃 */}
-        <div className="flex w-full flex-col items-start lg:flex-row lg:gap-4 xl:gap-12">
+        <div className="flex w-full flex-col items-start">
           <div
             className={clsx(
               'w-full transition-all duration-300',

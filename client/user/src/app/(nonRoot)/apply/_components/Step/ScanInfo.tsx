@@ -123,7 +123,7 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
   }, [editMode])
 
   return (
-    <form className="flex w-full flex-col gap-[14px] px-4 py-6">
+    <form className="mb-[48px] flex w-full flex-col py-6">
       <OrderForm
         currentBook={currentBook}
         handleChange={(key, value) => handleChange(key as keyof Books, value)}
@@ -132,7 +132,7 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
       />
       <BottomActionBar>
         {/* EditMode이면서 책이 하나만 있는경우  */}
-        <div className="flex">
+        <div className="flex gap-2 px-6 py-5">
           {context.books.length < 20 && (
             <Button
               size="md"
@@ -143,7 +143,7 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
                   : 'secondary'
               }
               onClick={handleCart}
-              className="h2 w-full rounded-none font-semibold"
+              className="h2 w-full font-semibold"
               disabled={!isAddBookValid}
             >
               {!isShowPrice && hasBooks
@@ -156,7 +156,7 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
             <Button
               size="md"
               variant="primary"
-              className="h2 w-full rounded-none"
+              className="h2 w-full"
               onClick={goToNextStep}
             >
               주문 확인하기 ({context.books?.length})
