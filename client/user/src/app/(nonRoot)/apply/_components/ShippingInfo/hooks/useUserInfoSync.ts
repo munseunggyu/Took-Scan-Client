@@ -5,67 +5,58 @@ import { useUserSummaries } from '@/api/auth/queries'
 import type { ShippingInfo as ShippingInfoType } from '@/types/book'
 import { INITIAL_SHIPPING_INFO } from '@/types/book'
 import { formatPhone } from '@tookscan/utils'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState, useRef } from 'react'
 
 export function useUserInfoSync(
   shippingInfo: ShippingInfoType,
-  setShippingInfo: (key: keyof ShippingInfoType, value: any) => void
+  setShippingInfo: (
+    key: keyof ShippingInfoType,
+    value: ShippingInfoType[keyof ShippingInfoType]
+  ) => void
 ) {
   const [isSameAsDefault, setIsSameAsDefault] = useState(true)
   const [defaultInfo, setDefaultInfo] = useState<ShippingInfoType>(
     INITIAL_SHIPPING_INFO
   )
   const isInitialMount = useRef(true)
-  const prevIsSameAsDefault = useRef(isSameAsDefault)
 
   const { data } = useUserSummaries()
 
-  // userSummaries 데이터가 변경될 때만 defaultInfo 업데이트
+  // 초기 데이터 설정
   useEffect(() => {
-    if (data) {
+    if (data && isInitialMount.current) {
       const mappedInfo = mapToShippingInfo(data)
       setDefaultInfo(mappedInfo)
-    }
-  }, [data])
-
-  // isSameAsDefault가 변경될 때만 shippingInfo 업데이트
-  useEffect(() => {
-    if (prevIsSameAsDefault.current !== isSameAsDefault) {
       if (isSameAsDefault) {
-        // 체크박스 체크 시 defaultInfo 값으로 설정
+        Object.entries(mappedInfo).forEach(([key, value]) => {
+          setShippingInfo(key as keyof ShippingInfoType, value)
+        })
+      }
+      isInitialMount.current = false
+    }
+  }, [data, isSameAsDefault, setShippingInfo])
+
+  const handleSyncUserInfoToggle = useCallback(() => {
+    setIsSameAsDefault((prev) => {
+      const next = !prev
+      if (next) {
         Object.entries(defaultInfo).forEach(([key, value]) => {
           setShippingInfo(key as keyof ShippingInfoType, value)
         })
       } else {
-        // 체크박스 해제 시 빈 값으로 설정
         Object.entries(INITIAL_SHIPPING_INFO).forEach(([key, value]) => {
           setShippingInfo(key as keyof ShippingInfoType, value)
         })
       }
-      prevIsSameAsDefault.current = isSameAsDefault
-    }
-  }, [isSameAsDefault, defaultInfo, setShippingInfo])
-
-  // 초기 마운트 시에만 shippingInfo 초기화
-  useEffect(() => {
-    if (isInitialMount.current && data) {
-      const mappedInfo = mapToShippingInfo(data)
-      Object.entries(mappedInfo).forEach(([key, value]) => {
-        setShippingInfo(key as keyof ShippingInfoType, value)
-      })
-      isInitialMount.current = false
-    }
-  }, [data, setShippingInfo])
-
-  const handleSyncUserInfoToggle = useCallback(() => {
-    setIsSameAsDefault((prev) => !prev)
-  }, [])
+      return next
+    })
+  }, [defaultInfo, setShippingInfo])
 
   const handleEditClick = useCallback(() => {
-    if (isSameAsDefault) {
-      setIsSameAsDefault(false)
-    }
-  }, [isSameAsDefault])
+    Object.entries(defaultInfo).forEach(([key, value]) => {
+      setShippingInfo(key as keyof ShippingInfoType, value)
+    })
+  }, [defaultInfo, setShippingInfo])
 
   return {
     isSameAsDefault,

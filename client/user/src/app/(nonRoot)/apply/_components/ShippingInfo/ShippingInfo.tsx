@@ -75,9 +75,15 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
     handleSyncUserInfoToggle,
     handleEditClick,
     defaultInfo,
-  } = useUserInfoSync(formValues, (key: keyof ShippingInfoType, value: any) => {
-    setValue(key, value, { shouldValidate: true })
-  })
+  } = useUserInfoSync(
+    formValues,
+    (
+      key: keyof ShippingInfoType,
+      value: ShippingInfoType[keyof ShippingInfoType]
+    ) => {
+      setValue(key, value, { shouldValidate: true })
+    }
+  )
 
   // 초기 마운트 시에만 deliveryRequest 설정
   useEffect(() => {
