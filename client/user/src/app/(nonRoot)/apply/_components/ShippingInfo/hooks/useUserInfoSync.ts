@@ -36,6 +36,17 @@ export function useUserInfoSync(
     }
   }, [data, isSameAsDefault, setShippingInfo])
 
+  // shippingInfo가 변경될 때마다 defaultInfo와 비교하여 isSameAsDefault 업데이트
+  useEffect(() => {
+    if (!isInitialMount.current) {
+      const isDifferent = Object.entries(defaultInfo).some(([key, value]) => {
+        const currentValue = shippingInfo[key as keyof ShippingInfoType]
+        return JSON.stringify(currentValue) !== JSON.stringify(value)
+      })
+      setIsSameAsDefault(!isDifferent)
+    }
+  }, [shippingInfo, defaultInfo])
+
   const handleSyncUserInfoToggle = useCallback(() => {
     setIsSameAsDefault((prev) => {
       const next = !prev
