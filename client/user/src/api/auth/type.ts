@@ -46,4 +46,5 @@ export type UserSummariesResponse = Common<{
   phone_number: string
   email?: string
   address?: Address
+  delivery_request?: string
 }>
