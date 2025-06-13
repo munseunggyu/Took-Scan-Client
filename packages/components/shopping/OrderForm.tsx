@@ -3,8 +3,6 @@ import { formatWon } from '@tookscan/utils'
 import clsx from 'clsx'
 import { InputField, Restore, TitleLabel } from '..'
 import MaxBookNotice from '../../../client/user/src/app/(nonRoot)/apply/_components/Step/MaxBookNotice'
-import type { Books } from '../../types'
-import { formatWon } from '../../utils'
 
 interface Props {
   currentBook: Books
