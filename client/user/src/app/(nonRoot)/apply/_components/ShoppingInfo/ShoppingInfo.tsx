@@ -4,7 +4,6 @@ import { useEstimatedOrderPrice } from '@/api/order/queries'
 import {
   BottomActionBar,
   Button,
-  Divider,
   OnedayCard,
   ShoppingCard,
 } from '@tookscan/components'
@@ -47,8 +46,8 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
     checkedBooks.length === 0 ? zeroPrice : (response?.data ?? zeroPrice)
 
   return (
-    <div className="mb-[48px]">
-      <div className="mb-8 flex flex-col gap-4 px-6">
+    <div>
+      <div className="flex flex-col gap-2 px-4">
         <ShoppingCard
           toggleBookChecked={toggleBookChecked}
           toggleAllBookChecked={toggleAllBookChecked}
@@ -56,36 +55,26 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
           checkedBooks={checkedBooks}
         />
         <OnedayCard onedayScan={onedayScan} setOnedayScan={setOnedayScan} />
-      </div>
-      <Divider size="md" />
-      <div className="px-8 py-6 pb-4">
         <CouponSection />
       </div>
-      <Divider size="md" />
-      <div className="px-6 py-8">
-        <PricingSection
-          onedayScan={onedayScan}
-          books={checkedBooks}
-          couponInfo={context.couponInfo}
-          documentsPrice={priceData.documents_price}
-          cuttingPrice={priceData.cutting_price}
-          deliveryPrice={priceData.delivery_price}
-          oneDayScanPrice={priceData.one_day_scan_price}
-          paymentTotal={priceData.payment_total}
-        />
-      </div>
+      <PricingSection
+        onedayScan={onedayScan}
+        documentsPrice={priceData.documents_price}
+        cuttingPrice={priceData.cutting_price}
+        deliveryPrice={priceData.delivery_price}
+        oneDayScanPrice={priceData.one_day_scan_price}
+        paymentTotal={priceData.payment_total}
+      />
       <BottomActionBar>
-        <div className="px-6 py-5">
-          <Button
-            size="md"
-            variant="primary"
-            className="h2 w-full"
-            onClick={goToNextStep}
-            disabled={priceData.payment_total === 0}
-          >
-            {priceData.payment_total.toLocaleString()}원 주문하기
-          </Button>
-        </div>
+        <Button
+          size="md"
+          variant="primary"
+          className="h2 w-full rounded-none"
+          onClick={goToNextStep}
+          disabled={priceData.payment_total === 0}
+        >
+          {priceData.payment_total.toLocaleString()}원 주문하기
+        </Button>
       </BottomActionBar>
     </div>
   )
