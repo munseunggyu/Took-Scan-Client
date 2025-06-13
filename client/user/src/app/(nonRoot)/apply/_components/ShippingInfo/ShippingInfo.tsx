@@ -11,27 +11,26 @@ import type {
   ShippingInfo as ShippingInfoType,
 } from '@/types/book'
 
-import { BottomActionBar, Button } from '@tookscan/components'
-import { hasNonDropBooks } from '@tookscan/utils'
-import { debounce } from 'lodash'
-import React, { useEffect, useMemo, useState, useCallback } from 'react'
-import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
-import { updateUserDetail, getUserDetail } from '@/api/user'
+import { getUserDetail, updateUserDetail } from '@/api/user'
 import { useOrderMutation } from '@/app/(nonRoot)/apply/_hooks/useOrderMutation'
 import type { UserDetailFetchRequest } from '@/types/api/user'
 import { INITIAL_SHIPPING_INFO } from '@/types/book'
-import { ConsentLabel } from '@tookscan/components'
+import { useQuery } from '@tanstack/react-query'
+import { BottomActionBar, Button, ConsentLabel } from '@tookscan/components'
 import { useBottomSheet } from '@tookscan/hooks/useBottomSheet'
+import { hasNonDropBooks } from '@tookscan/utils'
+import { debounce } from 'lodash'
+import isEqual from 'lodash/isEqual'
 import { useRouter } from 'next/navigation'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import { FormProvider, useForm } from 'react-hook-form'
 import { makeOrderRequest } from '../../_hooks/MakeOrderRequest'
+import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 import { DeliveryRequestModal } from '../Modal/DeliveryRequest'
 import { EditInfoModal } from '../Modal/EditInfoModal'
 import { TermsAgreementModal } from '../Modal/TermsAgreementModal'
 import Section from '../Step/Section'
 import { useUserInfoSync } from './hooks/useUserInfoSync'
-import { FormProvider, useForm } from 'react-hook-form'
-import { useQuery } from '@tanstack/react-query'
-import isEqual from 'lodash/isEqual'
 
 function mapUserDetailAddress(
   address?: Partial<AddressPayload>
@@ -261,10 +260,10 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
           e.preventDefault()
           goToNextStep()
         }}
-        className="flex h-screen w-full flex-col gap-4 overflow-y-auto p-4"
+        className="mb-[64px] flex w-full flex-col overflow-y-auto"
       >
         <Section>
-          <div className="flex w-full flex-col gap-4">
+          <div className="flex w-full flex-col gap-8">
             <ConsentLabel
               content="회원정보와 동일"
               consentStatus={isSameAsDefault}
@@ -277,17 +276,19 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
               handleChange={handleChange}
             />
 
-            <PhoneSection
-              value={shippingInfo.phone}
-              onChange={(value) => handleChange('phone', value)}
-            />
-
-            <EmailSection
-              value={shippingInfo.email}
-              onChange={(value) => handleChange('email', value)}
-              onEmailTested={setIsEmailTested}
-            />
-
+            <div className="space-y-2">
+              <PhoneSection
+                value={shippingInfo.phone}
+                onChange={(value) => handleChange('phone', value)}
+              />
+            </div>
+            <div className="space-y-2">
+              <EmailSection
+                value={shippingInfo.email}
+                onChange={(value) => handleChange('email', value)}
+                onEmailTested={setIsEmailTested}
+              />
+            </div>
             <AddressSection
               address={shippingInfo.address ?? getEmptyAddress()}
               onChange={handleChange}

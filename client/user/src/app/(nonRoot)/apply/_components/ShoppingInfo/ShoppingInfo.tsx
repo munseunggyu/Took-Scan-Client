@@ -66,15 +66,17 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
         paymentTotal={priceData.payment_total}
       />
       <BottomActionBar>
-        <Button
-          size="md"
-          variant="primary"
-          className="h2 w-full rounded-none"
-          onClick={goToNextStep}
-          disabled={priceData.payment_total === 0}
-        >
-          {priceData.payment_total.toLocaleString()}원 주문하기
-        </Button>
+        <div className="px-6 py-5">
+          <Button
+            size="md"
+            variant="primary"
+            className="w-full"
+            onClick={goToNextStep}
+            disabled={priceData.payment_total === 0}
+          >
+            {priceData.payment_total.toLocaleString()}원 주문하기
+          </Button>
+        </div>
       </BottomActionBar>
     </div>
   )
