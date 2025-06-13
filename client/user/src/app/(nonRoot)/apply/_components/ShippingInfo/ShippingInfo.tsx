@@ -285,7 +285,7 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
           e.preventDefault()
           goToNextStep()
         }}
-        className="flex w-full flex-col gap-4 p-4"
+        className="flex h-screen w-full flex-col gap-4 overflow-y-auto p-4"
       >
         <Section>
           <div className="flex w-full flex-col gap-4">
