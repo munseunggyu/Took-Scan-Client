@@ -161,7 +161,9 @@ const EditInfoPage = () => {
                 <PhoneSection />
                 <EmailSection />
                 <AddressSection
-                  handleChange={handleChange}
+                  onChange={(key, value) =>
+                    handleChange(key as keyof ShippingInfoType, value)
+                  }
                   context={{ books: [] }}
                   onRequestClick={handleDeliveryRequestClick}
                   deliveryRequest={deliveryRequest}

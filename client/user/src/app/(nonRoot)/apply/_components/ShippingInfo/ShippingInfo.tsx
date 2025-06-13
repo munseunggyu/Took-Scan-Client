@@ -159,15 +159,19 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
   )
 
   // 8. Callback Handlers
-  const handleChange = (
-    key: keyof ShippingInfoType,
-    value: string | AddressPayload
-  ) => {
+  const handleChange = (key: string, value: any) => {
     setShippingInfo((prev) => {
-      const next = { ...prev, [key]: value }
+      const next =
+        key === 'address'
+          ? { ...prev, address: value as AddressPayload }
+          : prev.address && key in prev.address
+            ? { ...prev, address: { ...prev.address, [key]: value } }
+            : { ...prev, [key]: value }
       updateContextCustom(next)
       return next
     })
+    // RHF에도 동기화
+    methods.setValue(key as any, value)
   }
 
   const handleDeliveryRequest = useCallback((value: string) => {
@@ -184,34 +188,30 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
     )
   }, [openSheet, closeSheet, handleDeliveryRequest, deliveryRequest])
 
-  const handleUpdateUserDetail = useCallback(async () => {
-    const hasAddress =
-      formValues.address &&
-      formValues.address?.region_1depth_name &&
-      formValues.address?.region_2depth_name &&
-      formValues.address?.region_3depth_name &&
-      formValues.address?.zone_code
-
+  const handleUpdateUserDetail = methods.handleSubmit(async (data) => {
     const requestBody: UserDetailFetchRequest = {
-      phone_number: formValues.phone.replace(/\D/g, ''),
-      email: formValues.email,
+      phone_number: data.phone.replace(/\D/g, ''),
+      email: data.email,
       is_receive_email:
-        typeof formValues.is_receive_email === 'boolean'
-          ? formValues.is_receive_email
+        typeof data.is_receive_email === 'boolean'
+          ? data.is_receive_email
           : false,
       is_receive_sms:
-        typeof formValues.is_receive_sms === 'boolean'
-          ? formValues.is_receive_sms
-          : false,
+        typeof data.is_receive_sms === 'boolean' ? data.is_receive_sms : false,
       delivery_request: deliveryRequest,
     }
-
+    const addr = data.address
+    const hasAddress =
+      addr &&
+      addr.region_1depth_name &&
+      addr.region_2depth_name &&
+      addr.region_3depth_name &&
+      addr.zone_code
     if (hasAddress) {
-      requestBody.address = mapUserDetailAddress(formValues.address)
+      requestBody.address = { ...addr }
     }
-
     await updateUserDetail(requestBody)
-  }, [formValues, deliveryRequest])
+  })
 
   const handleOrder = useCallback(() => {
     const orderRequest = makeOrderRequest({
@@ -317,19 +317,7 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
 
             <AddressSection
               address={shippingInfo.address ?? getEmptyAddress()}
-              onChange={(key, value) => {
-                if (key === 'address') {
-                  handleChange('address', value)
-                } else {
-                  handleChange(
-                    'address',
-                    mapUserDetailAddress({
-                      ...shippingInfo.address,
-                      [key]: value,
-                    })
-                  )
-                }
-              }}
+              onChange={handleChange}
               context={context}
               onRequestClick={handleDeliveryRequestClick}
               deliveryRequest={deliveryRequest}
