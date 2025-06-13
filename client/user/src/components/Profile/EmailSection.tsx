@@ -10,12 +10,17 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useFormContext } from 'react-hook-form'
 
 export function EmailSection({
+  value: propValue,
+  onChange: propOnChange,
   onEmailTested,
 }: {
+  value?: string
+  onChange?: (value: string) => void
   onEmailTested?: (isTested: boolean) => void
 }) {
-  const { watch, setValue } = useFormContext<ShippingInfo>()
-  const email = watch('email')
+  const form = useFormContext<any>()
+  const email = propValue ?? form?.watch?.('email')
+  const setValue = propOnChange ?? ((v: string) => form?.setValue?.('email', v))
   const [isEditing, setIsEditing] = useState(false)
   const [testEmailCount, setTestEmailCount] = useState(0)
   const [cooldown, setCooldown] = useState(0)
@@ -81,7 +86,7 @@ export function EmailSection({
 
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newEmail = e.target.value
-    setValue('email', newEmail)
+    setValue(newEmail)
   }
 
   const handleTestEmail = useCallback(async () => {

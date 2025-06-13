@@ -29,6 +29,8 @@ interface AddressSectionProps {
   defaultInfo: ShippingInfoType
   skipBooksCheck?: boolean
   hideEditButton?: boolean
+  address?: ShippingInfoType['address']
+  onChange?: (key: string, value: any) => void
 }
 
 export function AddressSection({
@@ -42,10 +44,15 @@ export function AddressSection({
   defaultInfo,
   skipBooksCheck = false,
   hideEditButton = false,
+  address: propAddress,
+  onChange: propOnChange,
 }: AddressSectionProps) {
   const { openModal, closeModal } = useModal()
-  const { watch, setValue } = useFormContext<ShippingInfoType>()
-  const address = watch('address')
+  const form = useFormContext<ShippingInfoType>()
+  const address = propAddress ?? form?.watch?.('address')
+  const setValue =
+    propOnChange ?? ((k: string, v: any) => form?.setValue?.('address', v))
+  const [isEditing, setIsEditing] = useState(false)
 
   const addressMissing =
     !defaultInfo?.address?.address_name ||
@@ -54,14 +61,8 @@ export function AddressSection({
     !defaultInfo?.address?.region_2depth_name ||
     !defaultInfo?.address?.region_3depth_name
 
-  const [isEditing, setIsEditing] = useState(isSameAsDefault && addressMissing)
-  const [customRequest, setCustomRequest] = useState('')
-
   const handleEditToggle = () => {
     setIsEditing((prev) => !prev)
-    if (!isEditing && isSameAsDefault) {
-      onEditClick?.()
-    }
   }
 
   // 주소 검색 모달
@@ -97,151 +98,111 @@ export function AddressSection({
     )
   }, [openModal, closeModal, handleChange])
 
-  // '직접 입력'이 해제되면 customRequest 초기화
-  useEffect(() => {
-    if (!isDirectInput) setCustomRequest('')
-  }, [isDirectInput])
-
-  const handleCustomRequestChange = (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    setCustomRequest(e.target.value)
-    handleChange?.('request', e.target.value)
-  }
-
-  // '직접 입력'이 아닐 때는 선택된 옵션을 바로 반영 (최초 마운트/옵션 변경 시에만)
-  useEffect(() => {
-    if (!isDirectInput) {
-      handleChange?.('request', deliveryRequest)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isDirectInput]) // deliveryRequest는 의도적으로 제외
-
-  useEffect(() => {
-    if (isSameAsDefault) {
-      if (addressMissing) setIsEditing(true)
-      else setIsEditing(false)
-    }
-  }, [isSameAsDefault, addressMissing])
-
-  useEffect(() => {
-    if (hideEditButton) {
-      setIsEditing(true)
-    }
-  }, [hideEditButton])
-
   if (!skipBooksCheck && !hasNonDropBooks(context?.books ?? [])) {
     return null
   }
 
   return (
-    <div className="flex flex-col gap-2">
-      <TitleLabel
-        size="lg"
-        title="책 받을 주소"
-        description={
-          <span className="flex flex-row justify-between">
-            스캔한 책을 돌려받을 주소에요.
-            {!hideEditButton && (
-              <button type="button" onClick={handleEditToggle}>
-                <Icon
-                  id="modify"
-                  width={15}
-                  height={15}
-                  className="flex text-gray-500"
-                />
-              </button>
-            )}
-          </span>
-        }
-      />
-      <div className="flex flex-row gap-2">
+    <>
+      <div className="flex flex-col gap-2">
+        <TitleLabel
+          size="lg"
+          title="책 받을 주소"
+          description={
+            <span className="flex flex-row justify-between">
+              스캔한 책을 돌려받을 주소에요.
+              {!hideEditButton && (
+                <button type="button" onClick={handleEditToggle}>
+                  <Icon
+                    id="modify"
+                    width={15}
+                    height={15}
+                    className="flex text-gray-500"
+                  />
+                </button>
+              )}
+            </span>
+          }
+        />
+        <div className="flex flex-row gap-2">
+          <InputField
+            type="text"
+            value={address?.zone_code ?? ''}
+            onChange={(e) => {
+              if (address) {
+                setValue('zone_code', e.target.value)
+              }
+            }}
+            placeholder="우편번호"
+            readOnly={!isEditing}
+            className="max-w-full"
+          />
+          <Button
+            size="md"
+            variant="secondary"
+            className="h-[2.875rem] w-fit whitespace-nowrap px-6 py-3"
+            onClick={handleSearchAddress}
+            disabled={!isEditing}
+          >
+            주소 검색
+          </Button>
+        </div>
         <InputField
           type="text"
-          value={address?.zone_code ?? ''}
+          value={address?.address_name ?? ''}
           onChange={(e) => {
             if (address) {
-              setValue('address', {
-                ...address,
-                zone_code: e.target.value,
-              })
+              setValue('address_name', e.target.value)
             }
           }}
-          placeholder="우편번호"
+          placeholder="주소 입력"
           readOnly={!isEditing}
           className="max-w-full"
         />
-        <Button
-          size="md"
-          variant="secondary"
-          className="h-[2.875rem] w-fit whitespace-nowrap px-6 py-3"
-          onClick={handleSearchAddress}
-          disabled={!isEditing}
-        >
-          주소 검색
-        </Button>
-      </div>
-      <InputField
-        type="text"
-        value={address?.address_name ?? ''}
-        onChange={(e) => {
-          if (address) {
-            setValue('address', {
-              ...address,
-              address_name: e.target.value,
-            })
-          }
-        }}
-        placeholder="주소 입력"
-        readOnly={!isEditing}
-        className="max-w-full"
-      />
-      <InputField
-        type="text"
-        value={address?.address_detail ?? ''}
-        onChange={(e) => {
-          if (address) {
-            setValue('address', {
-              ...address,
-              address_detail: e.target.value,
-              address_name: address.address_name || '',
-              region_1depth_name: address.region_1depth_name || '',
-              region_2depth_name: address.region_2depth_name || '',
-              region_3depth_name: address.region_3depth_name || '',
-              region_4depth_name: address.region_4depth_name || '',
-              zone_code: address.zone_code || '',
-              longitude: address.longitude || 0,
-              latitude: address.latitude || 0,
-            })
-          }
-        }}
-        placeholder="상세주소 입력"
-        readOnly={!isEditing}
-        className="max-w-full"
-      />
+        <InputField
+          type="text"
+          value={address?.address_detail ?? ''}
+          onChange={(e) => {
+            if (address) {
+              setValue('address_detail', e.target.value)
+              setValue('address_name', address.address_name || '')
+              setValue('region_1depth_name', address.region_1depth_name || '')
+              setValue('region_2depth_name', address.region_2depth_name || '')
+              setValue('region_3depth_name', address.region_3depth_name || '')
+              setValue('region_4depth_name', address.region_4depth_name || '')
+              setValue('zone_code', address.zone_code || '')
+              setValue('longitude', address.longitude || 0)
+              setValue('latitude', address.latitude || 0)
+            }
+          }}
+          placeholder="상세주소 입력"
+          readOnly={!isEditing}
+          className="max-w-full"
+        />
 
-      <div>
-        <div
-          className={`body2 border-black-200 bg-black-50 flex h-[2.875rem] w-full max-w-full items-center rounded-md border px-4 py-[14px] md:rounded-lg md:px-[18px] md:py-3 ${
-            isEditing ? 'cursor-pointer bg-white' : 'cursor-default'
-          }`}
-          onClick={isEditing ? onRequestClick : undefined}
-        >
-          {deliveryRequest || '배송 요청 사항 선택'}
-          <Icon id="arrowDown" width={20} height={20} className="ml-auto" />
-        </div>
-        {isDirectInput && (
-          <div className="mt-2">
-            <InputField
-              type="text"
-              className="max-w-full"
-              placeholder="요청 사항을 입력하세요"
-              value={customRequest}
-              onChange={handleCustomRequestChange}
-            />
+        <div>
+          <div
+            className={`body2 border-black-200 bg-black-50 flex h-[2.875rem] w-full max-w-full items-center rounded-md border px-4 py-[14px] md:rounded-lg md:px-[18px] md:py-3 ${
+              isEditing ? 'cursor-pointer bg-white' : 'cursor-default'
+            }`}
+            onClick={isEditing ? onRequestClick : undefined}
+          >
+            {deliveryRequest || '배송 요청 사항 선택'}
+            <Icon id="arrowDown" width={20} height={20} className="ml-auto" />
           </div>
-        )}
+          {isDirectInput && isEditing && (
+            <div className="mt-2">
+              <InputField
+                type="text"
+                className="max-w-full"
+                placeholder="요청 사항을 입력하세요"
+                value={deliveryRequest}
+                onChange={(e) => handleChange?.('request', e.target.value)}
+              />
+            </div>
+          )}
+        </div>
       </div>
-    </div>
+    </>
   )
 }

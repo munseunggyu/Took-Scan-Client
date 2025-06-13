@@ -1,76 +1,65 @@
 'use client'
 
-import type { UserSummariesResponse } from '@/api/auth'
-import { useUserSummaries } from '@/api/auth/queries'
+import { getUserDetail } from '@/api/user'
+import type { UserDetailRes } from '@/types'
 import type { ShippingInfo as ShippingInfoType } from '@/types/book'
 import { INITIAL_SHIPPING_INFO } from '@/types/book'
 import { formatPhone } from '@tookscan/utils'
-import { useCallback, useEffect, useState, useRef } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import isEqual from 'lodash/isEqual'
+import { useQuery } from '@tanstack/react-query'
 
 export function useUserInfoSync(
   shippingInfo: ShippingInfoType,
-  setShippingInfo: (
-    key: keyof ShippingInfoType,
-    value: ShippingInfoType[keyof ShippingInfoType]
-  ) => void
+  setShippingInfo: (info: ShippingInfoType) => void
 ) {
   const [isSameAsDefault, setIsSameAsDefault] = useState(true)
   const [defaultInfo, setDefaultInfo] = useState<ShippingInfoType>(
     INITIAL_SHIPPING_INFO
   )
-  const isInitialMount = useRef(true)
 
-  const { data } = useUserSummaries()
+  const { data } = useQuery({
+    queryKey: ['userDetail'],
+    queryFn: getUserDetail,
+    select: (data) => (data ? mapToShippingInfo(data) : INITIAL_SHIPPING_INFO),
+  })
 
-  // 초기 데이터 설정
+  // 유저 정보 불러오면 defaultInfo 세팅, isSameAsDefault가 true면 폼도 세팅
   useEffect(() => {
-    if (data && isInitialMount.current) {
-      const mappedInfo = mapToShippingInfo(data)
-      setDefaultInfo(mappedInfo)
+    if (data) {
+      setDefaultInfo(data)
       if (isSameAsDefault) {
-        Object.entries(mappedInfo).forEach(([key, value]) => {
-          setShippingInfo(key as keyof ShippingInfoType, value)
-        })
+        setShippingInfo(data)
       }
-      isInitialMount.current = false
     }
   }, [data, isSameAsDefault, setShippingInfo])
 
-  // shippingInfo가 변경될 때마다 defaultInfo와 비교하여 isSameAsDefault 업데이트
+  // shippingInfo가 defaultInfo와 다르면 체크 해제, 같으면 체크
   useEffect(() => {
-    if (!isInitialMount.current) {
-      const isDifferent = Object.entries(defaultInfo).some(([key, value]) => {
-        const currentValue = shippingInfo[key as keyof ShippingInfoType]
-        return JSON.stringify(currentValue) !== JSON.stringify(value)
-      })
-      setIsSameAsDefault(!isDifferent)
-    }
+    setIsSameAsDefault(isEqual(shippingInfo, defaultInfo))
   }, [shippingInfo, defaultInfo])
 
+  // 체크박스 토글
   const handleSyncUserInfoToggle = useCallback(() => {
     setIsSameAsDefault((prev) => {
       const next = !prev
       if (next) {
-        Object.entries(defaultInfo).forEach(([key, value]) => {
-          setShippingInfo(key as keyof ShippingInfoType, value)
-        })
+        setShippingInfo(defaultInfo)
       } else {
-        Object.entries(INITIAL_SHIPPING_INFO).forEach(([key, value]) => {
-          setShippingInfo(key as keyof ShippingInfoType, value)
-        })
+        setShippingInfo({ ...INITIAL_SHIPPING_INFO })
       }
       return next
     })
   }, [defaultInfo, setShippingInfo])
 
+  // 수정 버튼: 값은 그대로, 단지 수정 가능하게만
   const handleEditClick = useCallback(() => {
-    Object.entries(defaultInfo).forEach(([key, value]) => {
-      setShippingInfo(key as keyof ShippingInfoType, value)
-    })
-  }, [defaultInfo, setShippingInfo])
+    // 별도 동작 필요 없음 (값이 바뀌면 useEffect에서 자동 체크 해제)
+  }, [])
 
   return {
     isSameAsDefault,
+    setIsSameAsDefault,
     handleSyncUserInfoToggle,
     handleEditClick,
     defaultInfo,
@@ -78,7 +67,7 @@ export function useUserInfoSync(
 }
 
 export function mapToShippingInfo(
-  data: UserSummariesResponse['data']
+  data: UserDetailRes['data']
 ): ShippingInfoType {
   return {
     ...INITIAL_SHIPPING_INFO,
@@ -96,7 +85,7 @@ export function mapToShippingInfo(
       zone_code: data?.address?.zone_code || '',
       address_detail: data?.address?.address_detail || '',
     },
-    request: '',
+    request: data?.delivery_request || '',
     coupon: '',
   }
 }

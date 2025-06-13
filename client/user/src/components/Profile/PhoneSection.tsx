@@ -10,10 +10,17 @@ import { useState, useEffect } from 'react'
 import { useVerificationFlow } from '../../app/(nonRoot)/auth/_hook/verification/useVerificationFlow'
 import { useFormContext } from 'react-hook-form'
 
-export function PhoneSection() {
-  const { watch, setValue } = useFormContext<ShippingInfoType>()
-  const phone = watch('phone')
-  const recipient = watch('recipient')
+export function PhoneSection({
+  value: propValue,
+  onChange: propOnChange,
+}: {
+  value?: string
+  onChange?: (value: string) => void
+}) {
+  const form = useFormContext<any>()
+  const phone = propValue ?? form?.watch?.('phone')
+  const setValue = propOnChange ?? ((v: string) => form?.setValue?.('phone', v))
+  const recipient = form?.watch?.('recipient')
   const [isEditing, setIsEditing] = useState(false)
   const { showToast } = useToast()
 
@@ -79,7 +86,7 @@ export function PhoneSection() {
   // 휴대폰 입력 변경
   function onPhoneChange(e: React.ChangeEvent<HTMLInputElement>) {
     const formatted = formatPhone(e.target.value)
-    setValue('phone', formatted)
+    setValue(formatted)
     resetFlow()
     resetVerification()
   }

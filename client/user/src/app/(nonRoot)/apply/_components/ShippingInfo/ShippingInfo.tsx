@@ -16,7 +16,7 @@ import { hasNonDropBooks } from '@tookscan/utils'
 import { debounce } from 'lodash'
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react'
 import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
-import { updateUserDetail } from '@/api/user'
+import { updateUserDetail, getUserDetail } from '@/api/user'
 import { useOrderMutation } from '@/app/(nonRoot)/apply/_hooks/useOrderMutation'
 import type { UserDetailFetchRequest } from '@/types/api/user'
 import { INITIAL_SHIPPING_INFO } from '@/types/book'
@@ -30,6 +30,24 @@ import { TermsAgreementModal } from '../Modal/TermsAgreementModal'
 import Section from '../Step/Section'
 import { mapToShippingInfo, useUserInfoSync } from './hooks/useUserInfoSync'
 import { FormProvider, useForm } from 'react-hook-form'
+import { useQuery } from '@tanstack/react-query'
+import isEqual from 'lodash/isEqual'
+
+function mapUserDetailAddress(
+  address?: Partial<AddressPayload>
+): AddressPayload {
+  return {
+    address_name: address?.address_name ?? '',
+    address_detail: address?.address_detail ?? '',
+    region_1depth_name: address?.region_1depth_name ?? '',
+    region_2depth_name: address?.region_2depth_name ?? '',
+    region_3depth_name: address?.region_3depth_name ?? '',
+    region_4depth_name: address?.region_4depth_name ?? '',
+    longitude: address?.longitude ?? 0,
+    latitude: address?.latitude ?? 0,
+    zone_code: address?.zone_code ?? '',
+  }
+}
 
 const getEmptyAddress = (): AddressPayload => ({
   address_name: '',
@@ -53,46 +71,24 @@ interface ShippingInfoProps {
 }
 
 export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
+  // 1. Router & Store Hooks
   const router = useRouter()
   const { context, setStep, onedayScan } = useApplyFunnelStore()
+  const { open: openSheet, close: closeSheet } = useBottomSheet()
+
+  // 2. State Hooks
+  const [shippingInfo, setShippingInfo] = useState<ShippingInfoType>(
+    () => INITIAL_SHIPPING_INFO
+  )
   const [deliveryRequest, setDeliveryRequest] = useState('')
   const [isEmailTested, setIsEmailTested] = useState(false)
-  const { open: openSheet, close: closeSheet } = useBottomSheet()
-  const isInitialMount = useRef(true)
-
-  const methods = useForm<ShippingInfoType>({
-    defaultValues: getInitialFormInfo(),
-    mode: 'onChange',
-  })
-
-  const { watch, setValue } = methods
-  const formValues = watch()
-
-  const { data: userSummaries } = useUserSummaries()
-
   const {
     isSameAsDefault,
+    setIsSameAsDefault,
     handleSyncUserInfoToggle,
     handleEditClick,
     defaultInfo,
-  } = useUserInfoSync(
-    formValues,
-    (
-      key: keyof ShippingInfoType,
-      value: ShippingInfoType[keyof ShippingInfoType]
-    ) => {
-      setValue(key, value, { shouldValidate: true })
-    }
-  )
-
-  // 초기 마운트 시에만 deliveryRequest 설정
-  useEffect(() => {
-    if (userSummaries && isInitialMount.current) {
-      setDeliveryRequest(userSummaries.delivery_request || '')
-      isInitialMount.current = false
-    }
-  }, [userSummaries])
-
+  } = useUserInfoSync(shippingInfo, setShippingInfo)
   const updateContext = useMemo(
     () =>
       debounce((newInfo: ShippingInfoType) => {
@@ -106,23 +102,84 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
       }, 300),
     [context, setStep]
   )
+  const isInfoChanged = !isSameAsDefault
 
-  const handleChange = useCallback(
-    (key: keyof ShippingInfoType, value: string | AddressPayload) => {
-      if (key === 'address') {
-        setValue('address', value as AddressPayload, { shouldValidate: true })
-        updateContext({ ...formValues, address: value as AddressPayload })
+  // 3. Form Hooks
+  const methods = useForm<ShippingInfoType>({
+    defaultValues: getInitialFormInfo(),
+    mode: 'onChange',
+  })
+  const { watch, setValue, reset } = methods
+  const formValues = watch()
+
+  // 4. Query Hooks
+  const { data: userDetail, isLoading } = useQuery({
+    queryKey: ['userDetail'],
+    queryFn: getUserDetail,
+  })
+
+  // 5. Custom Hooks
+  const {
+    handleSyncUserInfoToggle: handleSyncUserInfoToggleCustom,
+    handleEditClick: handleEditClickCustom,
+  } = useUserInfoSync(formValues, setShippingInfo)
+
+  // 6. Mutation Hooks
+  const orderMutation = useOrderMutation({
+    onSuccess: (response) => {
+      if (response.success) {
+        goToNextStep()
+        router.replace(`/profile/order/${response.data?.order_id}`)
+        closeSheet()
       } else {
-        setValue(key, value as string, { shouldValidate: true })
-        updateContext({ ...formValues, [key]: value })
+        alert(
+          `주문 실패: ${response.error?.message || '알 수 없는 오류가 발생했습니다.'}`
+        )
       }
     },
-    [formValues, setValue, updateContext]
+    onError: (error) => {
+      console.error('Order error:', error)
+      alert('주문 처리 중 오류가 발생했습니다. 다시 시도해주세요.')
+    },
+  })
+
+  // 7. Memoized Values
+  const updateContextCustom = useMemo(
+    () =>
+      debounce((newInfo: ShippingInfoType) => {
+        setStep({
+          ...context,
+          shippingInfo: {
+            ...newInfo,
+            coupon: newInfo.coupon ?? '',
+          },
+        })
+      }, 300),
+    [context, setStep]
   )
 
-  const handleCheckboxToggle = useCallback(() => {
-    handleSyncUserInfoToggle()
-  }, [handleSyncUserInfoToggle])
+  // 8. Callback Handlers
+  const handleChange = (
+    key: keyof ShippingInfoType,
+    value: string | AddressPayload
+  ) => {
+    setShippingInfo({ ...shippingInfo, [key]: value })
+    updateContextCustom({ ...shippingInfo, [key]: value })
+  }
+
+  const handleDeliveryRequest = useCallback((value: string) => {
+    setDeliveryRequest(value)
+  }, [])
+
+  const handleDeliveryRequestClick = useCallback(() => {
+    openSheet(
+      <DeliveryRequestModal
+        onSelect={handleDeliveryRequest}
+        onClose={closeSheet}
+        initialValue={deliveryRequest}
+      />
+    )
+  }, [openSheet, closeSheet, handleDeliveryRequest, deliveryRequest])
 
   const handleUpdateUserDetail = useCallback(async () => {
     const hasAddress =
@@ -147,53 +204,11 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
     }
 
     if (hasAddress) {
-      requestBody.address = {
-        address_name: formValues.address?.address_name || '',
-        address_detail: formValues.address?.address_detail || '',
-        region_1depth_name: formValues.address?.region_1depth_name || '',
-        region_2depth_name: formValues.address?.region_2depth_name || '',
-        region_3depth_name: formValues.address?.region_3depth_name || '',
-        region_4depth_name: formValues.address?.region_4depth_name || '',
-        longitude: formValues.address?.longitude ?? 0,
-        latitude: formValues.address?.latitude ?? 0,
-        zone_code: formValues.address?.zone_code || '',
-      }
+      requestBody.address = mapUserDetailAddress(formValues.address)
     }
 
     await updateUserDetail(requestBody)
   }, [formValues, deliveryRequest])
-
-  const handleDeliveryRequest = useCallback((value: string) => {
-    setDeliveryRequest(value)
-  }, [])
-
-  const handleDeliveryRequestClick = useCallback(() => {
-    openSheet(
-      <DeliveryRequestModal
-        onSelect={handleDeliveryRequest}
-        onClose={closeSheet}
-        initialValue={deliveryRequest}
-      />
-    )
-  }, [openSheet, closeSheet, handleDeliveryRequest, deliveryRequest])
-
-  const orderMutation = useOrderMutation({
-    onSuccess: (response) => {
-      if (response.success) {
-        goToNextStep()
-        router.replace(`/profile/order/${response.data?.order_id}`)
-        closeSheet()
-      } else {
-        alert(
-          `주문 실패: ${response.error?.message || '알 수 없는 오류가 발생했습니다.'}`
-        )
-      }
-    },
-    onError: (error) => {
-      console.error('Order error:', error)
-      alert('주문 처리 중 오류가 발생했습니다. 다시 시도해주세요.')
-    },
-  })
 
   const handleOrder = useCallback(() => {
     const orderRequest = makeOrderRequest({
@@ -213,9 +228,7 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
     orderMutation,
   ])
 
-  const handleNext = useCallback(() => {
-    const isInfoChanged = !isSameAsDefault
-
+  const handleNext = () => {
     if (isInfoChanged) {
       openSheet(
         <EditInfoModal
@@ -233,14 +246,37 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
     } else {
       openSheet(<TermsAgreementModal onComplete={handleOrder} />)
     }
-  }, [
-    isSameAsDefault,
-    openSheet,
-    closeSheet,
-    handleUpdateUserDetail,
-    handleOrder,
-  ])
+  }
 
+  // 9. Effects
+  useEffect(() => {
+    if (userDetail) {
+      const address = userDetail.address
+        ? mapUserDetailAddress(userDetail.address)
+        : getEmptyAddress()
+
+      const newShippingInfo = {
+        ...INITIAL_SHIPPING_INFO,
+        phone: userDetail.phone_number || '',
+        email: userDetail.email || '',
+        recipient: userDetail.name || '',
+        address,
+        request: userDetail.delivery_request || '',
+        coupon: '',
+      }
+      methods.reset(newShippingInfo)
+      setDeliveryRequest(userDetail.delivery_request || '')
+    }
+  }, [userDetail, methods])
+
+  useEffect(() => {
+    setIsSameAsDefault(isEqual(shippingInfo, defaultInfo))
+  }, [shippingInfo, defaultInfo, setIsSameAsDefault])
+
+  // 10. Loading Guard
+  if (isLoading) return <div>로딩중...</div>
+
+  // 11. Render
   return (
     <FormProvider {...methods}>
       <form
@@ -253,29 +289,44 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
       >
         <Section>
           <div className="flex w-full flex-col gap-4">
-            {/* (1) 수령인 & 회원정보 동일 토글 */}
             <ConsentLabel
               content="회원정보와 동일"
               consentStatus={isSameAsDefault}
               size="lg"
-              onChange={handleCheckboxToggle}
+              onChange={handleSyncUserInfoToggle}
             />
 
-            {/* (2) 수령인 & 회원정보 동기화 */}
             <RecipientSection
-              shippingInfo={formValues}
+              shippingInfo={shippingInfo}
               handleChange={handleChange}
             />
 
-            {/* (3) 전화번호 */}
-            <PhoneSection />
+            <PhoneSection
+              value={shippingInfo.phone}
+              onChange={(value) => handleChange('phone', value)}
+            />
 
-            {/* (4) 이메일 */}
-            <EmailSection onEmailTested={setIsEmailTested} />
+            <EmailSection
+              value={shippingInfo.email}
+              onChange={(value) => handleChange('email', value)}
+              onEmailTested={setIsEmailTested}
+            />
 
-            {/* (5) 주소 입력 */}
             <AddressSection
-              handleChange={handleChange}
+              address={shippingInfo.address ?? getEmptyAddress()}
+              handleChange={(key, value) => {
+                if (key === 'address') {
+                  handleChange('address', value)
+                } else {
+                  handleChange(
+                    'address',
+                    mapUserDetailAddress({
+                      ...shippingInfo.address,
+                      [key]: value,
+                    })
+                  )
+                }
+              }}
               context={context}
               onRequestClick={handleDeliveryRequestClick}
               deliveryRequest={deliveryRequest}
@@ -285,16 +336,17 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
               defaultInfo={defaultInfo}
             />
 
-            {/* 해당 영역에서 버튼 클릭 시 다음 단계로 이동 */}
             <BottomActionBar>
-              <Button
-                size="md"
-                className="h2 w-full rounded-none"
-                onClick={handleNext}
-                disabled={!isEmailTested}
-              >
-                다음
-              </Button>
+              <div className="px-6 py-5">
+                <Button
+                  size="md"
+                  className="h2 rounded-[0.375rem w-full"
+                  onClick={handleNext}
+                  disabled={!isEmailTested}
+                >
+                  다음
+                </Button>
+              </div>
             </BottomActionBar>
           </div>
         </Section>

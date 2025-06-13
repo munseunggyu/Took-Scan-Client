@@ -45,8 +45,8 @@ const EditInfoPage = () => {
   const router = useRouter()
   const { showToast } = useToast()
   const { open: openSheet, close: closeSheet } = useBottomSheet()
-  const [isDirectInput, setIsDirectInput] = useState(false)
   const [deliveryRequest, setDeliveryRequest] = useState('')
+  const isDirectInput = deliveryRequest === '직접 입력'
 
   const methods = useForm<ShippingInfoType>({
     defaultValues: getInitialFormInfo(),
@@ -81,15 +81,24 @@ const EditInfoPage = () => {
         email: userDetail.email || '',
         recipient: userDetail.name || '',
         address,
+        request: userDetail.delivery_request || '',
+        coupon: '',
       }
       methods.reset(newShippingInfo)
       setDeliveryRequest(userDetail.delivery_request || '')
     }
   }, [userDetail, methods])
 
-  const handleDeliveryRequest = (request: string) => {
-    setDeliveryRequest(request)
-    setIsDirectInput(false)
+  const handleChange = (
+    key: keyof ShippingInfoType,
+    value: string | AddressPayload
+  ) => {
+    if (key === 'request') setDeliveryRequest(value as string)
+    else methods.setValue(key, value)
+  }
+
+  const handleDeliveryRequest = (value: string) => {
+    setDeliveryRequest(value)
   }
 
   const handleDeliveryRequestClick = () => {
@@ -152,7 +161,7 @@ const EditInfoPage = () => {
                 <PhoneSection />
                 <EmailSection />
                 <AddressSection
-                  handleChange={(key, value) => methods.setValue(key, value)}
+                  handleChange={handleChange}
                   context={{ books: [] }}
                   onRequestClick={handleDeliveryRequestClick}
                   deliveryRequest={deliveryRequest}
