@@ -1,5 +1,9 @@
 import ky from 'ky'
 
+const appUrl = process.env.NEXT_PUBLIC_APP_URL
+const isLocal = process.env.NEXT_PUBLIC_IS_LOCAL === 'true'
+const apiFullUrl = isLocal ? appUrl + '/v1' : appUrl + '/api/v1'
+
 const createApiClient = (
   prefixUrl: string,
   headers?: Record<string, string>
@@ -16,20 +20,27 @@ const createApiClient = (
     throwHttpErrors: false,
     hooks: {
       afterResponse: [
-        // async (request, options, response) => {
-        //   if (!response.ok) {
-        //     const error: ErrorRes = await response.json()
-        //     throw new CustomApiError(error.error)
-        //   }
-        // },
+        async (request, options, response) => {
+          // 401에러 발생 시 재발급
+          try {
+            if (response.status === 401) {
+              await ky.post(apiFullUrl + '/auth/reissue/token')
+              return ky(request, options)
+            }
+          } catch (error) {
+            console.error(error)
+            throw {
+              error: {
+                code: 401,
+                message: '로그인 후 다시 시도해주세요.',
+              },
+            }
+          }
+        },
       ],
     },
   })
 }
-
-const appUrl = process.env.NEXT_PUBLIC_APP_URL
-const isLocal = process.env.NEXT_PUBLIC_IS_LOCAL === 'true'
-const apiFullUrl = isLocal ? appUrl + '/v1' : appUrl + '/api/v1'
 
 // process.env.NEXT_PUBLIC_API_URL
 const httpInstance = createApiClient(apiFullUrl)
