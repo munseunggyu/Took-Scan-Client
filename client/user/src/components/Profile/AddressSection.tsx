@@ -9,7 +9,7 @@ import { Button, Icon, InputField, TitleLabel } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
 import type { Books } from '@tookscan/types'
 import { hasNonDropBooks } from '@tookscan/utils'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, useMemo } from 'react'
 import DaumPostcodeEmbed from 'react-daum-postcode'
 import { useFormContext } from 'react-hook-form'
 
@@ -22,11 +22,10 @@ interface AddressSectionProps {
   onRequestClick: () => void
   deliveryRequest: string
   isDirectInput: boolean
-  defaultInfo: ShippingInfoType
   skipBooksCheck?: boolean
   hideEditButton?: boolean
   address?: ShippingInfoType['address']
-  onChange?: (key: string, value: any) => void
+  onChange?: (key: string, value: string | AddressPayload) => void
 }
 
 export function AddressSection({
@@ -38,23 +37,20 @@ export function AddressSection({
   isSameAsDefault,
   deliveryRequest,
   isDirectInput,
-  defaultInfo,
   skipBooksCheck = false,
   hideEditButton = false,
 }: AddressSectionProps) {
   const { openModal, closeModal } = useModal()
   const form = useFormContext<ShippingInfoType>()
   const address = propAddress ?? form?.watch?.('address')
-  const addressMissing =
-    !defaultInfo?.address?.address_name ||
-    !defaultInfo?.address?.zone_code ||
-    !defaultInfo?.address?.region_1depth_name ||
-    !defaultInfo?.address?.region_2depth_name ||
-    !defaultInfo?.address?.region_3depth_name
 
-  const setAddress = propOnChange
-    ? (next: AddressPayload) => propOnChange('address', next)
-    : (next: AddressPayload) => form?.setValue?.('address', next)
+  const setAddress = useMemo(
+    () =>
+      propOnChange
+        ? (next: AddressPayload) => propOnChange('address', next)
+        : (next: AddressPayload) => form?.setValue?.('address', next),
+    [propOnChange, form]
+  )
   const [isEditing, setIsEditing] = useState(false)
   const [customRequest, setCustomRequest] = useState('')
 

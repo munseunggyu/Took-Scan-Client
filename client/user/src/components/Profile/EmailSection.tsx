@@ -1,7 +1,7 @@
 'use client'
 
 import { testEmail, testedEmail } from '@/api'
-import type { ShippingInfo } from '@/types/book'
+import type { ShippingInfo as ShippingInfoType } from '@/types/book'
 import { Button, Icon, InputField, TitleLabel } from '@tookscan/components'
 import { useToast } from '@tookscan/hooks'
 import { validateEmail } from '@tookscan/utils'
@@ -18,7 +18,7 @@ export function EmailSection({
   onChange?: (value: string) => void
   onEmailTested?: (isTested: boolean) => void
 }) {
-  const form = useFormContext<any>()
+  const form = useFormContext<ShippingInfoType>()
   const email = propValue ?? form?.watch?.('email')
   const setValue = propOnChange ?? ((v: string) => form?.setValue?.('email', v))
   const [isEditing, setIsEditing] = useState(false)

@@ -10,11 +10,11 @@ import type {
   AddressPayload,
   ShippingInfo as ShippingInfoType,
 } from '@/types/book'
-import { useUserSummaries } from '@/api/auth/queries'
+
 import { BottomActionBar, Button } from '@tookscan/components'
 import { hasNonDropBooks } from '@tookscan/utils'
 import { debounce } from 'lodash'
-import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react'
+import React, { useEffect, useMemo, useState, useCallback } from 'react'
 import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 import { updateUserDetail, getUserDetail } from '@/api/user'
 import { useOrderMutation } from '@/app/(nonRoot)/apply/_hooks/useOrderMutation'
@@ -28,7 +28,7 @@ import { DeliveryRequestModal } from '../Modal/DeliveryRequest'
 import { EditInfoModal } from '../Modal/EditInfoModal'
 import { TermsAgreementModal } from '../Modal/TermsAgreementModal'
 import Section from '../Step/Section'
-import { mapToShippingInfo, useUserInfoSync } from './hooks/useUserInfoSync'
+import { useUserInfoSync } from './hooks/useUserInfoSync'
 import { FormProvider, useForm } from 'react-hook-form'
 import { useQuery } from '@tanstack/react-query'
 import isEqual from 'lodash/isEqual'
@@ -71,12 +71,9 @@ interface ShippingInfoProps {
 }
 
 export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
-  // 1. Router & Store Hooks
   const router = useRouter()
   const { context, setStep, onedayScan } = useApplyFunnelStore()
   const { open: openSheet, close: closeSheet } = useBottomSheet()
-
-  // 2. State Hooks
   const [shippingInfo, setShippingInfo] = useState<ShippingInfoType>(
     () => INITIAL_SHIPPING_INFO
   )
@@ -89,27 +86,14 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
     handleEditClick,
     defaultInfo,
   } = useUserInfoSync(shippingInfo, setShippingInfo)
-  const updateContext = useMemo(
-    () =>
-      debounce((newInfo: ShippingInfoType) => {
-        setStep({
-          ...context,
-          shippingInfo: {
-            ...newInfo,
-            coupon: newInfo.coupon ?? '',
-          },
-        })
-      }, 300),
-    [context, setStep]
-  )
+
   const isInfoChanged = !isSameAsDefault
 
-  // 3. Form Hooks
   const methods = useForm<ShippingInfoType>({
     defaultValues: getInitialFormInfo(),
     mode: 'onChange',
   })
-  const { watch, setValue, reset } = methods
+  const { watch } = methods
   const formValues = watch()
 
   // 4. Query Hooks
@@ -118,13 +102,6 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
     queryFn: getUserDetail,
   })
 
-  // 5. Custom Hooks
-  const {
-    handleSyncUserInfoToggle: handleSyncUserInfoToggleCustom,
-    handleEditClick: handleEditClickCustom,
-  } = useUserInfoSync(formValues, setShippingInfo)
-
-  // 6. Mutation Hooks
   const orderMutation = useOrderMutation({
     onSuccess: (response) => {
       if (response.success) {
@@ -143,7 +120,6 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
     },
   })
 
-  // 7. Memoized Values
   const updateContextCustom = useMemo(
     () =>
       debounce((newInfo: ShippingInfoType) => {
@@ -158,8 +134,7 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
     [context, setStep]
   )
 
-  // 8. Callback Handlers
-  const handleChange = (key: string, value: any) => {
+  const handleChange = (key: string, value: string | AddressPayload) => {
     setShippingInfo((prev) => {
       const next =
         key === 'address'
@@ -170,8 +145,7 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
       updateContextCustom(next)
       return next
     })
-    // RHF에도 동기화
-    methods.setValue(key as any, value)
+    methods.setValue(key as keyof ShippingInfoType, value)
   }
 
   const handleDeliveryRequest = useCallback((value: string) => {
@@ -251,7 +225,6 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
     }
   }
 
-  // 9. Effects
   useEffect(() => {
     if (userDetail) {
       const address = userDetail.address
@@ -324,7 +297,6 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
               isDirectInput={deliveryRequest === '직접 입력'}
               isSameAsDefault={isSameAsDefault}
               onEditClick={handleEditClick}
-              defaultInfo={defaultInfo}
             />
 
             <BottomActionBar>

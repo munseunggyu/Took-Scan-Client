@@ -171,7 +171,6 @@ const EditInfoPage = () => {
                   skipBooksCheck={true}
                   isSameAsDefault={false}
                   onEditClick={() => {}}
-                  defaultInfo={methods.getValues()}
                 />
               </div>
             </div>

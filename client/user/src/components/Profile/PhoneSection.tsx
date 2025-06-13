@@ -17,7 +17,7 @@ export function PhoneSection({
   value?: string
   onChange?: (value: string) => void
 }) {
-  const form = useFormContext<any>()
+  const form = useFormContext<ShippingInfoType>()
   const phone = propValue ?? form?.watch?.('phone')
   const setValue = propOnChange ?? ((v: string) => form?.setValue?.('phone', v))
   const recipient = form?.watch?.('recipient')
