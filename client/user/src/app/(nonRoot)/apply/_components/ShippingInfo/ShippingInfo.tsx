@@ -264,17 +264,19 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
       >
         <Section>
           <div className="flex w-full flex-col gap-8">
-            <ConsentLabel
-              content="회원정보와 동일"
-              consentStatus={isSameAsDefault}
-              size="lg"
-              onChange={handleSyncUserInfoToggle}
-            />
+            <div className="mt-2 space-y-5">
+              <ConsentLabel
+                content="회원정보와 동일"
+                consentStatus={isSameAsDefault}
+                size="lg"
+                onChange={handleSyncUserInfoToggle}
+              />
 
-            <RecipientSection
-              shippingInfo={shippingInfo}
-              handleChange={handleChange}
-            />
+              <RecipientSection
+                shippingInfo={shippingInfo}
+                handleChange={handleChange}
+              />
+            </div>
 
             <div className="space-y-2">
               <PhoneSection
