@@ -1,8 +1,7 @@
 'use client'
 
-import { applyCoupon } from '@/api'
+import { useApplyCoupon } from '@/api'
 import { Button, InputField } from '@tookscan/components'
-import { isCustomApiError } from '@tookscan/types'
 import { discountCost, formatWon } from '@tookscan/utils'
 import clsx from 'clsx'
 import { useEffect, useState } from 'react'
@@ -20,34 +19,21 @@ export function CouponSection() {
     const noSpaces = value.replace(/\s/g, '')
     setCoupon(noSpaces)
   }
-  const handleApplyCoupon = async () => {
-    try {
-      const res = await applyCoupon(coupon)
-      if (res.success) {
-        updateCoupon(res.data, coupon)
-
-        setMsg(
-          `쿠폰을 적용해서 ${formatWon(discountCost(context.books, res.data))} 할인 받았어요!`
-        )
+  const { mutate: applyCoupon } = useApplyCoupon({
+    onSuccess: (data) => {
+      updateCoupon(data.data, coupon)
+      setMsg(
+        `쿠폰을 적용해서 ${formatWon(discountCost(context.books, data.data))} 할인 받았어요!`
+      )
+    },
+    onError: (error) => {
+      if (error.error.code === 40415) {
+        setMsg('쿠폰 코드를 다시 확인해주세요.')
       } else {
-        setMsg('쿠폰 적용에 실패했습니다.')
+        setMsg(error.error.message)
       }
-    } catch (error) {
-      if (isCustomApiError(error)) {
-        if (error.getCode() === 40415) {
-          setMsg('쿠폰 코드를 다시 확인해주세요.')
-        } else {
-          setMsg(error.getMessage())
-        }
-      } else {
-        setMsg('쿠폰 적용에 실패했습니다.')
-      }
-    }
-  }
-
-  {
-    /* strinVYOE6 */
-  }
+    },
+  })
 
   useEffect(() => {
     if (couponInfo) {
@@ -78,7 +64,7 @@ export function CouponSection() {
           <Button
             size="md"
             disabled={coupon.length < 10 || aleadyApplied}
-            onClick={handleApplyCoupon}
+            onClick={() => applyCoupon(coupon)}
             className="h-[46px] min-w-[104px]"
             variant="secondary"
           >
