@@ -27,7 +27,13 @@ export async function HydrationProvider({
   queryMultipleFn,
   isInfiniteQuery = false,
 }: StrictPropsWithChildren<HydrationProviderProps>) {
-  const queryClient = new QueryClient()
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: {
+        retry: false,
+      },
+    },
+  })
 
   if (queryMultipleFn && queryMultipleKey) {
     if (isInfiniteQuery)
