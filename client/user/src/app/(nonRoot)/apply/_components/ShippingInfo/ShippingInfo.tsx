@@ -163,8 +163,11 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
     key: keyof ShippingInfoType,
     value: string | AddressPayload
   ) => {
-    setShippingInfo({ ...shippingInfo, [key]: value })
-    updateContextCustom({ ...shippingInfo, [key]: value })
+    setShippingInfo((prev) => {
+      const next = { ...prev, [key]: value }
+      updateContextCustom(next)
+      return next
+    })
   }
 
   const handleDeliveryRequest = useCallback((value: string) => {
@@ -314,7 +317,7 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
 
             <AddressSection
               address={shippingInfo.address ?? getEmptyAddress()}
-              handleChange={(key, value) => {
+              onChange={(key, value) => {
                 if (key === 'address') {
                   handleChange('address', value)
                 } else {

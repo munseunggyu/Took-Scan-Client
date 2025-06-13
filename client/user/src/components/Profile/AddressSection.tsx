@@ -14,10 +14,6 @@ import DaumPostcodeEmbed from 'react-daum-postcode'
 import { useFormContext } from 'react-hook-form'
 
 interface AddressSectionProps {
-  handleChange: (
-    key: keyof ShippingInfoType,
-    value: string | AddressPayload
-  ) => void
   context: {
     books: Books[]
   }
@@ -36,7 +32,6 @@ interface AddressSectionProps {
 export function AddressSection({
   address: propAddress,
   onChange: propOnChange,
-  handleChange,
   context,
   onRequestClick,
   onEditClick,
@@ -63,10 +58,12 @@ export function AddressSection({
   const [isEditing, setIsEditing] = useState(false)
   const [customRequest, setCustomRequest] = useState('')
 
-  // isSameAsDefault, addressMissing 상태에 맞춰 편집 모드 켜기/끄기
+  // isSameAsDefault가 true(회원정보와 동일 체크)일 때만 편집 모드 강제 종료
   useEffect(() => {
-    setIsEditing(isSameAsDefault && addressMissing)
-  }, [isSameAsDefault, addressMissing])
+    if (isSameAsDefault) {
+      setIsEditing(false)
+    }
+  }, [isSameAsDefault])
 
   const handleEditToggle = () => {
     setIsEditing((prev) => !prev)
@@ -80,7 +77,7 @@ export function AddressSection({
     e: React.ChangeEvent<HTMLInputElement>
   ) => {
     setCustomRequest(e.target.value)
-    handleChange?.('request', e.target.value)
+    propOnChange?.('request', e.target.value)
   }
 
   // 주소 검색 모달
