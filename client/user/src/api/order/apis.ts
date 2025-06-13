@@ -113,6 +113,10 @@ export const applyCoupon = async (coupon: string): Promise<ApplyCouponRes> => {
       'coupon-code': coupon,
     },
   })
+  if (!response.ok) {
+    const error = await response.json()
+    throw error
+  }
   return response.json()
 }
 

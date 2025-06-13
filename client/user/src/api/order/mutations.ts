@@ -1,9 +1,18 @@
 import type { UseMutationOptions } from '@tanstack/react-query'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { ErrorRes } from '@tookscan/types'
-import { cancelOrder, updateOrderHistory, updateOrderInfo } from './apis'
+import {
+  applyCoupon,
+  cancelOrder,
+  updateOrderHistory,
+  updateOrderInfo,
+} from './apis'
 import { orderKeys } from './keys'
-import type { UpdateOrderHistoryRequest, UpdateOrderInfoRequest } from './type'
+import type {
+  ApplyCouponRes,
+  UpdateOrderHistoryRequest,
+  UpdateOrderInfoRequest,
+} from './type'
 
 export const useUpdateOrderHistory = (
   orderId: string,
@@ -40,6 +49,15 @@ export const useUpdateOrderInfo = (
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: orderKeys.detail(orderId) })
     },
+    ...options,
+  })
+}
+
+export const useApplyCoupon = (
+  options?: UseMutationOptions<ApplyCouponRes, ErrorRes, string>
+) => {
+  return useMutation({
+    mutationFn: applyCoupon,
     ...options,
   })
 }
