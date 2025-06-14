@@ -1,25 +1,30 @@
 'use client'
 
+import type { GetOrderListParams } from '@/api/order'
+import { useGetOrderList } from '@/api/order/queries'
 import type { Order } from '@/types'
 import { Icon, Skeleton } from '@tookscan/components'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useInView } from 'react-intersection-observer'
 import { OrderListHeader } from './_components'
 import { OrderCard } from './_components/OrderCard'
-import { useInfiniteGetOrderList } from './_hooks/useInfiniteGetOrderList'
 import { useOrderListFilter } from './_hooks/useOrderListFilter'
 
 const OrderHistory = () => {
+  const [searchParams, setSearchParams] = useState<GetOrderListParams>({
+    size: 12,
+    sort: 'createdAt' as const,
+    orderStatus: 'all' as const,
+    searchDuration: 'all',
+  })
   const {
     orderList,
     isLoading,
     fetchNextPage,
     isMoreContent,
     isFetchingNextPage,
-    searchParams,
-    setSearchParams,
     statusCount,
-  } = useInfiniteGetOrderList()
+  } = useGetOrderList(searchParams)
 
   const { openOrderDateFilter, openOrderStatusFilter, dateLabel, statusLabel } =
     useOrderListFilter({
@@ -44,21 +49,31 @@ const OrderHistory = () => {
   return (
     <div className="">
       <OrderListHeader statusCount={statusCount} />
-      <div className="px-8 py-4">
-        <div className="mb-6 flex justify-between">
+      <div className="bg-blue-secondary px-6 py-4">
+        <div className="text-text-alternative mb-8 flex justify-between">
           <button
-            className="caption1 flex items-center gap-2"
+            className="body2 flex items-center gap-1"
             onClick={openOrderDateFilter}
           >
             {dateLabel}
-            <Icon id="arrow" width={16} height={16} />
+            <Icon
+              id="chevron-up"
+              className="rotate-180"
+              width={16}
+              height={16}
+            />
           </button>
           <button
             onClick={openOrderStatusFilter}
-            className="caption1 flex items-center gap-2"
+            className="body2 flex items-center gap-1"
           >
             {statusLabel}
-            <Icon id="arrow" width={16} height={16} />
+            <Icon
+              id="chevron-up"
+              className="rotate-180"
+              width={16}
+              height={16}
+            />
           </button>
         </div>
 

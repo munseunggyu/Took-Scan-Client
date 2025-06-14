@@ -1,7 +1,9 @@
-import { useQuery } from '@tanstack/react-query'
-import { estimateOrderPrice, getOrderDetail } from './apis'
+import type { Order } from '@/types'
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
+import { useMemo } from 'react'
+import { estimateOrderPrice, getOrderDetail, getOrderList } from './apis'
 import { orderKeys } from './keys'
-import type { EstimateOrderPriceRequest } from './type'
+import type { EstimateOrderPriceRequest, GetOrderListParams } from './type'
 
 export const useOrderDetail = (orderId: string) => {
   return useQuery({
@@ -17,4 +19,59 @@ export const useEstimatedOrderPrice = (data: EstimateOrderPriceRequest) => {
     queryKey: orderKeys.estimate(data),
     enabled: data.documents.length > 0,
   })
+}
+
+export const useGetOrderList = (searchParams: GetOrderListParams) => {
+  const {
+    data,
+    isLoading,
+    isFetching,
+    isFetchingNextPage,
+    isError,
+    error,
+    fetchNextPage,
+  } = useInfiniteQuery({
+    queryKey: orderKeys.list(searchParams),
+    queryFn: ({ pageParam }) =>
+      getOrderList({ ...searchParams, page: pageParam }),
+    getNextPageParam: (_, allPages) => {
+      return allPages.length + 1
+    },
+    initialPageParam: 1,
+  })
+
+  // 값을 보기 편하도록 1차원 배열로 수정
+  const orderList = useMemo(() => {
+    return data?.pages.reduce((acc, cur) => {
+      if (cur?.data?.orders) {
+        return [...acc, ...cur.data.orders]
+      }
+      return []
+    }, [] as Order[])
+  }, [data?.pages])
+
+  const pageInfo = data?.pages[0]?.data?.page_info
+
+  const totalCount = pageInfo?.total_item || 0
+
+  const statusCount = data?.pages[0]?.data?.status_count || {
+    scan_waiting: 0,
+    scan_in_progress: 0,
+    scan_completed: 0,
+  }
+
+  const isMoreContent = (orderList?.length || 0) < totalCount
+
+  return {
+    data,
+    orderList,
+    isLoading,
+    isFetching,
+    isFetchingNextPage,
+    isError,
+    error,
+    fetchNextPage,
+    statusCount,
+    isMoreContent,
+  }
 }
