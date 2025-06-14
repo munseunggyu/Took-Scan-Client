@@ -120,7 +120,12 @@ export const applyCoupon = async (coupon: string): Promise<ApplyCouponRes> => {
   return response.json()
 }
 
+// 주문 취소
 export const cancelOrder = async (orderId: string) => {
   const response = await httpInstance.patch(`users/orders/${orderId}/cancel`)
+  if (!response.ok) {
+    const error = await response.json()
+    throw error
+  }
   return response.json()
 }

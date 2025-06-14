@@ -1,20 +1,21 @@
 'use client'
 
+import { useCancelOrder } from '@/api/order'
 import { CheckoutPage, StatusMessage } from '@/components'
 import type { Order } from '@/types'
 import { Button, Divider, Icon } from '@tookscan/components'
-import { useBottomSheet, useCopy, useModal } from '@tookscan/hooks'
+import { useBottomSheet, useCopy, useModal, useToast } from '@tookscan/hooks'
 import { formatWon, restoreOptions } from '@tookscan/utils'
 import clsx from 'clsx'
 import { useRouter } from 'next/navigation'
 import { StatusSection, TrackingModal } from '.'
-import { useDeleteOrder } from '../../_hooks'
 
 export const OrderCard = ({ data }: { data: Order }) => {
-  const { mutate: cancelOrder } = useDeleteOrder()
+  const { mutate: cancelOrder } = useCancelOrder()
   const copy = useCopy()
   const router = useRouter()
   const { openModal } = useModal()
+  const { showToast } = useToast()
   const { open, close } = useBottomSheet()
 
   const handlePayment = () => {
@@ -24,29 +25,33 @@ export const OrderCard = ({ data }: { data: Order }) => {
   const handleCancelOrder = () => {
     open(
       <div className="">
-        <div className="min-h-[184px] space-y-4 p-8">
+        <div className="space-y-4 p-8">
           <strong className="h1">주문을 취소 하시겠어요?</strong>
           <p className="body2">
             주문을 취소하시면 작성하신 내용이 모두 사라져서 처음부터 다시
             작성해야 해요.
           </p>
         </div>
-        <div className="flex">
+        <div className="flex gap-2 px-6 py-5">
           <Button
             onClick={close}
             variant="secondary"
             size="md"
-            className="btn1 w-full rounded-none"
+            className="w-full"
           >
             유지하기
           </Button>
           <Button
             variant="primary"
             size="md"
-            className="btn1 w-full rounded-none"
+            className="w-full"
             onClick={() => {
-              cancelOrder(data.id)
-              close()
+              cancelOrder(data.id, {
+                onSuccess: () => {
+                  close()
+                  showToast('주문을 삭제했어요')
+                },
+              })
             }}
           >
             삭제하기
@@ -166,6 +171,9 @@ export const OrderCard = ({ data }: { data: Order }) => {
   const statusUi = orderStatusSteps.find(
     (step) => step.value === data.order_status
   )
+  const moveToDetail = () => {
+    router.push(`/profile/order/${data.id}`)
+  }
 
   return (
     <div className="w-full space-y-4 rounded-xl bg-white p-4">
@@ -192,14 +200,16 @@ export const OrderCard = ({ data }: { data: Order }) => {
       <div className="flex items-center justify-between">
         <span className="btn1 flex items-center gap-[2px]">
           {data.order_number}
-          <button onClick={() => copy(data.order_number)}>
+          <button
+            onClick={() => copy(data.order_number, '주문번호를 복사했어요')}
+          >
             <Icon width={9} height={11} id="duplicate-2" />
           </button>
         </span>
         <button
           type="button"
           className="caption1 text-text-alternative flex items-center gap-[2px]"
-          onClick={() => router.push(`/profile/order/${data.id}`)}
+          onClick={moveToDetail}
         >
           상세보기
           <Icon
@@ -210,15 +220,23 @@ export const OrderCard = ({ data }: { data: Order }) => {
           />
         </button>
       </div>
-      <ul className="list-none p-0">
+      <ul
+        className="body2 text-text-alternative list-none p-0"
+        onClick={moveToDetail}
+      >
         {data.documents?.slice(0, 5).map((document, index) => (
-          <li key={index} className="caption1 text-text-alternative">
-            <div className="btn2 w-full truncate">
+          <li key={index} className="">
+            <div className="w-full truncate">
               {document.name} / {formatWon(document.page_count, false)}P /{' '}
               {restoreOptions.get(document.recovery_option)?.label}
             </div>
           </li>
         ))}
+        {data.documents?.length > 5 && (
+          <li>
+            <p>외 {data.documents?.length - 5}권</p>
+          </li>
+        )}
       </ul>
       <Divider />
       {renderStatusSection(data, handlePayment)}

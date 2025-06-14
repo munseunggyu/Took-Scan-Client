@@ -12,7 +12,7 @@ import { useOrderListFilter } from './_hooks/useOrderListFilter'
 
 const OrderHistory = () => {
   const [searchParams, setSearchParams] = useState<GetOrderListParams>({
-    size: 12,
+    size: 5,
     sort: 'createdAt' as const,
     orderStatus: 'all' as const,
     searchDuration: 'all',
@@ -93,7 +93,7 @@ const OrderHistory = () => {
                   </div>
                 ) : orders[idx - 1].order_date.split(' ')[0] ===
                   order.order_date.split(' ')[0] ? null : (
-                  <div className="btn1 text-text-alternative mb-2 mt-6">
+                  <div className="btn1 text-text-alternative mb-2 mt-8">
                     {order.order_date.split(' ')[0]}
                   </div>
                 )}

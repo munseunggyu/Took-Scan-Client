@@ -32,9 +32,14 @@ export const useUpdateOrderHistory = (
 export const useCancelOrder = (
   options?: UseMutationOptions<unknown, ErrorRes, string>
 ) => {
+  const queryClient = useQueryClient()
+
   return useMutation({
     mutationFn: cancelOrder,
     ...options,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: orderKeys.all })
+    },
   })
 }
 
