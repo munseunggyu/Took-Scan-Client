@@ -97,15 +97,17 @@ const SignupTerms = ({ disabled }: Props) => {
               </label>
             )}
           />
-          <Icon
-            id="chevron-up"
-            className={clsx(
-              'text-text-assistive transform transition-transform duration-300 ease-in-out',
-              { 'rotate-180': !allTermsAgreed }
-            )}
-            width={20}
-            height={20}
-          />
+          <button type="button" onClick={() => setIsOpen((prev) => !prev)}>
+            <Icon
+              id="chevron-up"
+              className={clsx(
+                'text-text-assistive transform transition-transform duration-300 ease-in-out',
+                { 'rotate-180': isOpen }
+              )}
+              width={20}
+              height={20}
+            />
+          </button>
         </div>
       </div>
 

@@ -72,15 +72,30 @@ export const ConsentItem = ({
                   onChange?.(!field.value)
                 }}
                 disabled={disabled}
-                className="flex h-3 w-3 items-center justify-center transition-colors"
-              >
-                <Icon
-                  id="check"
-                  className={clsx('transition-colors', {
+                className={clsx(
+                  'flex h-3 w-3 items-center justify-center transition-colors',
+                  {
                     'text-blue-primary': field.value,
                     'text-text-alternative': !field.value,
-                  })}
-                />
+                  }
+                )}
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="12"
+                  height="12"
+                  fill="none"
+                  viewBox="0 0 12 12"
+                >
+                  <path
+                    fill="currentColor"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="0.5"
+                    d="M9.68 2.683a.45.45 0 0 1 .637.636l-5.5 5.5a.45.45 0 0 1-.568.056l-.068-.056-2.5-2.5-.031-.034a.45.45 0 0 1 .633-.634l.034.032 2.181 2.181z"
+                  ></path>
+                </svg>
               </button>
               <span className="text-text-normal caption1">
                 {required ? <span>[필수]</span> : <span>[선택]</span>} {title}
