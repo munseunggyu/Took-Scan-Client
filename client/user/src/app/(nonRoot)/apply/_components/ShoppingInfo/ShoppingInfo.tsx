@@ -29,6 +29,7 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
       name: book.name,
       page_count: book.pages || 0,
       recovery_option: book.restoreOption || 'DISCARD',
+      is_ocr_enabled: book.is_ocr_enabled,
     })),
     is_one_day_scan: onedayScan,
     coupon_id: context.couponInfo?.id,
@@ -46,7 +47,7 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
     checkedBooks.length === 0 ? zeroPrice : (response?.data ?? zeroPrice)
 
   return (
-    <div>
+    <div className="mb-[48px]">
       <div className="flex flex-col gap-2 px-4">
         <ShoppingCard
           toggleBookChecked={toggleBookChecked}

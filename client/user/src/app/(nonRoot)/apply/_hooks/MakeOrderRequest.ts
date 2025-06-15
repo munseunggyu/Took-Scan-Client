@@ -25,6 +25,7 @@ export function makeOrderRequest({
         | 'DISCARD'
         | 'RAW'
         | 'SPRING',
+      is_ocr_enabled: book.is_ocr_enabled,
     })),
     delivery_info: {
       receiver_name: shippingInfo.recipient,

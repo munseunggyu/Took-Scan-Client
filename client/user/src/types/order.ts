@@ -62,6 +62,7 @@ export interface OrderDocuments {
   page_count: number
   recovery_option: RecoveryOption
   recovery_price: number
+  is_ocr_enabled: boolean
 }
 
 export interface OrderDetail {

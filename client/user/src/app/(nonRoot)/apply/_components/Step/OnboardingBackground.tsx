@@ -32,6 +32,7 @@ const OnboardingBackground = ({ goToPrevStep }: OnboardingBackgroundProps) => {
           restoreOption: 'RAW',
           request: currentBook.request,
           isChecked: true,
+          is_ocr_enabled: false,
         },
       ],
     })

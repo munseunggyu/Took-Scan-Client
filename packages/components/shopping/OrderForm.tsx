@@ -1,7 +1,7 @@
 import type { Books } from '@tookscan/types'
 import { formatWon } from '@tookscan/utils'
 import clsx from 'clsx'
-import { InputField, Restore, TitleLabel } from '..'
+import { Checkbox, InputField, Restore, TitleLabel } from '..'
 import MaxBookNotice from '../../../client/user/src/app/(nonRoot)/apply/_components/Step/MaxBookNotice'
 
 interface Props {
@@ -125,6 +125,22 @@ export const OrderForm = ({
         </p>
       </div>
       {totalBooks === 20 && <MaxBookNotice />}
+      <div className="mt-4 flex items-center gap-2">
+        <Checkbox
+          checked={currentBook.is_ocr_enabled}
+          onChange={() => {
+            handleChange(
+              'is_ocr_enabled',
+              !currentBook.is_ocr_enabled as unknown as string
+            )
+          }}
+        />
+        <p className="caption1">
+          <strong>OCR 사용 (글자 인식 기능)</strong>
+          <br />
+          페이지당 5원 추가 시 텍스트를 CTRL+F로 검색할 수 있어요
+        </p>
+      </div>
     </>
   )
 }

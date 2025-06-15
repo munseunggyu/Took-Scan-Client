@@ -95,6 +95,7 @@ export default function OrderModificationForm() {
       name: doc.name,
       page_count: doc.page_count,
       recovery_option: doc.recovery_option,
+      is_ocr_enabled: doc.is_ocr_enabled,
     })),
     is_one_day_scan: isOneDayScan,
     ...(orderData?.coupon_id && { coupon_id: orderData.coupon_id }),
@@ -163,6 +164,7 @@ export default function OrderModificationForm() {
         page_count: item.page,
         recovery_option: item.recovery_option,
         recovery_price: recovery?.price || 0,
+        is_ocr_enabled: true,
       },
     ]
     setValue('documents', updatedDocuments)

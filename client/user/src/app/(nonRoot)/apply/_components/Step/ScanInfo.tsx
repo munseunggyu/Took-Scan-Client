@@ -24,6 +24,7 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
     pages: undefined,
     restoreOption: undefined,
     isChecked: true,
+    is_ocr_enabled: false,
   })
 
   const [bookNameError, setBookNameError] = useState(false)
@@ -39,7 +40,7 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
 
   const handleChange = (
     key: keyof Books,
-    value: string | number | undefined
+    value: string | number | undefined | boolean
   ) => {
     if (
       key === 'name' &&
@@ -75,6 +76,13 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
       setCurrentBook((prev) => ({ ...prev, [key]: value as RestoreOption }))
       return
     }
+    if (key === 'is_ocr_enabled') {
+      setCurrentBook((prev) => ({
+        ...prev,
+        [key]: value as unknown as boolean,
+      }))
+      return
+    }
   }
 
   const handleReset = () => {
@@ -83,6 +91,7 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
       pages: undefined,
       restoreOption: undefined,
       isChecked: true,
+      is_ocr_enabled: false,
     })
   }
 

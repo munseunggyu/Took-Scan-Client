@@ -7,4 +7,5 @@ export type Books = {
   restoreOption?: RestoreOption
   request?: string
   isChecked: boolean
+  is_ocr_enabled: boolean
 }
