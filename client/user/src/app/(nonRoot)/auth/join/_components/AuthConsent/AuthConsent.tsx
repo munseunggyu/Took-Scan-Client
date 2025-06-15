@@ -107,9 +107,10 @@ export const AuthConsent = ({
                 maxLength={10}
                 readOnly={isVerificationSent}
                 onChange={(e) => {
-                  // 추후 수정
-                  // .replace(/[^a-zA-Z0-9가-힣]/g, '')
-                  const value = e.target.value
+                  const value = e.target.value.replace(
+                    /[^a-zA-Z0-9가-힣ㄱ-ㅎㅏ-ㅣ]/g,
+                    ''
+                  )
                   field.onChange(value)
                 }}
               />
