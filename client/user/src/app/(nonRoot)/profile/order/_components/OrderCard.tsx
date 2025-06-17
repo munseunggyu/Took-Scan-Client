@@ -96,7 +96,7 @@ export const OrderCard = ({ data }: { data: Order }) => {
 
   const renderStatusSection = (data: Order, handlePayment: () => void) => {
     switch (data.order_status) {
-      case 'APPLY_COMPLETED':
+      case 'APPLY_COMPLETED1':
         return (
           <StatusSection
             label="예상 금액"
@@ -151,11 +151,15 @@ export const OrderCard = ({ data }: { data: Order }) => {
               data.is_delivery &&
               data.order_status !== 'CANCEL' && (
                 <Button
-                  className="w-full"
+                  className="h-[46px] w-full"
                   variant="secondary"
                   onClick={() => {
                     open(
-                      <TrackingModal orderId={data.id} isDelivering={true} />
+                      <TrackingModal
+                        orderId={data.id}
+                        isDelivering={data.is_delivery}
+                        close={close}
+                      />
                     )
                   }}
                 >
@@ -176,7 +180,7 @@ export const OrderCard = ({ data }: { data: Order }) => {
   }
 
   return (
-    <div className="w-full space-y-4 rounded-xl bg-white p-4">
+    <div className="w-full space-y-3 rounded-xl bg-white p-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-1">
           <strong className={clsx('h3', `text-${statusUi?.color}`)}>
@@ -228,7 +232,10 @@ export const OrderCard = ({ data }: { data: Order }) => {
           <li key={index} className="">
             <div className="w-full truncate">
               {document.name} / {formatWon(document.page_count, false)}P /{' '}
-              {restoreOptions.get(document.recovery_option)?.label}
+              {document.recovery_option === 'SPRING'
+                ? '스프링 제본'
+                : restoreOptions.get(document.recovery_option)?.label}{' '}
+              / {document.is_ocr_enabled ? 'OCR 사용' : 'OCR 미사용'}
             </div>
           </li>
         ))}

@@ -18,6 +18,7 @@ export interface Document {
   page: number
   price: number
   recovery_option: RecoveryOption
+  is_ocr_enabled: boolean
 }
 
 export interface CustomerInfo {

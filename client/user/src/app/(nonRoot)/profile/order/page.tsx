@@ -88,7 +88,7 @@ const OrderHistory = () => {
             {orders?.map((order: Order, idx) => (
               <li key={order.id}>
                 {idx === 0 ? (
-                  <div className="btn1 text-text-alternative mb-2">
+                  <div className="btn1 text-text-normal mb-2">
                     {order.order_date.split(' ')[0]}
                   </div>
                 ) : orders[idx - 1].order_date.split(' ')[0] ===

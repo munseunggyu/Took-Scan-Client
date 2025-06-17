@@ -1,16 +1,17 @@
 import { getDeliveryTracking } from '@/api'
 import { useQuery } from '@tanstack/react-query'
 import { Button, Icon } from '@tookscan/components'
-import { useCopy, useToast } from '@tookscan/hooks'
+import { useCopy } from '@tookscan/hooks'
 
 export const TrackingModal = ({
   orderId,
   isDelivering,
+  close,
 }: {
   orderId: string
   isDelivering: boolean
+  close: () => void
 }) => {
-  const { showToast } = useToast()
   const copy = useCopy()
   const { data } = useQuery({
     queryKey: ['Delivery Tracking', orderId],
@@ -20,7 +21,7 @@ export const TrackingModal = ({
   })
   return (
     <div>
-      <div className="p-8">
+      <div className="p-8 pb-[18px]">
         <strong className="h1">배송 조회</strong>
         <p className="body2 mb-2 mt-4">
           자세한 정보는 아래에서 확인할 수 있어요.
@@ -34,9 +35,10 @@ export const TrackingModal = ({
                   <button
                     className="underline"
                     onClick={() => {
-                      showToast('운송장번호를 복사했어요', 'info')
-
-                      copy(data?.data.tracking_number || '-')
+                      copy(
+                        data?.data.tracking_number || '-',
+                        '운송장번호를 복사했어요'
+                      )
                     }}
                   >
                     {data?.data.tracking_number || '-'}
@@ -56,7 +58,10 @@ export const TrackingModal = ({
               </div>
             </div>
           ) : (
-            '선택하신 옵션으로 책을 복원하고\n 택배 발송을 준비 중이에요. 조금만 기다려주세요!'
+            <p>
+              선택하신 옵션으로 책을 복원하고
+              <br /> 택배 발송을 준비 중이에요. 조금만 기다려주세요!
+            </p>
           )}
         </div>
         {isDelivering && (
@@ -75,9 +80,11 @@ export const TrackingModal = ({
           </a>
         )}
       </div>
-      <Button className="w-full rounded-none" variant="primary" size="lg">
-        확인
-      </Button>
+      <div className="px-6 py-5">
+        <Button onClick={close} className="w-full" variant="primary" size="md">
+          확인하기
+        </Button>
+      </div>
     </div>
   )
 }
