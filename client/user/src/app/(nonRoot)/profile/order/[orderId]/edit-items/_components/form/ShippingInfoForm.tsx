@@ -48,6 +48,9 @@ export default function ShippingInfoForm({ onSubmit }: ShippingInfoFormProps) {
     mode: 'onChange',
   })
 
+  const { watch, handleSubmit, formState } = methods
+  const zoneCode = watch('address.zone_code')
+
   if (isLoading) return <></>
 
   return (
@@ -63,17 +66,17 @@ export default function ShippingInfoForm({ onSubmit }: ShippingInfoFormProps) {
         </p>
       </div>
       <FormProvider {...methods}>
-        <form onSubmit={methods.handleSubmit(onSubmit)} className="mx-2">
+        <form onSubmit={handleSubmit(onSubmit)} className="mx-2">
           <AddressInput />
-          <DeliveryRequestSelect />
-          <div className="fixed bottom-0 left-0 w-full">
+          <DeliveryRequestSelect disabled={!zoneCode} />
+          <div className="fixed bottom-0 left-0 flex w-full bg-white px-6 py-5">
             <Button
               type="submit"
               variant="primary"
-              className="h-[70px] w-full rounded-none"
-              disabled={!methods.formState.isValid}
+              className="w-full"
+              disabled={!formState.isValid}
             >
-              <span className="h2">배송지 확인 완료</span>
+              배송지 확인 완료
             </Button>
           </div>
         </form>

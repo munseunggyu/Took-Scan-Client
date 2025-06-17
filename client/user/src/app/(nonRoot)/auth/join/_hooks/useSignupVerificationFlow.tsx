@@ -1,9 +1,9 @@
 'use client'
 
 import { useCheckPhoneNumberExist } from '@/api/auth'
+import { BottomSheetModal } from '@/app/_components'
 import { useBottomSheet } from '@tookscan/hooks'
 import { useRouter } from 'next/navigation'
-import { BottomSheetModal } from '../../_components/BottomSheetModal'
 import { useVerificationFlow } from '../../_hook/verification'
 
 // 회원가입용 인증 플로우 (기가입자 체크 포함)

@@ -2,12 +2,12 @@
 
 import type { VerifyAuthCodeRes } from '@/api/auth'
 import { useSendAuthCodeMutation, useVerifyAuthCodeMutation } from '@/api/auth'
+import { BottomSheetModal } from '@/app/_components'
 import type { MutateOptions } from '@tanstack/react-query'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
 import type { ErrorRes } from '@tookscan/types'
 import { useRouter } from 'next/navigation'
 import { useRef, useState } from 'react'
-import { BottomSheetModal } from '../../_components/BottomSheetModal'
 import { useBlockTimer } from './useBlockTimer'
 import { useCooldownTimer } from './useCooldownTimer'
 import { useVerificationTimer } from './useVerificationTimer'

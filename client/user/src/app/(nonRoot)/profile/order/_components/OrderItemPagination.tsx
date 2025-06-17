@@ -1,3 +1,4 @@
+import clsx from 'clsx'
 import React from 'react'
 
 interface PaginationProps {
@@ -24,26 +25,27 @@ const OrderItemPagination: React.FC<PaginationProps> = ({
         {currentPage}
         <span className="text-black-500"> / {totalPages}</span>
       </div>
-      <div className="flex gap-4">
+      <div className="flex gap-2">
         <button
           type="button"
           onClick={onPrev}
           disabled={!canPrev}
-          className="border-black-100 flex h-9 w-9 items-center justify-center rounded-[100px] border bg-white"
+          className={clsx(
+            'border-black-200 flex h-6 w-6 items-center justify-center rounded-md border',
+            { 'bg-white': canPrev, 'bg-blue-disable': !canPrev }
+          )}
           aria-label="이전 페이지"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            width="8"
+            width="15"
             height="14"
             fill="none"
-            viewBox="0 0 8 14"
+            viewBox="0 0 15 14"
           >
             <path
-              stroke={canPrev ? '#3C3F44' : '#CFD3DA'}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="m6.826 12.512-6-6 6-6"
+              fill={canPrev ? '#ADB3BE' : '#BFC4CD'}
+              d="M8.878 3.13a.525.525 0 1 1 .743.743L6.49 7.002l3.13 3.128.036.04a.525.525 0 0 1-.739.739l-.04-.036-3.5-3.5a.525.525 0 0 1 0-.743z"
             ></path>
           </svg>
         </button>
@@ -51,21 +53,22 @@ const OrderItemPagination: React.FC<PaginationProps> = ({
           type="button"
           onClick={onNext}
           disabled={!canNext}
-          className="border-black-100 flex h-9 w-9 items-center justify-center rounded-[100px] border bg-white"
+          className={clsx(
+            'border-black-200 flex h-6 w-6 items-center justify-center rounded-md border',
+            { 'bg-white': canNext, 'bg-blue-disable': !canNext }
+          )}
           aria-label="다음 페이지"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            width="8"
+            width="15"
             height="14"
             fill="none"
-            viewBox="0 0 8 14"
+            viewBox="0 0 15 14"
           >
             <path
-              stroke={canNext ? '#3C3F44' : '#CFD3DA'}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="m.826.512 6 6-6 6"
+              fill={canNext ? '#ADB3BE' : '#BFC4CD'}
+              d="M5.378 3.13a.525.525 0 0 1 .703-.036l.04.036 3.5 3.5.036.04a.526.526 0 0 1 0 .663l-.036.04-3.5 3.5a.525.525 0 1 1-.743-.743l3.13-3.128-3.13-3.13-.036-.039a.525.525 0 0 1 .036-.703"
             ></path>
           </svg>
         </button>

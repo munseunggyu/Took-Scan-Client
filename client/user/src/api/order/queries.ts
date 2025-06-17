@@ -1,7 +1,12 @@
 import type { Order } from '@/types'
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
-import { estimateOrderPrice, getOrderDetail, getOrderList } from './apis'
+import {
+  estimateOrderPrice,
+  getDeliveryTracking,
+  getOrderDetail,
+  getOrderList,
+} from './apis'
 import { orderKeys } from './keys'
 import type { EstimateOrderPriceRequest, GetOrderListParams } from './type'
 
@@ -74,4 +79,12 @@ export const useGetOrderList = (searchParams: GetOrderListParams) => {
     statusCount,
     isMoreContent,
   }
+}
+
+export const useDeliveryTracking = (orderId: number) => {
+  return useQuery({
+    queryKey: orderKeys.deliveryTracking(orderId),
+    queryFn: () => getDeliveryTracking(orderId),
+    enabled: !!orderId,
+  })
 }

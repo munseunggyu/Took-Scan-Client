@@ -12,17 +12,19 @@ export function OrderSummary({ order }: OrderSummaryProps) {
 
   const copyOrderNumber = async () => {
     await navigator.clipboard.writeText(order.order_number)
-    showToast('주문 번호를 복사했어요!', 'default')
+    showToast('주문 번호를 복사했어요!')
   }
 
   return (
     <div>
       <div className="border-blue-primary bg-blue-primary flex h-9 items-center justify-between rounded-t-md border-[1.6px] px-3">
-        <div className="flex items-center gap-2">
-          <span className="text-sm font-semibold text-white">
-            {order.order_number}
-          </span>
-          <button onClick={copyOrderNumber} aria-label="주문번호 복사">
+        <div className="flex w-full items-center justify-between">
+          <span className="btn1 text-white">{order.order_number}</span>
+          <button
+            onClick={copyOrderNumber}
+            aria-label="주문번호 복사"
+            className="flex h-6 w-6 items-center justify-center"
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="10"
@@ -44,28 +46,31 @@ export function OrderSummary({ order }: OrderSummaryProps) {
       </div>
       <div className="flex items-center justify-between rounded-b-md border-b-[1.6px] border-l-[1.6px] border-r-[1.6px] bg-white px-3 py-2">
         <div>
-          <div>
-            <span className="text-text-alternative caption1 mr-2">주문일</span>
-            <span className="text-text-normal caption1">
-              {order.order_date}
-            </span>
+          <div className="mb-1">
+            <span className="text-text-alternative body2 mr-2">주문일시</span>
+            <span className="text-text-normal body2">{order.order_date}</span>
           </div>
           <div>
-            <span className="text-text-alternative caption1 mr-2">결제일</span>
+            <span className="text-text-alternative body2 mr-2">결제일시</span>
             {order.order_status === 'PAYMENT_WAITING' ? (
-              <span className="text-error caption1">
+              <span className="text-error body2">
                 {`${order.payment_expiration_date} 까지 결제 필요`}
               </span>
             ) : (
-              <span className="text-text-alternative caption1">
+              <span className="text-text-alternative body2">
                 {order.payment_date ? order.payment_date : '-'}
               </span>
             )}
           </div>
         </div>
         {order.order_status === 'CANCEL' && (
-          <div className="flex items-center rounded-[4px] bg-[rgba(255,94,71,0.10)] px-2 py-[2px]">
+          <div className="flex items-center rounded-[100px] bg-[rgba(255,94,71,0.10)] px-2 py-[2px]">
             <span className="text-error btn2">주문 취소</span>
+          </div>
+        )}
+        {order.order_status === 'SCAN_IN_PROGRESS' && (
+          <div className="flex items-center rounded-[100px] bg-[rgba(0,230,118,0.12)] px-2 py-[2px]">
+            <span className="text-success-dark btn2">스캔 중</span>
           </div>
         )}
       </div>

@@ -5,6 +5,7 @@ export const PRICE_PER_PAGE = 10
 export const PRICE_PER_ONEDAY_SCAN = 5
 const BASE_PRICE = 1000
 export const DELIVERY_PRICE = 3000
+export const PRICE_PRE_OCR_PRICE = 5
 
 interface CalculateTotalPriceProps {
   books: Books[]

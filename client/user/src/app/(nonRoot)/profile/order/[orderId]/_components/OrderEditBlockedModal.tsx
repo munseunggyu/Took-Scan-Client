@@ -8,8 +8,8 @@ export default function OrderEditBlockedModal() {
       <div className="p-8">
         <p className="h1 mb-4 text-black">주문 수정 불가</p>
         <p className="text-text-normal body2 mb-2">
-          주문서를 수정할 수 없어요. 보내주신 책이 사무실에 도착해서, 작업을
-          진행하고 있으니 조금만 기다려주세요.
+          주문서를 수정할 수 없어요. 보내주신 책이 툭스캔 사무실에 도착해서,
+          작업을 진행하고 있으니 조금만 기다려주세요.
         </p>
         <a
           href="https://pf.kakao.com/_uxixexln/chat"

@@ -2,10 +2,11 @@
 
 import { Button, type ButtonVariant } from '@tookscan/components/ui/Button'
 import { useBottomSheet } from '@tookscan/hooks'
+import type { ReactNode } from 'react'
 
 interface BottomSheetModalProps {
   title: string
-  message: string
+  message: string | ReactNode
   buttons: {
     label: string
     onClick?: () => void
@@ -24,7 +25,11 @@ export function BottomSheetModal({
     <div>
       <div className="p-8">
         <p className="h1 mb-4 text-black">{title}</p>
-        <p className="text-text-normal body2">{message}</p>
+        {typeof message === 'string' ? (
+          <p className="text-text-normal body2">{message}</p>
+        ) : (
+          message
+        )}
       </div>
       <div className="flex gap-2 px-6 py-5">
         {buttons.map((button, idx) => (

@@ -8,20 +8,20 @@ import {
   useOrderDetail,
   useUpdateOrderHistory,
 } from '@/api'
-import type { OrderDocuments, RecoveryOption } from '@/types'
+import type { Document, OrderDocuments, RecoveryOption } from '@/types'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
 import {
   PRICE_PER_ONEDAY_SCAN,
   PRICE_PER_PAGE,
+  PRICE_PRE_OCR_PRICE,
   RESTORE_OPTIONS,
 } from '@tookscan/utils'
 import { useParams, useRouter } from 'next/navigation'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { ActionButtons } from '../../_components/ActionButtons'
 import ConfirmBottomSheet from '../../_components/ConfirmBottomSheet'
 import { FullScreenModal } from '../../_components/FullScreenModal'
-import OrderDetailBackButton from '../../_components/OrderDetailBackButton'
 import { OrderPayment } from '../../_components/OrderPayment'
 import { OrderSummary } from '../../_components/OrderSummary'
 import OrderEditBlockedModal from '../_components/OrderEditBlockedModal'
@@ -49,11 +49,19 @@ export default function OrderModificationForm() {
     closeModal: closeAddItemModal,
   } = useFullScreenModal()
   const {
+    isOpen: isOpenEditItemModal,
+    openModal: openEditItemModal,
+    closeModal: closeEditItemModal,
+  } = useFullScreenModal()
+
+  const {
     isOpen: isOpenShippingInfoModal,
     openModal: openShippingInfoModal,
     closeModal: closeShippingInfoModal,
   } = useFullScreenModal()
   const { open: openSheet, close: closeSheet } = useBottomSheet()
+  const [editValues, setEditValues] = useState<Document | null>()
+  const [editIndex, setEditIndex] = useState<number | null>()
 
   const { data, isLoading } = useOrderDetail(orderId)
 
@@ -75,7 +83,7 @@ export default function OrderModificationForm() {
         openSheet(<OrderEditBlockedModal />)
         return
       }
-      showToast('주문 수정 중 오류가 발생했습니다.', 'default')
+      showToast('주문 수정 중 오류가 발생했습니다.')
     },
   })
 
@@ -137,16 +145,29 @@ export default function OrderModificationForm() {
     cancelOrder(orderId, {
       onSuccess: () => {
         router.push('/profile/order')
-        showToast('주문을 취소했어요.', 'default')
+        showToast('주문을 취소했어요.')
         closeSheet()
       },
     })
   }
 
-  const handleAddItem = (item: {
+  const handleEditItem = (doc: OrderDocuments, index: number) => {
+    setEditValues({
+      name: doc.name,
+      page: doc.page_count,
+      price: doc.document_price,
+      recovery_option: doc.recovery_option,
+      is_ocr_enabled: doc.is_ocr_enabled,
+    })
+    setEditIndex(index)
+    openEditItemModal()
+  }
+
+  const onAddItem = (item: {
     name: string
     page: number
     recovery_option: RecoveryOption
+    is_ocr_enabled: boolean
   }) => {
     const currentDocuments = getValues('documents')
     const recovery = RESTORE_OPTIONS.find(
@@ -159,17 +180,50 @@ export default function OrderModificationForm() {
       {
         cutting_price: recovery?.price || 0,
         document_price,
+        is_ocr_enabled: item.is_ocr_enabled,
         name: item.name,
+        ocr_price: item.page * PRICE_PRE_OCR_PRICE,
         one_day_scan_price: document_price + item.page * PRICE_PER_ONEDAY_SCAN,
         page_count: item.page,
         recovery_option: item.recovery_option,
         recovery_price: recovery?.price || 0,
-        is_ocr_enabled: true,
       },
     ]
     setValue('documents', updatedDocuments)
     closeAddItemModal()
-    showToast(`${item.name} 책을 담았어요`, 'default')
+  }
+
+  const onEditItem = (item: {
+    name: string
+    page: number
+    recovery_option: RecoveryOption
+    is_ocr_enabled: boolean
+  }) => {
+    const currentDocuments = getValues('documents')
+    const recovery = RESTORE_OPTIONS.find(
+      (opt) => opt.type === item.recovery_option
+    )
+    const document_price = item.page * PRICE_PER_PAGE
+
+    const updatedDocument = {
+      cutting_price: recovery?.price || 0,
+      document_price,
+      is_ocr_enabled: item.is_ocr_enabled,
+      name: item.name,
+      ocr_price: item.page * PRICE_PRE_OCR_PRICE,
+      one_day_scan_price: document_price + item.page * PRICE_PER_ONEDAY_SCAN,
+      page_count: item.page,
+      recovery_option: item.recovery_option,
+      recovery_price: recovery?.price || 0,
+    }
+
+    const updatedDocuments = [...currentDocuments]
+    updatedDocuments[editIndex] = updatedDocument
+
+    setValue('documents', updatedDocuments)
+    closeEditItemModal()
+    setEditValues(null)
+    setEditIndex(null)
   }
 
   const onSubmit = (data: FormValues) => {
@@ -197,7 +251,7 @@ export default function OrderModificationForm() {
 
     updateOrder(data, {
       onSuccess: () => {
-        showToast('주문이 성공적으로 수정되었습니다.', 'default')
+        showToast('주문 내역을 수정했어요.')
         router.push(`/profile/order/${orderId}`)
       },
     })
@@ -224,7 +278,7 @@ export default function OrderModificationForm() {
 
     updateOrder(updateData, {
       onSuccess: () => {
-        showToast('주문이 성공적으로 수정되었습니다.', 'default')
+        showToast('주문 내역을 수정했어요.')
         closeShippingInfoModal()
         router.push(`/profile/order/${orderId}`)
       },
@@ -232,20 +286,26 @@ export default function OrderModificationForm() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl bg-white pb-20">
-      <OrderDetailBackButton
-        title="주문 내역 수정"
-        href={`/profile/order/${orderId}`}
-      />
-      <div className="bg-blue-secondary">
-        <div className="mb-4 mt-8 bg-white px-6 pb-8">
-          <p className="btn1 text-text-normal mb-2">주문 정보</p>
+    <div className="bg-black-100 pb-20">
+      <div className="mx-auto max-w-3xl bg-white">
+        <div className="px-6 pt-8">
+          <h1 className="text-text-normal text-2xl font-bold">
+            주문 내역 수정
+          </h1>
+        </div>
+      </div>
+      <div className="bg-black-100">
+        <div className="mx-auto mb-4 max-w-3xl bg-white px-6 pb-8 pt-8">
+          <p className="h3 text-text-normal mb-2">주문 정보</p>
           <OrderSummary order={orderData} />
         </div>
         <FormProvider {...methods}>
           <form onSubmit={handleSubmit(onSubmit)}>
             <div className="mx-auto max-w-3xl bg-white px-6 py-8">
-              <OrderItemsSection onAddItem={openAddItemModal} />
+              <OrderItemsSection
+                onAddItem={openAddItemModal}
+                onEditItem={handleEditItem}
+              />
               <OneDayScanSection />
               <DiscountCouponSection order={orderData} />
               <OrderPayment
@@ -270,12 +330,19 @@ export default function OrderModificationForm() {
           onClose={closeAddItemModal}
           title="주문 수정"
         >
-          <AddItemForm onAddItem={handleAddItem} />
+          <AddItemForm onAddItem={onAddItem} />
+        </FullScreenModal>
+        <FullScreenModal
+          isOpen={isOpenEditItemModal}
+          onClose={closeEditItemModal}
+          title="주문 수정"
+        >
+          <AddItemForm onAddItem={onEditItem} defaultValues={editValues} />
         </FullScreenModal>
         <FullScreenModal
           isOpen={isOpenShippingInfoModal}
           onClose={closeShippingInfoModal}
-          title="주문 수정"
+          title="배송지 확인"
         >
           <ShippingInfoForm onSubmit={handleShippingInfo} />
         </FullScreenModal>

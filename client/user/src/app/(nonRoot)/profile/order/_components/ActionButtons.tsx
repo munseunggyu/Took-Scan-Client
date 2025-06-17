@@ -16,21 +16,22 @@ export function ActionButtons({
   confirmText,
 }: ActionButtonsProps) {
   return (
-    <div className="fixed bottom-0 left-0 flex w-full">
-      <button
+    <div className="fixed bottom-0 left-0 flex w-full gap-2 bg-white p-5">
+      <Button
         type="button"
-        className="h2 text-blue-primary bg-blue-shadow flex h-[70px] min-w-[112px] flex-1 items-center justify-center"
+        className="w-full flex-1 whitespace-nowrap"
+        variant="secondary"
         onClick={onCancel}
       >
         {cancelText}
-      </button>
+      </Button>
       <Button
         type="submit"
         variant="primary"
-        className="h-[70px] flex-[4] rounded-none"
+        className="w-full flex-[2]"
         disabled={disabled}
       >
-        <span className="h2">{confirmText}</span>
+        {confirmText}
       </Button>
     </div>
   )

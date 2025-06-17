@@ -88,7 +88,7 @@ export function EmailInput() {
           />
           <Button
             type="button"
-            variant="primary"
+            variant="secondary"
             size="md"
             className="w-full"
             onClick={() => handleSendTestEmail(field.value)}

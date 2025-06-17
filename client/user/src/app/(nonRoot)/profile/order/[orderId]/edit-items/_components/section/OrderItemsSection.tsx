@@ -1,3 +1,4 @@
+/* eslint-disable max-lines */
 'use client'
 
 import type { OrderDocuments, RecoveryOption } from '@/types'
@@ -24,10 +25,12 @@ function formatRecoveryOption(option: RecoveryOption): string {
 
 interface OrderItemsSectionProps {
   onAddItem: () => void
+  onEditItem: (doc: OrderDocuments, index: number) => void
 }
 
 export const OrderItemsSection = memo(function OrderItemsSection({
   onAddItem,
+  onEditItem,
 }: OrderItemsSectionProps) {
   const { watch, getValues, setValue } = useFormContext()
   const { open: openSheet, close: closeSheet } = useBottomSheet()
@@ -37,12 +40,8 @@ export const OrderItemsSection = memo(function OrderItemsSection({
     usePagination(documents)
 
   const totalDocuments = documents.length
-  const totalRecoveryPrice = documents.reduce(
-    (sum, doc) => sum + doc.recovery_price,
-    0
-  )
-  const totalDocumentPrice = documents.reduce(
-    (sum, doc) => sum + doc.document_price,
+  const totalPrice = documents.reduce(
+    (sum, doc) => sum + doc.recovery_price + doc.document_price + doc.ocr_price,
     0
   )
 
@@ -64,7 +63,7 @@ export const OrderItemsSection = memo(function OrderItemsSection({
       <ConfirmBottomSheet
         title={`주문 내역에 담은 책을\n삭제하시겠어요?`}
         description="책을 삭제하시면 작성하신 내용이 모두 사라져서 처음부터 다시 작성해야해요."
-        confirmText="삭제하기"
+        confirmText="책 삭제하기"
         cancelText="책 유지하기"
         onConfirm={() => onDeleteConfirm(index)}
       />
@@ -73,14 +72,51 @@ export const OrderItemsSection = memo(function OrderItemsSection({
 
   return (
     <section className="mb-8">
-      <h2 className="btn1 text-text-normal mb-4">주문내역</h2>
+      <h2 className="h3 text-text-normal mb-[6px]">주문 내역</h2>
+      <div className="mb-4 flex items-center gap-[6px] rounded-[100px] bg-[rgba(123,0,255,0.10)] p-1">
+        <div className="bg-other rounded-[100px] px-2 py-[2px]">
+          <p className="text-xs font-semibold text-white">EVENT</p>
+        </div>
+        <p className="btn1 text-other">지금만 무료! ~25.12.31 까지</p>
+      </div>
       {currentItems.length > 0 ? (
         <>
-          <div className="space-y-4">
+          <div className="space-y-2">
             {currentItems.map((doc, index) => (
-              <div key={index} className="bg-blue-secondary rounded-md p-3">
+              <div
+                key={index}
+                className="border-black-200 rounded-md border bg-[#F2F7FF] p-3"
+              >
                 <div className="border-black-100 flex items-center justify-between border-b pb-2">
-                  <h3 className="text-text-normal btn1">{doc.name}</h3>
+                  <div className="flex items-center">
+                    <h3 className="text-text-normal btn1">{doc.name}</h3>
+                    <button
+                      type="button"
+                      onClick={() => onEditItem(doc, index)}
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        fill="none"
+                        viewBox="0 0 16 16"
+                      >
+                        <rect
+                          width="3.952"
+                          height="9.484"
+                          x="7.102"
+                          y="11.496"
+                          fill="#ADB3BE"
+                          rx="0.79"
+                          transform="rotate(-135 7.102 11.496)"
+                        ></rect>
+                        <path
+                          fill="#ADB3BE"
+                          d="M3.797 12.292a.25.25 0 0 1-.305-.304l.595-2.337a.25.25 0 0 1 .42-.116l1.742 1.743a.25.25 0 0 1-.115.42z"
+                        ></path>
+                      </svg>
+                    </button>
+                  </div>
                   <button
                     type="button"
                     onClick={() =>
@@ -90,40 +126,49 @@ export const OrderItemsSection = memo(function OrderItemsSection({
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
-                      width="12"
-                      height="13"
+                      width="16"
+                      height="16"
                       fill="none"
-                      viewBox="0 0 12 13"
+                      viewBox="0 0 16 16"
                     >
-                      <g
-                        id="Group 2087330809"
-                        stroke="#3C3F44"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="1.2"
-                      >
-                        <path id="Vector 3423" d="M10.706 1.5 1 11.5"></path>
-                        <path id="Vector 3424" d="M11 11.5 1 1.5"></path>
-                      </g>
+                      <path
+                        fill="#838A94"
+                        d="M11.574 3.574a.6.6 0 0 1 .849.849L8.847 7.998l3.576 3.576.041.046a.6.6 0 0 1-.844.844l-.046-.041-3.576-3.576-3.575 3.576a.6.6 0 1 1-.849-.849L7.15 7.998 3.574 4.423l-.041-.046a.6.6 0 0 1 .844-.844l.046.041L7.998 7.15z"
+                      ></path>
                     </svg>
                   </button>
                 </div>
                 <div className="caption1 text-text-alternative pt-2">
-                  <span>
-                    {doc.page_count}페이지(+
-                    {doc.document_price.toLocaleString()}원){' '}
-                  </span>
-                  <span>
-                    {' '}
-                    / {formatRecoveryOption(doc.recovery_option)}(+
-                    {doc.recovery_price}원)
-                  </span>
+                  <div className="body2 text-text-alternative flex items-center justify-between">
+                    <p>페이지 수: {doc.page_count}P</p>
+                    <p>+{doc.document_price.toLocaleString()}원</p>
+                  </div>
+                  <div className="body2 text-text-alternative my-[2px] flex items-center justify-between">
+                    <p>
+                      복원 옵션: {formatRecoveryOption(doc.recovery_option)}
+                    </p>
+                    <p>+{doc.recovery_price}원</p>
+                  </div>
+                  <div className="body2 text-text-alternative flex items-center justify-between">
+                    <p>
+                      OCR 글자인식: {doc.is_ocr_enabled ? '사용' : '미사용'}
+                    </p>
+                    <p>+{doc.ocr_price}원</p>
+                  </div>
                 </div>
                 <div className="text-text-normal btn1 mt-2 text-right">
-                  {(doc.document_price + doc.recovery_price).toLocaleString()}원
+                  {(
+                    doc.document_price +
+                    doc.recovery_price +
+                    doc.ocr_price
+                  ).toLocaleString()}
+                  원
                 </div>
               </div>
             ))}
+            <p className="caption1 text-text-alternative mt-1">
+              *책 1권이 1,000 페이지 이상일 경우 PDF는 나눠서 발송됩니다.
+            </p>
           </div>
 
           <OrderItemPagination
@@ -196,7 +241,7 @@ export const OrderItemsSection = memo(function OrderItemsSection({
           type="button"
           variant="secondary"
           size="md"
-          className="mt-2 w-full"
+          className="mb-3 mt-2 w-full"
           onClick={onAddItem}
         >
           <svg
@@ -214,18 +259,15 @@ export const OrderItemsSection = memo(function OrderItemsSection({
           책 추가
         </Button>
       )}
-      <p className="caption1 text-text-alternative mt-1">
-        *책 1권이 1,000 페이지 이상일 경우 PDF는 나눠서 발송됩니다.
-      </p>
 
-      <div className="flex items-center justify-end">
-        <span className="caption1 text-text-alternative mr-1">{`(${totalDocuments}권}`}</span>
-        <span className="btn1 mr-3">
+      <div className="border-black-100 flex items-center justify-end border-t pt-3">
+        <span className="body1 text-text-alternative mr-1">{`(${totalDocuments}권)`}</span>
+        <span className="h2 text-black">
           총{' '}
-          <span className="btn1 text-black">
-            {(totalDocumentPrice + totalRecoveryPrice).toLocaleString()}
+          <span className="h2 text-blue-primary">
+            {totalPrice.toLocaleString()}
           </span>
-          <span className="btn1 text-text-normal">원</span>
+          <span className="h2 text-black">원</span>
         </span>
       </div>
     </section>

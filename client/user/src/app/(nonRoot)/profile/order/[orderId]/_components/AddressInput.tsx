@@ -50,10 +50,7 @@ export function AddressInput({ disabled = false }: AddressInputProps) {
 
   return (
     <div>
-      <label className="btn1 text-text-normal">책 받을 주소</label>
-      <p className="caption1 text-text-alternative mb-2">
-        스캔한 책을 돌려받을 주소에요.
-      </p>
+      <p className="h3 text-text-normal mb-4">책 받을 주소</p>
       <div className="space-y-2">
         <div className="flex gap-x-2">
           <Controller
@@ -65,14 +62,15 @@ export function AddressInput({ disabled = false }: AddressInputProps) {
                 {...field}
                 placeholder="우편번호"
                 className="max-w-full"
-                readOnly
+                disabled
               />
             )}
           />
           <Button
-            variant="primary"
+            variant="secondary"
             type="button"
             size="md"
+            className="h-[46px] min-w-[108px] whitespace-nowrap"
             onClick={handleSearchAddress}
             disabled={disabled}
           >
@@ -89,7 +87,7 @@ export function AddressInput({ disabled = false }: AddressInputProps) {
               {...field}
               placeholder="주소 입력"
               className="max-w-full"
-              readOnly
+              disabled
             />
           )}
         />
@@ -102,7 +100,7 @@ export function AddressInput({ disabled = false }: AddressInputProps) {
               {...field}
               placeholder="상세주소 입력"
               className="max-w-full"
-              readOnly={disabled}
+              disabled={disabled}
             />
           )}
         />

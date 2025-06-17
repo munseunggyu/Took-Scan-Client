@@ -59,6 +59,7 @@ export interface OrderDocuments {
   cutting_price: number
   document_price: number
   name: string
+  ocr_price: number
   one_day_scan_price: number
   page_count: number
   recovery_option: RecoveryOption

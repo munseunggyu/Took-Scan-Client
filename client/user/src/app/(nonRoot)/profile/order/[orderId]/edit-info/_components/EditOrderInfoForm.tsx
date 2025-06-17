@@ -3,7 +3,7 @@
 import { useOrderDetail, useUpdateOrderInfo } from '@/api'
 import type { Address } from '@/api/auth'
 import { useUserSummaries } from '@/api/auth/queries'
-import { Icon, InputField } from '@tookscan/components'
+import { Checkbox, InputField } from '@tookscan/components'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
 import { DELIVERY_OPTIONS, formatPhone } from '@tookscan/utils'
 import { useRouter } from 'next/navigation'
@@ -134,6 +134,7 @@ export default function EditOrderInfoForm({ orderId }: Props) {
       },
       {
         onSuccess: () => {
+          showToast('주문 정보를 수정했어요.')
           router.push(`/profile/order/${orderId}`)
         },
       }
@@ -141,10 +142,12 @@ export default function EditOrderInfoForm({ orderId }: Props) {
   }
 
   return (
-    <div className="bg-blue-secondary">
-      <div className="mb-4 mt-8 bg-white px-6 pb-8">
-        <p className="btn1 text-text-normal mb-2">주문 정보</p>
-        <OrderSummary order={order} />
+    <div className="bg-black-100 pb-20">
+      <div className="mx-auto max-w-3xl">
+        <div className="mb-4 bg-white px-6 pb-8 pt-8">
+          <p className="btn1 text-text-normal mb-2">주문 정보</p>
+          <OrderSummary order={order} />
+        </div>
       </div>
       <FormProvider {...methods}>
         <form onSubmit={handleSubmit(onSubmit)}>
@@ -160,7 +163,6 @@ export default function EditOrderInfoForm({ orderId }: Props) {
                       role="checkbox"
                       aria-checked={checked}
                       tabIndex={0}
-                      onClick={() => handleUseUserInfoToggle(!checked)}
                       onKeyDown={(e) => {
                         if (e.key === ' ' || e.key === 'Enter') {
                           e.preventDefault()
@@ -168,15 +170,10 @@ export default function EditOrderInfoForm({ orderId }: Props) {
                         }
                       }}
                     >
-                      <div
-                        className={`flex h-4 w-4 items-center justify-center rounded-full transition-colors ${
-                          checked
-                            ? 'bg-blue-primary text-white'
-                            : 'border border-gray-300 bg-white'
-                        }`}
-                      >
-                        {checked && <Icon id="check" className="text-white" />}
-                      </div>
+                      <Checkbox
+                        checked={checked}
+                        onChange={() => handleUseUserInfoToggle(!checked)}
+                      />
                       <span className="caption1 text-blue-primary">
                         회원 정보와 동일해요
                       </span>
@@ -208,7 +205,7 @@ export default function EditOrderInfoForm({ orderId }: Props) {
               {hasSpecialRecoveryOption && (
                 <div>
                   <AddressInput disabled={useUserInfo} />
-                  <DeliveryRequestSelect />
+                  <DeliveryRequestSelect disabled={useUserInfo} />
                 </div>
               )}
             </div>

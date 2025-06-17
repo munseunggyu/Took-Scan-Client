@@ -2,9 +2,13 @@
 'use client'
 
 import type { Document, RecoveryOption } from '@/types'
-import { InputField } from '@tookscan/components'
+import { Checkbox, InputField } from '@tookscan/components'
 import { useToast } from '@tookscan/hooks'
-import { PRICE_PER_PAGE, RESTORE_OPTIONS } from '@tookscan/utils'
+import {
+  PRICE_PER_PAGE,
+  PRICE_PRE_OCR_PRICE,
+  RESTORE_OPTIONS,
+} from '@tookscan/utils'
 import clsx from 'clsx'
 import { useRouter } from 'next/navigation'
 import { Controller, useForm } from 'react-hook-form'
@@ -71,13 +75,15 @@ interface AddItemFormValues {
   name: string
   page: number
   recovery_option: RecoveryOption
+  is_ocr_enabled: boolean
 }
 
 interface AddItemFormProps {
   onAddItem: (data: AddItemFormValues) => void
+  defaultValues?: Document
 }
 
-const AddItemForm = ({ onAddItem }: AddItemFormProps) => {
+const AddItemForm = ({ onAddItem, defaultValues }: AddItemFormProps) => {
   const router = useRouter()
   const { showToast } = useToast()
 
@@ -87,7 +93,7 @@ const AddItemForm = ({ onAddItem }: AddItemFormProps) => {
     register,
     handleSubmit,
     formState: { errors, isValid },
-  } = useForm<Document>({ mode: 'onChange' })
+  } = useForm<Document>({ mode: 'onChange', defaultValues })
 
   const name = watch('name')
   const page = watch('page') || 0
@@ -102,12 +108,12 @@ const AddItemForm = ({ onAddItem }: AddItemFormProps) => {
   }
 
   return (
-    <div className="mx-auto max-w-3xl bg-white">
+    <div className="mx-auto max-w-3xl bg-white pb-20">
       <div className="mx-4 mt-8">
         <div className="mb-4 px-2 pb-4">
           <h1 className="text-text-normal title1">
             주문서를 <br />
-            작성해주세요
+            작성해 주세요
           </h1>
           <span className="body2 text-text-alternative">
             PDF로 변환할 책 정보를 입력해주세요.
@@ -119,7 +125,7 @@ const AddItemForm = ({ onAddItem }: AddItemFormProps) => {
         <div>
           <div className="mx-4">
             <div className="mb-2">
-              <label htmlFor="name" className="text-text-normal btn1">
+              <label htmlFor="name" className="text-text-normal h3">
                 책 이름
               </label>
               <p className="caption1 text-text-alternative">
@@ -134,6 +140,7 @@ const AddItemForm = ({ onAddItem }: AddItemFormProps) => {
                   value: /^(?=[^ㄱ-ㅎㅏ-ㅣ]*$)[a-zA-Z가-힣0-9 ]+$/,
                   message: '완성된 한글, 영문자, 숫자만 입력해야 해요.',
                 },
+                setValueAs: (v) => v.trim(),
               })}
               minLength={2}
               maxLength={20}
@@ -145,7 +152,7 @@ const AddItemForm = ({ onAddItem }: AddItemFormProps) => {
             />
 
             <div className="mb-2">
-              <label htmlFor="page" className="text-text-normal btn1">
+              <label htmlFor="page" className="text-text-normal h3">
                 페이지 수
               </label>
               <p className="caption1 text-text-alternative">
@@ -198,10 +205,7 @@ const AddItemForm = ({ onAddItem }: AddItemFormProps) => {
             />
 
             <div className="mb-2">
-              <label
-                htmlFor="recovery_option"
-                className="text-text-normal btn1"
-              >
+              <label htmlFor="recovery_option" className="text-text-normal h3">
                 복원 옵션
               </label>
               <p className="caption1 text-text-alternative">
@@ -257,13 +261,37 @@ const AddItemForm = ({ onAddItem }: AddItemFormProps) => {
             <p className="caption1 text-text-assistive mb-[66px]">
               *스프링으로 묶어서 받을 경우, 스프링 재단 비용이 발생해요.
             </p>
+
+            <div className="mb-2 flex items-center gap-[6px] rounded-[100px] bg-[rgba(123,0,255,0.10)] p-1">
+              <div className="bg-other rounded-[100px] px-2 py-[2px]">
+                <p className="text-xs font-semibold text-white">EVENT</p>
+              </div>
+              <p className="btn1 text-other">지금만 무료! ~25.12.31 까지</p>
+            </div>
+            <div>
+              <Controller
+                name="is_ocr_enabled"
+                control={control}
+                render={({ field: { value, onChange } }) => (
+                  <label className="flex cursor-pointer items-center gap-2">
+                    <Checkbox checked={value} onChange={onChange} />
+                    <p className="text-text-normal btn1">
+                      OCR 사용 (글자 인식 기능)
+                    </p>
+                  </label>
+                )}
+              />
+              <p className="caption1 text-text-alternative ml-6">
+                페이지당 5원 추가 시 텍스트를 CTRL+F로 검색할 수 있어요
+              </p>
+            </div>
           </div>
 
           <ActionButtons
             onCancel={router.back}
             disabled={!isValid}
             cancelText="취소"
-            confirmText={`${(page * PRICE_PER_PAGE + recoveryPrice).toLocaleString()}원 담기`}
+            confirmText={`${(page * PRICE_PER_PAGE + recoveryPrice + page * PRICE_PRE_OCR_PRICE).toLocaleString()}원 담기`}
           />
         </div>
       </form>

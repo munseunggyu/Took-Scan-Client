@@ -1,4 +1,3 @@
-import OrderDetailBackButton from '../_components/OrderDetailBackButton'
 import { OrderDetailContent } from '../_components/OrderDetailContent'
 
 export default async function OrderDetailPage({
@@ -9,8 +8,14 @@ export default async function OrderDetailPage({
   const { orderId } = await params
 
   return (
-    <div className="mx-auto mb-8 max-w-3xl bg-white pb-8">
-      <OrderDetailBackButton title="주문 상세" href="/profile/order" />
+    <div>
+      <div className="bg-black-100">
+        <div className="mx-auto max-w-3xl bg-white">
+          <div className="px-6 pt-8">
+            <h1 className="text-text-normal text-2xl font-bold">주문 상세</h1>
+          </div>
+        </div>
+      </div>
       <OrderDetailContent orderId={orderId} />
     </div>
   )

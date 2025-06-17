@@ -7,4 +7,6 @@ export const orderKeys = {
   detail: (orderId: string) => [...orderKeys.all, 'detail', orderId] as const,
   estimate: (params: EstimateOrderPriceRequest) =>
     [...orderKeys.all, 'estimate', params] as const,
+  deliveryTracking: (orderId: number) =>
+    [...orderKeys.all, 'deliveryTracking', orderId] as const,
 }

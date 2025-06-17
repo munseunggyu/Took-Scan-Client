@@ -30,9 +30,9 @@ export const RESTORE_OPTIONS: {
   label: string
   price: number
 }[] = [
-  { type: 'DISCARD', label: '폐기', price: 0 },
+  { type: 'DISCARD', label: '받지 않음', price: 0 },
   { type: 'RAW', label: '낱장으로 받음', price: 0 },
-  { type: 'SPRING', label: '스프링', price: 4000 },
+  { type: 'SPRING', label: '스프링 제본', price: 4000 },
 ]
 
 export const DELIVERY_OPTIONS = [

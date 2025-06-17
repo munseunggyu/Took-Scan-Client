@@ -101,7 +101,7 @@ export const startScan = async (
 }
 
 export const getDeliveryTracking = async (
-  orderId: string
+  orderId: string | number
 ): Promise<DeliveryRes> => {
   const response = await httpInstance.get(`users/orders/${orderId}/delivery`)
   return response.json()

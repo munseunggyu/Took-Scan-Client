@@ -23,20 +23,34 @@ export function Pagination({ documents }: SimpleOrderItemsPaginationProps) {
       {/* 문서 카드 목록 */}
       <div className="grid grid-cols-1 gap-4">
         {currentItems.map((doc, index) => (
-          <div key={index} className="bg-blue-secondary rounded-md p-3">
-            <h4 className="border-black-100 btn1 text-text-normal border-b pb-3">
+          <div
+            key={index}
+            className="bodrer-black-200 rounded-md border bg-white p-3"
+          >
+            <h4 className="border-black-100 btn1 text-text-normal border-b pb-2">
               {doc.name}
             </h4>
 
-            <p className="caption1 text-text-alternative pt-3">
-              {doc.page_count}페이지(+
-              {doc.document_price.toLocaleString()}원) /{' '}
-              {getRecoveryOptionText(doc.recovery_option)}(+
-              {doc.recovery_price.toLocaleString()}원)
-            </p>
-            <div className="flex justify-end">
-              <span className="btn1 text-text-normal">
-                {(doc.document_price + doc.recovery_price).toLocaleString()}원
+            <div className="text-text-alternative body2 flex justify-between pt-2">
+              <p>페이지 수: {doc.page_count}P</p>
+              <p>+{doc.document_price.toLocaleString()}원</p>
+            </div>
+            <div className="text-text-alternative body2 my-[2px] flex justify-between">
+              <p>복원 옵션: {getRecoveryOptionText(doc.recovery_option)}</p>
+              <p>+{doc.recovery_price.toLocaleString()}원</p>
+            </div>
+            <div className="text-text-alternative body2 flex justify-between">
+              <p>OCR 글자인식: {doc.is_ocr_enabled ? '사용' : '미사용'}</p>
+              <p>+{doc.ocr_price.toLocaleString()}원</p>
+            </div>
+            <div className="mt-3 flex justify-end">
+              <span className="h3 text-text-normal">
+                {(
+                  doc.document_price +
+                  doc.recovery_price +
+                  doc.ocr_price
+                ).toLocaleString()}
+                원
               </span>
             </div>
           </div>

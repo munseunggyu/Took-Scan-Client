@@ -41,7 +41,7 @@ export function FullScreenModal({
       >
         {/* 헤더 */}
         <div className="border-b-blue-secondary flex flex-shrink-0 items-center justify-between border-b p-6">
-          <h2 id="modal-title" className="h3 text-text-normal">
+          <h2 id="modal-title" className="h2 text-text-normal">
             {title}
           </h2>
           <button
