@@ -96,7 +96,7 @@ export const OrderCard = ({ data }: { data: Order }) => {
 
   const renderStatusSection = (data: Order, handlePayment: () => void) => {
     switch (data.order_status) {
-      case 'APPLY_COMPLETED1':
+      case 'APPLY_COMPLETED':
         return (
           <StatusSection
             label="예상 금액"
