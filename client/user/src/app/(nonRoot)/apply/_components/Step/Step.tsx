@@ -3,8 +3,8 @@
 import clsx from 'clsx'
 import { ShoppingInfo } from '..'
 import type { ApplyStep } from '../../_types/funnel'
+import { ScanInfo } from '../ScanInfo'
 import { ShippingInfo } from '../ShippingInfo/ShippingInfo'
-import ScanInfo from './ScanInfo'
 interface StepSheetProps {
   step: ApplyStep
   goToNextStep: () => void

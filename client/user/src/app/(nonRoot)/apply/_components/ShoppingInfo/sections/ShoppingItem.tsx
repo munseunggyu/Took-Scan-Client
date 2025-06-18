@@ -1,5 +1,6 @@
 'use client'
 
+import { Checkbox, Divider, Icon } from '@tookscan/components'
 import type { Books } from '@tookscan/types'
 import {
   calculatePrice,
@@ -8,7 +9,6 @@ import {
   restoreOptions,
 } from '@tookscan/utils'
 import { usePathname, useRouter } from 'next/navigation'
-import { Checkbox, Divider, Icon } from '..'
 
 interface Props {
   book: Books

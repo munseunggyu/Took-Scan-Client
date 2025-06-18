@@ -1,9 +1,9 @@
 'use client'
+import { Checkbox, Divider, Icon } from '@tookscan/components'
 import type { Books } from '@tookscan/types'
 import { calculateTotalPrice } from '@tookscan/utils'
 import clsx from 'clsx'
 import { useMemo, useState } from 'react'
-import { Checkbox, Divider, Icon } from '../ui'
 import { ShoppingItem } from './ShoppingItem'
 
 interface ShoppingCardProps {

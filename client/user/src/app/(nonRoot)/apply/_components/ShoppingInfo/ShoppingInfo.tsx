@@ -1,15 +1,14 @@
 'use client'
 
 import { useEstimatedOrderPrice } from '@/api/order/queries'
-import {
-  BottomActionBar,
-  Button,
-  OnedayCard,
-  ShoppingCard,
-} from '@tookscan/components'
+import { BottomActionBar, Button } from '@tookscan/components'
 import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
-import { CouponSection } from './sections/CouponSection'
-import { PricingSection } from './sections/PricingSection'
+import {
+  CouponSection,
+  OnedayCard,
+  PricingSection,
+  ShoppingCard,
+} from './sections'
 
 const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
   const {

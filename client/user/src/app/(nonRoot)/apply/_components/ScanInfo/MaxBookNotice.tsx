@@ -1,6 +1,6 @@
 import { Icon } from '@tookscan/components'
 
-const MaxBookNotice = () => {
+export const MaxBookNotice = () => {
   return (
     <div className="bg-blue-pressed mt-8 w-full space-y-[2px] rounded-[10px] p-4">
       <p className="text-text-normal h3">
@@ -21,5 +21,3 @@ const MaxBookNotice = () => {
     </div>
   )
 }
-
-export default MaxBookNotice

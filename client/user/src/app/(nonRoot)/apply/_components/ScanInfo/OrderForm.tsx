@@ -1,8 +1,8 @@
+import { Checkbox, InputField, TitleLabel } from '@tookscan/components'
 import type { Books } from '@tookscan/types'
 import { formatWon } from '@tookscan/utils'
 import clsx from 'clsx'
-import { Checkbox, InputField, Restore, TitleLabel } from '..'
-import MaxBookNotice from '../../../client/user/src/app/(nonRoot)/apply/_components/Step/MaxBookNotice'
+import { MaxBookNotice, Restore } from '.'
 
 interface Props {
   currentBook: Books

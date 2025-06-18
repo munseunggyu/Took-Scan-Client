@@ -1,8 +1,8 @@
 'use client'
 
-import { BottomActionBar, Button, OrderForm } from '@tookscan/components'
 import { useToast } from '@tookscan/hooks'
 
+import { BottomActionBar, Button } from '@tookscan/components'
 import type { Books, RestoreOption } from '@tookscan/types'
 import {
   calculatePrice,
@@ -12,9 +12,10 @@ import {
 } from '@tookscan/utils'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import { OrderForm } from '.'
 import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 
-const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
+export const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
   const { context, addBook, editBook } = useApplyFunnelStore()
   const params = useSearchParams()
   const router = useRouter()
@@ -177,5 +178,3 @@ const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
     </form>
   )
 }
-
-export default ScanInfo
