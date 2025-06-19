@@ -1,7 +1,7 @@
 import type { FindPasswordRes } from '@/api/auth'
 import { authKeys, updatePW } from '@/api/auth'
 import { useQueryClient } from '@tanstack/react-query'
-import { login } from '@tookscan/api'
+import { login, logout } from '@tookscan/api'
 import { Button, InputField } from '@tookscan/components'
 import ValidationInput from '@tookscan/components/ValidationInput'
 import { useRouter } from 'next/navigation'
@@ -181,7 +181,8 @@ export const FoundPassword = () => {
     await login(serialId, oldPassword, false)
     const res = await updatePW(oldPassword, password)
     if (res.success) {
-      router.replace('/auth/password/reset?step=foundedLoginPassword')
+      logout()
+      router.replace('/auth/password/login')
     }
   }
 
