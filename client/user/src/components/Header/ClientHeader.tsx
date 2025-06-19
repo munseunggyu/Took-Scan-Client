@@ -5,10 +5,13 @@ import { Icon } from '@tookscan/components'
 import { useAuth } from '@tookscan/hooks'
 import clsx from 'clsx'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
 export const ClientHeader = () => {
+  const pathname = usePathname()
+
+  // ????
   const isMobile = false
   const textSize = isMobile ? 'text-[12px]' : 'text-[14px]'
   const heightSize = isMobile ? 'h-4' : 'h-[5rem]'
@@ -41,6 +44,8 @@ export const ClientHeader = () => {
       document.body.style.overflow = ''
     }
   }, [menuOpen])
+
+  if (pathname === '/auth/join') return
 
   return (
     <div className="z-50">
