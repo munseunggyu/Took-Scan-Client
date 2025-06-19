@@ -1,6 +1,7 @@
 /* eslint-disable max-lines */
 'use client'
 
+import { OcrEventBadge } from '@/components/Event'
 import type { Document, RecoveryOption } from '@/types'
 import { Checkbox, InputField } from '@tookscan/components'
 import { useToast } from '@tookscan/hooks'
@@ -262,12 +263,7 @@ const AddItemForm = ({ onAddItem, defaultValues }: AddItemFormProps) => {
               *스프링으로 묶어서 받을 경우, 스프링 재단 비용이 발생해요.
             </p>
 
-            <div className="mb-2 flex items-center gap-[6px] rounded-[100px] bg-[rgba(123,0,255,0.10)] p-1">
-              <div className="bg-other rounded-[100px] px-2 py-[2px]">
-                <p className="text-xs font-semibold text-white">EVENT</p>
-              </div>
-              <p className="btn1 text-other">지금만 무료! ~25.12.31 까지</p>
-            </div>
+            <OcrEventBadge className="mb-2" />
             <div>
               <Controller
                 name="is_ocr_enabled"
