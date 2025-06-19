@@ -1,3 +1,4 @@
+import { OcrEventBadge } from '@/components/Event'
 import { Checkbox, InputField, TitleLabel } from '@tookscan/components'
 import type { Books } from '@tookscan/types'
 import { formatWon } from '@tookscan/utils'
@@ -15,7 +16,7 @@ interface Props {
 const restoreOptions = [
   { type: 'DISCARD', title: '받지 않음', price: 0 },
   { type: 'RAW', title: '낱장으로 받음', price: 0 },
-  { type: 'SPRING', title: '스프링으로 묶어서 받음', price: 4000 },
+  { type: 'SPRING', title: '스프링으로 묶어서 받음', price: 3000 },
 ]
 
 // 자음이나 모음만 있는지 검사하는 정규식
@@ -102,7 +103,7 @@ export const OrderForm = ({
           </p>
         </div>
       </div>
-      <div className="flex flex-col gap-2">
+      <div className="mb-6 flex flex-col gap-2">
         <TitleLabel
           size="lg"
           title="복원 옵션"
@@ -125,21 +126,26 @@ export const OrderForm = ({
         </p>
       </div>
       {totalBooks === 20 && <MaxBookNotice />}
-      <div className="mt-4 flex items-center gap-2">
-        <Checkbox
-          checked={currentBook.is_ocr_enabled}
-          onChange={() => {
-            handleChange(
-              'is_ocr_enabled',
-              !currentBook.is_ocr_enabled as unknown as string
-            )
-          }}
-        />
-        <p className="caption1">
-          <strong>OCR 사용 (글자 인식 기능)</strong>
+      <OcrEventBadge className="mb-2" />
+      <div className="flex items-start gap-2">
+        <div className="mt-1">
+          <Checkbox
+            checked={currentBook.is_ocr_enabled}
+            onChange={() => {
+              handleChange(
+                'is_ocr_enabled',
+                !currentBook.is_ocr_enabled as unknown as string
+              )
+            }}
+          />
+        </div>
+        <div>
+          <strong className="btn1">OCR 사용 (글자 인식 기능)</strong>
           <br />
-          페이지당 5원 추가 시 텍스트를 CTRL+F로 검색할 수 있어요
-        </p>
+          <p className="caption1 text-text-alternative">
+            페이지당 5원 추가 시 텍스트를 CTRL+F로 검색할 수 있어요
+          </p>
+        </div>
       </div>
     </>
   )
