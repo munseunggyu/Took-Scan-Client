@@ -10,12 +10,11 @@ import { useEffect, useState } from 'react'
 
 export const ClientHeader = () => {
   const pathname = usePathname()
-  const { isLargeScreen } = useIsMobile()
+  const { isLargeScreen, topHeightSize } = useIsMobile()
 
   // ????
   const isMobile = !isLargeScreen
   const textSize = isMobile ? 'text-[12px]' : 'text-[14px]'
-  const heightSize = isMobile ? 'h-[4rem]' : 'h-[5rem]'
   const [menuOpen, setMenuOpen] = useState(false)
 
   const { username, isLogin } = useAuth()
@@ -70,13 +69,13 @@ export const ClientHeader = () => {
           className={clsx(
             'flex w-full items-center',
 
-            heightSize
+            topHeightSize
           )}
         />
         <div
           className={clsx(
             'fixed left-0 top-0 z-50 flex w-full items-center justify-center border-b bg-white p-5',
-            heightSize
+            topHeightSize
           )}
         >
           <button type="button" onClick={handlePrevPage}>
@@ -103,7 +102,7 @@ export const ClientHeader = () => {
         className={clsx(
           'flex w-full items-center',
 
-          heightSize
+          topHeightSize
         )}
       />
 
@@ -111,7 +110,7 @@ export const ClientHeader = () => {
       <div
         className={clsx(
           'fixed left-0 top-0 z-50 w-full bg-white will-change-transform',
-          heightSize
+          topHeightSize
         )}
       >
         <div
@@ -119,7 +118,7 @@ export const ClientHeader = () => {
             'fixed w-full px-[0.8rem] lg:px-[1.5rem]',
             // 상대 위치로 설정해줘야 자식 absolute가 가운데 배치 가능
             'relative flex w-full items-center justify-between',
-            heightSize,
+            topHeightSize,
             'bg-white text-black'
           )}
         >

@@ -26,8 +26,10 @@ if (typeof window !== 'undefined') {
 
 export const useIsMobile = () => {
   const isLargeScreen = useIsMobileStore((state) => state.isLargeScreen)
+  const topHeightSize = isLargeScreen ? 'h-[5rem]' : 'h-[4rem]'
 
   return {
     isLargeScreen,
+    topHeightSize,
   }
 }
