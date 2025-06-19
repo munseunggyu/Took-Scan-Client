@@ -2,20 +2,19 @@
 
 import { StepSheet } from '@/app/(nonRoot)/apply/_components'
 import Onboarding from '@/app/(nonRoot)/apply/_components/Onboarding/OnboardingContent'
-import StepSection from '@/components/StepSection'
+import { ProgressHeader } from '@/components/Header/ProgressHeader'
 import { useAuth } from '@tookscan/hooks'
 import clsx from 'clsx'
+import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { useStepNavigation } from './_hooks/useStepNavigation'
 import { useStepTransition } from './_hooks/useStepTransition'
 import { useApplyFunnelStore } from './_stores/useApplyFunnelStore'
-import { useExitPreventionStore } from './_stores/useExitPreventionStore'
 import type { ApplyStep } from './_types/funnel'
 
 const Apply = () => {
-  const { step, goToPrevStep, currentStepNumber, goToNextStep } =
-    useStepNavigation()
-  const { setShowExitModal, setTargetPath } = useExitPreventionStore()
+  const { step, currentStepNumber, goToNextStep } = useStepNavigation()
+  const router = useRouter()
   const { isLogin, isLoading: authIsLoading } = useAuth()
   const [isOnboarding, setIsOnboarding] = useState(false)
   const { reset } = useApplyFunnelStore()
@@ -46,13 +45,7 @@ const Apply = () => {
   }, [isLogin, authIsLoading])
 
   const handlePrevPage = () => {
-    if (step === 'Step1') {
-      setTargetPath(null)
-      setShowExitModal(true)
-    } else {
-      // 다른 단계에서는 이전 단계로 이동
-      goToPrevStep()
-    }
+    router.back()
   }
   // 페이지 이탈 시 초기화
   useEffect(() => {
@@ -62,7 +55,12 @@ const Apply = () => {
   }, [])
 
   return (
-    <div className="flex w-full flex-col items-center">
+    <div className="flex w-full flex-col">
+      <ProgressHeader
+        title="신청하기"
+        prgressWidth={step !== 'Step3' ? '50%' : '100%'}
+        handlePrevPage={handlePrevPage}
+      />
       {isOnboarding && <Onboarding onClose={() => setIsOnboarding(false)} />}
 
       <div
@@ -73,11 +71,16 @@ const Apply = () => {
         )}
       >
         <div className={clsx('w-full', step === 'Step2' ? 'px-6' : '')}>
-          <StepSection
-            stepData={stepDetails}
-            currentStep={step}
-            handlePrevPage={handlePrevPage}
-          />
+          <div className="py-4">
+            <p className="title2 whitespace-break-spaces">
+              {stepDetails[step].title || '잘못된 단계입니다.'}
+            </p>
+            {stepDetails[step]?.description && (
+              <p className="text-text-alternative body2 whitespace-break-spaces">
+                {stepDetails[step].description}
+              </p>
+            )}
+          </div>
         </div>
 
         <div className="flex w-full flex-col items-start">
