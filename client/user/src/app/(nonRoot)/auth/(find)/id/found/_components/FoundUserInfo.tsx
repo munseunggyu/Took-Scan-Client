@@ -1,3 +1,5 @@
+'use client'
+
 import { authKeys, type FindSerialIdRes } from '@/api/auth'
 import { useQueryClient } from '@tanstack/react-query'
 import { Icon } from '@tookscan/components'
@@ -18,7 +20,7 @@ export const FoundUserInfo = () => {
   })
 
   const copySerialId = () => {
-    copy(findData.serial_id)
+    copy(findData.serial_id, '아이디를 복사했어요!')
   }
 
   useEffect(() => {
@@ -38,7 +40,7 @@ export const FoundUserInfo = () => {
         </div>
         <div className="bg-black-50 body2 flex gap-2 rounded-md p-3">
           <span className="text-text-alternative min-w-[73px]">아이디</span>
-          <div className="space-x-1">
+          <div className="flex w-full justify-between">
             <span>{findData.serial_id}</span>
             <button onClick={copySerialId}>
               <Icon
@@ -52,7 +54,7 @@ export const FoundUserInfo = () => {
         </div>
         <Link
           href="/auth/password/reset"
-          className="caption2 text-text-alternative flex items-center justify-end"
+          className="btn2 text-blue-primary flex items-center justify-end"
         >
           혹시 비밀번호도 찾으시겠어요?
           <Icon id="arrow" className="-rotate-90" width={12} height={12} />

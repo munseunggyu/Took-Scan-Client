@@ -48,7 +48,7 @@ export const FindIdSection = () => {
       if (idData.data.provider !== 'DEFAULT') {
         alreadySocialUser()
       } else {
-        router.replace(`/auth/id/find?step=foundId`)
+        router.push(`/auth/id/found`)
       }
     } catch (err) {
       console.error(err)

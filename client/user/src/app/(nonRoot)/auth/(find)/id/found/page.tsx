@@ -1,10 +1,8 @@
-'use client'
-
-import { LoginForm } from '@/app/(nonRoot)/auth/login/_components/LoginForm'
 import { Divider } from '@tookscan/components'
-import { FoundUserInfo } from '.'
+import { LoginForm } from '../../../login/_components/LoginForm'
+import { FoundUserInfo } from './_components/FoundUserInfo'
 
-export const FoundIdSection = () => {
+export default function FoundIdPage() {
   return (
     <div>
       <FoundUserInfo />

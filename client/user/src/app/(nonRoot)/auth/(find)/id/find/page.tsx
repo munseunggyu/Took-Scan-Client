@@ -1,17 +1,9 @@
 'use client'
 
-import { useSearchParams } from 'next/navigation'
-import { FindIdSection, FoundIdSection } from './_components'
+import { FindIdSection } from './_components'
 
 const FindIdPage = () => {
-  const params = useSearchParams()
-  const idStep = params.get('step')
-  return (
-    <>
-      {(!idStep || idStep === 'findId') && <FindIdSection />}
-      {idStep === 'foundId' && <FoundIdSection />}
-    </>
-  )
+  return <FindIdSection />
 }
 
 export default FindIdPage
