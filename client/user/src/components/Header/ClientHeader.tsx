@@ -2,7 +2,7 @@
 
 import { useLogout } from '@tookscan/api'
 import { Icon } from '@tookscan/components'
-import { useAuth } from '@tookscan/hooks'
+import { useAuth, useIsMobile } from '@tookscan/hooks'
 import clsx from 'clsx'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
@@ -10,15 +10,20 @@ import { useEffect, useState } from 'react'
 
 export const ClientHeader = () => {
   const pathname = usePathname()
+  const { isLargeScreen } = useIsMobile()
 
   // ????
-  const isMobile = false
+  const isMobile = !isLargeScreen
   const textSize = isMobile ? 'text-[12px]' : 'text-[14px]'
-  const heightSize = isMobile ? 'h-4' : 'h-[5rem]'
+  const heightSize = isMobile ? 'h-[4rem]' : 'h-[5rem]'
   const [menuOpen, setMenuOpen] = useState(false)
 
   const { username, isLogin } = useAuth()
   const router = useRouter()
+
+  const handlePrevPage = () => {
+    router.back()
+  }
 
   const { mutate: logoutMutate } = useLogout()
   // 🌟 창 크기 변경 시 menuOpen 상태를 유지하도록 수정
@@ -45,7 +50,51 @@ export const ClientHeader = () => {
     }
   }, [menuOpen])
 
-  if (pathname === '/auth/join') return
+  if (pathname === '/auth/join') return null
+
+  const otherHeaderPath = [
+    {
+      path: '/auth/id/find',
+      title: '아이디 찾기',
+    },
+    {
+      path: '/auth/password/reset',
+      title: '비밀번호 찾기',
+    },
+  ]
+
+  if (otherHeaderPath.some((path) => pathname.includes(path.path))) {
+    return (
+      <div className="z-50">
+        <div
+          className={clsx(
+            'flex w-full items-center',
+
+            heightSize
+          )}
+        />
+        <div
+          className={clsx(
+            'fixed left-0 top-0 z-50 flex w-full items-center justify-center border-b bg-white p-5',
+            heightSize
+          )}
+        >
+          <button type="button" onClick={handlePrevPage}>
+            <Icon
+              id="chevron-left"
+              className="absolute left-5 top-1/2 size-6 -translate-y-1/2"
+            />
+          </button>
+          <p className="h2 text-text-normal">
+            {
+              otherHeaderPath.find((path) => pathname.includes(path.path))
+                ?.title
+            }
+          </p>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="z-50">
@@ -61,7 +110,7 @@ export const ClientHeader = () => {
       {/* 실제 헤더 박스 */}
       <div
         className={clsx(
-          'fixed left-0 top-0 z-50 w-full bg-white shadow-md will-change-transform',
+          'fixed left-0 top-0 z-50 w-full bg-white will-change-transform',
           heightSize
         )}
       >
@@ -115,14 +164,6 @@ export const ClientHeader = () => {
           <div className={clsx('flex w-fit items-center gap-4', textSize)}>
             {!isLogin ? (
               <>
-                <button
-                  className="text-blue-primary flex items-center"
-                  onClick={() => {
-                    router.push('/auth/login')
-                  }}
-                >
-                  로그인
-                </button>
                 <button
                   className="flex items-center justify-center lg:hidden"
                   onClick={() => setMenuOpen(true)}
