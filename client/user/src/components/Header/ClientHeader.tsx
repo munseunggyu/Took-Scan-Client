@@ -1,5 +1,6 @@
 'use client'
 
+import { topHeightSize } from '@/utils/constants'
 import { useLogout } from '@tookscan/api'
 import { Icon } from '@tookscan/components'
 import { useAuth, useIsMobile } from '@tookscan/hooks'
@@ -10,7 +11,7 @@ import { useEffect, useState } from 'react'
 
 export const ClientHeader = () => {
   const pathname = usePathname()
-  const { isLargeScreen, topHeightSize } = useIsMobile()
+  const { isLargeScreen } = useIsMobile()
 
   // ????
   const isMobile = !isLargeScreen
@@ -49,7 +50,9 @@ export const ClientHeader = () => {
     }
   }, [menuOpen])
 
-  if (pathname === '/auth/join') return null
+  const noHeaderPath = ['/auth/join', '/apply']
+
+  if (noHeaderPath.some((path) => pathname.includes(path))) return null
 
   const otherHeaderPath = [
     {

@@ -9,6 +9,13 @@ const sharedConfig: Config = {
     '../../packages/components/ui/**/*.{js,ts,jsx,tsx}',
     '../../packages/components/shopping/**/*.{js,ts,jsx,tsx}',
   ],
+  safelist: [
+    'w-[50%]',
+    'w-[100%]',
+    'h-[4rem]',
+    'h-[5rem]',
+    'lg:h-[5rem] h-[4rem]',
+  ],
   theme: {
     extend: {
       colors,
