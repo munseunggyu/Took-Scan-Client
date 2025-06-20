@@ -46,6 +46,7 @@ const EditInfoPage = () => {
   const { showToast } = useToast()
   const { open: openSheet, close: closeSheet } = useBottomSheet()
   const [deliveryRequest, setDeliveryRequest] = useState('')
+  const [isEmailTested, setIsEmailTested] = useState(true)
   const isDirectInput = deliveryRequest === '직접 입력'
 
   const methods = useForm<ShippingInfoType>({
@@ -53,10 +54,19 @@ const EditInfoPage = () => {
     mode: 'onChange',
   })
 
+  const emailValue = methods.watch('email')
+  const originalEmail = useQuery({
+    queryKey: ['userDetail'],
+    queryFn: getUserDetail,
+    select: (data) => data.email,
+  }).data
+
   const { data: userDetail, isLoading } = useQuery({
     queryKey: ['userDetail'],
     queryFn: getUserDetail,
   })
+
+  const isButtonDisabled = !!emailValue && !isEmailTested
 
   // 유저 정보 받아오면 form 초기화
   useEffect(() => {
@@ -88,6 +98,14 @@ const EditInfoPage = () => {
       setDeliveryRequest(userDetail.delivery_request || '')
     }
   }, [userDetail, methods])
+
+  useEffect(() => {
+    if (emailValue === originalEmail || !emailValue) {
+      setIsEmailTested(true)
+    } else {
+      setIsEmailTested(false)
+    }
+  }, [emailValue, originalEmail])
 
   const handleChange = (
     key: keyof ShippingInfoType,
@@ -159,7 +177,7 @@ const EditInfoPage = () => {
               />
               <div className="flex flex-col gap-4">
                 <PhoneSection />
-                <EmailSection />
+                <EmailSection onEmailTested={setIsEmailTested} />
                 <AddressSection
                   onChange={(key, value) =>
                     handleChange(key as keyof ShippingInfoType, value)
@@ -190,6 +208,7 @@ const EditInfoPage = () => {
               size="md"
               className="h-[3.375rem] min-w-0 flex-[2_2_0%] rounded-[0.375rem]"
               type="submit"
+              disabled={isButtonDisabled}
             >
               저장
             </Button>

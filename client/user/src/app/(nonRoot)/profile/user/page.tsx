@@ -81,14 +81,20 @@ function AddressAndRequestBox({
   addressLines: string[]
   request: string
 }) {
+  const isAddressEmpty = !addressLines.some((line) => line)
+
   return (
     <div className={infoBoxGrayClass}>
       <div className="flex items-start gap-2">
         <span className={infoLabelClass}>책 받을 주소</span>
         <div className={infoValueClass}>
-          {addressLines.map((line, idx) => (
-            <div key={idx}>{line}</div>
-          ))}
+          {isAddressEmpty ? (
+            <span className="text-error">
+              스캔한 책을 돌려받을 주소를 등록해주세요.
+            </span>
+          ) : (
+            addressLines.map((line, idx) => line && <div key={idx}>{line}</div>)
+          )}
         </div>
       </div>
       <div className="flex items-center gap-2">
@@ -130,8 +136,10 @@ const UserPage = () => {
         address.zone_code, // 1줄: 우편번호
         address.address_name, // 2줄: 도로명
         address.address_detail, // 3줄: 상세주소
-      ]
+      ].filter(Boolean)
     : []
+
+  const isAddressEmpty = addressLines.length === 0
 
   const eventOn = emailConsent || smsConsent
 
@@ -140,11 +148,11 @@ const UserPage = () => {
     if (eventOn) {
       setEmailConsent(false)
       setSmsConsent(false)
-      showToast(`${now}\n툭스캔의 문자/이메일 알림에 거부했어요.`)
+      showToast(`${now} \n 툭스캔의 문자/이메일 알림에 거부했어요.`)
     } else {
       setEmailConsent(true)
       setSmsConsent(true)
-      showToast(`${now}\n툭스캔의 문자/이메일 알림에 동의했어요.`)
+      showToast(`${now} \n 툭스캔의 문자/이메일 알림에 동의했어요.`)
     }
   }
 
@@ -234,15 +242,29 @@ const UserPage = () => {
                 userDetail?.email ? (
                   userDetail.email
                 ) : (
-                  <span className="text-[#F25C5C]">
+                  <span className="text-error">
                     PDF를 받을 주소를 등록해주세요.
                   </span>
                 )
               }
             />
-            <AddressAndRequestBox
-              addressLines={addressLines}
-              request={userDetail?.delivery_request ?? '경비실에 맡겨주세요.'}
+            <div className="body2 bg-black-50 flex items-start gap-2 rounded-lg p-3">
+              <span className={infoLabelClass}>책 받을 주소</span>
+              <div className={infoValueClass}>
+                {isAddressEmpty ? (
+                  <span className="text-error">
+                    스캔한 책을 돌려받을 주소를 등록해주세요.
+                  </span>
+                ) : (
+                  addressLines.map(
+                    (line, idx) => line && <div key={idx}>{line}</div>
+                  )
+                )}
+              </div>
+            </div>
+            <InfoRow
+              label="배송요청사항"
+              value={userDetail?.delivery_request || '경비실에 맡겨주세요.'}
             />
           </div>
         </div>

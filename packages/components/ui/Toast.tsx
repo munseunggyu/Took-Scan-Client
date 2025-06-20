@@ -49,7 +49,9 @@ export function Toast({ toast }: ToastItemProps) {
           className="h-4 w-4 flex-shrink-0 text-white/90 lg:h-5 lg:w-5"
         />
       )}
-      <div className="body2">{toast.message}</div>
+      <div className="body2 whitespace-pre-wrap text-center">
+        {toast.message}
+      </div>
     </div>
   )
 }

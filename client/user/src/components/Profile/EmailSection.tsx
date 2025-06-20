@@ -60,7 +60,7 @@ export function EmailSection({
           debouncedTestEmail.cancel()
           onEmailTested?.(false)
         }
-      }, 3000),
+      }, 1000),
     [onEmailTested]
   )
 
