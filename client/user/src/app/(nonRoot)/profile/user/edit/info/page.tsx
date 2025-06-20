@@ -3,7 +3,7 @@ import { updateUserDetail } from '@/api'
 import { getUserDetail } from '@/api/user'
 import { DeliveryRequestModal } from '@/app/(nonRoot)/apply/_components/Modal/DeliveryRequest'
 import { AddressSection, EmailSection, PhoneSection } from '@/components'
-import StepSection from '@/components/StepSection'
+import { ProgressHeader } from '@/components/Header/ProgressHeader'
 import type { UserDetailFetchRequest } from '@/types/api/user'
 import type {
   AddressPayload,
@@ -16,13 +16,6 @@ import { useBottomSheet, useToast } from '@tookscan/hooks'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
-
-const stepData = {
-  step1: {
-    title: '기본 정보 수정',
-    description: `저장 버튼을 눌러야 수정한 내용이 반영돼요.`,
-  },
-}
 
 const getEmptyAddress = (): AddressPayload => ({
   address_name: '',
@@ -55,6 +48,7 @@ const EditInfoPage = () => {
   })
 
   const emailValue = methods.watch('email')
+  const addressValue = methods.watch('address')
   const originalEmail = useQuery({
     queryKey: ['userDetail'],
     queryFn: getUserDetail,
@@ -66,7 +60,18 @@ const EditInfoPage = () => {
     queryFn: getUserDetail,
   })
 
-  const isButtonDisabled = !!emailValue && !isEmailTested
+  // 주소 유효성 검사
+  const isAddressPartiallyFilled =
+    !!addressValue.zone_code ||
+    !!addressValue.address_name ||
+    !!addressValue.address_detail
+  const isAddressFullyFilled =
+    !!addressValue.zone_code &&
+    !!addressValue.address_name &&
+    !!addressValue.address_detail
+
+  const isAddressInvalid = isAddressPartiallyFilled && !isAddressFullyFilled
+  const isButtonDisabled = (!!emailValue && !isEmailTested) || isAddressInvalid
 
   // 유저 정보 받아오면 form 초기화
   useEffect(() => {
@@ -147,7 +152,8 @@ const EditInfoPage = () => {
       addr?.region_1depth_name &&
       addr?.region_2depth_name &&
       addr?.region_3depth_name &&
-      addr?.zone_code
+      addr?.zone_code &&
+      addr?.address_detail
 
     if (hasAddress) {
       requestBody.address = { ...addr }
@@ -167,33 +173,46 @@ const EditInfoPage = () => {
 
   return (
     <FormProvider {...methods}>
-      <form onSubmit={methods.handleSubmit(onSubmit)}>
-        <div className="flex h-[100vh] w-full flex-col bg-white">
-          <div className="flex flex-col px-6 pt-8">
-            <div className="mx-auto flex w-full flex-col gap-8">
-              <StepSection
-                stepData={stepData}
-                handlePrevPage={handlePrevPage}
-              />
-              <div className="flex flex-col gap-4">
-                <PhoneSection />
-                <EmailSection onEmailTested={setIsEmailTested} />
-                <AddressSection
-                  onChange={(key, value) =>
-                    handleChange(key as keyof ShippingInfoType, value)
-                  }
-                  context={{ books: [] }}
-                  onRequestClick={handleDeliveryRequestClick}
-                  deliveryRequest={deliveryRequest}
-                  isDirectInput={isDirectInput}
-                  skipBooksCheck={true}
-                  isSameAsDefault={false}
-                  onEditClick={() => {}}
-                />
+      <div className="flex h-[100vh] w-full flex-col bg-white">
+        <ProgressHeader
+          title="내 정보 수정"
+          handlePrevPage={handlePrevPage}
+          prgressWidth="0"
+        />
+        <form
+          onSubmit={methods.handleSubmit(onSubmit)}
+          className="flex grow flex-col"
+        >
+          <div className="grow overflow-y-auto">
+            <div className="flex flex-col gap-8 px-6 pt-8">
+              <div className="flex flex-col gap-1">
+                <h1 className="title1">기본 정보 수정</h1>
+                <p className="body1 text-text-alternative">
+                  저장 버튼을 눌러야 수정한 내용이 반영돼요.
+                </p>
+              </div>
+
+              <div className="mx-auto flex w-full flex-col gap-8">
+                <div className="flex flex-col gap-4">
+                  <PhoneSection />
+                  <EmailSection onEmailTested={setIsEmailTested} />
+                  <AddressSection
+                    onChange={(key, value) =>
+                      handleChange(key as keyof ShippingInfoType, value)
+                    }
+                    context={{ books: [] }}
+                    onRequestClick={handleDeliveryRequestClick}
+                    deliveryRequest={deliveryRequest}
+                    isDirectInput={isDirectInput}
+                    skipBooksCheck={true}
+                    isSameAsDefault={false}
+                    onEditClick={() => {}}
+                  />
+                </div>
               </div>
             </div>
           </div>
-          <div className="flex h-[100vh] w-full items-end gap-2 px-6 py-5">
+          <div className="flex w-full shrink-0 gap-2 px-6 py-5">
             <Button
               type="button"
               variant="secondary"
@@ -213,8 +232,8 @@ const EditInfoPage = () => {
               저장
             </Button>
           </div>
-        </div>
-      </form>
+        </form>
+      </div>
     </FormProvider>
   )
 }

@@ -116,13 +116,6 @@ const UserPage = () => {
     queryFn: getUserDetail,
   })
 
-  const stepData = {
-    step1: {
-      title: '내 정보',
-      description: `${userDetail?.name ?? ''} 님 개인정보를 관리할 수 있어요.`,
-    },
-  }
-
   useEffect(() => {
     if (userDetail) {
       setEmailConsent(userDetail.is_receive_email)
@@ -179,7 +172,12 @@ const UserPage = () => {
   return (
     <div>
       <div className="flex w-full flex-col gap-8 bg-white px-6 py-8">
-        <StepSection stepData={stepData} handlePrevPage={handlePrevPage} />
+        <div className="flex flex-col gap-1">
+          <h1 className="title1">내 정보</h1>
+          <p className="body1 text-text-alternative">
+            {userDetail?.name ?? ''} 님 개인정보를 관리할 수 있어요.
+          </p>
+        </div>
         {/* 계정 정보 */}
         <div>
           <div className="mb-4 flex items-center justify-between">
@@ -271,7 +269,7 @@ const UserPage = () => {
       </div>
 
       {/* 이벤트 소식 */}
-      <div className="rounded-xl bg-blue-50 p-4">
+      <div className="h-[100vh] rounded-xl bg-blue-50 p-4">
         <div className="mb-2 flex items-center justify-between">
           <span className="h3 leading-tight">
             툭스캔 이벤트 소식

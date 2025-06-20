@@ -119,18 +119,16 @@ export function AddressSection({
         size="lg"
         title="책 받을 주소"
         description={
-          <span className="flex flex-row justify-between">
-            스캔한 책을 돌려받을 주소에요.
-            {!hideEditButton && (
-              <button type="button" onClick={handleEditToggle}>
-                <Icon
-                  id="modify"
-                  width={15}
-                  height={15}
-                  className="flex text-gray-500"
-                />
-              </button>
-            )}
+          <span className="flex w-full items-center justify-between">
+            기본 배송지로 설정된 주소에요
+            <button type="button" onClick={handleEditToggle} className="flex">
+              <Icon
+                id="modify"
+                width={15}
+                height={15}
+                className={isEditing ? 'text-blue-primary' : 'text-gray-500'}
+              />
+            </button>
           </span>
         }
       />
@@ -157,6 +155,7 @@ export function AddressSection({
         />
         <Button
           size="md"
+          type="button"
           variant="secondary"
           className="h-[2.875rem] w-fit whitespace-nowrap px-6 py-3"
           onClick={handleSearchAddress}
@@ -212,7 +211,9 @@ export function AddressSection({
           }`}
           onClick={isEditing ? onRequestClick : undefined}
         >
-          {deliveryRequest || '배송 요청 사항 선택'}
+          {deliveryRequest && !isDirectInput
+            ? deliveryRequest
+            : '배송 요청사항 선택'}
           <Icon id="arrowDown" width={20} height={20} className="ml-auto" />
         </div>
         {isDirectInput && (

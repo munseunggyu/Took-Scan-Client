@@ -17,6 +17,7 @@ const StepSection = ({ handlePrevPage, stepData, currentStep }: Props) => {
     <div>
       <Button
         variant="back"
+        type="button"
         size="sm"
         className="mb-2"
         onClick={handlePrevPage}

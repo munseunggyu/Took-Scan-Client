@@ -142,7 +142,7 @@ export function PhoneSection({
         }
       />
       <div className="flex flex-col gap-2">
-        <div className={clsx('flex gap-2', isVerified && 'opacity-50')}>
+        <div className="flex gap-2">
           <InputField
             type="tel"
             value={phone}
