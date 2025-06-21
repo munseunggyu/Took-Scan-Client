@@ -23,7 +23,6 @@ interface AddressSectionProps {
   deliveryRequest: string
   isDirectInput: boolean
   skipBooksCheck?: boolean
-  hideEditButton?: boolean
   address?: ShippingInfoType['address']
   onChange?: (key: string, value: string | AddressPayload) => void
 }
@@ -38,7 +37,6 @@ export function AddressSection({
   deliveryRequest,
   isDirectInput,
   skipBooksCheck = false,
-  hideEditButton = false,
 }: AddressSectionProps) {
   const { openModal, closeModal } = useModal()
   const form = useFormContext<ShippingInfoType>()

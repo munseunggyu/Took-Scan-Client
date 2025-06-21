@@ -3,7 +3,6 @@ import { getUserDetail } from '@/api/user'
 import GoogleCircle from '@/assets/images/login/GoogleCircle.svg'
 import KakaoCircle from '@/assets/images/login/KakaoCircle.svg'
 import NaverCircle from '@/assets/images/login/NaverCircle.svg'
-import StepSection from '@/components/StepSection'
 import { useQuery } from '@tanstack/react-query'
 import { Checkbox, Icon } from '@tookscan/components'
 import { ToggleButton } from '@tookscan/components/ui/ToggleButton'
@@ -12,9 +11,7 @@ import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
-const handlePrevPage = () => {}
-
-function getNowString() {
+const getNowString = () => {
   const now = new Date()
   return `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 ${now.getHours()}시`
 }
@@ -22,7 +19,6 @@ function getNowString() {
 const infoBoxClass = 'body2 flex items-center gap-2 rounded-lg p-3 bg-black-50'
 const infoLabelClass = 'text-text-alternative'
 const infoValueClass = 'body2 text-text-normal'
-const infoBoxGrayClass = 'body2 space-y-2 rounded-lg p-3 bg-gray-50'
 
 const providerInfo: Record<string, { icon: React.ReactNode; label: string }> = {
   KAKAO: {
@@ -74,6 +70,7 @@ function InfoRow({
   )
 }
 
+/*
 function AddressAndRequestBox({
   addressLines,
   request,
@@ -104,6 +101,7 @@ function AddressAndRequestBox({
     </div>
   )
 }
+*/
 
 const UserPage = () => {
   const [emailConsent, setEmailConsent] = useState(false)
