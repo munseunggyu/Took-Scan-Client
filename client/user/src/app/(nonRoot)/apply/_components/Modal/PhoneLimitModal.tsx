@@ -37,15 +37,15 @@ export const PhoneLimitModal = ({
   return (
     <div className="flex w-full flex-col overflow-hidden rounded-t-[20px] bg-white">
       <div className="flex w-full flex-col px-8 py-12">
-        <h1 className="mb-4 font-bold h1">{title}</h1>
+        <h1 className="h1 mb-4 font-bold">{title}</h1>
         <p className="text-black-800 body2">{message}</p>
       </div>
-      <div className="flex w-full border-t border-black-100">
+      <div className="border-black-100 flex w-full border-t">
         <Button
           size="md"
           type="button"
           variant="primary"
-          className="w-full rounded-none py-4 font-semibold h2"
+          className="h2 w-full rounded-none py-4 font-semibold"
           onClick={onClose}
         >
           확인
