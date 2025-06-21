@@ -30,15 +30,19 @@ export const ShoppingCard = ({
   }, [allBooks, page])
 
   const totalPrice = useMemo(() => {
-    return documentsPriceData.reduce(
-      (acc, curr) =>
-        acc +
-        (curr?.document_price || 0) +
-        (curr?.recovery_price || 0) +
-        (curr?.ocr_price || 0),
-      0
-    )
-  }, [documentsPriceData])
+    return documentsPriceData
+      .filter((_, index) => {
+        return allBooks[index].isChecked
+      })
+      .reduce(
+        (acc, curr) =>
+          acc +
+          (curr?.document_price || 0) +
+          (curr?.recovery_price || 0) +
+          (curr?.ocr_price || 0),
+        0
+      )
+  }, [documentsPriceData, allBooks])
 
   return (
     <div className="rounded-xl bg-white py-4">

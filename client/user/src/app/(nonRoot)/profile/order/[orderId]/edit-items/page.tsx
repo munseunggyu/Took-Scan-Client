@@ -104,6 +104,7 @@ export default function OrderModificationForm() {
       page_count: doc.page_count,
       recovery_option: doc.recovery_option,
       is_ocr_enabled: doc.is_ocr_enabled,
+      is_checked: true,
     })),
     is_one_day_scan: isOneDayScan,
     ...(orderData?.coupon_id && { coupon_id: orderData.coupon_id }),

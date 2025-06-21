@@ -30,6 +30,7 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
       page_count: book.pages || 0,
       recovery_option: book.restoreOption || 'DISCARD',
       is_ocr_enabled: book.is_ocr_enabled,
+      is_checked: book.isChecked,
     })),
     is_one_day_scan: onedayScan,
     coupon_id: context.couponInfo?.id,
