@@ -2,7 +2,6 @@
 import { testPW } from '@/api'
 import { updatePW } from '@/api/auth'
 import { getUserDetail } from '@/api/user'
-import { ProgressHeader } from '@/components/Header/ProgressHeader'
 import { useQuery } from '@tanstack/react-query'
 import { Button, InputField, TitleLabel } from '@tookscan/components'
 import { useToast } from '@tookscan/hooks'
@@ -114,11 +113,6 @@ const PasswordManagement = () => {
 
   return (
     <div className="flex h-[calc(100vh)] w-full flex-col bg-white">
-      <ProgressHeader
-        title="계정 정보 수정"
-        handlePrevPage={handlePrevPage}
-        prgressWidth="0"
-      />
       <div className="grow overflow-y-auto">
         <div className="flex flex-col gap-8 px-6 pt-8">
           <div className="flex flex-col gap-1">

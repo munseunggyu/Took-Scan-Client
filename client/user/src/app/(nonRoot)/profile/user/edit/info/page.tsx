@@ -3,7 +3,6 @@ import { updateUserDetail } from '@/api'
 import { getUserDetail } from '@/api/user'
 import { DeliveryRequestModal } from '@/app/(nonRoot)/apply/_components/Modal/DeliveryRequest'
 import { AddressSection, EmailSection, PhoneSection } from '@/components'
-import { ProgressHeader } from '@/components/Header/ProgressHeader'
 import type { UserDetailFetchRequest } from '@/types/api/user'
 import type {
   AddressPayload,
@@ -174,11 +173,6 @@ const EditInfoPage = () => {
   return (
     <FormProvider {...methods}>
       <div className="flex h-[100vh] w-full flex-col bg-white">
-        <ProgressHeader
-          title="내 정보 수정"
-          handlePrevPage={handlePrevPage}
-          prgressWidth="0"
-        />
         <form
           onSubmit={methods.handleSubmit(onSubmit)}
           className="flex grow flex-col"

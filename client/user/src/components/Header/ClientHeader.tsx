@@ -63,6 +63,14 @@ export const ClientHeader = () => {
       path: '/auth/password/reset',
       title: '비밀번호 찾기',
     },
+    {
+      path: '/profile/user/edit/info',
+      title: '내 정보 수정',
+    },
+    {
+      path: '/profile/user/edit/account',
+      title: '계정 정보 수정',
+    },
   ]
 
   if (otherHeaderPath.some((path) => pathname.includes(path.path))) {
