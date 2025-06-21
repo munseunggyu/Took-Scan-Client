@@ -1,26 +1,23 @@
 'use client'
 
+import type { EstimateOrderPrice } from '@/api/order'
 import { Divider, Icon, Tooltip } from '@tookscan/components'
+import { formatWon } from '@tookscan/utils'
 import { useState } from 'react'
 
 interface Props {
+  totalPriceData?: EstimateOrderPrice
   onedayScan: boolean
-  documentsPrice?: number
-  cuttingPrice?: number
-  deliveryPrice?: number
-  oneDayScanPrice?: number
-  paymentTotal?: number
 }
 
-export const PricingSection = ({
-  onedayScan,
-  documentsPrice,
-  cuttingPrice,
-  deliveryPrice,
-  oneDayScanPrice,
-  paymentTotal,
-}: Props) => {
+export const PricingSection = ({ totalPriceData, onedayScan }: Props) => {
   const [tooltip, setTooltip] = useState(false)
+  const documentsPrice = totalPriceData?.documents_price || 0
+  const deliveryPrice = totalPriceData?.delivery_price || 0
+  const oneDayScanPrice = totalPriceData?.one_day_scan_price || 0
+  const cuttingPrice = totalPriceData?.cutting_price || 0
+  const paymentTotal = totalPriceData?.payment_total || 0
+  const couponPrice = totalPriceData?.coupon_price || 0
 
   return (
     <div className="mt-4 flex flex-col gap-3 bg-white p-8">
@@ -29,7 +26,7 @@ export const PricingSection = ({
       <div className="text-text-alternative body2 flex flex-col gap-2">
         <p className="flex justify-between">
           <span>상품금액</span>
-          <span>+{(documentsPrice ?? 0).toLocaleString()}원</span>
+          <span>+{formatWon(documentsPrice)}</span>
         </p>
         <div className="flex justify-between">
           <div>
@@ -70,29 +67,29 @@ export const PricingSection = ({
               </div>
             </Tooltip>
           </div>
-          <span>+{(deliveryPrice ?? 0).toLocaleString()}원</span>
+          <span>+{formatWon(deliveryPrice)}</span>
         </div>
 
         {onedayScan && (
           <p className="flex justify-between">
             <span>원데이 스캔</span>
-            <span>+{(oneDayScanPrice ?? 0).toLocaleString()}원</span>
+            <span>+{formatWon(oneDayScanPrice)}</span>
           </p>
         )}
         <p className="flex justify-between">
           <span>재단비</span>
-          <span>+{(cuttingPrice ?? 0).toLocaleString()}원</span>
+          <span>+{formatWon(cuttingPrice)}</span>
         </p>
         <p className="flex justify-between">
           <span>쿠폰 할인</span>
-          <span className="text-error">-0원</span>
+          <span className="text-error">-{formatWon(couponPrice, false)}원</span>
         </p>
       </div>
       <Divider />
       <p className="btn1 flex">
         최종 예상 금액
         <span className="text-blue-primary ml-auto">
-          {(paymentTotal ?? 0).toLocaleString()}
+          {formatWon(paymentTotal, false)}
         </span>
         원
       </p>

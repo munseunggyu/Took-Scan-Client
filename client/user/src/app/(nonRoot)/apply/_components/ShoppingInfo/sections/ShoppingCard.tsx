@@ -1,7 +1,9 @@
 'use client'
+import { OcrEventBadge } from '@/components/Event'
+import type { OrderDocuments } from '@/types/order'
 import { Checkbox, Divider, Icon } from '@tookscan/components'
 import type { Books } from '@tookscan/types'
-import { calculateTotalPrice } from '@tookscan/utils'
+import { formatWon } from '@tookscan/utils'
 import clsx from 'clsx'
 import { useMemo, useState } from 'react'
 import { ShoppingItem } from './ShoppingItem'
@@ -11,6 +13,7 @@ interface ShoppingCardProps {
   toggleAllBookChecked: () => void
   allBooks: Books[]
   checkedBooks: Books[]
+  documentsPriceData: OrderDocuments[]
 }
 
 export const ShoppingCard = ({
@@ -18,6 +21,7 @@ export const ShoppingCard = ({
   toggleAllBookChecked,
   allBooks,
   checkedBooks,
+  documentsPriceData,
 }: ShoppingCardProps) => {
   const [page, setPage] = useState(1)
 
@@ -25,25 +29,41 @@ export const ShoppingCard = ({
     return allBooks.slice((page - 1) * 5, page * 5)
   }, [allBooks, page])
 
+  const totalPrice = useMemo(() => {
+    return documentsPriceData.reduce(
+      (acc, curr) =>
+        acc +
+        (curr?.document_price || 0) +
+        (curr?.recovery_price || 0) +
+        (curr?.ocr_price || 0),
+      0
+    )
+  }, [documentsPriceData])
+
   return (
     <div className="rounded-xl bg-white py-4">
       <p className="h3 px-0.5 pb-4">주문 내역</p>
       <Divider />
       <div className="flex flex-col pt-3">
-        <div className="btn1 mb-2 flex items-center gap-2">
+        <div className="btn1 flex items-center gap-2">
           <Checkbox
             checked={allBooks.every((book) => book.isChecked)}
             onChange={toggleAllBookChecked}
           />
           전체 주문하기
         </div>
+        <OcrEventBadge className="my-2" />
         <ul className="flex list-none flex-col gap-2 p-0">
-          {books.map((book) => (
+          {books.map((book, index) => (
             <li
               key={book.id}
               className="border-black-200 rounded-md border bg-[#F2F7FF] p-3"
             >
-              <ShoppingItem book={book} toggleBookChecked={toggleBookChecked} />
+              <ShoppingItem
+                book={book}
+                toggleBookChecked={toggleBookChecked}
+                documentsPriceData={documentsPriceData[index]}
+              />
             </li>
           ))}
         </ul>
@@ -91,7 +111,7 @@ export const ShoppingCard = ({
           <span>
             <span className="mr-0.5">총</span>
             <strong className="text-blue-primary">
-              {calculateTotalPrice({ books: allBooks }).toLocaleString('ko-KR')}
+              {formatWon(totalPrice, false)}
             </strong>
             <span>원</span>
           </span>

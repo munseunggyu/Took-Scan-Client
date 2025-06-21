@@ -107,20 +107,20 @@ export interface EstimateOrderPriceRequest {
   coupon_id?: number
 }
 
-export type EstimateOrderPriceResponse = Common<
-  Pick<
-    OrderDetail,
-    | 'documents'
-    | 'documents_price'
-    | 'one_day_scan_price'
-    | 'delivery_price'
-    | 'cutting_price'
-    | 'coupon_type'
-    | 'coupon_price'
-    | 'coupon_percentage'
-    | 'payment_total'
-  > & { recovery_price: number }
->
+export type EstimateOrderPrice = Pick<
+  OrderDetail,
+  | 'documents'
+  | 'documents_price'
+  | 'one_day_scan_price'
+  | 'delivery_price'
+  | 'cutting_price'
+  | 'coupon_type'
+  | 'coupon_price'
+  | 'coupon_percentage'
+  | 'payment_total'
+> & { recovery_price: number }
+
+export type EstimateOrderPriceResponse = Common<EstimateOrderPrice>
 
 export interface UpdateOrderInfoRequest {
   email: string

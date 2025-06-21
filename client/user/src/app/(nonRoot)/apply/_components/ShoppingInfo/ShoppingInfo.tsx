@@ -2,6 +2,7 @@
 
 import { useEstimatedOrderPrice } from '@/api/order/queries'
 import { BottomActionBar, Button } from '@tookscan/components'
+import { formatWon } from '@tookscan/utils'
 import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
 import {
   CouponSection,
@@ -24,7 +25,7 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
 
   // API로 가격 계산
   const { data: response } = useEstimatedOrderPrice({
-    documents: checkedBooks.map((book) => ({
+    documents: context.books.map((book) => ({
       name: book.name,
       page_count: book.pages || 0,
       recovery_option: book.restoreOption || 'DISCARD',
@@ -40,6 +41,9 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
     delivery_price: 0,
     one_day_scan_price: 0,
     payment_total: 0,
+    ocr_price: 0,
+    page_count: 0,
+    recovery_price: 0,
   }
 
   const priceData =
@@ -53,18 +57,12 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
           toggleAllBookChecked={toggleAllBookChecked}
           allBooks={context.books}
           checkedBooks={checkedBooks}
+          documentsPriceData={response?.data?.documents ?? []}
         />
         <OnedayCard onedayScan={onedayScan} setOnedayScan={setOnedayScan} />
         <CouponSection />
       </div>
-      <PricingSection
-        onedayScan={onedayScan}
-        documentsPrice={priceData.documents_price}
-        cuttingPrice={priceData.cutting_price}
-        deliveryPrice={priceData.delivery_price}
-        oneDayScanPrice={priceData.one_day_scan_price}
-        paymentTotal={priceData.payment_total}
-      />
+      <PricingSection onedayScan={onedayScan} totalPriceData={response?.data} />
       <BottomActionBar>
         <div className="px-6 py-5">
           <Button
@@ -74,7 +72,7 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
             onClick={goToNextStep}
             disabled={priceData.payment_total === 0}
           >
-            {priceData.payment_total.toLocaleString()}원 주문하기
+            {formatWon(priceData.payment_total)} 주문하기
           </Button>
         </div>
       </BottomActionBar>

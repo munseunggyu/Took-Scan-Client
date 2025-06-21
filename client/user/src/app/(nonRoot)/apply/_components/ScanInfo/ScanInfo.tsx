@@ -159,7 +159,12 @@ export const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
             >
               {!isShowPrice && hasBooks
                 ? '더 '
-                : `${formatWon(calculatePrice(currentBook))} `}
+                : `${formatWon(
+                    calculatePrice({
+                      pages: currentBook.pages,
+                      recoveryOption: currentBook.restoreOption,
+                    })
+                  )} `}
               담기
             </Button>
           )}
