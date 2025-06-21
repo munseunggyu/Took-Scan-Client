@@ -23,6 +23,7 @@ export const useEstimatedOrderPrice = (data: EstimateOrderPriceRequest) => {
     queryFn: () => estimateOrderPrice(data),
     queryKey: orderKeys.estimate(data),
     enabled: data.documents.length > 0,
+    placeholderData: (previousData) => previousData,
   })
 }
 
