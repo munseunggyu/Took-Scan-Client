@@ -105,7 +105,7 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
     onSuccess: (response) => {
       if (response.success) {
         goToNextStep()
-        router.replace(`/profile/order/${response.data?.order_id}`)
+        router.replace(`/profile/order/${response.data?.order_id}/complete`)
         closeSheet()
       } else {
         alert(

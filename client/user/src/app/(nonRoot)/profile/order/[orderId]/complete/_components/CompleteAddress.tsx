@@ -1,0 +1,52 @@
+import { useCopy } from '@tookscan/hooks'
+
+export function CompleteAddress() {
+  const copy = useCopy()
+  return (
+    <div className="mt-8 space-y-2 py-1">
+      <div className="gap-0.5">
+        <p className="h3">주소 안내</p>
+        <p className="body2 flex justify-between">
+          <span className="text-text-alternative">
+            책이 준비되면 아래 주소로 보내주세요.
+          </span>
+          <button
+            className="text-text-alternative underline"
+            onClick={() =>
+              copy(
+                '(22776) 인천시 서구 청라한울로96 321동 101호',
+                '주소를 복사하였습니다.'
+              )
+            }
+          >
+            주소 복사
+          </button>
+        </p>
+      </div>
+      <div className="bg-black-50 rounded-md px-4 py-3">
+        <div className="flex gap-1">
+          <p className="text-text-alternative body2 min-w-[86px]">받는이</p>
+          <span className="text-text-normal body2">툭스캔</span>
+        </div>
+      </div>
+      <div className="bg-black-50 rounded-md px-4 py-3">
+        <div className="flex gap-1">
+          <p className="text-text-alternative body2 min-w-[86px]">연락처</p>
+          <span className="text-text-normal body2">010-2177-0130</span>
+        </div>
+      </div>
+      <div className="bg-black-50 rounded-md px-4 py-3">
+        <div className="flex gap-1">
+          <p className="text-text-alternative body2 min-w-[86px]">
+            책 보낼 주소
+          </p>
+          <span className="text-text-normal body2">
+            (22776)
+            <br /> 인천시 서구 청라한울로96
+            <br /> 321동 101호
+          </span>
+        </div>
+      </div>
+    </div>
+  )
+}
