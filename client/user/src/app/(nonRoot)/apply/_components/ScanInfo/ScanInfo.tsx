@@ -159,11 +159,13 @@ export const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
             >
               {!isShowPrice && hasBooks
                 ? '더 '
-                : `${formatWon(
+                : // 추후 estimate로 사용 예정
+                  `${formatWon(
                     calculatePrice({
                       pages: currentBook.pages,
                       recoveryOption: currentBook.restoreOption,
-                    })
+                    }) +
+                      (currentBook.is_ocr_enabled ? currentBook.pages * 5 : 0)
                   )} `}
               담기
             </Button>
