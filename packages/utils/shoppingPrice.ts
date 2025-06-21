@@ -16,8 +16,8 @@ export const hasNonDropBooks = (books: Books[]) => {
 }
 
 // 책 하나 가격, 재단비 제외
-export const oneBookPrice = (book: Books) => {
-  const pageCost = (book.pages || 0) * PRICE_PER_PAGE
+export const oneBookPrice = (pages: number) => {
+  const pageCost = (Number(pages) || 0) * PRICE_PER_PAGE
 
   return pageCost
 }
@@ -28,9 +28,9 @@ export const RestoreOptionPrice = (restoreOption: RestoreOption) => {
 }
 
 // 책 하나 가격 + 복구 가격, 재단비 제외
-export const calculatePrice = (book: Books) => {
-  const pageCost = oneBookPrice(book)
-  const restoreCost = RestoreOptionPrice(book.restoreOption!)
+export const calculatePrice = ({ pages, recoveryOption }) => {
+  const pageCost = oneBookPrice(pages)
+  const restoreCost = RestoreOptionPrice(recoveryOption!)
 
   return pageCost + restoreCost
 }
@@ -38,21 +38,18 @@ export const calculatePrice = (book: Books) => {
 // 책 전체 가격, 재단비 제외
 export const calculateTotalPrice = ({ books }: CalculateTotalPriceProps) => {
   const totalBookCost = books.reduce((total, book) => {
-    return total + (book.isChecked ? calculatePrice(book) : 0)
-  }, 0)
-
-  return totalBookCost
-}
-
-// 원데이 스캔 가격
-export const onedayScanPrice = (books: Books[]) => {
-  const totalOnedayScanPrice = books.reduce((total, book) => {
     return (
-      total + (book.isChecked ? (book.pages ?? 0) * PRICE_PER_ONEDAY_SCAN : 0)
+      total +
+      (book.isChecked
+        ? calculatePrice({
+            pages: book.pages,
+            recoveryOption: book.restoreOption,
+          })
+        : 0)
     )
   }, 0)
 
-  return totalOnedayScanPrice
+  return totalBookCost
 }
 
 // 전체 재단비
@@ -82,17 +79,4 @@ export const discountCost = (books: Books[], couponInfo?: Coupon) => {
     return deliveryCost(books) > 0 ? DELIVERY_PRICE : 0
   }
   return 0
-}
-
-export const finalCost = (
-  books: Books[],
-  couponInfo?: Coupon,
-  isOnedayScan: boolean = false
-) => {
-  const total = calculateTotalPrice({ books })
-  const onedayScan = isOnedayScan ? onedayScanPrice(books) : 0
-  const delivery = deliveryCost(books)
-  const foundation = foundationFee(books)
-  const discount = discountCost(books, couponInfo)
-  return total + onedayScan + delivery + foundation - discount
 }
