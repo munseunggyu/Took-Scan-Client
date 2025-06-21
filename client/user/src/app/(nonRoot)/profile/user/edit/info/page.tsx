@@ -195,7 +195,10 @@ const EditInfoPage = () => {
               <div className="mx-auto flex w-full flex-col gap-8">
                 <div className="flex flex-col gap-4">
                   <PhoneSection />
-                  <EmailSection onEmailTested={setIsEmailTested} />
+                  <EmailSection
+                    onEmailTested={setIsEmailTested}
+                    isEditable={false}
+                  />
                   <AddressSection
                     onChange={(key, value) =>
                       handleChange(key as keyof ShippingInfoType, value)
@@ -207,6 +210,7 @@ const EditInfoPage = () => {
                     skipBooksCheck={true}
                     isSameAsDefault={false}
                     onEditClick={() => {}}
+                    isEditable={false}
                   />
                 </div>
               </div>

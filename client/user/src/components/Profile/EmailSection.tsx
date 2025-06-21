@@ -13,15 +13,17 @@ export function EmailSection({
   value: propValue,
   onChange: propOnChange,
   onEmailTested,
+  isEditable = true,
 }: {
   value?: string
   onChange?: (value: string) => void
   onEmailTested?: (isTested: boolean) => void
+  isEditable?: boolean
 }) {
   const form = useFormContext<ShippingInfoType>()
   const email = propValue ?? form?.watch?.('email')
   const setValue = propOnChange ?? ((v: string) => form?.setValue?.('email', v))
-  const [isEditing, setIsEditing] = useState(false)
+  const [isEditing, setIsEditing] = useState(!isEditable)
   const [testEmailCount, setTestEmailCount] = useState(0)
   const [cooldown, setCooldown] = useState(0)
   const [blockUntil, setBlockUntil] = useState<number | null>(null)
@@ -81,7 +83,9 @@ export function EmailSection({
   const isButtonDisabled = !isEmailValid || isBlocked || cooldown > 0
 
   const handleEditToggle = () => {
-    setIsEditing((prev) => !prev)
+    if (isEditable) {
+      setIsEditing((prev) => !prev)
+    }
   }
 
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -125,14 +129,16 @@ export function EmailSection({
         description={
           <span className="flex w-full items-center justify-between">
             PDF를 받을 이메일 주소에요.
-            <button type="button" onClick={handleEditToggle}>
-              <Icon
-                id="modify"
-                width={15}
-                height={15}
-                className={isEditing ? 'text-blue-primary' : 'text-gray-500'}
-              />
-            </button>
+            {isEditable && (
+              <button type="button" onClick={handleEditToggle}>
+                <Icon
+                  id="modify"
+                  width={15}
+                  height={15}
+                  className={isEditing ? 'text-blue-primary' : 'text-gray-500'}
+                />
+              </button>
+            )}
           </span>
         }
       />

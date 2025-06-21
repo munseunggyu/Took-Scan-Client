@@ -25,6 +25,7 @@ interface AddressSectionProps {
   skipBooksCheck?: boolean
   address?: ShippingInfoType['address']
   onChange?: (key: string, value: string | AddressPayload) => void
+  isEditable?: boolean
 }
 
 export function AddressSection({
@@ -37,6 +38,7 @@ export function AddressSection({
   deliveryRequest,
   isDirectInput,
   skipBooksCheck = false,
+  isEditable = true,
 }: AddressSectionProps) {
   const { openModal, closeModal } = useModal()
   const form = useFormContext<ShippingInfoType>()
@@ -49,20 +51,22 @@ export function AddressSection({
         : (next: AddressPayload) => form?.setValue?.('address', next),
     [propOnChange, form]
   )
-  const [isEditing, setIsEditing] = useState(false)
+  const [isEditing, setIsEditing] = useState(!isEditable)
   const [customRequest, setCustomRequest] = useState('')
 
   // isSameAsDefault가 true(회원정보와 동일 체크)일 때만 편집 모드 강제 종료
   useEffect(() => {
-    if (isSameAsDefault) {
+    if (isSameAsDefault && isEditable) {
       setIsEditing(false)
     }
-  }, [isSameAsDefault])
+  }, [isSameAsDefault, isEditable])
 
   const handleEditToggle = () => {
-    setIsEditing((prev) => !prev)
-    if (!isEditing && isSameAsDefault) {
-      onEditClick?.()
+    if (isEditable) {
+      setIsEditing((prev) => !prev)
+      if (!isEditing && isSameAsDefault) {
+        onEditClick?.()
+      }
     }
   }
 
@@ -119,14 +123,16 @@ export function AddressSection({
         description={
           <span className="flex w-full items-center justify-between">
             기본 배송지로 설정된 주소에요
-            <button type="button" onClick={handleEditToggle} className="flex">
-              <Icon
-                id="modify"
-                width={15}
-                height={15}
-                className={isEditing ? 'text-blue-primary' : 'text-gray-500'}
-              />
-            </button>
+            {isEditable && (
+              <button type="button" onClick={handleEditToggle} className="flex">
+                <Icon
+                  id="modify"
+                  width={15}
+                  height={15}
+                  className={isEditing ? 'text-blue-primary' : 'text-gray-500'}
+                />
+              </button>
+            )}
           </span>
         }
       />
