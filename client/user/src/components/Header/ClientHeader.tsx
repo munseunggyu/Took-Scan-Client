@@ -150,6 +150,12 @@ export const ClientHeader = () => {
               md 이상일 때만 표시
           ------------------------ */}
           <nav className="btn1 absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 gap-[1.5rem] text-[0.875rem] lg:flex">
+            <Link
+              className="hover:text-blue-primary text-black"
+              href="/introduce"
+            >
+              서비스 소개
+            </Link>
             <Link className="hover:text-blue-primary text-black" href="/price">
               가격안내
             </Link>
@@ -250,6 +256,17 @@ export const ClientHeader = () => {
                     <button
                       className="hover:text-blue-primary w-full py-4 text-center"
                       onClick={() => {
+                        router.push('/introduce')
+                        setMenuOpen(false)
+                      }}
+                    >
+                      서비스 소개
+                    </button>
+                    <div className="w-4/5 border-t border-gray-400"></div>
+
+                    <button
+                      className="hover:text-blue-primary w-full py-4 text-center"
+                      onClick={() => {
                         router.push('/apply')
                         setMenuOpen(false)
                       }}
@@ -283,6 +300,17 @@ export const ClientHeader = () => {
                       href="/profile/order"
                     >
                       주문목록
+                    </Link>
+                    <div className="w-4/5 border-t border-gray-400"></div>
+
+                    <Link
+                      className="hover:text-blue-primary w-full py-4 text-center"
+                      href="/introduce"
+                      onClick={() => {
+                        setMenuOpen(false)
+                      }}
+                    >
+                      서비스 소개
                     </Link>
                     <div className="w-4/5 border-t border-gray-400"></div>
 
