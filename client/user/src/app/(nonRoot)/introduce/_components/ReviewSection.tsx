@@ -7,7 +7,6 @@ import System2 from '../_assets/images/system2.svg'
 import System3 from '../_assets/images/system3.svg'
 import Develop1 from '../_assets/images/develop1.svg'
 import Develop2 from '../_assets/images/develop2.svg'
-import Development3 from '../_assets/images/development3.svg'
 
 type Tab = 'system' | 'development'
 

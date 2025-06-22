@@ -11,6 +11,11 @@ interface CalculateTotalPriceProps {
   books: Books[]
 }
 
+interface CalculatePriceProps {
+  pages: number
+  recoveryOption: RestoreOption
+}
+
 export const hasNonDropBooks = (books: Books[]) => {
   return !books.every((book) => book.restoreOption === 'DISCARD')
 }
@@ -28,7 +33,10 @@ export const RestoreOptionPrice = (restoreOption: RestoreOption) => {
 }
 
 // 책 하나 가격 + 복구 가격, 재단비 제외
-export const calculatePrice = ({ pages, recoveryOption }) => {
+export const calculatePrice = ({
+  pages,
+  recoveryOption,
+}: CalculatePriceProps) => {
   const pageCost = oneBookPrice(pages)
   const restoreCost = RestoreOptionPrice(recoveryOption!)
 
@@ -42,8 +50,8 @@ export const calculateTotalPrice = ({ books }: CalculateTotalPriceProps) => {
       total +
       (book.isChecked
         ? calculatePrice({
-            pages: book.pages,
-            recoveryOption: book.restoreOption,
+            pages: book.pages || 0,
+            recoveryOption: book.restoreOption || 'DISCARD',
           })
         : 0)
     )

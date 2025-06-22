@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect, ReactNode } from 'react'
+import { useState, useRef, useEffect, type ReactNode } from 'react'
 import { Icon } from '@tookscan/components'
 
 interface AccordionItemProps {

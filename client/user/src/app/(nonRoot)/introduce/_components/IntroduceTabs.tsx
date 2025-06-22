@@ -14,8 +14,7 @@ const tabs = [
 
 export const IntroduceTabs = () => {
   const pathname = usePathname()
-  const { isLargeScreen } = useIsMobile()
-  const isMobile = !isLargeScreen
+  useIsMobile()
 
   const scrollRef = useRef<HTMLDivElement>(null)
   const [isDragging, setIsDragging] = useState(false)
