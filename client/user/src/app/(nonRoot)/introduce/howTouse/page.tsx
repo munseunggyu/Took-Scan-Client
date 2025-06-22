@@ -1,0 +1,173 @@
+'use client'
+
+import Image from 'next/image'
+import Link from 'next/link'
+import { useState } from 'react'
+import { InfoCard } from '../_components/InfoCard'
+
+import use1 from './_assets/use1.svg'
+import use2 from './_assets/use2.svg'
+import use3 from './_assets/use3.svg'
+import use3_5 from './_assets/use3.5.svg'
+import use3_5_hover from './_assets/use3.5-2.svg'
+import use4 from './_assets/use4.svg'
+
+const HowToUsePage = () => {
+  const [isHovering, setIsHovering] = useState(false)
+
+  return (
+    <div className="w-full bg-white px-6 py-8">
+      <div className="text-start">
+        <h1 className="h1 text-gray-800">툭스캔 이용방법</h1>
+      </div>
+
+      <div className="mt-6 flex flex-col items-center gap-5">
+        {/* Step 1 */}
+        <InfoCard
+          step={1}
+          title="신청서를 작성해요"
+          imageUrl={use1}
+          imageAlt="신청서 작성"
+        >
+          <div className="body2 space-y-4">
+            <p>
+              PDF로 변환할 책 이름, 페이지 수, 복원옵션*을 선택하고 주문을
+              접수해주세요.
+            </p>
+            <div className="caption1 text-text-normal">
+              <p className="font-bold">*복원옵션이란?</p>
+              <p className="mt-1">
+                PDF 스캔한 책을 어떻게 처리할지 선택할 수 있어요. 낱장으로
+                두거나, 스프링으로 다시 만들 수 있어요.
+              </p>
+            </div>
+          </div>
+        </InfoCard>
+
+        {/* Step 2 */}
+        <InfoCard
+          step={2}
+          title={
+            <>
+              툭스캔 사무실로
+              <br />
+              PDF로 변환할 책을 보내주세요.
+            </>
+          }
+          imageUrl={use2}
+          imageAlt="책 보내기"
+        >
+          <div className="body2 flex flex-col">
+            <p>
+              보내주신 책에 이상이 없는지 툭스캔에서 꼼꼼히 확인하고 알려드려요.
+            </p>
+            <Link href="/introduce/precautions">
+              <button className="btn2 text-blue-primary border-blue-primary my-2 w-fit rounded-md border p-2 text-center transition-colors hover:bg-gray-50">
+                유의사항 확인하기 &gt;
+              </button>
+            </Link>
+            <p className="caption1 text-text-alternative">
+              *책에 문제가 있으면 스캔이 불가능하니, 꼭 확인해주세요.
+            </p>
+          </div>
+        </InfoCard>
+
+        {/* Step 3 */}
+        <InfoCard
+          step={3}
+          title={
+            <>
+              최종금액을 확인하고 결제해요.
+              <br />
+              그럼 PDF 스캔이 시작돼요!
+            </>
+          }
+          imageUrl={use3}
+          imageAlt="결제하기"
+        >
+          <div className="body2">
+            <p>
+              견적결과는 실시간 알림톡으로 받을 수 있어요. 토스페이먼츠로
+              편리하게 결제하세요.
+            </p>
+            <p className="caption1 text-text-alternative mt-2">
+              *견적금액은 내 주문 목록에서 확인할 수 있어요.
+            </p>
+            <Link href="/profile/order">
+              <span className="text-blue-primary btn2">
+                주문목록 바로가기 &gt;
+              </span>
+            </Link>
+          </div>
+        </InfoCard>
+
+        {/* Intermediate Step */}
+        <div
+          className="w-full cursor-pointer"
+          onMouseEnter={() => setIsHovering(true)}
+          onMouseLeave={() => setIsHovering(false)}
+        >
+          <Image
+            src={isHovering ? use3_5_hover : use3_5}
+            alt="검수 및 스캔"
+            className="w-full"
+            priority
+          />
+        </div>
+
+        {/* Step 4 */}
+        <InfoCard
+          step={4}
+          title={
+            <>
+              스캔이 완료되었어요!
+              <br />
+              완성된 PDF를 메일로 받아요.
+            </>
+          }
+          imageUrl={use4}
+          imageAlt="PDF 받기"
+        >
+          <div className="body2">
+            <p>
+              스캔 완료도 실시간 알림톡으로 알려드려요! 만약 복원 옵션을
+              선택해서 책을 돌려받을 경우, 입력하신 주문 정보로 책을 보내드려요.
+            </p>
+            <p className="caption1 text-text-alternative mt-2">
+              *배송현황은 내 주문 목록에서 확인할 수 있어요.
+            </p>
+            <Link href="/profile/order">
+              <span className="text-blue-primary btn2">
+                주문목록 바로가기 &gt;
+              </span>
+            </Link>
+          </div>
+        </InfoCard>
+      </div>
+      <p className="caption1 text-text-alternative mt-3">
+        *툭스캔의 서비스는{' '}
+        <Link href="/" className="border-text-alternative border-b">
+          "빠른발 서비스"
+        </Link>{' '}
+        와 함께 해요
+      </p>
+
+      <div className="mt-6 border-t border-gray-200">
+        <div className="mt-3 flex justify-end">
+          <Link href="/introduce/faq">
+            <span className="text-text-alternative btn2 mt-3">
+              더 궁금한 점이 있나요?
+            </span>
+          </Link>
+        </div>
+      </div>
+      <Link href="/apply" className="mt-8 block">
+        <button className="bg-blue-primary btn1 w-full rounded-lg p-3 text-white transition-colors hover:bg-blue-600">
+          PDF 주문하기
+        </button>
+      </Link>
+    </div>
+  )
+}
+
+export default HowToUsePage

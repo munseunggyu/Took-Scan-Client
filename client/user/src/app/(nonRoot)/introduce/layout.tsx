@@ -7,7 +7,7 @@ export default function IntroduceLayout({
 }) {
   return (
     <div className="flex w-full flex-col">
-      <div className="flex w-full flex-col items-start px-6 pt-8">
+      <div className="sticky top-0 z-10 bg-white px-6 pb-4 pt-8">
         <p className="title1 text-start">
           쉽고 편리한
           <br />

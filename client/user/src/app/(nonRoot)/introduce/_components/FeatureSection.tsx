@@ -16,7 +16,7 @@ export const FeatureSection = () => {
   ]
 
   return (
-    <section className="flex flex-col gap-8 bg-white px-4 py-8">
+    <section className="flex w-full flex-col gap-8 bg-white px-6 py-8">
       <InfoCard
         step={1}
         title="불편함을 해결해드릴게요"
