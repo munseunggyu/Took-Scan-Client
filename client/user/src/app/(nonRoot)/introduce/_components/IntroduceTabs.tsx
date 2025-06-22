@@ -7,7 +7,7 @@ import { useRef, useState } from 'react'
 
 const tabs = [
   { path: '/introduce', name: '서비스 소개' },
-  { path: '/introduce/howToUse', name: '이용 방법' },
+  { path: '/introduce/howTouse', name: '이용 방법' },
   { path: '/introduce/precautions', name: '유의 사항' },
   { path: '/introduce/faq', name: '자주묻는질문' },
 ]
