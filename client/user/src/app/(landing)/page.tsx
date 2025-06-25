@@ -1,81 +1,55 @@
 'use server'
-import Steps from '@/app/(landing)/_components/Steps'
+
 import { Button, Icon } from '@tookscan/components'
 import Image from 'next/image'
 import Link from 'next/link'
-import Took from './_assets/image/home/eyes.svg'
-import Background from './_assets/image/mainbg.svg'
+import Hero1 from './_assets/image/hero1.svg'
+import IntroductionSection from './_components/IntroductionSection'
+import HowItWorksSection from './_components/HowItWorksSection'
+import QualitySection from './_components/QualitySection'
+import ReviewSection from './_components/ReviewSection'
+import { Footer } from '@/components'
 
 const Landing = async () => {
   return (
     <div>
-      {/* 모바일 스캔하기 버튼 */}
-
-      <Link
-        href="/apply"
-        className="bg-blue-primary group fixed bottom-8 right-8 z-30 flex h-14 w-14 items-center justify-center rounded-full text-sm font-bold text-white transition-transform duration-500 ease-in-out lg:hidden"
-        style={{ boxShadow: '0 10px 30px rgba(0, 0, 0, 0.7)' }}
-      >
-        <div className="relative h-full w-full">
-          <Icon
-            id="barcode-read"
-            className="absolute inset-0 m-auto transition-opacity duration-500 ease-in-out hover:rotate-12 group-hover:opacity-0"
-            width={24}
-            height={24}
-          />
-          <span className="absolute inset-0 m-auto flex rotate-12 transform items-center justify-center text-xs opacity-0 transition-all duration-500 ease-in-out group-hover:rotate-0 group-hover:scale-110 group-hover:opacity-100">
-            스캔하기
-          </span>
+      <section className="relative z-10 flex w-full flex-col items-center justify-center bg-[linear-gradient(180deg,_var(--surface-primary,_#5592FC)_0%,_var(--Black-White,_#FFF)_100%)] px-6 py-10">
+        <div className="mb-5 inline-block rounded-full border border-white px-2 py-1">
+          <p className="caption1 text-white">비대면 스캔 플랫폼</p>
         </div>
-      </Link>
-
-      <div className="flex flex-col">
-        <div className="relative h-screen w-full">
-          {/* 배경 이미지 */}
-          <Image
-            src={Background}
-            alt="배경"
-            fill // 부모 요소를 가득 채움
-            style={{
-              objectFit: 'cover', // 화면 크기에 맞게 조정
-              objectPosition: 'center', // 중앙 정렬
-            }}
-            priority // 성능 최적화를 위해 우선 로드
-          />
-          <div className="flex h-full w-full items-center justify-center">
-            <div className="juistify-center flex w-full max-w-3xl flex-col items-center gap-[3.12rem] px-4">
-              {/* 로고 */}
-              <Image
-                src={Took}
-                alt="툭스캔"
-                width={240}
-                height={150}
-                className="h-[100px] w-[160px] transform lg:h-[150px] lg:w-[240px]"
-              />
-              <div className="z-10 flex w-full flex-col items-center justify-center">
-                <div className="title1 font-bold text-white">
-                  가벼운 대학생활
-                </div>
-                <div className="title1 font-bold text-white">
-                  툭스캔으로 시작하자!
-                </div>
-              </div>
-
-              <Link
-                href="/apply"
-                className="relative z-40 flex w-full flex-1 justify-center text-[1.125rem] font-bold"
-              >
-                <Button variant="primary" size="lg" className="w-full max-w-96">
-                  신청하러 가기
-                </Button>
-              </Link>
-            </div>
-          </div>
+        <div>
+          <h1 className="body2 text-center text-white">
+            언제까지 무거운 책 들고 다닐래?
+          </h1>
+          <p className="h1 mb-2 text-center text-white">
+            무거운 책을 PDF로 간편하게
+          </p>
+          <p className="mb-4 text-center text-[2.5rem] font-bold text-white">
+            툭, 스캔
+          </p>
         </div>
-        <Steps />
+        <Link href="/apply" className="w-fit">
+          <button className="text-blue-primary btn1 border-blue-primary mb-8 w-full rounded-md border bg-white p-2">
+            + 신청하러 가기
+          </button>
+        </Link>
+        <Image src={Hero1} alt="메인화면" width={327} height={343} />
+      </section>
+
+      <IntroductionSection />
+      <HowItWorksSection />
+      <QualitySection />
+      <ReviewSection />
+
+      <Footer />
+      <div className="flex w-full flex-col items-center justify-center px-6 py-5">
+        <Link href="/apply" className="mt-2 w-full">
+          <button className="btn1 bg-blue-primary w-full rounded-lg px-6 py-2 text-white transition-colors hover:bg-[#1F45AA]">
+            PDF 스캔하러 가기
+          </button>
+        </Link>
       </div>
     </div>
   )
 }
-
 export default Landing
