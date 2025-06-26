@@ -2,18 +2,22 @@
 
 import { useState } from 'react'
 
-import note1 from './_assets/images/note1.svg'
-import note2 from './_assets/images/note2.svg'
+import { CopyButton } from '@/components/common/CopyButton'
 import delivery1 from './_assets/images/delivery1.svg'
 import delivery2 from './_assets/images/delivery2.svg'
 import delivery3 from './_assets/images/delivery3.svg'
-import { CopyButton } from '@/components/common/CopyButton'
+import note1 from './_assets/images/note1.svg'
+import note2 from './_assets/images/note2.svg'
 
-import { InfoCard } from '../_components/InfoCard'
 import { Icon } from '@tookscan/components'
+import { useSearchParams } from 'next/navigation'
+import { InfoCard } from '../_components/InfoCard'
 
 const PrecautionsPage = () => {
-  const [activeTab, setActiveTab] = useState('book')
+  // query로 받은 값이 있으면 그 값을 사용
+  const searchParams = useSearchParams()
+  const tab = searchParams.get('tab')
+  const [activeTab, setActiveTab] = useState(tab || 'book')
 
   const address = ' \n 인천시 서구 청라한울로96 \n 321동 101호'
   const fullAddressToCopy = `받는이 : 툭스캔\n연락처 : 010-2177-0130\n주소 : (22747) ${address}`
