@@ -36,16 +36,21 @@ export default function HowItWorksSection() {
       </h2>
       <div className="relative w-full">
         {/* 세로 라인 */}
-        <div className="absolute bottom-8 left-9 top-8 z-0 w-px bg-blue-100" />
+        <div className="absolute bottom-8 left-9 top-8 z-0 w-px border-l-2 border-dashed border-blue-100" />
         <ol className="relative z-10 flex flex-col gap-4">
           {steps.map((step, i) => (
             <li key={i} className="flex items-center gap-3">
               {/* Step Number */}
-              <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 bg-[#DBE9FF] text-base font-bold text-blue-800">
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-base font-bold text-blue-800">
                 {i + 1}
               </div>
               {/* Card */}
-              <div className="flex flex-1 items-center justify-between rounded-xl bg-white px-4 py-3 shadow">
+              <div
+                className="flex flex-1 items-center justify-between rounded-xl bg-white px-4 py-3"
+                style={{
+                  boxShadow: '0 0 10px rgba(0, 0, 0, 0.1)',
+                }}
+              >
                 <div>
                   <div className="caption1 text-blue-primary">{step.label}</div>
                   <div className="h3 text-gray-800">{step.text}</div>

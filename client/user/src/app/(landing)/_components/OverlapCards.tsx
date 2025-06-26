@@ -17,18 +17,17 @@ interface OverlapCardsProps {
   overlapPx?: number
 }
 
-const OverlapCards: React.FC<OverlapCardsProps> = ({
-  top,
-  bottom,
-  overlapPx = 48,
-}) => {
+const OverlapCards = ({ top, bottom, overlapPx = 48 }: OverlapCardsProps) => {
   return (
     <div className="flex w-full flex-col justify-center">
       <div className="flex flex-col">
         {/* Top 카드 */}
         <div
-          className="flex w-[90%] flex-col gap-3 rounded-2xl p-6 shadow"
-          style={{ backgroundColor: top.cardBg }}
+          className="flex w-[90%] flex-col gap-3 rounded-2xl p-6"
+          style={{
+            backgroundColor: top.cardBg,
+            boxShadow: '0 0 10px rgba(0, 0, 0, 0.1)',
+          }}
         >
           <div className="relative flex w-full justify-center">
             <div
@@ -64,6 +63,7 @@ const OverlapCards: React.FC<OverlapCardsProps> = ({
           style={{
             backgroundColor: bottom.cardBg,
             transform: `translateY(-${overlapPx}px)`,
+            boxShadow: '0 0 10px rgba(0, 0, 0, 0.1)',
           }}
         >
           <div className="relative flex w-full justify-center">

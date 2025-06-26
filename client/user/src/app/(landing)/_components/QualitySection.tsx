@@ -23,7 +23,7 @@ export default function QualitySection() {
           <br />
           최상의 품질 제공
         </div>
-        <div className="mb-2 flex w-full justify-center rounded-2xl bg-[#F1F5F9] pt-2 shadow">
+        <div className="mb-2 flex h-[16.25rem] w-full justify-center rounded-2xl bg-[#F1F5F9] pt-2 shadow">
           <Image
             src={quality1}
             alt="최고 품질 제공"
@@ -31,8 +31,8 @@ export default function QualitySection() {
           />
         </div>
         <div className="body2 text-text-alternative">
-          스캔 퀄리티가 가장 중요한 상황에서 어느 장비가 실제 현장에 들어가는지
-          꼼꼼하게 비교해보세요. 저희는 최상급 장비만 사용합니다.
+        스캔을 맡겼다가 화질 저하로 실망하신 적 있나요? <br/>
+        최대 화질 600DPI를 보장하는 툭스캔을 사용해보세요.
         </div>
       </div>
 
@@ -43,13 +43,12 @@ export default function QualitySection() {
           <br />
           검색 기능 지원
         </div>
-        <div className="mb-2 flex justify-center rounded-2xl bg-[#F1F5F9] p-4 shadow">
+        <div className="mb-2 flex h-[16.25rem] justify-center rounded-2xl bg-[#F1F5F9] p-4 shadow">
           <Image src={quality2} alt="99% 품질인식" className="h-auto w-full" />
         </div>
         <div className="body2 text-text-alternative">
-          스캔된 결과에서 바로 검색 및 복사가 되고,
-          <br />
-          원하는 문장만 PDF로 추출하거나 텍스트로 저장하는 기능도 지원합니다.
+          스캔보다 전자책 사는 것이 더 낫겠다고요? <br /> 툭스캔은 정확도 99%의
+          글자 인식기능과 텍스트를 검색할 수 있는 기능을 지원하고 있어요.
         </div>
       </div>
 
@@ -60,17 +59,16 @@ export default function QualitySection() {
           <br />
           투명하고 합리적인 가격
         </div>
-        <div className="mb-2 flex justify-center rounded-2xl bg-[#F1F5F9] shadow">
+        <div className="mb-2 flex h-[16.25rem] justify-center rounded-2xl bg-[#F1F5F9] shadow">
           <Image
             src={quality3}
             alt="투명한 가격"
-            className="h-auto w-full rounded-2xl"
+            className="w-full rounded-2xl"
           />
         </div>
         <div className="body2 text-text-alternative">
-          툭스캔은 제작사가 직접가의 정찰제 정책을 고수하고 있어요.
-          <br />
-          비교해보시면 더 합리적임을 알 수 있습니다.
+          툭스캔은 택배사와 제휴하여 정찰제를 운영하고 있어요. 비용을 최소화하고
+          합리적인 가격을 제공해요.
         </div>
       </div>
     </section>
