@@ -28,7 +28,7 @@ const Landing = async () => {
           </p>
         </div>
         <Link href="/apply" className="w-fit">
-          <button className="text-blue-primary btn1 border-blue-primary mb-8 w-full rounded-md border bg-white p-2">
+          <button className="text-blue-primary btn1 border-blue-primary mb-8 w-full rounded-md border bg-white px-4 py-2">
             + 신청하러 가기
           </button>
         </Link>
