@@ -1,6 +1,7 @@
 'use client'
 import { useOrderDetail } from '@/api'
 import Image from 'next/image'
+import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import {
   CompleteAddress,
@@ -45,7 +46,7 @@ export default function OrderComplete() {
       <p className="caption1 text-text-alternative mb-8 px-1 py-0.5">
         *툭스캔 사무실에 책이 도착하기 전까지 주문을 수정할 수 있어요.
       </p>
-      <button>
+      <Link href="/introduce/precautions?tab=delivery">
         <Image
           src="/images/complete-order-banner.png"
           alt="스캔완료"
@@ -53,7 +54,7 @@ export default function OrderComplete() {
           height={110}
           className="w-full"
         />
-      </button>
+      </Link>
     </div>
   )
 }
