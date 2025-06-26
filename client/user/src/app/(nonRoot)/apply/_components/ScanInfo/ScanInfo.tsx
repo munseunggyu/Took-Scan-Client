@@ -60,10 +60,11 @@ export const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
 
     if (key === 'pages' && typeof value === 'string' && validateNumber(value)) {
       // 6자리 초과 입력 불가능
-      if (value.length > 6) {
+      const pageValue = value.replace(/[^\d]/g, '')
+      if (pageValue.length > 5) {
         return
       }
-      if (Number(value) > 10000) {
+      if (Number(pageValue) > 10000) {
         setBookPagesError(true)
       } else {
         setBookPagesError(false)
