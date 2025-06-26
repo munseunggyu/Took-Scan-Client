@@ -146,7 +146,10 @@ const HowToUsePage = () => {
       </div>
       <p className="caption1 text-text-alternative mt-3">
         *툭스캔의 서비스는{' '}
-        <Link href="/" className="border-text-alternative border-b">
+        <Link
+          href="https://blog.naver.com/tookscan/223874701453"
+          className="border-text-alternative text-text-alternative border-b"
+        >
           "빠른발 서비스"
         </Link>{' '}
         와 함께 해요

@@ -1,6 +1,5 @@
 'use server'
 
-import { Button, Icon } from '@tookscan/components'
 import Image from 'next/image'
 import Link from 'next/link'
 import Hero1 from './_assets/image/hero1.svg'
