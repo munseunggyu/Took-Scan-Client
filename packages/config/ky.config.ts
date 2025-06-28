@@ -21,7 +21,9 @@ const createApiClient = (
     hooks: {
       afterResponse: [
         async (request, options, response) => {
-          // 401에러 발생 시 재발급
+          if (request.url.includes('/auth/login')) {
+            return response
+          }
           try {
             if (response.status === 401) {
               await ky.post(apiFullUrl + '/auth/reissue/token')
