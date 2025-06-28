@@ -28,16 +28,25 @@ export const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
     is_ocr_enabled: false,
   })
 
-  const [bookNameError, setBookNameError] = useState(false)
+  const [bookNameError, setBookNameError] = useState('')
   const [bookPagesError, setBookPagesError] = useState(false)
   const { showToast } = useToast()
 
   const isShowPrice =
     currentBook.name.length > 1 && currentBook.pages && currentBook.pages > 0
 
-  const isAddBookValid = isShowPrice && !!currentBook.restoreOption
+  const isAddBookValid =
+    !bookNameError && isShowPrice && !!currentBook.restoreOption
 
   const hasBooks = context.books?.length > 0
+
+  const hasSingleConsonantOrVowel = (text: string) => {
+    const consonantOnly = /[ㄱ-ㅎ]/
+
+    const vowelOnly = /[ㅏ-ㅣ]/
+
+    return consonantOnly.test(text) || vowelOnly.test(text)
+  }
 
   const handleChange = (
     key: keyof Books,
@@ -49,11 +58,23 @@ export const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
       validateKR_EN_NUM_SPACE(value) &&
       value.length <= 20
     ) {
-      if (value.length === 1) {
-        setBookNameError(true)
-      } else {
-        setBookNameError(false)
+      if (/\s{2,}/.test(value)) {
+        return
       }
+
+      const isLengthOne = value.length === 1
+      const isSingleConsonantOrVowel = hasSingleConsonantOrVowel(value)
+
+      if (isLengthOne || isSingleConsonantOrVowel) {
+        if (isSingleConsonantOrVowel) {
+          setBookNameError('글자를 정확히 입력해주세요.')
+        } else {
+          setBookNameError('1글자 이상 입력해야 해요.')
+        }
+      } else {
+        setBookNameError('')
+      }
+
       setCurrentBook((prev) => ({ ...prev, [key]: value }))
       return
     }
