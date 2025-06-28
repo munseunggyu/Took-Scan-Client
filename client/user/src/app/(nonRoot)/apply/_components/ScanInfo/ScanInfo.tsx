@@ -5,7 +5,6 @@ import { useToast } from '@tookscan/hooks'
 import { BottomActionBar, Button } from '@tookscan/components'
 import type { Books, RestoreOption } from '@tookscan/types'
 import {
-  calculatePrice,
   formatWon,
   validateKR_EN_NUM_SPACE,
   validateNumber,
@@ -14,18 +13,27 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { OrderForm } from '.'
 import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
+import { useScanPrice } from './hooks/useScanPrice'
 
 export const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
   const { context, addBook, editBook } = useApplyFunnelStore()
   const params = useSearchParams()
   const router = useRouter()
   const editMode = params.get('editMode')
+
   const [currentBook, setCurrentBook] = useState<Books>({
     name: '',
     pages: undefined,
     restoreOption: undefined,
     isChecked: true,
     is_ocr_enabled: false,
+  })
+
+  const { totalPrice } = useScanPrice({
+    name: currentBook.name,
+    pages: currentBook.pages,
+    restoreOption: currentBook.restoreOption,
+    is_ocr_enabled: currentBook.is_ocr_enabled,
   })
 
   const [bookNameError, setBookNameError] = useState('')
@@ -182,13 +190,7 @@ export const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
               {!isShowPrice && hasBooks
                 ? '더 '
                 : // 추후 estimate로 사용 예정
-                  `${formatWon(
-                    calculatePrice({
-                      pages: currentBook.pages,
-                      recoveryOption: currentBook.restoreOption,
-                    }) +
-                      (currentBook.is_ocr_enabled ? currentBook.pages * 5 : 0)
-                  )} `}
+                  `${formatWon(totalPrice)} `}
               담기
             </Button>
           )}
