@@ -4,13 +4,12 @@ import { useLoginMutation } from '@/api/auth'
 import { Button, Checkbox, InputField } from '@tookscan/components'
 import { validateId, validatePassword } from '@tookscan/utils'
 import Link from 'next/link'
-import { Fragment } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
 interface LoginFormData {
   id: string
   password: string
-  remember_me: boolean
 }
 
 export const LoginForm = ({
@@ -18,16 +17,15 @@ export const LoginForm = ({
 }: {
   isLoginPage?: boolean
 }) => {
+  const [remember_me, setRemember_me] = useState(false)
   const { register, handleSubmit, watch, setValue } = useForm<LoginFormData>({
     defaultValues: {
       id: '',
       password: '',
-      remember_me: false,
     },
   })
 
   const { mutate: loginMutate } = useLoginMutation()
-  const remember_me = watch('remember_me')
 
   const linkList = [
     {
@@ -45,7 +43,10 @@ export const LoginForm = ({
   ]
 
   const onSubmit = (data: LoginFormData) => {
-    loginMutate(data)
+    loginMutate({
+      ...data,
+      remember_me: remember_me,
+    })
   }
 
   const handleIdChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -59,6 +60,15 @@ export const LoginForm = ({
     const filteredPassword = validatePassword(value)
     setValue('password', filteredPassword)
   }
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const remember_me = localStorage.getItem('remember_me')
+      if (remember_me) {
+        setRemember_me(remember_me === 'true')
+      }
+    }
+  }, [])
 
   return (
     <form
@@ -91,7 +101,11 @@ export const LoginForm = ({
       <div className="btn1 text-text-alternative flex items-center gap-1.5">
         <Checkbox
           checked={remember_me}
-          onChange={() => setValue('remember_me', !remember_me)}
+          onChange={() => {
+            const newRemember_me = !remember_me
+            setRemember_me(newRemember_me)
+            localStorage.setItem('remember_me', newRemember_me.toString())
+          }}
         />
         로그인 유지
       </div>
