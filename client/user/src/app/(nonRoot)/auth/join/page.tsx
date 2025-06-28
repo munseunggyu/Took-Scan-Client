@@ -2,7 +2,6 @@
 
 import { JoinForm } from '@/app/(nonRoot)/auth/join/_components'
 import { ProgressHeader } from '@/components'
-import clsx from 'clsx'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
@@ -29,9 +28,7 @@ const JoinPage = () => {
         prgressWidth={step === 1 ? '50%' : '100%'}
         handlePrevPage={handlePrevPage}
       />
-      <div
-        className={clsx('flex w-full max-w-3xl flex-col bg-white px-6 py-8')}
-      >
+      <div className="mx-auto flex w-full max-w-3xl flex-col bg-white px-6 py-8">
         <div className="title2 pb-6">
           회원가입을 위해
           <br />
