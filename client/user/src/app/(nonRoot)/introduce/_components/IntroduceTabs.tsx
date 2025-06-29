@@ -19,14 +19,12 @@ export const IntroduceTabs = () => {
   const scrollRef = useRef<HTMLDivElement>(null)
   const [isDragging, setIsDragging] = useState(false)
   const [startX, setStartX] = useState(0)
-  const [startY, setStartY] = useState(0)
   const [scrollLeft, setScrollLeft] = useState(0)
 
   const onMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!scrollRef.current) return
     setIsDragging(true)
     setStartX(e.pageX - scrollRef.current.offsetLeft)
-    setStartY(e.pageY)
     setScrollLeft(scrollRef.current.scrollLeft)
   }
 
