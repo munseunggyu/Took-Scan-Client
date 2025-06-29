@@ -102,7 +102,7 @@ export function EmailSection({
     } else {
       setBlockUntil(Date.now() + 10 * 60 * 1000)
       showToast(
-        '중복 오류를 방지하기 위해 잠시 쉬어가요.\n10분 후에 테스트 메일을 보낼 수 있어요.'
+        '중복 오류를 방지하기 위해 잠시 쉬어가요. \n 10분 후에 테스트 메일을 보낼 수 있어요.'
       )
     }
     try {

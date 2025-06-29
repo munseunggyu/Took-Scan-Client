@@ -258,10 +258,12 @@ const UserPage = () => {
                 )}
               </div>
             </div>
-            <InfoRow
-              label="배송요청사항"
-              value={userDetail?.delivery_request || '경비실에 맡겨주세요.'}
-            />
+            {userDetail?.delivery_request && (
+              <InfoRow
+                label="배송요청사항"
+                value={userDetail.delivery_request}
+              />
+            )}
           </div>
         </div>
       </div>

@@ -11,7 +11,7 @@ export function ToastSheet() {
   }
 
   return (
-    <div className="fixed bottom-4 left-1/2 z-[99999] flex -translate-x-1/2 transform flex-col gap-2 px-4 lg:bottom-8 lg:gap-4 lg:px-8">
+    <div className="fixed bottom-4 left-1/2 z-[99999] flex w-auto -translate-x-1/2 transform flex-col gap-2 px-4">
       {toasts.map((toast) => (
         <Toast key={toast.id} toast={toast} />
       ))}
