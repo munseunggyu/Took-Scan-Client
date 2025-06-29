@@ -19,12 +19,14 @@ export const IntroduceTabs = () => {
   const scrollRef = useRef<HTMLDivElement>(null)
   const [isDragging, setIsDragging] = useState(false)
   const [startX, setStartX] = useState(0)
+  const [startY, setStartY] = useState(0)
   const [scrollLeft, setScrollLeft] = useState(0)
 
   const onMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!scrollRef.current) return
     setIsDragging(true)
     setStartX(e.pageX - scrollRef.current.offsetLeft)
+    setStartY(e.pageY)
     setScrollLeft(scrollRef.current.scrollLeft)
   }
 
@@ -38,7 +40,7 @@ export const IntroduceTabs = () => {
 
   const onMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!isDragging || !scrollRef.current) return
-    e.preventDefault()
+    e.preventDefault() // y축 이동을 완전히 무시
     const x = e.pageX - scrollRef.current.offsetLeft
     const walk = (x - startX) * 1.5 // 드래그 감도 조절
     scrollRef.current.scrollLeft = scrollLeft - walk

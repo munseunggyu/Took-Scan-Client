@@ -1,13 +1,12 @@
 'use server'
 
-import Image from 'next/image'
 import Link from 'next/link'
-import Hero1 from './_assets/image/hero1.svg'
 import IntroductionSection from './_components/IntroductionSection'
 import HowItWorksSection from './_components/HowItWorksSection'
 import QualitySection from './_components/QualitySection'
 import ReviewSection from './_components/ReviewSection'
 import { Footer } from '@/components'
+import { HeroIcon } from './_assets/image/HeroIcon'
 
 const Landing = async () => {
   return (
@@ -32,7 +31,7 @@ const Landing = async () => {
             + 신청하러 가기
           </button>
         </Link>
-        <Image src={Hero1} alt="메인화면" width={327} height={343} />
+        <HeroIcon />
       </section>
 
       <IntroductionSection />

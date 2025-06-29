@@ -79,7 +79,10 @@ const PrecautionsPage = () => {
                     성경처럼 얇은 종이는 잘 찢어져서 스캔할 수 없어요.
                     <p className="text-blue-primary caption1">
                       * 해도 되는 책인지 고민이 되면{' '}
-                      <a href="#" className="underline">
+                      <a
+                        href="https://pf.kakao.com/_uxixexln"
+                        className="underline"
+                      >
                         여기
                       </a>
                       로 문의주세요.
