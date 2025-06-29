@@ -1,12 +1,12 @@
 import React from 'react'
 
-interface Hero1IconProps {
+interface HeroIconProps {
   width?: number
   height?: number
   className?: string
 }
 
-export const HeroIcon: React.FC<Hero1IconProps> = ({
+export const HeroIcon: React.FC<HeroIconProps> = ({
   width = 327,
   height = 343,
   className,

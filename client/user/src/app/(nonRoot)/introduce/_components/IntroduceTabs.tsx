@@ -44,15 +44,37 @@ export const IntroduceTabs = () => {
     scrollRef.current.scrollLeft = scrollLeft - walk
   }
 
+  const onTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!scrollRef.current) return
+    setIsDragging(true)
+    setStartX(e.touches[0].pageX - scrollRef.current.offsetLeft)
+    setScrollLeft(scrollRef.current.scrollLeft)
+  }
+
+  const onTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!isDragging || !scrollRef.current) return
+    e.preventDefault() // 수직 스크롤 방지
+    const x = e.touches[0].pageX - scrollRef.current.offsetLeft
+    const walk = (x - startX) * 1.5
+    scrollRef.current.scrollLeft = scrollLeft - walk
+  }
+
+  const onTouchEnd = () => {
+    setIsDragging(false)
+  }
+
   return (
     <nav className="sticky top-[64px] z-20 w-full select-none bg-white">
       <div
-        className="w-full cursor-grab overflow-x-auto border-b-[1px] border-b-gray-200 [-ms-overflow-style:none] [scrollbar-width:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
+        className="w-full cursor-grab overflow-x-auto overflow-y-hidden border-b-[1px] border-b-gray-200 [-ms-overflow-style:none] [scrollbar-width:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
         ref={scrollRef}
         onMouseDown={onMouseDown}
         onMouseLeave={onMouseLeave}
         onMouseUp={onMouseUp}
         onMouseMove={onMouseMove}
+        onTouchStart={onTouchStart}
+        onTouchMove={onTouchMove}
+        onTouchEnd={onTouchEnd}
       >
         <div className="relative flex min-w-max items-center justify-start">
           {tabs.map((tab) => {
