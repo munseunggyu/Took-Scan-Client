@@ -1416,7 +1416,6 @@ export const SpriteSheet = (
       <path
         d="M3.4478 12.5513L12.5531 3.44599"
         stroke="currentColor"
-        strokeOpacity="0.35"
         strokeWidth="1.2"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -1424,7 +1423,6 @@ export const SpriteSheet = (
       <path
         d="M3.44771 3.44585L12.553 12.5512"
         stroke="currentColor"
-        strokeOpacity="0.35"
         strokeWidth="1.2"
         strokeLinecap="round"
         strokeLinejoin="round"
