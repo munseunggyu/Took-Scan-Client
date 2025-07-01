@@ -1,0 +1,209 @@
+'use client'
+
+import { useSocialLogin } from '@/hooks/useSocaiLogin'
+import { useLogout } from '@tookscan/api/auth'
+import { Icon } from '@tookscan/components'
+import { useAuth } from '@tookscan/hooks'
+import { useDrawer } from '@tookscan/hooks/useDrawer'
+import clsx from 'clsx'
+import Image from 'next/image'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { useEffect } from 'react'
+
+interface Props {
+  menuItems: {
+    label: string
+    href: string
+  }[]
+}
+
+export function Menu({ menuItems }: Props) {
+  const { username, isLogin } = useAuth()
+  const { open, close } = useDrawer()
+  const { mutate: logoutMutate } = useLogout()
+  const pathname = usePathname()
+  const { handleGoogleLogin, socialHref } = useSocialLogin()
+
+  const loginItems = [
+    {
+      img: '/images/login-circle/kakao_circle.png',
+      href: socialHref('kakao'),
+    },
+    {
+      img: '/images/login-circle/naver_circle.png',
+      href: socialHref('naver'),
+    },
+    {
+      img: '/images/login-circle/google_circle.png',
+      href: socialHref('google'),
+      onClick: handleGoogleLogin,
+    },
+    {
+      img: '/images/login-circle/tookscan_circle.png',
+      href: '/auth/join',
+    },
+  ]
+
+  useEffect(() => {
+    close()
+  }, [pathname])
+
+  const handleOpenDrawer = () => {
+    open(
+      <div className="flex h-full flex-col px-5 pb-10 pt-5">
+        <div className="flex items-center justify-between py-2.5">
+          <div className="flex items-center gap-2">
+            <MenuLink onClick={close} href={isLogin ? '/profile/user' : '#'}>
+              <Image
+                src="/images/avatar/avatar1.png"
+                alt="logo"
+                width={44}
+                height={44}
+                priority
+              />
+            </MenuLink>
+            <div>
+              {isLogin ? (
+                <div className="flex flex-col">
+                  <span className="body2 text-text-alternative">
+                    안녕하세요
+                  </span>
+                  <span className="h2">{username} 님</span>
+                </div>
+              ) : (
+                <div className="h3 flex flex-col">
+                  <p>
+                    <MenuLink
+                      onClick={close}
+                      className="underline"
+                      href="/auth/login"
+                    >
+                      로그인
+                    </MenuLink>
+                    하고
+                  </p>
+                  <span>툭스캔과 함께해요</span>
+                </div>
+              )}
+            </div>
+          </div>
+          <button onClick={close} className="rounded-lg p-2 hover:bg-gray-100">
+            <Icon
+              id="close"
+              className="text-text-normal"
+              width={20}
+              height={20}
+            />
+          </button>
+        </div>
+        {!isLogin && (
+          <ul className="flex list-none justify-center gap-[15px] p-0 py-3">
+            {loginItems.map((item) => (
+              <li key={item.img}>
+                <Link href={item.href} onClick={item.onClick}>
+                  <Image src={item.img} alt={item.img} width={44} height={44} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {/* 메뉴 아이템들 */}
+        <div className="mt-8">
+          <nav className="space-y-2">
+            {menuItems.map((item) => (
+              <MenuLink
+                key={item.label}
+                className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left hover:bg-gray-50"
+                onClick={close}
+                href={item.href}
+              >
+                <span
+                  className={clsx(
+                    'text-text-normal',
+                    item.href === pathname ? 'h3' : 'body1'
+                  )}
+                >
+                  {item.label}
+                </span>
+                <Icon
+                  id="chevron-right"
+                  width={20}
+                  height={20}
+                  className="text-text-alternative"
+                />
+              </MenuLink>
+            ))}
+          </nav>
+        </div>
+        <div className="mt-auto flex flex-col gap-3">
+          <a
+            href="https://www.instagram.com/tookscan?igsh=Z3FtbXQxZWo2MXR6"
+            target="_blank"
+          >
+            <Image
+              src="/images/sns/tookscan_instagram.png"
+              alt="instagram"
+              width={288}
+              height={80}
+              className="w-full"
+            />
+          </a>
+          <a href="https://blog.naver.com/tookscan" target="_blank">
+            <Image
+              src="/images/sns/tookscan_blog.png"
+              alt="blog"
+              width={288}
+              height={80}
+              className="w-full"
+            />
+          </a>
+        </div>
+
+        {isLogin && (
+          <div className="text-text-alternative btn1 mt-5 flex items-center justify-center gap-2">
+            <button
+              onClick={() => {
+                logoutMutate()
+              }}
+            >
+              로그아웃
+            </button>
+            <span>|</span>
+            <Link href="/">회원 탈퇴</Link>
+          </div>
+        )}
+      </div>
+    )
+  }
+
+  return (
+    <button onClick={handleOpenDrawer}>
+      <Icon
+        id="menu"
+        width={24}
+        height={24}
+        className="text-blue-primary hover:text-blue-primary flex items-center justify-center"
+      />
+    </button>
+  )
+}
+
+function MenuLink({
+  href,
+  children,
+  onClick,
+  className,
+}: {
+  href: string
+  children: React.ReactNode
+  onClick: () => void
+  className?: string
+}) {
+  return (
+    <Link onClick={onClick} href={href} className={className}>
+      {children}
+    </Link>
+  )
+}
