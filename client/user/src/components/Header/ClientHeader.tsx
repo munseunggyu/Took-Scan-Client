@@ -1,7 +1,6 @@
 'use client'
 
 import { topHeightSize } from '@/utils/constants'
-import { useLogout } from '@tookscan/api'
 import { Icon } from '@tookscan/components'
 import { useAuth, useIsMobile } from '@tookscan/hooks'
 import clsx from 'clsx'
@@ -9,11 +8,12 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
+import { Menu } from '.'
+
 export const ClientHeader = () => {
   const pathname = usePathname()
   const { isLargeScreen } = useIsMobile()
 
-  // ????
   const isMobile = !isLargeScreen
   const textSize = isMobile ? 'text-[12px]' : 'text-[14px]'
   const [menuOpen, setMenuOpen] = useState(false)
@@ -21,11 +21,29 @@ export const ClientHeader = () => {
   const { username, isLogin } = useAuth()
   const router = useRouter()
 
+  const menuItems = [
+    {
+      label: '홈',
+      href: '/',
+    },
+    {
+      label: '서비스 소개',
+      href: '/introduce',
+    },
+    {
+      label: '스캔하기',
+      href: '/apply',
+    },
+    {
+      label: '프로필',
+      href: '/profile/user',
+    },
+  ]
+
   const handlePrevPage = () => {
     router.back()
   }
 
-  const { mutate: logoutMutate } = useLogout()
   // 🌟 창 크기 변경 시 menuOpen 상태를 유지하도록 수정
   useEffect(() => {
     const handleResize = () => {
@@ -178,176 +196,11 @@ export const ClientHeader = () => {
               3) 오른쪽: 로그인 / 로그아웃
           ------------------------ */}
           <div className={clsx('flex w-fit items-center gap-4', textSize)}>
-            {!isLogin ? (
-              <>
-                <button
-                  className="flex items-center justify-center lg:hidden"
-                  onClick={() => setMenuOpen(true)}
-                >
-                  <Icon
-                    id="menu"
-                    width={24}
-                    height={24}
-                    className="text-blue-primary hover:text-blue-primary flex items-center justify-center"
-                  />
-                </button>
-              </>
-            ) : (
-              <div className="flex flex-row items-center gap-2">
-                <span className="text-blue-primary">{username}</span>
-                <span className="hidden text-black lg:flex">|</span>
-                <Link
-                  className="hover:text-blue-primary hidden text-black lg:flex"
-                  href="/profile/user"
-                >
-                  마이페이지
-                </Link>
-                <button
-                  className="hover:text-blue-primary hidden text-black lg:flex"
-                  onClick={() => logoutMutate()}
-                >
-                  로그아웃
-                </button>
-                <button className="lg:hidden" onClick={() => setMenuOpen(true)}>
-                  <Icon
-                    id="menu"
-                    width={24}
-                    height={24}
-                    className="text-blue-primary hover:text-blue-primary"
-                  />
-                </button>
-              </div>
-            )}
-          </div>
-          {menuOpen && (
-            <div className="fixed left-0 top-0 z-50 h-full w-screen">
-              {/* 배경 (클릭 시 메뉴 닫힘) */}
-              <div
-                className="relative flex h-screen w-screen flex-col items-center justify-start bg-white"
-                onClick={() => setMenuOpen(false)}
-              >
-                {/* 닫기 버튼 */}
-                <button
-                  onClick={() => setMenuOpen(false)}
-                  className="z-40 mb-8 flex w-full items-center justify-end p-4"
-                >
-                  <Icon
-                    id="close"
-                    width={30}
-                    height={30}
-                    className="hover:text-blue-primary text-black"
-                  />
-                </button>
-
-                {/* 메뉴 리스트 */}
-                {!isLogin ? (
-                  <div className="flex w-full flex-col items-center justify-center gap-6 text-black">
-                    <button
-                      className="text-blue-primary w-full py-4 text-center"
-                      onClick={() => {
-                        router.push('/auth/login')
-                        setMenuOpen(false)
-                      }}
-                    >
-                      로그인
-                    </button>
-                    <div className="w-4/5 border-t border-gray-400"></div>
-
-                    <button
-                      className="hover:text-blue-primary w-full py-4 text-center"
-                      onClick={() => {
-                        router.push('/introduce')
-                        setMenuOpen(false)
-                      }}
-                    >
-                      서비스 소개
-                    </button>
-                    <div className="w-4/5 border-t border-gray-400"></div>
-
-                    <button
-                      className="hover:text-blue-primary w-full py-4 text-center"
-                      onClick={() => {
-                        router.push('/apply')
-                        setMenuOpen(false)
-                      }}
-                    >
-                      스캔하기
-                    </button>
-
-                    <div className="w-4/5 border-t border-gray-400"></div>
-
-                    <button
-                      className="hover:text-blue-primary w-full py-4 text-center"
-                      onClick={() => {
-                        router.push('/price')
-                        setMenuOpen(false)
-                      }}
-                    >
-                      가격안내
-                    </button>
-                  </div>
-                ) : (
-                  <div className="flex w-full flex-col items-center justify-center gap-6 text-black">
-                    <Link
-                      className="hover:text-blue-primary w-full py-4 text-center"
-                      href="/profile/user"
-                    >
-                      마이페이지
-                    </Link>
-                    <div className="w-4/5 border-t border-gray-400"></div>
-                    <Link
-                      className="hover:text-blue-primary w-full py-4 text-center"
-                      href="/profile/order"
-                    >
-                      주문목록
-                    </Link>
-                    <div className="w-4/5 border-t border-gray-400"></div>
-
-                    <Link
-                      className="hover:text-blue-primary w-full py-4 text-center"
-                      href="/introduce"
-                      onClick={() => {
-                        setMenuOpen(false)
-                      }}
-                    >
-                      서비스 소개
-                    </Link>
-                    <div className="w-4/5 border-t border-gray-400"></div>
-
-                    <Link
-                      className="hover:text-blue-primary w-full py-4 text-center"
-                      href="/apply"
-                      onClick={() => {
-                        setMenuOpen(false)
-                      }}
-                    >
-                      스캔하기
-                    </Link>
-
-                    <div className="w-4/5 border-t border-gray-400"></div>
-
-                    <Link
-                      className="hover:text-blue-primary w-full py-4 text-center"
-                      href="/price"
-                      onClick={() => {
-                        setMenuOpen(false)
-                      }}
-                    >
-                      가격안내
-                    </Link>
-                    <div className="w-4/5 border-t border-gray-400"></div>
-
-                    <button
-                      className="hover:text-blue-primary w-full py-4 text-center"
-                      onClick={() => logoutMutate()}
-                    >
-                      로그아웃
-                    </button>
-                  </div>
-                )}
-              </div>
+            <div className="flex flex-row items-center gap-2">
+              {isLogin && <span className="text-blue-primary">{username}</span>}
+              <Menu menuItems={menuItems} />
             </div>
-          )}
+          </div>
         </div>
       </div>
     </div>
