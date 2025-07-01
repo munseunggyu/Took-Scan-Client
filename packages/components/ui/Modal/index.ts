@@ -3,6 +3,7 @@ export * from './BottomActionBar'
 export * from './calendar'
 export * from './Confirm'
 export * from './ConfirmLeaveSheet'
+export * from './Drawer'
 export * from './ModalSheet'
 
 export * from './TabSheet'
