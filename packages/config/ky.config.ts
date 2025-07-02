@@ -4,6 +4,9 @@ const appUrl = process.env.NEXT_PUBLIC_APP_URL
 const isLocal = process.env.NEXT_PUBLIC_IS_LOCAL === 'true'
 const apiFullUrl = isLocal ? appUrl + '/v1' : appUrl + '/api/v1'
 
+// 토큰 재발급 요청을 동기화하기 위한 락
+let tokenRefreshPromise: Promise<void> | null = null
+
 const createApiClient = (
   prefixUrl: string,
   headers?: Record<string, string>
@@ -14,7 +17,6 @@ const createApiClient = (
     retry: 0,
     headers: {
       ...headers,
-      // 임시 추후 서버에서 쿠키 관리 예정
     },
     credentials: 'include',
     throwHttpErrors: false,
@@ -24,20 +26,40 @@ const createApiClient = (
           if (request.url.includes('/auth/login')) {
             return response
           }
-          try {
-            if (response.status === 401) {
-              await ky.post(apiFullUrl + '/auth/reissue/token')
+
+          if (response.status === 401) {
+            // 이미 토큰 재발급이 진행 중인 경우 대기
+            if (tokenRefreshPromise) {
+              await tokenRefreshPromise
               return ky(request, options)
             }
-          } catch (error) {
-            console.error(error)
-            throw {
-              error: {
-                code: 401,
-                message: '로그인 후 다시 시도해주세요.',
-              },
-            }
+
+            // 토큰 재발급 요청 시작
+            tokenRefreshPromise = (async () => {
+              try {
+                await ky.post(apiFullUrl + '/auth/reissue/token')
+              } catch (error) {
+                console.error(error)
+                throw {
+                  error: {
+                    code: 401,
+                    message: '로그인 후 다시 시도해주세요.',
+                  },
+                }
+              } finally {
+                // 토큰 재발급 완료 후 락 해제
+                tokenRefreshPromise = null
+              }
+            })()
+
+            // 토큰 재발급 완료 대기
+            await tokenRefreshPromise
+
+            // 원래 요청 재시도
+            return ky(request, options)
           }
+
+          return response
         },
       ],
     },
