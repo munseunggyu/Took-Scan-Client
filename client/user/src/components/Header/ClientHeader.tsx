@@ -2,7 +2,7 @@
 
 import { topHeightSize } from '@/utils/constants'
 import { Icon } from '@tookscan/components'
-import { useAuth, useIsMobile } from '@tookscan/hooks'
+import { useAuth, useDrawer, useIsMobile } from '@tookscan/hooks'
 import clsx from 'clsx'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
@@ -13,6 +13,7 @@ import { Menu } from '.'
 export const ClientHeader = () => {
   const pathname = usePathname()
   const { isLargeScreen } = useIsMobile()
+  const { open, close, isOpen } = useDrawer()
 
   const isMobile = !isLargeScreen
   const textSize = isMobile ? 'text-[12px]' : 'text-[14px]'
@@ -34,11 +35,22 @@ export const ClientHeader = () => {
       label: '스캔하기',
       href: '/apply',
     },
-    {
-      label: '프로필',
-      href: '/profile/user',
-    },
+    ...(isLogin
+      ? [
+          {
+            label: '프로필',
+            href: '/profile/user',
+          },
+        ]
+      : []),
   ]
+  const handleOpenMenu = () => {
+    open(
+      <div className="flex h-full flex-col px-5 pb-10 pt-5">
+        <Menu menuItems={menuItems} />
+      </div>
+    )
+  }
 
   const handlePrevPage = () => {
     router.back()
@@ -55,6 +67,11 @@ export const ClientHeader = () => {
     window.addEventListener('resize', handleResize)
     return () => window.removeEventListener('resize', handleResize)
   }, [menuOpen])
+
+  useEffect(() => {
+    if (!isOpen) return
+    close()
+  }, [pathname])
 
   useEffect(() => {
     if (menuOpen) {
@@ -198,7 +215,14 @@ export const ClientHeader = () => {
           <div className={clsx('flex w-fit items-center gap-4', textSize)}>
             <div className="flex flex-row items-center gap-2">
               {isLogin && <span className="text-blue-primary">{username}</span>}
-              <Menu menuItems={menuItems} />
+              <button onClick={handleOpenMenu}>
+                <Icon
+                  id="menu"
+                  width={24}
+                  height={24}
+                  className="text-blue-primary hover:text-blue-primary flex items-center justify-center"
+                />
+              </button>
             </div>
           </div>
         </div>
