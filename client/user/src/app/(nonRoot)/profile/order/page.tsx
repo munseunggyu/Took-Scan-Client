@@ -24,7 +24,7 @@ const OrderHistory = () => {
     isMoreContent,
     isFetchingNextPage,
     statusCount,
-  } = useGetOrderList(searchParams)
+  } = useGetOrderList({ searchParams })
 
   const { openOrderDateFilter, openOrderStatusFilter, dateLabel, statusLabel } =
     useOrderListFilter({

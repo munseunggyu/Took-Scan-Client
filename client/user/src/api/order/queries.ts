@@ -27,7 +27,13 @@ export const useEstimatedOrderPrice = (data: EstimateOrderPriceRequest) => {
   })
 }
 
-export const useGetOrderList = (searchParams: GetOrderListParams) => {
+export const useGetOrderList = ({
+  searchParams,
+  enabled = true,
+}: {
+  searchParams: GetOrderListParams
+  enabled?: boolean
+}) => {
   const {
     data,
     isLoading,
@@ -44,6 +50,7 @@ export const useGetOrderList = (searchParams: GetOrderListParams) => {
       return allPages.length + 1
     },
     initialPageParam: 1,
+    enabled,
   })
 
   // 값을 보기 편하도록 1차원 배열로 수정
