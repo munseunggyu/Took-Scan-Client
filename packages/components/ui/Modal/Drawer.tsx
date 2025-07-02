@@ -5,14 +5,12 @@ import clsx from 'clsx'
 import { useEffect, useState } from 'react'
 
 interface DrawerProps {
-  width?: string
   showBackdrop?: boolean
   closeOnBackdropClick?: boolean
   ariaLabel?: string
 }
 
 export function Drawer({
-  width = '320px',
   showBackdrop = true,
   closeOnBackdropClick = true,
   ariaLabel = '드로어',
@@ -64,11 +62,10 @@ export function Drawer({
     >
       <div
         className={clsx(
-          'absolute top-0 h-full bg-white shadow-[4px_0_24px_rgba(0,0,0,0.2)]',
+          'absolute top-0 h-full w-[320px] bg-white shadow-[4px_0_24px_rgba(0,0,0,0.2)] lg:w-[400px]',
           'right-0 overflow-hidden transition-transform duration-300 ease-in-out',
           isOpen ? 'translate-x-0 transform' : 'translate-x-full transform'
         )}
-        style={{ width }}
         onClick={(e) => e.stopPropagation()}
         role="document"
         tabIndex={-1}
