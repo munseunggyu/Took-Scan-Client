@@ -2,22 +2,22 @@
 
 import Image from 'next/image'
 import { useState } from 'react'
-import System1 from '../../(nonRoot)/introduce/_assets/images/system1.svg'
-import System2 from '../../(nonRoot)/introduce/_assets/images/system2.svg'
-import System3 from '../../(nonRoot)/introduce/_assets/images/system3.svg'
-import Develop1 from '../../(nonRoot)/introduce/_assets/images/develop1.svg'
-import Develop2 from '../../(nonRoot)/introduce/_assets/images/develop2.svg'
 
+import { System1Icon } from '../../(nonRoot)/introduce/_assets/images/System1Icon'
+import { System2Icon } from '../../(nonRoot)/introduce/_assets/images/System2Icon'
+import { System3Icon } from '../../(nonRoot)/introduce/_assets/images/System3Icon'
+import { Develop1Icon } from '@/app/(nonRoot)/introduce/_assets/images/Develop1Icon'
+import { Develop2Icon } from '@/app/(nonRoot)/introduce/_assets/images/Develop2Icon'
 type Tab = 'system' | 'development'
 
 const SystemContent = () => (
   <div className="mt-4">
     <div className="flex flex-col items-center gap-3">
-      <Image src={System1} alt="주문 옵션 수정" className="w-full" />
+      <System1Icon />
 
-      <Image src={System2} alt="진행 과정 확인" className="w-full" />
+      <System2Icon />
 
-      <Image src={System3} alt="영수증 자동 발급" className="w-full" />
+      <System3Icon />
     </div>
   </div>
 )
@@ -25,9 +25,8 @@ const SystemContent = () => (
 const DevelopmentContent = () => (
   <div className="mt-4">
     <div className="flex flex-col items-center gap-3">
-      <Image src={Develop1} alt="주문 옵션 수정" className="w-full" />
-
-      <Image src={Develop2} alt="진행 과정 확인" className="w-full" />
+      <Develop1Icon />
+      <Develop2Icon />
     </div>
   </div>
 )
