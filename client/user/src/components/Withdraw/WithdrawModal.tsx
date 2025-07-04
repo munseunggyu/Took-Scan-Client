@@ -7,6 +7,8 @@ import { useBottomSheet } from '@tookscan/hooks'
 import { OrderCancelModal } from './OrderCancelModal'
 import { WithdrawNotAllowedModal } from './WithdrawNotAllowedModal'
 import { DeliveryCheckModal } from './DeliveryCheckModal'
+import { AllowModal } from './AllowModal'
+import { getOrderList } from '@/api/order/apis'
 import type { GetOrderStatusCount } from '@/api'
 import { Icon } from '@tookscan/components'
 
@@ -51,58 +53,72 @@ export const WithdrawModal = ({
 
   // 탈퇴하기 버튼 클릭 핸들러
   const handleWithdraw = async () => {
-    if (!statusCount) return
-    if (statusCount.scan_waiting > 0) {
-      openSheet(
-        <OrderCancelModal
-          onClose={closeSheet}
-          onContinue={closeSheet}
-          onCancel={closeSheet}
-        />
-      )
-      return
-    } else if (statusCount.scan_in_progress > 0) {
-      openSheet(<WithdrawNotAllowedModal onClose={closeSheet} />)
-      return
-    } else if (statusCount.scan_completed > 0) {
-      openSheet(
-        <DeliveryCheckModal
-          onClose={closeSheet}
-          onCheckDelivery={async () => {
-            closeSheet()
-            await doWithdraw()
-          }}
-        />
-      )
-      return
-    } else {
-      await doWithdraw()
-    }
-  }
-
-  // 실제 탈퇴 로직
-  const doWithdraw = async () => {
     try {
-      const reason =
-        isCustom && customReason ? customReason : selectedReasons.join(', ')
-      console.log('회원탈퇴 요청 시작', reason)
-      const res = await deleteUser(reason)
-      console.log('회원탈퇴 요청 성공', res)
-      // 로그아웃 및 세션/스토리지/쿠키 정리
-      localStorage.clear()
-      sessionStorage.clear()
-      document.cookie.split(';').forEach(function (c) {
-        document.cookie = c
-          .replace(/^ +/, '')
-          .replace(/=.*/, '=;expires=' + new Date().toUTCString() + ';path=/')
+      // 모든 주문을 가져와서 상태별로 분기
+      const { data } = await getOrderList({
+        page: 1,
+        size: 100,
+        sort: 'createdAt',
+        orderStatus: 'all',
+        searchDuration: 'all',
       })
-      setTimeout(() => {
-        window.location.href = '/'
-        window.location.reload()
-      }, 1000)
+
+      const orders = data.orders
+
+      // 취소 가능한 상태 (APPLY_COMPLETED, PAYMENT_WAITING, PAYMENT_COMPLETED)
+      const cancelableOrders = orders.filter((order) =>
+        ['APPLY_COMPLETED', 'PAYMENT_WAITING', 'PAYMENT_COMPLETED'].includes(
+          order.order_status
+        )
+      )
+
+      // 탈퇴 불가능한 상태 (COMPANY_ARRIVED, SCAN_IN_PROGRESS, RECOVERY_IN_PROGRESS, POST_WAITING)
+      const inProgressOrders = orders.filter((order) =>
+        [
+          'COMPANY_ARRIVED',
+          'SCAN_IN_PROGRESS',
+          'RECOVERY_IN_PROGRESS',
+          'POST_WAITING',
+        ].includes(order.order_status)
+      )
+
+      // 배송 확인 필요한 상태 (ALL_COMPLETED)
+      const completedOrders = orders.filter(
+        (order) => order.order_status === 'ALL_COMPLETED'
+      )
+
+      // 상태별 분기
+      if (cancelableOrders.length > 0) {
+        // 취소 가능한 주문이 있음
+        openSheet(
+          <OrderCancelModal
+            onClose={closeSheet}
+            onContinue={closeSheet}
+            onCancel={closeSheet}
+          />
+        )
+        return
+      } else if (inProgressOrders.length > 0) {
+        // 진행중인 주문이 있음
+        openSheet(<WithdrawNotAllowedModal onClose={closeSheet} />)
+        return
+      } else if (completedOrders.length > 0) {
+        // 완료된 주문이 있음
+        openSheet(
+          <DeliveryCheckModal
+            onClose={closeSheet}
+            onCheckDelivery={closeSheet}
+          />
+        )
+        return
+      } else {
+        // 주문이 없거나 취소된 주문만 있음
+        openSheet(<AllowModal onClose={closeSheet} />)
+        return
+      }
     } catch (e) {
-      console.error('회원탈퇴 요청 실패', e)
-      alert('회원탈퇴에 실패했습니다.')
+      console.error('주문 상태 확인 실패', e)
+      alert('주문 상태를 확인할 수 없습니다.')
     }
   }
 
@@ -117,7 +133,7 @@ export const WithdrawModal = ({
             회원 탈퇴 확인
           </span>
           <button
-            onClick={close}
+            onClick={onClose}
             className="mr-4 rounded-lg p-2 hover:bg-gray-100"
           >
             <Icon
@@ -168,7 +184,7 @@ export const WithdrawModal = ({
               <div className="flex flex-col gap-1 rounded border p-3">
                 <div>
                   <textarea
-                    className="body2 w-full resize-none bg-white"
+                    className="body2 w-full resize-none bg-white focus:outline-none"
                     placeholder="탈퇴 사유 입력"
                     maxLength={200}
                     rows={4}

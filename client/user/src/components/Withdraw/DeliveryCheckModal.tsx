@@ -1,6 +1,7 @@
 import { Button } from '@tookscan/components'
 import Link from 'next/link'
 import { Icon } from '@tookscan/components'
+import { deleteUser } from '../../api/auth/apis'
 
 export const DeliveryCheckModal = ({
   onClose,
@@ -9,6 +10,29 @@ export const DeliveryCheckModal = ({
   onClose: () => void
   onCheckDelivery: () => void
 }) => {
+  const handleWithdraw = async () => {
+    try {
+      console.log('회원탈퇴 요청 시작')
+      const res = await deleteUser('사용자 요청')
+      console.log('회원탈퇴 요청 성공', res)
+      // 로그아웃 및 세션/스토리지/쿠키 정리
+      localStorage.clear()
+      sessionStorage.clear()
+      document.cookie.split(';').forEach(function (c) {
+        document.cookie = c
+          .replace(/^ +/, '')
+          .replace(/=.*/, '=;expires=' + new Date().toUTCString() + ';path=/')
+      })
+      setTimeout(() => {
+        window.location.href = '/'
+        window.location.reload()
+      }, 1000)
+    } catch (e) {
+      console.error('회원탈퇴 요청 실패', e)
+      alert('회원탈퇴에 실패했습니다.')
+    }
+  }
+
   return (
     <div>
       <div className="flex w-full flex-col items-center">
@@ -40,7 +64,7 @@ export const DeliveryCheckModal = ({
           className="w-full"
           size="md"
           variant="primary"
-          onClick={onCheckDelivery}
+          onClick={handleWithdraw}
         >
           네, 배송 확인했어요
         </Button>

@@ -40,9 +40,14 @@ const Landing = async () => {
       <ReviewSection />
 
       <Footer />
-      <div className="flex w-full flex-col items-center justify-center px-6 py-5">
-        <Link href="/apply" className="mt-2 w-full">
-          <button className="btn1 bg-blue-primary w-full rounded-lg px-6 py-2 text-white transition-colors hover:bg-[#1F45AA]">
+
+      {/* 플로팅 버튼을 위한 여백 */}
+      <div className="h-20"></div>
+
+      {/* 플로팅 버튼 */}
+      <div className="fixed bottom-6 left-1/2 z-[9998] w-[calc(100%-3rem)] max-w-md -translate-x-1/2 transform">
+        <Link href="/apply" className="block w-full">
+          <button className="btn1 bg-blue-primary w-full rounded-lg px-6 py-3 text-white shadow-lg transition-all hover:bg-[#1F45AA] hover:shadow-xl">
             PDF 스캔하러 가기
           </button>
         </Link>
