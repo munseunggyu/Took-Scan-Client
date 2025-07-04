@@ -1,9 +1,9 @@
 'use client'
-import { getUserDetail } from '@/api/user'
+import { getUserDetail, updateUserDetail } from '@/api/user'
 import GoogleCircle from '@/assets/images/login/GoogleCircle.svg'
 import KakaoCircle from '@/assets/images/login/KakaoCircle.svg'
 import NaverCircle from '@/assets/images/login/NaverCircle.svg'
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { Checkbox, Icon } from '@tookscan/components'
 import { ToggleButton } from '@tookscan/components/ui/ToggleButton'
 import { useToast } from '@tookscan/hooks'
@@ -108,14 +108,45 @@ const UserPage = () => {
   const [smsConsent, setSmsConsent] = useState(false)
   const router = useRouter()
   const { showToast } = useToast()
+  const queryClient = useQueryClient()
 
   const { data: userDetail } = useQuery({
     queryKey: ['userDetail'],
-    queryFn: getUserDetail,
+    queryFn: async () => {
+      const data = await getUserDetail()
+      console.log('getUserDetail 응답:', data)
+      return data
+    },
+  })
+
+  const updateConsentMutation = useMutation({
+    mutationFn: async ({ email, sms }: { email: boolean; sms: boolean }) => {
+      if (!userDetail) throw new Error('userDetail 없음')
+      // userDetail에서 필요한 값만 추출 (null/undefined 방지)
+      const requestBody = {
+        phone_number: userDetail.phone_number,
+        email: userDetail.email,
+        address: userDetail.address,
+        delivery_request: userDetail.delivery_request,
+        is_receive_email: email,
+        is_receive_sms: sms,
+      }
+      console.log('updateUserDetail 요청:', requestBody)
+      const res = await updateUserDetail(requestBody)
+      console.log('updateUserDetail 응답:', res)
+      return res
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['userDetail'] })
+    },
+    onError: () => {
+      showToast('수신동의 설정에 실패했습니다.')
+    },
   })
 
   useEffect(() => {
     if (userDetail) {
+      // 서버에서 받은 값으로 설정
       setEmailConsent(userDetail.is_receive_email)
       setSmsConsent(userDetail.is_receive_sms)
     }
@@ -134,35 +165,69 @@ const UserPage = () => {
 
   const eventOn = emailConsent || smsConsent
 
-  const handleToggle = () => {
+  const handleToggle = async () => {
     const now = getNowString()
-    if (eventOn) {
-      setEmailConsent(false)
-      setSmsConsent(false)
-      showToast(`${now} \n 툭스캔의 문자/이메일 알림에 거부했어요.`)
-    } else {
-      setEmailConsent(true)
-      setSmsConsent(true)
-      showToast(`${now} \n 툭스캔의 문자/이메일 알림에 동의했어요.`)
+    const newEmailConsent = !eventOn
+    const newSmsConsent = !eventOn
+
+    // Optimistic update
+    setEmailConsent(newEmailConsent)
+    setSmsConsent(newSmsConsent)
+
+    try {
+      await updateConsentMutation.mutateAsync({
+        email: newEmailConsent,
+        sms: newSmsConsent,
+      })
+
+      if (eventOn) {
+        showToast(`${now} \n 툭스캔의 문자/이메일 알림에 거부했어요.`)
+      } else {
+        showToast(`${now} \n 툭스캔의 문자/이메일 알림에 동의했어요.`)
+      }
+    } catch (error) {
+      // 실패 시 롤백
+      setEmailConsent(eventOn)
+      setSmsConsent(eventOn)
     }
   }
 
-  const handleEmailCheck = () => {
+  const handleEmailCheck = async () => {
     const now = getNowString()
     const next = !emailConsent
+
     setEmailConsent(next)
-    showToast(
-      `${now}\n툭스캔의 이메일 알림에 ${next ? '동의했어요.' : '거부했어요.'}`
-    )
+
+    try {
+      await updateConsentMutation.mutateAsync({
+        email: next,
+        sms: smsConsent,
+      })
+      showToast(
+        `${now}\n툭스캔의 이메일 알림에 ${next ? '동의했어요.' : '거부했어요.'}`
+      )
+    } catch (error) {
+      setEmailConsent(!next)
+    }
   }
 
-  const handleSmsCheck = () => {
+  const handleSmsCheck = async () => {
     const now = getNowString()
     const next = !smsConsent
+
     setSmsConsent(next)
-    showToast(
-      `${now}\n툭스캔의 문자 알림에 ${next ? '동의했어요.' : '거부했어요.'}`
-    )
+
+    try {
+      await updateConsentMutation.mutateAsync({
+        email: emailConsent,
+        sms: next,
+      })
+      showToast(
+        `${now}\n툭스캔의 문자 알림에 ${next ? '동의했어요.' : '거부했어요.'}`
+      )
+    } catch (error) {
+      setSmsConsent(!next)
+    }
   }
 
   const provider = userDetail?.provider ?? 'DEFAULT'
