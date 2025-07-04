@@ -1,15 +1,12 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Checkbox, Button } from '@tookscan/components'
-import { deleteUser } from '../../api/auth/apis'
-import { useLogout } from '@tookscan/api/auth'
 import { useBottomSheet } from '@tookscan/hooks'
 import { OrderCancelModal } from './OrderCancelModal'
 import { WithdrawNotAllowedModal } from './WithdrawNotAllowedModal'
 import { DeliveryCheckModal } from './DeliveryCheckModal'
 import { AllowModal } from './AllowModal'
 import { getOrderList } from '@/api/order/apis'
-import type { GetOrderStatusCount } from '@/api'
 import { Icon } from '@tookscan/components'
 
 const REASONS = [
@@ -21,15 +18,7 @@ const REASONS = [
   '기타 (직접 입력)',
 ]
 
-export const WithdrawModal = ({
-  onClose,
-  userId,
-  statusCount,
-}: {
-  onClose?: () => void
-  userId: string
-  statusCount: GetOrderStatusCount
-}) => {
+export const WithdrawModal = ({ onClose }: { onClose?: () => void }) => {
   const [selectedReasons, setSelectedReasons] = useState<string[]>([])
   const [customReason, setCustomReason] = useState('')
   const [agree, setAgree] = useState(false)
@@ -91,11 +80,7 @@ export const WithdrawModal = ({
       if (cancelableOrders.length > 0) {
         // 취소 가능한 주문이 있음
         openSheet(
-          <OrderCancelModal
-            onClose={closeSheet}
-            onContinue={closeSheet}
-            onCancel={closeSheet}
-          />
+          <OrderCancelModal onContinue={closeSheet} onCancel={closeSheet} />
         )
         return
       } else if (inProgressOrders.length > 0) {
@@ -104,16 +89,11 @@ export const WithdrawModal = ({
         return
       } else if (completedOrders.length > 0) {
         // 완료된 주문이 있음
-        openSheet(
-          <DeliveryCheckModal
-            onClose={closeSheet}
-            onCheckDelivery={closeSheet}
-          />
-        )
+        openSheet(<DeliveryCheckModal onClose={closeSheet} />)
         return
       } else {
         // 주문이 없거나 취소된 주문만 있음
-        openSheet(<AllowModal onClose={closeSheet} />)
+        openSheet(<AllowModal />)
         return
       }
     } catch (e) {

@@ -6,11 +6,9 @@ import { useToast } from '@tookscan/hooks'
 import { Icon } from '@tookscan/components'
 
 export const OrderCancelModal = ({
-  onClose,
   onContinue,
   onCancel,
 }: {
-  onClose?: () => void
   onContinue?: () => void
   onCancel?: () => void
 }) => {

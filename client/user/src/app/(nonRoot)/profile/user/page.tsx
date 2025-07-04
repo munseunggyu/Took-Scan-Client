@@ -114,7 +114,7 @@ const UserPage = () => {
     queryKey: ['userDetail'],
     queryFn: async () => {
       const data = await getUserDetail()
-      console.log('getUserDetail 응답:', data)
+      
       return data
     },
   })

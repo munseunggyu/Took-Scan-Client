@@ -1,16 +1,6 @@
 import React from 'react'
 
-interface Develop2IconProps {
-  width?: number
-  height?: number
-  className?: string
-}
-
-export const Develop2Icon: React.FC<Develop2IconProps> = ({
-  width = 327,
-  height = 182,
-  className,
-}) => {
+export const Develop2Icon: React.FC = () => {
   return (
     <svg
       width="327"

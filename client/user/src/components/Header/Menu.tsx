@@ -23,10 +23,7 @@ interface Props {
   }[]
 }
 
-export function Menu({
-  menuItems,
-  onWithdrawClick,
-}: Props & { onWithdrawClick?: () => void }) {
+export function Menu({ menuItems }: Props) {
   const { username, isLogin } = useAuth()
   const { close } = useDrawer()
   const { mutate: logoutMutate } = useLogout()
@@ -49,11 +46,6 @@ export function Menu({
     queryKey: ['userDetail'],
     queryFn: getUserDetail,
   })
-
-  const handleWithdrawClick = () => {
-    close()
-    setIsWithdrawModalOpen(true)
-  }
 
   const loginItems = [
     {
@@ -218,11 +210,7 @@ export function Menu({
       )}
 
       {isWithdrawModalOpen && userDetail?.serial_id && (
-        <WithdrawModal
-          statusCount={statusCount}
-          onClose={() => setIsWithdrawModalOpen(false)}
-          userId={userDetail.serial_id}
-        />
+        <WithdrawModal onClose={() => setIsWithdrawModalOpen(false)} />
       )}
     </div>
   )

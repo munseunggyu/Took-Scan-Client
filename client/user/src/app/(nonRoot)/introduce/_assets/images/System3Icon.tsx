@@ -1,16 +1,6 @@
 import React from 'react'
 
-interface System3IconProps {
-  width?: number
-  height?: number
-  className?: string
-}
-
-export const System3Icon: React.FC<System3IconProps> = ({
-  width = 327,
-  height = 302,
-  className,
-}) => {
+export const System3Icon: React.FC = () => {
   return (
     <svg
       width="327"

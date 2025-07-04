@@ -3,18 +3,10 @@ import Link from 'next/link'
 import { Icon } from '@tookscan/components'
 import { deleteUser } from '../../api/auth/apis'
 
-export const DeliveryCheckModal = ({
-  onClose,
-  onCheckDelivery,
-}: {
-  onClose: () => void
-  onCheckDelivery: () => void
-}) => {
+export const DeliveryCheckModal = ({ onClose }: { onClose: () => void }) => {
   const handleWithdraw = async () => {
     try {
-      console.log('회원탈퇴 요청 시작')
-      const res = await deleteUser('사용자 요청')
-      console.log('회원탈퇴 요청 성공', res)
+      await deleteUser('사용자 요청')
       // 로그아웃 및 세션/스토리지/쿠키 정리
       localStorage.clear()
       sessionStorage.clear()
