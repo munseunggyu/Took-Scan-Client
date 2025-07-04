@@ -15,6 +15,7 @@ import type {
   SendAuthCodeRes,
   UserSummariesResponse,
   VerifyAuthCodeRes,
+  userDeleteResponse,
 } from '.'
 
 // 로그인
@@ -159,5 +160,14 @@ export const signUpIDCheck = async (
 
 export const getUserSummaries = async (): Promise<UserSummariesResponse> => {
   const response = await httpInstance.get('users/summaries')
+  return response.json()
+}
+
+export const deleteUser = async (
+  reason: string
+): Promise<userDeleteResponse> => {
+  const response = await httpInstance.delete('auth', {
+    json: { reason },
+  })
   return response.json()
 }

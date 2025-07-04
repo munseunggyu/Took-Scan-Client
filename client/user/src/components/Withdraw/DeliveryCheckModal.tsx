@@ -1,0 +1,50 @@
+import { Button } from '@tookscan/components'
+import Link from 'next/link'
+import { Icon } from '@tookscan/components'
+
+export const DeliveryCheckModal = ({
+  onClose,
+  onCheckDelivery,
+}: {
+  onClose: () => void
+  onCheckDelivery: () => void
+}) => {
+  return (
+    <div>
+      <div className="flex w-full flex-col items-center">
+        <div className="w-full bg-white p-8">
+          <h1 className="h1 mb-4">
+            책은 받으셨나요? <br />
+            탈퇴 전 택배 정보를 확인해주세요.
+          </h1>
+          <p className="text-text-normal body2">
+            탈퇴하시면 회원님의 모든 정보가 삭제돼요. 더이상 보내드린 택배
+            정보를 확인할 수 없어요.
+          </p>
+          <div className="btn2 text-text-alternative flex flex-row">
+            <Link href="/profile/order">내 주문목록 확인하기</Link>
+            <Icon id="chevron-right" width={16} height={16} />
+          </div>
+        </div>
+      </div>
+      <div className="flex w-full flex-row gap-2 px-6 py-5">
+        <Button
+          className="w-full"
+          size="md"
+          variant="secondary"
+          onClick={onClose}
+        >
+          아니오, 확인 안했어요
+        </Button>
+        <Button
+          className="w-full"
+          size="md"
+          variant="primary"
+          onClick={onCheckDelivery}
+        >
+          네, 배송 확인했어요
+        </Button>
+      </div>
+    </div>
+  )
+}

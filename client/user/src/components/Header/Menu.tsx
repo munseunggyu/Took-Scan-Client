@@ -11,6 +11,10 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { OrderStatusCount } from '../Order/list'
+import { WithdrawModal } from '../Withdraw/WithdrawModal'
+import { useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { getUserDetail } from '@/api/user'
 
 interface Props {
   menuItems: {
@@ -19,7 +23,10 @@ interface Props {
   }[]
 }
 
-export function Menu({ menuItems }: Props) {
+export function Menu({
+  menuItems,
+  onWithdrawClick,
+}: Props & { onWithdrawClick?: () => void }) {
   const { username, isLogin } = useAuth()
   const { close } = useDrawer()
   const { mutate: logoutMutate } = useLogout()
@@ -35,6 +42,18 @@ export function Menu({ menuItems }: Props) {
     },
     enabled: isLogin,
   })
+
+  const [isWithdrawModalOpen, setIsWithdrawModalOpen] = useState(false)
+
+  const { data: userDetail } = useQuery({
+    queryKey: ['userDetail'],
+    queryFn: getUserDetail,
+  })
+
+  const handleWithdrawClick = () => {
+    close()
+    setIsWithdrawModalOpen(true)
+  }
 
   const loginItems = [
     {
@@ -192,8 +211,18 @@ export function Menu({ menuItems }: Props) {
             로그아웃
           </button>
           <span>|</span>
-          <Link href="/">회원 탈퇴</Link>
+          <button onClick={() => setIsWithdrawModalOpen(true)}>
+            회원 탈퇴
+          </button>
         </div>
+      )}
+
+      {isWithdrawModalOpen && userDetail?.serial_id && (
+        <WithdrawModal
+          statusCount={statusCount}
+          onClose={() => setIsWithdrawModalOpen(false)}
+          userId={userDetail.serial_id}
+        />
       )}
     </div>
   )

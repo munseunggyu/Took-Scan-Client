@@ -8,6 +8,16 @@ import { useRouter } from 'next/navigation'
 export function CompleteOrderInfo({ order }: { order: OrderDetail }) {
   const router = useRouter()
   const copy = useCopy()
+
+  // order가 null인 경우 처리
+  if (!order) {
+    return (
+      <div className="flex items-center justify-center p-8">
+        <p className="text-text-alternative">주문 정보를 불러올 수 없습니다.</p>
+      </div>
+    )
+  }
+
   const moveToDetail = () => {
     router.push(`/profile/order/${order.id}`)
   }

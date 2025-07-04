@@ -48,3 +48,9 @@ export type UserSummariesResponse = Common<{
   address?: Address
   delivery_request?: string
 }>
+
+export type userDeleteResponse = Common<{
+  success: boolean
+  data: null
+  error: null
+}>

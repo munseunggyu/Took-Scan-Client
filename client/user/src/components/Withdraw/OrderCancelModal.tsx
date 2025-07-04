@@ -1,0 +1,80 @@
+import { Button } from '@tookscan/components'
+import Link from 'next/link'
+import { useState } from 'react'
+import { getOrderList, cancelOrder } from '@/api/order/apis'
+import { useToast } from '@tookscan/hooks'
+import { Icon } from '@tookscan/components'
+
+export const OrderCancelModal = ({
+  onClose,
+  onContinue,
+  onCancel,
+}: {
+  onClose?: () => void
+  onContinue?: () => void
+  onCancel?: () => void
+}) => {
+  const [loading, setLoading] = useState(false)
+  const { showToast } = useToast()
+
+  const handleCancelAll = async () => {
+    setLoading(true)
+    try {
+      const { data } = await getOrderList({
+        page: 1,
+        size: 100,
+        sort: 'createdAt',
+        orderStatus: 'APPLY_COMPLETED', // 실제 진행중 상태
+        searchDuration: 'all',
+      })
+      const orders = data.orders
+      await Promise.all(orders.map((order) => cancelOrder(order.id)))
+      showToast('모든 진행중인 주문이 취소되었습니다.')
+      onCancel?.()
+    } catch (e) {
+      showToast('주문 취소에 실패했습니다.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <div>
+      <div className="flex w-full flex-col items-center">
+        <div className="w-full bg-white p-8">
+          <h1 className="h1 mb-4">
+            회원 탈퇴를 하려면 <br />
+            진행중인 주문을 취소해야해요.
+          </h1>
+          <p className="text-text-normal body2">
+            아직 툭스캔 사무실로 책을 보내기 전이면 주문은 언제든지 수정할 수
+            있어요. 주문을 취소하시겠어요?
+          </p>
+          <div className="btn2 text-text-alternative flex flex-row">
+            <Link href="/profile/order">내 주문목록 확인하기</Link>
+            <Icon id="chevron-right" width={16} height={16} />
+          </div>
+        </div>
+      </div>
+      <div className="flex w-full flex-row gap-2 px-6 py-5">
+        <Button
+          className="w-full"
+          size="md"
+          variant="secondary"
+          onClick={onContinue}
+        >
+          아니오, 주문 유지할게요
+        </Button>
+        <Button
+          className="w-full"
+          size="md"
+          variant="primary"
+          onClick={handleCancelAll}
+          disabled={loading}
+        >
+          네, 주문 취소할게요
+        </Button>
+      </div>
+    </div>
+  )
+}

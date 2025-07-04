@@ -131,9 +131,9 @@ const UserPage = () => {
         is_receive_email: email,
         is_receive_sms: sms,
       }
-      console.log('updateUserDetail 요청:', requestBody)
+
       const res = await updateUserDetail(requestBody)
-      console.log('updateUserDetail 응답:', res)
+
       return res
     },
     onSuccess: () => {
