@@ -42,7 +42,11 @@ export const useScanPrice = ({
         coupon_id: null,
       })
       if (response.data) {
-        setTotalPrice(response.data.payment_total - response.data.cutting_price)
+        setTotalPrice(
+          response.data.payment_total -
+            response.data.cutting_price -
+            response.data.delivery_price
+        )
       }
     },
     []
