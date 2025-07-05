@@ -27,7 +27,7 @@ export const OrderCancelModal = ({
       })
       const orders = data.orders
       await Promise.all(orders.map((order) => cancelOrder(order.id)))
-      showToast('모든 진행중인 주문이 취소되었습니다.')
+      showToast('주문을 모두 취소했어요.')
       onCancel?.()
     } catch (e) {
       showToast('주문 취소에 실패했습니다.')

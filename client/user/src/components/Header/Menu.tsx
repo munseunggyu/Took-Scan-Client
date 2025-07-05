@@ -11,7 +11,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { OrderStatusCount } from '../Order/list'
-import { WithdrawModal } from '../Withdraw/WithdrawModal'
+
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { getUserDetail } from '@/api/user'
@@ -203,14 +203,10 @@ export function Menu({ menuItems }: Props) {
             로그아웃
           </button>
           <span>|</span>
-          <button onClick={() => setIsWithdrawModalOpen(true)}>
-            회원 탈퇴
-          </button>
+          <Link href="/withdraw">
+            <button>회원 탈퇴</button>
+          </Link>
         </div>
-      )}
-
-      {isWithdrawModalOpen && userDetail?.serial_id && (
-        <WithdrawModal onClose={() => setIsWithdrawModalOpen(false)} />
       )}
     </div>
   )

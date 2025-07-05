@@ -18,6 +18,9 @@ export function Toast({ toast }: ToastItemProps) {
     return () => clearTimeout(timer)
   }, [])
 
+  const hasLineBreak =
+    toast.message.includes('\n') || toast.message.includes('<br>')
+
   return (
     <div
       className={cn(
@@ -25,13 +28,13 @@ export function Toast({ toast }: ToastItemProps) {
         'relative flex transform items-center gap-2 text-white/90 shadow-[0px_8px_8px_0px_rgba(0,0,0,0.08)] transition-all duration-300 ease-in-out',
 
         // 반응형 크기 및 레이아웃 (모바일 / PC)
-        'mx-auto w-full max-w-xs lg:max-w-md',
-        'px-3 py-[10px] lg:px-4 lg:py-[14px]',
+        'w-fit',
+        'p-3',
 
         // 타입별 조건부 스타일
         {
-          'rounded-[100px] px-8 lg:px-[38px]': toast.type === 'default',
-          'rounded-lg px-3 opacity-50 lg:px-4': toast.type !== 'default',
+          'rounded-[100px] px-8': toast.type === 'default',
+          'rounded-lg px-3 opacity-50': toast.type !== 'default',
 
           'bg-[rgba(0,168,86,0.90)]': toast.type === 'success',
           'bg-error': toast.type === 'error',
@@ -49,9 +52,12 @@ export function Toast({ toast }: ToastItemProps) {
           className="h-4 w-4 flex-shrink-0 text-white/90 lg:h-5 lg:w-5"
         />
       )}
-      <div className="body2 whitespace-pre-line text-center">
-        {toast.message}
-      </div>
+      <div
+        className="body2 whitespace-nowrap text-center"
+        dangerouslySetInnerHTML={{
+          __html: toast.message.replace(/\n/g, '<br/>'),
+        }}
+      />
     </div>
   )
 }

@@ -1,11 +1,13 @@
+'use client'
+
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Checkbox, Button } from '@tookscan/components'
 import { useBottomSheet } from '@tookscan/hooks'
-import { OrderCancelModal } from './OrderCancelModal'
-import { WithdrawNotAllowedModal } from './WithdrawNotAllowedModal'
-import { DeliveryCheckModal } from './DeliveryCheckModal'
-import { AllowModal } from './AllowModal'
+import { OrderCancelModal } from '../../../components/Withdraw/OrderCancelModal'
+import { WithdrawNotAllowedModal } from '../../../components/Withdraw/WithdrawNotAllowedModal'
+import { DeliveryCheckModal } from '../../../components/Withdraw/DeliveryCheckModal'
+import { AllowModal } from '../../../components/Withdraw/AllowModal'
 import { getOrderList } from '@/api/order/apis'
 import { Icon } from '@tookscan/components'
 
@@ -18,7 +20,7 @@ const REASONS = [
   '기타 (직접 입력)',
 ]
 
-export const WithdrawModal = ({ onClose }: { onClose?: () => void }) => {
+export default function WithdrawPage() {
   const [selectedReasons, setSelectedReasons] = useState<string[]>([])
   const [customReason, setCustomReason] = useState('')
   const [agree, setAgree] = useState(false)
@@ -105,7 +107,7 @@ export const WithdrawModal = ({ onClose }: { onClose?: () => void }) => {
   const modalContent = (
     <div className="pointer-events-auto fixed inset-0 z-[99998] flex h-screen max-h-none w-screen max-w-none flex-col overflow-y-auto">
       {/* 오버레이 */}
-      <div className="absolute inset-0 bg-black/50" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/50" />
       {/* 모달 본문 */}
       <div className="relative flex h-full flex-col bg-white">
         <div className="flex items-center justify-between border-b px-4 py-3">
@@ -113,7 +115,7 @@ export const WithdrawModal = ({ onClose }: { onClose?: () => void }) => {
             회원 탈퇴 확인
           </span>
           <button
-            onClick={onClose}
+            onClick={() => window.history.back()}
             className="mr-4 rounded-lg p-2 hover:bg-gray-100"
           >
             <Icon
@@ -176,7 +178,7 @@ export const WithdrawModal = ({ onClose }: { onClose?: () => void }) => {
                     style={{ resize: 'none' }}
                   />
                   <div className="mt-1 flex justify-end">
-                    <span className="pointer-events-none select-none text-xs text-gray-400">
+                    <span className="pointer-events-none select-none text-gray-400">
                       {customReason.length}/200
                     </span>
                   </div>
@@ -184,31 +186,45 @@ export const WithdrawModal = ({ onClose }: { onClose?: () => void }) => {
               </div>
             </div>
           </div>
-          <div className="bg-black-100 text-text-alternative flex flex-col gap-2 rounded p-3 text-xs">
-            <div className="font-semibold">유의사항 (탈퇴 전 안내사항)</div>
-            <ul className="list-disc pl-5">
+          <div className="bg-black-100 text-text-alternative flex flex-col gap-2 rounded p-3">
+            <div className="btn2">유의사항 (탈퇴 전 안내사항)</div>
+            <ul className="caption1 list-disc pl-5">
               <li>
-                탈퇴 시 주문 내역, 결제 내역, 스캔 이력, 회원 이름 등은 복구되지
-                않아요.
+                탈퇴 후에는 계정 정보, 스캔 결과물, 주문 이력은 복구되지
+                않습니다.
               </li>
-              <li>탈퇴 후 동일한 계정 정보로 재가입이 가능해요.</li>
-              <li>진행 중인 주문이 있다면 탈퇴가 제한될 수 있어요.</li>
+              <li>
+                탈퇴 후 동일한 정보(전화번호/이메일)로 재가입은 가능하나, 기존
+                정보는 이전되지 않습니다.
+              </li>
+              <li>
+                관리자에 의해 강제 탈퇴된 경우에는 재가입이 제한될 수 있습니다.
+              </li>
+              <li>
+                스캔 서비스가 완료되지 않은 상태에서는 탈퇴가 불가능합니다.
+              </li>
             </ul>
           </div>
-          <div className="bg-black-100 text-text-alternative flex flex-col gap-2 rounded p-3 text-xs">
-            <div className="text-text-alternative font-semibold">
+          <div className="bg-black-100 text-text-alternative flex flex-col gap-2 rounded p-3">
+            <div className="text-text-alternative btn2">
               개인정보 및 데이터 삭제 안내
             </div>
-            <ul className="list-disc pl-5">
+            <div className="caption1">
+              회원 탈퇴 시, 툭스캔에서 수집한 개인정보와 생성된 모든 데이터는
+              삭제됩니다.단, 아래 항목은 관련 법령에 따라 일정 기간 동안 별도로
+              보관됩니다.
+            </div>
+            <ul className="caption1 list-disc pl-5">
+              <li>계약 및 결제 내역: 5년 (전자상거래법 제6조)</li>
+              <li>소비자 불만 및 분쟁 처리 기록: 3년 </li>
+              <li>결제 및 환불 관련 기록: 5년</li>
+              <li>서비스 보안 및 시스템 로그: 3개월 (통신비밀보호법)</li>
+              <li>스캔 파일: 서비스 완료일 기준 7일 이후 자동 삭제</li>
               <li>
-                회원 탈퇴 시 개인정보 및 주문/결제/스캔 이력 등은 모두
-                데이터베이스에서 완전히 삭제돼요.
+                워터마크: 툭스캔은 불법 복제 및 유포 방지를 위해 워터마크(식별용
+                코드)가 삽입될 수 있으며,이 정보는 탈퇴 이후에도 추적 목적에
+                한해 보관될 수 있습니다.
               </li>
-              <li>
-                관련 법령에 따라 일정 기간 보관이 필요한 정보는 별도 분리 보관
-                후 파기돼요.
-              </li>
-              <li>자세한 내용은 개인정보 처리방침을 참고해 주세요.</li>
             </ul>
           </div>
           <label className="btn1 mt-2 flex items-center gap-2">
@@ -221,7 +237,7 @@ export const WithdrawModal = ({ onClose }: { onClose?: () => void }) => {
             className="w-full flex-[1]"
             size="lg"
             variant="secondary"
-            onClick={onClose}
+            onClick={() => window.history.back()}
           >
             취소
           </Button>
