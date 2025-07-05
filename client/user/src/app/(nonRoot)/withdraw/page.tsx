@@ -116,7 +116,7 @@ export default function WithdrawPage() {
           </span>
           <button
             onClick={() => window.history.back()}
-            className="mr-4 rounded-lg p-2 hover:bg-gray-100"
+            className="rounded-lg p-2 hover:bg-gray-100"
           >
             <Icon
               id="close"
