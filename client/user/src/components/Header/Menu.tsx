@@ -12,10 +12,6 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { OrderStatusCount } from '../Order/list'
 
-import { useState } from 'react'
-import { useQuery } from '@tanstack/react-query'
-import { getUserDetail } from '@/api/user'
-
 interface Props {
   menuItems: {
     label: string
@@ -38,13 +34,6 @@ export function Menu({ menuItems }: Props) {
       searchDuration: 'all',
     },
     enabled: isLogin,
-  })
-
-  const [isWithdrawModalOpen, setIsWithdrawModalOpen] = useState(false)
-
-  const { data: userDetail } = useQuery({
-    queryKey: ['userDetail'],
-    queryFn: getUserDetail,
   })
 
   const loginItems = [
