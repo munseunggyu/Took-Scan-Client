@@ -87,6 +87,13 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
   } = useUserInfoSync(shippingInfo, setShippingInfo)
 
   const isInfoChanged = !isSameAsDefault
+  const showAddressSection = hasNonDropBooks(context.books)
+
+  const addressZoneCode = shippingInfo.address?.zone_code
+  const nextBtnDisabled =
+    !isEmailTested ||
+    (showAddressSection &&
+      (!addressZoneCode || !shippingInfo.address.address_detail))
 
   const methods = useForm<ShippingInfoType>({
     defaultValues: getInitialFormInfo(),
@@ -308,7 +315,7 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
                   size="md"
                   className="h2 rounded-[0.375rem w-full"
                   onClick={handleNext}
-                  disabled={!isEmailTested}
+                  disabled={nextBtnDisabled}
                 >
                   다음
                 </Button>
