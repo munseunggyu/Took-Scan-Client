@@ -4,10 +4,10 @@ import { getUserDetail } from '@/api/user'
 import type { UserDetailRes } from '@/types'
 import type { ShippingInfo as ShippingInfoType } from '@/types/book'
 import { INITIAL_SHIPPING_INFO } from '@/types/book'
-import { formatPhone } from '@tookscan/utils'
-import { useCallback, useEffect, useState } from 'react'
-import isEqual from 'lodash/isEqual'
 import { useQuery } from '@tanstack/react-query'
+import { formatPhone } from '@tookscan/utils'
+import isEqual from 'lodash/isEqual'
+import { useCallback, useEffect, useState } from 'react'
 
 export function useUserInfoSync(
   shippingInfo: ShippingInfoType,
@@ -46,7 +46,10 @@ export function useUserInfoSync(
       if (next) {
         setShippingInfo(defaultInfo)
       } else {
-        setShippingInfo({ ...INITIAL_SHIPPING_INFO })
+        setShippingInfo({
+          ...INITIAL_SHIPPING_INFO,
+          recipient: defaultInfo.recipient,
+        })
       }
       return next
     })
