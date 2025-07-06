@@ -1,240 +1,126 @@
 'use client'
 
-import { deleteUser, getUserOverview } from '@/api/user'
-import CreateGroupModal from '@/app/_components/CreateGroupModal'
-import EditGroupModal from '@/app/_components/EditGroupModal'
-import SelectedGroupModal from '@/app/_components/SelectGroupModal'
+import type { PageInfo } from '@/api'
+import type { CustomerParams } from '@/api/account'
+import { useCustomerSummaries } from '@/api/account'
 import SizeDropdown from '@/app/_components/SizeDropdown'
-import { Pagination, SearchBar, SelectBar } from '@/components'
-import { MemberTable } from '@/components/Table/OrderManagementTable/MemberTable'
-import { formatDate, Icon } from '@tookscan/components'
-import { useModal } from '@tookscan/hooks'
+import { AdminSearchBar, Pagination } from '@/components'
+import { CustomerColumn } from '@/components/Columns/CustomerColumn'
+import { DataTable } from '@/components/Table/DataTable'
 import { useEffect, useState } from 'react'
-import type { Group } from '../../../../api/group'
-import { getGroupsBriefs } from '../../../../api/group'
+import { FormProvider, useForm } from 'react-hook-form'
 
-interface Member {
-  userId: string
-  isChecked: boolean
-  serialId: string
-  name: string
-  phone: string
-  email: string
-  group: string
-  joinDate: string
-  totalCharge: number
-  orderCount: number
-  memo: string
-}
-
-const ConsumerListPage = () => {
-  const [members, setMembers] = useState<Member[]>([])
-  const [loading, setLoading] = useState(true)
-  const [groups, setGroups] = useState<Group[]>([])
-  const [selectedGroupId, setSelectedGroupId] = useState<number | null>(null)
-  const [selectedMembers, setSelectedMembers] = useState<string[]>([])
-
-  const { openModal, closeModal } = useModal()
-  const startDate = formatDate(
-    new Date(new Date().setMonth(new Date().getMonth() - 1))
-  )
-  const searchOptions = [
-    // { label: '전체', value: 'undefined' },
-    { label: '아이디', value: 'serial-id' },
-    { label: '이름', value: 'name' },
-    { label: '전화번호', value: 'name' },
-    { label: '이메일', value: 'name' },
-    { label: '메모', value: 'name' },
-  ]
-  const endDate = formatDate(new Date())
-  const initialSearchParams = {
-    page: 1,
-    size: 10,
+const CustomersList = () => {
+  const initialValues = {
+    searchType: 'all',
     searchQuery: '',
-    startDate,
-    endDate,
-    searchType: 'name',
+    startDate: null,
+    endDate: null,
   }
-  const [searchParmas, setSearchParams] = useState(initialSearchParams)
-  const [totalPages, setTotalPages] = useState(1)
-  const [totalItem, setTotalItem] = useState(1)
+  const [pageInfo, setPageInfo] = useState<PageInfo>({
+    total_item: 0,
+    total_page: 0,
+    current_page: 1,
+    page_size: 10,
+  })
+  const methods = useForm<CustomerParams>({
+    defaultValues: {
+      ...initialValues,
+      size: 10,
+      page: 1,
+      provider: undefined,
+      sort: 'desc',
+    },
+    mode: 'onChange',
+  })
+  const { setValue, watch } = methods
+  const formValues = watch()
+  const size = formValues.size
+  const { data: userSummaries, isLoading } = useCustomerSummaries(formValues)
 
-  // 초기 데이터 로딩
+  const searchOptions = [
+    {
+      label: '전체',
+      value: 'all',
+    },
+    {
+      label: '이름',
+      value: 'name',
+    },
+    {
+      label: '전화번호',
+      value: 'phone-number',
+    },
+    {
+      label: '이메일',
+      value: 'email',
+    },
+    {
+      label: '메모',
+      value: 'memo',
+    },
+  ]
+
   useEffect(() => {
-    fetchUserList()
-    fetchGroups()
-  }, [searchParmas])
-
-  const fetchUserList = async () => {
-    try {
-      setLoading(true)
-      const data = await getUserOverview(searchParmas)
-      if (!data) return
-      const users = data?.users
-      if (users) {
-        setMembers(users.map((user) => ({ ...user, isChecked: false })))
+    if (!userSummaries?.data.page_info) return
+    setPageInfo(
+      userSummaries?.data.page_info ?? {
+        total_item: 0,
+        total_page: 0,
+        current_page: 1,
+        page_size: 10,
       }
-      setTotalItem(data.page_info.total_item)
-      setTotalPages(data.page_info.total_page)
-    } catch (error) {
-      console.error('Error fetching users:', error)
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  const handleOpenSelectedGroupModal = () => {
-    openModal(
-      <SelectedGroupModal
-        onClose={closeModal}
-        onSuccess={() => {
-          fetchUserList()
-          setSelectedMembers([])
-        }}
-        selectedUserIds={selectedMembers}
-      />
     )
-  }
-
-  // 회원 체크 상태 업데이트
-  const handleSelectMember = (userId: string, isChecked: boolean) => {
-    setSelectedMembers((prev) =>
-      isChecked ? [...prev, userId] : prev.filter((id) => id !== userId)
-    )
-  }
-
-  const fetchGroups = async () => {
-    try {
-      const groupsData = await getGroupsBriefs()
-
-      if (!Array.isArray(groupsData)) {
-        throw new Error('getGroupsBriefs did not return an array')
-      }
-      setGroups(groupsData)
-    } catch (error) {
-      console.error('Error fetching groups:', error)
-      setGroups([])
-    }
-  }
-
-  const handleOpenCreateGroupModal = () => {
-    openModal(<CreateGroupModal onClose={closeModal} onSuccess={fetchGroups} />)
-  }
-
-  const handleOpenEditGroupModal = (group: Group) => {
-    openModal(
-      <EditGroupModal
-        group={group}
-        onClose={closeModal}
-        onSuccess={fetchGroups}
-      />
-    )
-  }
-
-  const handleUserDelete = async (userId: string[]) => {
-    if (window.confirm(`유저를 제거하시겠습니까?`)) {
-      try {
-        await deleteUser(userId)
-      } catch (error) {
-        console.error('Error deleting user:', error)
-      }
-    }
-  }
+  }, [userSummaries])
 
   return (
-    <div className="flex flex-col gap-4">
-      <SearchBar
-        onSearch={(value) => {
-          setSearchParams((prev) => {
-            return {
-              ...prev,
-              ...value,
-            }
-          })
-        }}
-        searchParams={searchParmas}
-        searchOptions={searchOptions}
-      />
-      <div className="flex flex-row gap-4">
-        {/* 왼쪽 그룹 목록 */}
-        <div className="w-full min-w-[12.25rem] max-w-[15rem] rounded-md bg-white p-4">
-          <h2 className="mb-2 text-lg font-semibold">그룹</h2>
-          <ul>
-            {groups.map((group) => (
-              <li
-                key={group.id}
-                className={`flex cursor-pointer items-center justify-between p-2 ${
-                  selectedGroupId === group.id ? 'bg-blue-100' : ''
-                }`}
-                onClick={() => setSelectedGroupId(group.id)}
-              >
-                <span>{group.name}</span>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    handleOpenEditGroupModal(group)
-                  }}
-                >
-                  <Icon
-                    id="pencil"
-                    width={26}
-                    height={27}
-                    className="text-gray-500"
-                  />
-                </button>
-              </li>
-            ))}
-          </ul>
-          <button
-            className="text-blue-primary mt-4 w-full rounded-md py-2 text-start font-semibold"
-            onClick={handleOpenCreateGroupModal}
-          >
-            + 새로운 그룹 만들기
-          </button>
-        </div>
-        {/* 오른쪽 회원 목록 테이블 */}
-        <div className="flex w-[80%] flex-col gap-4 rounded-md bg-white p-6">
-          <div className="flex justify-between">
-            <h1 className="text-[1.5rem] font-semibold">
-              전체 <span className="text-blue-primary">{totalItem}</span>
-            </h1>
-            <SizeDropdown
-              size={searchParmas.size}
-              onChangSize={(value) => {
-                setSearchParams((prev) => ({
-                  ...prev,
-                  size: value,
-                }))
-              }}
-            />
-          </div>
-          <SelectBar
-            selectedCount={selectedMembers.length}
-            extraActionText="그룹 지정"
-            onExtraAction={handleOpenSelectedGroupModal}
-            onDelete={() => handleUserDelete(selectedMembers)}
+    <FormProvider {...methods}>
+      <div className="flex flex-col gap-4">
+        <div className="rounded-md bg-white p-6">
+          <AdminSearchBar
+            options={searchOptions}
+            label="회원검색"
+            searchType={formValues.searchType}
+            searchQuery={formValues.searchQuery}
+            startDate={formValues.startDate}
+            endDate={formValues.endDate}
+            initialValues={initialValues}
           />
-          {loading ? (
-            <p>로딩 중...</p>
-          ) : (
-            <MemberTable data={members} onSelectMember={handleSelectMember} />
-          )}
-          <div className="flex w-full items-center justify-center">
-            <Pagination
-              totalPages={totalPages}
-              currentPage={searchParmas.page}
-              onPageChange={(page: number): void => {
-                setSearchParams((prev) => ({
-                  ...prev,
-                  page,
-                }))
-              }}
-            />
+          <div className="flex flex-col gap-4">
+            <div className="flex justify-between">
+              <h1 className="text-[1.5rem] font-semibold">
+                전체{' '}
+                <span className="text-blue-primary">{pageInfo.total_item}</span>
+              </h1>
+              <SizeDropdown
+                size={size}
+                onChangSize={(value) => {
+                  setValue('size', value)
+                }}
+              />
+            </div>
+            {isLoading ? (
+              <p>로딩 중...</p>
+            ) : (
+              <DataTable
+                data={userSummaries?.data.users ?? []}
+                columns={CustomerColumn()}
+              />
+            )}
+            <div className="flex w-full items-center justify-center">
+              <Pagination
+                totalPages={pageInfo.total_page}
+                currentPage={formValues.page}
+                onPageChange={(page: number): void => {
+                  setValue('page', page)
+                }}
+              />
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </FormProvider>
   )
 }
 
-export default ConsumerListPage
+export default CustomersList
