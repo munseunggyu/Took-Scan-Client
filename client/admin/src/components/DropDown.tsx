@@ -1,22 +1,20 @@
-import React, { useState } from 'react'
+import { AdminButton, Icon } from '@tookscan/components'
+import clsx from 'clsx'
+import React, { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 
-interface DropDownProps {
-  children: React.ReactNode
+interface Props {
+  children?: React.ReactNode
   options: {
     label: string
     value?: string | number
   }[]
   onChange: (value?: string | number) => void
   className?: string
+  value?: string | number
 }
 
-const DropDown = ({
-  children,
-  options,
-  onChange,
-  className,
-}: DropDownProps) => {
+const Dropdown = ({ options, onChange, className, value }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
   const [position, setPosition] = useState({ x: 0, y: 0 })
 
@@ -33,17 +31,53 @@ const DropDown = ({
     onChange(value === 'undefined' ? undefined : value)
     setIsOpen(false)
   }
+  //   밖영역 클릭 시 닫기
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (isOpen) {
+        event.preventDefault()
+        event.stopPropagation()
+        setIsOpen(false)
+      }
+    }
+    document.addEventListener('click', handleClickOutside)
+    return () => {
+      document.removeEventListener('click', handleClickOutside)
+    }
+  }, [isOpen])
 
   return (
     <div className="relative inline-block">
-      <button onClick={handleToggle}>{children}</button>
+      <AdminButton
+        variant="secondary"
+        color="disabled"
+        className={clsx(
+          'border-black-200 text-text-alternative body2 min-w-[160px] justify-between px-[18px] py-3'
+        )}
+        onClick={handleToggle}
+        size="md"
+        iconPosition="right"
+        icon={
+          <Icon
+            id="chevron-right"
+            className={clsx(
+              'text-text-normal',
+              isOpen ? 'rotate-[270deg]' : 'rotate-90'
+            )}
+            width={20}
+            height={20}
+          />
+        }
+      >
+        {options.find((option) => option.value === value)?.label}
+      </AdminButton>
       {isOpen &&
         createPortal(
           <div
-            className={`flex w-[8rem] flex-col rounded-md bg-white shadow-md ${className}`}
+            className={`border-black-200 flex w-[10rem] flex-col rounded-md border bg-white p-2 shadow-md ${className}`}
             style={{
               position: 'absolute',
-              top: `${position.y}px`,
+              top: `${position.y + 4}px`,
               left: `${position.x}px`,
               zIndex: 50,
             }}
@@ -51,7 +85,7 @@ const DropDown = ({
             {options.map((option) => (
               <button
                 key={option.value}
-                className="block w-full px-4 py-2 text-left hover:bg-gray-100"
+                className="hover:bg-blue-primary/10 hover:text-blue-primary block w-full rounded-md px-3 py-2 text-left"
                 onClick={() => handleSelect(option.value)}
               >
                 {option.label}
@@ -64,4 +98,4 @@ const DropDown = ({
   )
 }
 
-export default DropDown
+export default Dropdown

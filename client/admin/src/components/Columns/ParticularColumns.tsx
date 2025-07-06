@@ -9,7 +9,7 @@ import { Checkbox } from '@tookscan/components/ui/Checkbox'
 import { useModal } from '@tookscan/hooks'
 import type { ScanStatus } from '@tookscan/types'
 import { memo, useEffect, useState } from 'react'
-import DropDown from '../DropDown'
+import DropDown from '../DropDownOld'
 import { ScanButton } from '../ScanButton'
 
 interface Particular extends RealDocument {
