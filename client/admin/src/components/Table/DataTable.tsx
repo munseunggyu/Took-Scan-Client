@@ -70,7 +70,7 @@ export const DataTable = <T,>({ data, columns }: DataTableProps<T>) => {
                   <th
                     key={header.id}
                     className={[
-                      'bg-blue-secondary text-blue-primary relative border border-gray-100 p-2 text-left align-middle',
+                      'bg-blue-secondary relative border border-gray-100 p-2 text-left align-middle text-[14px]',
                       isFirstHeader ? 'rounded-tl-xl' : '',
                       isLastHeader ? 'rounded-tr-xl' : '',
                       // 정렬 가능 컬럼이면 마우스 포인터
