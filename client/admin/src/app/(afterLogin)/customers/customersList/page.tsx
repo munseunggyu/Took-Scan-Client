@@ -4,7 +4,12 @@ import type { PageInfo } from '@/api'
 import type { CustomerParams } from '@/api/account'
 import { useCustomerSummaries } from '@/api/account'
 import SizeDropdown from '@/app/_components/SizeDropdown'
-import { AdminSearchBar, Pagination } from '@/components'
+import {
+  AdminSearchBar,
+  Dropdown,
+  FilterButton,
+  Pagination,
+} from '@/components'
 import { CustomerColumn } from '@/components/Columns/CustomerColumn'
 import { DataTable } from '@/components/Table/DataTable'
 import { useEffect, useState } from 'react'
@@ -17,6 +22,7 @@ const CustomersList = () => {
     startDate: null,
     endDate: null,
   }
+  const [isFilterOpen, setIsFilterOpen] = useState(false)
   const [pageInfo, setPageInfo] = useState<PageInfo>({
     total_item: 0,
     total_page: 0,
@@ -28,7 +34,7 @@ const CustomersList = () => {
       ...initialValues,
       size: 10,
       page: 1,
-      provider: undefined,
+      provider: 'all',
       sort: 'desc',
     },
     mode: 'onChange',
@@ -36,7 +42,11 @@ const CustomersList = () => {
   const { setValue, watch } = methods
   const formValues = watch()
   const size = formValues.size
-  const { data: userSummaries, isLoading } = useCustomerSummaries(formValues)
+
+  const { data: userSummaries } = useCustomerSummaries({
+    ...formValues,
+    provider: isFilterOpen ? formValues.provider : 'all',
+  })
 
   const searchOptions = [
     {
@@ -58,6 +68,30 @@ const CustomersList = () => {
     {
       label: '메모',
       value: 'memo',
+    },
+  ]
+
+  // provider
+  const providerOptions = [
+    {
+      label: '가입방식: 전체',
+      value: 'all',
+    },
+    {
+      label: '가입방식: 툭스캔',
+      value: 'DEFAULT',
+    },
+    {
+      label: '가입방식: 카카오',
+      value: 'KAKAO',
+    },
+    {
+      label: '가입방식: 네이버',
+      value: 'NAVER',
+    },
+    {
+      label: '가입방식: 구글',
+      value: 'GOOGLE',
     },
   ]
 
@@ -86,27 +120,40 @@ const CustomersList = () => {
             endDate={formValues.endDate}
             initialValues={initialValues}
           />
-          <div className="flex flex-col gap-4">
+          <div className="mt-[48px] flex flex-col gap-4">
             <div className="flex justify-between">
-              <h1 className="text-[1.5rem] font-semibold">
+              <h3 className="h3 font-semibold">
                 전체{' '}
-                <span className="text-blue-primary">{pageInfo.total_item}</span>
-              </h1>
-              <SizeDropdown
-                size={size}
-                onChangSize={(value) => {
-                  setValue('size', value)
-                }}
-              />
+                <span className="text-blue-primary">{pageInfo.total_item}</span>{' '}
+                건
+              </h3>
+              <div className="flex gap-4">
+                <Dropdown
+                  options={providerOptions}
+                  onChange={(value) => {
+                    setValue('provider', value as string)
+                  }}
+                  value={formValues.provider}
+                />
+                <FilterButton
+                  isFilterOpen={isFilterOpen}
+                  onClick={() => {
+                    setIsFilterOpen(!isFilterOpen)
+                  }}
+                />
+                <SizeDropdown
+                  size={size}
+                  onChangSize={(value) => {
+                    setValue('size', value)
+                  }}
+                />
+              </div>
             </div>
-            {isLoading ? (
-              <p>로딩 중...</p>
-            ) : (
-              <DataTable
-                data={userSummaries?.data.users ?? []}
-                columns={CustomerColumn()}
-              />
-            )}
+
+            <DataTable
+              data={userSummaries?.data.users ?? []}
+              columns={CustomerColumn()}
+            />
             <div className="flex w-full items-center justify-center">
               <Pagination
                 totalPages={pageInfo.total_page}

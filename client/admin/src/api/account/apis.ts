@@ -52,6 +52,7 @@ export const getCustomerOverview = async ({
   endDate,
   page,
   size,
+  provider,
 }: CustomerParams): Promise<
   Common<{
     users: Customer[]
@@ -67,6 +68,9 @@ export const getCustomerOverview = async ({
         ...(endDate && { 'end-date': endDate }),
         page: page,
         size: size,
+        ...(provider !== 'all' && {
+          provider,
+        }),
       },
     })
     if (!response.ok) {
