@@ -1,4 +1,6 @@
 export * from './AdminSearchBar'
+export * from './Dropdown'
+export * from './FilterButton'
 export * from './Header'
 export * from './Pagination'
 export * from './SearchBar'
