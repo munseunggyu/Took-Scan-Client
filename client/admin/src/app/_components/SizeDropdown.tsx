@@ -1,5 +1,4 @@
-import DropDown from '@/components/DropDownOld'
-import { Icon } from '@tookscan/components'
+import { Dropdown } from '@/components'
 
 interface Props {
   size: number
@@ -23,22 +22,13 @@ const SizeDropdown = ({ size, onChangSize }: Props) => {
   ]
   return (
     <div className="relative">
-      <DropDown
+      <Dropdown
         options={sizeOptions}
         onChange={(value) => {
           onChangSize(value as number)
         }}
-      >
-        <div className="flex items-center gap-2 whitespace-nowrap">
-          <span className="text-sm font-semibold">{size}개씩 보기</span>
-          <Icon
-            id="control"
-            className="text-text-assistive relative bottom-[2px] rotate-180"
-            width={16}
-            height={16}
-          />
-        </div>
-      </DropDown>
+        value={size}
+      />
     </div>
   )
 }

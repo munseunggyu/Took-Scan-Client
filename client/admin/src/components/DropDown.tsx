@@ -14,7 +14,7 @@ interface Props {
   value?: string | number
 }
 
-const Dropdown = ({ options, onChange, className, value }: Props) => {
+export const Dropdown = ({ options, onChange, className, value }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
   const [position, setPosition] = useState({ x: 0, y: 0 })
 
@@ -97,5 +97,3 @@ const Dropdown = ({ options, onChange, className, value }: Props) => {
     </div>
   )
 }
-
-export default Dropdown

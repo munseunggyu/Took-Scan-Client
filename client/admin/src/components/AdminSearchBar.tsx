@@ -9,7 +9,7 @@ import {
 import clsx from 'clsx'
 import { useState } from 'react'
 import { useFormContext } from 'react-hook-form'
-import Dropdown from './Dropdown'
+import { Dropdown } from '.'
 
 interface Props {
   label: string
