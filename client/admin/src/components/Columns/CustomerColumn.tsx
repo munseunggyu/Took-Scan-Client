@@ -1,9 +1,12 @@
 'use client'
 
 import type { Customer } from '@/api/account/types'
+import UserDetailModal from '@/app/_components/UserDetailModal'
 import type { ColumnDef } from '@tanstack/react-table'
-import { AdminButton, Icon } from '@tookscan/components'
+import { AdminButton, Icon, Tooltip } from '@tookscan/components'
+import { useModal } from '@tookscan/hooks'
 import { useRouter } from 'next/navigation'
+import { useState } from 'react'
 import { usePhoneFormatter } from './usePhoneFormatter'
 
 export const CustomerColumn = (): ColumnDef<Customer>[] => {
@@ -76,30 +79,45 @@ export const CustomerColumn = (): ColumnDef<Customer>[] => {
       header: '메모',
       enableSorting: false,
       cell: ({ row }) => {
-        // const { openModal, closeModal } = useModal()
+        const [tooltip, setTooltip] = useState(false)
+        const { openModal, closeModal } = useModal()
 
-        // const handlePencilClick = () => {
-        //   openModal(
-        //     <UserDetailModal
-        //       userId={row.original.userId}
-        //       onClose={closeModal}
-        //       onSuccess={() => {
-        //         closeModal()
-        //       }}
-        //     />
-        //   )
-        // }
+        const handlePencilClick = () => {
+          openModal(
+            <UserDetailModal userId={row.original.id} onClose={closeModal} />
+          )
+        }
 
         return (
           <div className="flex items-center justify-between">
-            <div>{row.getValue('memo')}</div>
-            <button>
-              <Icon
-                id="pencil"
-                width={27}
-                height={26}
-                className="text-blue-primary"
-              />
+            <span> </span>
+            <Tooltip
+              isVisible={tooltip}
+              setIsVisible={setTooltip}
+              tooltipBtn={
+                <div
+                  onMouseEnter={() => setTooltip(true)}
+                  onMouseLeave={() => setTooltip(false)}
+                  className="max-w-[100px] overflow-hidden text-ellipsis whitespace-nowrap"
+                >
+                  {row.getValue('memo') ?? '-'}
+                </div>
+              }
+            >
+              <div className="space-y-3 px-5 py-4">
+                <div className="h3 flex items-center justify-between">
+                  메모 미리보기{' '}
+                  <button onClick={() => setTooltip(false)}>
+                    <Icon id="close" width={16} height={16} />
+                  </button>
+                </div>
+                <pre className="body3 text-text-normal">
+                  {row.getValue('memo') ?? '-'}
+                </pre>
+              </div>
+            </Tooltip>
+            <button className="underline" onClick={handlePencilClick}>
+              편집
             </button>
           </div>
         )
