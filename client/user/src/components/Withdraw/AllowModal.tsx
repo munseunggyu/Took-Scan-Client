@@ -1,7 +1,13 @@
 import { Button } from '@tookscan/components'
 import { deleteUser } from '../../api/auth/apis'
 
-export const AllowModal = () => {
+export const AllowModal = ({
+  onClose,
+  onWithdrawSuccess,
+}: {
+  onClose?: () => void
+  onWithdrawSuccess?: () => void
+}) => {
   const handleWithdraw = async () => {
     try {
       await deleteUser('사용자 요청')
@@ -13,7 +19,9 @@ export const AllowModal = () => {
           .replace(/^ +/, '')
           .replace(/=.*/, '=;expires=' + new Date().toUTCString() + ';path=/')
       })
+      if (onWithdrawSuccess) onWithdrawSuccess()
       setTimeout(() => {
+        if (onClose) onClose()
         window.location.href = '/'
         window.location.reload()
       }, 1000)
@@ -41,7 +49,7 @@ export const AllowModal = () => {
           className="h2 w-full flex-1 py-4"
           onClick={handleWithdraw}
         >
-          회원탈퇴
+          확인
         </Button>
       </div>
     </div>

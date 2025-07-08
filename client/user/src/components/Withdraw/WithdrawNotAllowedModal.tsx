@@ -30,7 +30,7 @@ export const WithdrawNotAllowedModal = ({
           size="md"
           type="button"
           variant="primary"
-          className="h2 w-full flex-1 rounded-none py-4"
+          className="h2 w-full flex-1 py-4"
           onClick={onClose}
         >
           확인

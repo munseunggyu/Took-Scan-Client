@@ -10,6 +10,7 @@ import { DeliveryCheckModal } from '../../../components/Withdraw/DeliveryCheckMo
 import { AllowModal } from '../../../components/Withdraw/AllowModal'
 import { getOrderList } from '@/api/order/apis'
 import { Icon } from '@tookscan/components'
+import { useToast } from '@tookscan/hooks'
 
 const REASONS = [
   'PDF 품질이 아쉬워요',
@@ -25,7 +26,9 @@ export default function WithdrawPage() {
   const [customReason, setCustomReason] = useState('')
   const [agree, setAgree] = useState(false)
   const [mounted, setMounted] = useState(false)
+  const [allowModalOpen, setAllowModalOpen] = useState(false)
   const { open: openSheet, close: closeSheet } = useBottomSheet()
+  const { showToast } = useToast()
 
   useEffect(() => {
     setMounted(true)
@@ -58,31 +61,36 @@ export default function WithdrawPage() {
 
       // 취소 가능한 상태 (APPLY_COMPLETED, PAYMENT_WAITING, PAYMENT_COMPLETED)
       const cancelableOrders = orders.filter((order) =>
-        ['APPLY_COMPLETED', 'PAYMENT_WAITING', 'PAYMENT_COMPLETED'].includes(
+        ['APPLY_COMPLETED', 'PAYMENT_WAITING', 'COMPANY_ARRIVED'].includes(
           order.order_status
         )
       )
 
       // 탈퇴 불가능한 상태 (COMPANY_ARRIVED, SCAN_IN_PROGRESS, RECOVERY_IN_PROGRESS, POST_WAITING)
       const inProgressOrders = orders.filter((order) =>
-        [
-          'COMPANY_ARRIVED',
-          'SCAN_IN_PROGRESS',
-          'RECOVERY_IN_PROGRESS',
-          'POST_WAITING',
-        ].includes(order.order_status)
+        ['PAYMENT_COMPLETED', 'SCAN_IN_PROGRESS', 'SCAN_COMPLETED'].includes(
+          order.order_status
+        )
       )
 
-      // 배송 확인 필요한 상태 (ALL_COMPLETED)
-      const completedOrders = orders.filter(
-        (order) => order.order_status === 'ALL_COMPLETED'
+      // 배송 확인 필요한 상태 (ALL_COMPLETED, RECOVERY_IN_PROGRESS, POST_WAITING)
+      const completedOrders = orders.filter((order) =>
+        ['ALL_COMPLETED', 'RECOVERY_IN_PROGRESS', 'POST_WAITING'].includes(
+          order.order_status
+        )
       )
 
       // 상태별 분기
       if (cancelableOrders.length > 0) {
         // 취소 가능한 주문이 있음
         openSheet(
-          <OrderCancelModal onContinue={closeSheet} onCancel={closeSheet} />
+          <OrderCancelModal
+            onContinue={closeSheet}
+            onCancel={() => {
+              closeSheet()
+              setAllowModalOpen(true)
+            }}
+          />
         )
         return
       } else if (inProgressOrders.length > 0) {
@@ -91,11 +99,18 @@ export default function WithdrawPage() {
         return
       } else if (completedOrders.length > 0) {
         // 완료된 주문이 있음
-        openSheet(<DeliveryCheckModal onClose={closeSheet} />)
+        openSheet(
+          <DeliveryCheckModal
+            onClose={() => {
+              closeSheet()
+              setAllowModalOpen(true)
+            }}
+          />
+        )
         return
       } else {
         // 주문이 없거나 취소된 주문만 있음
-        openSheet(<AllowModal />)
+        setAllowModalOpen(true)
         return
       }
     } catch (e) {
@@ -105,11 +120,11 @@ export default function WithdrawPage() {
   }
 
   const modalContent = (
-    <div className="pointer-events-auto fixed inset-0 z-[99998] flex h-screen max-h-none w-screen max-w-none flex-col overflow-y-auto">
+    <div className="pointer-events-auto fixed inset-0 z-[99998] flex h-screen max-h-none w-screen max-w-none flex-col">
       {/* 오버레이 */}
       <div className="absolute inset-0 bg-black/50" />
       {/* 모달 본문 */}
-      <div className="relative flex h-full flex-col bg-white">
+      <div className="relative flex h-full flex-1 flex-col overflow-y-auto bg-white pb-32">
         <div className="flex items-center justify-between border-b px-4 py-3">
           <span className="h2 text-text-normal flex w-full justify-center font-semibold">
             회원 탈퇴 확인
@@ -232,30 +247,40 @@ export default function WithdrawPage() {
             <span>해당 내용을 모두 확인했으며, 회원탈퇴에 동의합니다</span>
           </label>
         </div>
-        <div className="flex w-full gap-2 bg-white px-4 py-3">
-          <Button
-            className="w-full flex-[1]"
-            size="lg"
-            variant="secondary"
-            onClick={() => window.history.back()}
-          >
-            취소
-          </Button>
-          <Button
-            className="w-full flex-[2]"
-            size="lg"
-            onClick={handleWithdraw}
-            disabled={
-              !agree ||
-              (selectedReasons.filter((r) => r !== '기타 (직접 입력)')
-                .length === 0 &&
-                (!isCustom || customReason.length === 0))
-            }
-          >
-            탈퇴하기
-          </Button>
-        </div>
       </div>
+      {/* 하단 버튼을 fixed로 분리 */}
+      <div className="fixed bottom-0 left-0 z-[99999] flex w-full gap-2 bg-white px-4 py-3">
+        <Button
+          className="w-full flex-[1]"
+          size="lg"
+          variant="secondary"
+          onClick={() => window.history.back()}
+        >
+          취소
+        </Button>
+        <Button
+          className="w-full flex-[2]"
+          size="lg"
+          onClick={handleWithdraw}
+          disabled={
+            !agree ||
+            (selectedReasons.filter((r) => r !== '기타 (직접 입력)').length ===
+              0 &&
+              (!isCustom || customReason.length === 0))
+          }
+        >
+          탈퇴하기
+        </Button>
+      </div>
+      {allowModalOpen && (
+        <AllowModal
+          onClose={() => setAllowModalOpen(false)}
+          onWithdrawSuccess={() => {
+            setAllowModalOpen(false)
+            showToast('탈퇴가 정상적으로 처리됐어요.')
+          }}
+        />
+      )}
     </div>
   )
 
