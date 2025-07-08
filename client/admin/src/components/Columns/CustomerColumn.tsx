@@ -42,22 +42,24 @@ export const CustomerColumn = (): ColumnDef<Customer>[] => {
     },
     {
       accessorKey: 'total_order_count',
-      header: '누적주문건수',
-      size: 100,
+      header: () => {
+        return <IconHeader text="누적주문건수" />
+      },
+      size: 120,
       enableSorting: false,
       cell: ({ row }) => <div>{row.getValue('total_order_count')}</div>,
     },
     {
       accessorKey: 'total_payment_amount',
-      header: '누적주문금액',
-      size: 100,
+      header: () => <IconHeader text="누적주문금액" />,
+      size: 120,
       enableSorting: false,
       cell: ({ row }) => <div>{row.getValue('total_payment_amount')}</div>,
     },
     {
       accessorKey: 'total_order_document_count',
-      header: '누적주문책수',
-      size: 100,
+      header: () => <IconHeader text="누적주문책수" />,
+      size: 120,
       enableSorting: false,
       cell: ({ row }) => (
         <div>{row.getValue('total_order_document_count')}</div>
@@ -65,7 +67,7 @@ export const CustomerColumn = (): ColumnDef<Customer>[] => {
     },
     {
       accessorKey: 'sign_up_date',
-      header: '가입일',
+      header: () => <IconHeader text="가입일" />,
       enableSorting: false,
       cell: ({ row }) => <div>{row.getValue('sign_up_date')}</div>,
     },
@@ -133,4 +135,19 @@ export const CustomerColumn = (): ColumnDef<Customer>[] => {
       },
     },
   ]
+}
+
+// icon과 같이 있는 header 컴포넌트
+function IconHeader({ text }: { text: string }) {
+  return (
+    <div className="flex items-center gap-2">
+      <div>{text}</div>
+      <Icon
+        id={'chevrons-down'}
+        className="text-text-alternative"
+        width={17}
+        height={17}
+      />
+    </div>
+  )
 }

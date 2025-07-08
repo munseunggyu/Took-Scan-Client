@@ -127,7 +127,7 @@ const CustomersList = () => {
                 <span className="text-blue-primary">{pageInfo.total_item}</span>{' '}
                 건
               </h3>
-              <div className="flex gap-4">
+              <div className="flex gap-2">
                 <Dropdown
                   options={providerOptions}
                   onChange={(value) => {
