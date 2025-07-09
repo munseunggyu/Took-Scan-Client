@@ -26,7 +26,6 @@ export default function WithdrawPage() {
   const [customReason, setCustomReason] = useState('')
   const [agree, setAgree] = useState(false)
   const [mounted, setMounted] = useState(false)
-  const [allowModalOpen, setAllowModalOpen] = useState(false)
   const { open: openSheet, close: closeSheet } = useBottomSheet()
   const { showToast } = useToast()
 
@@ -88,7 +87,15 @@ export default function WithdrawPage() {
             onContinue={closeSheet}
             onCancel={() => {
               closeSheet()
-              setAllowModalOpen(true)
+              openSheet(
+                <AllowModal
+                  onClose={closeSheet}
+                  onWithdrawSuccess={() => {
+                    closeSheet()
+                    showToast('탈퇴가 정상적으로 처리됐어요.')
+                  }}
+                />
+              )
             }}
           />
         )
@@ -103,14 +110,30 @@ export default function WithdrawPage() {
           <DeliveryCheckModal
             onClose={() => {
               closeSheet()
-              setAllowModalOpen(true)
+              openSheet(
+                <AllowModal
+                  onClose={closeSheet}
+                  onWithdrawSuccess={() => {
+                    closeSheet()
+                    showToast('탈퇴가 정상적으로 처리됐어요.')
+                  }}
+                />
+              )
             }}
           />
         )
         return
       } else {
         // 주문이 없거나 취소된 주문만 있음
-        setAllowModalOpen(true)
+        openSheet(
+          <AllowModal
+            onClose={closeSheet}
+            onWithdrawSuccess={() => {
+              closeSheet()
+              showToast('탈퇴가 정상적으로 처리됐어요.')
+            }}
+          />
+        )
         return
       }
     } catch (e) {
@@ -272,15 +295,6 @@ export default function WithdrawPage() {
           탈퇴하기
         </Button>
       </div>
-      {allowModalOpen && (
-        <AllowModal
-          onClose={() => setAllowModalOpen(false)}
-          onWithdrawSuccess={() => {
-            setAllowModalOpen(false)
-            showToast('탈퇴가 정상적으로 처리됐어요.')
-          }}
-        />
-      )}
     </div>
   )
 
