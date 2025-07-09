@@ -35,7 +35,9 @@ const CustomersList = () => {
       size: 10,
       page: 1,
       provider: 'all',
-      sort: 'desc',
+      status: 'all',
+      direction: undefined,
+      sort: undefined,
     },
     mode: 'onChange',
   })
@@ -46,6 +48,7 @@ const CustomersList = () => {
   const { data: userSummaries } = useCustomerSummaries({
     ...formValues,
     provider: isFilterOpen ? formValues.provider : 'all',
+    status: isFilterOpen ? formValues.status : 'all',
   })
 
   const searchOptions = [
@@ -94,6 +97,20 @@ const CustomersList = () => {
       value: 'GOOGLE',
     },
   ]
+  const statusOptions = [
+    {
+      label: '상태: 전체',
+      value: 'all',
+    },
+    {
+      label: '상태: 정상',
+      value: 'enrolled',
+    },
+    {
+      label: '상태: 탈퇴',
+      value: 'withdrew',
+    },
+  ]
 
   useEffect(() => {
     if (!userSummaries?.data.page_info) return
@@ -121,13 +138,20 @@ const CustomersList = () => {
             initialValues={initialValues}
           />
           <div className="mt-[48px] flex flex-col gap-4">
-            <div className="flex justify-between">
+            <div className="flex items-center justify-between">
               <h3 className="h3 font-semibold">
                 전체{' '}
                 <span className="text-blue-primary">{pageInfo.total_item}</span>{' '}
                 건
               </h3>
               <div className="flex gap-2">
+                <Dropdown
+                  options={statusOptions}
+                  onChange={(value) => {
+                    setValue('status', value as string)
+                  }}
+                  value={formValues.status}
+                />
                 <Dropdown
                   options={providerOptions}
                   onChange={(value) => {
@@ -138,7 +162,12 @@ const CustomersList = () => {
                 <FilterButton
                   isFilterOpen={isFilterOpen}
                   onClick={() => {
-                    setIsFilterOpen(!isFilterOpen)
+                    const newIsFilterOpen = !isFilterOpen
+                    if (!newIsFilterOpen) {
+                      setValue('status', 'all')
+                      setValue('provider', 'all')
+                    }
+                    setIsFilterOpen(newIsFilterOpen)
                   }}
                 />
                 <SizeDropdown

@@ -53,6 +53,9 @@ export const getCustomerOverview = async ({
   page,
   size,
   provider,
+  status,
+  direction,
+  sort,
 }: CustomerParams): Promise<
   Common<{
     users: Customer[]
@@ -62,14 +65,23 @@ export const getCustomerOverview = async ({
   try {
     const response = await httpInstance.get(`admins/users/overviews`, {
       searchParams: {
-        'search-type': searchType === 'all' ? '' : searchType!,
-        search: searchQuery || '',
+        ...(searchType !== 'all' && { 'search-type': searchType }),
+        ...(!!searchQuery && { search: searchQuery }),
         ...(startDate && { 'start-date': startDate }),
         ...(endDate && { 'end-date': endDate }),
         page: page,
         size: size,
         ...(provider !== 'all' && {
           provider,
+        }),
+        ...(status !== 'all' && {
+          status,
+        }),
+        ...(direction && {
+          direction,
+        }),
+        ...(sort && {
+          sort,
         }),
       },
     })

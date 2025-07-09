@@ -2,23 +2,115 @@
 
 import type { Customer } from '@/api/account/types'
 import UserDetailModal from '@/app/_components/UserDetailModal'
-import type { ColumnDef } from '@tanstack/react-table'
-import { AdminButton, Icon, Tooltip } from '@tookscan/components'
+import type { ColumnDef, Row } from '@tanstack/react-table'
+import { Icon, Tooltip } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
+import { useFormContext } from 'react-hook-form'
 import { usePhoneFormatter } from './usePhoneFormatter'
+
+// 상수 정의
+const PROVIDER_LABELS = {
+  DEFAULT: '툭스캔',
+  KAKAO: '카카오',
+  GOOGLE: '구글',
+  NAVER: '네이버',
+} as const
 
 export const CustomerColumn = (): ColumnDef<Customer>[] => {
   const router = useRouter()
+
   const { formatPhoneNumber } = usePhoneFormatter()
+
+  // 헬퍼 함수들
+  const getProviderLabel = (provider: string) => {
+    return PROVIDER_LABELS[provider as keyof typeof PROVIDER_LABELS] || ''
+  }
+
+  const renderProviderCell = ({ row }: { row: Row<Customer> }) => {
+    const provider = row.getValue('provider')
+    return <div>{getProviderLabel(provider as string)}</div>
+  }
+
+  const renderPhoneCell = ({ row }: { row: Row<Customer> }) => {
+    const rawPhone = row.getValue('phone_number')
+    return <div>{formatPhoneNumber(String(rawPhone))}</div>
+  }
+
+  const renderMemoCell = ({ row }: { row: Row<Customer> }) => {
+    const [tooltip, setTooltip] = useState(false)
+    const { openModal, closeModal } = useModal()
+
+    const handleEditClick = () => {
+      openModal(
+        <UserDetailModal userId={row.original.id} onClose={closeModal} />
+      )
+    }
+
+    const memoValue = (row.getValue('memo') as string) ?? '-'
+
+    return (
+      <div className="flex items-center justify-between">
+        <div> </div>
+        <Tooltip
+          isVisible={tooltip}
+          setIsVisible={setTooltip}
+          tooltipBtn={
+            <div
+              onMouseEnter={() => setTooltip(true)}
+              onMouseLeave={() => setTooltip(false)}
+              className="max-w-[100px] overflow-hidden text-ellipsis whitespace-nowrap"
+            >
+              {memoValue}
+            </div>
+          }
+        >
+          <div className="space-y-3 px-5 py-4">
+            <div className="h3 flex items-center justify-between">
+              메모 미리보기{' '}
+              <button onClick={() => setTooltip(false)}>
+                <Icon id="close" width={16} height={16} />
+              </button>
+            </div>
+            <pre className="body3 text-text-normal">{memoValue}</pre>
+          </div>
+        </Tooltip>
+        <button
+          className="text-text-alternative underline"
+          onClick={handleEditClick}
+        >
+          편집
+        </button>
+      </div>
+    )
+  }
+
+  const renderActionCell = ({ row }: { row: Row<Customer> }) => {
+    const id = row.getValue('id')
+
+    const handleDetailClick = () => router.push(`/customers/${id}`)
+    const handleEditClick = () => router.push(`/customers/${id}/edit`)
+
+    return (
+      <div className="flex justify-center gap-2">
+        <button onClick={handleDetailClick} className="body3 underline">
+          상세
+        </button>
+        <button onClick={handleEditClick} className="body3 underline">
+          수정
+        </button>
+      </div>
+    )
+  }
+
   return [
     {
       accessorKey: 'provider',
       header: '가입 방식',
       enableSorting: false,
       size: 100,
-      cell: ({ row }) => <div>{row.getValue('provider')}</div>,
+      cell: renderProviderCell,
     },
     {
       accessorKey: 'name',
@@ -31,10 +123,7 @@ export const CustomerColumn = (): ColumnDef<Customer>[] => {
       accessorKey: 'phone_number',
       header: '휴대폰 번호',
       enableSorting: false,
-      cell: ({ row }) => {
-        const rawPhone = row.getValue('phone_number')
-        return <div>{formatPhoneNumber(String(rawPhone))}</div>
-      },
+      cell: renderPhoneCell,
     },
     {
       accessorKey: 'email',
@@ -45,23 +134,21 @@ export const CustomerColumn = (): ColumnDef<Customer>[] => {
     },
     {
       accessorKey: 'total_order_count',
-      header: () => {
-        return <IconHeader text="누적주문건수" />
-      },
+      header: () => <IconHeader text="누적주문건수" value="order-count" />,
       size: 120,
       enableSorting: false,
       cell: ({ row }) => <div>{row.getValue('total_order_count')}</div>,
     },
     {
       accessorKey: 'total_payment_amount',
-      header: () => <IconHeader text="누적주문금액" />,
+      header: () => <IconHeader text="누적주문금액" value="total-amount" />,
       size: 120,
       enableSorting: false,
       cell: ({ row }) => <div>{row.getValue('total_payment_amount')}</div>,
     },
     {
       accessorKey: 'total_order_document_count',
-      header: () => <IconHeader text="누적주문책수" />,
+      header: () => <IconHeader text="누적주문책수" value="total-pages" />,
       size: 120,
       enableSorting: false,
       cell: ({ row }) => (
@@ -70,7 +157,7 @@ export const CustomerColumn = (): ColumnDef<Customer>[] => {
     },
     {
       accessorKey: 'sign_up_date',
-      header: () => <IconHeader text="가입일" />,
+      header: () => <IconHeader text="가입일" value="sign_up_date" />,
       enableSorting: false,
       cell: ({ row }) => <div>{row.getValue('sign_up_date')}</div>,
     },
@@ -78,90 +165,38 @@ export const CustomerColumn = (): ColumnDef<Customer>[] => {
       accessorKey: 'memo',
       header: '메모',
       enableSorting: false,
-      cell: ({ row }) => {
-        const [tooltip, setTooltip] = useState(false)
-        const { openModal, closeModal } = useModal()
-
-        const handlePencilClick = () => {
-          openModal(
-            <UserDetailModal userId={row.original.id} onClose={closeModal} />
-          )
-        }
-
-        return (
-          <div className="flex items-center justify-between">
-            <span> </span>
-            <Tooltip
-              isVisible={tooltip}
-              setIsVisible={setTooltip}
-              tooltipBtn={
-                <div
-                  onMouseEnter={() => setTooltip(true)}
-                  onMouseLeave={() => setTooltip(false)}
-                  className="max-w-[100px] overflow-hidden text-ellipsis whitespace-nowrap"
-                >
-                  {row.getValue('memo') ?? '-'}
-                </div>
-              }
-            >
-              <div className="space-y-3 px-5 py-4">
-                <div className="h3 flex items-center justify-between">
-                  메모 미리보기{' '}
-                  <button onClick={() => setTooltip(false)}>
-                    <Icon id="close" width={16} height={16} />
-                  </button>
-                </div>
-                <pre className="body3 text-text-normal">
-                  {row.getValue('memo') ?? '-'}
-                </pre>
-              </div>
-            </Tooltip>
-            <button className="underline" onClick={handlePencilClick}>
-              편집
-            </button>
-          </div>
-        )
-      },
+      cell: renderMemoCell,
     },
     {
       accessorKey: 'id',
       header: '관리',
       enableSorting: false,
-      cell: ({ row }) => {
-        const id = row.getValue('id')
-
-        return (
-          <div className="flex gap-2">
-            <AdminButton
-              onClick={() => router.push(`/customers/${id}`)}
-              size="sm"
-              variant="secondary"
-              color="primary"
-            >
-              상세
-            </AdminButton>
-            <AdminButton
-              onClick={() => router.push(`/customers/${id}/edit`)}
-              size="sm"
-              variant="secondary"
-              color="primary"
-            >
-              수정
-            </AdminButton>
-          </div>
-        )
-      },
+      size: 80,
+      cell: renderActionCell,
     },
   ]
 }
 
-// icon과 같이 있는 header 컴포넌트
-function IconHeader({ text }: { text: string }) {
+// 아이콘과 함께 있는 헤더 컴포넌트
+function IconHeader({ text, value }: { text: string; value: string }) {
+  const { setValue, watch } = useFormContext()
+  const sort = watch('sort')
+  const direction = watch('direction')
   return (
-    <div className="flex items-center gap-2">
+    <div
+      className="flex cursor-pointer items-center gap-2"
+      onClick={() => {
+        if (sort === value) {
+          setValue('direction', direction === 'ASC' ? 'DESC' : 'ASC')
+        } else {
+          setValue('direction', 'DESC')
+          setValue('sort', value)
+        }
+      }}
+    >
       <div>{text}</div>
       <Icon
-        id={'chevrons-down'}
+        id="chevrons-down"
         className="text-text-alternative"
         width={17}
         height={17}

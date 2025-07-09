@@ -1,3 +1,5 @@
+import type { Direction } from '@/types'
+
 // types
 export interface Customer {
   id: string
@@ -20,8 +22,10 @@ export interface CustomerParams {
   endDate: string | null
   page: number
   size: number
+  status?: string // all, enrolled withdrew
   provider?: string // DEFAULT, KAKAO, GOOGLE, NAVER
   sort?: string // order-count, total-pages, total-amount
+  direction?: Direction
 }
 
 export interface DetailCustomer {
