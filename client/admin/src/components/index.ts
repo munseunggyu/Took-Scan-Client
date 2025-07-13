@@ -1,5 +1,5 @@
 export * from './AdminSearchBar'
-export * from './DropDown'
+export * from './Dropdown'
 export * from './FilterButton'
 export * from './Header'
 export * from './Pagination'
