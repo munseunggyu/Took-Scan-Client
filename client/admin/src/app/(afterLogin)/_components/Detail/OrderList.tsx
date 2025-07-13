@@ -53,11 +53,13 @@ export const OrderList = () => {
   const fetchOrderDetail = async () => {
     try {
       if (!data) return
-      const docs: Particular[] = data.data.real_documents.map((doc) => ({
-        ...doc,
-        scanButton: '',
-        isChecked: false,
-      }))
+      const docs: Particular[] = data.data.real_documents.map(
+        (doc: RealDocument) => ({
+          ...doc,
+          scanButton: '',
+          isChecked: false,
+        })
+      )
       setDocuments(docs)
       setOrderCount(docs.length)
 
