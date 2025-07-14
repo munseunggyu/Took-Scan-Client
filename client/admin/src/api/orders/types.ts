@@ -181,29 +181,40 @@ export interface RealDocument {
   id: number
   name: string
   page_count: number
+  page_price: number
   recovery_option: string
-  price: number
-  additional_price: number
-  scan_status: ScanStatus
+  recovery_option_price: number
+  is_orc_enabled: boolean
+  ocr_price: number
+  total_price: number
+  pdfs: string[]
+}
+export interface PaymentInfo {
+  documents_price: number
+  default_price: number
+  is_one_day_scan: boolean
+  one_day_scan_price: number
+  delivery_price: number
+  coupon_discount: number
+  total_price: number
 }
 
 export type OrderDetailRes = Common<{
   order_status: OrderStatus
   order_number: string
   order_memo: string
-  initial_documents: {
-    id: number
+  created_at: string
+  arroved_at: string
+  user: {
+    id: string
     name: string
-    page_count: number
-    recovery_option: string
-    price: number
-  }[]
-  real_documents: RealDocument[]
-  payment_info: {
-    documents_price: number
-    delivery_price: number
-    total_price: number
+    phone_number: string
+    email?: string
+    address: string
   }
+  documents: RealDocument[]
+
+  payment_info: PaymentInfo
 }>
 
 export interface PaymentData {
