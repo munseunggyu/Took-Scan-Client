@@ -9,7 +9,7 @@ export const AdminButton = forwardRef<
   return (
     <Button
       ref={ref}
-      className={cn('text-lg leading-6', className)}
+      className={cn('h-[46px] text-lg leading-6', className)}
       {...props}
     />
   )
