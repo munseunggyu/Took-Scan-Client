@@ -19,7 +19,7 @@ const PrecautionsPage = () => {
   const tab = searchParams.get('tab')
   const [activeTab, setActiveTab] = useState(tab || 'book')
 
-  const address = ' \n 인천시 서구 청라한울로96 \n 321동 101호'
+  const address = ' \n 인천시 서구 청라한울로96, \n 321동 101호'
   const fullAddressToCopy = `받는이 : 툭스캔\n연락처 : 010-2177-0130\n주소 : (22747) ${address}`
 
   const bookPrecautions = {

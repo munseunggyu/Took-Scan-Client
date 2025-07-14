@@ -27,9 +27,9 @@ export default function HowItWorksSection() {
   return (
     <section className="flex flex-col items-center bg-white px-6 py-14">
       <div className="btn1 text-blue-primary mb-2 text-center">
-        책만 보내주시면
+        (기존) 책만 보내주시면
         <br />
-        나머지는 저희가 다 핸들링해요
+        나머지는 저희가 해결해드릴게요
       </div>
       <h2 className="title2 mb-10 text-center text-gray-800">
         가볍게 꺼내 쓰는 나만의 PDF

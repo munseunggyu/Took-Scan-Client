@@ -14,11 +14,11 @@ import { usePagination } from '../../../../_hooks/usePagination'
 function formatRecoveryOption(option: RecoveryOption): string {
   switch (option) {
     case 'DISCARD':
-      return '받지 않음'
+      return 'PDF만 받기'
     case 'RAW':
-      return '낱장으로 받음'
+      return '낱장으로 받기'
     case 'SPRING':
-      return '스프링 제본'
+      return '스프링 제본 받기'
     default:
       return String(option)
   }

@@ -2,7 +2,7 @@ export const restoreOptions = new Map([
   [
     'DISCARD',
     {
-      label: '받지 않음',
+      label: 'PDF만 받기',
       type: 'DISCARD',
       price: 0,
     },
@@ -10,7 +10,7 @@ export const restoreOptions = new Map([
   [
     'RAW',
     {
-      label: '낱장으로 받음',
+      label: '낱장으로 받기',
       type: 'RAW',
       price: 0,
     },
@@ -18,9 +18,9 @@ export const restoreOptions = new Map([
   [
     'SPRING',
     {
-      label: '스프링으로 묶어서 받음',
+      label: '스프링 제본 받기',
       type: 'SPRING',
-      price: 4000,
+      price: 3000,
     },
   ],
 ])
@@ -30,9 +30,9 @@ export const RESTORE_OPTIONS: {
   label: string
   price: number
 }[] = [
-  { type: 'DISCARD', label: '받지 않음', price: 0 },
-  { type: 'RAW', label: '낱장으로 받음', price: 0 },
-  { type: 'SPRING', label: '스프링 제본', price: 4000 },
+  { type: 'DISCARD', label: 'PDF만 받기', price: 0 },
+  { type: 'RAW', label: '낱장으로 받기', price: 0 },
+  { type: 'SPRING', label: '스프링 제본 받기', price: 3000 },
 ]
 
 export const DELIVERY_OPTIONS = [

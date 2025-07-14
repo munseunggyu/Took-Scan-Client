@@ -9,7 +9,7 @@ import { Button, Icon, InputField, TitleLabel } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
 import type { Books } from '@tookscan/types'
 import { hasNonDropBooks } from '@tookscan/utils'
-import { useCallback, useEffect, useState, useMemo } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import DaumPostcodeEmbed from 'react-daum-postcode'
 import { useFormContext } from 'react-hook-form'
 
@@ -122,7 +122,7 @@ export function AddressSection({
         title="책 받을 주소"
         description={
           <span className="flex w-full items-center justify-between">
-            기본 배송지로 설정된 주소에요
+            스캔한 책을 돌려받을 주소에요.
             {isEditable && (
               <button type="button" onClick={handleEditToggle} className="flex">
                 <Icon
