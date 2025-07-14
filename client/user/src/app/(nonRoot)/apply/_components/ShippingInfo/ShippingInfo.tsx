@@ -181,12 +181,7 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
       delivery_request: deliveryRequest,
     }
     const addr = data.address
-    const hasAddress =
-      addr &&
-      addr.region_1depth_name &&
-      addr.region_2depth_name &&
-      addr.region_3depth_name &&
-      addr.zone_code
+    const hasAddress = addr && addr.region_1depth_name && addr.zone_code
     if (hasAddress) {
       requestBody.address = { ...addr }
     }
