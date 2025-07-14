@@ -189,7 +189,7 @@ export default function EditOrderInfoForm({ orderId }: Props) {
                   <div>
                     <label className="btn1 text-text-normal">휴대폰 번호</label>
                     <p className="caption1 text-text-alternative">
-                      실시간으로 주문 및 PDF 배송 과정을 알려드려요.
+                      카카오 알림톡으로 주문 및 배송 안내를 보내드려요.
                     </p>
                     <InputField
                       {...field}

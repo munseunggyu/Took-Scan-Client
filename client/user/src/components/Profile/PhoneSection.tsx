@@ -5,10 +5,10 @@ import { Button, Icon, InputField, TitleLabel } from '@tookscan/components'
 import { useToast } from '@tookscan/hooks'
 import { formatPhone } from '@tookscan/utils'
 import clsx from 'clsx'
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
-import { useVerificationFlow } from '../../app/(nonRoot)/auth/_hook/verification/useVerificationFlow'
 import { useFormContext } from 'react-hook-form'
+import { useVerificationFlow } from '../../app/(nonRoot)/auth/_hook/verification/useVerificationFlow'
 
 export function PhoneSection({
   value: propValue,
@@ -129,7 +129,7 @@ export function PhoneSection({
         title="휴대폰 번호"
         description={
           <span className="flex w-full items-center justify-between">
-            실시간으로 주문 및 PDF 배송 과정을 알려드려요.
+            카카오 알림톡으로 주문 및 배송 안내를 보내드려요.
             <button type="button" onClick={toggleEdit} className="flex">
               <Icon
                 id="modify"

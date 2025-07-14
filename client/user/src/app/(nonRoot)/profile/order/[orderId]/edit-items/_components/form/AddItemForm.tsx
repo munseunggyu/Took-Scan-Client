@@ -136,7 +136,7 @@ const AddItemForm = ({ onAddItem, defaultValues }: AddItemFormProps) => {
             <InputField
               id="name"
               {...register('name', {
-                required: '1글자 이상 입력해야 해요.',
+                required: '2글자 이상 입력해야 해요.',
                 pattern: {
                   value: /^(?=[^ㄱ-ㅎㅏ-ㅣ]*$)[a-zA-Z가-힣0-9 ]+$/,
                   message: '완성된 한글, 영문자, 숫자만 입력해야 해요.',
@@ -260,7 +260,7 @@ const AddItemForm = ({ onAddItem, defaultValues }: AddItemFormProps) => {
               )}
             />
             <p className="caption1 text-text-assistive mb-[66px]">
-              *스프링으로 묶어서 받을 경우, 스프링 재단 비용이 발생해요.
+              *스프링 제본 비용은 300페이지를 기준으로 책정돼요.
             </p>
 
             <OcrEventBadge className="mb-2" />

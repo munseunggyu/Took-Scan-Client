@@ -27,7 +27,7 @@ export function DrawerExample() {
             {[
               { label: '홈', icon: 'home' },
               { label: '주문 내역', icon: 'order' },
-              { label: '프로필', icon: 'profile' },
+              { label: '내 정보', icon: 'profile' },
               { label: '설정', icon: 'setting' },
               { label: '고객 지원', icon: 'support' },
             ].map((item) => (

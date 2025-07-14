@@ -27,11 +27,11 @@ const Apply = () => {
       },
       Step2: {
         title: '주문 내역과\n예상 금액을 확인해 주세요',
-        description: '정확한 금액은 책 받은 후 견적으로 받을 수 있어요',
+        description: '책이 도착하면 최종 금액과 결제 방법을 안내해드려요.',
       },
       Step3: {
         title: '주문하신 상품을\n어디로 보내드릴까요?',
-        description: 'PDF와 책 받을 정보를 입력해주세요.',
+        description: '이메일과 배송지를 입력해주세요.',
       },
     }
 

@@ -77,7 +77,7 @@ export const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
         if (isSingleConsonantOrVowel) {
           setBookNameError('글자를 정확히 입력해주세요.')
         } else {
-          setBookNameError('1글자 이상 입력해야 해요.')
+          setBookNameError('2글자 이상 입력해야 해요.')
         }
       } else {
         setBookNameError('')
@@ -188,7 +188,7 @@ export const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
               disabled={!isAddBookValid}
             >
               {!isShowPrice && hasBooks
-                ? '더 '
+                ? '장바구니 '
                 : // 추후 estimate로 사용 예정
                   `${formatWon(totalPrice)} `}
               담기

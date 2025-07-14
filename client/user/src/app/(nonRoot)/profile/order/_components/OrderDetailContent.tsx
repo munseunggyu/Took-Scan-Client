@@ -67,24 +67,27 @@ export function OrderDetailContent({ orderId }: OrderDetailContentProps) {
               </button>
             </div>
             <div className="bg-black-50 flex flex-col gap-2 rounded-md p-[10px]">
-              <div className="flex items-center">
+              <div className="flex items-center gap-2">
                 <p className="text-text-alternative body2 min-w-[82px]">
                   받는이
                 </p>
-                <p className="text-text-normal body2">툭스캔</p>
+                <p className="text-text-normal body2">
+                  툭스캔({order.receiver_name}){' '}
+                </p>
               </div>
-              <div className="flex items-center">
+              <div className="flex items-center gap-2">
                 <p className="text-text-alternative body2 min-w-[82px]">
                   연락처
                 </p>
-                <p className="text-text-normal body2">010-2177-0130</p>
+                <p className="text-text-normal body2">{order.phone_number}</p>
               </div>
-              <div className="flex items-center">
+              <div className="flex gap-2">
                 <p className="text-text-alternative body2 min-w-[82px]">
                   책 보낼 주소
                 </p>
                 <p className="text-text-normal body2">
-                  (22776) 인천시 서구 서곶로50 204동 3005호
+                  (22776) 인천시 서구 청라한울로 96, 321동 101호 툭스캔(
+                  {order.receiver_name})
                 </p>
               </div>
             </div>

@@ -35,9 +35,10 @@ export const AllowModal = ({
     <div className="flex w-full flex-col">
       <div className="flex w-full flex-col items-center">
         <div className="w-full bg-white px-6 py-8">
-          <h1 className="h1 mb-4">그동안 감사했어요!</h1>
+          <h1 className="h1 mb-4">탈퇴가 완료되었어요.</h1>
           <p className="text-text-normal body2">
-            툭스캔과 지금 헤어져도, 그대의 앞날에는 늘 꽃길만 가득하길 빌어요.
+            그동안 툭스캔을 이용해주셔서 감사합니다. 더 나은 서비스를 위해 계속
+            고민하겠습니다.
           </p>
         </div>
       </div>

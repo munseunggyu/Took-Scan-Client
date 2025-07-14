@@ -1,16 +1,14 @@
 'use client'
 
+import { getOrderList } from '@/api/order/apis'
+import { Button, Checkbox, Icon } from '@tookscan/components'
+import { useBottomSheet, useToast } from '@tookscan/hooks'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Checkbox, Button } from '@tookscan/components'
-import { useBottomSheet } from '@tookscan/hooks'
+import { AllowModal } from '../../../components/Withdraw/AllowModal'
+import { DeliveryCheckModal } from '../../../components/Withdraw/DeliveryCheckModal'
 import { OrderCancelModal } from '../../../components/Withdraw/OrderCancelModal'
 import { WithdrawNotAllowedModal } from '../../../components/Withdraw/WithdrawNotAllowedModal'
-import { DeliveryCheckModal } from '../../../components/Withdraw/DeliveryCheckModal'
-import { AllowModal } from '../../../components/Withdraw/AllowModal'
-import { getOrderList } from '@/api/order/apis'
-import { Icon } from '@tookscan/components'
-import { useToast } from '@tookscan/hooks'
 
 const REASONS = [
   'PDF 품질이 아쉬워요',
@@ -167,12 +165,12 @@ export default function WithdrawPage() {
         <div className="flex flex-1 flex-col gap-6 px-6 py-8">
           <div className="flex flex-col gap-1">
             <h1 className="title1">
-              정말 툭스캔을
+              툭스캔 탈퇴를
               <br />
-              탈퇴하시겠어요?
+              진행하시겠어요?
             </h1>
             <p className="body1 text-text-alternative">
-              탈퇴하게 되면 더이상 PDF를 스캔할 수 없어요.
+              탈퇴하게 되면 더이상 서비스를 이용할 수 없어요.
             </p>
           </div>
           <div>

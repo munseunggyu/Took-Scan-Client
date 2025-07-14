@@ -1,7 +1,7 @@
 'use client'
 
-import Link from 'next/link'
 import { Icon } from '@tookscan/components'
+import Link from 'next/link'
 
 export const Footer = () => {
   return (
@@ -29,8 +29,7 @@ export const Footer = () => {
 
         {/* 주소 */}
         <p className="text-[10px] text-black lg:text-[14px]">
-          {/* 인천시 서구 서곶로 50 204동 3005호 */}
-          인천시 서구 청라한울로96 321동 101호 (실제 배송지와 달라요)
+          인천시 서구 청라한울로 96, 321동 101호 툭스캔
         </p>
 
         {/* 공백 */}

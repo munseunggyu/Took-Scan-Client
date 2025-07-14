@@ -131,24 +131,24 @@ const PrecautionsPage = () => {
             </div>
             <div className="body2 mt-4 space-y-2 rounded-lg bg-white">
               <div className="bg-black-50 flex items-start rounded-lg p-3">
-                <span className="text-text-alternative w-20 flex-shrink-0">
+                <span className="text-text-alternative w-[86px] flex-shrink-0">
                   받는이
                 </span>
-                <span className="text-text-normal">툭스캔</span>
+                <span className="text-text-normal">툭스캔(본인이름)</span>
               </div>
               <div className="bg-black-50 flex items-start rounded-lg p-3">
-                <span className="text-text-alternative w-20 flex-shrink-0">
+                <span className="text-text-alternative w-[86px] flex-shrink-0">
                   연락처
                 </span>
-                <span className="text-text-normal">010-2177-0130</span>
+                <span className="text-text-normal">본인 연락처 작성</span>
               </div>
               <div className="bg-black-50 flex items-start rounded-lg p-3">
-                <span className="text-text-alternative w-20 flex-shrink-0">
+                <span className="text-text-alternative w-[86px] flex-shrink-0">
                   책 보낼 주소
                 </span>
                 <span className="text-text-normal whitespace-pre-line">
                   (22747)
-                  {address}
+                  {address}(본인이름)
                 </span>
               </div>
             </div>

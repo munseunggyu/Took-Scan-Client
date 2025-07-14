@@ -1,10 +1,9 @@
 // pages/index.tsx
-import React from 'react'
-import OverlapCards from './OverlapCards'
 import topImg1 from '../_assets/image/intro1-1.svg'
 import bottomImg1 from '../_assets/image/intro1-2.svg'
 import topImg2 from '../_assets/image/intro2-1.svg'
 import bottomImg2 from '../_assets/image/intro2-2.svg'
+import OverlapCards from './OverlapCards'
 
 export default function Page() {
   return (
@@ -15,7 +14,7 @@ export default function Page() {
           <br /> 저도 불편해서요
         </div>
         <div className="title2 flex w-full flex-col items-center justify-center">
-          대학생이 직접 만들었어요
+          필요해서 직접 만들었어요
         </div>
       </div>
       <div className="flex w-full flex-col gap-4">

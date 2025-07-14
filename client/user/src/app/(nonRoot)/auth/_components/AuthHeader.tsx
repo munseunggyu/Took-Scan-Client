@@ -16,7 +16,7 @@ export const AuthHeader = () => {
     if (isLoginPage) {
       return {
         firstLine: '툭스캔과 함께',
-        secondLine: '편리한 생활을 시작해요',
+        secondLine: '비대면 스캔을 시작해요',
       }
     }
 

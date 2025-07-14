@@ -14,9 +14,9 @@ interface Props {
 }
 
 const restoreOptions = [
-  { type: 'DISCARD', title: '받지 않음', price: 0 },
-  { type: 'RAW', title: '낱장으로 받음', price: 0 },
-  { type: 'SPRING', title: '스프링으로 묶어서 받음', price: 3000 },
+  { type: 'DISCARD', title: 'PDF만 받기', price: 0 },
+  { type: 'RAW', title: '낱장으로 받기', price: 0 },
+  { type: 'SPRING', title: '스프링 제본 받기', price: 3000 },
 ]
 
 export const OrderForm = ({
@@ -117,7 +117,7 @@ export const OrderForm = ({
           ))}
         </div>
         <p className="text-text-assistive caption1">
-          *스프링으로 묶어서 받을 경우, 스프링 제단 비용이 발생해요.
+          *스프링 제본 비용은 300페이지를 기준으로 책정돼요.
         </p>
       </div>
       {totalBooks === 20 && <MaxBookNotice />}

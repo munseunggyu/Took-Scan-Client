@@ -13,7 +13,7 @@ export function EditInfoModal({
         <div className="h1 mb-2">
           수정한 정보로
           <br />
-          회원정보를 변경하시겠어요?
+          회원정보를 저장하시겠어요?
         </div>
         <div className="body2 mb-8 text-gray-500">
           회원 정보는 마이페이지에서 확인할 수 있어요.

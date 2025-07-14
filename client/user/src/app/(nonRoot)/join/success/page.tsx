@@ -21,7 +21,7 @@ const SuccessPage = () => {
         <p className="title1 text-text-normal mb-12">
           회원가입 완료!
           <br />
-          이제 툭스캔을 시작해봐요
+          이제 툭스캔을 이용해 보세요
         </p>
         <Image
           src={Success}

@@ -38,7 +38,7 @@ export const ClientHeader = () => {
     ...(isLogin
       ? [
           {
-            label: '프로필',
+            label: '내 정보',
             href: '/profile/user',
           },
         ]

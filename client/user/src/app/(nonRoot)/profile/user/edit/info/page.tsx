@@ -182,7 +182,7 @@ const EditInfoPage = () => {
               <div className="flex flex-col gap-1">
                 <h1 className="title1">기본 정보 수정</h1>
                 <p className="body1 text-text-alternative">
-                  저장 버튼을 눌러야 수정한 내용이 반영돼요.
+                  저장 버튼을 눌러야 수정 내용이 적용돼요.
                 </p>
               </div>
 

@@ -1,6 +1,12 @@
+import type { OrderDetail } from '@/types/order'
 import { useCopy } from '@tookscan/hooks'
+import { formatPhone } from '@tookscan/utils'
 
-export function CompleteAddress() {
+interface CompleteAddressProps {
+  order: OrderDetail
+}
+
+export function CompleteAddress({ order }: CompleteAddressProps) {
   const copy = useCopy()
   return (
     <div className="mt-8 space-y-2 py-1">
@@ -26,13 +32,17 @@ export function CompleteAddress() {
       <div className="bg-black-50 rounded-md px-4 py-3">
         <div className="flex gap-1">
           <p className="text-text-alternative body2 min-w-[86px]">받는이</p>
-          <span className="text-text-normal body2">툭스캔</span>
+          <span className="text-text-normal body2">
+            툭스캔({order.receiver_name}){' '}
+          </span>
         </div>
       </div>
       <div className="bg-black-50 rounded-md px-4 py-3">
         <div className="flex gap-1">
           <p className="text-text-alternative body2 min-w-[86px]">연락처</p>
-          <span className="text-text-normal body2">010-2177-0130</span>
+          <span className="text-text-normal body2">
+            {formatPhone(order.phone_number)}
+          </span>
         </div>
       </div>
       <div className="bg-black-50 rounded-md px-4 py-3">
@@ -43,7 +53,7 @@ export function CompleteAddress() {
           <span className="text-text-normal body2">
             (22776)
             <br /> 인천시 서구 청라한울로96
-            <br /> 321동 101호
+            <br /> 321동 101호 툭스캔({order.receiver_name})
           </span>
         </div>
       </div>

@@ -1,5 +1,5 @@
-import { InputField } from '@/components'
 import type { Meta, StoryObj } from '@storybook/nextjs'
+import { InputField } from '@tookscan/components'
 
 const meta = {
   title: 'Components/InputField',
@@ -73,7 +73,7 @@ export const WithValue: Story = {
   args: {
     id: 'with-value',
     label: '사용자 이름',
-    labelDescription: '프로필에 표시될 이름입니다',
+    labelDescription: '내 정보에 표시될 이름입니다',
     defaultValue: '홍길동',
     helperText: '실명을 입력해주세요',
   },

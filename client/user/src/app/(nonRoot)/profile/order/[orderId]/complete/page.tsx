@@ -30,7 +30,7 @@ export default function OrderComplete() {
         <CompleteOrderStepSection orderId={orderId} />
       </div>
       <CompleteOrderInfo order={order} />
-      <CompleteAddress />
+      <CompleteAddress order={order} />
       <div
         className="gap-rounded-[4px] my-2 flex p-2"
         style={{

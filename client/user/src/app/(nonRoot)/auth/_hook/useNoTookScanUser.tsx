@@ -10,9 +10,9 @@ export const useNoTookScanUser = () => {
       <div>
         <div className="space-y-4 p-8">
           <div className="h1">
-            회원 정보가 없어요
+            입력하신 정보로
             <br />
-            회원가입을 진행할까요?
+            가입된 계정을 찾을 수 없어요
           </div>
           <p className="body2">
             툭스캔에서 회원님의 정보를 찾을 수 없어요. 회원가입을 진행할까요?

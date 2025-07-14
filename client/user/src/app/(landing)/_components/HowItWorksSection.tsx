@@ -32,7 +32,7 @@ export default function HowItWorksSection() {
         나머지는 저희가 다 핸들링해요
       </div>
       <h2 className="title2 mb-10 text-center text-gray-800">
-        언제 어디서나 편하게 PDF
+        가볍게 꺼내 쓰는 나만의 PDF
       </h2>
       <div className="relative w-full">
         {/* 세로 라인 */}

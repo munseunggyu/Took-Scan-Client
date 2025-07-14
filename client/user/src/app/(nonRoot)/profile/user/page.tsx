@@ -3,7 +3,7 @@ import { getUserDetail, updateUserDetail } from '@/api/user'
 import GoogleCircle from '@/assets/images/login/GoogleCircle.svg'
 import KakaoCircle from '@/assets/images/login/KakaoCircle.svg'
 import NaverCircle from '@/assets/images/login/NaverCircle.svg'
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Checkbox, Icon } from '@tookscan/components'
 import { ToggleButton } from '@tookscan/components/ui/ToggleButton'
 import { useToast } from '@tookscan/hooks'
@@ -20,7 +20,10 @@ const infoBoxClass = 'body2 flex items-center gap-2 rounded-lg p-3 bg-black-50'
 const infoLabelClass = 'text-text-alternative'
 const infoValueClass = 'body2 text-text-normal'
 
-const providerInfo: Record<string, { icon: React.ReactNode; label: string }> = {
+const providerInfo: Record<
+  string,
+  { icon: React.ReactNode; label: string; content: string }
+> = {
   KAKAO: {
     icon: (
       <Image
@@ -30,6 +33,7 @@ const providerInfo: Record<string, { icon: React.ReactNode; label: string }> = {
       />
     ),
     label: '카카오톡',
+    content: '카카오톡으로 로그인했어요',
   },
   GOOGLE: {
     icon: (
@@ -40,6 +44,7 @@ const providerInfo: Record<string, { icon: React.ReactNode; label: string }> = {
       />
     ),
     label: '구글',
+    content: '구글로 로그인했어요',
   },
   NAVER: {
     icon: (
@@ -50,6 +55,7 @@ const providerInfo: Record<string, { icon: React.ReactNode; label: string }> = {
       />
     ),
     label: '네이버',
+    content: '네이버로 로그인했어요',
   },
 }
 
@@ -114,7 +120,7 @@ const UserPage = () => {
     queryKey: ['userDetail'],
     queryFn: async () => {
       const data = await getUserDetail()
-      
+
       return data
     },
   })
@@ -238,7 +244,7 @@ const UserPage = () => {
         <div className="flex flex-col gap-1">
           <h1 className="title1">내 정보</h1>
           <p className="body1 text-text-alternative">
-            {userDetail?.name ?? ''} 님 개인정보를 관리할 수 있어요.
+            {userDetail?.name ?? ''}님 개인정보를 관리할 수 있어요.
           </p>
         </div>
         {/* 계정 정보 */}
@@ -277,7 +283,7 @@ const UserPage = () => {
                 {providerInfo[provider].label}
               </span>
               <span className="body2 text-text-normal ml-auto">
-                {providerInfo[provider].label} 로그인했어요
+                {providerInfo[provider].content}
               </span>
             </div>
           )}

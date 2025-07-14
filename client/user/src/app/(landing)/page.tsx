@@ -1,12 +1,12 @@
 'use server'
 
+import { Footer } from '@/components'
 import Link from 'next/link'
-import IntroductionSection from './_components/IntroductionSection'
+import { HeroIcon } from './_assets/image/HeroIcon'
 import HowItWorksSection from './_components/HowItWorksSection'
+import IntroductionSection from './_components/IntroductionSection'
 import QualitySection from './_components/QualitySection'
 import ReviewSection from './_components/ReviewSection'
-import { Footer } from '@/components'
-import { HeroIcon } from './_assets/image/HeroIcon'
 
 const Landing = async () => {
   return (
@@ -23,7 +23,7 @@ const Landing = async () => {
             무거운 책을 PDF로 간편하게
           </p>
           <p className="mb-4 text-center text-[2.5rem] font-bold text-white">
-            툭, 스캔
+            툭- 스캔
           </p>
         </div>
         <Link href="/apply" className="w-fit">
