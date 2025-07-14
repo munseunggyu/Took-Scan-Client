@@ -148,7 +148,7 @@ const PrecautionsPage = () => {
                 </span>
                 <span className="text-text-normal whitespace-pre-line">
                   (22747)
-                  {address}(본인이름)
+                  {address}
                 </span>
               </div>
             </div>
