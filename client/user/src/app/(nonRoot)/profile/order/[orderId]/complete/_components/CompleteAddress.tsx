@@ -20,7 +20,7 @@ export function CompleteAddress({ order }: CompleteAddressProps) {
             className="text-text-alternative underline"
             onClick={() =>
               copy(
-                '(22776) 인천시 서구 청라한울로96 321동 101호',
+                `(22776) 인천시 서구 청라한울로96, 321동 101호 툭스캔(${order.receiver_name})`,
                 '주소를 복사하였습니다.'
               )
             }
