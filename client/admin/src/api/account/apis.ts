@@ -1,48 +1,12 @@
-import type { UserDetailRes } from '@/types'
 import { httpInstance } from '@tookscan/config'
 import type { Common, PageInfo } from '@tookscan/types'
 import type { Customer, CustomerParams, DetailCustomer } from '.'
 
 export const getCustomerDetail = async (
   id: string
-): Promise<DetailCustomer | null> => {
-  try {
-    const response = await httpInstance.get(`admins/users/${id}/details`)
-    const result: UserDetailRes = await response.json()
-
-    if (result?.data) {
-      return {
-        serialId: result.data.serial_id,
-        name: result.data.name,
-        provider: result.data.provider,
-        phone_number: result.data.phone_number,
-        email: result.data.email,
-        address: result.data.address,
-        memo: result.data.memo ?? '',
-      }
-    }
-    return {
-      serialId: '',
-      name: '',
-      provider: 'DEFAULT',
-      phone_number: '',
-      email: '',
-      address: {
-        address_name: '',
-        region_1depth_name: '',
-        region_2depth_name: '',
-        region_3depth_name: '',
-        address_detail: '',
-        longitude: 0,
-        latitude: 0,
-        zone_code: '',
-      },
-      memo: '',
-    }
-  } catch (error) {
-    console.error('Error fetching user details:', error)
-    return null
-  }
+): Promise<Common<DetailCustomer>> => {
+  const response = await httpInstance.get(`admins/users/${id}/details`)
+  return response.json()
 }
 
 export const getCustomerOverview = async ({

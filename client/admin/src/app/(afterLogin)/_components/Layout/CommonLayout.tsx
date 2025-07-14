@@ -33,7 +33,7 @@ export const CommonLayout = ({ children }: LayoutProps) => {
   } else if (pathname === '/') {
     headerTitle = '홈'
   } else if (pathname.startsWith('/customers')) {
-    headerTitle = '고객관리'
+    headerTitle = '회원 정보 상세'
     if (pathname === '/customers/customersList') {
       headerTitle = '사용자 목록'
     } else if (pathname === '/customers/Kakao') {

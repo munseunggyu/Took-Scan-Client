@@ -3,8 +3,7 @@
 import { AdminButton, Icon } from '@tookscan/components'
 import { useEffect, useState } from 'react'
 
-import { accountKeys, useCustomerDetail } from '@/api/account'
-import { putUserDetail } from '@/api/user'
+import { accountKeys, putUserDetail, useCustomerDetail } from '@/api/account'
 import { useQueryClient } from '@tanstack/react-query'
 
 interface Props {
@@ -14,8 +13,10 @@ interface Props {
 
 const UserDetailModal = ({ userId, onClose }: Props) => {
   const queryClient = useQueryClient()
-  const [memo, setMemo] = useState('')
-  const { data: userData } = useCustomerDetail(userId)
+  const [memo, setMemo] = useState<string | null>('')
+  const { data } = useCustomerDetail(userId)
+
+  const userData = data?.data
 
   const handleSubmit = async () => {
     if (!userData) return
@@ -32,11 +33,13 @@ const UserDetailModal = ({ userId, onClose }: Props) => {
       console.error('Error updating user:', error)
     }
   }
+
   useEffect(() => {
     if (userData) {
       setMemo(userData.memo)
     }
   }, [userData])
+
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4">
       <div className="relative w-full max-w-[40rem] overflow-hidden rounded-md bg-white shadow-lg">
@@ -51,7 +54,7 @@ const UserDetailModal = ({ userId, onClose }: Props) => {
             className="w-full border p-4"
             rows={20}
             placeholder="메모를 작성해주세요."
-            value={memo}
+            value={memo || undefined}
             onChange={(e) => setMemo(e.target.value)}
           />
         </div>
