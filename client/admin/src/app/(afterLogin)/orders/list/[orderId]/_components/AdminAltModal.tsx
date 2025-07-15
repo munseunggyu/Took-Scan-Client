@@ -8,6 +8,7 @@ interface Props {
   description: string | ReactNode
   handleChangeOrderStatus: () => void
   closeModal: () => void
+  isError?: boolean
 }
 
 export const AdminAltModal = ({
@@ -16,6 +17,7 @@ export const AdminAltModal = ({
   description,
   handleChangeOrderStatus,
   closeModal,
+  isError,
 }: Props) => {
   return (
     <div
@@ -36,7 +38,7 @@ export const AdminAltModal = ({
               해당 주문의 상태를
               <br />
               <span className="text-blue-primary">{description}</span>
-              으로 변경합니다.
+              (으)로 변경합니다.
             </>
           ) : (
             description
@@ -55,6 +57,7 @@ export const AdminAltModal = ({
         <AdminButton
           className="w-full"
           size="md"
+          isError={isError}
           onClick={handleChangeOrderStatus}
         >
           확인

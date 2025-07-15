@@ -1,10 +1,15 @@
 'use client'
-import { useGetOrderDeliverOverviews, useGetOrderDetail } from '@/api/orders'
+import {
+  useDeleteOrder,
+  useGetOrderDeliverOverviews,
+  useGetOrderDetail,
+} from '@/api/orders'
 import WriteMemoModal from '@/app/_components/WriteMemoModal'
-import { AdminButton, Confirm } from '@tookscan/components'
+import { AdminButton } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
 import { formatPhone } from '@tookscan/utils'
 import {
+  AdminAltModal,
   AdminOrderTag,
   DocumentsInfo,
   InfoField,
@@ -40,7 +45,7 @@ export const orderStatusSteps = [
 export const OrderDetailMainBlock = ({ orderId }: Props) => {
   const { data: deliverData } = useGetOrderDeliverOverviews({ orderId })
   const { data: orderDetailData } = useGetOrderDetail({ orderId })
-
+  const { mutateAsync: deleteOrder } = useDeleteOrder()
   const { openModal, closeModal } = useModal()
   const handleWriteMemoModal = () => {
     openModal(
@@ -55,15 +60,17 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
 
   const handleCancelOrder = () => {
     openModal(
-      <Confirm title="주문 취소">
-        <div>
-          <p>주문을 취소할게요</p>
-          <p>주문 취소 시 생기는 일! 우리가 굶음!</p>
-        </div>
-        <div>
-          <AdminButton>취소</AdminButton>
-        </div>
-      </Confirm>
+      <AdminAltModal
+        title="주문 취소"
+        isError
+        image="/images/cancel-image.png"
+        description="주문 취소"
+        handleChangeOrderStatus={() => {
+          deleteOrder([orderId])
+          closeModal()
+        }}
+        closeModal={closeModal}
+      />
     )
   }
   return (
@@ -156,20 +163,24 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
       </div>
 
       <div className="flex items-center justify-center gap-2 py-5">
-        <AdminButton
-          className="w-[116px]"
-          size="md"
-          isError
-          onClick={handleCancelOrder}
-        >
-          주문 취소
-        </AdminButton>
+        {orderDetailData?.order_status !== 'CANCEL' && (
+          <AdminButton
+            className="border-error text-error w-[116px] border-[1px] bg-transparent"
+            size="md"
+            isError
+            onClick={handleCancelOrder}
+          >
+            주문 취소
+          </AdminButton>
+        )}
         <AdminButton className="w-[116px]" size="md" variant="secondary">
           목록
         </AdminButton>
-        <AdminButton className="w-[116px]" size="md">
-          수정
-        </AdminButton>
+        {orderDetailData?.order_status !== 'CANCEL' && (
+          <AdminButton className="w-[116px]" size="md">
+            수정
+          </AdminButton>
+        )}
         <OrderActionButton
           orderId={orderId}
           finalPaymentAmount={orderDetailData?.payment_info.total_price}

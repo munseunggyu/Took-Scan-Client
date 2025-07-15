@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { OrderStatus } from '@tookscan/types'
 import {
+  deleteOrder,
   orderKeys,
   patchPaymentRequest,
   postOrderMemo,
@@ -52,7 +53,24 @@ export const usePatchPaymentRequest = () => {
   return useMutation({
     mutationFn: (id: string) => patchPaymentRequest(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: orderKeys.all })
+      queryClient.invalidateQueries({
+        queryKey: orderKeys.all,
+        type: 'all',
+      })
+    },
+  })
+}
+
+// 주문 취소
+export const useDeleteOrder = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (orderIds: string[]) => deleteOrder(orderIds),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: orderKeys.all,
+        type: 'all',
+      })
     },
   })
 }
