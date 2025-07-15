@@ -1,10 +1,16 @@
 'use client'
 import { useGetOrderDeliverOverviews, useGetOrderDetail } from '@/api/orders'
 import WriteMemoModal from '@/app/_components/WriteMemoModal'
-import { AdminButton, Confirm, OrderStatusTag } from '@tookscan/components'
+import { AdminButton, Confirm } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
 import { formatPhone } from '@tookscan/utils'
-import { DocumentsInfo, InfoField, OrderPriceInfo } from '.'
+import {
+  AdminOrderTag,
+  DocumentsInfo,
+  InfoField,
+  OrderActionButton,
+  OrderPriceInfo,
+} from '.'
 
 interface Props {
   orderId: string
@@ -76,7 +82,7 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
                       (step) => step.value === orderDetailData?.order_status
                     )?.label
                   }
-                  <OrderStatusTag
+                  <AdminOrderTag
                     status={orderDetailData?.order_status || 'APPLY_COMPLETED'}
                   />
                 </div>
@@ -164,6 +170,11 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
         <AdminButton className="w-[116px]" size="md">
           수정
         </AdminButton>
+        <OrderActionButton
+          orderId={orderId}
+          finalPaymentAmount={orderDetailData?.payment_info.total_price}
+          orderStatus={orderDetailData?.order_status || 'APPLY_COMPLETED'}
+        />
       </div>
     </div>
   )
