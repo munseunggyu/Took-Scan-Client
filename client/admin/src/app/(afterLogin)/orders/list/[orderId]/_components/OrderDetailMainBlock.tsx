@@ -5,14 +5,13 @@ import {
   useGetOrderDetail,
 } from '@/api/orders'
 import WriteMemoModal from '@/app/_components/WriteMemoModal'
+import { AdminAltModal, InfoField } from '@/components/ui'
 import { AdminButton } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
 import { formatPhone } from '@tookscan/utils'
 import {
-  AdminAltModal,
   AdminOrderTag,
   DocumentsInfo,
-  InfoField,
   OrderActionButton,
   OrderPriceInfo,
 } from '.'
