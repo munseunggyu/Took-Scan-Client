@@ -1,5 +1,11 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { orderKeys, postOrderMemo } from '.'
+import type { OrderStatus } from '@tookscan/types'
+import {
+  orderKeys,
+  patchPaymentRequest,
+  postOrderMemo,
+  postOrderStatus,
+} from '.'
 
 // mutations
 export const usePostOrderMemo = (orderId: string) => {
@@ -16,6 +22,37 @@ export const usePostOrderMemo = (orderId: string) => {
     }) => postOrderMemo(orderId, content, isAsInProgress),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: orderKeys.detail(orderId) })
+    },
+  })
+}
+
+// 주문 상태 변경
+export const usePostOrderStatus = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({
+      orderIds,
+      status,
+    }: {
+      orderIds: string[]
+      status: OrderStatus
+    }) => postOrderStatus(orderIds, status),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: orderKeys.all,
+        type: 'all',
+      })
+    },
+  })
+}
+
+// 결제요청
+export const usePatchPaymentRequest = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (id: string) => patchPaymentRequest(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: orderKeys.all })
     },
   })
 }

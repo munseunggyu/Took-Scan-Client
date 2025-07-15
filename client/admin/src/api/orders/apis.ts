@@ -1,3 +1,5 @@
+/* eslint-disable max-lines */
+
 import { httpInstance } from '@tookscan/config'
 import type { Common, OrderStatus, PageInfo, ScanStatus } from '@tookscan/types'
 import type {
@@ -429,5 +431,13 @@ export const postTerms = async (term: {
     json: term,
   })
 
+  return response.json()
+}
+
+// 결제 요청
+export const patchPaymentRequest = async (id: string): Promise<void> => {
+  const response = await httpInstance.patch(
+    `admins/orders/${id}/payment-requests`
+  )
   return response.json()
 }
