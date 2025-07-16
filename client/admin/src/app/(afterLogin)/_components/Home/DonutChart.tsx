@@ -1,77 +1,64 @@
 'use client'
 
 import { useState } from 'react'
+import { Checkbox } from '@tookscan/components'
 import { Button } from '@tookscan/components'
 
-interface DonutChartData {
-  spring: {
-    count: number
-    books: number
-    pages: number
-    avgPages: number
-    avgPrice: number
-  }
-  loose: {
-    count: number
-    books: number
-    pages: number
-    avgPages: number
-    avgPrice: number
-  }
-  none: {
-    count: number
-    books: number
-    pages: number
-    avgPages: number
-    avgPrice: number
-  }
+interface FunnelOptionData {
+  count: number
+  books: number
+  pages: number
+  avgPages: number
+  avgPrice: number
+}
+
+interface DonutChartDataByCriterion {
+  spring: FunnelOptionData
+  loose: FunnelOptionData
+  none: FunnelOptionData
+  total: number // 기준별 총 주문 건수
 }
 
 interface DonutChartProps {
-  data: DonutChartData
+  data: {
+    applyCompleted: DonutChartDataByCriterion
+    companyArrived: DonutChartDataByCriterion
+    allCompleted: DonutChartDataByCriterion
+  }
 }
 
+const CRITERIA = [
+  { key: 'applyCompleted', label: '신청 완료' },
+  { key: 'companyArrived', label: '업체 도착' },
+  { key: 'allCompleted', label: '작업 완료' },
+] as const
+
+type CriterionKey = (typeof CRITERIA)[number]['key']
+
 export const DonutChart = ({ data }: DonutChartProps) => {
-  const [selectedCriterion, setSelectedCriterion] = useState<
-    '신청 완료' | '업체 도착' | '작업 완료'
-  >('작업 완료')
+  const [selectedCriterion, setSelectedCriterion] =
+    useState<CriterionKey>('allCompleted')
 
-  const totalCount = data.spring.count + data.loose.count + data.none.count
-
+  const criterionData = data[selectedCriterion] ?? {
+    spring: { count: 0, books: 0, pages: 0, avgPages: 0, avgPrice: 0 },
+    loose: { count: 0, books: 0, pages: 0, avgPages: 0, avgPrice: 0 },
+    none: { count: 0, books: 0, pages: 0, avgPages: 0, avgPrice: 0 },
+    total: 0,
+  }
+  const totalCount = criterionData.total
   const springPercentage =
-    totalCount > 0 ? (data.spring.count / totalCount) * 100 : 0
+    totalCount > 0 ? (criterionData.spring.count / totalCount) * 100 : 0
   const loosePercentage =
-    totalCount > 0 ? (data.loose.count / totalCount) * 100 : 0
+    totalCount > 0 ? (criterionData.loose.count / totalCount) * 100 : 0
   const nonePercentage =
-    totalCount > 0 ? (data.none.count / totalCount) * 100 : 0
+    totalCount > 0 ? (criterionData.none.count / totalCount) * 100 : 0
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-gray-800">통계 그래프</h3>
-        <div className="flex gap-2">
-          {(['신청 완료', '업체 도착', '작업 완료'] as const).map(
-            (criterion) => (
-              <button
-                key={criterion}
-                onClick={() => setSelectedCriterion(criterion)}
-                className={`rounded px-3 py-1 text-sm font-medium transition-colors ${
-                  selectedCriterion === criterion
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                }`}
-              >
-                {criterion}
-              </button>
-            )
-          )}
-        </div>
-      </div>
-
       <div className="flex items-start gap-8">
         {/* 도넛 차트 */}
         <div className="relative flex-shrink-0">
-          <div className="relative h-48 w-48">
+          <div className="relative h-52 w-52">
             <svg
               className="h-full w-full -rotate-90 transform"
               viewBox="0 0 100 100"
@@ -82,8 +69,8 @@ export const DonutChart = ({ data }: DonutChartProps) => {
                 cy="50"
                 r="40"
                 fill="none"
-                stroke="#10B981"
-                strokeWidth="8"
+                stroke="#5EE9B5"
+                strokeWidth="16"
                 strokeDasharray={`${springPercentage * 2.51} ${100 * 2.51}`}
                 strokeDashoffset="0"
               />
@@ -93,8 +80,8 @@ export const DonutChart = ({ data }: DonutChartProps) => {
                 cy="50"
                 r="40"
                 fill="none"
-                stroke="#F59E0B"
-                strokeWidth="8"
+                stroke="#FF6900"
+                strokeWidth="16"
                 strokeDasharray={`${nonePercentage * 2.51} ${100 * 2.51}`}
                 strokeDashoffset={`-${springPercentage * 2.51}`}
               />
@@ -104,18 +91,16 @@ export const DonutChart = ({ data }: DonutChartProps) => {
                 cy="50"
                 r="40"
                 fill="none"
-                stroke="#EAB308"
-                strokeWidth="8"
+                stroke="#FE9A00"
+                strokeWidth="16"
                 strokeDasharray={`${loosePercentage * 2.51} ${100 * 2.51}`}
                 strokeDashoffset={`-${(springPercentage + nonePercentage) * 2.51}`}
               />
             </svg>
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="text-center">
-                <div className="text-2xl font-bold text-gray-800">Total</div>
-                <div className="text-blue-primary text-3xl font-bold">
-                  {totalCount}
-                </div>
+                <div className="body2 text-text-normal">Total</div>
+                <div className="h2 text-text-normal">{totalCount}권</div>
               </div>
             </div>
           </div>
@@ -123,57 +108,75 @@ export const DonutChart = ({ data }: DonutChartProps) => {
 
         {/* 세부 데이터 */}
         <div className="flex flex-col gap-4">
-          <div className="flex items-center gap-2">
-            <div className="h-4 w-4 rounded-full bg-green-500"></div>
-            <span className="font-medium">
-              스프링 ({springPercentage.toFixed(0)}%)
-            </span>
-          </div>
-          <div className="ml-6 text-sm text-gray-600">
-            <div>
-              Total: {data.spring.books}권 ({data.spring.pages.toLocaleString()}
-              페이지)
+          <div>
+            <div className="flex items-center gap-2">
+              <div className="h-2 w-2 rounded-full bg-[#5EE9B5]"></div>
+              <span className="h3 text-text-normal">
+                스프링: {criterionData.spring.count}건
+              </span>
             </div>
-            <div>
-              1권 평균: {data.spring.avgPages}p / ₩
-              {data.spring.avgPrice.toLocaleString()}원
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <div className="h-4 w-4 rounded-full bg-orange-500"></div>
-            <span className="font-medium">
-              받지 않음 ({nonePercentage.toFixed(0)}%)
-            </span>
-          </div>
-          <div className="ml-6 text-sm text-gray-600">
-            <div>
-              Total: {data.none.books}권 ({data.none.pages.toLocaleString()}
-              페이지)
-            </div>
-            <div>
-              1권 평균: {data.none.avgPages}p / ₩
-              {data.none.avgPrice.toLocaleString()}원
+            <div className="caption1 text-text-alternative ml-6">
+              <div>
+                Total: {criterionData.spring.books}권 (
+                {criterionData.spring.pages.toLocaleString()}페이지)
+              </div>
+              <div>
+                1권 평균: {criterionData.spring.avgPages}p / ₩
+                {criterionData.spring.avgPrice.toLocaleString()}원
+              </div>
             </div>
           </div>
-
-          <div className="flex items-center gap-2">
-            <div className="h-4 w-4 rounded-full bg-yellow-500"></div>
-            <span className="font-medium">
-              낱장 ({loosePercentage.toFixed(0)}%)
-            </span>
-          </div>
-          <div className="ml-6 text-sm text-gray-600">
-            <div>
-              Total: {data.loose.books}권 ({data.loose.pages.toLocaleString()}
-              페이지)
+          <div>
+            <div className="flex items-center gap-2">
+              <div className="h-2 w-2 rounded-full bg-[#FF6900]"></div>
+              <span className="h3 text-text-normal">
+                받지 않음: {criterionData.none.count}건
+              </span>
             </div>
-            <div>
-              1권 평균: {data.loose.avgPages}p / ₩
-              {data.loose.avgPrice.toLocaleString()}원
+            <div className="caption1 text-text-alternative ml-6">
+              <div>
+                Total: {criterionData.none.books}권 (
+                {criterionData.none.pages.toLocaleString()}페이지)
+              </div>
+              <div>
+                1권 평균: {criterionData.none.avgPages}p / ₩
+                {criterionData.none.avgPrice.toLocaleString()}원
+              </div>
+            </div>
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <div className="h-2 w-2 rounded-full bg-[#FE9A00]"></div>
+              <span className="h3 text-text-normal">
+                낱장: {criterionData.loose.count}건
+              </span>
+            </div>
+            <div className="caption1 text-text-alternative ml-6">
+              <div>
+                Total: {criterionData.loose.books}권 (
+                {criterionData.loose.pages.toLocaleString()}페이지)
+              </div>
+              <div>
+                1권 평균: {criterionData.loose.avgPages}p / ₩
+                {criterionData.loose.avgPrice.toLocaleString()}원
+              </div>
             </div>
           </div>
         </div>
+      </div>
+      {/* 기준 전환 토글 (<Checkbox>, 도넛 아래) */}
+      <div className="mt-6 flex items-start justify-start gap-6">
+        {CRITERIA.map((c) => (
+          <Checkbox
+            key={c.key}
+            checked={selectedCriterion === c.key}
+            onChange={(e) => {
+              if (e.target.checked) setSelectedCriterion(c.key)
+            }}
+          >
+            <span className="btn1 select-none">{c.label}</span>
+          </Checkbox>
+        ))}
       </div>
     </div>
   )

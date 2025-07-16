@@ -8,10 +8,11 @@ import { Icon } from './Icon'
 interface CheckboxProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'> {
   indeterminate?: boolean
+  children?: React.ReactNode
 }
 
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
-  ({ indeterminate = false, ...props }, ref) => {
+  ({ indeterminate = false, children, ...props }, ref) => {
     const internalRef = useRef<HTMLInputElement>(null)
     const checkboxRef =
       (ref as React.RefObject<HTMLInputElement>) || internalRef
@@ -29,15 +30,15 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     return (
       <label
         className={cn(
-          'flex cursor-pointer select-none items-start gap-3 transition-all duration-200 ease-in-out',
+          'flex cursor-pointer select-none items-center gap-2 transition-all duration-200 ease-in-out',
           isDisabled && 'cursor-not-allowed'
         )}
       >
-        <div className="relative flex-shrink-0">
+        <div className="relative flex flex-shrink-0 items-center">
           <input
             ref={checkboxRef}
             type="checkbox"
-            className="sr-only"
+            className="sr-only pointer-events-none absolute -left-[9999px] opacity-0"
             {...props}
           />
 
@@ -106,6 +107,8 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
             />
           </div>
         </div>
+        {/* children을 input 옆에 표시 */}
+        {children && <span className="flex items-center">{children}</span>}
       </label>
     )
   }

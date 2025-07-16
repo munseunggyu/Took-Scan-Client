@@ -4,6 +4,7 @@ import { forwardRef, useEffect, useRef, useState } from 'react'
 import Calendar from 'react-calendar'
 import 'react-calendar/dist/Calendar.css'
 import { cn } from '../utils/cn'
+import './CalendarCustom.css'
 
 interface CalendarInputProps
   extends Omit<
@@ -25,7 +26,7 @@ export const CalendarInput = forwardRef<HTMLInputElement, CalendarInputProps>(
         const year = date.getFullYear()
         const month = String(date.getMonth() + 1).padStart(2, '0')
         const day = String(date.getDate()).padStart(2, '0')
-        return `${year}.${month}.${day}`
+        return `${year}.${month}.${day}.`
       }
       return ''
     }
@@ -110,7 +111,28 @@ export const CalendarInput = forwardRef<HTMLInputElement, CalendarInputProps>(
               value={value}
               locale="ko-KR"
               formatDay={(locale, date) => date.getDate().toString()}
-              className="w-full"
+              formatShortWeekday={(locale, date) => {
+                const days = ['일', '월', '화', '수', '목', '금', '토']
+                return days[date.getDay()]
+              }}
+              className="custom-calendar"
+              prev2Label={null}
+              next2Label={null}
+              tileClassName={({ date, view }) => {
+                if (view !== 'month') return ''
+                const today = new Date()
+                const isToday = date.toDateString() === today.toDateString()
+                const isSelected =
+                  value && date.toDateString() === value.toDateString()
+                const isWeekend = date.getDay() === 0 || date.getDay() === 6
+
+                return cn(
+                  'custom-tile',
+                  isToday && 'today-tile',
+                  isSelected && 'selected-tile',
+                  isWeekend && 'weekend-tile'
+                )
+              }}
             />
           </div>
         )}
