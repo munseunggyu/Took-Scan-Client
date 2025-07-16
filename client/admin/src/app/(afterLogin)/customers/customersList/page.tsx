@@ -130,7 +130,7 @@ const CustomersList = () => {
         <div className="rounded-md bg-white p-6">
           <AdminSearchBar
             options={searchOptions}
-            label="회원검색"
+            label="회원 검색"
             searchType={formValues.searchType}
             searchQuery={formValues.searchQuery}
             startDate={formValues.startDate}

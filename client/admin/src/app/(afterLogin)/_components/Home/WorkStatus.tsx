@@ -16,8 +16,8 @@ export const workStatusList = ({ data }: OrderBriefsRes) => [
     status: null,
   },
   {
-    label: '신청 완료',
-    iconId: 'clipboard-check',
+    label: '주문 완료',
+    iconId: 'complete',
     alert: data?.apply_completed_count,
     status: 'APPLY_COMPLETED',
   },
@@ -85,16 +85,9 @@ export const WorkStatus = () => {
   })
 
   return (
-    <DashBox title="작업 상태">
+    <div className="flex w-full flex-col gap-5 rounded-xl bg-white p-5">
+      <div className="h2 p-3">주문상태</div>
       <div className="flex flex-col gap-12">
-        <Tag
-          type="default"
-          size="md"
-          variant="secondary"
-          className="items-center justify-center font-bold"
-        >
-          <Icon id="mail-box" width={26} height={26} /> 작업 상태
-        </Tag>
         <div className="flex flex-wrap gap-x-8 gap-y-4">
           {data &&
             workStatusList(data).map((status) => (
@@ -109,6 +102,6 @@ export const WorkStatus = () => {
             ))}
         </div>
       </div>
-    </DashBox>
+    </div>
   )
 }

@@ -17,7 +17,7 @@ const sharedConfig: Config = {
     'lg:h-[5rem] h-[4rem]',
   ],
   theme: {
-    extend: {
+    extend: { 
       colors,
       fontFamily: {
         sans: ['Pretendard', 'Arial', 'sans-serif'],

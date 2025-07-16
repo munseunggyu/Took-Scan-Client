@@ -1,6 +1,7 @@
 export * from './AnalysisTable'
 export * from './DashBox'
 export * from './DatePicker'
+export * from './DonutChart'
 export * from './Statics'
 export * from './VisitChart'
 export * from './WorkStatus'
