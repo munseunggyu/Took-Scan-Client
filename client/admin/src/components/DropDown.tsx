@@ -49,6 +49,7 @@ export const Dropdown = ({ options, onChange, className, value }: Props) => {
   return (
     <div className="relative inline-block">
       <AdminButton
+        type="button"
         variant="secondary"
         color="disabled"
         className={clsx(
@@ -84,6 +85,7 @@ export const Dropdown = ({ options, onChange, className, value }: Props) => {
           >
             {options.map((option) => (
               <button
+                type="button"
                 key={option.value}
                 className="hover:bg-blue-primary/10 hover:text-blue-primary block w-full rounded-md px-3 py-2 text-left"
                 onClick={() => handleSelect(option.value)}

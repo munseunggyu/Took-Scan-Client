@@ -51,7 +51,7 @@ export default function CustomerDetail() {
       <div className="rounded-lg border-gray-200 bg-white p-6 shadow-sm">
         {/* Section 1: 가입 정보 */}
         <div className="mb-8">
-          <h2 className="mb-4 text-base font-semibold text-blue-900">
+          <h2 className="text-text-normal mb-4 text-xl font-semibold">
             1. 가입 정보
           </h2>
           <div className="grid grid-cols-2 border-y border-blue-200">
@@ -154,7 +154,7 @@ export default function CustomerDetail() {
 
         {/* Section 2: 회원 정보 */}
         <div className="mb-8">
-          <h2 className="mb-4 text-base font-semibold text-blue-900">
+          <h2 className="text-text-normal mb-4 text-xl font-semibold">
             2. 회원 정보
           </h2>
           <div className="grid grid-cols-2 border-y border-blue-200">
@@ -210,7 +210,7 @@ export default function CustomerDetail() {
         {/* Section 3: 수료 정보 */}
         <div className="mb-8">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-base font-semibold text-blue-900">
+            <h2 className="text-text-normal text-xl font-semibold">
               3. 주문 정보
             </h2>
             <AdminButton
@@ -263,7 +263,7 @@ export default function CustomerDetail() {
         {/* Section 4: 기타 */}
         <div className="mb-8">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-base font-semibold text-blue-900">4. 기타</h2>
+            <h2 className="text-text-normal text-xl font-semibold">4. 기타</h2>
             <AdminButton
               variant="secondary"
               size="md"

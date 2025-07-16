@@ -4,9 +4,14 @@
 import type { Address } from '@/api/account'
 import { useCustomerDetail } from '@/api/account'
 import { useUpdateUserDetail } from '@/api/account/mutations'
+import { Dropdown } from '@/components'
+import { fetchKakaoAddress } from '@tookscan/api'
 import { AdminButton, InputField } from '@tookscan/components'
+import { useModal } from '@tookscan/hooks'
+import { DELIVERY_OPTIONS } from '@tookscan/utils'
 import { useParams, useRouter } from 'next/navigation'
-import { useForm } from 'react-hook-form'
+import DaumPostcodeEmbed from 'react-daum-postcode'
+import { Controller, useForm } from 'react-hook-form'
 
 interface FormValues {
   name: string
@@ -14,6 +19,7 @@ interface FormValues {
   email: string
   address: Address | null
   delivery_request: string
+  customDeliveryRequest?: string
   memo: string
 }
 
@@ -21,16 +27,18 @@ export default function CustomerEditPage() {
   const { customerId } = useParams()
   const router = useRouter()
   const { data } = useCustomerDetail(customerId as string)
-  const form = useForm<FormValues>({
-    values: {
-      name: data?.data.name || '',
-      phone_number: data?.data.phone_number || '',
-      email: data?.data.email || '',
-      address: data?.data.address || null,
-      delivery_request: data?.data.delivery_request || '',
-      memo: data?.data.memo || '',
-    },
-  })
+  const { openModal, closeModal } = useModal()
+  const { register, control, setValue, handleSubmit, watch } =
+    useForm<FormValues>({
+      values: {
+        name: data?.data.name || '',
+        phone_number: data?.data.phone_number || '',
+        email: data?.data.email || '',
+        address: data?.data.address || null,
+        delivery_request: data?.data.delivery_request || '',
+        memo: data?.data.memo || '',
+      },
+    })
 
   const customer = data?.data
 
@@ -48,11 +56,57 @@ export default function CustomerEditPage() {
     router.back()
   }
 
-  const onSubmit = form.handleSubmit((data) => {
+  const selectedDeliveryRequest = watch('delivery_request')
+  const showCustomInput =
+    selectedDeliveryRequest &&
+    !DELIVERY_OPTIONS.slice(0, -1).includes(selectedDeliveryRequest)
+
+  const handleSearchAddress = async () => {
+    openModal(
+      <DaumPostcodeEmbed
+        style={{ width: '100%', height: 400 }}
+        onComplete={async (data) => {
+          const baseAddr = data.roadAddress || data.address
+          try {
+            const doc = await fetchKakaoAddress(baseAddr)
+            if (doc) {
+              setValue('address.address_name', doc.address_name, {
+                shouldValidate: true,
+              })
+              setValue('address.region_1depth_name', doc.region_1depth_name)
+              setValue('address.region_2depth_name', doc.region_2depth_name)
+              setValue('address.region_3depth_name', doc.region_3depth_name)
+              setValue('address.region_4depth_name', doc.region_4depth_name)
+              setValue('address.zone_code', doc.zone_code, {
+                shouldValidate: true,
+              })
+              setValue('address.address_detail', '')
+              setValue('address.longitude', doc.longitude)
+              setValue('address.latitude', doc.latitude)
+            }
+          } catch (e) {
+            console.error('카카오 주소 API 실패', e)
+          } finally {
+            closeModal()
+          }
+        }}
+        autoClose={false}
+      />
+    )
+  }
+
+  const onSubmit = handleSubmit((data) => {
     if (!customer) return
 
     putUserDetail(
-      { ...customer, ...data },
+      {
+        ...customer,
+        ...data,
+        delivery_request:
+          data.customDeliveryRequest || data.delivery_request === '선택안함'
+            ? ''
+            : data.delivery_request,
+      },
       {
         onSuccess: () => {
           router.push(`/customers/${customerId}`)
@@ -71,7 +125,7 @@ export default function CustomerEditPage() {
         <div className="rounded-lg border-gray-200 bg-white p-6 shadow-sm">
           {/* Section 1: 가입 정보 */}
           <div className="mb-8">
-            <h2 className="mb-4 text-base font-semibold text-blue-900">
+            <h2 className="text-text-normal mb-4 text-xl font-semibold">
               1. 가입 정보
             </h2>
             <div className="grid grid-cols-2 border-y border-blue-200">
@@ -174,51 +228,110 @@ export default function CustomerEditPage() {
 
           {/* Section 2: 회원 정보 */}
           <div className="mb-8">
-            <h2 className="mb-4 text-base font-semibold text-blue-900">
+            <h2 className="text-text-normal mb-4 text-xl font-semibold">
               2. 회원 정보
             </h2>
-            <div className="grid grid-cols-2 border-y border-blue-200">
+            <div className="grid grid-cols-2">
               {/* Left Column */}
-              <div className="">
-                <div className="flex border-b border-blue-200">
-                  <div className="text-text-alternative w-32 bg-blue-50 px-3 py-3 text-center text-base font-semibold">
+
+              <div>
+                <div className="flex items-center gap-2">
+                  <div className="text-text-alternative w-32 border-y border-blue-200 bg-blue-50 px-3 py-3 text-center text-base font-semibold">
                     이름
                   </div>
-                  <InputField {...form.register('name')} className="flex-1" />
-                </div>
-                <div className="flex border-b border-blue-200">
-                  <div className="text-text-alternative w-32 bg-blue-50 px-3 py-3 text-center text-base font-semibold">
-                    휴대폰 번호
-                  </div>
-                  <InputField
-                    {...form.register('phone_number')}
-                    className="flex-1"
-                  />
-                </div>
-                <div className="flex">
-                  <div className="text-text-alternative w-32 bg-blue-50 px-3 py-3 text-center text-base font-semibold">
-                    배송지 주소
-                  </div>
-                  <div className="flex-1 bg-white px-3 py-3 text-base text-gray-800">
-                    {customer.address?.address_name}{' '}
-                    {customer.address?.address_detail}
-                  </div>
+                  <InputField {...register('name')} className="flex-1" />
                 </div>
               </div>
 
               {/* Right Column */}
               <div>
-                <div className="flex border-b border-blue-200">
-                  <div className="h-12 flex-1 bg-white py-3" />
-                </div>
-                <div className="flex">
-                  <div className="text-text-alternative w-32 bg-blue-50 px-3 py-3 text-center text-base font-semibold">
+                <div className="flex items-center gap-2">
+                  <div className="text-text-alternative w-32 border-y border-blue-200 bg-blue-50 px-3 py-3 text-center text-base font-semibold">
                     이메일 주소
                   </div>
-                  <InputField {...form.register('email')} className="flex-1" />
+                  <InputField {...register('email')} className="flex-1" />
                 </div>
-                <div className="flex border-t border-blue-200">
-                  <div className="h-12 flex-1 bg-white py-3" />
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <div className="text-text-alternative w-32 bg-blue-50 px-3 py-3 text-center text-base font-semibold">
+                휴대폰 번호
+              </div>
+              <InputField {...register('phone_number')} className="flex-1" />
+            </div>
+
+            <div className="flex gap-2">
+              <div className="text-text-alternative w-32 border-y border-blue-200 bg-blue-50 px-3 py-3 text-center text-base font-semibold">
+                배송지 주소
+              </div>
+              <div className="flex-1 space-y-2">
+                <div className="flex gap-x-2">
+                  <Controller
+                    control={control}
+                    rules={{ required: true }}
+                    name="address.zone_code"
+                    render={({ field }) => (
+                      <InputField {...field} placeholder="우편번호" disabled />
+                    )}
+                  />
+
+                  <Controller
+                    control={control}
+                    rules={{ required: true }}
+                    name="address.address_name"
+                    render={({ field }) => (
+                      <InputField {...field} placeholder="주소 입력" disabled />
+                    )}
+                  />
+
+                  <AdminButton
+                    variant="secondary"
+                    type="button"
+                    size="md"
+                    className="min-w-[108px] whitespace-nowrap"
+                    onClick={handleSearchAddress}
+                  >
+                    주소 검색
+                  </AdminButton>
+                </div>
+                <Controller
+                  control={control}
+                  name="address.address_detail"
+                  render={({ field }) => (
+                    <InputField {...field} placeholder="상세주소 입력" />
+                  )}
+                />
+                <div className="flex gap-2">
+                  <Controller
+                    control={control}
+                    name="delivery_request"
+                    render={({ field }) => (
+                      <Dropdown
+                        options={DELIVERY_OPTIONS.map((option) => {
+                          return { label: option, value: option }
+                        })}
+                        className="whitespace-nowrap"
+                        value={field.value}
+                        onChange={(value) => {
+                          field.onChange(value)
+                          setValue('customDeliveryRequest', '')
+                        }}
+                      />
+                    )}
+                  />
+                  <Controller
+                    name="customDeliveryRequest"
+                    control={control}
+                    render={({ field }) => (
+                      <InputField
+                        {...field}
+                        className="text-text-normal"
+                        placeholder="요청 사항을 입력하세요"
+                        disabled={!showCustomInput}
+                      />
+                    )}
+                  />
                 </div>
               </div>
             </div>
@@ -227,7 +340,7 @@ export default function CustomerEditPage() {
           {/* Section 3: 수료 정보 */}
           <div className="mb-8">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-base font-semibold text-blue-900">
+              <h2 className="text-text-normal text-xl font-semibold">
                 3. 주문 정보
               </h2>
             </div>
@@ -272,10 +385,12 @@ export default function CustomerEditPage() {
           {/* Section 4: 기타 */}
           <div className="mb-8">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-base font-semibold text-blue-900">4. 기타</h2>
+              <h2 className="text-text-normal text-xl font-semibold">
+                4. 기타
+              </h2>
             </div>
             <textarea
-              {...form.register('memo')}
+              {...register('memo')}
               placeholder="10,000페이지 까지 신청 가능"
               rows={5}
               className="w-full flex-1 rounded-md border border-gray-300 p-2"
