@@ -283,3 +283,36 @@ export const postOrderMemo = async (
   })
   return response.json()
 }
+
+// 타입 선언 Statics.tsx에서 사용
+export interface Statistic {
+  year_month: string
+  page_view_count: number
+  visitant_count: number
+  sign_up_count: number
+  order_count: number
+  sales: number
+}
+
+export interface StatisticsApiResponse {
+  data?: {
+    statistics?: Statistic[]
+  }
+}
+
+// 관리자 통계 조회
+export const getAdminStatistics = async ({
+  startYearMonth,
+  endYearMonth,
+}: {
+  startYearMonth: string
+  endYearMonth: string
+}): Promise<StatisticsApiResponse> => {
+  const response = await httpInstance.get('admins/statistics/summaries', {
+    searchParams: {
+      'start-year-month': startYearMonth,
+      'end-year-month': endYearMonth,
+    },
+  })
+  return response.json()
+}

@@ -7,82 +7,97 @@ import { AnalysisTable, DatePicker, DonutChart } from './'
 import { AdminSearchBar } from '@/components/AdminSearchBar'
 import { useForm, FormProvider } from 'react-hook-form'
 import { useState } from 'react'
+import { getAdminStatistics } from '@/api/orders/apis'
+import { useQuery } from '@tanstack/react-query'
+import dayjs from 'dayjs'
+
+// 타입 선언
+interface Statistic {
+  year_month: string
+  page_view_count: number
+  visitant_count: number
+  sign_up_count: number
+  order_count: number
+  sales: number
+}
+
+interface StatisticsApiResponse {
+  data?: {
+    statistics?: Statistic[]
+  }
+}
 
 const Page = ({ children }: LayoutProps) => {
   return <div className="flex flex-1 flex-col gap-6">{children}</div>
 }
 
-// Mock 데이터 타입 정의
-interface MonthlyStats {
-  month: string
-  pageViews: number
-  visitors: number
-  registeredMembers: number
-  applicationCompleted: { count: number; books: number }
-  companyArrived: { count: number; books: number }
-  workCompleted: { count: number; books: number }
-}
-
 export const Statics = () => {
-  // Mock 데이터 - 실제로는 API에서 가져와야 함
-  const mockTableData: MonthlyStats[] = [
-    {
-      month: '2025.07',
-      pageViews: 82,
-      visitors: 310,
-      registeredMembers: 188,
-      applicationCompleted: { count: 103, books: 2050 },
-      companyArrived: { count: 91, books: 1830 },
-      workCompleted: { count: 52, books: 790 },
-    },
-    {
-      month: '2025.06',
-      pageViews: 82,
-      visitors: 310,
-      registeredMembers: 188,
-      applicationCompleted: { count: 103, books: 2050 },
-      companyArrived: { count: 91, books: 1830 },
-      workCompleted: { count: 52, books: 790 },
-    },
-    {
-      month: '2025.05',
-      pageViews: 82,
-      visitors: 310,
-      registeredMembers: 188,
-      applicationCompleted: { count: 103, books: 2050 },
-      companyArrived: { count: 91, books: 1830 },
-      workCompleted: { count: 52, books: 790 },
-    },
-    {
-      month: '2025.04',
-      pageViews: 82,
-      visitors: 310,
-      registeredMembers: 188,
-      applicationCompleted: { count: 103, books: 2050 },
-      companyArrived: { count: 91, books: 1830 },
-      workCompleted: { count: 52, books: 790 },
-    },
-    {
-      month: '2025.03',
-      pageViews: 82,
-      visitors: 310,
-      registeredMembers: 188,
-      applicationCompleted: { count: 103, books: 2050 },
-      companyArrived: { count: 91, books: 1830 },
-      workCompleted: { count: 52, books: 790 },
-    },
-    {
-      month: '2025.02',
-      pageViews: 82,
-      visitors: 310,
-      registeredMembers: 188,
-      applicationCompleted: { count: 103, books: 2050 },
-      companyArrived: { count: 91, books: 1830 },
-      workCompleted: { count: 52, books: 790 },
-    },
-  ]
+  // 기본 조회 기간: 최근 6개월
+  const today = dayjs()
+  const defaultStart = today.subtract(5, 'month').startOf('month')
+  const defaultEnd = today.endOf('month')
 
-  // 임시 데이터 - 실제로는 API에서 가져와야 함 (이미지 기준)
+  const [startDate, setStartDate] = useState<string>(
+    defaultStart.format('YYYY.MM.DD')
+  )
+  const [endDate, setEndDate] = useState<string>(
+    defaultEnd.format('YYYY.MM.DD')
+  )
+  const [error, setError] = useState<string>('')
+
+  // 통계 데이터 fetch
+  const { data, isLoading, refetch } = useQuery<StatisticsApiResponse>({
+    queryKey: ['admin-statistics', startDate, endDate],
+    queryFn: () =>
+      getAdminStatistics({
+        startYearMonth: dayjs(startDate).format('YYYY.MM'),
+        endYearMonth: dayjs(endDate).format('YYYY.MM'),
+      }),
+    enabled: !!startDate && !!endDate && !error,
+  })
+
+  // AdminSearchBar에서 기간 변경 핸들러
+  const handleSearch = ({ startDate: s, endDate: e }: any) => {
+    setError('')
+    // 날짜 형식 검사
+    if (s && !/^\d{4}\.\d{2}\.\d{2}$/.test(s)) {
+      setError('OS오류 PU: 날짜 형식이 올바르지 않습니다. 형식: yyyy.mm.dd')
+      return
+    }
+    if (e && !/^\d{4}\.\d{2}\.\d{2}$/.test(e)) {
+      setError('OS오류 PU: 날짜 형식이 올바르지 않습니다. 형식: yyyy.mm.dd')
+      return
+    }
+    // 미래 날짜 검사
+    if (s && dayjs(s).isAfter(today, 'day')) {
+      setError('OS오류 PU: 미래 날짜를 선택할 수 없습니다.')
+      return
+    }
+    if (e && dayjs(e).isAfter(today, 'day')) {
+      setError('OS오류 PU: 미래 날짜를 선택할 수 없습니다.')
+      return
+    }
+    // 시작 > 종료 검사
+    if (s && e && dayjs(s).isAfter(dayjs(e), 'day')) {
+      setError('OS오류 PU: 시작일은 종료일보다 빠르거나 같아야 합니다.')
+      return
+    }
+    // 1년 초과 검사
+    if (s && e && dayjs(e).diff(dayjs(s), 'year', true) > 1) {
+      setError('OS오류 PU: 최근 1년 자료만 조회 가능합니다.')
+      return
+    }
+    setStartDate(s || defaultStart.format('YYYY.MM.DD'))
+    setEndDate(e || defaultEnd.format('YYYY.MM.DD'))
+    refetch()
+  }
+
+  // 표 데이터 변환 (타입 안전)
+  const stats: Statistic[] = Array.isArray(data?.data?.statistics)
+    ? data.data.statistics!
+    : []
+
+  // Mock 데이터 - 실제로는 API에서 가져와야 함 (이미지 기준)
   const mockDonutData = {
     applyCompleted: {
       spring: {
@@ -170,19 +185,23 @@ export const Statics = () => {
               options={[]}
               searchType=""
               searchQuery=""
-              startDate={null}
-              endDate={null}
+              startDate={startDate}
+              endDate={endDate}
               initialValues={{
                 searchType: '',
                 searchQuery: '',
-                startDate: null,
-                endDate: null,
+                startDate,
+                endDate,
               }}
               variant="inline"
+              onSearch={handleSearch}
             />
           </FormProvider>
         </div>
       </div>
+      {error && (
+        <div className="mb-2 text-sm font-semibold text-red-500">{error}</div>
+      )}
       <div className="flex w-full flex-col gap-8 xl:flex-row">
         {/* 통계 테이블 */}
         <div className="s flex-1 bg-white p-4">
@@ -191,7 +210,7 @@ export const Statics = () => {
               <thead>
                 <tr className="border-b">
                   <th className="btn2 text-text-normal px-4 py-3 text-left font-medium">
-                    해당 월
+                    연월
                   </th>
                   <th className="btn2 text-text-normal px-4 py-3 text-center font-medium">
                     페이지뷰
@@ -214,34 +233,45 @@ export const Statics = () => {
                 </tr>
               </thead>
               <tbody>
-                {mockTableData.map((row, index) => (
-                  <tr key={index} className="border-b border-gray-100">
-                    <td className="btn2 px-4 py-3 text-left text-gray-900">
-                      {row.month}
-                    </td>
-                    <td className="btn2 text-blue-primary px-4 py-3 text-center">
-                      {row.pageViews}
-                    </td>
-                    <td className="btn2 text-blue-primary px-4 py-3 text-center">
-                      {row.visitors}
-                    </td>
-                    <td className="btn2 px-4 py-3 text-center text-gray-900">
-                      {row.registeredMembers}
-                    </td>
-                    <td className="btn2 px-4 py-3 text-center text-gray-900">
-                      {row.applicationCompleted.count}건 (
-                      {row.applicationCompleted.books.toLocaleString()}권)
-                    </td>
-                    <td className="btn2 px-4 py-3 text-center text-gray-900">
-                      {row.companyArrived.count}건 (
-                      {row.companyArrived.books.toLocaleString()}권)
-                    </td>
-                    <td className="btn2 px-4 py-3 text-center text-gray-900">
-                      {row.workCompleted.count}건 (
-                      {row.workCompleted.books.toLocaleString()}권)
+                {isLoading ? (
+                  <tr>
+                    <td colSpan={7} className="py-8 text-center">
+                      Loading...
                     </td>
                   </tr>
-                ))}
+                ) : stats.length === 0 ? (
+                  <tr>
+                    <td colSpan={7} className="py-8 text-center">
+                      데이터가 없습니다.
+                    </td>
+                  </tr>
+                ) : (
+                  stats.map((row: Statistic, index: number) => (
+                    <tr key={index} className="border-b border-gray-100">
+                      <td className="btn2 px-4 py-3 text-left text-gray-900">
+                        {row.year_month}
+                      </td>
+                      <td className="btn2 text-blue-primary px-4 py-3 text-center">
+                        {row.page_view_count}
+                      </td>
+                      <td className="btn2 text-blue-primary px-4 py-3 text-center">
+                        {row.visitant_count}
+                      </td>
+                      <td className="btn2 px-4 py-3 text-center text-gray-900">
+                        {row.sign_up_count}
+                      </td>
+                      <td className="btn2 px-4 py-3 text-center text-gray-900">
+                        {row.order_count}
+                      </td>
+                      <td className="btn2 px-4 py-3 text-center text-gray-900">
+                        -
+                      </td>
+                      <td className="btn2 px-4 py-3 text-center text-gray-900">
+                        -
+                      </td>
+                    </tr>
+                  ))
+                )}
               </tbody>
             </table>
           </div>

@@ -1,6 +1,6 @@
 'use client'
 
-import { staticSummary } from '@/api'
+import { staticSummary } from '@/api/orders/apis'
 import { useDate } from '@/app/(afterLogin)/_hooks'
 import { useQuery } from '@tanstack/react-query'
 import { Icon } from '@tookscan/components'
