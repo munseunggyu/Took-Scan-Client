@@ -9,7 +9,7 @@ import { useState } from 'react'
 const menuItems = [
   { name: '홈', path: '/', hasSubmenu: false },
   {
-    name: '고객목록',
+    name: '회원목록',
     path: '/customers/customersList',
     hasSubmenu: true,
   },

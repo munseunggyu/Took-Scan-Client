@@ -5,54 +5,134 @@ import type { LayoutProps } from '@/types'
 import { usePathname } from 'next/navigation'
 import { Suspense } from 'react'
 import { Sidebar } from './Sidebar'
+import Link from 'next/link'
+
+// 메뉴 구조 정의 (Sidebar와 동일)
+const menuStructure = {
+  home: { name: '홈', path: '/' },
+  customers: { name: '회원목록', path: '/customers/customersList' },
+  orders: { name: '주문목록', path: '/orders/list' },
+}
+
+// breadcrumb 아이템 타입
+interface BreadcrumbItem {
+  name: string
+  path?: string
+  isActive: boolean
+}
 
 export const CommonLayout = ({ children }: LayoutProps) => {
   const pathname = usePathname()
 
-  let headerTitle = ''
-  let headerCategory: string | undefined = undefined
+  // breadcrumb 생성 함수
+  const generateBreadcrumbs = (): BreadcrumbItem[] => {
+    const breadcrumbs: BreadcrumbItem[] = [
+      { name: '홈', path: '/', isActive: pathname === '/' },
+    ]
 
-  if (pathname.startsWith('/orders')) {
-    headerCategory = '주문관리'
-    if (pathname === '/orders/arrival') {
-      headerTitle = '업체 도착 확인'
-    } else if (pathname === '/orders/list') {
-      headerTitle = '주문 목록'
-    } else {
-      headerTitle = '주문관리'
+    // 주문 관련 페이지
+    if (pathname.startsWith('/orders')) {
+      breadcrumbs.push({
+        name: '주문목록',
+        path: '/orders/list',
+        isActive: pathname === '/orders/list',
+      })
+
+      // 주문 상세 페이지
+      if (pathname.match(/^\/orders\/list\/[\w-]+$/)) {
+        breadcrumbs.push({
+          name: '주문정보상세',
+          isActive: true,
+        })
+      }
     }
-  } else if (pathname.startsWith('/delivery')) {
-    headerCategory = '배송관리'
-    if (pathname === '/delivery/restoration') {
-      headerTitle = '복원작업'
-    } else if (pathname === '/delivery/tracking') {
-      headerTitle = '운송장 등록'
-    } else {
-      headerTitle = '배송관리'
+
+    // 회원 관련 페이지
+    if (pathname.startsWith('/customers')) {
+      breadcrumbs.push({
+        name: '회원목록',
+        path: '/customers/customersList',
+        isActive: pathname === '/customers/customersList',
+      })
+
+      // 회원 상세 페이지 - 나중에 구현
     }
-  } else if (pathname === '/') {
-    headerTitle = '홈'
-  } else if (pathname.startsWith('/customers')) {
-    headerTitle = '회원 정보 상세'
-    if (pathname === '/customers/customersList') {
-      headerTitle = '사용자 목록'
-    } else if (pathname === '/customers/Kakao') {
-      headerTitle = '카카오톡 보내기'
-    }
-  } else if (pathname.startsWith('/policy')) {
-    headerTitle = '약관관리'
-  } else if (pathname.startsWith('/system')) {
-    headerTitle = '시스템 설정'
-  } else {
-    headerTitle = 'Admin'
+
+    return breadcrumbs
   }
+
+  // 페이지 제목 생성 함수
+  const generatePageTitle = (): string => {
+    if (pathname === '/') return '홈'
+    if (pathname === '/orders/list') return '주문목록'
+    if (pathname.match(/^\/orders\/list\/[\w-]+$/)) return '주문정보상세'
+    if (pathname === '/customers/customersList') return '회원목록'
+    // 회원 상세 페이지 - 나중에 구현
+
+    if (pathname.startsWith('/orders')) {
+      if (pathname === '/orders/arrival') return '업체 도착 확인'
+      return '주문관리'
+    } else if (pathname.startsWith('/delivery')) {
+      if (pathname === '/delivery/restoration') return '복원작업'
+      if (pathname === '/delivery/tracking') return '운송장 등록'
+      return '배송관리'
+    } else if (pathname.startsWith('/customers')) {
+      if (pathname === '/customers/Kakao') return '카카오톡 보내기'
+      return '회원관리'
+    } else if (pathname.startsWith('/policy')) {
+      return '약관관리'
+    } else if (pathname.startsWith('/system')) {
+      return '시스템 설정'
+    }
+
+    return 'Admin'
+  }
+
+  const breadcrumbs = generateBreadcrumbs()
+  const pageTitle = generatePageTitle()
 
   return (
     <Suspense fallback={<div>Loading...</div>}>
       <div className="bg-blue-secondary flex max-h-screen w-full flex-row overflow-hidden">
         <Sidebar />
         <main className="flex flex-1 flex-col gap-4 overflow-auto px-12 py-16">
-          <Header title={headerTitle} category={headerCategory} />
+          {/* White Container with Breadcrumb and Page Title - Hide on Home page */}
+          {pathname !== '/' && (
+            <div className="rounded-lg bg-white p-6 shadow-sm">
+              {/* Breadcrumb */}
+              <div className="flex items-center gap-2 text-sm">
+                {breadcrumbs.map((item, index) => (
+                  <div key={index} className="flex items-center gap-2">
+                    {index > 0 && <span className="text-gray-400">&gt;</span>}
+                    {item.path ? (
+                      <Link
+                        href={item.path}
+                        className={`hover:text-blue-primary ${
+                          item.isActive ? 'text-blue-primary' : 'text-gray-400'
+                        }`}
+                      >
+                        {item.name}
+                      </Link>
+                    ) : (
+                      <span
+                        className={
+                          item.isActive ? 'text-blue-primary' : 'text-gray-400'
+                        }
+                      >
+                        {item.name}
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              {/* Page Title */}
+              <h1 className="mt-2 text-2xl font-bold text-gray-900">
+                {pageTitle}
+              </h1>
+            </div>
+          )}
+
           {children}
         </main>
       </div>
