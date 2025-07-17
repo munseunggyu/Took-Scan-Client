@@ -73,18 +73,22 @@ export interface OrderOverView {
   order_number: string
   name: string
   order_status: OrderStatus
+  predicted_price: number
   payment_amount: number
   payment_method: PaymentMethod
   easy_payment_provider?: EasyPaymentProvider
   order_date: string
   payment_date: string
+  pdf_send_date?: string
+  is_one_day_scan: boolean
+  has_recovery_option: boolean
+  tracking_number?: string
+  is_as_in_progress: boolean
+  memo?: string
   documents: {
-    // 추후 수정예정
-    name: string
-    page_count: number
-    price: number
-    recovery_option: 'DISCARD' | 'RAW' | 'SPRING'
-  }[]
+    total_count: number
+    documents: Document[]
+  }
 }
 
 export type OrderOverViewRes = Common<{

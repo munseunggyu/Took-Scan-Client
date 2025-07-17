@@ -1,11 +1,10 @@
 'use client'
-import { getOrderOverviews } from '@/api/orders/apis'
 import { useGetOrderOverviews } from '@/api/orders/queries'
 import DeleteOrderModal from '@/app/_components/DeleteOrderModal'
 import { Pagination } from '@/components'
 import { DataTable } from '@/components/Table/DataTable'
 import { OrderColumns } from '@/components/Columns/OrderColumns'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQueryClient } from '@tanstack/react-query'
 import { useModal } from '@tookscan/hooks'
 import type { OrderStatus } from '@tookscan/types'
 import { useSearchParams } from 'next/navigation'
@@ -15,6 +14,7 @@ import { AdminSearchBar } from '@/components/AdminSearchBar'
 import { FilterButton } from '@/components/FilterButton'
 import { useForm, FormProvider } from 'react-hook-form'
 import SizeDropdown from '@/app/_components/SizeDropdown'
+import type { OrderOverView } from '@/types/api'
 
 const OrderViewsPage = () => {
   const queryClient = useQueryClient()
@@ -43,30 +43,135 @@ const OrderViewsPage = () => {
 
   const onSearch = (params: {
     searchType: string
-    startDate: string
-    endDate: string
     searchQuery: string
+    startDate: string | null
+    endDate: string | null
   }) => {
-    setSearchParams(params)
-  }
-  const restoreData = data
-  /**
-   *
-   * @param type
-   */
-  const handleAllSelect = (type: number) => {
-    if (type === 1) {
-      setSelectedOrder(
-        restoreData?.orders?.map((order) => order.order_id) || []
-      )
-      return
-    }
-    setSelectedOrder([])
+    setSearchParams({
+      ...searchParams,
+      searchType: params.searchType,
+      searchQuery: params.searchQuery,
+      startDate: params.startDate || undefined,
+      endDate: params.endDate || undefined,
+    })
   }
 
-  const restoreOrder = data?.orders?.map((order) => ({
-    ...order,
-  }))
+  const onReset = () => {
+    setSearchParams({
+      page: 1,
+      size: searchParams.size || 10,
+    })
+    setOrderStatusFilter('all')
+  }
+
+  const restoreData = data?.data
+
+  // 상태별 카운트 계산
+  const getStatusCounts = () => {
+    if (!restoreData?.orders) return { inProgress: 0, completed: 0 }
+
+    const inProgressStatuses = [
+      'PAYMENT_COMPLETED',
+      'SCAN_IN_PROGRESS',
+      'SCAN_COMPLETED',
+    ]
+    const completedStatuses = [
+      'RECOVERY_IN_PROGRESS',
+      'POST_WAITING',
+      'ALL_COMPLETED',
+    ]
+
+    const inProgressCount = restoreData.orders.filter((order) =>
+      inProgressStatuses.includes(order.order_status)
+    ).length
+
+    const completedCount = restoreData.orders.filter((order) =>
+      completedStatuses.includes(order.order_status)
+    ).length
+
+    return { inProgress: inProgressCount, completed: completedCount }
+  }
+
+  const { inProgress, completed } = getStatusCounts()
+
+  // 필터링된 주문 목록
+  const getFilteredOrders = () => {
+    if (!restoreData?.orders) return []
+
+    let filteredOrders = restoreData.orders
+
+    // 상태별 필터링
+    switch (orderStatusFilter) {
+      case 'inProgress':
+        filteredOrders = filteredOrders.filter((order) =>
+          ['PAYMENT_COMPLETED', 'SCAN_IN_PROGRESS', 'SCAN_COMPLETED'].includes(
+            order.order_status
+          )
+        )
+        break
+      case 'completed':
+        filteredOrders = filteredOrders.filter((order) =>
+          ['RECOVERY_IN_PROGRESS', 'POST_WAITING', 'ALL_COMPLETED'].includes(
+            order.order_status
+          )
+        )
+        break
+      default:
+        // 전체는 필터링하지 않음
+        break
+    }
+
+    // 검색어 필터링
+    if (searchParams.searchQuery && searchParams.searchType) {
+      const query = searchParams.searchQuery.toLowerCase()
+      switch (searchParams.searchType) {
+        case 'orderNumber':
+          filteredOrders = filteredOrders.filter((order) =>
+            order.order_number.toLowerCase().includes(query)
+          )
+          break
+        case 'customerName':
+          filteredOrders = filteredOrders.filter((order) =>
+            order.name.toLowerCase().includes(query)
+          )
+          break
+        case 'all':
+          filteredOrders = filteredOrders.filter(
+            (order) =>
+              order.order_number.toLowerCase().includes(query) ||
+              order.name.toLowerCase().includes(query)
+          )
+          break
+      }
+    }
+
+    // 날짜 필터링
+    if (searchParams.startDate || searchParams.endDate) {
+      filteredOrders = filteredOrders.filter((order) => {
+        const orderDate = new Date(order.order_date)
+        const startDate = searchParams.startDate
+          ? new Date(searchParams.startDate)
+          : null
+        const endDate = searchParams.endDate
+          ? new Date(searchParams.endDate)
+          : null
+
+        if (startDate && endDate) {
+          return orderDate >= startDate && orderDate <= endDate
+        } else if (startDate) {
+          return orderDate >= startDate
+        } else if (endDate) {
+          return orderDate <= endDate
+        }
+        return true
+      })
+    }
+
+    return filteredOrders
+  }
+
+  const restoreOrder: OrderOverView[] = getFilteredOrders()
+  console.log('restoreOrder:', restoreOrder)
 
   const sizeOptions = [
     {
@@ -83,14 +188,28 @@ const OrderViewsPage = () => {
     },
   ]
 
-  const totalCount = restoreData?.page_info.total_item
+  // 전체 필터링된 결과의 총 개수 (페이지당 보이는 개수와 무관)
+  const totalCount = restoreData?.page_info?.total_item || 0
+
+  /**
+   *
+   * @param type
+   */
+  const handleAllSelect = (type: number) => {
+    if (type === 1) {
+      const currentOrders = getFilteredOrders()
+      setSelectedOrder(currentOrders.map((order) => order.order_id) || [])
+      return
+    }
+    setSelectedOrder([])
+  }
 
   useEffect(() => {
-    if (!data) return
+    if (!data?.data) return
     setPageInfo({
-      total_page: data.page_info.total_page,
-      total_item: data.page_info.total_item,
-      current_page: data.page_info.current_page,
+      total_page: data.data.page_info.total_page,
+      total_item: data.data.page_info.total_item,
+      current_page: data.data.page_info.current_page,
     })
   }, [data])
 
@@ -134,9 +253,7 @@ const OrderViewsPage = () => {
                 onChange={(e) => setOrderStatusFilter(e.target.value)}
                 className="text-blue-primary"
               />
-              <span className="text-sm font-medium">
-                전체 {totalCount || 0}
-              </span>
+              <span className="text-sm font-medium">전체 {totalCount}</span>
             </label>
             <label className="flex cursor-pointer items-center gap-2">
               <input
@@ -147,7 +264,7 @@ const OrderViewsPage = () => {
                 onChange={(e) => setOrderStatusFilter(e.target.value)}
                 className="text-blue-primary"
               />
-              <span className="text-sm font-medium">진행중 18</span>
+              <span className="text-sm font-medium">진행중 {inProgress}</span>
             </label>
             <label className="flex cursor-pointer items-center gap-2">
               <input
@@ -158,7 +275,7 @@ const OrderViewsPage = () => {
                 onChange={(e) => setOrderStatusFilter(e.target.value)}
                 className="text-blue-primary"
               />
-              <span className="text-sm font-medium">완료 0</span>
+              <span className="text-sm font-medium">완료 {completed}</span>
             </label>
           </div>
         </div>
@@ -183,6 +300,8 @@ const OrderViewsPage = () => {
                 startDate: searchParams.startDate || null,
                 endDate: searchParams.endDate || null,
               }}
+              onSearch={onSearch}
+              onReset={onReset}
             />
           </FormProvider>
         </div>
@@ -217,7 +336,7 @@ const OrderViewsPage = () => {
           )}
 
           <DataTable
-            data={restoreOrder ?? []}
+            data={restoreOrder || []}
             columns={OrderColumns({
               setSelectedOrder,
               handleAllSelect,

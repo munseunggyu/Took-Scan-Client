@@ -13,7 +13,7 @@ export const useGetOrderOverviews = (params: OrderSearchType) => {
     queryKey: ['orders', 'list', params],
     queryFn: () => getOrderOverviews(params),
     staleTime: 500,
-    select: (data) => data.data,
+    // Remove the select to return the full response
   })
 }
 

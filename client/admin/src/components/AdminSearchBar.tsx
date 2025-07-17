@@ -25,6 +25,13 @@ interface Props {
     endDate: string | null
   }
   variant?: 'default' | 'inline'
+  onSearch?: (params: {
+    searchType: string
+    searchQuery: string
+    startDate: string | null
+    endDate: string | null
+  }) => void
+  onReset?: () => void
 }
 
 export const AdminSearchBar = ({
@@ -34,6 +41,8 @@ export const AdminSearchBar = ({
   searchQuery: initialSearchQuery,
   initialValues,
   variant = 'default',
+  onSearch,
+  onReset,
 }: Props) => {
   const [startDate, setStartDate] = useState<Date | null>(null)
   const [endDate, setEndDate] = useState<Date | null>(null)
@@ -46,6 +55,7 @@ export const AdminSearchBar = ({
     setValue('searchQuery', initialValues.searchQuery)
     setValue('startDate', initialValues.startDate)
     setValue('endDate', initialValues.endDate)
+    onReset?.()
   }
   const handleSearch = ({
     searchType,
@@ -63,6 +73,7 @@ export const AdminSearchBar = ({
     setValue('searchQuery', searchQuery, { shouldValidate: false })
     setValue('startDate', startDate, { shouldValidate: false })
     setValue('endDate', endDate, { shouldValidate: false })
+    onSearch?.({ searchType, searchQuery, startDate, endDate })
   }
   const dateOptions = [
     {

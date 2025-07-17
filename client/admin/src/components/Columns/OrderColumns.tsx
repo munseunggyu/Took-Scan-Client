@@ -1,6 +1,7 @@
 'use client'
 
-import { postOrderStatus } from '@/api/orders/apis'
+import { postOrderStatus, postOrderMemo } from '@/api/orders/apis'
+
 import { orderSearchParams } from '@/app/(afterLogin)/_hooks'
 import CountRow from '@/app/_components/CountRow'
 import DirectionDropDown from '@/app/_components/DirectionDropDown'
@@ -8,12 +9,13 @@ import type { Document, OrderOverView } from '@/types/api'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { ColumnDef } from '@tanstack/react-table'
 import { Icon, OrderStatusTag, PaymentLabel } from '@tookscan/components'
-import { Checkbox } from '@tookscan/components/ui/Checkbox'
+
 import type { OrderStatus, PaymentMethod } from '@tookscan/types'
 import { formatWon } from '@tookscan/utils'
 import Link from 'next/link'
-import React, { useEffect } from 'react'
-import DropDown from '../DropDownOld'
+import React from 'react'
+import MemoEditModal from '@/app/_components/UserDetailModal'
+import { useModal } from '@tookscan/hooks'
 
 interface Props {
   setSelectedOrder: React.Dispatch<React.SetStateAction<string[]>>
@@ -26,8 +28,28 @@ export const OrderColumns = ({
   setSelectedOrder,
   selectedOrder,
 }: Props): ColumnDef<OrderOverView>[] => {
-  const queryClient = useQueryClient()
   const { searchParams, setSearchParams, onChangeSort } = orderSearchParams()
+  const { openModal, closeModal } = useModal()
+  const queryClient = useQueryClient()
+
+  // 주문 메모 저장 mutation
+  const updateOrderMemoMutation = useMutation({
+    mutationFn: ({
+      orderId,
+      content,
+      isAsInProgress,
+    }: {
+      orderId: string
+      content: string
+      isAsInProgress: boolean
+    }) => postOrderMemo(orderId, content, isAsInProgress),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+    },
+    onError: (error) => {
+      console.error('Error updating order memo:', error)
+    },
+  })
   const orderStatusList = [
     {
       label: '전체',
@@ -84,7 +106,7 @@ export const OrderColumns = ({
       accessorKey: 'order_number',
       header: '주문번호',
       cell: ({ row }) => {
-        const orderId = row.getValue('order_id')
+        const orderId = row.original.order_id
         const orderNumber = row.getValue('order_number')
         const status = row.getValue('order_status')
         return (
@@ -117,11 +139,11 @@ export const OrderColumns = ({
     },
     // 예상금액
     {
-      accessorKey: 'expected_amount',
+      accessorKey: 'predicted_price',
       header: '예상 금액',
       cell: ({ row }) =>
-        row.getValue('expected_amount')
-          ? formatWon(row.getValue('expected_amount'))
+        row.getValue('predicted_price')
+          ? formatWon(row.getValue('predicted_price'))
           : '-',
     },
     // 결제금액
@@ -194,23 +216,23 @@ export const OrderColumns = ({
     },
     // PDF 발송일
     {
-      accessorKey: 'pdf_sent_date',
+      accessorKey: 'pdf_send_date',
       header: 'PDF 발송일',
-      cell: ({ row }) => row.getValue('pdf_sent_date') ?? '-',
+      cell: ({ row }) => row.getValue('pdf_send_date') ?? '-',
     },
 
     // 원데이 스캔
     {
-      accessorKey: 'one_day_scan',
+      accessorKey: 'is_one_day_scan',
       header: '원데이 스캔',
-      cell: ({ row }) => (row.getValue('one_day_scan') ? 'O' : 'O'), // 예시: 실제 값에 따라 O/X
+      cell: ({ row }) => (row.getValue('is_one_day_scan') ? 'O' : 'X'),
     },
     // 복원여부
     {
-      accessorKey: 'restored',
+      accessorKey: 'has_recovery_option',
       header: '복원 여부',
       cell: ({ row }) =>
-        row.getValue('restored') ? (
+        row.getValue('has_recovery_option') ? (
           <span className="rounded bg-purple-100 px-2 py-1 text-purple-600">
             복원 완료
           </span>
@@ -229,11 +251,45 @@ export const OrderColumns = ({
       accessorKey: 'memo',
       header: 'AS/기타 메모',
       cell: ({ row }) => {
-        const memo = row.getValue('memo')
+        const isAsInProgress = row.original.is_as_in_progress
+        const memo = row.getValue('memo') as string | undefined
+        const orderId = row.original.order_id
+
+        const handleEditClick = () => {
+          openModal(
+            <MemoEditModal
+              type="order"
+              id={orderId}
+              initialMemo={memo || ''}
+              initialIsAsInProgress={isAsInProgress}
+              onSave={(content, isAsInProgress) => {
+                updateOrderMemoMutation.mutate({
+                  orderId,
+                  content,
+                  isAsInProgress: isAsInProgress || false,
+                })
+              }}
+              onClose={closeModal}
+            />
+          )
+        }
+
         return (
           <div className="flex items-center gap-2">
-            {typeof memo === 'string' ? memo : '-'}
-            <button className="text-blue-400 underline">편집</button>
+            {isAsInProgress && (
+              <span className="rounded bg-red-100 px-2 py-1 text-xs text-red-600">
+                AS 필요
+              </span>
+            )}
+            <span className="max-w-[100px] overflow-hidden text-ellipsis whitespace-nowrap">
+              {memo || '-'}
+            </span>
+            <button
+              className="text-text-normal underline"
+              onClick={handleEditClick}
+            >
+              편집
+            </button>
           </div>
         )
       },

@@ -1,7 +1,7 @@
 'use client'
 
 import type { Customer } from '@/api/account/types'
-import UserDetailModal from '@/app/_components/UserDetailModal'
+import MemoEditModal from '@/app/_components/UserDetailModal'
 import type { ColumnDef, Row } from '@tanstack/react-table'
 import { Icon, Tooltip } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
@@ -44,7 +44,14 @@ export const CustomerColumn = (): ColumnDef<Customer>[] => {
 
     const handleEditClick = () => {
       openModal(
-        <UserDetailModal userId={row.original.id} onClose={closeModal} />
+        <MemoEditModal
+          type="customer"
+          id={row.original.id}
+          onSave={() => {
+            // 고객 메모는 모달 내부에서 처리됨
+          }}
+          onClose={closeModal}
+        />
       )
     }
 

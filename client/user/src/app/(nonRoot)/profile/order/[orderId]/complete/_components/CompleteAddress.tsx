@@ -20,7 +20,7 @@ export function CompleteAddress({ order }: CompleteAddressProps) {
             className="text-text-alternative underline"
             onClick={() =>
               copy(
-                `(22776) 인천시 서구 청라한울로96, 321동 101호 툭스캔(${order.receiver_name})`,
+                `(22776) 인천시 서구 청라한울로96, 321동 101호 툭스캔(${order?.receiver_name || '-'})`,
                 '주소를 복사하였습니다.'
               )
             }
@@ -33,7 +33,7 @@ export function CompleteAddress({ order }: CompleteAddressProps) {
         <div className="flex gap-1">
           <p className="text-text-alternative body2 min-w-[86px]">받는이</p>
           <span className="text-text-normal body2">
-            툭스캔({order.receiver_name}){' '}
+            툭스캔({order?.receiver_name || '-'}){' '}
           </span>
         </div>
       </div>
@@ -41,7 +41,7 @@ export function CompleteAddress({ order }: CompleteAddressProps) {
         <div className="flex gap-1">
           <p className="text-text-alternative body2 min-w-[86px]">연락처</p>
           <span className="text-text-normal body2">
-            {formatPhone(order.phone_number)}
+            {order?.phone_number ? formatPhone(order.phone_number) : '-'}
           </span>
         </div>
       </div>
@@ -53,7 +53,7 @@ export function CompleteAddress({ order }: CompleteAddressProps) {
           <span className="text-text-normal body2">
             (22776)
             <br /> 인천시 서구 청라한울로96
-            <br /> 321동 101호 툭스캔({order.receiver_name})
+            <br /> 321동 101호 툭스캔({order?.receiver_name || '-'})
           </span>
         </div>
       </div>

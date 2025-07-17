@@ -268,3 +268,18 @@ export const manualPdf = async (documentId: string, file: File) => {
 
   return response.json()
 }
+
+// 주문 메모 작성/수정
+export const postOrderMemo = async (
+  orderId: string,
+  content: string,
+  isAsInProgress: boolean
+): Promise<Common<{ data: null }>> => {
+  const response = await httpInstance.post(`admins/orders/${orderId}/memo`, {
+    json: {
+      content,
+      is_as_in_progress: isAsInProgress,
+    },
+  })
+  return response.json()
+}
