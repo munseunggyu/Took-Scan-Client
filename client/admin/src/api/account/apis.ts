@@ -55,7 +55,6 @@ export const getCustomerOverview = async ({
     }
     return response.json()
   } catch (error) {
-    console.error('Error fetching user details:', error)
     throw error
   }
 }

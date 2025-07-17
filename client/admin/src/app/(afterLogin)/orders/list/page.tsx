@@ -1,8 +1,10 @@
 'use client'
-import { getOrderOverviews } from '@/api'
+import { getOrderOverviews } from '@/api/orders/apis'
+import { useGetOrderOverviews } from '@/api/orders/queries'
 import DeleteOrderModal from '@/app/_components/DeleteOrderModal'
 import { Pagination } from '@/components'
-import { OrderTable } from '@/components/Table/OrderManagementTable/OrderTable'
+import { DataTable } from '@/components/Table/DataTable'
+import { OrderColumns } from '@/components/Columns/OrderColumns'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useModal } from '@tookscan/hooks'
 import type { OrderStatus } from '@tookscan/types'
@@ -23,10 +25,7 @@ const OrderViewsPage = () => {
     current_page: 0,
   })
   const { openModal, closeModal } = useModal()
-  const { data, isLoading } = useQuery({
-    queryKey: ['orders', 'list', searchParams],
-    queryFn: () => getOrderOverviews(searchParams),
-  })
+  const { data, isLoading } = useGetOrderOverviews(searchParams)
 
   const [selectedOrder, setSelectedOrder] = useState<string[]>([])
   const [isFilterOpen, setIsFilterOpen] = useState(false)
@@ -50,7 +49,7 @@ const OrderViewsPage = () => {
   }) => {
     setSearchParams(params)
   }
-  const restoreData = data?.data
+  const restoreData = data
   /**
    *
    * @param type
@@ -65,7 +64,7 @@ const OrderViewsPage = () => {
     setSelectedOrder([])
   }
 
-  const restoreOrder = restoreData?.orders?.map((order) => ({
+  const restoreOrder = data?.orders?.map((order) => ({
     ...order,
   }))
 
@@ -87,11 +86,11 @@ const OrderViewsPage = () => {
   const totalCount = restoreData?.page_info.total_item
 
   useEffect(() => {
-    if (!data || !data.data) return
+    if (!data) return
     setPageInfo({
-      total_page: data.data.page_info.total_page,
-      total_item: data.data.page_info.total_item,
-      current_page: data.data.page_info.current_page,
+      total_page: data.page_info.total_page,
+      total_item: data.page_info.total_item,
+      current_page: data.page_info.current_page,
     })
   }, [data])
 
@@ -190,8 +189,10 @@ const OrderViewsPage = () => {
 
         {/* 결과 요약 및 필터 옵션 */}
         <div className="mb-4 flex items-center justify-between">
-          <div className="text-blue-primary text-sm">
-            총 {totalCount || 0}건
+          <div className="flex items-center gap-2">
+            <h3 className="h3">총</h3>
+            <div className="h3 text-blue-primary">{totalCount || 0}</div>
+            <h3 className="h3">건</h3>
           </div>
           <div className="flex items-center gap-2">
             <FilterButton
@@ -214,21 +215,15 @@ const OrderViewsPage = () => {
               Loading...
             </div>
           )}
-          {restoreOrder && restoreOrder.length > 0 ? (
-            <OrderTable
-              data={restoreOrder}
-              setSelectedOrder={setSelectedOrder}
-              handleAllSelect={handleAllSelect}
-              selectedOrder={selectedOrder}
-            />
-          ) : (
-            <div className="flex flex-1 items-center justify-center text-gray-500">
-              <div className="text-center">
-                <div className="text-lg font-medium">주문 목록 영역</div>
-                <div className="text-sm">해당하는 데이터 목록 노출</div>
-              </div>
-            </div>
-          )}
+
+          <DataTable
+            data={restoreOrder ?? []}
+            columns={OrderColumns({
+              setSelectedOrder,
+              handleAllSelect,
+              selectedOrder,
+            })}
+          />
 
           {/* 페이지네이션 */}
           <div className="flex justify-center">

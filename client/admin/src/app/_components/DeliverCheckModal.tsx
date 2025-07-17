@@ -1,7 +1,7 @@
 import { Button, Confirm } from '@tookscan/components'
 import type { OrderStatus } from '@tookscan/types'
 import Image from 'next/image'
-import { postOrderStatus } from '../../api/order'
+import { postOrderStatus } from '../../api/orders/apis'
 import deliveredCheck from '../../assets/images/deliverOrder.svg'
 
 interface DeliverCheckModalProps {

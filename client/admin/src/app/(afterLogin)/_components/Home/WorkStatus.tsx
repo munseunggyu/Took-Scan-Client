@@ -1,6 +1,6 @@
 'use client'
 
-import { orderBriefs } from '@/api/order'
+import { orderBriefs } from '@/api/orders/apis'
 import { DashBox } from '@/app/(afterLogin)/_components/Home/DashBox'
 import { WorkStatusButton } from '@/app/(afterLogin)/_components/Home/WorkStatusButton'
 import type { OrderBriefsRes } from '@/types/api'

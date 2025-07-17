@@ -1,7 +1,22 @@
 import { useQuery } from '@tanstack/react-query'
-import { getOrderDeliverOverviews, getOrderDetailDocuments, orderKeys } from '.'
+import {
+  getOrderDeliverOverviews,
+  getOrderDetailDocuments,
+  getOrderOverviews,
+  orderKeys,
+} from '.'
+import type { OrderSearchType } from '@/types/api'
 
 // queries
+export const useGetOrderOverviews = (params: OrderSearchType) => {
+  return useQuery({
+    queryKey: ['orders', 'list', params],
+    queryFn: () => getOrderOverviews(params),
+    staleTime: 500,
+    select: (data) => data.data,
+  })
+}
+
 export const useGetOrderDetailDocuments = ({
   orderId,
 }: {

@@ -1,6 +1,6 @@
 'use client'
 import { sendPDF } from '@/api'
-import { getOrderDeliverOverviews, orderScanBriefs } from '@/api/order'
+import { getOrderDeliverOverviews, orderScanBriefs } from '@/api/orders/apis'
 import { Button } from '@tookscan/components'
 import { useParams } from 'next/navigation'
 import { useEffect, useState } from 'react'

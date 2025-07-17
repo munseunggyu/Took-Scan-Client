@@ -1,4 +1,4 @@
-import { deleteDocuments, putDocuments } from '@/api/order'
+import { deleteDocuments, putDocuments } from '@/api/orders/apis'
 import { SelectBar } from '@/components'
 import { ParticularColumns } from '@/components/Columns/ParticularColumns'
 import { DataTable } from '@/components/Table/DataTable'

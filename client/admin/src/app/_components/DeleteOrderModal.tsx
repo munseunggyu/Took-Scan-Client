@@ -1,6 +1,6 @@
 import { Button, Confirm } from '@tookscan/components'
 import Image from 'next/image'
-import { deleteOrder } from '../../api/order'
+import { deleteOrder } from '../../api/orders/apis'
 import deleteOrders from '../../assets/images/deleteOrder.svg'
 
 interface DeleteOrderModalProps {

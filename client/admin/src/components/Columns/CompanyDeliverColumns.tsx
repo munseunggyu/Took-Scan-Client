@@ -5,7 +5,7 @@ import type { ColumnDef } from '@tanstack/react-table'
 import { OrderStatusTag } from '@tookscan/components'
 import { Checkbox } from '@tookscan/components/ui/Checkbox'
 import type { OrderStatus } from '@tookscan/types'
-import { postOrderStatus } from '../../api/order'
+import { postOrderStatus } from '../../api/orders/apis'
 import { usePhoneFormatter } from './usePhoneFormatter'
 
 import type { Document } from '@/types/api'
