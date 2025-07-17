@@ -4,48 +4,67 @@ import { useLogout } from '@tookscan/api'
 import { Icon } from '@tookscan/components'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useState } from 'react'
 
 const menuItems = [
   { name: '홈', path: '/', hasSubmenu: false },
   {
-    name: '고객관리',
-    path: '/customers',
+    name: '고객목록',
+    path: '/customers/customersList',
     hasSubmenu: true,
-    subItems: [
-      { name: '사용자 목록', path: '/customers/customersList' },
-      { name: '카카오톡 보내기', path: '/customers/sendKakao' },
-    ],
   },
   {
-    name: '주문관리',
-    path: '/orders',
+    name: '주문목록',
+    path: '/orders/list',
     hasSubmenu: true,
-    subItems: [
-      { name: '업체 도착 확인', path: '/orders/arrival' },
-      { name: '주문 목록', path: '/orders/list' },
-    ],
   },
   {
-    name: '배송관리',
-    path: '/delivery',
+    name: '공지목록',
+    path: '/notices', // 고유 path로 변경
     hasSubmenu: true,
+  },
+  { name: '쿠폰목록', path: '/policy', hasSubmenu: false },
+  {
+    name: '시스템 관리',
+    path: '/system',
+    hasSubmenu: false,
     subItems: [
-      { name: '복원작업', path: '/delivery/restoration' },
-      { name: '운송장 등록', path: '/delivery/tracking' },
+      { name: '워터마킹', path: '/system/dummy-watermark' },
+      { name: '비밀번호 변경', path: '/system/dummy-password' },
     ],
   },
-  { name: '약관관리', path: '/policy', hasSubmenu: false },
-  { name: '시스템 설정', path: '/system', hasSubmenu: false },
 ]
 
 export const Sidebar = () => {
   const pathname = usePathname()
 
   const { mutate: logoutMutate } = useLogout()
+  const [openMenus, setOpenMenus] = useState<{ [key: string]: boolean }>({})
+
   const isMenuActive = (menuPath: string) => {
     return menuPath === '/'
       ? pathname === menuPath
       : pathname.startsWith(menuPath)
+  }
+
+  const handleMenuClick = (menu: (typeof menuItems)[number]) => {
+    if (menu.subItems) {
+      setOpenMenus((prev) => ({
+        ...prev,
+        [menu.name]: !prev[menu.name],
+      }))
+    }
+  }
+
+  const shouldOpen = (menu: {
+    name: string
+    path: string
+    hasSubmenu: boolean
+    subItems?: { name: string; path: string }[]
+  }) => {
+    if (menu.name === '시스템 관리' && pathname.startsWith('/system'))
+      return true
+    return openMenus[menu.name] || false
   }
 
   return (
@@ -53,48 +72,65 @@ export const Sidebar = () => {
       <nav className="flex flex-col gap-8 pt-[7rem]">
         {menuItems.map((menu) => {
           const active = isMenuActive(menu.path)
+          const isOpen = shouldOpen(menu)
+          const isSystemMenu = menu.name === '시스템 관리'
           return (
-            <div key={menu.path} className="flex flex-col gap-3">
-              <div className="relative">
-                <Link
-                  href={
-                    menu.hasSubmenu && menu.subItems
-                      ? menu.subItems[0].path
-                      : menu.path
-                  }
-                  className={`flex items-center gap-3 rounded-md py-2 font-bold ${
-                    active ? 'text-blue-primary' : 'text-text-assistive'
-                  }`}
-                >
-                  <Icon
-                    id="sideMenu"
-                    width={18}
-                    height={18}
-                    className={
-                      active ? 'text-blue-primary' : 'text-text-assistive'
+            <div key={menu.path + menu.name} className="flex flex-col gap-3">
+              <div className="relative flex items-center">
+                {isSystemMenu ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOpenMenus((prev) => ({
+                        ...prev,
+                        [menu.name]: !isOpen,
+                      }))
                     }
-                  />
-                  <span>{menu.name}</span>
-                </Link>
+                    className={`flex w-full items-center justify-between gap-3 rounded-md py-2 text-left font-bold ${isOpen ? 'text-blue-primary' : 'text-text-assistive'}`}
+                  >
+                    <span>{menu.name}</span>
+                    <Icon
+                      id="chevron-down"
+                      width={18}
+                      height={18}
+                      className={`${isOpen ? 'text-blue-primary rotate-180' : 'text-text-assistive'} transition-transform`}
+                    />
+                  </button>
+                ) : (
+                  <Link
+                    href={menu.path}
+                    className={`flex flex-1 items-center gap-3 rounded-md py-2 font-bold ${active ? 'text-blue-primary' : 'text-text-assistive'}`}
+                  >
+                    <span>{menu.name}</span>
+                  </Link>
+                )}
                 {active && (
                   <div className="bg-blue-primary absolute -right-4 top-0 h-full w-1"></div>
                 )}
               </div>
-              {menu.hasSubmenu && active && (
+              {menu.subItems && isOpen && (
                 <div className="flex flex-col gap-3 pl-10">
-                  {menu.subItems?.map((sub) => (
-                    <Link
-                      key={sub.path}
-                      href={sub.path}
-                      className={`block rounded-md py-2 font-bold ${
-                        pathname === sub.path
-                          ? 'text-blue-primary'
-                          : 'text-text-assistive'
-                      }`}
-                    >
-                      {sub.name}
-                    </Link>
-                  ))}
+                  {menu.subItems.map((sub) => {
+                    const isActive = pathname === sub.path
+                    const colorClass = isActive
+                      ? 'text-blue-primary'
+                      : 'text-gray-400'
+                    return (
+                      <Link
+                        key={sub.path + sub.name}
+                        href={sub.path}
+                        className={`flex items-center gap-2 rounded-md py-2 font-bold ${colorClass}`}
+                      >
+                        <Icon
+                          id="arrow-left"
+                          width={18}
+                          height={18}
+                          className={colorClass}
+                        />
+                        <span>{sub.name}</span>
+                      </Link>
+                    )
+                  })}
                 </div>
               )}
             </div>
