@@ -202,6 +202,7 @@ export interface PaymentInfo {
 export type OrderDetailRes = Common<{
   order_status: OrderStatus
   order_number: string
+  is_as_in_progress: boolean
   order_memo: string
   created_at: string
   arroved_at: string
@@ -215,6 +216,10 @@ export type OrderDetailRes = Common<{
   documents: RealDocument[]
 
   payment_info: PaymentInfo
+  initial_order: {
+    initial_documents: RealDocument[]
+  }
+  initial_payment_info: PaymentInfo
 }>
 
 export interface PaymentData {

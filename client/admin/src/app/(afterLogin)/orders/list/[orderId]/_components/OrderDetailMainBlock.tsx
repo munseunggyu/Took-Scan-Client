@@ -5,14 +5,15 @@ import {
   useGetOrderDetail,
 } from '@/api/orders'
 import WriteMemoModal from '@/app/_components/WriteMemoModal'
-import { AdminAltModal, InfoField } from '@/components/ui'
+import { AdminAltModal, InfoField } from '@/components/common'
 import { AdminButton } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
 import { formatPhone } from '@tookscan/utils'
+import { useState } from 'react'
 import {
-  AdminOrderTag,
   DocumentsInfo,
   OrderActionButton,
+  OrderInfoDetail,
   OrderPriceInfo,
 } from '.'
 
@@ -42,10 +43,14 @@ export const orderStatusSteps = [
   },
 ]
 export const OrderDetailMainBlock = ({ orderId }: Props) => {
+  const [editMode, setEditMode] = useState(false)
   const { data: deliverData } = useGetOrderDeliverOverviews({ orderId })
   const { data: orderDetailData } = useGetOrderDetail({ orderId })
   const { mutateAsync: deleteOrder } = useDeleteOrder()
   const { openModal, closeModal } = useModal()
+  const handleEditMode = () => {
+    setEditMode(!editMode)
+  }
   const handleWriteMemoModal = () => {
     openModal(
       <WriteMemoModal
@@ -74,28 +79,10 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
   }
   return (
     <div>
-      <InfoField
-        title="정보 상세"
-        rows={[
-          [
-            { label: '주문번호', content: orderDetailData?.order_number },
-            {
-              label: '주문 상태',
-              content: (
-                <div className="flex items-center gap-2">
-                  {
-                    orderStatusSteps.find(
-                      (step) => step.value === orderDetailData?.order_status
-                    )?.label
-                  }
-                  <AdminOrderTag
-                    status={orderDetailData?.order_status || 'APPLY_COMPLETED'}
-                  />
-                </div>
-              ),
-            },
-          ],
-        ]}
+      <OrderInfoDetail
+        orderNumber={orderDetailData?.order_number}
+        orderStatus={orderDetailData?.order_status}
+        editMode={editMode}
       />
       <InfoField
         title="1. 주문자 기본 정보"
@@ -144,8 +131,15 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
         <InfoField
           title="5. 기타"
           rows={[
-            [{ label: 'AS 여부', content: orderDetailData?.order_memo }],
-            [{ label: '주문 메모', content: orderDetailData?.order_memo }],
+            [
+              {
+                label: 'AS 여부',
+                content: orderDetailData?.is_as_in_progress
+                  ? 'AS 작업 필요'
+                  : '-',
+              },
+            ],
+            [{ label: '메모', content: orderDetailData?.order_memo }],
           ]}
         >
           <div>
@@ -176,15 +170,17 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
           목록
         </AdminButton>
         {orderDetailData?.order_status !== 'CANCEL' && (
-          <AdminButton className="w-[116px]" size="md">
-            수정
+          <AdminButton className="w-[116px]" size="md" onClick={handleEditMode}>
+            {editMode ? '저장' : '수정'}
           </AdminButton>
         )}
-        <OrderActionButton
-          orderId={orderId}
-          finalPaymentAmount={orderDetailData?.payment_info.total_price}
-          orderStatus={orderDetailData?.order_status || 'APPLY_COMPLETED'}
-        />
+        {!editMode && (
+          <OrderActionButton
+            orderId={orderId}
+            finalPaymentAmount={orderDetailData?.payment_info.total_price}
+            orderStatus={orderDetailData?.order_status || 'APPLY_COMPLETED'}
+          />
+        )}
       </div>
     </div>
   )

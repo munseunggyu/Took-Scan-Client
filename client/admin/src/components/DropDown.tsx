@@ -12,9 +12,18 @@ interface Props {
   onChange: (value?: string | number) => void
   className?: string
   value?: string | number
+  hasBorder?: boolean
+  size?: 'sm' | 'md'
 }
 
-export const Dropdown = ({ options, onChange, className, value }: Props) => {
+export const Dropdown = ({
+  options,
+  onChange,
+  className,
+  value,
+  hasBorder = true,
+  size = 'md',
+}: Props) => {
   const [isOpen, setIsOpen] = useState(false)
   const [position, setPosition] = useState({ x: 0, y: 0 })
 
@@ -46,6 +55,13 @@ export const Dropdown = ({ options, onChange, className, value }: Props) => {
     }
   }, [isOpen])
 
+  const getSize = () => {
+    if (size === 'sm') {
+      return 'h-[36px]'
+    }
+    return 'h-[46px]'
+  }
+
   return (
     <div className="relative inline-block">
       <AdminButton
@@ -53,7 +69,9 @@ export const Dropdown = ({ options, onChange, className, value }: Props) => {
         variant="secondary"
         color="disabled"
         className={clsx(
-          'border-black-200 text-text-alternative body2 min-w-[160px] justify-between px-[18px] py-3'
+          'text-text-alternative body2 min-w-[160px] justify-between px-[18px] py-3',
+          hasBorder ? 'border-black-200' : 'border-none',
+          getSize()
         )}
         onClick={handleToggle}
         size="md"
