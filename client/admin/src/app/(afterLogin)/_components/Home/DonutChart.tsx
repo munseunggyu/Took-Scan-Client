@@ -24,21 +24,28 @@ interface DonutChartProps {
     companyArrived: DonutChartDataByCriterion
     allCompleted: DonutChartDataByCriterion
   }
+  selectedCriterion?: 'applied' | 'arrived' | 'completed'
+  onCriterionChange?: (criterion: 'applied' | 'arrived' | 'completed') => void
 }
 
 const CRITERIA = [
-  { key: 'applyCompleted', label: '신청 완료' },
-  { key: 'companyArrived', label: '업체 도착' },
-  { key: 'allCompleted', label: '작업 완료' },
+  { key: 'applied', label: '신청 완료', dataKey: 'applyCompleted' },
+  { key: 'arrived', label: '업체 도착', dataKey: 'companyArrived' },
+  { key: 'completed', label: '작업 완료', dataKey: 'allCompleted' },
 ] as const
 
 type CriterionKey = (typeof CRITERIA)[number]['key']
 
-export const DonutChart = ({ data }: DonutChartProps) => {
-  const [selectedCriterion, setSelectedCriterion] =
-    useState<CriterionKey>('allCompleted')
-
-  const criterionData = data[selectedCriterion] ?? {
+export const DonutChart = ({
+  data,
+  selectedCriterion = 'completed',
+  onCriterionChange,
+}: DonutChartProps) => {
+  const selectedCriterionData = CRITERIA.find(
+    (c) => c.key === selectedCriterion
+  )
+  const dataKey = selectedCriterionData?.dataKey as keyof typeof data
+  const criterionData = data[dataKey] ?? {
     spring: { count: 0, books: 0, pages: 0, avgPages: 0, avgPrice: 0 },
     loose: { count: 0, books: 0, pages: 0, avgPages: 0, avgPrice: 0 },
     none: { count: 0, books: 0, pages: 0, avgPages: 0, avgPrice: 0 },
@@ -170,7 +177,9 @@ export const DonutChart = ({ data }: DonutChartProps) => {
             key={c.key}
             checked={selectedCriterion === c.key}
             onChange={(e) => {
-              if (e.target.checked) setSelectedCriterion(c.key)
+              if (e.target.checked && onCriterionChange) {
+                onCriterionChange(c.key)
+              }
             }}
           >
             <span className="btn1 select-none">{c.label}</span>

@@ -287,12 +287,24 @@ export interface Statistic {
   visitant_count: number
   sign_up_count: number
   order_count: number
-  sales: number
+  applied_count: number
+  arrived_count: number
+  completed_count: number
+  discarded_count: number
+  spring_count: number
+  raw_count: number
 }
 
 export interface StatisticsApiResponse {
-  data?: {
-    statistics?: Statistic[]
+  success: boolean
+  data: {
+    today_visitant_count: number
+    today_page_view_count: number
+    statistics: Statistic[]
+  }
+  error?: {
+    code: number
+    message: string
   }
 }
 
@@ -300,17 +312,30 @@ export interface StatisticsApiResponse {
 export const getAdminStatistics = async ({
   startYearMonth,
   endYearMonth,
+  isApplied,
+  isArrived,
+  isCompleted,
 }: {
   startYearMonth: string
   endYearMonth: string
+  isApplied?: boolean
+  isArrived?: boolean
+  isCompleted?: boolean
 }): Promise<StatisticsApiResponse> => {
+  const params = {
+    'start-year-month': startYearMonth,
+    'end-year-month': endYearMonth,
+    ...(isApplied !== undefined && { 'is-applied': isApplied }),
+    ...(isArrived !== undefined && { is_arrived: isArrived }),
+    ...(isCompleted !== undefined && { is_completed: isCompleted }),
+  }
+  console.log('[getAdminStatistics] request params:', params)
   const response = await httpInstance.get('admins/statistics/summaries', {
-    searchParams: {
-      'start-year-month': startYearMonth,
-      'end-year-month': endYearMonth,
-    },
+    searchParams: params,
   })
-  return response.json()
+  const json = (await response.json()) as StatisticsApiResponse
+  console.log('[getAdminStatistics] response:', json)
+  return json
 }
 
 export const patchDeliveryInfo = async (

@@ -5,7 +5,7 @@ import { cn } from '../utils/cn'
 import { Icon } from './Icon'
 
 export type ButtonSize = 'lg' | 'md' | 'sm'
-export type ButtonVariant = 'primary' | 'secondary' | 'transparent' | 'back'
+export type ButtonVariant = 'primary' | 'secondary' | 'transparent' | 'back'| 'danger'
 export type IconPosition = 'left' | 'right'
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -118,7 +118,8 @@ const getVariantStyles = (
       return getTransparentStyles()
     case 'back':
       return getBackStyles(isLine)
-    default:
+    
+      default:
       return getPrimaryStyles(isError, disabled)
   }
 }

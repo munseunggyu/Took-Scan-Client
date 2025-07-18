@@ -4,25 +4,13 @@ import { DonutChart } from './'
 import { AdminSearchBar } from '@/components/AdminSearchBar'
 import { useForm, FormProvider } from 'react-hook-form'
 import { useState } from 'react'
-import { getAdminStatistics } from '@/api/orders/apis'
+import {
+  getAdminStatistics,
+  type Statistic,
+  type StatisticsApiResponse,
+} from '@/api/orders/apis'
 import { useQuery } from '@tanstack/react-query'
 import dayjs from 'dayjs'
-
-// 타입 선언
-interface Statistic {
-  year_month: string
-  page_view_count: number
-  visitant_count: number
-  sign_up_count: number
-  order_count: number
-  sales: number
-}
-
-interface StatisticsApiResponse {
-  data?: {
-    statistics?: Statistic[]
-  }
-}
 
 export const Statics = () => {
   // 기본 조회 기간: 최근 6개월
@@ -37,17 +25,66 @@ export const Statics = () => {
     defaultEnd.format('YYYY.MM.DD')
   )
   const [error, setError] = useState<string>('')
+  const [selectedCriterion, setSelectedCriterion] = useState<
+    'applied' | 'arrived' | 'completed'
+  >('completed')
 
   // 통계 데이터 fetch
   const { data, isLoading, refetch } = useQuery<StatisticsApiResponse>({
-    queryKey: ['admin-statistics', startDate, endDate],
-    queryFn: () =>
-      getAdminStatistics({
+    queryKey: ['admin-statistics', startDate, endDate, selectedCriterion],
+    queryFn: () => {
+      const params: any = {
         startYearMonth: dayjs(startDate).format('YYYY.MM'),
         endYearMonth: dayjs(endDate).format('YYYY.MM'),
-      }),
+      }
+
+      // 선택된 기준에 따라 필터 적용
+      if (selectedCriterion === 'applied') {
+        params.isApplied = true
+      } else if (selectedCriterion === 'arrived') {
+        params.isArrived = true
+      } else if (selectedCriterion === 'completed') {
+        params.isCompleted = true
+      }
+
+      return getAdminStatistics(params)
+    },
     enabled: !!startDate && !!endDate && !error,
   })
+
+  // 날짜 유효성 검사 함수
+  const validateDates = (s: string | null, e: string | null): boolean => {
+    setError('')
+    // dayjs strict 포맷 검사
+    if (s && !dayjs(s.trim(), 'YYYY.MM.DD', true).isValid()) {
+      setError('OS오류 PU: 날짜 형식이 올바르지 않습니다. 형식: yyyy.mm.dd')
+      return false
+    }
+    if (e && !dayjs(e.trim(), 'YYYY.MM.DD', true).isValid()) {
+      setError('OS오류 PU: 날짜 형식이 올바르지 않습니다. 형식: yyyy.mm.dd')
+      return false
+    }
+    // 미래 날짜 검사
+    if (s && dayjs(s).isAfter(today, 'day')) {
+      setError('OS오류 PU: 미래 날짜를 선택할 수 없습니다.')
+      return false
+    }
+    if (e && dayjs(e).isAfter(today, 'day')) {
+      setError('OS오류 PU: 미래 날짜를 선택할 수 없습니다.')
+      return false
+    }
+    // 시작 > 종료 검사
+    if (s && e && dayjs(s).isAfter(dayjs(e), 'day')) {
+      setError('OS오류 PU: 시작일은 종료일보다 빠르거나 같아야 합니다.')
+      return false
+    }
+    // 1년 초과 검사
+    if (s && e && dayjs(e).diff(dayjs(s), 'year', true) > 1) {
+      setError('OS오류 PU: 최근 1년 자료만 조회 가능합니다.')
+      return false
+    }
+    return true
+  }
 
   // AdminSearchBar에서 기간 변경 핸들러
   const handleSearch = ({
@@ -57,120 +94,213 @@ export const Statics = () => {
     startDate: string | null
     endDate: string | null
   }) => {
-    setError('')
-    // 날짜 형식 검사
-    if (s && !/^\d{4}\.\d{2}\.\d{2}$/.test(s)) {
-      setError('OS오류 PU: 날짜 형식이 올바르지 않습니다. 형식: yyyy.mm.dd')
-      return
-    }
-    if (e && !/^\d{4}\.\d{2}\.\d{2}$/.test(e)) {
-      setError('OS오류 PU: 날짜 형식이 올바르지 않습니다. 형식: yyyy.mm.dd')
-      return
-    }
-    // 미래 날짜 검사
-    if (s && dayjs(s).isAfter(today, 'day')) {
-      setError('OS오류 PU: 미래 날짜를 선택할 수 없습니다.')
-      return
-    }
-    if (e && dayjs(e).isAfter(today, 'day')) {
-      setError('OS오류 PU: 미래 날짜를 선택할 수 없습니다.')
-      return
-    }
-    // 시작 > 종료 검사
-    if (s && e && dayjs(s).isAfter(dayjs(e), 'day')) {
-      setError('OS오류 PU: 시작일은 종료일보다 빠르거나 같아야 합니다.')
-      return
-    }
-    // 1년 초과 검사
-    if (s && e && dayjs(e).diff(dayjs(s), 'year', true) > 1) {
-      setError('OS오류 PU: 최근 1년 자료만 조회 가능합니다.')
-      return
-    }
+    if (!validateDates(s, e)) return
+
     setStartDate(s || defaultStart.format('YYYY.MM.DD'))
     setEndDate(e || defaultEnd.format('YYYY.MM.DD'))
     refetch()
   }
 
-  // 표 데이터 변환 (타입 안전)
-  const stats: Statistic[] = Array.isArray(data?.data?.statistics)
-    ? data.data.statistics!
-    : []
+  // 빠른 필터 버튼 핸들러
+  const handleQuickFilter = (
+    filterType: 'all' | 'today' | '1month' | '3months' | '6months' | '1year'
+  ) => {
+    let newStartDate: string
+    let newEndDate: string
 
-  // Mock 데이터 - 실제로는 API에서 가져와야 함 (이미지 기준)
-  const mockDonutData = {
-    applyCompleted: {
-      spring: {
-        count: 144, // 60% of 240
-        books: 360,
-        pages: 182254000,
-        avgPages: 506,
-        avgPrice: 5000,
-      },
-      none: {
-        count: 72, // 30% of 240
-        books: 100,
-        pages: 25211000,
-        avgPages: 252,
-        avgPrice: 3000,
-      },
-      loose: {
-        count: 24, // 10% of 240
-        books: 24,
-        pages: 15211000,
-        avgPages: 633,
-        avgPrice: 5000,
-      },
-      total: 240,
-    },
-    companyArrived: {
-      spring: {
-        count: 120,
-        books: 300,
-        pages: 150000000,
-        avgPages: 500,
-        avgPrice: 5000,
-      },
-      none: {
-        count: 60,
-        books: 80,
-        pages: 20000000,
-        avgPages: 250,
-        avgPrice: 3000,
-      },
-      loose: {
-        count: 20,
-        books: 20,
-        pages: 12000000,
-        avgPages: 600,
-        avgPrice: 5000,
-      },
-      total: 200,
-    },
-    allCompleted: {
-      spring: {
-        count: 100,
-        books: 250,
-        pages: 125000000,
-        avgPages: 500,
-        avgPrice: 5000,
-      },
-      none: {
-        count: 50,
-        books: 70,
-        pages: 17500000,
-        avgPages: 250,
-        avgPrice: 3000,
-      },
-      loose: {
-        count: 15,
-        books: 15,
-        pages: 9000000,
-        avgPages: 600,
-        avgPrice: 5000,
-      },
-      total: 165,
-    },
+    switch (filterType) {
+      case 'all':
+        newStartDate = dayjs().subtract(1, 'year').format('YYYY.MM.DD')
+        newEndDate = today.format('YYYY.MM.DD')
+        break
+      case 'today':
+        newStartDate = today.format('YYYY.MM.DD')
+        newEndDate = today.format('YYYY.MM.DD')
+        break
+      case '1month':
+        newStartDate = today.subtract(1, 'month').format('YYYY.MM.DD')
+        newEndDate = today.format('YYYY.MM.DD')
+        break
+      case '3months':
+        newStartDate = today.subtract(3, 'month').format('YYYY.MM.DD')
+        newEndDate = today.format('YYYY.MM.DD')
+        break
+      case '6months':
+        newStartDate = today.subtract(6, 'month').format('YYYY.MM.DD')
+        newEndDate = today.format('YYYY.MM.DD')
+        break
+      case '1year':
+        newStartDate = today.subtract(1, 'year').format('YYYY.MM.DD')
+        newEndDate = today.format('YYYY.MM.DD')
+        break
+      default:
+        return
+    }
+
+    if (validateDates(newStartDate, newEndDate)) {
+      setStartDate(newStartDate)
+      setEndDate(newEndDate)
+      refetch()
+    }
   }
+
+  // 표 데이터 변환 (타입 안전)
+  const stats: Statistic[] = data?.data?.statistics || []
+
+  // 도넛 차트 데이터 생성 (API 데이터 기반)
+  const generateDonutData = () => {
+    if (!stats.length) {
+      return {
+        applyCompleted: {
+          spring: { count: 0, books: 0, pages: 0, avgPages: 0, avgPrice: 0 },
+          none: { count: 0, books: 0, pages: 0, avgPages: 0, avgPrice: 0 },
+          loose: { count: 0, books: 0, pages: 0, avgPages: 0, avgPrice: 0 },
+          total: 0,
+        },
+        companyArrived: {
+          spring: { count: 0, books: 0, pages: 0, avgPages: 0, avgPrice: 0 },
+          none: { count: 0, books: 0, pages: 0, avgPages: 0, avgPrice: 0 },
+          loose: { count: 0, books: 0, pages: 0, avgPages: 0, avgPrice: 0 },
+          total: 0,
+        },
+        allCompleted: {
+          spring: { count: 0, books: 0, pages: 0, avgPages: 0, avgPrice: 0 },
+          none: { count: 0, books: 0, pages: 0, avgPages: 0, avgPrice: 0 },
+          loose: { count: 0, books: 0, pages: 0, avgPages: 0, avgPrice: 0 },
+          total: 0,
+        },
+      }
+    }
+
+    // 통계 데이터 집계
+    const totalStats = stats.reduce(
+      (acc, stat) => ({
+        applied_count: acc.applied_count + stat.applied_count,
+        arrived_count: acc.arrived_count + stat.arrived_count,
+        completed_count: acc.completed_count + stat.completed_count,
+        spring_count: acc.spring_count + stat.spring_count,
+        raw_count: acc.raw_count + stat.raw_count,
+      }),
+      {
+        applied_count: 0,
+        arrived_count: 0,
+        completed_count: 0,
+        spring_count: 0,
+        raw_count: 0,
+      }
+    )
+
+    // 복원 옵션별 분할 (스프링, 낱장, 받지 않음)
+    const springCount = totalStats.spring_count
+    const rawCount = totalStats.raw_count
+
+    // 각 기준별 총 주문 수
+    const appliedTotal = totalStats.applied_count
+    const arrivedTotal = totalStats.arrived_count
+    const completedTotal = totalStats.completed_count
+
+    // 각 기준별 복원 옵션 분할
+    const getOptionCounts = (total: number) => {
+      if (total === 0) return { spring: 0, raw: 0, none: 0 }
+
+      const springRatio = springCount / (springCount + rawCount) || 0
+      const rawRatio = rawCount / (springCount + rawCount) || 0
+
+      return {
+        spring: Math.round(springRatio * total),
+        raw: Math.round(rawRatio * total),
+        none:
+          total -
+          Math.round(springRatio * total) -
+          Math.round(rawRatio * total),
+      }
+    }
+
+    const appliedOptions = getOptionCounts(appliedTotal)
+    const arrivedOptions = getOptionCounts(arrivedTotal)
+    const completedOptions = getOptionCounts(completedTotal)
+
+    // 평균 페이지 수와 가격 계산 (예시 값)
+    const avgPages = 500
+    const avgPrice = 5000
+
+    return {
+      applyCompleted: {
+        spring: {
+          count: appliedOptions.spring,
+          books: appliedOptions.spring,
+          pages: appliedOptions.spring * avgPages,
+          avgPages,
+          avgPrice,
+        },
+        none: {
+          count: appliedOptions.none,
+          books: appliedOptions.none,
+          pages: appliedOptions.none * avgPages,
+          avgPages,
+          avgPrice: 3000,
+        },
+        loose: {
+          count: appliedOptions.raw,
+          books: appliedOptions.raw,
+          pages: appliedOptions.raw * avgPages,
+          avgPages,
+          avgPrice,
+        },
+        total: appliedTotal,
+      },
+      companyArrived: {
+        spring: {
+          count: arrivedOptions.spring,
+          books: arrivedOptions.spring,
+          pages: arrivedOptions.spring * avgPages,
+          avgPages,
+          avgPrice,
+        },
+        none: {
+          count: arrivedOptions.none,
+          books: arrivedOptions.none,
+          pages: arrivedOptions.none * avgPages,
+          avgPages,
+          avgPrice: 3000,
+        },
+        loose: {
+          count: arrivedOptions.raw,
+          books: arrivedOptions.raw,
+          pages: arrivedOptions.raw * avgPages,
+          avgPages,
+          avgPrice,
+        },
+        total: arrivedTotal,
+      },
+      allCompleted: {
+        spring: {
+          count: completedOptions.spring,
+          books: completedOptions.spring,
+          pages: completedOptions.spring * avgPages,
+          avgPages,
+          avgPrice,
+        },
+        none: {
+          count: completedOptions.none,
+          books: completedOptions.none,
+          pages: completedOptions.none * avgPages,
+          avgPages,
+          avgPrice: 3000,
+        },
+        loose: {
+          count: completedOptions.raw,
+          books: completedOptions.raw,
+          pages: completedOptions.raw * avgPages,
+          avgPages,
+          avgPrice,
+        },
+        total: completedTotal,
+      },
+    }
+  }
+
+  const donutData = generateDonutData()
 
   const methods = useForm()
 
@@ -178,7 +308,46 @@ export const Statics = () => {
     <div className="flex w-full flex-col gap-5 rounded-xl bg-white p-5">
       <div className="mb-2 flex w-full flex-row items-center justify-between">
         <div className="h2 p-3">기간별 분석</div>
-        <div className="flex flex-1 justify-end">
+        <div className="flex flex-1 flex-col items-end gap-2">
+          {/* 빠른 필터 버튼 */}
+          <div className="flex gap-2">
+            <button
+              onClick={() => handleQuickFilter('all')}
+              className="rounded bg-gray-100 px-3 py-1 text-sm text-gray-700 hover:bg-gray-200"
+            >
+              전체
+            </button>
+            <button
+              onClick={() => handleQuickFilter('today')}
+              className="rounded bg-gray-100 px-3 py-1 text-sm text-gray-700 hover:bg-gray-200"
+            >
+              오늘
+            </button>
+            <button
+              onClick={() => handleQuickFilter('1month')}
+              className="rounded bg-gray-100 px-3 py-1 text-sm text-gray-700 hover:bg-gray-200"
+            >
+              1개월
+            </button>
+            <button
+              onClick={() => handleQuickFilter('3months')}
+              className="rounded bg-gray-100 px-3 py-1 text-sm text-gray-700 hover:bg-gray-200"
+            >
+              3개월
+            </button>
+            <button
+              onClick={() => handleQuickFilter('6months')}
+              className="rounded bg-gray-100 px-3 py-1 text-sm text-gray-700 hover:bg-gray-200"
+            >
+              6개월
+            </button>
+            <button
+              onClick={() => handleQuickFilter('1year')}
+              className="rounded bg-gray-100 px-3 py-1 text-sm text-gray-700 hover:bg-gray-200"
+            >
+              1년
+            </button>
+          </div>
           <FormProvider {...methods}>
             <AdminSearchBar
               options={[]}
@@ -260,13 +429,13 @@ export const Statics = () => {
                         {row.sign_up_count}
                       </td>
                       <td className="btn2 px-4 py-3 text-center text-gray-900">
-                        {row.order_count}
+                        {row.applied_count}
                       </td>
                       <td className="btn2 px-4 py-3 text-center text-gray-900">
-                        -
+                        {row.arrived_count}
                       </td>
                       <td className="btn2 px-4 py-3 text-center text-gray-900">
-                        -
+                        {row.completed_count}
                       </td>
                     </tr>
                   ))
@@ -281,7 +450,11 @@ export const Statics = () => {
 
         {/* 도넛 차트 및 퍼널/통계 */}
         <div className="flex items-center justify-center bg-white">
-          <DonutChart data={mockDonutData} />
+          <DonutChart
+            data={donutData}
+            selectedCriterion={selectedCriterion}
+            onCriterionChange={setSelectedCriterion}
+          />
         </div>
       </div>
     </div>

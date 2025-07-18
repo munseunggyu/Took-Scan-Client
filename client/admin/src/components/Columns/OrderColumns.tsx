@@ -6,14 +6,167 @@ import CountRow from '@/app/_components/CountRow'
 import type { Document, OrderOverView } from '@/types/api'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { ColumnDef } from '@tanstack/react-table'
-import { OrderStatusTag } from '@tookscan/components'
+
 import { formatWon } from '@tookscan/utils'
 import Link from 'next/link'
-import React from 'react'
+import React, { useRef, useEffect, useState } from 'react'
 import MemoEditModal from '@/app/_components/UserDetailModal'
 import { useModal } from '@tookscan/hooks'
 
-export const OrderColumns = (): ColumnDef<OrderOverView>[] => {
+// 주문 상태 매핑
+const orderStatusMap: Record<string, string> = {
+  APPLY_COMPLETED: '주문완료',
+  COMPANY_ARRIVED: '업체도착',
+  PAYMENT_WAITING: '결제대기',
+  PAYMENT_COMPLETED: '결제완료',
+  SCAN_IN_PROGRESS: '스캔작업',
+  SCAN_COMPLETED: '스캔완료',
+  RECOVERY_IN_PROGRESS: '복원작업',
+  POST_WAITING: '택배대기',
+  ALL_COMPLETED: '작업완료',
+}
+
+// 주문 상태별 색상 스타일
+const getStatusStyle = (status: string) => {
+  switch (status) {
+    case 'APPLY_COMPLETED':
+      return 'bg-green-100 text-green-600'
+    case 'COMPANY_ARRIVED':
+      return 'bg-blue-100 text-blue-600'
+    case 'PAYMENT_WAITING':
+      return 'bg-yellow-100 text-yellow-600'
+    case 'PAYMENT_COMPLETED':
+      return 'bg-purple-100 text-purple-600'
+    case 'SCAN_IN_PROGRESS':
+      return 'bg-orange-100 text-orange-600'
+    case 'SCAN_COMPLETED':
+      return 'bg-indigo-100 text-indigo-600'
+    case 'RECOVERY_IN_PROGRESS':
+      return 'bg-pink-100 text-pink-600'
+    case 'POST_WAITING':
+      return 'bg-gray-100 text-gray-600'
+    case 'ALL_COMPLETED':
+      return 'bg-green-100 text-green-600'
+    default:
+      return 'bg-gray-100 text-gray-600'
+  }
+}
+
+// 주문 상태 드롭다운 컴포넌트
+const OrderStatusDropdownHeader = ({
+  selectedStatus,
+  onStatusChange,
+  isOpen,
+  onToggle,
+  width = 160,
+}: {
+  selectedStatus: string
+  onStatusChange: (status: string) => void
+  isOpen: boolean
+  onToggle: () => void
+  width?: number
+}) => {
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const [dropdownPosition, setDropdownPosition] = useState({ top: 0, left: 0 })
+
+  const statusOptions = [
+    { value: 'APPLY_COMPLETED', label: '주문완료' },
+    { value: 'COMPANY_ARRIVED', label: '업체도착' },
+    { value: 'PAYMENT_WAITING', label: '결제대기' },
+    { value: 'PAYMENT_COMPLETED', label: '결제완료' },
+    { value: 'SCAN_IN_PROGRESS', label: '스캔작업' },
+    { value: 'SCAN_COMPLETED', label: '스캔완료' },
+    { value: 'RECOVERY_IN_PROGRESS', label: '복원작업' },
+    { value: 'POST_WAITING', label: '택배대기' },
+    { value: 'ALL_COMPLETED', label: '작업완료' },
+  ]
+
+  // 선택된 옵션 찾기
+  const selectedOption = statusOptions.find(
+    (option) => option.value === selectedStatus
+  )
+  const displayText = selectedOption ? selectedOption.label : '주문상태'
+
+  useEffect(() => {
+    if (isOpen && buttonRef.current) {
+      const rect = buttonRef.current.getBoundingClientRect()
+      setDropdownPosition({
+        top: rect.bottom + window.scrollY + 4,
+        left: rect.left + window.scrollX,
+      })
+    }
+  }, [isOpen])
+
+  return (
+    <>
+      <div
+        className="relative select-none"
+        style={{ minWidth: width, maxWidth: width, width }}
+      >
+        <button
+          ref={buttonRef}
+          type="button"
+          className={`flex w-full items-center justify-between rounded bg-blue-50 px-3 py-2 hover:bg-blue-100 focus:outline-none ${isOpen ? 'ring-2 ring-blue-200' : ''}`}
+          onClick={onToggle}
+          tabIndex={0}
+        >
+          <span>{displayText}</span>
+          <svg
+            className={`ml-2 h-4 w-4 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M19 9l-7 7-7-7"
+            />
+          </svg>
+        </button>
+      </div>
+
+      {isOpen && (
+        <div
+          className="fixed z-[9999] rounded border border-gray-200 bg-white shadow-lg"
+          style={{
+            top: dropdownPosition.top,
+            left: dropdownPosition.left,
+            minWidth: width,
+            maxWidth: width,
+            width,
+          }}
+        >
+          {statusOptions.map((option) => (
+            <button
+              key={option.value}
+              className={`block w-full px-4 py-2 text-left text-sm hover:bg-blue-50 ${option.value === selectedStatus ? 'bg-blue-100 font-bold text-blue-700' : ''}`}
+              onClick={() => {
+                onStatusChange(option.value)
+                onToggle()
+              }}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </>
+  )
+}
+
+export const OrderColumns = ({
+  selectedStatus,
+  onStatusChange,
+  isStatusDropdownOpen,
+  onStatusDropdownToggle,
+}: {
+  selectedStatus: string
+  onStatusChange: (status: string) => void
+  isStatusDropdownOpen: boolean
+  onStatusDropdownToggle: () => void
+}): ColumnDef<OrderOverView>[] => {
   const { openModal, closeModal } = useModal()
   const queryClient = useQueryClient()
 
@@ -108,20 +261,34 @@ export const OrderColumns = (): ColumnDef<OrderOverView>[] => {
         )
       },
     },
-    // 주문상태
+    // 주문상태 (드롭다운 헤더)
     {
       accessorKey: 'order_status',
-      header: '주문 상태',
-      cell: ({ row }) => (
-        <OrderStatusTag status={row.getValue('order_status')} />
+      header: () => (
+        <OrderStatusDropdownHeader
+          selectedStatus={selectedStatus}
+          onStatusChange={onStatusChange}
+          isOpen={isStatusDropdownOpen}
+          onToggle={onStatusDropdownToggle}
+        />
       ),
+      enableSorting: false, // 정렬 비활성화
+      cell: ({ row }) => {
+        const status = row.getValue('order_status') as string
+        const statusText = orderStatusMap[status] || status
+        const statusStyle = getStatusStyle(status)
+        return (
+          <span className={`rounded px-2 py-1 ${statusStyle}`}>
+            {statusText}
+          </span>
+        )
+      },
     },
     // 관리(버튼/태그)
     {
       accessorKey: 'manage',
       header: '관리',
       cell: ({ row }) => {
-        // 예시: 도착확인, 메일전송, PDF업로드 등 상황별 버튼/태그
         const status = row.getValue('order_status')
         if (status === 'COMPANY_ARRIVED')
           return (

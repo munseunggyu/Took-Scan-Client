@@ -14,6 +14,17 @@ import { useForm, FormProvider } from 'react-hook-form'
 import SizeDropdown from '@/app/_components/SizeDropdown'
 import type { OrderOverView } from '@/types/api'
 
+const IN_PROGRESS_STATUSES = [
+  { value: 'APPLY_COMPLETED', label: '주문완료' },
+  { value: 'COMPANY_ARRIVED', label: '업체도착' },
+  { value: 'PAYMENT_WAITING', label: '결제대기' },
+  { value: 'PAYMENT_COMPLETED', label: '결제완료' },
+  { value: 'SCAN_IN_PROGRESS', label: '스캔작업' },
+  { value: 'SCAN_COMPLETED', label: '스캔완료' },
+  { value: 'RECOVERY_IN_PROGRESS', label: '복원작업' },
+  { value: 'POST_WAITING', label: '택배대기' },
+]
+
 const OrderViewsPage = () => {
   const { searchParams, setSearchParams, reset } = orderSearchParams()
   const [pageInfo, setPageInfo] = useState({
@@ -25,6 +36,8 @@ const OrderViewsPage = () => {
 
   const [isFilterOpen, setIsFilterOpen] = useState(false)
   const [orderStatusFilter, setOrderStatusFilter] = useState('all')
+  const [selectedOrderStatus, setSelectedOrderStatus] = useState('')
+  const [isStatusDropdownOpen, setIsStatusDropdownOpen] = useState(false)
   const methods = useForm()
   const orderStatus = useSearchParams().get('order-status')
 
@@ -57,24 +70,27 @@ const OrderViewsPage = () => {
       size: searchParams.size || 10,
     })
     setOrderStatusFilter('all')
+    setSelectedOrderStatus('')
   }
 
   const restoreData = data?.data
 
   // 상태별 카운트 계산
   const getStatusCounts = () => {
-    if (!restoreData?.orders) return { inProgress: 0, completed: 0 }
+    if (!restoreData?.orders)
+      return { inProgress: 0, completed: 0, inProgressDetail: {} }
 
     const inProgressStatuses = [
+      'APPLY_COMPLETED',
+      'COMPANY_ARRIVED',
+      'PAYMENT_WAITING',
       'PAYMENT_COMPLETED',
       'SCAN_IN_PROGRESS',
       'SCAN_COMPLETED',
-    ]
-    const completedStatuses = [
       'RECOVERY_IN_PROGRESS',
       'POST_WAITING',
-      'ALL_COMPLETED',
     ]
+    const completedStatuses = ['ALL_COMPLETED']
 
     const inProgressCount = restoreData.orders.filter((order) =>
       inProgressStatuses.includes(order.order_status)
@@ -84,10 +100,25 @@ const OrderViewsPage = () => {
       completedStatuses.includes(order.order_status)
     ).length
 
-    return { inProgress: inProgressCount, completed: completedCount }
+    // 진행중 상세 카운트
+    const inProgressDetail: Record<string, number> = {}
+    inProgressStatuses.forEach((status) => {
+      inProgressDetail[status] = restoreData.orders.filter(
+        (order) => order.order_status === status
+      ).length
+    })
+
+    return {
+      inProgress: inProgressCount,
+      completed: completedCount,
+      inProgressDetail,
+    }
   }
 
-  const { inProgress, completed } = getStatusCounts()
+  const { inProgress, completed, inProgressDetail } = getStatusCounts()
+
+  // 진행중 탭 상태
+  const [inProgressTab, setInProgressTab] = useState('')
 
   // 필터링된 주문 목록
   const getFilteredOrders = () => {
@@ -95,25 +126,43 @@ const OrderViewsPage = () => {
 
     let filteredOrders = restoreData.orders
 
-    // 상태별 필터링
+    // 상태별 필터링 (기존 로직)
     switch (orderStatusFilter) {
       case 'inProgress':
         filteredOrders = filteredOrders.filter((order) =>
-          ['PAYMENT_COMPLETED', 'SCAN_IN_PROGRESS', 'SCAN_COMPLETED'].includes(
-            order.order_status
-          )
+          [
+            'APPLY_COMPLETED',
+            'COMPANY_ARRIVED',
+            'PAYMENT_WAITING',
+            'PAYMENT_COMPLETED',
+            'SCAN_IN_PROGRESS',
+            'SCAN_COMPLETED',
+            'RECOVERY_IN_PROGRESS',
+            'POST_WAITING',
+          ].includes(order.order_status)
         )
+        // 진행중 탭이 선택된 경우 해당 상태만 필터링
+        if (inProgressTab) {
+          filteredOrders = filteredOrders.filter(
+            (order) => order.order_status === inProgressTab
+          )
+        }
         break
       case 'completed':
         filteredOrders = filteredOrders.filter((order) =>
-          ['RECOVERY_IN_PROGRESS', 'POST_WAITING', 'ALL_COMPLETED'].includes(
-            order.order_status
-          )
+          ['ALL_COMPLETED'].includes(order.order_status)
         )
         break
       default:
         // 전체는 필터링하지 않음
         break
+    }
+
+    // 주문 상태 필터링 (드롭다운 필터)
+    if (isFilterOpen && selectedOrderStatus) {
+      filteredOrders = filteredOrders.filter(
+        (order) => order.order_status === selectedOrderStatus
+      )
     }
 
     // 검색어 필터링
@@ -185,6 +234,19 @@ const OrderViewsPage = () => {
     }
   }, [])
 
+  // 주문 상태 드롭다운 핸들러
+  const handleStatusChange = (status: string) => {
+    setSelectedOrderStatus(status)
+    // 필터가 열려있을 때만 실제 필터링 적용
+    if (isFilterOpen) {
+      // 여기서 실제 필터링 로직이 적용됨 (getFilteredOrders에서 처리)
+    }
+  }
+
+  const handleStatusDropdownToggle = () => {
+    setIsStatusDropdownOpen(!isStatusDropdownOpen)
+  }
+
   return (
     <div className="flex flex-1 flex-col">
       {/* 주문 상태 필터 및 검색/필터/사이즈 드롭다운 */}
@@ -197,7 +259,10 @@ const OrderViewsPage = () => {
                 name="orderStatus"
                 value="all"
                 checked={orderStatusFilter === 'all'}
-                onChange={(e) => setOrderStatusFilter(e.target.value)}
+                onChange={(e) => {
+                  setOrderStatusFilter(e.target.value)
+                  setInProgressTab('')
+                }}
                 className="text-blue-primary"
               />
               <span className="text-sm font-medium">전체 {totalCount}</span>
@@ -208,7 +273,10 @@ const OrderViewsPage = () => {
                 name="orderStatus"
                 value="inProgress"
                 checked={orderStatusFilter === 'inProgress'}
-                onChange={(e) => setOrderStatusFilter(e.target.value)}
+                onChange={(e) => {
+                  setOrderStatusFilter(e.target.value)
+                  setInProgressTab('')
+                }}
                 className="text-blue-primary"
               />
               <span className="text-sm font-medium">진행중 {inProgress}</span>
@@ -219,13 +287,40 @@ const OrderViewsPage = () => {
                 name="orderStatus"
                 value="completed"
                 checked={orderStatusFilter === 'completed'}
-                onChange={(e) => setOrderStatusFilter(e.target.value)}
+                onChange={(e) => {
+                  setOrderStatusFilter(e.target.value)
+                  setInProgressTab('')
+                }}
                 className="text-blue-primary"
               />
               <span className="text-sm font-medium">완료 {completed}</span>
             </label>
           </div>
         </div>
+
+        {/* 진행중 상태 탭 바 */}
+        {orderStatusFilter === 'inProgress' && (
+          <div className="mb-4 flex flex-wrap gap-2">
+            {IN_PROGRESS_STATUSES.map((status) => (
+              <button
+                key={status.value}
+                className={`rounded border px-4 py-2 text-sm font-medium transition-colors ${inProgressTab === status.value ? 'border-blue-400 bg-blue-100 text-blue-700' : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50'}`}
+                onClick={() => setInProgressTab(status.value)}
+              >
+                {status.label}{' '}
+                <span className="ml-1 text-blue-500">
+                  {inProgressDetail[status.value] || 0}
+                </span>
+              </button>
+            ))}
+            <button
+              className={`rounded border px-4 py-2 text-sm font-medium transition-colors ${inProgressTab === '' ? 'border-blue-400 bg-blue-100 text-blue-700' : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50'}`}
+              onClick={() => setInProgressTab('')}
+            >
+              전체
+            </button>
+          </div>
+        )}
 
         {/* 검색 및 기간 필터 */}
         <div className="mb-6">
@@ -282,7 +377,15 @@ const OrderViewsPage = () => {
             </div>
           )}
 
-          <DataTable data={restoreOrder || []} columns={OrderColumns()} />
+          <DataTable
+            data={restoreOrder || []}
+            columns={OrderColumns({
+              selectedStatus: selectedOrderStatus,
+              onStatusChange: handleStatusChange,
+              isStatusDropdownOpen: isStatusDropdownOpen,
+              onStatusDropdownToggle: handleStatusDropdownToggle,
+            })}
+          />
 
           {/* 페이지네이션 */}
           <div className="flex justify-center">

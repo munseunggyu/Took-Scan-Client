@@ -39,13 +39,19 @@ export const AdminSearchBar = ({
   options,
   searchType: initialSearchType,
   searchQuery: initialSearchQuery,
+  startDate: initialStartDate,
+  endDate: initialEndDate,
   initialValues,
   variant = 'default',
   onSearch,
   onReset,
 }: Props) => {
-  const [startDate, setStartDate] = useState<Date | null>(null)
-  const [endDate, setEndDate] = useState<Date | null>(null)
+  const [startDate, setStartDate] = useState<Date | null>(
+    initialStartDate ? new Date(initialStartDate.replace(/\./g, '-')) : null
+  )
+  const [endDate, setEndDate] = useState<Date | null>(
+    initialEndDate ? new Date(initialEndDate.replace(/\./g, '-')) : null
+  )
   const [searchType, setSearchType] = useState(initialSearchType)
   const [searchQuery, setSearchQuery] = useState(initialSearchQuery)
   const { setValue } = useFormContext()
