@@ -316,3 +316,119 @@ export const getAdminStatistics = async ({
   })
   return response.json()
 }
+
+export const patchDeliveryInfo = async (
+  deliveryId: string,
+  payload: {
+    receiver_name: string
+    phone_number: string
+    address: {
+      address_name: string
+      region_1depth_name: string
+      region_2depth_name: string
+      region_3depth_name: string
+      region_4depth_name?: string
+      address_detail: string
+      longitude: number
+      latitude: number
+    }
+    request?: string
+    tracking_number?: string
+    email: string
+  }
+): Promise<void> => {
+  const response = await httpInstance.put(`admins/deliveries/${deliveryId}`, {
+    json: payload,
+  })
+  return response.json()
+}
+
+export const sendPDF = async (id: string): Promise<void> => {
+  await httpInstance.post(`admins/orders/${id}/send-pdfs`, {
+    json: {},
+  })
+}
+
+export const sendPDFFile = async (id: string): Promise<void> => {
+  const response = await httpInstance.post(`admins/orders/${id}/send-pdfs`)
+  return response.json()
+}
+
+export const postChangeOrderStatus = async ({
+  order_ids,
+  status,
+}: {
+  order_ids: string[]
+  status: OrderStatus
+}): Promise<{
+  order_ids: string[]
+}> => {
+  const response = await httpInstance.post('admins/orders/status', {
+    json: {
+      order_ids,
+      status,
+    },
+  })
+  return {
+    ...response.json(),
+    order_ids,
+  }
+}
+
+// Terms 관련 타입 정의
+export interface Term {
+  id: string
+  type: string
+  title: string
+  content: string
+  is_required: boolean
+  is_visible: boolean
+  sort_order: number
+}
+
+export interface TermsResponse {
+  success: boolean
+  data: {
+    terms: Term[]
+  }
+}
+
+export interface TermPostResponse {
+  error?: boolean
+  data: {
+    id: string
+  }
+}
+
+// Terms 관련 API
+export const fetchTerms = async (type: string): Promise<TermsResponse> => {
+  const response = await httpInstance.get('admins/terms/overviews', {
+    searchParams: {
+      type,
+    },
+  })
+
+  return response.json()
+}
+
+export const putTerms = async (terms: Term[]) => {
+  return httpInstance.put('admins/terms', {
+    json: {
+      terms,
+    },
+  })
+}
+
+export const postTerms = async (term: {
+  type: string
+  title: string
+  content: string
+  is_required: boolean
+  is_visible: boolean
+}): Promise<TermPostResponse> => {
+  const response = await httpInstance.post('admins/terms', {
+    json: term,
+  })
+
+  return response.json()
+}

@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import { Checkbox } from '@tookscan/components'
-import { Button } from '@tookscan/components'
 
 interface FunnelOptionData {
   count: number

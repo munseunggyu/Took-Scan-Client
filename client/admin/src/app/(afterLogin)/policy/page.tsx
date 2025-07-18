@@ -1,6 +1,6 @@
 'use client'
 
-import { fetchTerms, postTerms, putTerms } from '@/api'
+import { fetchTerms, postTerms, putTerms } from '@/api/orders/apis'
 import { TapBar } from '@/components'
 import type { Term } from '@/types'
 import { TermsType } from '@/types'
@@ -49,6 +49,7 @@ const PolicyPage = () => {
       setTermsData(
         data.data.terms.map((item) => ({
           ...item,
+          type: item.type as TermsType,
         }))
       )
     }

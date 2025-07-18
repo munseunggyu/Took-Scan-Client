@@ -8,8 +8,8 @@ import { CompanyDeliverTable } from '@/components/Table/OrderManagementTable/Com
 import { formatDate } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
 import { useEffect, useState } from 'react'
-import type { OrderStatus } from '../../../../../../../packages/types/order'
-import { getOrderSummaries } from '../../../../api/order'
+import type { OrderStatus } from '@tookscan/types'
+import { getOrderSummaries } from '@/api/orders/apis'
 
 interface CompanyDeliver {
   orderId: string

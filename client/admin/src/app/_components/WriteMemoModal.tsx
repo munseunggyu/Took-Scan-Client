@@ -1,6 +1,6 @@
 'use client'
 
-import { postOrderMemo } from '@/api'
+import { postOrderMemo } from '@/api/orders/apis'
 import { Button, Confirm } from '@tookscan/components'
 import { useState } from 'react'
 
@@ -24,7 +24,7 @@ const WriteMemoModal = ({
   const [content, setContent] = useState('')
   const handleMemoCheck = async () => {
     try {
-      await postOrderMemo(orderId, content)
+      await postOrderMemo(orderId, content, false)
       onSuccess()
       onClose()
     } catch (error) {}

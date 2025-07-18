@@ -1,9 +1,6 @@
 'use client'
 
-import { DashBox } from '@/app/(afterLogin)/_components/Home/DashBox'
-import type { LayoutProps } from '@/types'
-import { Icon, Tag } from '@tookscan/components'
-import { AnalysisTable, DatePicker, DonutChart } from './'
+import { DonutChart } from './'
 import { AdminSearchBar } from '@/components/AdminSearchBar'
 import { useForm, FormProvider } from 'react-hook-form'
 import { useState } from 'react'
@@ -25,10 +22,6 @@ interface StatisticsApiResponse {
   data?: {
     statistics?: Statistic[]
   }
-}
-
-const Page = ({ children }: LayoutProps) => {
-  return <div className="flex flex-1 flex-col gap-6">{children}</div>
 }
 
 export const Statics = () => {
@@ -57,7 +50,13 @@ export const Statics = () => {
   })
 
   // AdminSearchBar에서 기간 변경 핸들러
-  const handleSearch = ({ startDate: s, endDate: e }: any) => {
+  const handleSearch = ({
+    startDate: s,
+    endDate: e,
+  }: {
+    startDate: string | null
+    endDate: string | null
+  }) => {
     setError('')
     // 날짜 형식 검사
     if (s && !/^\d{4}\.\d{2}\.\d{2}$/.test(s)) {

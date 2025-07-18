@@ -1,34 +1,19 @@
 'use client'
 
-import { postOrderStatus, postOrderMemo } from '@/api/orders/apis'
+import { postOrderMemo } from '@/api/orders/apis'
 
-import { orderSearchParams } from '@/app/(afterLogin)/_hooks'
 import CountRow from '@/app/_components/CountRow'
-import DirectionDropDown from '@/app/_components/DirectionDropDown'
 import type { Document, OrderOverView } from '@/types/api'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { ColumnDef } from '@tanstack/react-table'
-import { Icon, OrderStatusTag, PaymentLabel } from '@tookscan/components'
-
-import type { OrderStatus, PaymentMethod } from '@tookscan/types'
+import { OrderStatusTag } from '@tookscan/components'
 import { formatWon } from '@tookscan/utils'
 import Link from 'next/link'
 import React from 'react'
 import MemoEditModal from '@/app/_components/UserDetailModal'
 import { useModal } from '@tookscan/hooks'
 
-interface Props {
-  setSelectedOrder: React.Dispatch<React.SetStateAction<string[]>>
-  handleAllSelect: (type: number) => void
-  selectedOrder: string[]
-}
-
-export const OrderColumns = ({
-  handleAllSelect,
-  setSelectedOrder,
-  selectedOrder,
-}: Props): ColumnDef<OrderOverView>[] => {
-  const { searchParams, setSearchParams, onChangeSort } = orderSearchParams()
+export const OrderColumns = (): ColumnDef<OrderOverView>[] => {
   const { openModal, closeModal } = useModal()
   const queryClient = useQueryClient()
 
@@ -50,56 +35,7 @@ export const OrderColumns = ({
       console.error('Error updating order memo:', error)
     },
   })
-  const orderStatusList = [
-    {
-      label: '전체',
-      value: 'undefined',
-    },
-    {
-      label: '신청 완료',
-      value: 'APPLY_COMPLETED',
-    },
-    {
-      label: '업체 도착',
-      value: 'COMPANY_ARRIVED',
-    },
-    {
-      label: '결제 대기',
-      value: 'PAYMENT_WAITING',
-    },
-    {
-      label: '결제 완료',
-      value: 'PAYMENT_COMPLETED',
-    },
-    {
-      label: '스캔 대기',
-      value: 'SCAN_WAITING',
-    },
-    {
-      label: '스캔 중',
-      value: 'SCAN_IN_PROGRESS',
-    },
-    {
-      label: '복원 중',
-      value: 'RECOVERY_IN_PROGRESS',
-    },
-    {
-      label: '배송 대기',
-      value: 'POST_WAITING',
-    },
-    {
-      label: '작업 완료',
-      value: 'ALL_COMPLETED',
-    },
-    {
-      label: '취소 접수',
-      value: 'CANCEL',
-    },
-    {
-      label: 'A/S 접수',
-      value: 'AS',
-    },
-  ]
+
   return [
     // 주문번호
     {

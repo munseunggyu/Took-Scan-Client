@@ -1,4 +1,4 @@
-import { postChangeOrderStatus } from '@/api'
+import { postChangeOrderStatus } from '@/api/orders/apis'
 import recovery_box from '@/assets/images/recovery_box.svg'
 import type { RestoreSummaryRes } from '@/types/api'
 import { useMutation, useQueryClient } from '@tanstack/react-query'

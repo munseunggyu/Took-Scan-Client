@@ -1,6 +1,6 @@
 'use client'
 
-import { sendPDFFile } from '@/api'
+import { sendPDFFile } from '@/api/orders/apis'
 import failSendFile from '@/assets/images/failSendFile.svg'
 import sendFile from '@/assets/images/sendFile.svg'
 import successSendFile from '@/assets/images/successSendFile.svg'

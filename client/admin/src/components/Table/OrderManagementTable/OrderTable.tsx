@@ -4,23 +4,8 @@ import { DataTable } from '../DataTable'
 
 interface RestoreTableProps {
   data: OrderOverView[]
-  setSelectedOrder: React.Dispatch<React.SetStateAction<string[]>>
-  handleAllSelect: (type: number) => void
-  selectedOrder: string[]
 }
 
-export const OrderTable = ({
-  data,
-  setSelectedOrder,
-  handleAllSelect,
-  selectedOrder,
-}: RestoreTableProps) => (
-  <DataTable
-    data={data}
-    columns={OrderColumns({
-      setSelectedOrder,
-      handleAllSelect,
-      selectedOrder,
-    })}
-  />
+export const OrderTable = ({ data }: RestoreTableProps) => (
+  <DataTable data={data} columns={OrderColumns()} />
 )

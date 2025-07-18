@@ -1,6 +1,6 @@
 'use client'
 
-import { getPaymentOverview } from '@/api'
+import { getPaymentOverview } from '@/api/orders/apis'
 import RefundOrderModal from '@/app/_components/RefundOrderModal'
 import yetPay from '@/assets/images/yetPay.svg'
 import type { PaymentData } from '@/types/api'

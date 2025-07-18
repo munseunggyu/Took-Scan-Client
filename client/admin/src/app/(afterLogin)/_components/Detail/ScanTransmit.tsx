@@ -1,5 +1,5 @@
 'use client'
-import { sendPDF } from '@/api'
+import { sendPDF } from '@/api/orders/apis'
 import { getOrderDeliverOverviews, orderScanBriefs } from '@/api/orders/apis'
 import { Button } from '@tookscan/components'
 import { useParams } from 'next/navigation'

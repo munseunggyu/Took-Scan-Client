@@ -1,11 +1,9 @@
 'use client'
 import { useGetOrderOverviews } from '@/api/orders/queries'
-import DeleteOrderModal from '@/app/_components/DeleteOrderModal'
 import { Pagination } from '@/components'
 import { DataTable } from '@/components/Table/DataTable'
 import { OrderColumns } from '@/components/Columns/OrderColumns'
-import { useQueryClient } from '@tanstack/react-query'
-import { useModal } from '@tookscan/hooks'
+
 import type { OrderStatus } from '@tookscan/types'
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -17,17 +15,14 @@ import SizeDropdown from '@/app/_components/SizeDropdown'
 import type { OrderOverView } from '@/types/api'
 
 const OrderViewsPage = () => {
-  const queryClient = useQueryClient()
   const { searchParams, setSearchParams, reset } = orderSearchParams()
   const [pageInfo, setPageInfo] = useState({
     total_page: 0,
     total_item: 0,
     current_page: 0,
   })
-  const { openModal, closeModal } = useModal()
   const { data, isLoading } = useGetOrderOverviews(searchParams)
 
-  const [selectedOrder, setSelectedOrder] = useState<string[]>([])
   const [isFilterOpen, setIsFilterOpen] = useState(false)
   const [orderStatusFilter, setOrderStatusFilter] = useState('all')
   const methods = useForm()
@@ -171,38 +166,9 @@ const OrderViewsPage = () => {
   }
 
   const restoreOrder: OrderOverView[] = getFilteredOrders()
-  console.log('restoreOrder:', restoreOrder)
-
-  const sizeOptions = [
-    {
-      label: '10개씩 보기',
-      value: 10,
-    },
-    {
-      label: '20개씩 보기',
-      value: 20,
-    },
-    {
-      label: '30개씩 보기',
-      value: 30,
-    },
-  ]
 
   // 전체 필터링된 결과의 총 개수 (페이지당 보이는 개수와 무관)
   const totalCount = restoreData?.page_info?.total_item || 0
-
-  /**
-   *
-   * @param type
-   */
-  const handleAllSelect = (type: number) => {
-    if (type === 1) {
-      const currentOrders = getFilteredOrders()
-      setSelectedOrder(currentOrders.map((order) => order.order_id) || [])
-      return
-    }
-    setSelectedOrder([])
-  }
 
   useEffect(() => {
     if (!data?.data) return
@@ -212,25 +178,6 @@ const OrderViewsPage = () => {
       current_page: data.data.page_info.current_page,
     })
   }, [data])
-
-  const handleDeleteOrderModal = () => {
-    openModal(
-      <DeleteOrderModal
-        orderIds={selectedOrder}
-        onClose={closeModal}
-        onSuccess={() => {
-          setSelectedOrder([])
-          // fetchOrderList()
-          queryClient.invalidateQueries({
-            predicate: (query) => {
-              const queryKey = query.queryKey
-              return queryKey[0] === 'orders' && queryKey[1] === 'list'
-            },
-          })
-        }}
-      />
-    )
-  }
 
   useEffect(() => {
     return () => {
@@ -335,14 +282,7 @@ const OrderViewsPage = () => {
             </div>
           )}
 
-          <DataTable
-            data={restoreOrder || []}
-            columns={OrderColumns({
-              setSelectedOrder,
-              handleAllSelect,
-              selectedOrder,
-            })}
-          />
+          <DataTable data={restoreOrder || []} columns={OrderColumns()} />
 
           {/* 페이지네이션 */}
           <div className="flex justify-center">

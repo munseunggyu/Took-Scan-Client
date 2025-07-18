@@ -47,15 +47,6 @@ export const Sidebar = () => {
       : pathname.startsWith(menuPath)
   }
 
-  const handleMenuClick = (menu: (typeof menuItems)[number]) => {
-    if (menu.subItems) {
-      setOpenMenus((prev) => ({
-        ...prev,
-        [menu.name]: !prev[menu.name],
-      }))
-    }
-  }
-
   const shouldOpen = (menu: {
     name: string
     path: string

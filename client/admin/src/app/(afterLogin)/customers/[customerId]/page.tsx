@@ -38,7 +38,14 @@ export default function CustomerDetail() {
 
   const handleMemoEdit = () => {
     openModal(
-      <UserDetailModal userId={customerId as string} onClose={closeModal} />
+      <UserDetailModal
+        type="customer"
+        id={customerId as string}
+        onSave={() => {
+          // 메모 저장 후 처리
+        }}
+        onClose={closeModal}
+      />
     )
   }
 

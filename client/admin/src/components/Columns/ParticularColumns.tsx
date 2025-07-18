@@ -1,6 +1,11 @@
 'use client'
 
-import { getPdf, getScanStatus, manualPdf, postOrderScan } from '@/api'
+import {
+  getPdf,
+  getScanStatus,
+  manualPdf,
+  postOrderScan,
+} from '@/api/orders/apis'
 import FileUploadModal from '@/app/(afterLogin)/system/FileUploadModal'
 import type { RealDocument } from '@/types/api'
 import type { ColumnDef } from '@tanstack/react-table'

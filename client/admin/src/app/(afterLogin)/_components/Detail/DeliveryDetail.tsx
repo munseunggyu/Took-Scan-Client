@@ -1,5 +1,5 @@
 'use client'
-import { getOrderDeliverOverviews, patchDeliveryInfo } from '@/api'
+import { getOrderDeliverOverviews, patchDeliveryInfo } from '@/api/orders/apis'
 import { useOrderStore } from '@/stores/OrderStore' // 스토어 임포트
 import type { OrderDeliveryRes } from '@/types/api'
 import { useParams } from 'next/navigation'

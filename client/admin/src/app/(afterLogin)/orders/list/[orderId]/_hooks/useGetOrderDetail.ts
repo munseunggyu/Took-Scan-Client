@@ -1,4 +1,4 @@
-import { getOrderDetailOverviews } from '@/api'
+import { getOrderDetailOverviews } from '@/api/orders/apis'
 import { useQuery } from '@tanstack/react-query'
 
 export const useGetOrderDetail = ({ orderId }: { orderId: string }) => {

@@ -1,11 +1,9 @@
 'use client'
 
 import { orderBriefs } from '@/api/orders/apis'
-import { DashBox } from '@/app/(afterLogin)/_components/Home/DashBox'
 import { WorkStatusButton } from '@/app/(afterLogin)/_components/Home/WorkStatusButton'
 import type { OrderBriefsRes } from '@/types/api'
 import { useQuery } from '@tanstack/react-query'
-import { Icon, Tag } from '@tookscan/components'
 import type { OrderStatus } from '@tookscan/types'
 
 export const workStatusList = ({ data }: OrderBriefsRes) => [

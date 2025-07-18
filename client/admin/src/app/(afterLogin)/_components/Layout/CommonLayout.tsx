@@ -1,18 +1,10 @@
 'use client'
 
-import { Header } from '@/components'
 import type { LayoutProps } from '@/types'
 import { usePathname } from 'next/navigation'
 import { Suspense } from 'react'
 import { Sidebar } from './Sidebar'
 import Link from 'next/link'
-
-// 메뉴 구조 정의 (Sidebar와 동일)
-const menuStructure = {
-  home: { name: '홈', path: '/' },
-  customers: { name: '회원목록', path: '/customers/customersList' },
-  orders: { name: '주문목록', path: '/orders/list' },
-}
 
 // breadcrumb 아이템 타입
 interface BreadcrumbItem {
