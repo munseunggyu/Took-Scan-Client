@@ -1,6 +1,11 @@
 'use client'
 
-import { postOrderMemo } from '@/api/orders/apis'
+import {
+  postOrderMemo,
+  confirmArrival,
+  sendMail,
+  completeRecovery,
+} from '@/api/orders/apis'
 
 import CountRow from '@/app/_components/CountRow'
 import type { Document, OrderOverView } from '@/types/api'
@@ -9,6 +14,7 @@ import type { ColumnDef } from '@tanstack/react-table'
 
 import { formatWon } from '@tookscan/utils'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import React, { useRef, useEffect, useState } from 'react'
 import MemoEditModal from '@/app/_components/UserDetailModal'
 import { useModal } from '@tookscan/hooks'
@@ -25,6 +31,7 @@ const orderStatusMap: Record<string, string> = {
   RECOVERY_IN_PROGRESS: '복원작업',
   POST_WAITING: '택배대기',
   ALL_COMPLETED: '작업완료',
+  CANCEL: '주문 취소',
 }
 
 // 복원 옵션 매핑
@@ -135,6 +142,7 @@ const OrderStatusDropdownHeader = ({
     { value: 'RECOVERY_IN_PROGRESS', label: '복원작업' },
     { value: 'POST_WAITING', label: '택배대기' },
     { value: 'ALL_COMPLETED', label: '작업완료' },
+    { value: 'CANCEL', label: '주문 취소' },
   ]
 
   // 선택된 옵션 찾기
@@ -256,6 +264,7 @@ export const OrderColumns = ({
 }): ColumnDef<OrderOverView>[] => {
   const { openModal, closeModal } = useModal()
   const queryClient = useQueryClient()
+  const router = useRouter()
 
   // 주문 메모 저장 mutation
   const updateOrderMemoMutation = useMutation({
@@ -273,6 +282,39 @@ export const OrderColumns = ({
     },
     onError: (error) => {
       console.error('Error updating order memo:', error)
+    },
+  })
+
+  // 도착확인 mutation
+  const confirmArrivalMutation = useMutation({
+    mutationFn: (orderId: string) => confirmArrival(orderId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+    },
+    onError: (error) => {
+      console.error('Error confirming arrival:', error)
+    },
+  })
+
+  // 메일 전송 mutation
+  const sendMailMutation = useMutation({
+    mutationFn: (orderId: string) => sendMail(orderId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+    },
+    onError: (error) => {
+      console.error('Error sending mail:', error)
+    },
+  })
+
+  // 복원 완료 mutation
+  const completeRecoveryMutation = useMutation({
+    mutationFn: (orderId: string) => completeRecovery(orderId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+    },
+    onError: (error) => {
+      console.error('Error completing recovery:', error)
     },
   })
 
@@ -439,32 +481,109 @@ export const OrderColumns = ({
       accessorKey: 'manage',
       header: '관리',
       cell: ({ row }) => {
-        const status = row.getValue('order_status')
-        if (status === 'COMPANY_ARRIVED')
+        const status = row.getValue('order_status') as string
+        const orderId = row.original.order_id
+
+        // 도착확인 버튼 (주문완료 → 업체도착)
+        if (status === 'APPLY_COMPLETED') {
           return (
-            <span className="rounded bg-yellow-100 px-2 py-1 text-yellow-600">
+            <button
+              onClick={() => confirmArrivalMutation.mutate(orderId)}
+              className="rounded bg-yellow-100 px-3 py-1 text-sm font-medium text-yellow-700 transition-colors hover:bg-yellow-200"
+            >
               도착 확인
-            </span>
+            </button>
           )
-        if (status === 'ALL_COMPLETED')
+        }
+
+        // 견적확인/결제요청 버튼 (업체도착)
+        if (status === 'COMPANY_ARRIVED') {
+          // TODO: 견적 정보 입력 여부를 확인하는 로직 필요
+          const hasEstimate = false // 임시로 false, 실제로는 주문 데이터에서 확인
+
+          if (!hasEstimate) {
+            return (
+              <button
+                onClick={() => router.push(`/orders/edit/${orderId}`)}
+                className="rounded bg-green-100 px-3 py-1 text-sm font-medium text-green-700 transition-colors hover:bg-green-200"
+              >
+                견적 확인
+              </button>
+            )
+          } else {
+            return (
+              <button
+                onClick={() => router.push(`/orders/edit/${orderId}`)}
+                className="rounded bg-blue-100 px-3 py-1 text-sm font-medium text-blue-700 transition-colors hover:bg-blue-200"
+              >
+                결제 요청
+              </button>
+            )
+          }
+        }
+
+        // 결제대기 상태 (버튼 없음)
+        if (status === 'PAYMENT_WAITING') {
+          return <span className="text-gray-400">-</span>
+        }
+
+        // 결제완료 상태 (버튼 없음, PDF 업로드로 자동 변경)
+        if (status === 'PAYMENT_COMPLETED') {
+          return <span className="text-gray-400">-</span>
+        }
+
+        // 스캔작업 상태 (버튼 없음, 모든 PDF 업로드로 자동 변경)
+        if (status === 'SCAN_IN_PROGRESS') {
+          return <span className="text-gray-400">-</span>
+        }
+
+        // 메일전송 버튼 (스캔완료 → 복원작업)
+        if (status === 'SCAN_COMPLETED') {
           return (
-            <span className="rounded bg-green-100 px-2 py-1 text-green-600">
-              작업 완료
-            </span>
-          )
-        if (status === 'SCAN_IN_PROGRESS')
-          return (
-            <span className="rounded bg-blue-100 px-2 py-1 text-blue-600">
+            <button
+              onClick={() => sendMailMutation.mutate(orderId)}
+              className="rounded bg-blue-100 px-3 py-1 text-sm font-medium text-blue-700 transition-colors hover:bg-blue-200"
+            >
               메일 전송
-            </span>
+            </button>
           )
-        if (status === 'PAYMENT_WAITING')
+        }
+
+        // 복원완료 버튼 (복원작업 → 택배대기)
+        if (status === 'RECOVERY_IN_PROGRESS') {
           return (
-            <span className="rounded bg-gray-100 px-2 py-1 text-gray-600">
-              결제 대기
-            </span>
+            <button
+              onClick={() => completeRecoveryMutation.mutate(orderId)}
+              className="rounded bg-purple-100 px-3 py-1 text-sm font-medium text-purple-700 transition-colors hover:bg-purple-200"
+            >
+              복원 완료
+            </button>
           )
-        return <span>-</span>
+        }
+
+        // 운송장등록 버튼 (택배대기)
+        if (status === 'POST_WAITING') {
+          return (
+            <button
+              onClick={() => router.push(`/orders/edit/${orderId}`)}
+              className="rounded bg-purple-100 px-3 py-1 text-sm font-medium text-purple-700 transition-colors hover:bg-purple-200"
+            >
+              운송장 등록
+            </button>
+          )
+        }
+
+        // 작업완료 상태 (버튼 없음)
+        if (status === 'ALL_COMPLETED') {
+          return <span className="text-gray-400">-</span>
+        }
+
+        // 주문취소 상태 (버튼 없음)
+        if (status === 'CANCEL') {
+          return <span className="text-gray-400">-</span>
+        }
+
+        return <span className="text-gray-400">-</span>
       },
     },
     // PDF 발송일

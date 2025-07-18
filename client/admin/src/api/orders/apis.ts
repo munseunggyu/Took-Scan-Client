@@ -527,6 +527,53 @@ export const postPaymentInfo = async ({
   return response.json()
 }
 
+// 주문 상태 변경 - 도착확인 (주문완료 → 업체도착)
+export const confirmArrival = async (
+  orderId: string
+): Promise<{
+  success: boolean
+  data: {}
+  error?: {
+    code: number
+    message: string
+  }
+}> => {
+  const response = await httpInstance.patch(`orders/${orderId}/arrival-confirm`)
+  return response.json()
+}
+
+// 주문 상태 변경 - 메일전송 (스캔완료 → 복원작업)
+export const sendMail = async (
+  orderId: string
+): Promise<{
+  success: boolean
+  data: {}
+  error?: {
+    code: number
+    message: string
+  }
+}> => {
+  const response = await httpInstance.patch(`orders/${orderId}/send-mail`)
+  return response.json()
+}
+
+// 주문 상태 변경 - 복원완료 (복원작업 → 택배대기)
+export const completeRecovery = async (
+  orderId: string
+): Promise<{
+  success: boolean
+  data: {}
+  error?: {
+    code: number
+    message: string
+  }
+}> => {
+  const response = await httpInstance.patch(
+    `orders/${orderId}/recovery-complete`
+  )
+  return response.json()
+}
+
 // 관리자 주문 일괄 취소
 export const cancelOrders = async (
   orderIds: string[]
@@ -538,10 +585,24 @@ export const cancelOrders = async (
     message: string
   }
 }> => {
+  console.log('[cancelOrders] 요청 데이터:', { orderIds })
+
+  const requestBody = {
+    orderIds: orderIds.map((id) => parseInt(id, 10)),
+  }
+
   const response = await httpInstance.patch('admins/orders/cancel', {
-    json: {
-      orderIds: orderIds.map((id) => parseInt(id, 10)),
-    },
+    json: requestBody,
   })
-  return response.json()
+
+  const result = (await response.json()) as {
+    success: boolean
+    data: {}
+    error?: {
+      code: number
+      message: string
+    }
+  }
+
+  return result
 }

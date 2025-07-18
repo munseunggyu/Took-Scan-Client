@@ -53,14 +53,18 @@ const OrderViewsPage = () => {
 
   // 주문 취소 mutation
   const cancelOrdersMutation = useMutation({
-    mutationFn: (orderIds: string[]) => cancelOrders(orderIds),
-    onSuccess: () => {
+    mutationFn: (orderIds: string[]) => {
+      console.log('[cancelOrdersMutation] 주문 취소 시작:', orderIds)
+      return cancelOrders(orderIds)
+    },
+    onSuccess: (data) => {
+      console.log('[cancelOrdersMutation] 주문 취소 성공:', data)
       queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
       setSelectedOrders([])
       closeModal()
     },
     onError: (error) => {
-      console.error('Error canceling orders:', error)
+      console.error('[cancelOrdersMutation] 주문 취소 실패:', error)
     },
   })
 
@@ -399,6 +403,16 @@ const OrderViewsPage = () => {
         {/* 진행중 상태 탭 바 */}
         {orderStatusFilter === 'inProgress' && (
           <div className="mb-4 flex items-center border-b border-gray-200">
+            <button
+              className={`px-4 py-2 text-sm font-medium transition-colors ${
+                inProgressTab === ''
+                  ? 'border-b-2 border-blue-500 text-blue-600'
+                  : 'text-gray-500 hover:text-gray-700'
+              }`}
+              onClick={() => setInProgressTab('')}
+            >
+              전체 {inProgress}
+            </button>
             {IN_PROGRESS_STATUSES.map((status) => (
               <button
                 key={status.value}
@@ -412,16 +426,6 @@ const OrderViewsPage = () => {
                 {status.label} {inProgressDetail[status.value] || 0}
               </button>
             ))}
-            <button
-              className={`px-4 py-2 text-sm font-medium transition-colors ${
-                inProgressTab === ''
-                  ? 'border-b-2 border-blue-500 text-blue-600'
-                  : 'text-gray-500 hover:text-gray-700'
-              }`}
-              onClick={() => setInProgressTab('')}
-            >
-              전체 {inProgress}
-            </button>
           </div>
         )}
 
