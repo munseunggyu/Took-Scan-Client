@@ -240,11 +240,19 @@ export const OrderColumns = ({
   onStatusChange,
   isStatusDropdownOpen,
   onStatusDropdownToggle,
+  selectedOrders,
+  onOrderSelect,
+  onSelectAll,
+  showCheckbox,
 }: {
   selectedStatus: string
   onStatusChange: (status: string) => void
   isStatusDropdownOpen: boolean
   onStatusDropdownToggle: () => void
+  selectedOrders: string[]
+  onOrderSelect: (orderId: string) => void
+  onSelectAll: () => void
+  showCheckbox: boolean
 }): ColumnDef<OrderOverView>[] => {
   const { openModal, closeModal } = useModal()
   const queryClient = useQueryClient()
@@ -268,7 +276,38 @@ export const OrderColumns = ({
     },
   })
 
-  return [
+  const columns: ColumnDef<OrderOverView>[] = []
+
+  // 체크박스 컬럼 (진행중 상태일 때만 표시)
+  if (showCheckbox) {
+    columns.push({
+      id: 'select',
+      header: ({ table }) => (
+        <input
+          type="checkbox"
+          checked={
+            selectedOrders.length === table.getFilteredRowModel().rows.length &&
+            selectedOrders.length > 0
+          }
+          onChange={onSelectAll}
+          className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+        />
+      ),
+      cell: ({ row }) => (
+        <input
+          type="checkbox"
+          checked={selectedOrders.includes(row.original.order_id)}
+          onChange={() => onOrderSelect(row.original.order_id)}
+          className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+        />
+      ),
+      enableSorting: false,
+      enableHiding: false,
+    })
+  }
+
+  // 기존 컬럼들 추가
+  columns.push(
     // 주문번호
     {
       accessorKey: 'order_number',
@@ -552,6 +591,8 @@ export const OrderColumns = ({
           </div>
         )
       },
-    },
-  ]
+    }
+  )
+
+  return columns
 }

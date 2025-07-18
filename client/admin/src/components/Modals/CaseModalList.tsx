@@ -82,11 +82,10 @@ export const CancelOrderModal = ({ icon, ...props }: any) => (
   </CaseModal>
 )
 
-export const AllCancelOrderModal = ({ icon, ...props }: any) => (
+export const AllCancelOrderModal = ({ icon, message, ...props }: any) => (
   <CaseModal
     title="일괄 주문 취소"
-    message="총 N건의 주문 상태를 
-주문취소로 변경합니다."
+    message={message || '총 N건의 주문 상태를 \n주문취소로 변경합니다.'}
     rightButtonType="danger"
     {...props}
   >

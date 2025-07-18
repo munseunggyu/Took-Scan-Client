@@ -3,6 +3,11 @@ import { useGetOrderOverviews } from '@/api/orders/queries'
 import { Pagination } from '@/components'
 import { DataTable } from '@/components/Table/DataTable'
 import { OrderColumns } from '@/components/Columns/OrderColumns'
+import { cancelOrders } from '@/api/orders/apis'
+import {
+  CancelOrderModal,
+  AllCancelOrderModal,
+} from '@/components/Modals/CaseModalList'
 
 import type { OrderStatus } from '@tookscan/types'
 import { useSearchParams } from 'next/navigation'
@@ -13,6 +18,8 @@ import { FilterButton } from '@/components/FilterButton'
 import { useForm, FormProvider } from 'react-hook-form'
 import SizeDropdown from '@/app/_components/SizeDropdown'
 import type { OrderOverView } from '@/types/api'
+import { useModal } from '@tookscan/hooks'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 const IN_PROGRESS_STATUSES = [
   { value: 'APPLY_COMPLETED', label: '주문완료' },
@@ -33,13 +40,29 @@ const OrderViewsPage = () => {
     current_page: 0,
   })
   const { data, isLoading } = useGetOrderOverviews(searchParams)
+  const { openModal, closeModal } = useModal()
+  const queryClient = useQueryClient()
 
   const [isFilterOpen, setIsFilterOpen] = useState(false)
   const [orderStatusFilter, setOrderStatusFilter] = useState('all')
   const [selectedOrderStatus, setSelectedOrderStatus] = useState('')
   const [isStatusDropdownOpen, setIsStatusDropdownOpen] = useState(false)
+  const [selectedOrders, setSelectedOrders] = useState<string[]>([])
   const methods = useForm()
   const orderStatus = useSearchParams().get('order-status')
+
+  // 주문 취소 mutation
+  const cancelOrdersMutation = useMutation({
+    mutationFn: (orderIds: string[]) => cancelOrders(orderIds),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+      setSelectedOrders([])
+      closeModal()
+    },
+    onError: (error) => {
+      console.error('Error canceling orders:', error)
+    },
+  })
 
   useEffect(() => {
     if (orderStatus) {
@@ -71,6 +94,7 @@ const OrderViewsPage = () => {
     })
     setOrderStatusFilter('all')
     setSelectedOrderStatus('')
+    setSelectedOrders([])
   }
 
   const restoreData = data?.data
@@ -247,6 +271,51 @@ const OrderViewsPage = () => {
     setIsStatusDropdownOpen(!isStatusDropdownOpen)
   }
 
+  // 체크박스 핸들러
+  const handleOrderSelect = (orderId: string) => {
+    setSelectedOrders((prev) =>
+      prev.includes(orderId)
+        ? prev.filter((id) => id !== orderId)
+        : [...prev, orderId]
+    )
+  }
+
+  const handleSelectAll = () => {
+    if (selectedOrders.length === restoreOrder.length) {
+      setSelectedOrders([])
+    } else {
+      setSelectedOrders(restoreOrder.map((order) => order.order_id))
+    }
+  }
+
+  // 주문 취소 핸들러
+  const handleCancelOrders = () => {
+    if (selectedOrders.length === 0) return
+
+    if (selectedOrders.length === 1) {
+      // 단일 주문 취소
+      openModal(
+        <CancelOrderModal
+          onLeftClick={closeModal}
+          onRightClick={() => {
+            cancelOrdersMutation.mutate(selectedOrders)
+          }}
+        />
+      )
+    } else {
+      // 다중 주문 취소
+      openModal(
+        <AllCancelOrderModal
+          message={`총 ${selectedOrders.length}건의 주문 상태를\n주문취소로 변경합니다.`}
+          onLeftClick={closeModal}
+          onRightClick={() => {
+            cancelOrdersMutation.mutate(selectedOrders)
+          }}
+        />
+      )
+    }
+  }
+
   return (
     <div className="flex flex-1 flex-col">
       {/* 주문 상태 필터 및 검색/필터/사이즈 드롭다운 */}
@@ -262,6 +331,7 @@ const OrderViewsPage = () => {
                 onChange={(e) => {
                   setOrderStatusFilter(e.target.value)
                   setInProgressTab('')
+                  setSelectedOrders([])
                 }}
                 className="text-blue-primary"
               />
@@ -276,6 +346,7 @@ const OrderViewsPage = () => {
                 onChange={(e) => {
                   setOrderStatusFilter(e.target.value)
                   setInProgressTab('')
+                  setSelectedOrders([])
                 }}
                 className="text-blue-primary"
               />
@@ -290,6 +361,7 @@ const OrderViewsPage = () => {
                 onChange={(e) => {
                   setOrderStatusFilter(e.target.value)
                   setInProgressTab('')
+                  setSelectedOrders([])
                 }}
                 className="text-blue-primary"
               />
@@ -297,30 +369,6 @@ const OrderViewsPage = () => {
             </label>
           </div>
         </div>
-
-        {/* 진행중 상태 탭 바 */}
-        {orderStatusFilter === 'inProgress' && (
-          <div className="mb-4 flex flex-wrap gap-2">
-            {IN_PROGRESS_STATUSES.map((status) => (
-              <button
-                key={status.value}
-                className={`rounded border px-4 py-2 text-sm font-medium transition-colors ${inProgressTab === status.value ? 'border-blue-400 bg-blue-100 text-blue-700' : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50'}`}
-                onClick={() => setInProgressTab(status.value)}
-              >
-                {status.label}{' '}
-                <span className="ml-1 text-blue-500">
-                  {inProgressDetail[status.value] || 0}
-                </span>
-              </button>
-            ))}
-            <button
-              className={`rounded border px-4 py-2 text-sm font-medium transition-colors ${inProgressTab === '' ? 'border-blue-400 bg-blue-100 text-blue-700' : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50'}`}
-              onClick={() => setInProgressTab('')}
-            >
-              전체
-            </button>
-          </div>
-        )}
 
         {/* 검색 및 기간 필터 */}
         <div className="mb-6">
@@ -348,12 +396,49 @@ const OrderViewsPage = () => {
           </FormProvider>
         </div>
 
+        {/* 진행중 상태 탭 바 */}
+        {orderStatusFilter === 'inProgress' && (
+          <div className="mb-4 flex items-center border-b border-gray-200">
+            {IN_PROGRESS_STATUSES.map((status) => (
+              <button
+                key={status.value}
+                className={`px-4 py-2 text-sm font-medium transition-colors ${
+                  inProgressTab === status.value
+                    ? 'border-b-2 border-blue-500 text-blue-600'
+                    : 'text-gray-500 hover:text-gray-700'
+                }`}
+                onClick={() => setInProgressTab(status.value)}
+              >
+                {status.label} {inProgressDetail[status.value] || 0}
+              </button>
+            ))}
+            <button
+              className={`px-4 py-2 text-sm font-medium transition-colors ${
+                inProgressTab === ''
+                  ? 'border-b-2 border-blue-500 text-blue-600'
+                  : 'text-gray-500 hover:text-gray-700'
+              }`}
+              onClick={() => setInProgressTab('')}
+            >
+              전체 {inProgress}
+            </button>
+          </div>
+        )}
+
         {/* 결과 요약 및 필터 옵션 */}
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <h3 className="h3">총</h3>
             <div className="h3 text-blue-primary">{totalCount || 0}</div>
             <h3 className="h3">건</h3>
+            {orderStatusFilter === 'inProgress' &&
+              selectedOrders.length > 0 && (
+                <>
+                  <span className="text-gray-500">
+                    {selectedOrders.length}개 선택
+                  </span>
+                </>
+              )}
           </div>
           <div className="flex items-center gap-2">
             <FilterButton
@@ -366,6 +451,15 @@ const OrderViewsPage = () => {
                 setSearchParams({ size: value })
               }}
             />
+            {orderStatusFilter === 'inProgress' && (
+              <button
+                onClick={handleCancelOrders}
+                disabled={selectedOrders.length === 0}
+                className="rounded border border-red-500 bg-white px-4 py-2 text-sm font-medium text-red-500 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                주문 취소
+              </button>
+            )}
           </div>
         </div>
 
@@ -384,6 +478,10 @@ const OrderViewsPage = () => {
               onStatusChange: handleStatusChange,
               isStatusDropdownOpen: isStatusDropdownOpen,
               onStatusDropdownToggle: handleStatusDropdownToggle,
+              selectedOrders: selectedOrders,
+              onOrderSelect: handleOrderSelect,
+              onSelectAll: handleSelectAll,
+              showCheckbox: orderStatusFilter === 'inProgress',
             })}
           />
 

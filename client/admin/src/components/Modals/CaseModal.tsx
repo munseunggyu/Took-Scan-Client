@@ -26,13 +26,17 @@ export const CaseModal: React.FC<CaseModalProps> = ({
   children,
 }) => {
   return (
-    <div className="w-full max-w-[380px] rounded-3xl bg-white p-0 shadow-xl">
-      <div className="flex flex-col items-center rounded-3xl bg-white px-6 pb-6 pt-8">
+    <div className="w-full items-center justify-center">
+      <div className="flex flex-col bg-white">
         <div className="mb-2 text-center text-lg font-semibold text-gray-800">
           {title}
         </div>
         <div className="mb-4 w-full border-b border-gray-200" />
-        {children && <div className="mb-2 flex justify-center">{children}</div>}
+        {children && (
+          <div className="mb-2 flex justify-center px-6 pb-8 pt-8">
+            {children}
+          </div>
+        )}
         <div className="mb-8 flex min-h-[24px] items-center justify-center text-center text-base font-medium text-gray-700">
           {message}
         </div>

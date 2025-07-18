@@ -526,3 +526,22 @@ export const postPaymentInfo = async ({
   })
   return response.json()
 }
+
+// 관리자 주문 일괄 취소
+export const cancelOrders = async (
+  orderIds: string[]
+): Promise<{
+  success: boolean
+  data: {}
+  error?: {
+    code: number
+    message: string
+  }
+}> => {
+  const response = await httpInstance.patch('admins/orders/cancel', {
+    json: {
+      orderIds: orderIds.map((id) => parseInt(id, 10)),
+    },
+  })
+  return response.json()
+}
