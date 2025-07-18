@@ -13,6 +13,7 @@ interface WroteMemoModalProps {
   onClose: () => void
   onSuccess: () => void
   memo?: string
+  isAsInProgress?: boolean
 }
 
 // DeleteOrderModal과 거의 똑같이 작성했습니다
@@ -22,9 +23,12 @@ const WriteMemoModal = ({
   onClose,
   onSuccess,
   memo: initialMemo,
+  isAsInProgress: initialIsAsInProgress,
 }: WroteMemoModalProps) => {
   const [memo, setMemo] = useState(initialMemo || '')
-  const [isAsInProgress, setIsAsInProgress] = useState(false)
+  const [isAsInProgress, setIsAsInProgress] = useState(
+    initialIsAsInProgress || false
+  )
   const { mutate: postOrderMemo } = usePostOrderMemo(orderId)
   const handleMemoCheck = async () => {
     if (!memo) {
@@ -34,7 +38,7 @@ const WriteMemoModal = ({
       postOrderMemo({
         orderId,
         content: memo || '',
-        isAsInProgress: false,
+        isAsInProgress,
       })
       onSuccess()
       onClose()

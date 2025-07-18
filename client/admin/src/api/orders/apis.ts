@@ -257,9 +257,14 @@ export const getPdf = async (documentId: string): Promise<PdfResponse> => {
 }
 
 // 수동 파일 등록
-export const manualPdf = async (documentId: string, file: File) => {
+export const manualPdf = async (documentId: string, files: File[]) => {
   const formData = new FormData()
-  formData.append('file', file)
+
+  // 여러 파일을 FormData에 추가
+  files.forEach((file) => {
+    formData.append(`file`, file)
+  })
+
   const response = await httpInstance.post(
     `admins/documents/${documentId}/pdfs`,
     {

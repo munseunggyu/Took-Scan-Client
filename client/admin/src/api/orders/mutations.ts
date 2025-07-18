@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { OrderStatus } from '@tookscan/types'
 import {
   deleteOrder,
+  manualPdf,
   orderKeys,
   patchPaymentRequest,
   postOrderMemo,
@@ -69,6 +70,26 @@ export const useDeleteOrder = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: orderKeys.all,
+        type: 'all',
+      })
+    },
+  })
+}
+
+// pdf 수동 업로드
+export const useManualPdf = (orderId: string) => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({
+      documentId,
+      files,
+    }: {
+      documentId: string
+      files: File[]
+    }) => manualPdf(documentId, files),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: orderKeys.detail(orderId),
         type: 'all',
       })
     },

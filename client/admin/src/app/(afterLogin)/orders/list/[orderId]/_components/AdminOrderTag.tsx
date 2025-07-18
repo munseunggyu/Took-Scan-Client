@@ -17,7 +17,7 @@ const tagStyles = {
     default: 'p-4 bg-red-50 text-red-500  text-notification-dark btn2 w-fit',
   },
   PAYMENT_COMPLETED: {
-    label: '결제 완료',
+    label: '스캔 작업 필요',
     default: 'bg-success-light  bg-opacity-20 text-success-dark btn2 w-fit p-4',
   },
   SCAN_WAITING: {

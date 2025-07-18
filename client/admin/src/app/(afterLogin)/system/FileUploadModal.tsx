@@ -9,40 +9,59 @@ import { useRef, useState } from 'react'
 
 interface FileUploadModalProps {
   setUploadedFileName?: (fileName: string) => void
-  onUpload?: (file: File) => void
+  onUpload?: (files: File[]) => void
 }
 
 const FileUploadModal = ({
   setUploadedFileName,
   onUpload,
 }: FileUploadModalProps) => {
+  const multiple = true
   const { closeModal } = useModal()
-  const [selectedFile, setSelectedFile] = useState<File | null>(null)
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([])
   const fileInputRef = useRef<HTMLInputElement | null>(null)
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0]
-    if (file && file.type === 'application/pdf') {
-      setSelectedFile(file)
+    const files = Array.from(event.target.files || [])
+    const pdfFiles = files.filter((file) => file.type === 'application/pdf')
+
+    if (multiple) {
+      setSelectedFiles((prev) => [...prev, ...pdfFiles])
+    } else {
+      setSelectedFiles(pdfFiles.slice(0, 1))
     }
   }
 
   const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
     event.preventDefault()
-    const file = event.dataTransfer.files[0]
-    if (file && file.type === 'application/pdf') {
-      setSelectedFile(file)
+    const files = Array.from(event.dataTransfer.files)
+    const pdfFiles = files.filter((file) => file.type === 'application/pdf')
+
+    if (multiple) {
+      setSelectedFiles((prev) => [...prev, ...pdfFiles])
+    } else {
+      setSelectedFiles(pdfFiles.slice(0, 1))
     }
   }
 
+  const removeFile = (index: number) => {
+    setSelectedFiles((prev) => prev.filter((_, i) => i !== index))
+  }
+
   const handleUpload = () => {
-    if (!selectedFile) {
+    if (selectedFiles.length === 0) {
       alert('파일을 업로드해주세요.')
       return
     }
 
-    setUploadedFileName?.(selectedFile.name)
-    onUpload?.(selectedFile)
+    if (multiple) {
+      const fileNames = selectedFiles.map((file) => file.name).join(', ')
+      setUploadedFileName?.(fileNames)
+    } else {
+      setUploadedFileName?.(selectedFiles[0].name)
+    }
+
+    onUpload?.(selectedFiles)
     closeModal()
   }
 
@@ -50,9 +69,23 @@ const FileUploadModal = ({
     <div className="flex w-full max-w-lg flex-col rounded-lg bg-white p-6">
       <h2 className="text-center text-lg font-bold">파일 업로드</h2>
 
-      {selectedFile ? (
-        <div className="mt-6 flex flex-col items-center">
-          <p className="text-gray-700">{selectedFile.name}</p>
+      {selectedFiles.length > 0 ? (
+        <div className="mt-6 flex flex-col gap-2">
+          <p className="font-semibold">선택된 파일:</p>
+          {selectedFiles.map((file, index) => (
+            <div
+              key={index}
+              className="flex items-center justify-between rounded border p-2"
+            >
+              <p className="text-gray-700">{file.name}</p>
+              <button
+                onClick={() => removeFile(index)}
+                className="text-red-500 hover:text-red-700"
+              >
+                삭제
+              </button>
+            </div>
+          ))}
         </div>
       ) : (
         <>
@@ -61,7 +94,9 @@ const FileUploadModal = ({
             <div>
               <p className="font-semibold">파일 선택</p>
               <p className="text-sm text-gray-500">
-                업로드할 파일을 올려주세요.
+                {multiple
+                  ? '업로드할 파일들을 올려주세요.'
+                  : '업로드할 파일을 올려주세요.'}
               </p>
             </div>
           </div>
@@ -82,6 +117,7 @@ const FileUploadModal = ({
               ref={fileInputRef}
               type="file"
               accept="application/pdf"
+              multiple={multiple}
               className="hidden"
               id="fileUpload"
               onChange={handleFileChange}

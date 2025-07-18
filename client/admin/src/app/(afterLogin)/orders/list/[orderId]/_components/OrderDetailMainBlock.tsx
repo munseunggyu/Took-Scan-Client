@@ -1,9 +1,5 @@
 'use client'
-import {
-  useDeleteOrder,
-  useGetOrderDeliverOverviews,
-  useGetOrderDetail,
-} from '@/api/orders'
+import { useDeleteOrder, useGetOrderDetail } from '@/api/orders'
 import WriteMemoModal from '@/app/_components/WriteMemoModal'
 import { AdminAltModal, InfoField } from '@/components/common'
 import { AdminButton } from '@tookscan/components'
@@ -44,7 +40,6 @@ export const orderStatusSteps = [
 ]
 export const OrderDetailMainBlock = ({ orderId }: Props) => {
   const [editMode, setEditMode] = useState(false)
-  const { data: deliverData } = useGetOrderDeliverOverviews({ orderId })
   const { data: orderDetailData } = useGetOrderDetail({ orderId })
   const { mutateAsync: deleteOrder } = useDeleteOrder()
   const { openModal, closeModal } = useModal()
@@ -58,6 +53,7 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
         orderId={orderId}
         onSuccess={closeModal}
         memo={orderDetailData?.order_memo}
+        isAsInProgress={orderDetailData?.is_as_in_progress}
       />
     )
   }
@@ -77,6 +73,9 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
       />
     )
   }
+
+  if (!orderDetailData) return null
+
   return (
     <div>
       <OrderInfoDetail
@@ -99,32 +98,35 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
           [
             {
               label: '이름',
-              content: deliverData?.delivery_info?.receiver_name,
+              content: orderDetailData?.user?.name,
             },
           ],
           [
             {
               label: '휴대폰 번호',
-              content: formatPhone(
-                deliverData?.delivery_info?.phone_number || ''
-              ),
+              content: formatPhone(orderDetailData?.user?.phone_number || ''),
             },
             {
               label: '이메일 주소',
-              content: deliverData?.delivery_info?.email,
+              content: orderDetailData?.user?.email,
             },
           ],
           [
             {
               label: '배송지 주소',
-              content: deliverData?.delivery_info?.address?.zone_code
-                ? `(${deliverData?.delivery_info?.address?.zone_code}) / ${deliverData?.delivery_info?.address?.address_name} ${deliverData?.delivery_info?.address?.address_detail} / ${deliverData?.delivery_info?.request}`
+              content: orderDetailData?.user?.address
+                ? // ? `(${orderDetailData?.user?.address?.zone_code}) / ${orderDetailData?.user?.address?.address_name} ${orderDetailData?.user?.address?.address_detail} / ${orderDetailData?.user?.address?.request}`
+                  orderDetailData?.user?.address
                 : '-',
             },
           ],
         ]}
       />
-      <DocumentsInfo documents={orderDetailData?.documents} />
+      <DocumentsInfo
+        documents={orderDetailData?.documents}
+        orderStatus={orderDetailData?.order_status}
+        orderId={orderId}
+      />
       <OrderPriceInfo paymentInfo={orderDetailData?.payment_info} />
 
       <div>
@@ -170,9 +172,25 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
           목록
         </AdminButton>
         {orderDetailData?.order_status !== 'CANCEL' && (
-          <AdminButton className="w-[116px]" size="md" onClick={handleEditMode}>
-            {editMode ? '저장' : '수정'}
-          </AdminButton>
+          <>
+            {editMode && (
+              <AdminButton
+                className="border-error text-error w-[116px] border-[1px] bg-transparent"
+                size="md"
+                isError
+                onClick={handleEditMode}
+              >
+                수정취소
+              </AdminButton>
+            )}
+            <AdminButton
+              className="w-[116px]"
+              size="md"
+              onClick={handleEditMode}
+            >
+              {editMode ? '저장' : '수정'}
+            </AdminButton>
+          </>
         )}
         {!editMode && (
           <OrderActionButton
