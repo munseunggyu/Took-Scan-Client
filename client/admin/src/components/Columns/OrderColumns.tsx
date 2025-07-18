@@ -12,6 +12,7 @@ import Link from 'next/link'
 import React, { useRef, useEffect, useState } from 'react'
 import MemoEditModal from '@/app/_components/UserDetailModal'
 import { useModal } from '@tookscan/hooks'
+import { useGetOrderDetail } from '@/api/orders/queries'
 
 // 주문 상태 매핑
 const orderStatusMap: Record<string, string> = {
@@ -26,30 +27,85 @@ const orderStatusMap: Record<string, string> = {
   ALL_COMPLETED: '작업완료',
 }
 
-// 주문 상태별 색상 스타일
-const getStatusStyle = (status: string) => {
-  switch (status) {
-    case 'APPLY_COMPLETED':
-      return 'bg-green-100 text-green-600'
-    case 'COMPANY_ARRIVED':
-      return 'bg-blue-100 text-blue-600'
-    case 'PAYMENT_WAITING':
-      return 'bg-yellow-100 text-yellow-600'
-    case 'PAYMENT_COMPLETED':
-      return 'bg-purple-100 text-purple-600'
-    case 'SCAN_IN_PROGRESS':
-      return 'bg-orange-100 text-orange-600'
-    case 'SCAN_COMPLETED':
-      return 'bg-indigo-100 text-indigo-600'
-    case 'RECOVERY_IN_PROGRESS':
-      return 'bg-pink-100 text-pink-600'
-    case 'POST_WAITING':
-      return 'bg-gray-100 text-gray-600'
-    case 'ALL_COMPLETED':
-      return 'bg-green-100 text-green-600'
+// 복원 옵션 매핑
+const getRecoveryOptionLabel = (option: string) => {
+  switch (option) {
+    case 'SPRING':
+      return '스프링'
+    case 'RAW':
+      return '낱장'
+    case 'DISCARD':
+      return '받지 않음'
     default:
-      return 'bg-gray-100 text-gray-600'
+      return option
   }
+}
+
+// 문서 목록 모달 컴포넌트
+const DocumentListModal = ({
+  orderId,
+  isOpen,
+  onClose,
+  position,
+}: {
+  orderId: string
+  isOpen: boolean
+  onClose: () => void
+  position: { x: number; y: number }
+}) => {
+  const { data, isLoading } = useGetOrderDetail(orderId)
+  const documents = data?.data?.documents || []
+
+  if (!isOpen) return null
+
+  return (
+    <div
+      className="fixed z-[9999] rounded-xl border-2 bg-white p-4 shadow-xl"
+      style={{
+        top: position.y,
+        left: position.x,
+        minWidth: 300,
+        maxWidth: 400,
+      }}
+    >
+      <div className="mb-3 flex items-center justify-between">
+        <span className="h3">
+          총 <span className="text-blue-primary">{documents.length}</span>권
+        </span>
+        <button onClick={onClose} className="text-gray-500 hover:text-gray-700">
+          ✕
+        </button>
+      </div>
+
+      {isLoading ? (
+        <div className="py-4 text-center text-gray-500">로딩 중...</div>
+      ) : documents.length === 0 ? (
+        <div className="py-4 text-center text-gray-500">문서가 없습니다.</div>
+      ) : (
+        <div className="space-y-2">
+          {documents.map((doc, index) => (
+            <div key={doc.id} className="body3">
+              <span>
+                {index + 1}. {doc.name}
+              </span>
+              <span className="text-gray-600"> / {doc.page_count} Page</span>
+              <span className="text-gray-600">
+                {' '}
+                / {getRecoveryOptionLabel(doc.recovery_option)}
+              </span>
+              {doc.is_ocr_enabled && (
+                <span className="text-blue-600"> / OCR 사용</span>
+              )}
+              <span className="text-gray-600">
+                {' '}
+                / {formatWon(doc.recovery_option_price)}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  )
 }
 
 // 주문 상태 드롭다운 컴포넌트
@@ -156,6 +212,29 @@ const OrderStatusDropdownHeader = ({
   )
 }
 
+// 미리보기 툴팁 컴포넌트
+const MemoPreviewTooltip = ({
+  memo,
+  isAsInProgress,
+}: {
+  memo: string
+  isAsInProgress?: boolean
+}) => (
+  <div className="pointer-events-none z-[9999] min-w-[260px] max-w-xs rounded-xl border border-gray-200 bg-white p-4 shadow-xl">
+    <div className="mb-2 flex items-center gap-2">
+      <span className="h3">메모 미리보기</span>
+      <span className="flex-1" />
+      {/* 닫기 버튼은 미리보기에는 없음 */}
+    </div>
+    {isAsInProgress && (
+      <span className="mb-2 inline-block rounded bg-red-100 px-2 py-1 text-xs text-red-600">
+        AS 필요
+      </span>
+    )}
+    <div className="body3 whitespace-pre-line">{memo}</div>
+  </div>
+)
+
 export const OrderColumns = ({
   selectedStatus,
   onStatusChange,
@@ -252,12 +331,49 @@ export const OrderColumns = ({
         const documents = row.getValue('documents') as
           | { total_count: number; documents: Document[] }
           | undefined
+        const orderId = row.original.order_id
+
+        const [showDocumentModal, setShowDocumentModal] = useState(false)
+        const [modalPosition, setModalPosition] = useState({ x: 0, y: 0 })
+        const ref = useRef<HTMLDivElement>(null)
+
+        const handleMouseEnter = () => {
+          if (ref.current) {
+            const rect = ref.current.getBoundingClientRect()
+            let left = rect.left + window.scrollX
+            let top = rect.bottom + window.scrollY + 4
+            // 화면 오른쪽 오버플로우 방지
+            const modalWidth = 350
+            if (left + modalWidth > window.innerWidth - 16) {
+              left = window.innerWidth - modalWidth - 16
+            }
+            setModalPosition({ x: left, y: top })
+            setShowDocumentModal(true)
+          }
+        }
+        const handleMouseLeave = () => setShowDocumentModal(false)
+
         if (!documents || typeof documents !== 'object') return '-'
         return (
-          <CountRow
-            total_count={documents.total_count}
-            documents={documents.documents}
-          />
+          <div>
+            <div
+              ref={ref}
+              className="inline-block cursor-pointer"
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
+            >
+              <CountRow
+                total_count={documents.total_count}
+                documents={documents.documents}
+              />
+            </div>
+            <DocumentListModal
+              orderId={orderId}
+              isOpen={showDocumentModal}
+              onClose={() => setShowDocumentModal(false)}
+              position={modalPosition}
+            />
+          </div>
         )
       },
     },
@@ -276,12 +392,7 @@ export const OrderColumns = ({
       cell: ({ row }) => {
         const status = row.getValue('order_status') as string
         const statusText = orderStatusMap[status] || status
-        const statusStyle = getStatusStyle(status)
-        return (
-          <span className={`rounded px-2 py-1 ${statusStyle}`}>
-            {statusText}
-          </span>
-        )
+        return <span className="rounded px-2 py-1">{statusText}</span>
       },
     },
     // 관리(버튼/태그)
@@ -358,6 +469,29 @@ export const OrderColumns = ({
         const memo = row.getValue('memo') as string | undefined
         const orderId = row.original.order_id
 
+        const [showPreview, setShowPreview] = React.useState(false)
+        const [previewPos, setPreviewPos] = React.useState<{
+          x: number
+          y: number
+        }>({ x: 0, y: 0 })
+        const ref = React.useRef<HTMLDivElement>(null)
+
+        const handleMouseEnter = () => {
+          if (ref.current) {
+            const rect = ref.current.getBoundingClientRect()
+            let left = rect.left + window.scrollX
+            let top = rect.bottom + window.scrollY + 4
+            // 화면 오른쪽 오버플로우 방지
+            const tooltipWidth = 300
+            if (left + tooltipWidth > window.innerWidth - 16) {
+              left = window.innerWidth - tooltipWidth - 16
+            }
+            setPreviewPos({ x: left, y: top })
+            setShowPreview(true)
+          }
+        }
+        const handleMouseLeave = () => setShowPreview(false)
+
         const handleEditClick = () => {
           openModal(
             <MemoEditModal
@@ -378,7 +512,12 @@ export const OrderColumns = ({
         }
 
         return (
-          <div className="flex items-center gap-2">
+          <div
+            className="flex cursor-pointer items-center gap-2"
+            ref={ref}
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
+          >
             {isAsInProgress && (
               <span className="rounded bg-red-100 px-2 py-1 text-xs text-red-600">
                 AS 필요
@@ -393,6 +532,23 @@ export const OrderColumns = ({
             >
               편집
             </button>
+            {showPreview && memo && (
+              <div
+                style={{
+                  position: 'fixed',
+                  top: previewPos.y,
+                  left: previewPos.x,
+                  zIndex: 9999,
+                  minWidth: 260,
+                  maxWidth: 300,
+                }}
+              >
+                <MemoPreviewTooltip
+                  memo={memo}
+                  isAsInProgress={isAsInProgress}
+                />
+              </div>
+            )}
           </div>
         )
       },

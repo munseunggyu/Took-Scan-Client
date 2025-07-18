@@ -6,7 +6,6 @@ import type {
   MappedOrderSummaries,
   OrderBriefsRes,
   OrderDeliveryRes,
-  OrderDetailDocumentsRes,
   OrderDetailRes,
   OrderOverViewRes,
   OrderPatchUserInfoPayload,
@@ -20,15 +19,6 @@ import type {
   RealDocument,
   StaticSummaryRes,
 } from '.'
-
-export const getOrderDetailDocuments = async (
-  orderId: string
-): Promise<OrderDetailDocumentsRes> => {
-  const response = await httpInstance.get(
-    `admins/orders/${orderId}/documents/overviews`
-  )
-  return response.json()
-}
 
 export const getOrderDeliverOverviews = async (
   orderId: string
