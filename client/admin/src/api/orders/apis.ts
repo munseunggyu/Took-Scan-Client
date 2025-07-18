@@ -446,3 +446,17 @@ export const patchPaymentRequest = async (id: string): Promise<void> => {
   )
   return response.json()
 }
+
+// 운송장 등록
+export const patchTracking = async (payload: {
+  orderId: string
+  tracking_number: string
+}): Promise<void> => {
+  const response = await httpInstance.patch(
+    `admins/deliveries/${payload.orderId}/tracking-number`,
+    {
+      json: payload,
+    }
+  )
+  return response.json()
+}

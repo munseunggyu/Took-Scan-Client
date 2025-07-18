@@ -2,7 +2,7 @@ import type { OrderSearchType } from '@/types/api'
 import { useQuery } from '@tanstack/react-query'
 import {
   getOrderDeliverOverviews,
-  getOrderDetailDocuments,
+  getOrderDetail,
   getOrderOverviews,
   orderKeys,
 } from '.'
@@ -14,20 +14,6 @@ export const useGetOrderOverviews = (params: OrderSearchType) => {
     queryFn: () => getOrderOverviews(params),
     staleTime: 500,
     // Remove the select to return the full response
-  })
-}
-
-export const useGetOrderDetailDocuments = ({
-  orderId,
-}: {
-  orderId?: string
-}) => {
-  return useQuery({
-    queryKey: orderKeys.documents(orderId || ''),
-    queryFn: () => getOrderDetailDocuments(orderId || ''),
-    staleTime: 500,
-    enabled: !!orderId,
-    select: (data) => data.data,
   })
 }
 

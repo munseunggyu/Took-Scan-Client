@@ -5,8 +5,10 @@ import {
   manualPdf,
   orderKeys,
   patchPaymentRequest,
+  patchTracking,
   postOrderMemo,
   postOrderStatus,
+  sendPDF,
 } from '.'
 
 // mutations
@@ -90,6 +92,35 @@ export const useManualPdf = (orderId: string) => {
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: orderKeys.detail(orderId),
+        type: 'all',
+      })
+    },
+  })
+}
+
+// PDF 전송
+export const useSendPDF = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (id: string) => sendPDF(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: orderKeys.all,
+        type: 'all',
+      })
+    },
+  })
+}
+
+// 운송장 등록
+export const usePatchTracking = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (payload: { orderId: string; tracking_number: string }) =>
+      patchTracking(payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: orderKeys.all,
         type: 'all',
       })
     },

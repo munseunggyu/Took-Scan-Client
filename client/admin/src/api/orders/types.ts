@@ -198,8 +198,7 @@ export interface PaymentInfo {
   coupon_discount: number
   total_price: number
 }
-
-export type OrderDetailRes = Common<{
+export interface OrderDetail {
   order_status: OrderStatus
   order_number: string
   is_as_in_progress: boolean
@@ -220,7 +219,9 @@ export type OrderDetailRes = Common<{
     initial_documents: RealDocument[]
   }
   initial_payment_info: PaymentInfo
-}>
+}
+
+export type OrderDetailRes = Common<OrderDetail>
 
 export interface PaymentData {
   documents_price: number
