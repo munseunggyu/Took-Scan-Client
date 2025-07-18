@@ -1,30 +1,26 @@
 'use client'
 
+import type { OrderDetail } from '@/api/orders'
 import { usePatchTracking } from '@/api/orders'
 import { InfoField } from '@/components/common/InfoField'
 import { AdminButton, InputField } from '@tookscan/components'
-import type { OrderStatus } from '@tookscan/types'
 import { useState } from 'react'
 
 interface Props {
-  created_at: string
-  arroved_at: string
-  orderStatus: OrderStatus
+  orderDetailData: OrderDetail
   orderId: string
 }
 
-export const OrderBasicInfo = ({
-  created_at,
-  arroved_at,
-  orderStatus,
-  orderId,
-}: Props) => {
-  const isShowDeliveryInfo = orderStatus === 'POST_WAITING'
+export const OrderBasicInfo = ({ orderDetailData, orderId }: Props) => {
+  const isShowDeliveryInfo = orderDetailData.order_status === 'POST_WAITING'
   const [trackingNumber, setTrackingNumber] = useState<string | null>(null)
   const { mutate: patchTracking } = usePatchTracking()
   const handlePatchTracking = () => {
     if (!trackingNumber) return
-    patchTracking({ orderId, tracking_number: trackingNumber })
+    patchTracking({
+      orderId: orderId,
+      tracking_number: trackingNumber,
+    })
   }
 
   return (
@@ -32,11 +28,14 @@ export const OrderBasicInfo = ({
       title="1. 주문자 기본 정보"
       rows={[
         [
-          { label: '주문 일시', content: created_at },
-          { label: '결제 일시', content: arroved_at ?? '-' },
+          { label: '주문 일시', content: orderDetailData.created_at },
+          { label: '결제 일시', content: '-' },
         ],
         [
-          { label: '업체 도착 일시', content: '-' },
+          {
+            label: '업체 도착 일시',
+            content: orderDetailData.arrived_at ?? '-',
+          },
           { label: 'PDF 발송 일시', content: '-' },
         ],
         ...(isShowDeliveryInfo

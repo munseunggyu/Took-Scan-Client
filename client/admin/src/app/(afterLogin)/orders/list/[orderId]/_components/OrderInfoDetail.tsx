@@ -1,5 +1,6 @@
 'use client'
 
+import { usePostOrderStatus } from '@/api/orders'
 import { InfoField } from '@/components/common'
 import { OrderStatusDropdown } from '@/components/order'
 import { AdminButton } from '@tookscan/components'
@@ -11,11 +12,16 @@ interface Props {
   orderNumber?: string
   orderStatus?: OrderStatus
   editMode: boolean
+  orderId: string
 }
 const orderStatusSteps = [
   {
     label: '주문 완료',
     value: 'APPLY_COMPLETED',
+  },
+  {
+    label: '업체 도착',
+    value: 'COMPANY_ARRIVED',
   },
   {
     label: '결제 대기',
@@ -46,16 +52,27 @@ export const OrderInfoDetail = ({
   orderNumber,
   orderStatus: initialOrderStatus,
   editMode,
+  orderId,
 }: Props) => {
   const [changeMode, setChangeMode] = useState(false)
   const [orderStatus, setOrderStatus] = useState<OrderStatus>(
     initialOrderStatus || 'APPLY_COMPLETED'
   )
+  const { mutate: changeOrderStatus } = usePostOrderStatus()
   const selectedStatus = orderStatusSteps.find(
     (step) => step.value === orderStatus
   )
   const handleChangeMode = () => {
+    if (changeMode) {
+      handleChangeOrderStatus()
+    }
     setChangeMode(!changeMode)
+  }
+  const handleChangeOrderStatus = () => {
+    changeOrderStatus({
+      orderIds: [orderId],
+      status: orderStatus,
+    })
   }
   return (
     <InfoField

@@ -460,3 +460,28 @@ export const patchTracking = async (payload: {
   )
   return response.json()
 }
+
+// 일괄 업체 도착
+export const postCompanyArrived = async (orderIds: string[]): Promise<void> => {
+  const response = await httpInstance.patch('admins/orders/company-arrived', {
+    json: {
+      orderIds: orderIds,
+    },
+  })
+  return response.json()
+}
+
+// 일괄 복원 완료
+export const postRecoveryCompleted = async (
+  orderIds: string[]
+): Promise<void> => {
+  const response = await httpInstance.patch(
+    'admins/orders/recovery-completed',
+    {
+      json: {
+        order_ids: orderIds,
+      },
+    }
+  )
+  return response.json()
+}

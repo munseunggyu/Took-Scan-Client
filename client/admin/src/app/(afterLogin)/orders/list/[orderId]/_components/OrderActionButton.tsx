@@ -1,6 +1,8 @@
 import {
   usePatchPaymentRequest,
+  usePostCompanyArrived,
   usePostOrderStatus,
+  usePostRecoveryCompleted,
   useSendPDF,
 } from '@/api/orders'
 import { AdminButton } from '@tookscan/components'
@@ -21,6 +23,8 @@ export const OrderActionButton = ({
   finalPaymentAmount,
 }: Props) => {
   const { mutate: changeOrderStatus } = usePostOrderStatus()
+  const { mutate: postCompanyArrived } = usePostCompanyArrived()
+  const { mutate: postRecoveryCompleted } = usePostRecoveryCompleted()
   const { mutate: patchPaymentRequest } = usePatchPaymentRequest()
   const options = [
     {
@@ -92,6 +96,12 @@ export const OrderActionButton = ({
   const handleSendPDF = () => {
     sendPDF(orderId)
   }
+  const handlePostCompanyArrived = () => {
+    postCompanyArrived([orderId])
+  }
+  const handlePostRecoveryCompleted = () => {
+    postRecoveryCompleted([orderId])
+  }
   const handleChangeOrderStatus = () => {
     changeOrderStatus({
       orderIds: [orderId],
@@ -110,11 +120,14 @@ export const OrderActionButton = ({
         description={selectedOption?.description || ''}
         handleChangeOrderStatus={() => {
           switch (selectedOption?.value) {
+            case 'APPLY_COMPLETED':
+              handlePostCompanyArrived()
+              break
             case 'COMPANY_ARRIVED':
               handlePaymentRequest()
               break
             case 'RECOVERY_IN_PROGRESS':
-              handleSendPDF()
+              handlePostRecoveryCompleted()
               break
             case 'ALL_COMPLETED':
               handleSendPDF()

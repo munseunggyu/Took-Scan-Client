@@ -6,8 +6,10 @@ import {
   orderKeys,
   patchPaymentRequest,
   patchTracking,
+  postCompanyArrived,
   postOrderMemo,
   postOrderStatus,
+  postRecoveryCompleted,
   sendPDF,
 } from '.'
 
@@ -41,6 +43,32 @@ export const usePostOrderStatus = () => {
       orderIds: string[]
       status: OrderStatus
     }) => postOrderStatus(orderIds, status),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: orderKeys.all,
+        type: 'all',
+      })
+    },
+  })
+}
+// 일괄 업체 도착
+export const usePostCompanyArrived = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (orderIds: string[]) => postCompanyArrived(orderIds),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: orderKeys.all,
+        type: 'all',
+      })
+    },
+  })
+}
+// 일괄 복원 완료
+export const usePostRecoveryCompleted = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (orderIds: string[]) => postRecoveryCompleted(orderIds),
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: orderKeys.all,

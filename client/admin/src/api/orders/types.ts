@@ -204,7 +204,12 @@ export interface OrderDetail {
   is_as_in_progress: boolean
   order_memo: string
   created_at: string
-  arroved_at: string
+  arrived_at: string
+  cancel_reason: string | null
+  cancelled_at: string | null
+  recovery_completed_at: string | null
+  tracking_number: string | null
+  tracking_number_registered_at: string | null
   user: {
     id: string
     name: string

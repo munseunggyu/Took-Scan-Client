@@ -12,12 +12,14 @@ interface DocumentsInfoProps {
   documents?: RealDocument[]
   orderStatus: OrderStatus
   orderId: string
+  editMode: boolean
 }
 
 export const DocumentsInfo = ({
   documents,
   orderStatus,
   orderId,
+  editMode,
 }: DocumentsInfoProps) => {
   const { mutate: manualPdf } = useManualPdf(orderId)
   const { openModal } = useModal()
@@ -30,6 +32,7 @@ export const DocumentsInfo = ({
     'border-blue-primary/30 border flex justify-center items-center [&>div]:w-full [&>div]:h-full '
 
   const handleFileUploadModal = (documentId: string) => {
+    if (!editMode) return
     openModal(
       <FileUploadModal
         onUpload={async (files) => {

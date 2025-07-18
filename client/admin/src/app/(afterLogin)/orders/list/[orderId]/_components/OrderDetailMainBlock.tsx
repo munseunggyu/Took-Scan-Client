@@ -62,13 +62,9 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
         orderNumber={orderDetailData?.order_number}
         orderStatus={orderDetailData?.order_status}
         editMode={editMode}
-      />
-      <OrderBasicInfo
-        created_at={orderDetailData?.created_at}
-        arroved_at={orderDetailData?.arroved_at}
-        orderStatus={orderDetailData?.order_status}
         orderId={orderId}
       />
+      <OrderBasicInfo orderDetailData={orderDetailData} orderId={orderId} />
       <InfoField
         title="2. 주문자 정보"
         rows={[
@@ -93,7 +89,7 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
               label: '배송지 주소',
               content: orderDetailData?.user?.address
                 ? // ? `(${orderDetailData?.user?.address?.zone_code}) / ${orderDetailData?.user?.address?.address_name} ${orderDetailData?.user?.address?.address_detail} / ${orderDetailData?.user?.address?.request}`
-                  orderDetailData?.user?.address
+                  '-'
                 : '-',
             },
           ],
@@ -103,6 +99,7 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
         documents={orderDetailData?.documents}
         orderStatus={orderDetailData?.order_status}
         orderId={orderId}
+        editMode={editMode}
       />
       <OrderPriceInfo paymentInfo={orderDetailData?.payment_info} />
 
