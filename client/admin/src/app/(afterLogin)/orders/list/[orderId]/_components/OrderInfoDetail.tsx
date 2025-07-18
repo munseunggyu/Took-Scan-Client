@@ -6,13 +6,42 @@ import { AdminButton } from '@tookscan/components'
 import type { OrderStatus } from '@tookscan/types'
 import { useState } from 'react'
 import { AdminOrderTag } from '.'
-import { orderStatusSteps } from './OrderDetailMainBlock'
 
 interface Props {
   orderNumber?: string
   orderStatus?: OrderStatus
   editMode: boolean
 }
+const orderStatusSteps = [
+  {
+    label: '주문 완료',
+    value: 'APPLY_COMPLETED',
+  },
+  {
+    label: '결제 대기',
+    value: 'PAYMENT_WAITING',
+  },
+  {
+    label: '결제 완료',
+    value: 'PAYMENT_COMPLETED',
+  },
+  {
+    label: '복원 작업',
+    value: 'RECOVERY_IN_PROGRESS',
+  },
+  {
+    label: '택배 대기',
+    value: 'POST_WAITING',
+  },
+  {
+    label: '스캔 완료',
+    value: 'ALL_COMPLETED',
+  },
+  {
+    label: '주문 취소',
+    value: 'CANCEL',
+  },
+]
 export const OrderInfoDetail = ({
   orderNumber,
   orderStatus: initialOrderStatus,

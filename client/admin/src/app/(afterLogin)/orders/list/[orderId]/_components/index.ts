@@ -1,6 +1,7 @@
 export * from './AdminOrderTag'
 export * from './DocumentsInfo'
 export * from './OrderActionButton'
+export * from './OrderBasicInfo'
 export * from './OrderConfirmModal'
 export * from './OrderDetailMainBlock'
 export * from './OrderInfoDetail'

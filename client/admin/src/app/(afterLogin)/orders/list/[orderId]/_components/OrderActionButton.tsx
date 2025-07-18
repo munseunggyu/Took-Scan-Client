@@ -1,4 +1,8 @@
-import { usePatchPaymentRequest, usePostOrderStatus } from '@/api/orders'
+import {
+  usePatchPaymentRequest,
+  usePostOrderStatus,
+  useSendPDF,
+} from '@/api/orders'
 import { AdminButton } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
 import type { OrderStatus } from '@tookscan/types'
@@ -45,19 +49,57 @@ export const OrderActionButton = ({
       ),
       buttonText: '결제 요청',
     },
+    {
+      title: '메일전송',
+      nextStatus: 'RECOVERY_IN_PROGRESS',
+      image: '/images/email-image.png',
+      value: 'PAYMENT_COMPLETED',
+      description: (
+        <>
+          고객에게 PDF 파일이
+          <br />
+          담긴 메일을 전송합니다.
+        </>
+      ),
+      buttonText: '메일 전송',
+    },
+    {
+      title: '복원 완료',
+      nextStatus: 'POST_WAITING',
+      image: '/images/delivery-image.png',
+      value: 'RECOVERY_IN_PROGRESS',
+      description: '택배 대기',
+      buttonText: '복원 완료',
+    },
+    {
+      title: '메일 재전송',
+      nextStatus: '',
+      image: '/images/email-image.png',
+      value: 'ALL_COMPLETED',
+      description: (
+        <>
+          고객에게 PDF 파일이
+          <br />
+          담긴 메일을 재전송합니다.
+        </>
+      ),
+      buttonText: '메일 재전송',
+    },
   ]
   const selectedOption = options.find((option) => option.value === orderStatus)
   const { openModal, closeModal } = useModal()
+  const { mutate: sendPDF } = useSendPDF()
+  const handleSendPDF = () => {
+    sendPDF(orderId)
+  }
   const handleChangeOrderStatus = () => {
     changeOrderStatus({
       orderIds: [orderId],
       status: selectedOption?.nextStatus as OrderStatus,
     })
-    closeModal()
   }
   const handlePaymentRequest = () => {
     patchPaymentRequest(orderId)
-    closeModal()
   }
   //   도착 확인 버튼
   const handleConfirm = () => {
@@ -66,11 +108,23 @@ export const OrderActionButton = ({
         title={selectedOption?.title || ''}
         image={selectedOption?.image || ''}
         description={selectedOption?.description || ''}
-        handleChangeOrderStatus={
-          selectedOption?.value === 'COMPANY_ARRIVED'
-            ? handlePaymentRequest
-            : handleChangeOrderStatus
-        }
+        handleChangeOrderStatus={() => {
+          switch (selectedOption?.value) {
+            case 'COMPANY_ARRIVED':
+              handlePaymentRequest()
+              break
+            case 'RECOVERY_IN_PROGRESS':
+              handleSendPDF()
+              break
+            case 'ALL_COMPLETED':
+              handleSendPDF()
+              break
+            default:
+              handleChangeOrderStatus()
+              break
+          }
+          closeModal()
+        }}
         closeModal={closeModal}
       />
     )
@@ -78,12 +132,14 @@ export const OrderActionButton = ({
   if (!selectedOption) return null
 
   return (
-    <AdminButton
-      className="ml-[100px] w-[116px]"
-      size="md"
-      onClick={handleConfirm}
-    >
-      {selectedOption?.buttonText}
-    </AdminButton>
+    <>
+      <AdminButton
+        className="ml-[100px] w-[116px]"
+        size="md"
+        onClick={handleConfirm}
+      >
+        {selectedOption?.buttonText}
+      </AdminButton>
+    </>
   )
 }

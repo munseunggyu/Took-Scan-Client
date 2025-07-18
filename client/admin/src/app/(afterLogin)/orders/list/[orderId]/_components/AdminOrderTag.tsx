@@ -30,13 +30,12 @@ const tagStyles = {
     default: 'bg-other  bg-opacity-20 text-other btn2 w-fit p-4',
   },
   RECOVERY_IN_PROGRESS: {
-    label: '복원 작업',
+    label: '복원 완료 필요',
     default: 'bg-success-light  bg-opacity-20 text-success-dark btn2 w-fit p-4',
   },
   POST_WAITING: {
-    label: '발송 대기',
-    default:
-      'p-4 bg-notification-light bg-opacity-20 text-notification-dark btn2 w-fit',
+    label: '운송장 등록 필요',
+    default: 'p-4 bg-[#7B00FF]/5  text-[#7B00FF] btn2 w-fit',
   },
   ALL_COMPLETED: {
     label: '작업 완료',

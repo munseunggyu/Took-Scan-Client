@@ -9,6 +9,7 @@ import { useState } from 'react'
 import {
   DocumentsInfo,
   OrderActionButton,
+  OrderBasicInfo,
   OrderInfoDetail,
   OrderPriceInfo,
 } from '.'
@@ -16,28 +17,7 @@ import {
 interface Props {
   orderId: string
 }
-export const orderStatusSteps = [
-  {
-    label: '주문 완료',
-    value: 'APPLY_COMPLETED',
-  },
-  {
-    label: '결제 대기',
-    value: 'PAYMENT_WAITING',
-  },
-  {
-    label: '결제 완료',
-    value: 'PAYMENT_COMPLETED',
-  },
-  {
-    label: '스캔 완료',
-    value: 'ALL_COMPLETED',
-  },
-  {
-    label: '주문 취소',
-    value: 'CANCEL',
-  },
-]
+
 export const OrderDetailMainBlock = ({ orderId }: Props) => {
   const [editMode, setEditMode] = useState(false)
   const { data: orderDetailData } = useGetOrderDetail({ orderId })
@@ -83,14 +63,11 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
         orderStatus={orderDetailData?.order_status}
         editMode={editMode}
       />
-      <InfoField
-        title="1. 주문자 기본 정보"
-        rows={[
-          [
-            { label: '주문 일시', content: orderDetailData?.created_at },
-            { label: '결제 일시', content: orderDetailData?.arroved_at ?? '-' },
-          ],
-        ]}
+      <OrderBasicInfo
+        created_at={orderDetailData?.created_at}
+        arroved_at={orderDetailData?.arroved_at}
+        orderStatus={orderDetailData?.order_status}
+        orderId={orderId}
       />
       <InfoField
         title="2. 주문자 정보"
@@ -193,11 +170,22 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
           </>
         )}
         {!editMode && (
-          <OrderActionButton
-            orderId={orderId}
-            finalPaymentAmount={orderDetailData?.payment_info.total_price}
-            orderStatus={orderDetailData?.order_status || 'APPLY_COMPLETED'}
-          />
+          <>
+            <OrderActionButton
+              orderId={orderId}
+              finalPaymentAmount={orderDetailData?.payment_info.total_price}
+              orderStatus={orderDetailData?.order_status || 'APPLY_COMPLETED'}
+            />
+            {(orderDetailData?.order_status === 'RECOVERY_IN_PROGRESS' ||
+              orderDetailData?.order_status === 'ALL_COMPLETED' ||
+              orderDetailData?.order_status === 'POST_WAITING') && (
+              <OrderActionButton
+                orderId={orderId}
+                finalPaymentAmount={orderDetailData?.payment_info.total_price}
+                orderStatus={'ALL_COMPLETED'}
+              />
+            )}
+          </>
         )}
       </div>
     </div>
