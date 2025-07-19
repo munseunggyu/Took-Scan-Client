@@ -1,0 +1,245 @@
+'use client'
+
+import { useManualPdf, type RealDocument } from '@/api/orders'
+import FileUploadModal from '@/app/(afterLogin)/system/FileUploadModal'
+import { Icon, InputField } from '@tookscan/components'
+import { useModal } from '@tookscan/hooks'
+import type { OrderStatus } from '@tookscan/types'
+import { formatWon, RESTORE_OPTIONS } from '@tookscan/utils'
+import clsx from 'clsx'
+import { useFormContext } from 'react-hook-form'
+
+interface Props {
+  document: RealDocument
+  idx: number
+  orderStatus: OrderStatus
+  isChangeableStatus: boolean
+  handleDelete: (index: number) => void
+}
+export const DocumentItem = ({
+  document,
+  idx,
+  orderStatus,
+  isChangeableStatus,
+  handleDelete,
+}: Props) => {
+  // const { totalPrice } = useScanPrice({
+  //   name: document.name,
+  //   pages: document.page_count,
+  //   restoreOption: document.recovery_option as RestoreOption,
+  //   is_ocr_enabled: document.is_orc_enabled,
+  // })
+  const { register, setValue } = useFormContext()
+
+  const { mutate: manualPdf } = useManualPdf()
+
+  const { openModal } = useModal()
+  const isShowPdf =
+    orderStatus !== 'APPLY_COMPLETED' &&
+    orderStatus !== 'COMPANY_ARRIVED' &&
+    orderStatus !== 'PAYMENT_WAITING'
+
+  const handleFileUploadModal = (documentId: string) => {
+    openModal(
+      <FileUploadModal
+        onUpload={async (files) => {
+          if (documentId) {
+            try {
+              await manualPdf({ documentId, files })
+            } catch (error) {
+              console.error('파일 업로드 중 오류가 발생했습니다:', error)
+              alert('파일 업로드 중 오류가 발생했습니다.')
+            }
+          }
+        }}
+      />
+    )
+  }
+
+  const downloadPdf = async (pdfUrl: string, fileName?: string) => {
+    try {
+      const response = await fetch(pdfUrl)
+      if (!response.ok) throw new Error('파일 다운로드에 실패했습니다.')
+
+      const blob = await response.blob()
+      const url = window.URL.createObjectURL(blob)
+      const a = window.document.createElement('a')
+      a.href = url
+      a.download = fileName || 'document.pdf'
+      window.document.body.appendChild(a)
+      a.click()
+      window.URL.revokeObjectURL(url)
+      window.document.body.removeChild(a)
+    } catch (error) {
+      console.error('PDF 다운로드 중 오류가 발생했습니다:', error)
+      alert('PDF 다운로드 중 오류가 발생했습니다.')
+    }
+  }
+
+  return (
+    <div key={document.id} className="flex">
+      <div className="w-[50px] border-b border-r p-3 text-center">
+        {idx + 1}
+      </div>
+      <div className="flex-1 border-b py-3 text-center">
+        {isChangeableStatus ? (
+          <InputField
+            className="px-2"
+            {...register(`documents.${idx}.name`)}
+            defaultValue={document.name}
+          />
+        ) : (
+          document.name
+        )}
+      </div>
+      <div className="flex flex-1 text-center">
+        <div className="flex-1 border border-r p-3">
+          {isChangeableStatus ? (
+            <InputField
+              className="px-2"
+              {...register(`documents.${idx}.page_count`)}
+              defaultValue={document.page_count}
+            />
+          ) : (
+            formatWon(document.page_count, false)
+          )}
+        </div>
+        <div className="flex-1 border border-r p-3">
+          {isChangeableStatus ? (
+            <InputField
+              className="px-2"
+              defaultValue={formatWon(document.page_price, false)}
+              readOnly
+            />
+          ) : (
+            formatWon(document.page_price, false)
+          )}
+        </div>
+      </div>
+      <div className="flex flex-1 text-center">
+        <div className="flex flex-1 border border-r p-3">
+          {isChangeableStatus ? (
+            <select
+              {...register(`documents.${idx}.recovery_option`)}
+              defaultValue={document.recovery_option}
+              onChange={(e) => {
+                setValue(`documents.${idx}.recovery_option`, e.target.value)
+              }}
+            >
+              {RESTORE_OPTIONS.map((option) => (
+                <option key={option.type} value={option.type}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          ) : (
+            RESTORE_OPTIONS.find(
+              (option) => option.type === document.recovery_option
+            )?.label
+          )}
+        </div>
+        <div className="flex-1 border border-r p-3">
+          {isChangeableStatus ? (
+            <InputField
+              className="px-2"
+              defaultValue={formatWon(document.recovery_option_price, false)}
+              readOnly
+            />
+          ) : (
+            formatWon(document.recovery_option_price, false)
+          )}
+        </div>
+      </div>
+      <div className="flex flex-1 text-center">
+        <div className="flex flex-1 border border-r p-3">
+          {isChangeableStatus ? (
+            <select
+              {...register(`documents.${idx}.is_orc_enabled`)}
+              defaultValue={document.is_orc_enabled ? 'true' : 'false'}
+              onChange={(e) => {
+                setValue(
+                  `documents.${idx}.is_orc_enabled`,
+                  e.target.value === 'true'
+                )
+              }}
+            >
+              <option value="true">사용</option>
+              <option value="false">미사용</option>
+            </select>
+          ) : document.is_orc_enabled ? (
+            '사용'
+          ) : (
+            '-'
+          )}
+        </div>
+        <div className="flex-1 border border-r p-3">
+          {isChangeableStatus ? (
+            <InputField
+              className="px-2"
+              defaultValue={formatWon(document.ocr_price, false)}
+              readOnly
+            />
+          ) : (
+            formatWon(document.ocr_price, false)
+          )}
+        </div>
+      </div>
+      <div className="w-[100px] border-b p-3 text-center">
+        {isChangeableStatus ? (
+          <InputField
+            className="px-2"
+            defaultValue={formatWon(document.total_price, false)}
+            readOnly
+          />
+        ) : (
+          formatWon(document.total_price, false)
+        )}
+      </div>
+      {isShowPdf && (
+        <>
+          <div className="w-[150px] border-b border-l border-r p-2 text-center">
+            {document.pdfs && document.pdfs.length > 0 ? (
+              <div className="flex flex-col items-center gap-1">
+                {document.pdfs.map((pdfUrl, pdfIdx) => {
+                  const fileName =
+                    pdfUrl.split('/').pop() || `document_${pdfIdx + 1}.pdf`
+                  return (
+                    <button
+                      key={pdfIdx}
+                      onClick={() => downloadPdf(pdfUrl, fileName)}
+                      className="flex items-center gap-2"
+                    >
+                      <Icon id="download" width={20} height={20} />
+                      <span className="w-[100px] truncate">{fileName}</span>
+                    </button>
+                  )
+                })}
+              </div>
+            ) : (
+              <button
+                onClick={() => {
+                  handleFileUploadModal(document.id as unknown as string)
+                }}
+                className="text-text-alternative underline"
+              >
+                PDF 파일 업로드
+              </button>
+            )}
+          </div>
+        </>
+      )}
+      {isChangeableStatus && (
+        <div className={clsx('border-b border-l p-3 text-center', 'w-[50px]')}>
+          <button
+            onClick={() => handleDelete(idx)}
+            className="text-error"
+            title="파일 업로드"
+            type="button"
+          >
+            <Icon id="trash" className="h-5 w-5" />
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}

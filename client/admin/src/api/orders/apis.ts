@@ -189,30 +189,18 @@ export const deleteDocuments = async (
     },
   })
 }
+
+// 주문 상품 수정
 export const putDocuments = async (
   orderId: string,
   documents: RealDocument[],
+  isOneDayScan: boolean,
   delivery_price: number
 ): Promise<void> => {
-  await httpInstance.put(`admins/orders/${orderId}/documents`, {
+  await httpInstance.put(`admins/orders/${orderId}`, {
     json: {
-      documents: documents.map((prev) => {
-        if (typeof prev.id === 'number') {
-          return {
-            name: prev.name,
-            page_count: prev.page_count,
-            recovery_option: prev.recovery_option,
-            additional_price: prev.additional_price,
-          }
-        }
-        return {
-          id: prev.id,
-          name: prev.name,
-          page_count: prev.page_count,
-          recovery_option: prev.recovery_option,
-          additional_price: prev.additional_price,
-        }
-      }),
+      documents,
+      is_one_day_scan: isOneDayScan,
       delivery_price,
     },
   })

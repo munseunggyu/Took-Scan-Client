@@ -1,4 +1,5 @@
 export * from './AdminOrderTag'
+export * from './DocumentItem'
 export * from './DocumentsInfo'
 export * from './OrderActionButton'
 export * from './OrderBasicInfo'

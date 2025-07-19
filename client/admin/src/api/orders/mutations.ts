@@ -1,6 +1,10 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { OrderStatus } from '@tookscan/types'
-import type { OrderPatchUserInfoPayload, PostPaymentInfoPayload } from '.'
+import type {
+  OrderPatchUserInfoPayload,
+  PostPaymentInfoPayload,
+  RealDocument,
+} from '.'
 import {
   deleteOrder,
   manualPdf,
@@ -13,6 +17,7 @@ import {
   postOrderStatus,
   postPaymentInfo,
   postRecoveryCompleted,
+  putDocuments,
   sendPDF,
 } from '.'
 
@@ -110,7 +115,7 @@ export const useDeleteOrder = () => {
 }
 
 // pdf 수동 업로드
-export const useManualPdf = (orderId: string) => {
+export const useManualPdf = () => {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: ({
@@ -122,7 +127,7 @@ export const useManualPdf = (orderId: string) => {
     }) => manualPdf(documentId, files),
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: orderKeys.detail(orderId),
+        queryKey: orderKeys.all,
         type: 'all',
       })
     },
@@ -180,6 +185,31 @@ export const usePostPaymentInfo = () => {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (payload: PostPaymentInfoPayload) => postPaymentInfo(payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: orderKeys.all,
+        type: 'all',
+      })
+    },
+  })
+}
+
+// 주문 상품 수정
+export const usePutDocuments = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (payload: {
+      orderId: string
+      documents: RealDocument[]
+      isOneDayScan: boolean
+      delivery_price: number
+    }) =>
+      putDocuments(
+        payload.orderId,
+        payload.documents,
+        payload.isOneDayScan,
+        payload.delivery_price
+      ),
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: orderKeys.all,

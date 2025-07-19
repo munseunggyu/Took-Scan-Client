@@ -20,7 +20,7 @@ export const OrderUserInfo = ({ orderDetailData, editMode }: Props) => {
   const { openModal, closeModal } = useModal()
   const address = orderDetailData?.user?.address
 
-  const addressString = address
+  const addressString = address?.zone_code
     ? `(${address?.zone_code}) / ${address?.address_name} ${address?.address_detail} ${orderDetailData?.user?.delivery_request ? `/ ${orderDetailData?.user?.delivery_request}` : ''}`
     : '-'
 

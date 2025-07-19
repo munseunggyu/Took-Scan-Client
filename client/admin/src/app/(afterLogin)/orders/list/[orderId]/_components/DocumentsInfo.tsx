@@ -1,12 +1,12 @@
 'use client'
 
-import { useManualPdf, type RealDocument } from '@/api/orders'
-import FileUploadModal from '@/app/(afterLogin)/system/FileUploadModal'
+import { usePutDocuments, type RealDocument } from '@/api/orders'
 import { Icon } from '@tookscan/components'
-import { useModal } from '@tookscan/hooks'
 import type { OrderStatus } from '@tookscan/types'
-import { formatWon, RESTORE_OPTIONS } from '@tookscan/utils'
 import clsx from 'clsx'
+import { FormProvider, useFieldArray, useForm } from 'react-hook-form'
+import { DocumentItem } from '.'
+import { ADMIN_ORDER_STATUS_STEPS } from '../_utils/adminOrderStatus'
 
 interface DocumentsInfoProps {
   documents?: RealDocument[]
@@ -15,14 +15,40 @@ interface DocumentsInfoProps {
   editMode: boolean
 }
 
+interface FormData {
+  documents: RealDocument[]
+}
+
 export const DocumentsInfo = ({
   documents,
   orderStatus,
   orderId,
   editMode,
 }: DocumentsInfoProps) => {
-  const { mutate: manualPdf } = useManualPdf(orderId)
-  const { openModal } = useModal()
+  const size = {
+    xl: 'w-[160px]',
+    lg: 'w-[100px]',
+    md: 'w-[80px]',
+    sm: 'w-[50px]',
+  }
+  const { mutate: putDocuments } = usePutDocuments()
+  const methods = useForm<FormData>({
+    defaultValues: {
+      documents: documents || [],
+    },
+  })
+
+  const { fields, remove } = useFieldArray({
+    control: methods.control,
+    name: 'documents',
+  })
+
+  const changeableStatus = ADMIN_ORDER_STATUS_STEPS.filter(
+    (status) => status.index <= 3
+  )
+  const isChangeableStatus =
+    changeableStatus.some((status) => status.value === orderStatus) && editMode
+
   const isShowPdf =
     orderStatus !== 'APPLY_COMPLETED' &&
     orderStatus !== 'COMPANY_ARRIVED' &&
@@ -31,180 +57,103 @@ export const DocumentsInfo = ({
   const columnStyle =
     'border-blue-primary/30 border flex justify-center items-center [&>div]:w-full [&>div]:h-full '
 
-  const handleFileUploadModal = (documentId: string) => {
-    if (!editMode) return
-    openModal(
-      <FileUploadModal
-        onUpload={async (files) => {
-          if (documentId) {
-            try {
-              await manualPdf({ documentId, files })
-            } catch (error) {
-              console.error('파일 업로드 중 오류가 발생했습니다:', error)
-              alert('파일 업로드 중 오류가 발생했습니다.')
-            }
-          }
-        }}
-      />
-    )
+  const handleSubmit = (data: FormData) => {
+    if (!data.documents) return
+    putDocuments({
+      orderId,
+      documents: data.documents,
+      isOneDayScan: false,
+      delivery_price: 0,
+    })
   }
 
-  const downloadPdf = async (pdfUrl: string, fileName?: string) => {
-    try {
-      const response = await fetch(pdfUrl)
-      if (!response.ok) throw new Error('파일 다운로드에 실패했습니다.')
-
-      const blob = await response.blob()
-      const url = window.URL.createObjectURL(blob)
-      const a = document.createElement('a')
-      a.href = url
-      a.download = fileName || 'document.pdf'
-      document.body.appendChild(a)
-      a.click()
-      window.URL.revokeObjectURL(url)
-      document.body.removeChild(a)
-    } catch (error) {
-      console.error('PDF 다운로드 중 오류가 발생했습니다:', error)
-      alert('PDF 다운로드 중 오류가 발생했습니다.')
-    }
+  const handleDelete = (index: number) => {
+    remove(index) // 인덱스가 자동으로 재정렬됨
   }
 
   return (
-    <div className="py-6">
+    <div className="w-full overflow-x-scroll py-6">
       <h3 className="h3 pb-5">3. 주문서 상품 정보</h3>
-      <div className="text-text-alternative flex h-[64px] bg-[#DBE9FFCC]/80 text-[14px]">
-        <div className={clsx(columnStyle, 'w-[50px]')}>번호</div>
-        <div className={clsx(columnStyle, 'w-[100px] flex-1')}>책 이름</div>
-        <div className={clsx(columnStyle, 'w-[100px] flex-1 flex-col')}>
-          <div className="border-blue-primary/30 flex items-center justify-center border-b">
-            페이지
-          </div>
-          <div className="flex w-full bg-[#DBE9FF80]/50">
-            <div className="border-blue-primary/30 flex flex-1 items-center justify-center border-r">
-              페이지 수
+      <div className="w-full min-w-[1200px] overflow-x-scroll">
+        <div className="text-text-alternative flex h-[64px] bg-[#DBE9FFCC]/80 text-[14px]">
+          <div className={clsx(columnStyle, size.sm)}>번호</div>
+          <div className={clsx(columnStyle, 'w-[100px] flex-1')}>책 이름</div>
+          <div className={clsx(columnStyle, 'w-[100px] flex-1 flex-col')}>
+            <div className="border-blue-primary/30 flex items-center justify-center border-b">
+              페이지
             </div>
-            <div className="flex flex-1 items-center justify-center"> 금액</div>
+            <div className="flex w-full bg-[#DBE9FF80]/50">
+              <div className="border-blue-primary/30 flex flex-1 items-center justify-center border-r">
+                페이지 수
+              </div>
+              <div className="flex flex-1 items-center justify-center">
+                {' '}
+                금액
+              </div>
+            </div>
           </div>
+          <div className={clsx(columnStyle, 'w-[100px] flex-1 flex-col')}>
+            <div className="border-blue-primary/30 flex items-center justify-center border-b">
+              복원 옵션
+            </div>
+            <div className="flex w-full bg-[#DBE9FF80]/50">
+              <div className="border-blue-primary/30 flex flex-1 items-center justify-center border-r">
+                항목
+              </div>
+              <div className="flex flex-1 items-center justify-center">
+                {' '}
+                금액
+              </div>
+            </div>
+          </div>
+          <div className={clsx(columnStyle, 'w-[100px] flex-1 flex-col')}>
+            <div className="border-blue-primary/30 flex items-center justify-center border-b">
+              OCR 글자 인식
+            </div>
+            <div className="flex w-full bg-[#DBE9FF80]/50">
+              <div className="border-blue-primary/30 flex flex-1 items-center justify-center border-r">
+                사용 여부
+              </div>
+              <div className="flex flex-1 items-center justify-center">
+                {' '}
+                금액
+              </div>
+            </div>
+          </div>
+          <div className={clsx(columnStyle, 'w-[100px]')}>합계</div>
+          {isShowPdf && (
+            <>
+              <div className={clsx(columnStyle, 'w-[150px]')}>PDF 파일</div>
+            </>
+          )}
+          {isChangeableStatus && (
+            <div className={clsx(columnStyle, size.sm)}>작업</div>
+          )}
         </div>
-        <div className={clsx(columnStyle, 'w-[100px] flex-1 flex-col')}>
-          <div className="border-blue-primary/30 flex items-center justify-center border-b">
-            복원 옵션
-          </div>
-          <div className="flex w-full bg-[#DBE9FF80]/50">
-            <div className="border-blue-primary/30 flex flex-1 items-center justify-center border-r">
-              항목
+        <FormProvider {...methods}>
+          <form onSubmit={methods.handleSubmit(handleSubmit)}>
+            <div className="flex flex-col text-[14px]">
+              {fields.map((field, idx) => (
+                <DocumentItem
+                  isChangeableStatus={isChangeableStatus}
+                  key={field.id}
+                  document={field}
+                  idx={idx}
+                  orderStatus={orderStatus}
+                  handleDelete={handleDelete}
+                />
+              ))}
             </div>
-            <div className="flex flex-1 items-center justify-center"> 금액</div>
-          </div>
-        </div>
-        <div className={clsx(columnStyle, 'w-[100px] flex-1 flex-col')}>
-          <div className="border-blue-primary/30 flex items-center justify-center border-b">
-            OCR 글자 인식
-          </div>
-          <div className="flex w-full bg-[#DBE9FF80]/50">
-            <div className="border-blue-primary/30 flex flex-1 items-center justify-center border-r">
-              사용 여부
-            </div>
-            <div className="flex flex-1 items-center justify-center"> 금액</div>
-          </div>
-        </div>
-        <div className={clsx(columnStyle, 'w-[100px]')}>합계</div>
-        {isShowPdf && (
-          <>
-            <div className={clsx(columnStyle, 'w-[150px]')}>PDF 파일</div>
-            <div className={clsx(columnStyle, 'w-[50px]')}>작업</div>
-          </>
-        )}
-      </div>
-      <div className="flex flex-col text-[14px]">
-        {documents?.map((document, idx) => (
-          <div key={document.id} className="flex">
-            <div className="w-[50px] border-b border-r p-3 text-center">
-              {idx + 1}
-            </div>
-            <div className="flex-1 border-b py-3 text-center">
-              {document.name}
-            </div>
-            <div className="flex flex-1 text-center">
-              <div className="flex-1 border border-r p-3">
-                {formatWon(document.page_count, false)}
-              </div>
-              <div className="flex-1 border border-r p-3">
-                {formatWon(document.page_price, false)}
-              </div>
-            </div>
-            <div className="flex flex-1 text-center">
-              <div className="flex-1 border border-r p-3">
-                {
-                  RESTORE_OPTIONS.find(
-                    (option) => option.type === document.recovery_option
-                  )?.label
-                }
-              </div>
-              <div className="flex-1 border border-r p-3">
-                {formatWon(document.recovery_option_price, false)}
-              </div>
-            </div>
-            <div className="flex flex-1 text-center">
-              <div className="flex-1 border border-r p-3">
-                {document.is_orc_enabled ? 'O' : 'X'}
-              </div>
-              <div className="flex-1 border border-r p-3">
-                {formatWon(document.ocr_price, false)}
-              </div>
-            </div>
-            <div className="w-[100px] border-b p-3 text-center">
-              {formatWon(document.total_price, false)}
-            </div>
-            {isShowPdf && (
-              <>
-                <div className="w-[150px] border-b border-l border-r p-2 text-center">
-                  {document.pdfs && document.pdfs.length > 0 ? (
-                    <div className="flex flex-col items-center gap-1">
-                      {document.pdfs.map((pdfUrl, pdfIdx) => {
-                        const fileName =
-                          pdfUrl.split('/').pop() ||
-                          `document_${pdfIdx + 1}.pdf`
-                        return (
-                          <button
-                            key={pdfIdx}
-                            onClick={() => downloadPdf(pdfUrl, fileName)}
-                            className="flex items-center gap-2"
-                          >
-                            <Icon id="download" width={20} height={20} />
-                            <span className="w-[100px] truncate">
-                              {fileName}
-                            </span>
-                          </button>
-                        )
-                      })}
-                    </div>
-                  ) : (
-                    <button
-                      onClick={() => {
-                        handleFileUploadModal(document.id as unknown as string)
-                      }}
-                      className="text-text-alternative underline"
-                    >
-                      PDF 파일 업로드
-                    </button>
-                  )}
-                </div>
-                <div className="w-[50px] border-b border-r p-3 text-center">
-                  <button
-                    onClick={() => {
-                      handleFileUploadModal(document.id as unknown as string)
-                    }}
-                    className="text-blue-600 hover:text-blue-800"
-                    title="파일 업로드"
-                  >
-                    <Icon id="search" className="h-4 w-4" />
-                  </button>
-                </div>
-              </>
+            {isChangeableStatus && (
+              <button
+                type="submit"
+                className="mt-4 rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+              >
+                변경사항 저장
+              </button>
             )}
-          </div>
-        ))}
+          </form>
+        </FormProvider>
       </div>
       <p className="caption1 mt-2 flex items-center gap-1 text-[#909090]">
         <Icon id="infoCircle" className="text-black-400 h-[14px] w-[14px]" />{' '}
