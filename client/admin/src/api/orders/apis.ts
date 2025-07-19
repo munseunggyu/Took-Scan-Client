@@ -451,11 +451,11 @@ export const patchPaymentRequest = async (id: string): Promise<void> => {
 
 // 운송장 등록
 export const patchTracking = async (payload: {
-  orderId: string
+  delivery_id: string
   tracking_number: string
 }): Promise<void> => {
   const response = await httpInstance.patch(
-    `admins/deliveries/${payload.orderId}/tracking-number`,
+    `admins/deliveries/${payload.delivery_id}/tracking-number`,
     {
       json: payload,
     }
@@ -490,10 +490,10 @@ export const postRecoveryCompleted = async (
 
 // 배송지 정보 수정
 export const patchOrderUserInfo = async (
-  orderId: string,
+  delivery_id: string,
   payload: OrderPatchUserInfoPayload
 ): Promise<void> => {
-  const response = await httpInstance.put(`admins/deliveries/${orderId}`, {
+  const response = await httpInstance.put(`admins/deliveries/${delivery_id}`, {
     json: payload,
   })
   return response.json()

@@ -1,30 +1,27 @@
 'use client'
 import { usePatchOrderUserInfo, type OrderDetail } from '@/api/orders'
+import { Dropdown } from '@/components'
 import { InfoField } from '@/components/common/InfoField'
 import { fetchKakaoAddress } from '@tookscan/api'
 import { AdminButton, InputField } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
-import { formatPhone } from '@tookscan/utils'
+import { DELIVERY_OPTIONS, formatPhone } from '@tookscan/utils'
 import DaumPostcodeEmbed from 'react-daum-postcode'
 import { Controller, useForm } from 'react-hook-form'
 
 interface Props {
   orderDetailData: OrderDetail
-  orderId: string
   editMode: boolean
 }
 
-export const OrderUserInfo = ({
-  orderDetailData,
-  orderId,
-  editMode,
-}: Props) => {
+export const OrderUserInfo = ({ orderDetailData, editMode }: Props) => {
+  const deliveryId = orderDetailData?.user?.delivery_id
   const { mutate: patchOrderUserInfo } = usePatchOrderUserInfo()
   const { openModal, closeModal } = useModal()
   const address = orderDetailData?.user?.address
 
   const addressString = address
-    ? `(${address?.zone_code}) / ${address?.address_name} ${address?.address_detail}`
+    ? `(${address?.zone_code}) / ${address?.address_name} ${address?.address_detail} ${orderDetailData?.user?.delivery_request ? `/ ${orderDetailData?.user?.delivery_request}` : ''}`
     : '-'
 
   const { register, control, setValue, handleSubmit, watch } = useForm({
@@ -32,9 +29,13 @@ export const OrderUserInfo = ({
       phone_number: orderDetailData?.user?.phone_number || '',
       email: orderDetailData?.user?.email || '',
       address: orderDetailData?.user?.address || null,
-      // delivery_request: orderDetailData?.user?.delivery_request || '',
+      delivery_request: orderDetailData?.user?.delivery_request || '선택안함',
     },
   })
+  const selectedDeliveryRequest = watch('delivery_request')
+  const showCustomInput =
+    selectedDeliveryRequest &&
+    !DELIVERY_OPTIONS.slice(0, -1).includes(selectedDeliveryRequest)
   const handleSearchAddress = async () => {
     openModal(
       <DaumPostcodeEmbed
@@ -69,13 +70,19 @@ export const OrderUserInfo = ({
     )
   }
   const onSubmit = handleSubmit((data) => {
+    // patchTracking({
+    //   orderId,
+    //   tracking_number: data.tracking_number,
+    // })
+
     patchOrderUserInfo({
-      orderId,
+      delivery_id: deliveryId,
       payload: {
         receiver_name: orderDetailData?.user?.name,
         phone_number: data.phone_number,
         address: data.address,
         email: data.email,
+        request: data.delivery_request,
       },
     })
   })
@@ -161,37 +168,38 @@ export const OrderUserInfo = ({
                       <InputField {...field} placeholder="상세주소 입력" />
                     )}
                   />
-                  {/* <div className="flex gap-2">
-                  <Controller
-                    control={control}
-                    name="delivery_request"
-                    render={({ field }) => (
-                      <Dropdown
-                        options={DELIVERY_OPTIONS.map((option) => {
-                          return { label: option, value: option }
-                        })}
-                        className="whitespace-nowrap"
-                        value={field.value}
-                        onChange={(value) => {
-                          field.onChange(value)
-                          setValue('customDeliveryRequest', '')
-                        }}
-                      />
-                    )}
-                  />
-                  <Controller
-                    name="customDeliveryRequest"
-                    control={control}
-                    render={({ field }) => (
-                      <InputField
-                        {...field}
-                        className="text-text-normal"
-                        placeholder="요청 사항을 입력하세요"
-                        disabled={!showCustomInput}
-                      />
-                    )}
-                  />
-                </div> */}
+                  <div className="flex gap-2">
+                    <Controller
+                      control={control}
+                      name="delivery_request"
+                      render={({ field }) => (
+                        <div className="w-[250px]">
+                          <Dropdown
+                            options={DELIVERY_OPTIONS.map((option) => {
+                              return { label: option, value: option }
+                            })}
+                            className="whitespace-nowrap"
+                            value={field.value}
+                            onChange={(value) => {
+                              setValue('delivery_request', value as string)
+                            }}
+                          />
+                        </div>
+                      )}
+                    />
+                    <Controller
+                      name="delivery_request"
+                      control={control}
+                      render={({ field }) => (
+                        <InputField
+                          {...field}
+                          className="text-text-normal"
+                          placeholder="요청 사항을 입력하세요"
+                          disabled={!showCustomInput}
+                        />
+                      )}
+                    />
+                  </div>
                 </div>
               ) : (
                 addressString

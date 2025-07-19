@@ -29,9 +29,13 @@ const tagStyles = {
     label: '스캔 중',
     default: 'bg-other  bg-opacity-20 text-other btn2 w-fit p-4',
   },
+  SCAN_COMPLETED: {
+    label: '메일 전송 필요',
+    default: 'bg-blue-primary/10   text-blue-primary/60 btn2 w-fit p-4',
+  },
   RECOVERY_IN_PROGRESS: {
     label: '복원 완료 필요',
-    default: 'bg-success-light  bg-opacity-20 text-success-dark btn2 w-fit p-4',
+    default: 'bg-[#EEF2FF] text-[#4F39F6] btn2 w-fit p-4',
   },
   POST_WAITING: {
     label: '운송장 등록 필요',

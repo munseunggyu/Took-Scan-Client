@@ -217,6 +217,8 @@ export interface OrderDetail {
     phone_number: string
     email?: string
     address: Address
+    delivery_id: string
+    delivery_request: string | null
   }
   documents: RealDocument[]
 

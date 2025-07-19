@@ -37,6 +37,11 @@ const orderStatusSteps = [
     index: 4,
   },
   {
+    label: '스캔 완료',
+    value: 'SCAN_COMPLETED',
+    index: 5,
+  },
+  {
     label: '복원 작업',
     value: 'RECOVERY_IN_PROGRESS',
     index: 5,

@@ -192,7 +192,13 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
     const orderRequest = makeOrderRequest({
       books: context.books,
       shippingInfo: hasNonDropBooks(context.books)
-        ? formValues
+        ? {
+            ...formValues,
+            address: {
+              ...formValues.address,
+              request: deliveryRequest,
+            },
+          }
         : { ...formValues, address: undefined },
       onedayScan: onedayScan,
       couponId: context.couponInfo?.id,

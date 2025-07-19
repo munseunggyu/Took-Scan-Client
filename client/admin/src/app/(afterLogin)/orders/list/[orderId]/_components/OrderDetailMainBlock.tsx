@@ -53,12 +53,8 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
         editMode={editMode}
         orderId={orderId}
       />
-      <OrderBasicInfo orderDetailData={orderDetailData} orderId={orderId} />
-      <OrderUserInfo
-        orderDetailData={orderDetailData}
-        orderId={orderId}
-        editMode={editMode}
-      />
+      <OrderBasicInfo orderDetailData={orderDetailData} />
+      <OrderUserInfo orderDetailData={orderDetailData} editMode={editMode} />
       <DocumentsInfo
         documents={orderDetailData?.documents}
         orderStatus={orderDetailData?.order_status}
@@ -109,7 +105,7 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
           </>
         )}
         {!editMode && (
-          <>
+          <div className="ml-[100px] flex gap-2">
             <OrderActionButton
               orderId={orderId}
               finalPaymentAmount={orderDetailData?.payment_info.total_price}
@@ -124,7 +120,7 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
                 orderStatus={'ALL_COMPLETED'}
               />
             )}
-          </>
+          </div>
         )}
       </div>
     </div>

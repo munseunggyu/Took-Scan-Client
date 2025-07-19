@@ -147,7 +147,7 @@ export const useSendPDF = () => {
 export const usePatchTracking = () => {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (payload: { orderId: string; tracking_number: string }) =>
+    mutationFn: (payload: { delivery_id: string; tracking_number: string }) =>
       patchTracking(payload),
     onSuccess: () => {
       queryClient.invalidateQueries({
@@ -163,9 +163,9 @@ export const usePatchOrderUserInfo = () => {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (payload: {
-      orderId: string
+      delivery_id: string
       payload: OrderPatchUserInfoPayload
-    }) => patchOrderUserInfo(payload.orderId, payload.payload),
+    }) => patchOrderUserInfo(payload.delivery_id, payload.payload),
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: orderKeys.all,

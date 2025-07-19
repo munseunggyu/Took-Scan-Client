@@ -55,9 +55,9 @@ export const OrderActionButton = ({
     },
     {
       title: '메일전송',
-      nextStatus: 'RECOVERY_IN_PROGRESS',
+      nextStatus: 'SCAN_COMPLETED',
       image: '/images/email-image.png',
-      value: 'PAYMENT_COMPLETED',
+      value: 'SCAN_COMPLETED',
       description: (
         <>
           고객에게 PDF 파일이
@@ -126,6 +126,9 @@ export const OrderActionButton = ({
             case 'COMPANY_ARRIVED':
               handlePaymentRequest()
               break
+            case 'SCAN_COMPLETED':
+              handleSendPDF()
+              break
             case 'RECOVERY_IN_PROGRESS':
               handlePostRecoveryCompleted()
               break
@@ -146,11 +149,7 @@ export const OrderActionButton = ({
 
   return (
     <>
-      <AdminButton
-        className="ml-[100px] w-[116px]"
-        size="md"
-        onClick={handleConfirm}
-      >
+      <AdminButton className="w-[116px]" size="md" onClick={handleConfirm}>
         {selectedOption?.buttonText}
       </AdminButton>
     </>

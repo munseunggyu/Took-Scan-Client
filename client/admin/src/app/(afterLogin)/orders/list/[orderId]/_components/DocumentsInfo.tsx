@@ -38,7 +38,6 @@ export const DocumentsInfo = ({
         onUpload={async (files) => {
           if (documentId) {
             try {
-              // 여러 파일을 한 번의 API 호출로 업로드
               await manualPdf({ documentId, files })
             } catch (error) {
               console.error('파일 업로드 중 오류가 발생했습니다:', error)

@@ -8,17 +8,17 @@ import { useState } from 'react'
 
 interface Props {
   orderDetailData: OrderDetail
-  orderId: string
 }
 
-export const OrderBasicInfo = ({ orderDetailData, orderId }: Props) => {
-  const isShowDeliveryInfo = orderDetailData.order_status === 'POST_WAITING'
+export const OrderBasicInfo = ({ orderDetailData }: Props) => {
+  const isShowDeliveryInfo =
+    orderDetailData.order_status === 'RECOVERY_IN_PROGRESS'
   const [trackingNumber, setTrackingNumber] = useState<string | null>(null)
   const { mutate: patchTracking } = usePatchTracking()
   const handlePatchTracking = () => {
     if (!trackingNumber) return
     patchTracking({
-      orderId: orderId,
+      delivery_id: orderDetailData.user.delivery_id,
       tracking_number: trackingNumber,
     })
   }
