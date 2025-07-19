@@ -5,6 +5,11 @@ import {
   confirmArrival,
   sendMail,
   completeRecovery,
+  requestPayment,
+  completeScan,
+  startRecovery,
+  startPostWaiting,
+  completeOrder,
 } from '@/api/orders/apis'
 
 import CountRow from '@/app/_components/CountRow'
@@ -287,7 +292,7 @@ export const OrderColumns = ({
 
   // 도착확인 mutation
   const confirmArrivalMutation = useMutation({
-    mutationFn: (orderId: string) => confirmArrival(orderId),
+    mutationFn: (orderIds: string[]) => confirmArrival(orderIds),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
     },
@@ -309,12 +314,67 @@ export const OrderColumns = ({
 
   // 복원 완료 mutation
   const completeRecoveryMutation = useMutation({
-    mutationFn: (orderId: string) => completeRecovery(orderId),
+    mutationFn: (orderIds: string[]) => completeRecovery(orderIds),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
     },
     onError: (error) => {
       console.error('Error completing recovery:', error)
+    },
+  })
+
+  // 결제요청 mutation
+  const requestPaymentMutation = useMutation({
+    mutationFn: (orderId: string) => requestPayment([orderId]),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+    },
+    onError: (error) => {
+      console.error('Error requesting payment:', error)
+    },
+  })
+
+  // 스캔완료 mutation
+  const completeScanMutation = useMutation({
+    mutationFn: (orderId: string) => completeScan([orderId]),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+    },
+    onError: (error) => {
+      console.error('Error completing scan:', error)
+    },
+  })
+
+  // 복원작업 시작 mutation
+  const startRecoveryMutation = useMutation({
+    mutationFn: (orderId: string) => startRecovery([orderId]),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+    },
+    onError: (error) => {
+      console.error('Error starting recovery:', error)
+    },
+  })
+
+  // 택배대기 시작 mutation
+  const startPostWaitingMutation = useMutation({
+    mutationFn: (orderId: string) => startPostWaiting([orderId]),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+    },
+    onError: (error) => {
+      console.error('Error starting post waiting:', error)
+    },
+  })
+
+  // 주문완료 mutation
+  const completeOrderMutation = useMutation({
+    mutationFn: (orderId: string) => completeOrder([orderId]),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+    },
+    onError: (error) => {
+      console.error('Error completing order:', error)
     },
   })
 
@@ -324,25 +384,43 @@ export const OrderColumns = ({
   if (showCheckbox) {
     columns.push({
       id: 'select',
-      header: ({ table }) => (
-        <input
-          type="checkbox"
-          checked={
-            selectedOrders.length === table.getFilteredRowModel().rows.length &&
-            selectedOrders.length > 0
-          }
-          onChange={onSelectAll}
-          className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-        />
-      ),
-      cell: ({ row }) => (
-        <input
-          type="checkbox"
-          checked={selectedOrders.includes(row.original.order_id)}
-          onChange={() => onOrderSelect(row.original.order_id)}
-          className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-        />
-      ),
+      header: ({ table }) => {
+        // 주문완료 상태의 주문들만 필터링
+        const applyCompletedRows = table
+          .getFilteredRowModel()
+          .rows.filter((row) => row.original.order_status === 'APPLY_COMPLETED')
+        const applyCompletedOrderIds = applyCompletedRows.map(
+          (row) => row.original.order_id
+        )
+
+        return (
+          <input
+            type="checkbox"
+            checked={
+              selectedOrders.length === applyCompletedOrderIds.length &&
+              selectedOrders.length > 0
+            }
+            onChange={onSelectAll}
+            className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+          />
+        )
+      },
+      cell: ({ row }) => {
+        const isApplyCompleted = row.original.order_status === 'APPLY_COMPLETED'
+        const isSelected = selectedOrders.includes(row.original.order_id)
+
+        return (
+          <input
+            type="checkbox"
+            checked={isSelected}
+            onChange={() => onOrderSelect(row.original.order_id)}
+            disabled={!isApplyCompleted}
+            className={`h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 ${
+              !isApplyCompleted ? 'cursor-not-allowed opacity-50' : ''
+            }`}
+          />
+        )
+      },
       enableSorting: false,
       enableHiding: false,
     })
@@ -488,7 +566,7 @@ export const OrderColumns = ({
         if (status === 'APPLY_COMPLETED') {
           return (
             <button
-              onClick={() => confirmArrivalMutation.mutate(orderId)}
+              onClick={() => confirmArrivalMutation.mutate([orderId])}
               className="rounded bg-yellow-100 px-3 py-1 text-sm font-medium text-yellow-700 transition-colors hover:bg-yellow-200"
             >
               도착 확인
@@ -498,8 +576,9 @@ export const OrderColumns = ({
 
         // 견적확인/결제요청 버튼 (업체도착)
         if (status === 'COMPANY_ARRIVED') {
-          // TODO: 견적 정보 입력 여부를 확인하는 로직 필요
-          const hasEstimate = false // 임시로 false, 실제로는 주문 데이터에서 확인
+          // 주문 데이터에서 견적 정보 확인
+          const order = row.original
+          const hasEstimate = order.predicted_price && order.predicted_price > 0
 
           if (!hasEstimate) {
             return (
@@ -513,7 +592,7 @@ export const OrderColumns = ({
           } else {
             return (
               <button
-                onClick={() => router.push(`/orders/edit/${orderId}`)}
+                onClick={() => requestPaymentMutation.mutate(orderId)}
                 className="rounded bg-blue-100 px-3 py-1 text-sm font-medium text-blue-700 transition-colors hover:bg-blue-200"
               >
                 결제 요청
@@ -522,7 +601,7 @@ export const OrderColumns = ({
           }
         }
 
-        // 결제대기 상태 (버튼 없음)
+        // 결제대기 상태 (버튼 없음, 고객 결제 완료 시 자동 변경)
         if (status === 'PAYMENT_WAITING') {
           return <span className="text-gray-400">-</span>
         }
@@ -553,7 +632,7 @@ export const OrderColumns = ({
         if (status === 'RECOVERY_IN_PROGRESS') {
           return (
             <button
-              onClick={() => completeRecoveryMutation.mutate(orderId)}
+              onClick={() => completeRecoveryMutation.mutate([orderId])}
               className="rounded bg-purple-100 px-3 py-1 text-sm font-medium text-purple-700 transition-colors hover:bg-purple-200"
             >
               복원 완료

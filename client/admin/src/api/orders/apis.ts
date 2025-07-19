@@ -122,7 +122,7 @@ export const postOrderStatus = async (
 ): Promise<OrderStatusRes> => {
   const response = await httpInstance.post(`admins/orders/status`, {
     json: {
-      order_ids,
+      order_ids: order_ids.map((id) => parseInt(id, 10)),
       status,
     },
   })
@@ -132,7 +132,7 @@ export const postOrderStatus = async (
 export const deleteOrder = async (orderIds: string[]): Promise<void> => {
   await httpInstance.delete(`admins/orders`, {
     json: {
-      orderIds,
+      order_ids: orderIds.map((id) => parseInt(id, 10)),
     },
   })
 }
@@ -376,7 +376,7 @@ export const postChangeOrderStatus = async ({
 }> => {
   const response = await httpInstance.post('admins/orders/status', {
     json: {
-      order_ids,
+      order_ids: order_ids.map((id) => parseInt(id, 10)),
       status,
     },
   })
@@ -529,7 +529,7 @@ export const postPaymentInfo = async ({
 
 // 주문 상태 변경 - 도착확인 (주문완료 → 업체도착)
 export const confirmArrival = async (
-  orderId: string
+  orderIds: string[]
 ): Promise<{
   success: boolean
   data: {}
@@ -538,7 +538,17 @@ export const confirmArrival = async (
     message: string
   }
 }> => {
-  const response = await httpInstance.patch(`orders/${orderId}/arrival-confirm`)
+  console.log('[confirmArrival] 요청 데이터:', { orderIds })
+
+  const requestBody = {
+    orderIds: orderIds.map((id) => parseInt(id, 10)),
+  }
+
+  console.log('[confirmArrival] 변환된 요청 데이터:', requestBody)
+
+  const response = await httpInstance.patch('admins/orders/company-arrived', {
+    json: requestBody,
+  })
   return response.json()
 }
 
@@ -553,13 +563,13 @@ export const sendMail = async (
     message: string
   }
 }> => {
-  const response = await httpInstance.patch(`orders/${orderId}/send-mail`)
+  const response = await httpInstance.post(`admins/orders/${orderId}/send-pdfs`)
   return response.json()
 }
 
 // 주문 상태 변경 - 복원완료 (복원작업 → 택배대기)
 export const completeRecovery = async (
-  orderId: string
+  orderIds: string[]
 ): Promise<{
   success: boolean
   data: {}
@@ -569,7 +579,12 @@ export const completeRecovery = async (
   }
 }> => {
   const response = await httpInstance.patch(
-    `orders/${orderId}/recovery-complete`
+    'admins/orders/recovery-completed',
+    {
+      json: {
+        order_ids: orderIds.map((id) => parseInt(id, 10)),
+      },
+    }
   )
   return response.json()
 }
@@ -588,7 +603,7 @@ export const cancelOrders = async (
   console.log('[cancelOrders] 요청 데이터:', { orderIds })
 
   const requestBody = {
-    orderIds: orderIds.map((id) => parseInt(id, 10)),
+    order_ids: orderIds.map((id) => parseInt(id, 10)),
   }
 
   const response = await httpInstance.patch('admins/orders/cancel', {
@@ -605,4 +620,104 @@ export const cancelOrders = async (
   }
 
   return result
+}
+
+// 주문 상태 변경 - 결제요청 (업체도착 → 결제대기)
+export const requestPayment = async (
+  orderIds: string[]
+): Promise<{
+  success: boolean
+  data: {}
+  error?: {
+    code: number
+    message: string
+  }
+}> => {
+  const response = await httpInstance.post('admins/orders/status', {
+    json: {
+      order_ids: orderIds.map((id) => parseInt(id, 10)),
+      status: 'PAYMENT_WAITING',
+    },
+  })
+  return response.json()
+}
+
+// 주문 상태 변경 - 스캔완료 (스캔작업 → 스캔완료)
+export const completeScan = async (
+  orderIds: string[]
+): Promise<{
+  success: boolean
+  data: {}
+  error?: {
+    code: number
+    message: string
+  }
+}> => {
+  const response = await httpInstance.post('admins/orders/status', {
+    json: {
+      order_ids: orderIds.map((id) => parseInt(id, 10)),
+      status: 'SCAN_COMPLETED',
+    },
+  })
+  return response.json()
+}
+
+// 주문 상태 변경 - 복원작업 (스캔완료 → 복원작업)
+export const startRecovery = async (
+  orderIds: string[]
+): Promise<{
+  success: boolean
+  data: {}
+  error?: {
+    code: number
+    message: string
+  }
+}> => {
+  const response = await httpInstance.post('admins/orders/status', {
+    json: {
+      order_ids: orderIds.map((id) => parseInt(id, 10)),
+      status: 'RECOVERY_IN_PROGRESS',
+    },
+  })
+  return response.json()
+}
+
+// 주문 상태 변경 - 택배대기 (복원완료 → 택배대기)
+export const startPostWaiting = async (
+  orderIds: string[]
+): Promise<{
+  success: boolean
+  data: {}
+  error?: {
+    code: number
+    message: string
+  }
+}> => {
+  const response = await httpInstance.post('admins/orders/status', {
+    json: {
+      order_ids: orderIds.map((id) => parseInt(id, 10)),
+      status: 'POST_WAITING',
+    },
+  })
+  return response.json()
+}
+
+// 주문 상태 변경 - 작업완료 (택배대기 → 작업완료)
+export const completeOrder = async (
+  orderIds: string[]
+): Promise<{
+  success: boolean
+  data: {}
+  error?: {
+    code: number
+    message: string
+  }
+}> => {
+  const response = await httpInstance.post('admins/orders/status', {
+    json: {
+      order_ids: orderIds.map((id) => parseInt(id, 10)),
+      status: 'ALL_COMPLETED',
+    },
+  })
+  return response.json()
 }

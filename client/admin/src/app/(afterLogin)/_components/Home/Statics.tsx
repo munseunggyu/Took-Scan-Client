@@ -34,8 +34,8 @@ export const Statics = () => {
     queryKey: ['admin-statistics', startDate, endDate, selectedCriterion],
     queryFn: () => {
       const params: any = {
-        startYearMonth: dayjs(startDate).format('YYYY.MM'),
-        endYearMonth: dayjs(endDate).format('YYYY.MM'),
+        startYearMonth: dayjs(startDate).format('YYYY-MM'),
+        endYearMonth: dayjs(endDate).format('YYYY-MM'),
       }
 
       // 선택된 기준에 따라 필터 적용
