@@ -1,0 +1,39 @@
+export type RecoveryOption = 'RAW' | 'SPRING' | 'DISCARD'
+
+export interface EstimateOrderPriceRequest {
+  documents: {
+    name: string
+    page_count: number
+    recovery_option: RecoveryOption
+    is_ocr_enabled: boolean
+    is_checked: boolean
+  }[]
+  is_one_day_scan: boolean
+  coupon_id?: number
+}
+
+export interface EstimateOrderPriceResponse {
+  price: number
+  data: {
+    documents: {
+      name: string
+      page_count: number
+      document_price: number
+      recovery_option: RecoveryOption
+      recovery_price: number
+      one_day_scan_price: number
+      ocr_price: number
+      cutting_price: number
+    }[]
+    documents_price: number
+    one_day_scan_price: number
+    ocr_price: number
+    delivery_price: number
+    recovery_price: number
+    cutting_price: number
+    coupon_type: string
+    coupon_price: number
+    coupon_percentage: number
+    payment_total: number
+  }
+}
