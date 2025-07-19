@@ -9,12 +9,14 @@ import type {
   OrderDetailDocumentsRes,
   OrderDetailRes,
   OrderOverViewRes,
+  OrderPatchUserInfoPayload,
   OrderScanBriefsRes,
   OrderSearchType,
   OrderStatusRes,
   OrderSummariesRes,
   PaymentRes,
   PdfResponse,
+  PostPaymentInfoPayload,
   RealDocument,
   StaticSummaryRes,
 } from '.'
@@ -483,5 +485,41 @@ export const postRecoveryCompleted = async (
       },
     }
   )
+  return response.json()
+}
+
+// 배송지 정보 수정
+export const patchOrderUserInfo = async (
+  orderId: string,
+  payload: OrderPatchUserInfoPayload
+): Promise<void> => {
+  const response = await httpInstance.put(`admins/deliveries/${orderId}`, {
+    json: payload,
+  })
+  return response.json()
+}
+
+//
+/**
+ * 결제 정보 등록
+ * 주문 상태 변경 시 결제 완료로 변경하기 위해서 결제 정보 등록
+ * @param orderId
+ * @param payload
+ * @returns
+ */
+export const postPaymentInfo = async ({
+  order_id,
+  total_amount,
+  approved_at,
+  method,
+}: PostPaymentInfoPayload): Promise<void> => {
+  const response = await httpInstance.post(`admins/payments`, {
+    json: {
+      order_id: order_id,
+      total_amount: total_amount,
+      approved_at: approved_at,
+      method: method,
+    },
+  })
   return response.json()
 }

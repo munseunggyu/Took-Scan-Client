@@ -10,6 +10,7 @@ import type {
   PaymentMethod,
   ScanStatus,
 } from '@tookscan/types'
+import type { Address } from '../account'
 
 export type OrderDetailDocumentsRes = Common<{
   order_status: OrderStatus
@@ -215,7 +216,7 @@ export interface OrderDetail {
     name: string
     phone_number: string
     email?: string
-    address: string
+    address: Address
   }
   documents: RealDocument[]
 
@@ -251,4 +252,20 @@ export interface PdfResponse {
     pdf_url: string
   }
   error?: unknown
+}
+
+export interface OrderPatchUserInfoPayload {
+  receiver_name: string
+  phone_number: string
+  address: Address
+  request?: string
+  tracking_number?: string
+  email: string
+}
+
+export interface PostPaymentInfoPayload {
+  order_id: string
+  total_amount: number
+  approved_at: string
+  method: string
 }

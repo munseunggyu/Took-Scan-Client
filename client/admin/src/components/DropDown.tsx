@@ -93,12 +93,11 @@ export const Dropdown = ({
       {isOpen &&
         createPortal(
           <div
-            className={`border-black-200 flex w-[10rem] flex-col rounded-md border bg-white p-2 shadow-md ${className}`}
+            className={`border-black-200 flex w-[10rem] flex-col rounded-md border bg-white p-2 shadow-md ${className} z-[9999]`}
             style={{
               position: 'absolute',
               top: `${position.y + 4}px`,
               left: `${position.x}px`,
-              zIndex: 50,
             }}
           >
             {options.map((option) => (

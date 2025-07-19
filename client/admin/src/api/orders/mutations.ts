@@ -1,14 +1,17 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { OrderStatus } from '@tookscan/types'
+import type { OrderPatchUserInfoPayload, PostPaymentInfoPayload } from '.'
 import {
   deleteOrder,
   manualPdf,
   orderKeys,
+  patchOrderUserInfo,
   patchPaymentRequest,
   patchTracking,
   postCompanyArrived,
   postOrderMemo,
   postOrderStatus,
+  postPaymentInfo,
   postRecoveryCompleted,
   sendPDF,
 } from '.'
@@ -146,6 +149,37 @@ export const usePatchTracking = () => {
   return useMutation({
     mutationFn: (payload: { orderId: string; tracking_number: string }) =>
       patchTracking(payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: orderKeys.all,
+        type: 'all',
+      })
+    },
+  })
+}
+
+// 주문자 정보 수정
+export const usePatchOrderUserInfo = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (payload: {
+      orderId: string
+      payload: OrderPatchUserInfoPayload
+    }) => patchOrderUserInfo(payload.orderId, payload.payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: orderKeys.all,
+        type: 'all',
+      })
+    },
+  })
+}
+
+// 결제 정보 등록
+export const usePostPaymentInfo = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (payload: PostPaymentInfoPayload) => postPaymentInfo(payload),
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: orderKeys.all,

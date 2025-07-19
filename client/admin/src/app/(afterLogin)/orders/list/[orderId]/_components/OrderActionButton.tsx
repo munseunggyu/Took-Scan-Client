@@ -5,11 +5,11 @@ import {
   usePostRecoveryCompleted,
   useSendPDF,
 } from '@/api/orders'
+import { AdminAltModal } from '@/components/common'
 import { AdminButton } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
 import type { OrderStatus } from '@tookscan/types'
 import { formatWon } from '@tookscan/utils'
-import { AdminAltModal } from './AdminAltModal'
 
 interface Props {
   orderStatus: OrderStatus

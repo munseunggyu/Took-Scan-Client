@@ -1,17 +1,17 @@
 'use client'
 import { useDeleteOrder, useGetOrderDetail } from '@/api/orders'
-import WriteMemoModal from '@/app/_components/WriteMemoModal'
-import { AdminAltModal, InfoField } from '@/components/common'
+import { AdminAltModal } from '@/components/common'
 import { AdminButton } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
-import { formatPhone } from '@tookscan/utils'
 import { useState } from 'react'
 import {
   DocumentsInfo,
   OrderActionButton,
   OrderBasicInfo,
+  OrderEtc,
   OrderInfoDetail,
   OrderPriceInfo,
+  OrderUserInfo,
 } from '.'
 
 interface Props {
@@ -25,17 +25,6 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
   const { openModal, closeModal } = useModal()
   const handleEditMode = () => {
     setEditMode(!editMode)
-  }
-  const handleWriteMemoModal = () => {
-    openModal(
-      <WriteMemoModal
-        onClose={closeModal}
-        orderId={orderId}
-        onSuccess={closeModal}
-        memo={orderDetailData?.order_memo}
-        isAsInProgress={orderDetailData?.is_as_in_progress}
-      />
-    )
   }
 
   const handleCancelOrder = () => {
@@ -65,35 +54,10 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
         orderId={orderId}
       />
       <OrderBasicInfo orderDetailData={orderDetailData} orderId={orderId} />
-      <InfoField
-        title="2. 주문자 정보"
-        rows={[
-          [
-            {
-              label: '이름',
-              content: orderDetailData?.user?.name,
-            },
-          ],
-          [
-            {
-              label: '휴대폰 번호',
-              content: formatPhone(orderDetailData?.user?.phone_number || ''),
-            },
-            {
-              label: '이메일 주소',
-              content: orderDetailData?.user?.email,
-            },
-          ],
-          [
-            {
-              label: '배송지 주소',
-              content: orderDetailData?.user?.address
-                ? // ? `(${orderDetailData?.user?.address?.zone_code}) / ${orderDetailData?.user?.address?.address_name} ${orderDetailData?.user?.address?.address_detail} / ${orderDetailData?.user?.address?.request}`
-                  '-'
-                : '-',
-            },
-          ],
-        ]}
+      <OrderUserInfo
+        orderDetailData={orderDetailData}
+        orderId={orderId}
+        editMode={editMode}
       />
       <DocumentsInfo
         documents={orderDetailData?.documents}
@@ -103,33 +67,11 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
       />
       <OrderPriceInfo paymentInfo={orderDetailData?.payment_info} />
 
-      <div>
-        <InfoField
-          title="5. 기타"
-          rows={[
-            [
-              {
-                label: 'AS 여부',
-                content: orderDetailData?.is_as_in_progress
-                  ? 'AS 작업 필요'
-                  : '-',
-              },
-            ],
-            [{ label: '메모', content: orderDetailData?.order_memo }],
-          ]}
-        >
-          <div>
-            <AdminButton
-              className="btn1 h-[46px]"
-              variant="secondary"
-              size="md"
-              onClick={handleWriteMemoModal}
-            >
-              메모 편집
-            </AdminButton>
-          </div>
-        </InfoField>
-      </div>
+      <OrderEtc
+        is_as_in_progress={orderDetailData?.is_as_in_progress}
+        order_memo={orderDetailData?.order_memo}
+        orderId={orderId}
+      />
 
       <div className="flex items-center justify-center gap-2 py-5">
         {orderDetailData?.order_status !== 'CANCEL' && (
