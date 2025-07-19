@@ -476,6 +476,26 @@ export const postCompanyArrived = async (orderIds: string[]): Promise<void> => {
   return response.json()
 }
 
+// 일괄 메일 전송 (스캔완료 → 복원작업/작업완료)
+export const sendBulkPDF = async (orderIds: string[]): Promise<any> => {
+  console.log('[sendBulkPDF] 요청 데이터:', { orderIds })
+
+  const requestBody = {
+    orderIds: orderIds,
+  }
+
+  console.log('[sendBulkPDF] 변환된 요청 데이터:', requestBody)
+
+  const response = await httpInstance.post('admins/orders/bulk-send-pdfs', {
+    json: requestBody,
+  })
+
+  const result = await response.json()
+  console.log('[sendBulkPDF] 응답:', result)
+
+  return result
+}
+
 // 일괄 복원 완료
 export const postRecoveryCompleted = async (
   orderIds: string[]

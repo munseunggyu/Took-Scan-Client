@@ -362,19 +362,15 @@ export const OrderColumns = ({
     columns.push({
       id: 'select',
       header: ({ table }) => {
-        // 주문완료 상태의 주문들만 필터링
-        const applyCompletedRows = table
-          .getFilteredRowModel()
-          .rows.filter((row) => row.original.order_status === 'APPLY_COMPLETED')
-        const applyCompletedOrderIds = applyCompletedRows.map(
-          (row) => row.original.order_id
-        )
+        // 모든 주문을 대상으로 함
+        const allRows = table.getFilteredRowModel().rows
+        const allOrderIds = allRows.map((row) => row.original.order_id)
 
         return (
           <input
             type="checkbox"
             checked={
-              selectedOrders.length === applyCompletedOrderIds.length &&
+              selectedOrders.length === allOrderIds.length &&
               selectedOrders.length > 0
             }
             onChange={onSelectAll}
@@ -383,7 +379,6 @@ export const OrderColumns = ({
         )
       },
       cell: ({ row }) => {
-        const isApplyCompleted = row.original.order_status === 'APPLY_COMPLETED'
         const isSelected = selectedOrders.includes(row.original.order_id)
 
         return (
@@ -391,10 +386,7 @@ export const OrderColumns = ({
             type="checkbox"
             checked={isSelected}
             onChange={() => onOrderSelect(row.original.order_id)}
-            disabled={!isApplyCompleted}
-            className={`h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 ${
-              !isApplyCompleted ? 'cursor-not-allowed opacity-50' : ''
-            }`}
+            className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
           />
         )
       },

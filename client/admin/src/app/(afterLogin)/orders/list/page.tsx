@@ -5,6 +5,11 @@ import { DataTable } from '@/components/Table/DataTable'
 import { OrderColumns } from '@/components/Columns/OrderColumns'
 import { cancelOrders } from '@/api/orders/apis'
 import { AdminAltModal } from '@/components/common/AdminAltModal'
+import {
+  usePostCompanyArrived,
+  usePostRecoveryCompleted,
+  useSendBulkPDF,
+} from '@/api/orders/mutations'
 
 import type { OrderStatus } from '@tookscan/types'
 import { useSearchParams } from 'next/navigation'
@@ -123,6 +128,11 @@ const OrderViewsPage = () => {
   const { openModal, closeModal } = useModal()
   const queryClient = useQueryClient()
 
+  // 일괄 처리 mutations
+  const { mutate: postCompanyArrived } = usePostCompanyArrived()
+  const { mutate: postRecoveryCompleted } = usePostRecoveryCompleted()
+  const { mutate: sendBulkPDF } = useSendBulkPDF()
+
   const [isFilterOpen, setIsFilterOpen] = useState(false)
   const [orderStatusFilter, setOrderStatusFilter] = useState('all')
   const [selectedOrderStatus, setSelectedOrderStatus] = useState('')
@@ -139,6 +149,88 @@ const OrderViewsPage = () => {
     useState(false)
   const [isRecoveryDropdownOpen, setIsRecoveryDropdownOpen] = useState(false)
   const [isAsDropdownOpen, setIsAsDropdownOpen] = useState(false)
+
+  // 현재 선택된 탭 확인
+  const getCurrentTab = () => {
+    if (orderStatusFilter === 'inProgress') {
+      if (inProgressTab === 'APPLY_COMPLETED') return 'APPLY_COMPLETED'
+      if (inProgressTab === 'SCAN_COMPLETED') return 'SCAN_COMPLETED'
+      if (inProgressTab === 'RECOVERY_IN_PROGRESS')
+        return 'RECOVERY_IN_PROGRESS'
+    }
+    return null
+  }
+
+  // 일괄 처리 버튼 렌더링
+  const renderBulkActionButton = () => {
+    const currentTab = getCurrentTab()
+    const isDisabled = selectedOrders.length === 0
+
+    if (currentTab === 'APPLY_COMPLETED') {
+      return (
+        <button
+          onClick={handleBulkCompanyArrived}
+          disabled={isDisabled}
+          className={`body2 flex items-center justify-center rounded-lg p-3 transition-colors ${
+            isDisabled
+              ? 'cursor-not-allowed bg-gray-300 text-gray-500'
+              : 'bg-blue-500 text-white hover:bg-blue-600'
+          }`}
+        >
+          일괄 도착 확인
+          {selectedOrders.length > 0 && (
+            <span className="ml-2 rounded-full bg-red-500 px-2 py-1 text-xs text-white">
+              {selectedOrders.length}
+            </span>
+          )}
+        </button>
+      )
+    }
+
+    if (currentTab === 'SCAN_COMPLETED') {
+      return (
+        <button
+          onClick={handleBulkSendPDF}
+          disabled={isDisabled}
+          className={`body2 flex items-center justify-center rounded-lg p-3 transition-colors ${
+            isDisabled
+              ? 'cursor-not-allowed bg-gray-300 text-gray-500'
+              : 'bg-blue-500 text-white hover:bg-blue-600'
+          }`}
+        >
+          일괄 메일 전송
+          {selectedOrders.length > 0 && (
+            <span className="ml-2 rounded-full bg-red-500 px-2 py-1 text-xs text-white">
+              {selectedOrders.length}
+            </span>
+          )}
+        </button>
+      )
+    }
+
+    if (currentTab === 'RECOVERY_IN_PROGRESS') {
+      return (
+        <button
+          onClick={handleBulkRecoveryCompleted}
+          disabled={isDisabled}
+          className={`body2 flex items-center justify-center rounded-lg p-3 transition-colors ${
+            isDisabled
+              ? 'cursor-not-allowed bg-gray-300 text-gray-500'
+              : 'bg-blue-500 text-white hover:bg-blue-600'
+          }`}
+        >
+          일괄 복원 완료
+          {selectedOrders.length > 0 && (
+            <span className="ml-2 rounded-full bg-red-500 px-2 py-1 text-xs text-white">
+              {selectedOrders.length}
+            </span>
+          )}
+        </button>
+      )
+    }
+
+    return null
+  }
 
   const methods = useForm()
   const orderStatus = useSearchParams().get('order-status')
@@ -467,6 +559,75 @@ const OrderViewsPage = () => {
     }
   }
 
+  // 일괄 도착 확인 핸들러
+  const handleBulkCompanyArrived = () => {
+    if (selectedOrders.length === 0) return
+
+    openModal(
+      <AdminAltModal
+        title="일괄 도착 확인"
+        image="/images/arrive-image.png"
+        description={`총 ${selectedOrders.length}건의 주문 상태를\n업체도착으로 변경합니다.`}
+        handleChangeOrderStatus={() => {
+          postCompanyArrived(selectedOrders, {
+            onSuccess: () => {
+              queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+              setSelectedOrders([])
+              closeModal()
+            },
+          })
+        }}
+        closeModal={closeModal}
+      />
+    )
+  }
+
+  // 일괄 메일 전송 핸들러
+  const handleBulkSendPDF = () => {
+    if (selectedOrders.length === 0) return
+
+    openModal(
+      <AdminAltModal
+        title="일괄 메일 전송"
+        image="/images/email-image.png"
+        description={`총 ${selectedOrders.length}건의 주문에 대해\nPDF 메일을 일괄 전송합니다.`}
+        handleChangeOrderStatus={() => {
+          sendBulkPDF(selectedOrders, {
+            onSuccess: () => {
+              queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+              setSelectedOrders([])
+              closeModal()
+            },
+          })
+        }}
+        closeModal={closeModal}
+      />
+    )
+  }
+
+  // 일괄 복원 완료 핸들러
+  const handleBulkRecoveryCompleted = () => {
+    if (selectedOrders.length === 0) return
+
+    openModal(
+      <AdminAltModal
+        title="일괄 복원 완료"
+        image="/images/delivery-image.png"
+        description={`총 ${selectedOrders.length}건의 주문 상태를\n택배대기로 변경합니다.`}
+        handleChangeOrderStatus={() => {
+          postRecoveryCompleted(selectedOrders, {
+            onSuccess: () => {
+              queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+              setSelectedOrders([])
+              closeModal()
+            },
+          })
+        }}
+        closeModal={closeModal}
+      />
+    )
+  }
+
   return (
     <div className="flex flex-1 flex-col">
       {/* 주문 상태 필터 및 검색/필터/사이즈 드롭다운 */}
@@ -582,14 +743,13 @@ const OrderViewsPage = () => {
             <h3 className="h3">총</h3>
             <div className="h3 text-blue-primary">{totalCount || 0}</div>
             <h3 className="h3">건</h3>
-            {orderStatusFilter === 'inProgress' &&
-              selectedOrders.length > 0 && (
-                <>
-                  <span className="text-gray-500">
-                    {selectedOrders.length}개 선택
-                  </span>
-                </>
-              )}
+            {selectedOrders.length > 0 && (
+              <>
+                <span className="text-gray-500">
+                  {selectedOrders.length}개 선택
+                </span>
+              </>
+            )}
           </div>
           <div className="flex items-center gap-2">
             {/* 결제완료 상태일 때만 추가 필터들 표시 */}
@@ -690,6 +850,9 @@ const OrderViewsPage = () => {
               }}
             />
           </div>
+
+          {/* 일괄 처리 버튼 */}
+          <div className="flex justify-end">{renderBulkActionButton()}</div>
         </section>
       </div>
     </div>

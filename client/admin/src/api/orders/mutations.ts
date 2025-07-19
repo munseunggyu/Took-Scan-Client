@@ -19,6 +19,7 @@ import {
   postRecoveryCompleted,
   putDocuments,
   sendPDF,
+  sendBulkPDF,
 } from '.'
 
 // mutations
@@ -210,6 +211,20 @@ export const usePutDocuments = () => {
         payload.isOneDayScan,
         payload.delivery_price
       ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: orderKeys.all,
+        type: 'all',
+      })
+    },
+  })
+}
+
+// 일괄 메일 전송
+export const useSendBulkPDF = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (orderIds: string[]) => sendBulkPDF(orderIds),
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: orderKeys.all,
