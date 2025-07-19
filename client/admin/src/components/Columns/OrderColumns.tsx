@@ -280,7 +280,7 @@ export const OrderColumns = ({
 
   const { mutate: postCompanyArrived } = usePostCompanyArrived()
   const { mutate: postRecoveryCompleted } = usePostRecoveryCompleted()
-  const { mutate: patchPaymentRequest } = usePatchPaymentRequest()
+
   const { mutate: sendPDF } = useSendPDF()
 
   // OrderActionButton과 동일한 핸들러 함수들
@@ -292,19 +292,18 @@ export const OrderColumns = ({
     })
   }
   const handlePostRecoveryCompleted = (orderId: string): void => {
+    console.log('[복원완료] API 호출 시작:', orderId)
     postRecoveryCompleted([orderId], {
       onSuccess: () => {
+        console.log('[복원완료] API 호출 성공')
         queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+      },
+      onError: (error) => {
+        console.error('[복원완료] API 호출 실패:', error)
       },
     })
   }
-  const handlePaymentRequest = (orderId: string): void => {
-    patchPaymentRequest(orderId, {
-      onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
-      },
-    })
-  }
+
   const handleSendPDF = (orderId: string): void => {
     // 주문 데이터에서 복원 상품 유무 확인
     const order = queryClient.getQueryData(['orders', 'list']) as any
@@ -691,21 +690,11 @@ export const OrderColumns = ({
         if (status === 'POST_WAITING') {
           return (
             <button
-              onClick={() => {
-                openModal(
-                  <AdminAltModal
-                    title="운송장 등록"
-                    image="/images/delivery-image.png"
-                    description="택배 운송장을 등록하여 작업완료로 진행합니다."
-                    handleChangeOrderStatus={() => {
-                      // 운송장 등록 페이지로 이동
-                      router.push(`/orders/edit/${orderId}`)
-                      closeModal()
-                    }}
-                    closeModal={closeModal}
-                  />
+              onClick={() =>
+                router.push(
+                  `/orders/list/${orderId}?orderNumber=${row.original.order_number}&status=${status}`
                 )
-              }}
+              }
               className="rounded bg-purple-100 px-3 py-1 text-sm font-medium text-purple-700 transition-colors hover:bg-purple-200"
             >
               운송장 등록
@@ -769,14 +758,7 @@ export const OrderColumns = ({
     {
       accessorKey: 'has_recovery_option',
       header: '복원 여부',
-      cell: ({ row }) =>
-        row.getValue('has_recovery_option') ? (
-          <span className="rounded bg-purple-100 px-2 py-1 text-purple-600">
-            복원 완료
-          </span>
-        ) : (
-          '-'
-        ),
+      cell: ({ row }) => (row.getValue('has_recovery_option') ? 'O' : 'X'),
     },
     // 운송장번호
     {

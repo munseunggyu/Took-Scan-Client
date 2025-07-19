@@ -479,16 +479,26 @@ export const postCompanyArrived = async (orderIds: string[]): Promise<void> => {
 // 일괄 복원 완료
 export const postRecoveryCompleted = async (
   orderIds: string[]
-): Promise<void> => {
+): Promise<any> => {
+  console.log('[postRecoveryCompleted] 요청 데이터:', { orderIds })
+
+  const requestBody = {
+    orderIds: orderIds,
+  }
+
+  console.log('[postRecoveryCompleted] 변환된 요청 데이터:', requestBody)
+
   const response = await httpInstance.patch(
     'admins/orders/recovery-completed',
     {
-      json: {
-        order_ids: orderIds,
-      },
+      json: requestBody,
     }
   )
-  return response.json()
+
+  const result = await response.json()
+  console.log('[postRecoveryCompleted] 응답:', result)
+
+  return result
 }
 
 // 배송지 정보 수정
