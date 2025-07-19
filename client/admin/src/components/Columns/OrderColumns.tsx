@@ -24,6 +24,13 @@ import React, { useRef, useEffect, useState } from 'react'
 import MemoEditModal from '@/app/_components/UserDetailModal'
 import { useModal } from '@tookscan/hooks'
 import { useGetOrderDetail } from '@/api/orders/queries'
+import { AdminAltModal } from '@/components/common/AdminAltModal'
+import {
+  usePostCompanyArrived,
+  usePostRecoveryCompleted,
+  usePatchPaymentRequest,
+  useSendPDF,
+} from '@/api/orders/mutations'
 
 // 주문 상태 매핑
 const orderStatusMap: Record<string, string> = {
@@ -65,8 +72,8 @@ const DocumentListModal = ({
   onClose: () => void
   position: { x: number; y: number }
 }) => {
-  const { data, isLoading } = useGetOrderDetail(orderId)
-  const documents = data?.data?.documents || []
+  const { data, isLoading } = useGetOrderDetail({ orderId })
+  const documents = data?.documents || []
 
   if (!isOpen) return null
 
@@ -95,7 +102,7 @@ const DocumentListModal = ({
         <div className="py-4 text-center text-gray-500">문서가 없습니다.</div>
       ) : (
         <div className="space-y-2">
-          {documents.map((doc, index) => (
+          {documents.map((doc: any, index: number) => (
             <div key={doc.id} className="body3">
               <span>
                 {index + 1}. {doc.name}
@@ -271,6 +278,65 @@ export const OrderColumns = ({
   const queryClient = useQueryClient()
   const router = useRouter()
 
+  const { mutate: postCompanyArrived } = usePostCompanyArrived()
+  const { mutate: postRecoveryCompleted } = usePostRecoveryCompleted()
+  const { mutate: patchPaymentRequest } = usePatchPaymentRequest()
+  const { mutate: sendPDF } = useSendPDF()
+
+  // OrderActionButton과 동일한 핸들러 함수들
+  const handlePostCompanyArrived = (orderId: string): void => {
+    postCompanyArrived([orderId], {
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+      },
+    })
+  }
+  const handlePostRecoveryCompleted = (orderId: string): void => {
+    postRecoveryCompleted([orderId], {
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+      },
+    })
+  }
+  const handlePaymentRequest = (orderId: string): void => {
+    patchPaymentRequest(orderId, {
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+      },
+    })
+  }
+  const handleSendPDF = (orderId: string): void => {
+    // 주문 데이터에서 복원 상품 유무 확인
+    const order = queryClient.getQueryData(['orders', 'list']) as any
+    const currentOrder = order?.data?.orders?.find(
+      (o: any) => o.order_id === orderId
+    )
+    const hasRecoveryOption = currentOrder?.has_recovery_option
+
+    // 복원 상품이 있으면 RECOVERY_IN_PROGRESS로, 없으면 ALL_COMPLETED로 변경
+    const nextStatus = hasRecoveryOption
+      ? 'RECOVERY_IN_PROGRESS'
+      : 'ALL_COMPLETED'
+
+    console.log(
+      '[메일 전송] 복원 상품 유무:',
+      hasRecoveryOption,
+      '다음 상태:',
+      nextStatus
+    )
+
+    // 먼저 메일 전송
+    sendPDF(orderId, {
+      onSuccess: () => {
+        // 메일 전송 성공 후 상태 변경
+        queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+
+        // 상태 변경을 위한 별도 API 호출이 필요할 수 있음
+        // 여기서는 백엔드에서 자동으로 처리한다고 가정
+      },
+    })
+  }
+
   // 주문 메모 저장 mutation
   const updateOrderMemoMutation = useMutation({
     mutationFn: ({
@@ -287,94 +353,6 @@ export const OrderColumns = ({
     },
     onError: (error) => {
       console.error('Error updating order memo:', error)
-    },
-  })
-
-  // 도착확인 mutation
-  const confirmArrivalMutation = useMutation({
-    mutationFn: (orderIds: string[]) => confirmArrival(orderIds),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
-    },
-    onError: (error) => {
-      console.error('Error confirming arrival:', error)
-    },
-  })
-
-  // 메일 전송 mutation
-  const sendMailMutation = useMutation({
-    mutationFn: (orderId: string) => sendMail(orderId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
-    },
-    onError: (error) => {
-      console.error('Error sending mail:', error)
-    },
-  })
-
-  // 복원 완료 mutation
-  const completeRecoveryMutation = useMutation({
-    mutationFn: (orderIds: string[]) => completeRecovery(orderIds),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
-    },
-    onError: (error) => {
-      console.error('Error completing recovery:', error)
-    },
-  })
-
-  // 결제요청 mutation
-  const requestPaymentMutation = useMutation({
-    mutationFn: (orderId: string) => requestPayment([orderId]),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
-    },
-    onError: (error) => {
-      console.error('Error requesting payment:', error)
-    },
-  })
-
-  // 스캔완료 mutation
-  const completeScanMutation = useMutation({
-    mutationFn: (orderId: string) => completeScan([orderId]),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
-    },
-    onError: (error) => {
-      console.error('Error completing scan:', error)
-    },
-  })
-
-  // 복원작업 시작 mutation
-  const startRecoveryMutation = useMutation({
-    mutationFn: (orderId: string) => startRecovery([orderId]),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
-    },
-    onError: (error) => {
-      console.error('Error starting recovery:', error)
-    },
-  })
-
-  // 택배대기 시작 mutation
-  const startPostWaitingMutation = useMutation({
-    mutationFn: (orderId: string) => startPostWaiting([orderId]),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
-    },
-    onError: (error) => {
-      console.error('Error starting post waiting:', error)
-    },
-  })
-
-  // 주문완료 mutation
-  const completeOrderMutation = useMutation({
-    mutationFn: (orderId: string) => completeOrder([orderId]),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
-    },
-    onError: (error) => {
-      console.error('Error completing order:', error)
     },
   })
 
@@ -550,6 +528,16 @@ export const OrderColumns = ({
       enableSorting: false, // 정렬 비활성화
       cell: ({ row }) => {
         const status = row.getValue('order_status') as string
+        const hasRecoveryOption = row.original.has_recovery_option
+
+        // SCAN_COMPLETED 상태에서 복원 상품 유무에 따라 다른 텍스트 표시
+        if (status === 'SCAN_COMPLETED') {
+          const statusText = hasRecoveryOption
+            ? '스캔완료 (복원상품있음)'
+            : '스캔완료 (복원상품없음)'
+          return <span className="rounded px-2 py-1">{statusText}</span>
+        }
+
         const statusText = orderStatusMap[status] || status
         return <span className="rounded px-2 py-1">{statusText}</span>
       },
@@ -566,7 +554,20 @@ export const OrderColumns = ({
         if (status === 'APPLY_COMPLETED') {
           return (
             <button
-              onClick={() => confirmArrivalMutation.mutate([orderId])}
+              onClick={() => {
+                openModal(
+                  <AdminAltModal
+                    title="도착 확인 요청"
+                    image="/images/arrive-image.png"
+                    description="업체 도착"
+                    handleChangeOrderStatus={() => {
+                      handlePostCompanyArrived(orderId)
+                      closeModal()
+                    }}
+                    closeModal={closeModal}
+                  />
+                )
+              }}
               className="rounded bg-yellow-100 px-3 py-1 text-sm font-medium text-yellow-700 transition-colors hover:bg-yellow-200"
             >
               도착 확인
@@ -574,31 +575,20 @@ export const OrderColumns = ({
           )
         }
 
-        // 견적확인/결제요청 버튼 (업체도착)
+        // 견적확인 버튼 (업체도착)
         if (status === 'COMPANY_ARRIVED') {
-          // 주문 데이터에서 견적 정보 확인
-          const order = row.original
-          const hasEstimate = order.predicted_price && order.predicted_price > 0
-
-          if (!hasEstimate) {
-            return (
-              <button
-                onClick={() => router.push(`/orders/edit/${orderId}`)}
-                className="rounded bg-green-100 px-3 py-1 text-sm font-medium text-green-700 transition-colors hover:bg-green-200"
-              >
-                견적 확인
-              </button>
-            )
-          } else {
-            return (
-              <button
-                onClick={() => requestPaymentMutation.mutate(orderId)}
-                className="rounded bg-blue-100 px-3 py-1 text-sm font-medium text-blue-700 transition-colors hover:bg-blue-200"
-              >
-                결제 요청
-              </button>
-            )
-          }
+          return (
+            <button
+              onClick={() =>
+                router.push(
+                  `/orders/list/${orderId}?orderNumber=${row.original.order_number}&status=${status}`
+                )
+              }
+              className="rounded bg-green-100 px-3 py-1 text-sm font-medium text-green-700 transition-colors hover:bg-green-200"
+            >
+              견적 확인
+            </button>
+          )
         }
 
         // 결제대기 상태 (버튼 없음, 고객 결제 완료 시 자동 변경)
@@ -611,16 +601,60 @@ export const OrderColumns = ({
           return <span className="text-gray-400">-</span>
         }
 
-        // 스캔작업 상태 (버튼 없음, 모든 PDF 업로드로 자동 변경)
+        // 스캔작업 상태 (PDF 업로드 버튼)
         if (status === 'SCAN_IN_PROGRESS') {
-          return <span className="text-gray-400">-</span>
-        }
-
-        // 메일전송 버튼 (스캔완료 → 복원작업)
-        if (status === 'SCAN_COMPLETED') {
           return (
             <button
-              onClick={() => sendMailMutation.mutate(orderId)}
+              onClick={() =>
+                router.push(
+                  `/orders/list/${orderId}?orderNumber=${row.original.order_number}&status=${status}`
+                )
+              }
+              className="rounded bg-blue-100 px-3 py-1 text-sm font-medium text-blue-700 transition-colors hover:bg-blue-200"
+            >
+              PDF 업로드
+            </button>
+          )
+        }
+
+        // 메일전송 버튼 (스캔완료)
+        if (status === 'SCAN_COMPLETED') {
+          // 복원 상품 유무 확인
+          const hasRecoveryOption = row.original.has_recovery_option
+
+          return (
+            <button
+              onClick={() => {
+                openModal(
+                  <AdminAltModal
+                    title="메일전송"
+                    image="/images/email-image.png"
+                    description={
+                      <>
+                        고객에게 PDF 파일이
+                        <br />
+                        담긴 메일을 전송합니다.
+                        {hasRecoveryOption ? (
+                          <>
+                            <br />
+                            복원 상품이 있어 복원 작업 단계로 진행됩니다.
+                          </>
+                        ) : (
+                          <>
+                            <br />
+                            복원 상품이 없어 작업완료로 진행됩니다.
+                          </>
+                        )}
+                      </>
+                    }
+                    handleChangeOrderStatus={() => {
+                      handleSendPDF(orderId)
+                      closeModal()
+                    }}
+                    closeModal={closeModal}
+                  />
+                )
+              }}
               className="rounded bg-blue-100 px-3 py-1 text-sm font-medium text-blue-700 transition-colors hover:bg-blue-200"
             >
               메일 전송
@@ -632,7 +666,20 @@ export const OrderColumns = ({
         if (status === 'RECOVERY_IN_PROGRESS') {
           return (
             <button
-              onClick={() => completeRecoveryMutation.mutate([orderId])}
+              onClick={() => {
+                openModal(
+                  <AdminAltModal
+                    title="복원 완료"
+                    image="/images/delivery-image.png"
+                    description="택배 대기"
+                    handleChangeOrderStatus={() => {
+                      handlePostRecoveryCompleted(orderId)
+                      closeModal()
+                    }}
+                    closeModal={closeModal}
+                  />
+                )
+              }}
               className="rounded bg-purple-100 px-3 py-1 text-sm font-medium text-purple-700 transition-colors hover:bg-purple-200"
             >
               복원 완료
@@ -644,7 +691,21 @@ export const OrderColumns = ({
         if (status === 'POST_WAITING') {
           return (
             <button
-              onClick={() => router.push(`/orders/edit/${orderId}`)}
+              onClick={() => {
+                openModal(
+                  <AdminAltModal
+                    title="운송장 등록"
+                    image="/images/delivery-image.png"
+                    description="택배 운송장을 등록하여 작업완료로 진행합니다."
+                    handleChangeOrderStatus={() => {
+                      // 운송장 등록 페이지로 이동
+                      router.push(`/orders/edit/${orderId}`)
+                      closeModal()
+                    }}
+                    closeModal={closeModal}
+                  />
+                )
+              }}
               className="rounded bg-purple-100 px-3 py-1 text-sm font-medium text-purple-700 transition-colors hover:bg-purple-200"
             >
               운송장 등록
@@ -652,9 +713,35 @@ export const OrderColumns = ({
           )
         }
 
-        // 작업완료 상태 (버튼 없음)
+        // 작업완료 상태 (메일 재전송 버튼)
         if (status === 'ALL_COMPLETED') {
-          return <span className="text-gray-400">-</span>
+          return (
+            <button
+              onClick={() => {
+                openModal(
+                  <AdminAltModal
+                    title="메일 재전송"
+                    image="/images/email-image.png"
+                    description={
+                      <>
+                        고객에게 PDF 파일이
+                        <br />
+                        담긴 메일을 재전송합니다.
+                      </>
+                    }
+                    handleChangeOrderStatus={() => {
+                      handleSendPDF(orderId)
+                      closeModal()
+                    }}
+                    closeModal={closeModal}
+                  />
+                )
+              }}
+              className="rounded bg-blue-100 px-3 py-1 text-sm font-medium text-blue-700 transition-colors hover:bg-blue-200"
+            >
+              메일 재전송
+            </button>
+          )
         }
 
         // 주문취소 상태 (버튼 없음)

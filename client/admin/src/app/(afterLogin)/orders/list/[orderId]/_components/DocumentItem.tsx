@@ -1,6 +1,11 @@
 'use client'
 
-import { useManualPdf, type RealDocument } from '@/api/orders'
+import {
+  useManualPdf,
+  type RealDocument,
+  usePostOrderStatus,
+} from '@/api/orders'
+import { useGetOrderDetail } from '@/api/orders/queries'
 import FileUploadModal from '@/app/(afterLogin)/system/FileUploadModal'
 import { Icon, InputField } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
@@ -8,6 +13,7 @@ import type { OrderStatus } from '@tookscan/types'
 import { formatWon, RESTORE_OPTIONS } from '@tookscan/utils'
 import clsx from 'clsx'
 import { useFormContext } from 'react-hook-form'
+import { useQueryClient } from '@tanstack/react-query'
 
 interface Props {
   document: RealDocument
@@ -15,6 +21,7 @@ interface Props {
   orderStatus: OrderStatus
   isChangeableStatus: boolean
   handleDelete: (index: number) => void
+  orderId: string
 }
 export const DocumentItem = ({
   document,
@@ -22,22 +29,60 @@ export const DocumentItem = ({
   orderStatus,
   isChangeableStatus,
   handleDelete,
+  orderId,
 }: Props) => {
-  // const { totalPrice } = useScanPrice({
-  //   name: document.name,
-  //   pages: document.page_count,
-  //   restoreOption: document.recovery_option as RestoreOption,
-  //   is_ocr_enabled: document.is_orc_enabled,
-  // })
   const { register, setValue } = useFormContext()
-
+  const queryClient = useQueryClient()
+  const { data: orderDetailData } = useGetOrderDetail({ orderId })
   const { mutate: manualPdf } = useManualPdf()
+  const { mutate: postOrderStatus } = usePostOrderStatus()
 
   const { openModal } = useModal()
   const isShowPdf =
     orderStatus !== 'APPLY_COMPLETED' &&
     orderStatus !== 'COMPANY_ARRIVED' &&
     orderStatus !== 'PAYMENT_WAITING'
+
+  // PDF 업로드 후 자동 상태 변경 로직
+  const checkAndUpdateOrderStatus = () => {
+    if (!orderDetailData?.documents) return
+
+    const documents = orderDetailData.documents
+    const totalDocuments = documents.length
+    const documentsWithPdf = documents.filter(
+      (doc) => doc.pdfs && doc.pdfs.length > 0
+    )
+    const documentsWithPdfCount = documentsWithPdf.length
+
+    console.log('[PDF 업로드 상태 확인]', {
+      totalDocuments,
+      documentsWithPdfCount,
+      currentStatus: orderStatus,
+    })
+
+    // 결제완료 상태에서 PDF 1개라도 업로드되면 스캔작업으로 변경
+    if (orderStatus === 'PAYMENT_COMPLETED' && documentsWithPdfCount > 0) {
+      console.log('[자동 상태 변경] PAYMENT_COMPLETED → SCAN_IN_PROGRESS')
+      postOrderStatus({
+        orderIds: [orderId],
+        status: 'SCAN_IN_PROGRESS',
+      })
+      return
+    }
+
+    // 스캔작업 상태에서 모든 PDF가 업로드되면 스캔완료로 변경
+    if (
+      orderStatus === 'SCAN_IN_PROGRESS' &&
+      documentsWithPdfCount === totalDocuments
+    ) {
+      console.log('[자동 상태 변경] SCAN_IN_PROGRESS → SCAN_COMPLETED')
+      postOrderStatus({
+        orderIds: [orderId],
+        status: 'SCAN_COMPLETED',
+      })
+      return
+    }
+  }
 
   const handleFileUploadModal = (documentId: string) => {
     openModal(
@@ -46,6 +91,10 @@ export const DocumentItem = ({
           if (documentId) {
             try {
               await manualPdf({ documentId, files })
+              // PDF 업로드 성공 후 자동 상태 변경 로직 실행
+              setTimeout(() => {
+                checkAndUpdateOrderStatus()
+              }, 1000) // 1초 후 상태 확인 (API 응답 대기)
             } catch (error) {
               console.error('파일 업로드 중 오류가 발생했습니다:', error)
               alert('파일 업로드 중 오류가 발생했습니다.')

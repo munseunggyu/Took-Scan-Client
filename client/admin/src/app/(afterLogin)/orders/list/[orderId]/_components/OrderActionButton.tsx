@@ -55,7 +55,7 @@ export const OrderActionButton = ({
     },
     {
       title: '메일전송',
-      nextStatus: 'SCAN_COMPLETED',
+      nextStatus: 'RECOVERY_IN_PROGRESS',
       image: '/images/email-image.png',
       value: 'SCAN_COMPLETED',
       description: (

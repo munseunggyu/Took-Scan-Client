@@ -5,6 +5,7 @@ export type OrderStatus =
   | 'PAYMENT_COMPLETED'
   | 'SCAN_WAITING'
   | 'SCAN_IN_PROGRESS'
+  | 'SCAN_COMPLETED'
   | 'RECOVERY_IN_PROGRESS'
   | 'POST_WAITING'
   | 'ALL_COMPLETED'

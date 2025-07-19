@@ -141,6 +141,7 @@ export const DocumentsInfo = ({
                   idx={idx}
                   orderStatus={orderStatus}
                   handleDelete={handleDelete}
+                  orderId={orderId}
                 />
               ))}
             </div>

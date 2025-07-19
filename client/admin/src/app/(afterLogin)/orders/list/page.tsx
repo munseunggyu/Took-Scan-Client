@@ -4,10 +4,7 @@ import { Pagination } from '@/components'
 import { DataTable } from '@/components/Table/DataTable'
 import { OrderColumns } from '@/components/Columns/OrderColumns'
 import { cancelOrders } from '@/api/orders/apis'
-import {
-  CancelOrderModal,
-  AllCancelOrderModal,
-} from '@/components/Modals/CaseModalList'
+import { AdminAltModal } from '@/components/common/AdminAltModal'
 
 import type { OrderStatus } from '@tookscan/types'
 import { useSearchParams } from 'next/navigation'
@@ -21,6 +18,70 @@ import type { OrderOverView } from '@/types/api'
 import { useModal } from '@tookscan/hooks'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
+// 필터 드롭다운 컴포넌트
+const FilterDropdown = ({
+  label,
+  value,
+  onChange,
+  options,
+  isOpen,
+  onToggle,
+}: {
+  label: string
+  value: string
+  onChange: (value: string) => void
+  options: { value: string; label: string }[]
+  isOpen: boolean
+  onToggle: () => void
+}) => {
+  const selectedOption = options.find((option) => option.value === value)
+  const displayText = selectedOption ? selectedOption.label : '전체'
+
+  return (
+    <div className="relative">
+      <button
+        onClick={onToggle}
+        className="flex items-center gap-2 rounded border border-gray-300 bg-white px-3 py-2 text-sm hover:bg-gray-50"
+      >
+        <span className="text-gray-600">{label}:</span>
+        <span>{displayText}</span>
+        <svg
+          className={`h-4 w-4 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M19 9l-7 7-7-7"
+          />
+        </svg>
+      </button>
+
+      {isOpen && (
+        <div className="absolute top-full z-10 mt-1 w-full rounded border border-gray-200 bg-white shadow-lg">
+          {options.map((option) => (
+            <button
+              key={option.value}
+              onClick={() => {
+                onChange(option.value)
+                onToggle()
+              }}
+              className={`block w-full px-4 py-2 text-left text-sm hover:bg-gray-50 ${
+                option.value === value ? 'bg-blue-50 text-blue-700' : ''
+              }`}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
 const IN_PROGRESS_STATUSES = [
   { value: 'APPLY_COMPLETED', label: '주문완료' },
   { value: 'COMPANY_ARRIVED', label: '업체도착' },
@@ -30,6 +91,25 @@ const IN_PROGRESS_STATUSES = [
   { value: 'SCAN_COMPLETED', label: '스캔완료' },
   { value: 'RECOVERY_IN_PROGRESS', label: '복원작업' },
   { value: 'POST_WAITING', label: '택배대기' },
+]
+
+// 필터 옵션들
+const ONE_DAY_SCAN_OPTIONS = [
+  { value: 'all', label: '전체' },
+  { value: 'true', label: '신청' },
+  { value: 'false', label: '해당없음' },
+]
+
+const RECOVERY_OPTIONS = [
+  { value: 'all', label: '전체' },
+  { value: 'true', label: '신청' },
+  { value: 'false', label: '해당없음' },
+]
+
+const AS_OPTIONS = [
+  { value: 'all', label: '전체' },
+  { value: 'true', label: '신청' },
+  { value: 'false', label: '해당없음' },
 ]
 
 const OrderViewsPage = () => {
@@ -48,6 +128,18 @@ const OrderViewsPage = () => {
   const [selectedOrderStatus, setSelectedOrderStatus] = useState('')
   const [isStatusDropdownOpen, setIsStatusDropdownOpen] = useState(false)
   const [selectedOrders, setSelectedOrders] = useState<string[]>([])
+
+  // 추가 필터 상태들
+  const [oneDayScanFilter, setOneDayScanFilter] = useState('all')
+  const [recoveryFilter, setRecoveryFilter] = useState('all')
+  const [asFilter, setAsFilter] = useState('all')
+
+  // 필터 드롭다운 열림/닫힘 상태
+  const [isOneDayScanDropdownOpen, setIsOneDayScanDropdownOpen] =
+    useState(false)
+  const [isRecoveryDropdownOpen, setIsRecoveryDropdownOpen] = useState(false)
+  const [isAsDropdownOpen, setIsAsDropdownOpen] = useState(false)
+
   const methods = useForm()
   const orderStatus = useSearchParams().get('order-status')
 
@@ -99,6 +191,11 @@ const OrderViewsPage = () => {
     setOrderStatusFilter('all')
     setSelectedOrderStatus('')
     setSelectedOrders([])
+
+    // 추가 필터들 리셋
+    setOneDayScanFilter('all')
+    setRecoveryFilter('all')
+    setAsFilter('all')
   }
 
   const restoreData = data?.data
@@ -191,6 +288,49 @@ const OrderViewsPage = () => {
       filteredOrders = filteredOrders.filter(
         (order) => order.order_status === selectedOrderStatus
       )
+    }
+
+    // 원데이스캔 필터링
+    if (
+      isFilterOpen &&
+      oneDayScanFilter !== 'all' &&
+      (selectedOrderStatus === 'PAYMENT_COMPLETED' ||
+        inProgressTab === 'PAYMENT_COMPLETED')
+    ) {
+      filteredOrders = filteredOrders.filter((order) => {
+        if (oneDayScanFilter === 'true') return order.is_one_day_scan === true
+        if (oneDayScanFilter === 'false') return order.is_one_day_scan === false
+        return true
+      })
+    }
+
+    // 복원여부 필터링
+    if (
+      isFilterOpen &&
+      recoveryFilter !== 'all' &&
+      (selectedOrderStatus === 'PAYMENT_COMPLETED' ||
+        inProgressTab === 'PAYMENT_COMPLETED')
+    ) {
+      filteredOrders = filteredOrders.filter((order) => {
+        if (recoveryFilter === 'true') return order.has_recovery_option === true
+        if (recoveryFilter === 'false')
+          return order.has_recovery_option === false
+        return true
+      })
+    }
+
+    // AS여부 필터링
+    if (
+      isFilterOpen &&
+      asFilter !== 'all' &&
+      (selectedOrderStatus === 'PAYMENT_COMPLETED' ||
+        inProgressTab === 'PAYMENT_COMPLETED')
+    ) {
+      filteredOrders = filteredOrders.filter((order) => {
+        if (asFilter === 'true') return order.is_as_in_progress === true
+        if (asFilter === 'false') return order.is_as_in_progress === false
+        return true
+      })
     }
 
     // 검색어 필터링
@@ -299,22 +439,29 @@ const OrderViewsPage = () => {
     if (selectedOrders.length === 1) {
       // 단일 주문 취소
       openModal(
-        <CancelOrderModal
-          onLeftClick={closeModal}
-          onRightClick={() => {
+        <AdminAltModal
+          title="주문 취소"
+          image="/images/cancel-image.png"
+          description="주문취소"
+          handleChangeOrderStatus={() => {
             cancelOrdersMutation.mutate(selectedOrders)
           }}
+          closeModal={closeModal}
+          isError
         />
       )
     } else {
       // 다중 주문 취소
       openModal(
-        <AllCancelOrderModal
-          message={`총 ${selectedOrders.length}건의 주문 상태를\n주문취소로 변경합니다.`}
-          onLeftClick={closeModal}
-          onRightClick={() => {
+        <AdminAltModal
+          title="주문 취소"
+          image="/images/cancel-image.png"
+          description={`총 ${selectedOrders.length}건의 주문 상태를\n주문취소로 변경합니다.`}
+          handleChangeOrderStatus={() => {
             cancelOrdersMutation.mutate(selectedOrders)
           }}
+          closeModal={closeModal}
+          isError
         />
       )
     }
@@ -445,9 +592,51 @@ const OrderViewsPage = () => {
               )}
           </div>
           <div className="flex items-center gap-2">
+            {/* 결제완료 상태일 때만 추가 필터들 표시 */}
+            {(selectedOrderStatus === 'PAYMENT_COMPLETED' ||
+              inProgressTab === 'PAYMENT_COMPLETED') && (
+              <>
+                <FilterDropdown
+                  label="원데이스캔"
+                  value={oneDayScanFilter}
+                  onChange={setOneDayScanFilter}
+                  options={ONE_DAY_SCAN_OPTIONS}
+                  isOpen={isOneDayScanDropdownOpen}
+                  onToggle={() =>
+                    setIsOneDayScanDropdownOpen(!isOneDayScanDropdownOpen)
+                  }
+                />
+                <FilterDropdown
+                  label="복원 여부"
+                  value={recoveryFilter}
+                  onChange={setRecoveryFilter}
+                  options={RECOVERY_OPTIONS}
+                  isOpen={isRecoveryDropdownOpen}
+                  onToggle={() =>
+                    setIsRecoveryDropdownOpen(!isRecoveryDropdownOpen)
+                  }
+                />
+                <FilterDropdown
+                  label="AS 여부"
+                  value={asFilter}
+                  onChange={setAsFilter}
+                  options={AS_OPTIONS}
+                  isOpen={isAsDropdownOpen}
+                  onToggle={() => setIsAsDropdownOpen(!isAsDropdownOpen)}
+                />
+              </>
+            )}
             <FilterButton
               isFilterOpen={isFilterOpen}
-              onClick={() => setIsFilterOpen(!isFilterOpen)}
+              onClick={() => {
+                setIsFilterOpen(!isFilterOpen)
+                // 필터가 닫힐 때 모든 드롭다운도 닫기
+                if (isFilterOpen) {
+                  setIsOneDayScanDropdownOpen(false)
+                  setIsRecoveryDropdownOpen(false)
+                  setIsAsDropdownOpen(false)
+                }
+              }}
             />
             <SizeDropdown
               size={searchParams.size || 10}
@@ -459,7 +648,7 @@ const OrderViewsPage = () => {
               <button
                 onClick={handleCancelOrders}
                 disabled={selectedOrders.length === 0}
-                className="rounded border border-red-500 bg-white px-4 py-2 text-sm font-medium text-red-500 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+                className="h-10 rounded border border-red-500 bg-white px-4 py-2 text-sm font-medium text-red-500 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 주문 취소
               </button>

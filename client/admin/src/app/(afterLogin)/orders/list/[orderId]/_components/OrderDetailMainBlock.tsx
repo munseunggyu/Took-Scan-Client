@@ -1,5 +1,6 @@
 'use client'
-import { useDeleteOrder, useGetOrderDetail } from '@/api/orders'
+import { useGetOrderDetail } from '@/api/orders'
+import { useDeleteOrder } from '@/api/orders/mutations'
 import { AdminAltModal } from '@/components/common'
 import { AdminButton } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
