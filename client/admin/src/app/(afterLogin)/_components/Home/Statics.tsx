@@ -33,18 +33,12 @@ export const Statics = () => {
   const { data, isLoading, refetch } = useQuery<StatisticsApiResponse>({
     queryKey: ['admin-statistics', startDate, endDate, selectedCriterion],
     queryFn: () => {
-      const params: any = {
+      const params = {
         startYearMonth: dayjs(startDate).format('YYYY-MM'),
         endYearMonth: dayjs(endDate).format('YYYY-MM'),
-      }
-
-      // 선택된 기준에 따라 필터 적용
-      if (selectedCriterion === 'applied') {
-        params.isApplied = true
-      } else if (selectedCriterion === 'arrived') {
-        params.isArrived = true
-      } else if (selectedCriterion === 'completed') {
-        params.isCompleted = true
+        ...(selectedCriterion === 'applied' && { isApplied: true }),
+        ...(selectedCriterion === 'arrived' && { isArrived: true }),
+        ...(selectedCriterion === 'completed' && { isCompleted: true }),
       }
 
       return getAdminStatistics(params)

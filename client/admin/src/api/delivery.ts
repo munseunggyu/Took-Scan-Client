@@ -14,7 +14,7 @@ interface Mappedtracking {
   delivery_id: number
 }
 
-interface PageInfo {
+export interface PageInfo {
   current_page: number
   page_size: number
   total_page: number

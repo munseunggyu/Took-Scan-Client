@@ -222,7 +222,7 @@ const OrderViewsPage = () => {
     mutationFn: (orderIds: string[]) => {
       return cancelOrders(orderIds)
     },
-    onSuccess: (data) => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
       setSelectedOrders([])
       closeModal()
@@ -238,7 +238,7 @@ const OrderViewsPage = () => {
         orderStatus: orderStatus as OrderStatus,
       })
     }
-  }, [orderStatus])
+  }, [orderStatus, setSearchParams])
 
   const onSearch = (params: {
     searchType: string
@@ -469,7 +469,7 @@ const OrderViewsPage = () => {
     return () => {
       reset()
     }
-  }, [])
+  }, [reset])
 
   // 주문 상태 드롭다운 핸들러
   const handleStatusChange = (status: string) => {

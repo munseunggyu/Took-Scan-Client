@@ -194,10 +194,7 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
       shippingInfo: hasNonDropBooks(context.books)
         ? {
             ...formValues,
-            address: {
-              ...formValues.address,
-              request: deliveryRequest,
-            },
+            request: deliveryRequest,
           }
         : { ...formValues, address: undefined },
       onedayScan: onedayScan,

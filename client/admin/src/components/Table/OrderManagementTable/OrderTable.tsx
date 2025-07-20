@@ -7,5 +7,17 @@ interface RestoreTableProps {
 }
 
 export const OrderTable = ({ data }: RestoreTableProps) => (
-  <DataTable data={data} columns={OrderColumns()} />
+  <DataTable
+    data={data}
+    columns={OrderColumns({
+      selectedStatus: '',
+      onStatusChange: () => {},
+      isStatusDropdownOpen: false,
+      onStatusDropdownToggle: () => {},
+      selectedOrders: [],
+      onOrderSelect: () => {},
+      onSelectAll: () => {},
+      showCheckbox: false,
+    })}
+  />
 )

@@ -1,6 +1,5 @@
 'use client'
 
-import { useState } from 'react'
 import { Checkbox } from '@tookscan/components'
 
 interface FunnelOptionData {
@@ -33,8 +32,6 @@ const CRITERIA = [
   { key: 'arrived', label: '업체 도착', dataKey: 'companyArrived' },
   { key: 'completed', label: '작업 완료', dataKey: 'allCompleted' },
 ] as const
-
-type CriterionKey = (typeof CRITERIA)[number]['key']
 
 export const DonutChart = ({
   data,

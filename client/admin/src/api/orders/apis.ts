@@ -319,12 +319,10 @@ export const getAdminStatistics = async ({
     ...(isArrived !== undefined && { is_arrived: isArrived }),
     ...(isCompleted !== undefined && { is_completed: isCompleted }),
   }
-  console.log('[getAdminStatistics] request params:', params)
   const response = await httpInstance.get('admins/statistics/summaries', {
     searchParams: params,
   })
   const json = (await response.json()) as StatisticsApiResponse
-  console.log('[getAdminStatistics] response:', json)
   return json
 }
 
@@ -477,48 +475,26 @@ export const postCompanyArrived = async (orderIds: string[]): Promise<void> => {
 }
 
 // 일괄 메일 전송 (스캔완료 → 복원작업/작업완료)
-export const sendBulkPDF = async (orderIds: string[]): Promise<any> => {
-  console.log('[sendBulkPDF] 요청 데이터:', { orderIds })
-
-  const requestBody = {
-    orderIds: orderIds,
-  }
-
-  console.log('[sendBulkPDF] 변환된 요청 데이터:', requestBody)
-
+export const sendBulkPDF = async (orderIds: string[]): Promise<unknown> => {
   const response = await httpInstance.post('admins/orders/bulk-send-pdfs', {
-    json: requestBody,
+    json: { order_ids: orderIds },
   })
-
-  const result = await response.json()
-  console.log('[sendBulkPDF] 응답:', result)
-
-  return result
+  return response.json()
 }
 
 // 일괄 복원 완료
 export const postRecoveryCompleted = async (
   orderIds: string[]
-): Promise<any> => {
-  console.log('[postRecoveryCompleted] 요청 데이터:', { orderIds })
-
-  const requestBody = {
-    orderIds: orderIds,
-  }
-
-  console.log('[postRecoveryCompleted] 변환된 요청 데이터:', requestBody)
-
+): Promise<unknown> => {
   const response = await httpInstance.patch(
     'admins/orders/recovery-completed',
     {
-      json: requestBody,
+      json: {
+        order_ids: orderIds,
+      },
     }
   )
-
-  const result = await response.json()
-  console.log('[postRecoveryCompleted] 응답:', result)
-
-  return result
+  return response.json()
 }
 
 // 배송지 정보 수정
@@ -562,22 +538,14 @@ export const confirmArrival = async (
   orderIds: string[]
 ): Promise<{
   success: boolean
-  data: {}
+  data: object
   error?: {
     code: number
     message: string
   }
 }> => {
-  console.log('[confirmArrival] 요청 데이터:', { orderIds })
-
-  const requestBody = {
-    orderIds: orderIds.map((id) => parseInt(id, 10)),
-  }
-
-  console.log('[confirmArrival] 변환된 요청 데이터:', requestBody)
-
   const response = await httpInstance.patch('admins/orders/company-arrived', {
-    json: requestBody,
+    json: { order_ids: orderIds },
   })
   return response.json()
 }
@@ -587,7 +555,7 @@ export const sendMail = async (
   orderId: string
 ): Promise<{
   success: boolean
-  data: {}
+  data: object
   error?: {
     code: number
     message: string
@@ -602,7 +570,7 @@ export const completeRecovery = async (
   orderIds: string[]
 ): Promise<{
   success: boolean
-  data: {}
+  data: object
   error?: {
     code: number
     message: string
@@ -624,25 +592,19 @@ export const cancelOrders = async (
   orderIds: string[]
 ): Promise<{
   success: boolean
-  data: {}
+  data: object
   error?: {
     code: number
     message: string
   }
 }> => {
-  console.log('[cancelOrders] 요청 데이터:', { orderIds })
-
-  const requestBody = {
-    order_ids: orderIds.map((id) => parseInt(id, 10)),
-  }
-
   const response = await httpInstance.patch('admins/orders/cancel', {
-    json: requestBody,
+    json: { order_ids: orderIds.map((id) => parseInt(id, 10)) },
   })
 
   const result = (await response.json()) as {
     success: boolean
-    data: {}
+    data: object
     error?: {
       code: number
       message: string
@@ -657,7 +619,7 @@ export const requestPayment = async (
   orderIds: string[]
 ): Promise<{
   success: boolean
-  data: {}
+  data: object
   error?: {
     code: number
     message: string
@@ -677,7 +639,7 @@ export const completeScan = async (
   orderIds: string[]
 ): Promise<{
   success: boolean
-  data: {}
+  data: object
   error?: {
     code: number
     message: string
@@ -697,7 +659,7 @@ export const startRecovery = async (
   orderIds: string[]
 ): Promise<{
   success: boolean
-  data: {}
+  data: object
   error?: {
     code: number
     message: string
@@ -717,7 +679,7 @@ export const startPostWaiting = async (
   orderIds: string[]
 ): Promise<{
   success: boolean
-  data: {}
+  data: object
   error?: {
     code: number
     message: string
@@ -737,7 +699,7 @@ export const completeOrder = async (
   orderIds: string[]
 ): Promise<{
   success: boolean
-  data: {}
+  data: object
   error?: {
     code: number
     message: string

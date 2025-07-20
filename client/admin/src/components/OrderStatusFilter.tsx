@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { Icon } from '@tookscan/components'
 
 interface OrderStatusFilterProps {
@@ -27,9 +27,7 @@ export const OrderStatusFilter: React.FC<OrderStatusFilterProps> = ({
   isOpen,
   onToggle,
 }) => {
-  const selectedOption =
-    orderStatusOptions.find((option) => option.value === selectedStatus) ||
-    orderStatusOptions[0]
+
 
   return (
     <div className="relative">

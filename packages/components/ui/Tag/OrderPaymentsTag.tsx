@@ -43,6 +43,12 @@ const tagStyles = {
     disabled: 'bg-black-100 text-black-400',
     icon: 'scanInProgress',
   },
+  SCAN_COMPLETED: {
+    label: '스캔 완료',
+    default: 'bg-success-light  bg-opacity-20 text-success-dark btn2 w-fit p-4',
+    disabled: 'bg-black-100 text-black-400',
+    icon: 'scanCompleted',
+  },
   RECOVERY_IN_PROGRESS: {
     label: '복원 작업',
     default: 'bg-success-light  bg-opacity-20 text-success-dark btn2 w-fit p-4',

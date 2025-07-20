@@ -105,8 +105,12 @@ export const usePostOrderStatus = () => {
       const previousData = queryClient.getQueryData(orderKeys.all)
 
       // 낙관적 업데이트
-      queryClient.setQueryData(orderKeys.all, (old: any) =>
-        updateOrderStatusOptimistically(old, orderIds, status)
+      queryClient.setQueryData(orderKeys.all, (old: unknown) =>
+        updateOrderStatusOptimistically(
+          old as OrderOverViewRes,
+          orderIds,
+          status
+        )
       )
 
       return { previousData }
@@ -137,8 +141,12 @@ export const usePostCompanyArrived = () => {
       const previousData = queryClient.getQueryData(orderKeys.all)
 
       // 낙관적 업데이트 - 업체 도착 상태로 변경
-      queryClient.setQueryData(orderKeys.all, (old: any) =>
-        updateOrderStatusOptimistically(old, orderIds, 'COMPANY_ARRIVED')
+      queryClient.setQueryData(orderKeys.all, (old: unknown) =>
+        updateOrderStatusOptimistically(
+          old as OrderOverViewRes,
+          orderIds,
+          'COMPANY_ARRIVED'
+        )
       )
 
       return { previousData }
@@ -169,8 +177,12 @@ export const usePostRecoveryCompleted = () => {
       const previousData = queryClient.getQueryData(orderKeys.all)
 
       // 낙관적 업데이트 - 택배 대기 상태로 변경
-      queryClient.setQueryData(orderKeys.all, (old: any) =>
-        updateOrderStatusOptimistically(old, orderIds, 'POST_WAITING')
+      queryClient.setQueryData(orderKeys.all, (old: unknown) =>
+        updateOrderStatusOptimistically(
+          old as OrderOverViewRes,
+          orderIds,
+          'POST_WAITING'
+        )
       )
 
       return { previousData }
@@ -215,8 +227,8 @@ export const useDeleteOrder = () => {
       const previousData = queryClient.getQueryData(orderKeys.all)
 
       // 낙관적 업데이트 - 주문 목록에서 제거
-      queryClient.setQueryData(orderKeys.all, (old: any) =>
-        removeOrdersOptimistically(old, orderIds)
+      queryClient.setQueryData(orderKeys.all, (old: unknown) =>
+        removeOrdersOptimistically(old as OrderOverViewRes, orderIds)
       )
 
       return { previousData }

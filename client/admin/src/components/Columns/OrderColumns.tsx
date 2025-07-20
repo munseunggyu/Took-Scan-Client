@@ -1,16 +1,6 @@
 'use client'
 
-import {
-  postOrderMemo,
-  confirmArrival,
-  sendMail,
-  completeRecovery,
-  requestPayment,
-  completeScan,
-  startRecovery,
-  startPostWaiting,
-  completeOrder,
-} from '@/api/orders/apis'
+import { postOrderMemo } from '@/api/orders/apis'
 
 import CountRow from '@/app/_components/CountRow'
 import type { Document, OrderOverView } from '@/types/api'
@@ -28,7 +18,6 @@ import { AdminAltModal } from '@/components/common/AdminAltModal'
 import {
   usePostCompanyArrived,
   usePostRecoveryCompleted,
-  usePatchPaymentRequest,
   useSendPDF,
 } from '@/api/orders/mutations'
 
@@ -102,25 +91,38 @@ const DocumentListModal = ({
         <div className="py-4 text-center text-gray-500">문서가 없습니다.</div>
       ) : (
         <div className="space-y-2">
-          {documents.map((doc: any, index: number) => (
-            <div key={doc.id} className="body3">
-              <span>
-                {index + 1}. {doc.name}
-              </span>
-              <span className="text-gray-600"> / {doc.page_count} Page</span>
-              <span className="text-gray-600">
-                {' '}
-                / {getRecoveryOptionLabel(doc.recovery_option)}
-              </span>
-              {doc.is_ocr_enabled && (
-                <span className="text-blue-600"> / OCR 사용</span>
-              )}
-              <span className="text-gray-600">
-                {' '}
-                / {formatWon(doc.recovery_option_price)}
-              </span>
-            </div>
-          ))}
+          {documents.map((doc: unknown, index: number) => {
+            const docData = doc as {
+              id: string
+              name: string
+              page_count: number
+              recovery_option: string
+              is_ocr_enabled: boolean
+              recovery_option_price: number
+            }
+            return (
+              <div key={docData.id} className="body3">
+                <span>
+                  {index + 1}. {docData.name}
+                </span>
+                <span className="text-gray-600">
+                  {' '}
+                  / {docData.page_count} Page
+                </span>
+                <span className="text-gray-600">
+                  {' '}
+                  / {getRecoveryOptionLabel(docData.recovery_option)}
+                </span>
+                {docData.is_ocr_enabled && (
+                  <span className="text-blue-600"> / OCR 사용</span>
+                )}
+                <span className="text-gray-600">
+                  {' '}
+                  / {formatWon(docData.recovery_option_price)}
+                </span>
+              </div>
+            )
+          })}
         </div>
       )}
     </div>
@@ -464,7 +466,6 @@ export const OrderColumns = ({
             >
               <CountRow
                 total_count={documents.total_count}
-                documents={documents.documents}
               />
             </div>
             <DocumentListModal

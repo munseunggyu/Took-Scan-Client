@@ -13,7 +13,6 @@ import type { OrderStatus } from '@tookscan/types'
 import { formatWon, RESTORE_OPTIONS } from '@tookscan/utils'
 import clsx from 'clsx'
 import { useFormContext } from 'react-hook-form'
-import { useQueryClient } from '@tanstack/react-query'
 
 interface Props {
   document: RealDocument
@@ -32,7 +31,6 @@ export const DocumentItem = ({
   orderId,
 }: Props) => {
   const { register, setValue } = useFormContext()
-  const queryClient = useQueryClient()
   const { data: orderDetailData } = useGetOrderDetail({ orderId })
   const { mutate: manualPdf } = useManualPdf()
   const { mutate: postOrderStatus } = usePostOrderStatus()
@@ -54,15 +52,8 @@ export const DocumentItem = ({
     )
     const documentsWithPdfCount = documentsWithPdf.length
 
-    console.log('[PDF 업로드 상태 확인]', {
-      totalDocuments,
-      documentsWithPdfCount,
-      currentStatus: orderStatus,
-    })
-
     // 결제완료 상태에서 PDF 1개라도 업로드되면 스캔작업으로 변경
     if (orderStatus === 'PAYMENT_COMPLETED' && documentsWithPdfCount > 0) {
-      console.log('[자동 상태 변경] PAYMENT_COMPLETED → SCAN_IN_PROGRESS')
       postOrderStatus({
         orderIds: [orderId],
         status: 'SCAN_IN_PROGRESS',
@@ -75,7 +66,6 @@ export const DocumentItem = ({
       orderStatus === 'SCAN_IN_PROGRESS' &&
       documentsWithPdfCount === totalDocuments
     ) {
-      console.log('[자동 상태 변경] SCAN_IN_PROGRESS → SCAN_COMPLETED')
       postOrderStatus({
         orderIds: [orderId],
         status: 'SCAN_COMPLETED',

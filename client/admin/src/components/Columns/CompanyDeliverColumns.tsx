@@ -103,12 +103,7 @@ export const CompanyDeliverColumns = (
           total_count: number
           documents: Document[]
         }
-        return (
-          <CountRow
-            total_count={documents.total_count}
-            documents={documents.documents}
-          />
-        )
+        return <CountRow total_count={documents.total_count} />
       },
     },
     {
