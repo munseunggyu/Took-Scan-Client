@@ -9,6 +9,7 @@ import {
   usePostCompanyArrived,
   usePostRecoveryCompleted,
 } from '@/api/orders/mutations'
+import { exportDeliveries, uploadTrackingNumbers } from '@/api/delivery'
 
 import type { OrderStatus } from '@tookscan/types'
 import { useSearchParams } from 'next/navigation'
@@ -21,6 +22,7 @@ import SizeDropdown from '@/app/_components/SizeDropdown'
 import type { OrderOverView } from '@/types/api'
 import { useModal } from '@tookscan/hooks'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import FileUploadModal from '../../system/FileUploadModal'
 
 // 필터 드롭다운 컴포넌트
 const FilterDropdown = ({
@@ -187,8 +189,6 @@ const OrderViewsPage = () => {
         </button>
       )
     }
-
-
 
     if (currentTab === 'RECOVERY_IN_PROGRESS') {
       return (
@@ -559,8 +559,6 @@ const OrderViewsPage = () => {
     )
   }
 
-
-
   // 일괄 복원 완료 핸들러
   const handleBulkRecoveryCompleted = () => {
     if (selectedOrders.length === 0) return
@@ -580,6 +578,50 @@ const OrderViewsPage = () => {
           })
         }}
         closeModal={closeModal}
+      />
+    )
+  }
+
+  // 엑셀 내보내기 핸들러
+  const handleExportExcel = async () => {
+    if (selectedOrders.length === 0) {
+      alert('내보낼 주문을 선택해주세요.')
+      return
+    }
+
+    try {
+      const blob = await exportDeliveries(selectedOrders)
+      const url = window.URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `delivery_list_${new Date().toISOString().split('T')[0]}.xlsx`
+      document.body.appendChild(a)
+      a.click()
+      window.URL.revokeObjectURL(url)
+      document.body.removeChild(a)
+    } catch (error) {
+      console.error('엑셀 내보내기 실패:', error)
+      alert('엑셀 내보내기에 실패했습니다.')
+    }
+  }
+
+  // 엑셀 업로드 핸들러
+  const handleUploadExcel = () => {
+    openModal(
+      <FileUploadModal
+        onUpload={(files) => {
+          if (files.length > 0) {
+            uploadTrackingNumbers(files[0])
+              .then(() => {
+                queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+                alert('운송장 번호가 성공적으로 등록되었습니다.')
+              })
+              .catch((error) => {
+                console.error('운송장 번호 등록 실패:', error)
+                alert('운송장 번호 등록에 실패했습니다.')
+              })
+          }
+        }}
       />
     )
   }
@@ -807,8 +849,28 @@ const OrderViewsPage = () => {
             />
           </div>
 
-          {/* 일괄 처리 버튼 */}
-          <div className="flex justify-end">{renderBulkActionButton()}</div>
+          {/* 일괄 처리 버튼 및 엑셀 버튼들 */}
+          <div className="flex justify-end gap-2">
+            {renderBulkActionButton()}
+            {/* 택배대기 탭에서만 엑셀 버튼들 표시 */}
+            {inProgressTab === 'POST_WAITING' && (
+              <>
+                <button
+                  onClick={handleExportExcel}
+                  disabled={selectedOrders.length === 0}
+                  className="body2 flex items-center justify-center rounded-lg border border-gray-300 bg-white p-3 text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  엑셀 내보내기
+                </button>
+                <button
+                  onClick={handleUploadExcel}
+                  className="body2 flex items-center justify-center rounded-lg bg-blue-500 p-3 text-white hover:bg-blue-600"
+                >
+                  엑셀 업로드
+                </button>
+              </>
+            )}
+          </div>
         </section>
       </div>
     </div>

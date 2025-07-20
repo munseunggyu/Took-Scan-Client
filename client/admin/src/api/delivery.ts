@@ -14,11 +14,33 @@ interface Mappedtracking {
   delivery_id: number
 }
 
-export interface PageInfo {
+interface PageInfo {
   current_page: number
   page_size: number
   total_page: number
   total_item: number
+}
+
+// 배송 리스트 내보내기
+export const exportDeliveries = async (orderIds: string[]): Promise<Blob> => {
+  const response = await httpInstance.post('admins/deliveries/export', {
+    json: { order_ids: orderIds },
+  })
+  return response.blob()
+}
+
+// 운송장 번호 일괄 등록
+export const uploadTrackingNumbers = async (file: File): Promise<void> => {
+  const formData = new FormData()
+  formData.append('file', file)
+
+  const response = await httpInstance.post(
+    'admins/deliveries/tracking-number',
+    {
+      body: formData,
+    }
+  )
+  return response.json()
 }
 
 export const getTrackingOverview = async (
