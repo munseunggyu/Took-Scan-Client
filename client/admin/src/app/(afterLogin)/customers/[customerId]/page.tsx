@@ -19,7 +19,7 @@ export default function CustomerDetail() {
   const customer = data?.data
 
   const handleOrderHistory = () => {
-    // console.log('주문 페이지 이동')
+    router.push('/orders/list')
   }
 
   const handleList = () => {
