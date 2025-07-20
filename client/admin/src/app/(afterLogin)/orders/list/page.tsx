@@ -8,7 +8,6 @@ import { AdminAltModal } from '@/components/common/AdminAltModal'
 import {
   usePostCompanyArrived,
   usePostRecoveryCompleted,
-  useSendBulkPDF,
 } from '@/api/orders/mutations'
 
 import type { OrderStatus } from '@tookscan/types'
@@ -131,7 +130,6 @@ const OrderViewsPage = () => {
   // 일괄 처리 mutations
   const { mutate: postCompanyArrived } = usePostCompanyArrived()
   const { mutate: postRecoveryCompleted } = usePostRecoveryCompleted()
-  const { mutate: sendBulkPDF } = useSendBulkPDF()
 
   const [isFilterOpen, setIsFilterOpen] = useState(false)
   const [orderStatusFilter, setOrderStatusFilter] = useState('all')
@@ -149,6 +147,9 @@ const OrderViewsPage = () => {
     useState(false)
   const [isRecoveryDropdownOpen, setIsRecoveryDropdownOpen] = useState(false)
   const [isAsDropdownOpen, setIsAsDropdownOpen] = useState(false)
+
+  // 진행중 탭 상태
+  const [inProgressTab, setInProgressTab] = useState('')
 
   // 현재 선택된 탭 확인
   const getCurrentTab = () => {
@@ -187,26 +188,7 @@ const OrderViewsPage = () => {
       )
     }
 
-    if (currentTab === 'SCAN_COMPLETED') {
-      return (
-        <button
-          onClick={handleBulkSendPDF}
-          disabled={isDisabled}
-          className={`body2 flex items-center justify-center rounded-lg p-3 transition-colors ${
-            isDisabled
-              ? 'cursor-not-allowed bg-gray-300 text-gray-500'
-              : 'bg-blue-500 text-white hover:bg-blue-600'
-          }`}
-        >
-          일괄 메일 전송
-          {selectedOrders.length > 0 && (
-            <span className="ml-2 rounded-full bg-red-500 px-2 py-1 text-xs text-white">
-              {selectedOrders.length}
-            </span>
-          )}
-        </button>
-      )
-    }
+
 
     if (currentTab === 'RECOVERY_IN_PROGRESS') {
       return (
@@ -238,11 +220,9 @@ const OrderViewsPage = () => {
   // 주문 취소 mutation
   const cancelOrdersMutation = useMutation({
     mutationFn: (orderIds: string[]) => {
-      console.log('[cancelOrdersMutation] 주문 취소 시작:', orderIds)
       return cancelOrders(orderIds)
     },
     onSuccess: (data) => {
-      console.log('[cancelOrdersMutation] 주문 취소 성공:', data)
       queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
       setSelectedOrders([])
       closeModal()
@@ -333,9 +313,6 @@ const OrderViewsPage = () => {
   }
 
   const { inProgress, completed, inProgressDetail } = getStatusCounts()
-
-  // 진행중 탭 상태
-  const [inProgressTab, setInProgressTab] = useState('')
 
   // 필터링된 주문 목록
   const getFilteredOrders = () => {
@@ -582,28 +559,7 @@ const OrderViewsPage = () => {
     )
   }
 
-  // 일괄 메일 전송 핸들러
-  const handleBulkSendPDF = () => {
-    if (selectedOrders.length === 0) return
 
-    openModal(
-      <AdminAltModal
-        title="일괄 메일 전송"
-        image="/images/email-image.png"
-        description={`총 ${selectedOrders.length}건의 주문에 대해\nPDF 메일을 일괄 전송합니다.`}
-        handleChangeOrderStatus={() => {
-          sendBulkPDF(selectedOrders, {
-            onSuccess: () => {
-              queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
-              setSelectedOrders([])
-              closeModal()
-            },
-          })
-        }}
-        closeModal={closeModal}
-      />
-    )
-  }
 
   // 일괄 복원 완료 핸들러
   const handleBulkRecoveryCompleted = () => {

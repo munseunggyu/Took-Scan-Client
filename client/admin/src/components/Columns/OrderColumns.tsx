@@ -291,47 +291,19 @@ export const OrderColumns = ({
       },
     })
   }
+
   const handlePostRecoveryCompleted = (orderId: string): void => {
-    console.log('[복원완료] API 호출 시작:', orderId)
     postRecoveryCompleted([orderId], {
       onSuccess: () => {
-        console.log('[복원완료] API 호출 성공')
         queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
-      },
-      onError: (error) => {
-        console.error('[복원완료] API 호출 실패:', error)
       },
     })
   }
 
   const handleSendPDF = (orderId: string): void => {
-    // 주문 데이터에서 복원 상품 유무 확인
-    const order = queryClient.getQueryData(['orders', 'list']) as any
-    const currentOrder = order?.data?.orders?.find(
-      (o: any) => o.order_id === orderId
-    )
-    const hasRecoveryOption = currentOrder?.has_recovery_option
-
-    // 복원 상품이 있으면 RECOVERY_IN_PROGRESS로, 없으면 ALL_COMPLETED로 변경
-    const nextStatus = hasRecoveryOption
-      ? 'RECOVERY_IN_PROGRESS'
-      : 'ALL_COMPLETED'
-
-    console.log(
-      '[메일 전송] 복원 상품 유무:',
-      hasRecoveryOption,
-      '다음 상태:',
-      nextStatus
-    )
-
-    // 먼저 메일 전송
     sendPDF(orderId, {
       onSuccess: () => {
-        // 메일 전송 성공 후 상태 변경
         queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
-
-        // 상태 변경을 위한 별도 API 호출이 필요할 수 있음
-        // 여기서는 백엔드에서 자동으로 처리한다고 가정
       },
     })
   }
