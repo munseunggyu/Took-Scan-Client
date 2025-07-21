@@ -1,20 +1,13 @@
 import { debounce } from 'lodash'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
+import type { EstimateOrderPriceData } from '../api/order'
 import { estimateOrderPrice } from '../api/order'
 import type { RestoreOption } from '../types'
 
-export const useScanPrice = ({
-  name,
-  pages,
-  restoreOption,
-  is_ocr_enabled,
-}: {
-  name: string
-  pages: number
-  restoreOption: RestoreOption
-  is_ocr_enabled: boolean
-}) => {
-  const [totalPrice, setTotalPrice] = useState(0)
+export const useScanPrice = () => {
+  const [priceData, setPriceData] = useState<EstimateOrderPriceData | null>(
+    null
+  )
 
   const handleEstimatePrice = useCallback(
     async ({
@@ -42,11 +35,7 @@ export const useScanPrice = ({
         coupon_id: undefined,
       })
       if (response.data) {
-        setTotalPrice(
-          response.data.payment_total -
-            response.data.cutting_price -
-            response.data.delivery_price
-        )
+        setPriceData(response.data)
       }
     },
     []
@@ -62,17 +51,5 @@ export const useScanPrice = ({
     [handleEstimatePrice]
   )
 
-  useEffect(() => {
-    if (!pages || !restoreOption) {
-      setTotalPrice(0)
-      return
-    }
-    debouncedEstimatePrice({
-      name: name,
-      pages: pages,
-      restoreOption: restoreOption,
-      is_ocr_enabled: is_ocr_enabled,
-    })
-  }, [name, pages, restoreOption, is_ocr_enabled])
-  return { totalPrice }
+  return { debouncedEstimatePrice, priceData, setPriceData }
 }

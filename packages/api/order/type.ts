@@ -12,28 +12,33 @@ export interface EstimateOrderPriceRequest {
   coupon_id?: number
 }
 
+export interface EstimateOrderDocumentPrice {
+  name: string
+  page_count: number
+  document_price: number
+  recovery_option: RecoveryOption
+  recovery_price: number
+  one_day_scan_price: number
+  ocr_price: number
+  cutting_price: number
+}
+
+export interface EstimateOrderTotalPrice {
+  documents_price: number
+  one_day_scan_price: number
+  ocr_price?: number
+  delivery_price: number
+  recovery_price: number
+  cutting_price: number
+  coupon_type: string
+  coupon_price: number
+  coupon_percentage: number
+  payment_total: number
+}
+export interface EstimateOrderPriceData extends EstimateOrderTotalPrice {
+  documents: EstimateOrderDocumentPrice[]
+}
+
 export interface EstimateOrderPriceResponse {
-  price: number
-  data: {
-    documents: {
-      name: string
-      page_count: number
-      document_price: number
-      recovery_option: RecoveryOption
-      recovery_price: number
-      one_day_scan_price: number
-      ocr_price: number
-      cutting_price: number
-    }[]
-    documents_price: number
-    one_day_scan_price: number
-    ocr_price: number
-    delivery_price: number
-    recovery_price: number
-    cutting_price: number
-    coupon_type: string
-    coupon_price: number
-    coupon_percentage: number
-    payment_total: number
-  }
+  data: EstimateOrderPriceData
 }

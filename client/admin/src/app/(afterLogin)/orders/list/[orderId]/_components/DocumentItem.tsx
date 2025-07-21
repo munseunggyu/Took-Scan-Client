@@ -2,16 +2,18 @@
 
 import {
   useManualPdf,
-  type RealDocument,
   usePostOrderStatus,
+  type RealDocument,
 } from '@/api/orders'
 import { useGetOrderDetail } from '@/api/orders/queries'
 import FileUploadModal from '@/app/(afterLogin)/system/FileUploadModal'
 import { Icon, InputField } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
-import type { OrderStatus } from '@tookscan/types'
+import { useScanPrice } from '@tookscan/hooks/useScanPrice'
+import type { OrderStatus, RestoreOption } from '@tookscan/types'
 import { formatWon, RESTORE_OPTIONS } from '@tookscan/utils'
 import clsx from 'clsx'
+import { useEffect, useMemo } from 'react'
 import { useFormContext } from 'react-hook-form'
 
 interface Props {
@@ -23,15 +25,20 @@ interface Props {
   orderId: string
 }
 export const DocumentItem = ({
-  document,
+  document: initialDocument,
   idx,
   orderStatus,
   isChangeableStatus,
   handleDelete,
   orderId,
 }: Props) => {
-  const { register, setValue } = useFormContext()
   const { data: orderDetailData } = useGetOrderDetail({ orderId })
+  const { debouncedEstimatePrice, priceData, setPriceData } = useScanPrice()
+
+  const { register, setValue, watch } = useFormContext()
+  const documents = watch('documents')
+  const document = documents[idx]
+
   const { mutate: manualPdf } = useManualPdf()
   const { mutate: postOrderStatus } = usePostOrderStatus()
 
@@ -115,6 +122,29 @@ export const DocumentItem = ({
     }
   }
 
+  const documentData = useMemo(() => {
+    return isChangeableStatus ? document : initialDocument
+  }, [isChangeableStatus, initialDocument, document])
+
+  useEffect(() => {
+    if (!isChangeableStatus) {
+      setPriceData(null)
+      return
+    }
+    debouncedEstimatePrice({
+      name: document.name,
+      pages: document.page_count,
+      restoreOption: document.recovery_option as RestoreOption,
+      is_ocr_enabled: document.is_orc_enabled,
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    isChangeableStatus,
+    document.page_count,
+    document.recovery_option,
+    document.is_orc_enabled,
+  ])
+
   return (
     <div key={document.id} className="flex">
       <div className="w-[50px] border-b border-r p-3 text-center">
@@ -122,13 +152,9 @@ export const DocumentItem = ({
       </div>
       <div className="flex-1 border-b py-3 text-center">
         {isChangeableStatus ? (
-          <InputField
-            className="px-2"
-            {...register(`documents.${idx}.name`)}
-            defaultValue={document.name}
-          />
+          <InputField className="px-2" {...register(`documents.${idx}.name`)} />
         ) : (
-          document.name
+          documentData.name
         )}
       </div>
       <div className="flex flex-1 text-center">
@@ -137,21 +163,24 @@ export const DocumentItem = ({
             <InputField
               className="px-2"
               {...register(`documents.${idx}.page_count`)}
-              defaultValue={document.page_count}
             />
           ) : (
-            formatWon(document.page_count, false)
+            formatWon(documentData.page_count, false)
           )}
         </div>
         <div className="flex-1 border border-r p-3">
           {isChangeableStatus ? (
             <InputField
               className="px-2"
-              defaultValue={formatWon(document.page_price, false)}
+              key={priceData?.documents_price}
+              defaultValue={formatWon(
+                priceData?.documents_price || document.page_price,
+                false
+              )}
               readOnly
             />
           ) : (
-            formatWon(document.page_price, false)
+            formatWon(documentData.page_price, false)
           )}
         </div>
       </div>
@@ -181,11 +210,15 @@ export const DocumentItem = ({
           {isChangeableStatus ? (
             <InputField
               className="px-2"
-              defaultValue={formatWon(document.recovery_option_price, false)}
+              key={priceData?.recovery_price}
+              defaultValue={formatWon(
+                priceData?.recovery_price || document.recovery_option_price,
+                false
+              )}
               readOnly
             />
           ) : (
-            formatWon(document.recovery_option_price, false)
+            formatWon(documentData.recovery_option_price, false)
           )}
         </div>
       </div>
@@ -215,11 +248,15 @@ export const DocumentItem = ({
           {isChangeableStatus ? (
             <InputField
               className="px-2"
-              defaultValue={formatWon(document.ocr_price, false)}
+              key={priceData?.ocr_price}
+              defaultValue={formatWon(
+                priceData?.ocr_price || document.ocr_price,
+                false
+              )}
               readOnly
             />
           ) : (
-            formatWon(document.ocr_price, false)
+            formatWon(documentData.ocr_price, false)
           )}
         </div>
       </div>
@@ -227,19 +264,23 @@ export const DocumentItem = ({
         {isChangeableStatus ? (
           <InputField
             className="px-2"
-            defaultValue={formatWon(document.total_price, false)}
+            key={priceData?.payment_total}
+            defaultValue={formatWon(
+              priceData?.payment_total || document.total_price,
+              false
+            )}
             readOnly
           />
         ) : (
-          formatWon(document.total_price, false)
+          formatWon(documentData.total_price, false)
         )}
       </div>
       {isShowPdf && (
         <>
           <div className="w-[150px] border-b border-l border-r p-2 text-center">
-            {document.pdfs && document.pdfs.length > 0 ? (
+            {initialDocument.pdfs && initialDocument.pdfs.length > 0 ? (
               <div className="flex flex-col items-center gap-1">
-                {document.pdfs.map((pdfUrl, pdfIdx) => {
+                {initialDocument.pdfs.map((pdfUrl, pdfIdx) => {
                   const fileName =
                     pdfUrl.split('/').pop() || `document_${pdfIdx + 1}.pdf`
                   return (
@@ -268,14 +309,14 @@ export const DocumentItem = ({
         </>
       )}
       {isChangeableStatus && (
-        <div className={clsx('border-b border-l p-3 text-center', 'w-[50px]')}>
-          <button
-            onClick={() => handleDelete(idx)}
-            className="text-error"
-            title="파일 업로드"
-            type="button"
-          >
-            <Icon id="trash" className="h-5 w-5" />
+        <div
+          className={clsx(
+            'flex items-center justify-center border-b border-l',
+            'w-[50px]'
+          )}
+        >
+          <button onClick={() => handleDelete(idx)} type="button">
+            <Icon id="trash" className="text-error h-5 w-5" />
           </button>
         </div>
       )}

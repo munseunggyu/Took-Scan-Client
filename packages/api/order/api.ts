@@ -4,7 +4,7 @@ import type { EstimateOrderPriceRequest, EstimateOrderPriceResponse } from '.'
 export const estimateOrderPrice = async (
   body: EstimateOrderPriceRequest
 ): Promise<EstimateOrderPriceResponse> => {
-  const response = await httpInstance.post('users/orders/estimate', {
+  const response = await httpInstance.post('orders/estimate', {
     json: {
       ...body,
     },

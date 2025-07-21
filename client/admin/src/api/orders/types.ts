@@ -8,7 +8,6 @@ import type {
   OrderStatus,
   PageInfo,
   PaymentMethod,
-  ScanStatus,
 } from '@tookscan/types'
 import type { Address } from '../account'
 
@@ -33,12 +32,15 @@ export type OrderDetailDocumentsRes = Common<{
 
 export interface RealDocument {
   id: number
+  is_ocr_enabled: boolean
   name: string
+  ocr_price: number
   page_count: number
+  page_price: number
+  pdfs: string[]
   recovery_option: string
-  price: number
-  additional_price: number
-  scan_status: ScanStatus
+  recovery_option_price: number
+  total_price: number
 }
 
 export type OrderDeliveryRes = Common<{

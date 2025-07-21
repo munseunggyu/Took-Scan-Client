@@ -1,7 +1,7 @@
 'use client'
 
 import { usePutDocuments, type RealDocument } from '@/api/orders'
-import { Icon } from '@tookscan/components'
+import { AdminButton, Icon } from '@tookscan/components'
 import type { OrderStatus } from '@tookscan/types'
 import clsx from 'clsx'
 import { FormProvider, useFieldArray, useForm } from 'react-hook-form'
@@ -38,7 +38,7 @@ export const DocumentsInfo = ({
     },
   })
 
-  const { fields, remove } = useFieldArray({
+  const { fields, remove, append } = useFieldArray({
     control: methods.control,
     name: 'documents',
   })
@@ -59,9 +59,18 @@ export const DocumentsInfo = ({
 
   const handleSubmit = (data: FormData) => {
     if (!data.documents) return
+
     putDocuments({
       orderId,
-      documents: data.documents,
+      documents: data.documents.map((document) => {
+        // id 제거
+        if (document.id && typeof document.id === 'number') {
+          // eslint-disable-next-line @typescript-eslint/no-unused-vars
+          const { id, ...documentWithoutId } = document
+          return documentWithoutId
+        }
+        return document
+      }) as RealDocument[],
       isOneDayScan: false,
       delivery_price: 0,
     })
@@ -69,6 +78,22 @@ export const DocumentsInfo = ({
 
   const handleDelete = (index: number) => {
     remove(index) // 인덱스가 자동으로 재정렬됨
+  }
+
+  const handleAdd = () => {
+    append({
+      id: Number(new Date().getTime()),
+      is_ocr_enabled: false,
+      name: '',
+      page_count: 0,
+      recovery_option: 'DISCARD',
+      page_price: 0,
+      recovery_option_price: 0,
+      ocr_price: 0,
+      pdfs: [],
+      is_orc_enabled: false,
+      total_price: 0,
+    })
   }
 
   return (
@@ -144,6 +169,18 @@ export const DocumentsInfo = ({
                   orderId={orderId}
                 />
               ))}
+              {isChangeableStatus && (
+                <div className="mt-1 flex justify-center">
+                  <AdminButton
+                    className="h-[38px] w-[116px]"
+                    variant="secondary"
+                    onClick={handleAdd}
+                    type="button"
+                  >
+                    추가
+                  </AdminButton>
+                </div>
+              )}
             </div>
             {isChangeableStatus && (
               <button
