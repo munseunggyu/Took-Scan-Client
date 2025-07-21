@@ -7,6 +7,7 @@ export interface EstimateOrderPriceRequest {
     recovery_option: RecoveryOption
     is_ocr_enabled: boolean
     is_checked: boolean
+    recovery_option_price?: number
   }[]
   is_one_day_scan: boolean
   coupon_id?: number

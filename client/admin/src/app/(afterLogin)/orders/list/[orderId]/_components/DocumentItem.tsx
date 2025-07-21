@@ -131,18 +131,21 @@ export const DocumentItem = ({
       setPriceData(null)
       return
     }
+
     debouncedEstimatePrice({
       name: document.name,
       pages: document.page_count,
       restoreOption: document.recovery_option as RestoreOption,
-      is_ocr_enabled: document.is_orc_enabled,
+      is_ocr_enabled: document.is_ocr_enabled,
+      recovery_option_price: document.recovery_option_price,
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     isChangeableStatus,
     document.page_count,
     document.recovery_option,
-    document.is_orc_enabled,
+    document.is_ocr_enabled,
+    document.recovery_option_price,
   ])
 
   return (
@@ -192,6 +195,11 @@ export const DocumentItem = ({
               defaultValue={document.recovery_option}
               onChange={(e) => {
                 setValue(`documents.${idx}.recovery_option`, e.target.value)
+                let price = 0
+                if (e.target.value === 'SPRING') {
+                  price = 3000
+                }
+                setValue(`documents.${idx}.recovery_option_price`, price)
               }}
             >
               {RESTORE_OPTIONS.map((option) => (
@@ -210,12 +218,10 @@ export const DocumentItem = ({
           {isChangeableStatus ? (
             <InputField
               className="px-2"
-              key={priceData?.recovery_price}
-              defaultValue={formatWon(
-                priceData?.recovery_price || document.recovery_option_price,
-                false
-              )}
-              readOnly
+              {...register(`documents.${idx}.recovery_option_price`)}
+              key={documentData.recovery_option}
+              value={document.recovery_option_price}
+              readOnly={documentData.recovery_option !== 'SPRING'}
             />
           ) : (
             formatWon(documentData.recovery_option_price, false)
@@ -226,22 +232,23 @@ export const DocumentItem = ({
         <div className="flex flex-1 border border-r p-3">
           {isChangeableStatus ? (
             <select
-              {...register(`documents.${idx}.is_orc_enabled`)}
-              defaultValue={document.is_orc_enabled ? 'true' : 'false'}
+              value={
+                document.is_ocr_enabled === true ||
+                document.is_ocr_enabled === 'true'
+                  ? 'true'
+                  : 'false'
+              }
               onChange={(e) => {
-                setValue(
-                  `documents.${idx}.is_orc_enabled`,
-                  e.target.value === 'true'
-                )
+                setValue(`documents.${idx}.is_ocr_enabled`, e.target.value)
               }}
             >
               <option value="true">사용</option>
               <option value="false">미사용</option>
             </select>
-          ) : document.is_orc_enabled ? (
+          ) : document.is_ocr_enabled ? (
             '사용'
           ) : (
-            '-'
+            '미사용'
           )}
         </div>
         <div className="flex-1 border border-r p-3">

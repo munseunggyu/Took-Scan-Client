@@ -187,7 +187,7 @@ export interface RealDocument {
   page_price: number
   recovery_option: string
   recovery_option_price: number
-  is_orc_enabled: boolean
+  is_ocr_enabled: boolean
   ocr_price: number
   total_price: number
   pdfs: string[]

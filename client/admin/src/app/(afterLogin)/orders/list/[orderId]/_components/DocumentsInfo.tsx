@@ -4,7 +4,6 @@ import { usePutDocuments, type RealDocument } from '@/api/orders'
 import { AdminButton, Icon } from '@tookscan/components'
 import type { OrderStatus } from '@tookscan/types'
 import clsx from 'clsx'
-import { FormProvider, useFieldArray, useForm } from 'react-hook-form'
 import { DocumentItem } from '.'
 import { ADMIN_ORDER_STATUS_STEPS } from '../_utils/adminOrderStatus'
 
@@ -13,17 +12,20 @@ interface DocumentsInfoProps {
   orderStatus: OrderStatus
   orderId: string
   editMode: boolean
-}
-
-interface FormData {
-  documents: RealDocument[]
+  onAddDocument: () => void
+  onRemoveDocument: (index: number) => void
+  documentFields: RealDocument[]
+  documentValues: RealDocument[]
 }
 
 export const DocumentsInfo = ({
-  documents,
   orderStatus,
   orderId,
   editMode,
+  onAddDocument,
+  onRemoveDocument,
+  documentFields,
+  documentValues,
 }: DocumentsInfoProps) => {
   const size = {
     xl: 'w-[160px]',
@@ -31,17 +33,8 @@ export const DocumentsInfo = ({
     md: 'w-[80px]',
     sm: 'w-[50px]',
   }
+  // const {  } = useFormContext()
   const { mutate: putDocuments } = usePutDocuments()
-  const methods = useForm<FormData>({
-    defaultValues: {
-      documents: documents || [],
-    },
-  })
-
-  const { fields, remove, append } = useFieldArray({
-    control: methods.control,
-    name: 'documents',
-  })
 
   const changeableStatus = ADMIN_ORDER_STATUS_STEPS.filter(
     (status) => status.index <= 3
@@ -57,42 +50,30 @@ export const DocumentsInfo = ({
   const columnStyle =
     'border-blue-primary/30 border flex justify-center items-center [&>div]:w-full [&>div]:h-full '
 
-  const handleSubmit = (data: FormData) => {
-    if (!data.documents) return
+  const handleSubmit = () => {
+    if (!documentValues) return
 
     putDocuments({
       orderId,
-      documents: data.documents.map((document) => {
+      documents: documentValues.map((document) => {
         // id 제거
         if (document.id && typeof document.id === 'number') {
           // eslint-disable-next-line @typescript-eslint/no-unused-vars
-          const { id, ...documentWithoutId } = document
-          return documentWithoutId
+          const { id, is_ocr_enabled, ...documentWithoutId } = document
+          return {
+            ...documentWithoutId,
+            is_ocr_enabled:
+              (is_ocr_enabled as unknown) === 'true' ? true : false,
+          }
         }
-        return document
+        return {
+          ...document,
+          is_ocr_enabled:
+            (document.is_ocr_enabled as unknown) === 'true' ? true : false,
+        }
       }) as RealDocument[],
       isOneDayScan: false,
       delivery_price: 0,
-    })
-  }
-
-  const handleDelete = (index: number) => {
-    remove(index) // 인덱스가 자동으로 재정렬됨
-  }
-
-  const handleAdd = () => {
-    append({
-      id: Number(new Date().getTime()),
-      is_ocr_enabled: false,
-      name: '',
-      page_count: 0,
-      recovery_option: 'DISCARD',
-      page_price: 0,
-      recovery_option_price: 0,
-      ocr_price: 0,
-      pdfs: [],
-      is_orc_enabled: false,
-      total_price: 0,
     })
   }
 
@@ -155,43 +136,42 @@ export const DocumentsInfo = ({
             <div className={clsx(columnStyle, size.sm)}>작업</div>
           )}
         </div>
-        <FormProvider {...methods}>
-          <form onSubmit={methods.handleSubmit(handleSubmit)}>
-            <div className="flex flex-col text-[14px]">
-              {fields.map((field, idx) => (
-                <DocumentItem
-                  isChangeableStatus={isChangeableStatus}
-                  key={field.id}
-                  document={field}
-                  idx={idx}
-                  orderStatus={orderStatus}
-                  handleDelete={handleDelete}
-                  orderId={orderId}
-                />
-              ))}
-              {isChangeableStatus && (
-                <div className="mt-1 flex justify-center">
-                  <AdminButton
-                    className="h-[38px] w-[116px]"
-                    variant="secondary"
-                    onClick={handleAdd}
-                    type="button"
-                  >
-                    추가
-                  </AdminButton>
-                </div>
-              )}
-            </div>
+        <div>
+          <div className="flex flex-col text-[14px]">
+            {documentFields.map((field, idx) => (
+              <DocumentItem
+                orderId={orderId}
+                isChangeableStatus={isChangeableStatus}
+                key={field.id}
+                document={field}
+                idx={idx}
+                orderStatus={orderStatus}
+                handleDelete={onRemoveDocument}
+              />
+            ))}
             {isChangeableStatus && (
-              <button
-                type="submit"
-                className="mt-4 rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
-              >
-                변경사항 저장
-              </button>
+              <div className="mt-1 flex justify-center">
+                <AdminButton
+                  className="h-[38px] w-[116px]"
+                  variant="secondary"
+                  onClick={onAddDocument}
+                  type="button"
+                >
+                  추가
+                </AdminButton>
+              </div>
             )}
-          </form>
-        </FormProvider>
+          </div>
+          {isChangeableStatus && (
+            <button
+              type="submit"
+              className="mt-4 rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+              onClick={handleSubmit}
+            >
+              변경사항 저장
+            </button>
+          )}
+        </div>
       </div>
       <p className="caption1 mt-2 flex items-center gap-1 text-[#909090]">
         <Icon id="infoCircle" className="text-black-400 h-[14px] w-[14px]" />{' '}

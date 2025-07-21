@@ -15,11 +15,13 @@ export const useScanPrice = () => {
       pages,
       restoreOption,
       is_ocr_enabled,
+      recovery_option_price,
     }: {
       name: string
       pages: number
       restoreOption: RestoreOption
       is_ocr_enabled: boolean
+      recovery_option_price?: number
     }) => {
       const response = await estimateOrderPrice({
         documents: [
@@ -29,6 +31,9 @@ export const useScanPrice = () => {
             recovery_option: restoreOption,
             is_ocr_enabled: is_ocr_enabled,
             is_checked: true,
+            recovery_option_price: recovery_option_price
+              ? recovery_option_price
+              : undefined,
           },
         ],
         is_one_day_scan: false,
@@ -44,8 +49,20 @@ export const useScanPrice = () => {
   const debouncedEstimatePrice = useMemo(
     () =>
       debounce(
-        ({ name, pages, restoreOption, is_ocr_enabled }) =>
-          handleEstimatePrice({ name, pages, restoreOption, is_ocr_enabled }),
+        ({
+          name,
+          pages,
+          restoreOption,
+          is_ocr_enabled,
+          recovery_option_price,
+        }) =>
+          handleEstimatePrice({
+            name,
+            pages,
+            restoreOption,
+            is_ocr_enabled,
+            recovery_option_price,
+          }),
         300
       ),
     [handleEstimatePrice]
