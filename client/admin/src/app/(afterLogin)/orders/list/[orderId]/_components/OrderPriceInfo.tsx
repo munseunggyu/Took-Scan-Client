@@ -70,7 +70,13 @@ export const OrderPriceInfo = ({
       is_one_day_scan: (isOneDayScan as unknown) === 'true',
       delivery_price: deliveryPrice,
     })
-  }, [documents, isOneDayScan, deliveryPrice])
+  }, [
+    JSON.stringify(documents),
+    isOneDayScan,
+    deliveryPrice,
+    isOrderChangeableStatus,
+    debouncedTotalEstimatePrice,
+  ])
 
   useEffect(() => {
     if (!isOrderChangeableStatus) {
