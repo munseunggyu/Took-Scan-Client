@@ -26,7 +26,7 @@ const tagStyles = {
       'p-4 bg-notification-light bg-opacity-20 text-notification-dark btn2 w-fit',
   },
   SCAN_IN_PROGRESS: {
-    label: '스캔 중',
+    label: 'PDF 업로드 필요',
     default: 'bg-other  bg-opacity-20 text-other btn2 w-fit p-4',
   },
   SCAN_COMPLETED: {
@@ -41,10 +41,6 @@ const tagStyles = {
     label: '운송장 등록 필요',
     default: 'p-4 bg-[#7B00FF]/5  text-[#7B00FF] btn2 w-fit',
   },
-  ALL_COMPLETED: {
-    label: '작업 완료',
-    default: 'bg-other  bg-opacity-20 text-other btn2 w-fit p-4',
-  },
   CANCEL: {
     label: '취소 접수',
     default: 'bg-error bg-opacity-20 text-error btn2 w-fit p-4',
@@ -56,7 +52,7 @@ const tagStyles = {
 }
 
 interface TagProps {
-  status: OrderStatus
+  status: Exclude<OrderStatus, 'ALL_COMPLETED'>
 }
 
 export const AdminOrderTag = ({ status }: TagProps) => {

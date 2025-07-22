@@ -98,7 +98,11 @@ export const OrderInfoDetail = ({
                 ) : (
                   <>
                     <span>{selectedStatus?.label}</span>
-                    <AdminOrderTag status={orderStatus || 'APPLY_COMPLETED'} />
+                    <AdminOrderTag
+                      status={
+                        orderStatus as Exclude<OrderStatus, 'ALL_COMPLETED'>
+                      }
+                    />
                   </>
                 )}
               </div>

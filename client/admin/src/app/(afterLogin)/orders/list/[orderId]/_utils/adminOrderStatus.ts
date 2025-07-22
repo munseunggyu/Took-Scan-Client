@@ -20,28 +20,33 @@ export const ADMIN_ORDER_STATUS_STEPS = [
     index: 4,
   },
   {
+    label: '스캔 중',
+    value: 'SCAN_IN_PROGRESS',
+    index: 5,
+  },
+  {
     label: '스캔 완료',
     value: 'SCAN_COMPLETED',
-    index: 5,
+    index: 6,
   },
   {
     label: '복원 작업',
     value: 'RECOVERY_IN_PROGRESS',
-    index: 5,
+    index: 7,
   },
   {
     label: '택배 대기',
     value: 'POST_WAITING',
-    index: 6,
+    index: 8,
   },
   {
-    label: '스캔 완료',
+    label: '작업 완료',
     value: 'ALL_COMPLETED',
-    index: 7,
+    index: 9,
   },
   {
     label: '주문 취소',
     value: 'CANCEL',
-    index: 8,
+    index: 10,
   },
 ]
