@@ -233,11 +233,15 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
           )}
           {!editMode && (
             <div className="ml-[100px] flex gap-2">
-              <OrderActionButton
-                orderId={orderId}
-                finalPaymentAmount={orderDetailData?.payment_info.total_price}
-                orderStatus={orderDetailData?.order_status || 'APPLY_COMPLETED'}
-              />
+              {orderDetailData?.order_status !== 'ALL_COMPLETED' && (
+                <OrderActionButton
+                  orderId={orderId}
+                  finalPaymentAmount={orderDetailData?.payment_info.total_price}
+                  orderStatus={
+                    orderDetailData?.order_status || 'APPLY_COMPLETED'
+                  }
+                />
+              )}
               {(orderDetailData?.order_status === 'RECOVERY_IN_PROGRESS' ||
                 orderDetailData?.order_status === 'ALL_COMPLETED' ||
                 orderDetailData?.order_status === 'POST_WAITING') && (

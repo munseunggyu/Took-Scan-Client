@@ -3,7 +3,7 @@
 import type { OrderDetail } from '@/api/orders'
 import { usePatchTracking } from '@/api/orders'
 import { InfoField } from '@/components/common/InfoField'
-import { AdminButton, InputField } from '@tookscan/components'
+import { AdminButton } from '@tookscan/components'
 import { useState } from 'react'
 
 interface Props {
@@ -12,7 +12,8 @@ interface Props {
 
 export const OrderBasicInfo = ({ orderDetailData }: Props) => {
   const isShowDeliveryInfo =
-    orderDetailData.order_status === 'RECOVERY_IN_PROGRESS'
+    orderDetailData.order_status === 'RECOVERY_IN_PROGRESS' ||
+    !!orderDetailData.tracking_number
   const [trackingNumber, setTrackingNumber] = useState<string | null>(null)
   const { mutate: patchTracking } = usePatchTracking()
   const handlePatchTracking = () => {
@@ -41,24 +42,35 @@ export const OrderBasicInfo = ({ orderDetailData }: Props) => {
         ...(isShowDeliveryInfo
           ? [
               [
-                { label: '운송장 등록 일시', content: '-' },
+                {
+                  label: '운송장 등록 일시',
+                  content: orderDetailData.tracking_number
+                    ? orderDetailData.tracking_number_registered_at
+                    : '-',
+                },
                 {
                   label: '운송장 번호',
                   content: (
                     <div className="flex w-full items-center justify-between">
-                      <InputField
-                        placeholder="운송장 번호 입력"
-                        value={trackingNumber ?? ''}
-                        className="w-[200px]"
-                        onChange={(e) => setTrackingNumber(e.target.value)}
-                      />
-                      <AdminButton
-                        size="sm"
-                        className="btn1 h-[36px]"
-                        onClick={handlePatchTracking}
-                      >
-                        등록
-                      </AdminButton>
+                      {orderDetailData.tracking_number ? (
+                        <span>{orderDetailData?.tracking_number}</span>
+                      ) : (
+                        <>
+                          <input
+                            placeholder="운송장 번호 입력"
+                            value={trackingNumber ?? ''}
+                            className="w-[200px] rounded-md border p-2"
+                            onChange={(e) => setTrackingNumber(e.target.value)}
+                          />
+                          <AdminButton
+                            size="sm"
+                            className="btn1 h-[36px]"
+                            onClick={handlePatchTracking}
+                          >
+                            등록
+                          </AdminButton>
+                        </>
+                      )}
                     </div>
                   ),
                 },
