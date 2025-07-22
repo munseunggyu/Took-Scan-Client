@@ -1,10 +1,12 @@
 'use client'
 
+import type { InitialOrder, OrderDetail } from '@/api/orders'
 import { type RealDocument } from '@/api/orders'
 import { AdminButton, Icon } from '@tookscan/components'
+import { useModal } from '@tookscan/hooks'
 import type { OrderStatus } from '@tookscan/types'
 import clsx from 'clsx'
-import { DocumentItem } from '.'
+import { DocumentItem, OriginalOrder } from '.'
 
 interface DocumentsInfoProps {
   documents?: RealDocument[]
@@ -14,6 +16,9 @@ interface DocumentsInfoProps {
   onRemoveDocument: (index: number) => void
   documentFields: RealDocument[]
   isOrderChangeableStatus: boolean
+  initialOrder: InitialOrder
+  orderDetailData: OrderDetail
+  type?: 'original' | 'detail'
 }
 
 const size = {
@@ -30,7 +35,11 @@ export const DocumentsInfo = ({
   onRemoveDocument,
   documentFields,
   isOrderChangeableStatus,
+  initialOrder,
+  orderDetailData,
+  type = 'detail',
 }: DocumentsInfoProps) => {
+  const { openModal, closeModal } = useModal()
   const isShowPdf =
     orderStatus !== 'APPLY_COMPLETED' &&
     orderStatus !== 'COMPANY_ARRIVED' &&
@@ -39,9 +48,33 @@ export const DocumentsInfo = ({
   const columnStyle =
     'border-blue-primary/30 border flex justify-center items-center [&>div]:w-full [&>div]:h-full '
 
+  const handleOpenOriginalOrder = () => {
+    openModal(
+      <OriginalOrder
+        onClose={closeModal}
+        initialOrder={initialOrder}
+        orderDetailData={orderDetailData}
+        orderId={orderId}
+        documentFields={documentFields}
+      />
+    )
+  }
+
   return (
     <div className="w-full overflow-x-scroll py-6">
-      <h3 className="h3 pb-5">3. 주문서 상품 정보</h3>
+      <div className="flex items-center justify-between pb-5">
+        <h3 className="h3">{type === 'detail' && '3. '}주문서 상품 정보</h3>
+        {orderStatus !== 'APPLY_COMPLETED' && (
+          <AdminButton
+            className="!text-[14px]"
+            variant="secondary"
+            size="sm"
+            onClick={handleOpenOriginalOrder}
+          >
+            주문 신청서 원본
+          </AdminButton>
+        )}
+      </div>
       <div className="w-full min-w-[1200px] overflow-x-scroll">
         <div className="text-text-alternative flex h-[64px] bg-[#DBE9FFCC]/80 text-[14px]">
           <div className={clsx(columnStyle, size.sm)}>번호</div>

@@ -188,6 +188,8 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
           onRemoveDocument={handleDocumentRemove}
           documentFields={documentFields}
           isOrderChangeableStatus={isOrderChangeableStatus}
+          initialOrder={orderDetailData?.initial_order}
+          orderDetailData={orderDetailData}
         />
         <OrderPriceInfo
           isOrderChangeableStatus={isOrderChangeableStatus}

@@ -12,10 +12,12 @@ import type { OrderFormData } from '../_components'
 interface OrderPriceInfoProps {
   paymentInfo?: PaymentInfo
   isOrderChangeableStatus: boolean
+  type?: 'original' | 'detail'
 }
 export const OrderPriceInfo = ({
   paymentInfo,
   isOrderChangeableStatus,
+  type = 'detail',
 }: OrderPriceInfoProps) => {
   const [isCustomDeliveryPrice, setIsCustomDeliveryPrice] = useState(false)
 
@@ -100,7 +102,7 @@ export const OrderPriceInfo = ({
 
   return (
     <div className="py-6">
-      <h3 className="h3 pb-5">4. 주문서 정보</h3>
+      <h3 className="h3 pb-5">{type === 'detail' && '4. '}주문서 정보</h3>
       <div className="flex bg-[#DBE9FFCC]/80">
         {col.map((item, idx) => (
           <div

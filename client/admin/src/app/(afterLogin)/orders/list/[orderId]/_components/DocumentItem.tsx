@@ -29,7 +29,7 @@ export const DocumentItem = ({
 
   const { register, setValue, watch } = useFormContext()
   const documents = watch('documents')
-  const document = documents[idx]
+  const document = documents?.[idx]
 
   const isShowPdf =
     orderStatus !== 'APPLY_COMPLETED' &&

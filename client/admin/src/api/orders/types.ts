@@ -196,6 +196,14 @@ export interface PaymentInfo {
   total_price: number
   coupon_name: string | null
 }
+
+export interface InitialOrder {
+  created_at: string
+  initial_documents: RealDocument[]
+  initial_payment_info: PaymentInfo
+  order_number: string
+  is_one_day_scan: boolean
+}
 export interface OrderDetail {
   order_status: OrderStatus
   order_number: string
@@ -220,10 +228,7 @@ export interface OrderDetail {
   documents: RealDocument[]
 
   payment_info: PaymentInfo
-  initial_order: {
-    initial_documents: RealDocument[]
-  }
-  initial_payment_info: PaymentInfo
+  initial_order: InitialOrder
 }
 
 export type OrderDetailRes = Common<OrderDetail>
