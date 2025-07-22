@@ -1,5 +1,5 @@
 'use client'
-import { usePatchOrderUserInfo, type OrderDetail } from '@/api/orders'
+import { type OrderDetail } from '@/api/orders'
 import { Dropdown } from '@/components'
 import { InfoField } from '@/components/common/InfoField'
 import { fetchKakaoAddress } from '@tookscan/api'
@@ -7,7 +7,8 @@ import { AdminButton, InputField } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
 import { DELIVERY_OPTIONS, formatPhone } from '@tookscan/utils'
 import DaumPostcodeEmbed from 'react-daum-postcode'
-import { Controller, useForm } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
+import type { OrderFormData } from '.'
 
 interface Props {
   orderDetailData: OrderDetail
@@ -15,8 +16,6 @@ interface Props {
 }
 
 export const OrderUserInfo = ({ orderDetailData, editMode }: Props) => {
-  const deliveryId = orderDetailData?.user?.delivery_id
-  const { mutate: patchOrderUserInfo } = usePatchOrderUserInfo()
   const { openModal, closeModal } = useModal()
   const address = orderDetailData?.user?.address
 
@@ -24,15 +23,8 @@ export const OrderUserInfo = ({ orderDetailData, editMode }: Props) => {
     ? `(${address?.zone_code}) / ${address?.address_name} ${address?.address_detail} ${orderDetailData?.user?.delivery_request ? `/ ${orderDetailData?.user?.delivery_request}` : ''}`
     : '-'
 
-  const { register, control, setValue, handleSubmit, watch } = useForm({
-    values: {
-      phone_number: orderDetailData?.user?.phone_number || '',
-      email: orderDetailData?.user?.email || '',
-      address: orderDetailData?.user?.address || null,
-      delivery_request: orderDetailData?.user?.delivery_request || '선택안함',
-    },
-  })
-  const selectedDeliveryRequest = watch('delivery_request')
+  const { control, setValue, watch, register } = useFormContext<OrderFormData>()
+  const selectedDeliveryRequest = watch('userInfo.delivery_request')
   const showCustomInput =
     selectedDeliveryRequest &&
     !DELIVERY_OPTIONS.slice(0, -1).includes(selectedDeliveryRequest)
@@ -45,19 +37,31 @@ export const OrderUserInfo = ({ orderDetailData, editMode }: Props) => {
           try {
             const doc = await fetchKakaoAddress(baseAddr)
             if (doc) {
-              setValue('address.address_name', doc.address_name, {
+              setValue('userInfo.address.address_name', doc.address_name, {
                 shouldValidate: true,
               })
-              setValue('address.region_1depth_name', doc.region_1depth_name)
-              setValue('address.region_2depth_name', doc.region_2depth_name)
-              setValue('address.region_3depth_name', doc.region_3depth_name)
-              setValue('address.region_4depth_name', doc.region_4depth_name)
-              setValue('address.zone_code', doc.zone_code, {
+              setValue(
+                'userInfo.address.region_1depth_name',
+                doc.region_1depth_name
+              )
+              setValue(
+                'userInfo.address.region_2depth_name',
+                doc.region_2depth_name
+              )
+              setValue(
+                'userInfo.address.region_3depth_name',
+                doc.region_3depth_name
+              )
+              setValue(
+                'userInfo.address.region_4depth_name',
+                doc.region_4depth_name
+              )
+              setValue('userInfo.address.zone_code', doc.zone_code, {
                 shouldValidate: true,
               })
-              setValue('address.address_detail', '')
-              setValue('address.longitude', doc.longitude)
-              setValue('address.latitude', doc.latitude)
+              setValue('userInfo.address.address_detail', '')
+              setValue('userInfo.address.longitude', doc.longitude)
+              setValue('userInfo.address.latitude', doc.latitude)
             }
           } catch (e) {
             console.error('카카오 주소 API 실패', e)
@@ -69,23 +73,7 @@ export const OrderUserInfo = ({ orderDetailData, editMode }: Props) => {
       />
     )
   }
-  const onSubmit = handleSubmit((data) => {
-    // patchTracking({
-    //   orderId,
-    //   tracking_number: data.tracking_number,
-    // })
 
-    patchOrderUserInfo({
-      delivery_id: deliveryId,
-      payload: {
-        receiver_name: orderDetailData?.user?.name,
-        phone_number: data.phone_number,
-        address: data.address,
-        email: data.email,
-        request: data.delivery_request,
-      },
-    })
-  })
   if (!address) return null
 
   return (
@@ -104,7 +92,7 @@ export const OrderUserInfo = ({ orderDetailData, editMode }: Props) => {
               label: '휴대폰 번호',
               content: editMode ? (
                 <div className="py-2">
-                  <InputField {...register('phone_number')} />
+                  <InputField {...register('userInfo.phone_number')} />
                 </div>
               ) : (
                 formatPhone(orderDetailData?.user?.phone_number || '')
@@ -113,7 +101,7 @@ export const OrderUserInfo = ({ orderDetailData, editMode }: Props) => {
             {
               label: '이메일 주소',
               content: editMode ? (
-                <InputField {...register('email')} />
+                <InputField {...register('userInfo.email')} />
               ) : (
                 orderDetailData?.user?.email
               ),
@@ -128,7 +116,7 @@ export const OrderUserInfo = ({ orderDetailData, editMode }: Props) => {
                     <Controller
                       control={control}
                       rules={{ required: true }}
-                      name="address.zone_code"
+                      name="userInfo.address.zone_code"
                       render={({ field }) => (
                         <InputField
                           {...field}
@@ -141,7 +129,7 @@ export const OrderUserInfo = ({ orderDetailData, editMode }: Props) => {
                     <Controller
                       control={control}
                       rules={{ required: true }}
-                      name="address.address_name"
+                      name="userInfo.address.address_name"
                       render={({ field }) => (
                         <InputField
                           {...field}
@@ -163,7 +151,7 @@ export const OrderUserInfo = ({ orderDetailData, editMode }: Props) => {
                   </div>
                   <Controller
                     control={control}
-                    name="address.address_detail"
+                    name="userInfo.address.address_detail"
                     render={({ field }) => (
                       <InputField {...field} placeholder="상세주소 입력" />
                     )}
@@ -171,7 +159,7 @@ export const OrderUserInfo = ({ orderDetailData, editMode }: Props) => {
                   <div className="flex gap-2">
                     <Controller
                       control={control}
-                      name="delivery_request"
+                      name="userInfo.delivery_request"
                       render={({ field }) => (
                         <div className="w-[250px]">
                           <Dropdown
@@ -181,14 +169,17 @@ export const OrderUserInfo = ({ orderDetailData, editMode }: Props) => {
                             className="whitespace-nowrap"
                             value={field.value}
                             onChange={(value) => {
-                              setValue('delivery_request', value as string)
+                              setValue(
+                                'userInfo.delivery_request',
+                                value as string
+                              )
                             }}
                           />
                         </div>
                       )}
                     />
                     <Controller
-                      name="delivery_request"
+                      name="userInfo.delivery_request"
                       control={control}
                       render={({ field }) => (
                         <InputField
@@ -208,7 +199,6 @@ export const OrderUserInfo = ({ orderDetailData, editMode }: Props) => {
           ],
         ]}
       />
-      <button onClick={onSubmit}>test</button>
     </>
   )
 }

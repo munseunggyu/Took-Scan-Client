@@ -1,11 +1,14 @@
 'use client'
-import { useGetOrderDetail } from '@/api/orders'
-import { useDeleteOrder } from '@/api/orders/mutations'
+import type { Address } from '@/api/account'
+import type { RealDocument } from '@/api/orders'
+import { orderKeys, useGetOrderDetail } from '@/api/orders'
+import { useDeleteOrder, usePatchOrderUserInfo } from '@/api/orders/mutations'
 import { AdminAltModal } from '@/components/common'
+import { useQueryClient } from '@tanstack/react-query'
 import { AdminButton } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
 import { useEffect, useState } from 'react'
-import { FormProvider } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import {
   DocumentsInfo,
   OrderActionButton,
@@ -18,11 +21,26 @@ import {
 import { useDocumentEdit } from '../_hooks'
 import { ADMIN_ORDER_STATUS_STEPS } from '../_utils/adminOrderStatus'
 
+export interface OrderFormData {
+  documents: RealDocument[]
+  payment_info: {
+    is_one_day_scan: boolean
+    delivery_price: number
+  }
+  userInfo: {
+    phone_number: string
+    email: string
+    address: Address
+    delivery_request: string
+  }
+}
+
 interface Props {
   orderId: string
 }
 
 export const OrderDetailMainBlock = ({ orderId }: Props) => {
+  const queryClient = useQueryClient()
   const [editMode, setEditMode] = useState(false)
   const { data: orderDetailData } = useGetOrderDetail({ orderId })
   const { mutateAsync: deleteOrder } = useDeleteOrder()
@@ -30,6 +48,32 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
   const handleEditMode = () => {
     setEditMode(!editMode)
   }
+  const { mutateAsync: patchOrderUserInfo } = usePatchOrderUserInfo()
+  const methods = useForm<OrderFormData>({
+    defaultValues: {
+      documents: [],
+      payment_info: {
+        is_one_day_scan: false,
+        delivery_price: 0,
+      },
+      userInfo: {
+        phone_number: '',
+        email: '',
+        address: {
+          address_name: '',
+          region_1depth_name: '',
+          region_2depth_name: '',
+          region_3depth_name: '',
+          region_4depth_name: '',
+          zone_code: '',
+          address_detail: '',
+          longitude: 0,
+          latitude: 0,
+        },
+        delivery_request: '선택안함',
+      },
+    },
+  })
 
   const changeableStatus = ADMIN_ORDER_STATUS_STEPS.filter(
     (status) => status.index <= 3
@@ -41,25 +85,48 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
     ) && editMode
 
   const {
-    methods,
+    // methods,
     documentFields,
     handleDocumentRemove,
     handleAddDocument,
-    documentValues,
     handleDocumentSubmit,
   } = useDocumentEdit({
+    methods,
     orderId,
   })
+
+  const deliveryId = orderDetailData?.user?.delivery_id
+
+  const handlePatchOrderUserInfo = async () => {
+    if (!deliveryId) return
+    const data = methods.getValues()
+
+    await patchOrderUserInfo({
+      delivery_id: deliveryId,
+      payload: {
+        receiver_name: orderDetailData?.user?.name,
+        phone_number: data.userInfo.phone_number,
+        address: data.userInfo.address,
+        email: data.userInfo.email,
+        request: data.userInfo.delivery_request,
+      },
+    })
+  }
 
   const handleSave = async () => {
     if (!editMode) {
       setEditMode(true)
       return
     }
+    await handlePatchOrderUserInfo()
     if (isOrderChangeableStatus) {
       await handleDocumentSubmit()
       setEditMode(false)
     }
+    queryClient.invalidateQueries({
+      queryKey: orderKeys.all,
+      type: 'all',
+    })
   }
 
   // 데이터 로드 후 폼 값 업데이트
@@ -73,6 +140,12 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
         payment_info: {
           is_one_day_scan: orderDetailData.payment_info.is_one_day_scan,
           delivery_price: orderDetailData.payment_info.delivery_price,
+        },
+        userInfo: {
+          phone_number: orderDetailData.user.phone_number,
+          email: orderDetailData.user.email,
+          address: orderDetailData.user.address,
+          delivery_request: orderDetailData.user.delivery_request || '선택안함',
         },
       })
     }
@@ -114,7 +187,6 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
           onAddDocument={handleAddDocument}
           onRemoveDocument={handleDocumentRemove}
           documentFields={documentFields}
-          documentValues={documentValues}
           isOrderChangeableStatus={isOrderChangeableStatus}
         />
         <OrderPriceInfo

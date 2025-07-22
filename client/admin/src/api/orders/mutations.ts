@@ -1,10 +1,10 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { OrderStatus } from '@tookscan/types'
 import type {
+  OrderOverViewRes,
   OrderPatchUserInfoPayload,
   PostPaymentInfoPayload,
   RealDocument,
-  OrderOverViewRes,
 } from '.'
 import {
   deleteOrder,
@@ -19,8 +19,8 @@ import {
   postPaymentInfo,
   postRecoveryCompleted,
   putDocuments,
-  sendPDF,
   sendBulkPDF,
+  sendPDF,
 } from '.'
 
 // 낙관적 업데이트를 위한 헬퍼 함수들
@@ -297,18 +297,11 @@ export const usePatchTracking = () => {
 
 // 주문자 정보 수정
 export const usePatchOrderUserInfo = () => {
-  const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (payload: {
       delivery_id: string
       payload: OrderPatchUserInfoPayload
     }) => patchOrderUserInfo(payload.delivery_id, payload.payload),
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: orderKeys.all,
-        type: 'all',
-      })
-    },
   })
 }
 
@@ -328,7 +321,6 @@ export const usePostPaymentInfo = () => {
 
 // 주문 상품 수정
 export const usePutDocuments = () => {
-  const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (payload: {
       orderId: string
@@ -342,12 +334,6 @@ export const usePutDocuments = () => {
         payload.isOneDayScan,
         payload.delivery_price
       ),
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: orderKeys.all,
-        type: 'all',
-      })
-    },
   })
 }
 

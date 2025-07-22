@@ -7,7 +7,7 @@ import { formatWon } from '@tookscan/utils'
 import clsx from 'clsx'
 import { useEffect, useState } from 'react'
 import { useFormContext } from 'react-hook-form'
-import type { OrderFormData } from '../_hooks'
+import type { OrderFormData } from '../_components'
 
 interface OrderPriceInfoProps {
   paymentInfo?: PaymentInfo

@@ -30,17 +30,10 @@ export type OrderDetailDocumentsRes = Common<{
   }
 }>
 
-export interface RealDocument {
-  id: number
-  is_ocr_enabled: boolean
-  name: string
-  ocr_price: number
-  page_count: number
-  page_price: number
-  pdfs: string[]
-  recovery_option: string
-  recovery_option_price: number
-  total_price: number
+export interface Pdf {
+  expired_at: string | null
+  is_expired: boolean
+  pdf_url: string
 }
 
 export type OrderDeliveryRes = Common<{
@@ -190,7 +183,7 @@ export interface RealDocument {
   is_ocr_enabled: boolean
   ocr_price: number
   total_price: number
-  pdfs: string[]
+  pdfs: Pdf[]
 }
 export interface PaymentInfo {
   documents_price: number

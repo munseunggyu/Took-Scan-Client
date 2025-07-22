@@ -1,6 +1,6 @@
 'use client'
 
-import { usePutDocuments, type RealDocument } from '@/api/orders'
+import { type RealDocument } from '@/api/orders'
 import { AdminButton, Icon } from '@tookscan/components'
 import type { OrderStatus } from '@tookscan/types'
 import clsx from 'clsx'
@@ -13,7 +13,6 @@ interface DocumentsInfoProps {
   onAddDocument: () => void
   onRemoveDocument: (index: number) => void
   documentFields: RealDocument[]
-  documentValues: RealDocument[]
   isOrderChangeableStatus: boolean
 }
 
@@ -30,11 +29,8 @@ export const DocumentsInfo = ({
   onAddDocument,
   onRemoveDocument,
   documentFields,
-  documentValues,
   isOrderChangeableStatus,
 }: DocumentsInfoProps) => {
-  const { mutate: putDocuments } = usePutDocuments()
-
   const isShowPdf =
     orderStatus !== 'APPLY_COMPLETED' &&
     orderStatus !== 'COMPANY_ARRIVED' &&
@@ -42,33 +38,6 @@ export const DocumentsInfo = ({
 
   const columnStyle =
     'border-blue-primary/30 border flex justify-center items-center [&>div]:w-full [&>div]:h-full '
-
-  const handleSubmit = () => {
-    if (!documentValues) return
-
-    putDocuments({
-      orderId,
-      documents: documentValues.map((document) => {
-        // id 제거
-        if (document.id && typeof document.id === 'number') {
-          // eslint-disable-next-line @typescript-eslint/no-unused-vars
-          const { id, is_ocr_enabled, ...documentWithoutId } = document
-          return {
-            ...documentWithoutId,
-            is_ocr_enabled:
-              (is_ocr_enabled as unknown) === 'true' ? true : false,
-          }
-        }
-        return {
-          ...document,
-          is_ocr_enabled:
-            (document.is_ocr_enabled as unknown) === 'true' ? true : false,
-        }
-      }) as RealDocument[],
-      isOneDayScan: false,
-      delivery_price: 0,
-    })
-  }
 
   return (
     <div className="w-full overflow-x-scroll py-6">
@@ -155,15 +124,6 @@ export const DocumentsInfo = ({
               </div>
             )}
           </div>
-          {isOrderChangeableStatus && (
-            <button
-              type="submit"
-              className="mt-4 rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
-              onClick={handleSubmit}
-            >
-              변경사항 저장
-            </button>
-          )}
         </div>
       </div>
       <p className="caption1 mt-2 flex items-center gap-1 text-[#909090]">

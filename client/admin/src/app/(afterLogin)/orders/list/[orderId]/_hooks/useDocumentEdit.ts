@@ -1,25 +1,16 @@
 import { usePutDocuments, type RealDocument } from '@/api/orders'
-import { useFieldArray, useForm } from 'react-hook-form'
+import type { UseFormReturn } from 'react-hook-form'
+import { useFieldArray } from 'react-hook-form'
+import type { OrderFormData } from '../_components'
 
-export interface OrderFormData {
-  documents: RealDocument[]
-  payment_info: {
-    is_one_day_scan: boolean
-    delivery_price: number
-  }
-}
-
-export const useDocumentEdit = ({ orderId }: { orderId: string }) => {
+export const useDocumentEdit = ({
+  orderId,
+  methods,
+}: {
+  orderId: string
+  methods: UseFormReturn<OrderFormData>
+}) => {
   const { mutateAsync: putDocuments } = usePutDocuments()
-  const methods = useForm<OrderFormData>({
-    defaultValues: {
-      documents: [],
-      payment_info: {
-        is_one_day_scan: false,
-        delivery_price: 0,
-      },
-    },
-  })
 
   const { fields, remove, append } = useFieldArray({
     control: methods.control,

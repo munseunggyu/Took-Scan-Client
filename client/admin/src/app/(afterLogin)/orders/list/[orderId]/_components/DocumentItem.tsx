@@ -1,20 +1,14 @@
 'use client'
 
-import {
-  useManualPdf,
-  usePostOrderStatus,
-  type RealDocument,
-} from '@/api/orders'
-import { useGetOrderDetail } from '@/api/orders/queries'
-import FileUploadModal from '@/app/(afterLogin)/system/FileUploadModal'
+import { type RealDocument } from '@/api/orders'
 import { Icon, InputField } from '@tookscan/components'
-import { useModal } from '@tookscan/hooks'
 import { useScanPrice } from '@tookscan/hooks/useScanPrice'
 import type { OrderStatus, RestoreOption } from '@tookscan/types'
 import { formatWon, RESTORE_OPTIONS } from '@tookscan/utils'
 import clsx from 'clsx'
 import { useEffect, useMemo } from 'react'
 import { useFormContext } from 'react-hook-form'
+import { PdfUploadRow } from '.'
 
 interface Props {
   document: RealDocument
@@ -30,97 +24,17 @@ export const DocumentItem = ({
   orderStatus,
   isOrderChangeableStatus,
   handleDelete,
-  orderId,
 }: Props) => {
-  const { data: orderDetailData } = useGetOrderDetail({ orderId })
   const { debouncedEstimatePrice, priceData, setPriceData } = useScanPrice()
 
   const { register, setValue, watch } = useFormContext()
   const documents = watch('documents')
   const document = documents[idx]
 
-  const { mutate: manualPdf } = useManualPdf()
-  const { mutate: postOrderStatus } = usePostOrderStatus()
-
-  const { openModal } = useModal()
   const isShowPdf =
     orderStatus !== 'APPLY_COMPLETED' &&
     orderStatus !== 'COMPANY_ARRIVED' &&
     orderStatus !== 'PAYMENT_WAITING'
-
-  // PDF 업로드 후 자동 상태 변경 로직
-  const checkAndUpdateOrderStatus = () => {
-    if (!orderDetailData?.documents) return
-
-    const documents = orderDetailData.documents
-    const totalDocuments = documents.length
-    const documentsWithPdf = documents.filter(
-      (doc) => doc.pdfs && doc.pdfs.length > 0
-    )
-    const documentsWithPdfCount = documentsWithPdf.length
-
-    // 결제완료 상태에서 PDF 1개라도 업로드되면 스캔작업으로 변경
-    if (orderStatus === 'PAYMENT_COMPLETED' && documentsWithPdfCount > 0) {
-      postOrderStatus({
-        orderIds: [orderId],
-        status: 'SCAN_IN_PROGRESS',
-      })
-      return
-    }
-
-    // 스캔작업 상태에서 모든 PDF가 업로드되면 스캔완료로 변경
-    if (
-      orderStatus === 'SCAN_IN_PROGRESS' &&
-      documentsWithPdfCount === totalDocuments
-    ) {
-      postOrderStatus({
-        orderIds: [orderId],
-        status: 'SCAN_COMPLETED',
-      })
-      return
-    }
-  }
-
-  const handleFileUploadModal = (documentId: string) => {
-    openModal(
-      <FileUploadModal
-        onUpload={async (files) => {
-          if (documentId) {
-            try {
-              await manualPdf({ documentId, files })
-              // PDF 업로드 성공 후 자동 상태 변경 로직 실행
-              setTimeout(() => {
-                checkAndUpdateOrderStatus()
-              }, 1000) // 1초 후 상태 확인 (API 응답 대기)
-            } catch (error) {
-              console.error('파일 업로드 중 오류가 발생했습니다:', error)
-              alert('파일 업로드 중 오류가 발생했습니다.')
-            }
-          }
-        }}
-      />
-    )
-  }
-
-  const downloadPdf = async (pdfUrl: string, fileName?: string) => {
-    try {
-      const response = await fetch(pdfUrl)
-      if (!response.ok) throw new Error('파일 다운로드에 실패했습니다.')
-
-      const blob = await response.blob()
-      const url = window.URL.createObjectURL(blob)
-      const a = window.document.createElement('a')
-      a.href = url
-      a.download = fileName || 'document.pdf'
-      window.document.body.appendChild(a)
-      a.click()
-      window.URL.revokeObjectURL(url)
-      window.document.body.removeChild(a)
-    } catch (error) {
-      console.error('PDF 다운로드 중 오류가 발생했습니다:', error)
-      alert('PDF 다운로드 중 오류가 발생했습니다.')
-    }
-  }
 
   const documentData = useMemo(() => {
     return isOrderChangeableStatus ? document : initialDocument
@@ -282,39 +196,7 @@ export const DocumentItem = ({
           formatWon(documentData.total_price, false)
         )}
       </div>
-      {isShowPdf && (
-        <>
-          <div className="w-[150px] border-b border-l border-r p-2 text-center">
-            {initialDocument.pdfs && initialDocument.pdfs.length > 0 ? (
-              <div className="flex flex-col items-center gap-1">
-                {initialDocument.pdfs.map((pdfUrl, pdfIdx) => {
-                  const fileName =
-                    pdfUrl.split('/').pop() || `document_${pdfIdx + 1}.pdf`
-                  return (
-                    <button
-                      key={pdfIdx}
-                      onClick={() => downloadPdf(pdfUrl, fileName)}
-                      className="flex items-center gap-2"
-                    >
-                      <Icon id="download" width={20} height={20} />
-                      <span className="w-[100px] truncate">{fileName}</span>
-                    </button>
-                  )
-                })}
-              </div>
-            ) : (
-              <button
-                onClick={() => {
-                  handleFileUploadModal(document.id as unknown as string)
-                }}
-                className="text-text-alternative underline"
-              >
-                PDF 파일 업로드
-              </button>
-            )}
-          </div>
-        </>
-      )}
+      {isShowPdf && <PdfUploadRow document={document} />}
       {isOrderChangeableStatus && (
         <div
           className={clsx(
