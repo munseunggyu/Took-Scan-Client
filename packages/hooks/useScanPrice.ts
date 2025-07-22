@@ -9,6 +9,9 @@ export const useScanPrice = () => {
     null
   )
 
+  const [totalPriceData, setTotalPriceData] =
+    useState<EstimateOrderPriceData | null>(null)
+
   const handleEstimatePrice = useCallback(
     async ({
       name,
@@ -46,6 +49,21 @@ export const useScanPrice = () => {
     []
   )
 
+  const handleTotalEstimatePrice = useCallback(
+    async ({ documents, is_one_day_scan, delivery_price }) => {
+      const response = await estimateOrderPrice({
+        documents,
+        is_one_day_scan,
+        coupon_id: undefined,
+        delivery_price,
+      })
+      if (response.data) {
+        setTotalPriceData(response.data)
+      }
+    },
+    []
+  )
+
   const debouncedEstimatePrice = useMemo(
     () =>
       debounce(
@@ -68,5 +86,27 @@ export const useScanPrice = () => {
     [handleEstimatePrice]
   )
 
-  return { debouncedEstimatePrice, priceData, setPriceData }
+  const debouncedTotalEstimatePrice = useMemo(
+    () =>
+      debounce(
+        ({ documents, is_one_day_scan, delivery_price }) =>
+          handleTotalEstimatePrice({
+            documents,
+            is_one_day_scan,
+            delivery_price,
+          }),
+        300
+      ),
+    [handleTotalEstimatePrice]
+  )
+
+  return {
+    debouncedEstimatePrice,
+    priceData,
+    setPriceData,
+    handleTotalEstimatePrice,
+    totalPriceData,
+    debouncedTotalEstimatePrice,
+    setTotalPriceData,
+  }
 }

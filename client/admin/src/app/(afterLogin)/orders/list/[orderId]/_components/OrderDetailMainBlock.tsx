@@ -16,6 +16,7 @@ import {
   OrderUserInfo,
 } from '.'
 import { useDocumentEdit } from '../_hooks'
+import { ADMIN_ORDER_STATUS_STEPS } from '../_utils/adminOrderStatus'
 
 interface Props {
   orderId: string
@@ -30,13 +31,36 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
     setEditMode(!editMode)
   }
 
+  const changeableStatus = ADMIN_ORDER_STATUS_STEPS.filter(
+    (status) => status.index <= 3
+  )
+  // 주문 상세 수정
+  const isOrderChangeableStatus =
+    changeableStatus.some(
+      (status) => status.value === orderDetailData?.order_status
+    ) && editMode
+
   const {
     methods,
     documentFields,
     handleDocumentRemove,
     handleAddDocument,
     documentValues,
-  } = useDocumentEdit()
+    handleDocumentSubmit,
+  } = useDocumentEdit({
+    orderId,
+  })
+
+  const handleSave = async () => {
+    if (!editMode) {
+      setEditMode(true)
+      return
+    }
+    if (isOrderChangeableStatus) {
+      await handleDocumentSubmit()
+      setEditMode(false)
+    }
+  }
 
   // 데이터 로드 후 폼 값 업데이트
   useEffect(() => {
@@ -46,6 +70,10 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
           ...doc,
           originalId: doc.id,
         })),
+        payment_info: {
+          is_one_day_scan: orderDetailData.payment_info.is_one_day_scan,
+          delivery_price: orderDetailData.payment_info.delivery_price,
+        },
       })
     }
   }, [orderDetailData?.documents, methods])
@@ -83,13 +111,16 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
           documents={orderDetailData?.documents}
           orderStatus={orderDetailData?.order_status}
           orderId={orderId}
-          editMode={editMode}
           onAddDocument={handleAddDocument}
           onRemoveDocument={handleDocumentRemove}
           documentFields={documentFields}
           documentValues={documentValues}
+          isOrderChangeableStatus={isOrderChangeableStatus}
         />
-        <OrderPriceInfo paymentInfo={orderDetailData?.payment_info} />
+        <OrderPriceInfo
+          isOrderChangeableStatus={isOrderChangeableStatus}
+          paymentInfo={orderDetailData?.payment_info}
+        />
 
         <OrderEtc
           is_as_in_progress={orderDetailData?.is_as_in_progress}
@@ -123,11 +154,7 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
                   수정취소
                 </AdminButton>
               )}
-              <AdminButton
-                className="w-[116px]"
-                size="md"
-                onClick={handleEditMode}
-              >
+              <AdminButton className="w-[116px]" size="md" onClick={handleSave}>
                 {editMode ? '저장' : '수정'}
               </AdminButton>
             </>

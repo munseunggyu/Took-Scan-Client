@@ -11,6 +11,7 @@ export interface EstimateOrderPriceRequest {
   }[]
   is_one_day_scan: boolean
   coupon_id?: number
+  delivery_price?: number
 }
 
 export interface EstimateOrderDocumentPrice {

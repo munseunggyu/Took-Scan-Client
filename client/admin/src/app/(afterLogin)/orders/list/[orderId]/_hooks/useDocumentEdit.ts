@@ -1,14 +1,23 @@
-import type { RealDocument } from '@/api/orders'
+import { usePutDocuments, type RealDocument } from '@/api/orders'
 import { useFieldArray, useForm } from 'react-hook-form'
 
-interface OrderFormData {
+export interface OrderFormData {
   documents: RealDocument[]
+  payment_info: {
+    is_one_day_scan: boolean
+    delivery_price: number
+  }
 }
 
-export const useDocumentEdit = () => {
+export const useDocumentEdit = ({ orderId }: { orderId: string }) => {
+  const { mutateAsync: putDocuments } = usePutDocuments()
   const methods = useForm<OrderFormData>({
     defaultValues: {
       documents: [],
+      payment_info: {
+        is_one_day_scan: false,
+        delivery_price: 0,
+      },
     },
   })
 
@@ -18,6 +27,7 @@ export const useDocumentEdit = () => {
   })
 
   const documentValues = methods.watch('documents')
+  const paymentInfo = methods.watch('payment_info')
 
   const handleDocumentRemove = (index: number) => {
     remove(index)
@@ -38,11 +48,37 @@ export const useDocumentEdit = () => {
     })
   }
 
+  const handleDocumentSubmit = async () => {
+    await putDocuments({
+      orderId,
+      documents: documentValues.map((document) => {
+        // id 제거
+        if (document.id && typeof document.id === 'number') {
+          // eslint-disable-next-line @typescript-eslint/no-unused-vars
+          const { id, is_ocr_enabled, ...documentWithoutId } = document
+          return {
+            ...documentWithoutId,
+            is_ocr_enabled:
+              (is_ocr_enabled as unknown) === 'true' ? true : false,
+          }
+        }
+        return {
+          ...document,
+          is_ocr_enabled:
+            (document.is_ocr_enabled as unknown) === 'true' ? true : false,
+        }
+      }) as RealDocument[],
+      isOneDayScan: paymentInfo.is_one_day_scan,
+      delivery_price: paymentInfo.delivery_price,
+    })
+  }
+
   return {
     methods,
     documentFields: fields,
     handleDocumentRemove,
     handleAddDocument,
     documentValues,
+    handleDocumentSubmit,
   }
 }

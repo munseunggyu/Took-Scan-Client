@@ -20,7 +20,7 @@ interface Props {
   document: RealDocument
   idx: number
   orderStatus: OrderStatus
-  isChangeableStatus: boolean
+  isOrderChangeableStatus: boolean
   handleDelete: (index: number) => void
   orderId: string
 }
@@ -28,7 +28,7 @@ export const DocumentItem = ({
   document: initialDocument,
   idx,
   orderStatus,
-  isChangeableStatus,
+  isOrderChangeableStatus,
   handleDelete,
   orderId,
 }: Props) => {
@@ -123,11 +123,11 @@ export const DocumentItem = ({
   }
 
   const documentData = useMemo(() => {
-    return isChangeableStatus ? document : initialDocument
-  }, [isChangeableStatus, initialDocument, document])
+    return isOrderChangeableStatus ? document : initialDocument
+  }, [isOrderChangeableStatus, initialDocument, document])
 
   useEffect(() => {
-    if (!isChangeableStatus) {
+    if (!isOrderChangeableStatus) {
       setPriceData(null)
       return
     }
@@ -141,7 +141,7 @@ export const DocumentItem = ({
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    isChangeableStatus,
+    isOrderChangeableStatus,
     document.page_count,
     document.recovery_option,
     document.is_ocr_enabled,
@@ -154,7 +154,7 @@ export const DocumentItem = ({
         {idx + 1}
       </div>
       <div className="flex-1 border-b py-3 text-center">
-        {isChangeableStatus ? (
+        {isOrderChangeableStatus ? (
           <InputField className="px-2" {...register(`documents.${idx}.name`)} />
         ) : (
           documentData.name
@@ -162,7 +162,7 @@ export const DocumentItem = ({
       </div>
       <div className="flex flex-1 text-center">
         <div className="flex-1 border border-r p-3">
-          {isChangeableStatus ? (
+          {isOrderChangeableStatus ? (
             <InputField
               className="px-2"
               {...register(`documents.${idx}.page_count`)}
@@ -172,7 +172,7 @@ export const DocumentItem = ({
           )}
         </div>
         <div className="flex-1 border border-r p-3">
-          {isChangeableStatus ? (
+          {isOrderChangeableStatus ? (
             <InputField
               className="px-2"
               key={priceData?.documents_price}
@@ -189,7 +189,7 @@ export const DocumentItem = ({
       </div>
       <div className="flex flex-1 text-center">
         <div className="flex flex-1 border border-r p-3">
-          {isChangeableStatus ? (
+          {isOrderChangeableStatus ? (
             <select
               {...register(`documents.${idx}.recovery_option`)}
               defaultValue={document.recovery_option}
@@ -215,7 +215,7 @@ export const DocumentItem = ({
           )}
         </div>
         <div className="flex-1 border border-r p-3">
-          {isChangeableStatus ? (
+          {isOrderChangeableStatus ? (
             <InputField
               className="px-2"
               {...register(`documents.${idx}.recovery_option_price`)}
@@ -230,7 +230,7 @@ export const DocumentItem = ({
       </div>
       <div className="flex flex-1 text-center">
         <div className="flex flex-1 border border-r p-3">
-          {isChangeableStatus ? (
+          {isOrderChangeableStatus ? (
             <select
               value={
                 document.is_ocr_enabled === true ||
@@ -252,7 +252,7 @@ export const DocumentItem = ({
           )}
         </div>
         <div className="flex-1 border border-r p-3">
-          {isChangeableStatus ? (
+          {isOrderChangeableStatus ? (
             <InputField
               className="px-2"
               key={priceData?.ocr_price}
@@ -268,7 +268,7 @@ export const DocumentItem = ({
         </div>
       </div>
       <div className="w-[100px] border-b p-3 text-center">
-        {isChangeableStatus ? (
+        {isOrderChangeableStatus ? (
           <InputField
             className="px-2"
             key={priceData?.payment_total}
@@ -315,7 +315,7 @@ export const DocumentItem = ({
           </div>
         </>
       )}
-      {isChangeableStatus && (
+      {isOrderChangeableStatus && (
         <div
           className={clsx(
             'flex items-center justify-center border-b border-l',

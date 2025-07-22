@@ -5,42 +5,35 @@ import { AdminButton, Icon } from '@tookscan/components'
 import type { OrderStatus } from '@tookscan/types'
 import clsx from 'clsx'
 import { DocumentItem } from '.'
-import { ADMIN_ORDER_STATUS_STEPS } from '../_utils/adminOrderStatus'
 
 interface DocumentsInfoProps {
   documents?: RealDocument[]
   orderStatus: OrderStatus
   orderId: string
-  editMode: boolean
   onAddDocument: () => void
   onRemoveDocument: (index: number) => void
   documentFields: RealDocument[]
   documentValues: RealDocument[]
+  isOrderChangeableStatus: boolean
+}
+
+const size = {
+  xl: 'w-[160px]',
+  lg: 'w-[100px]',
+  md: 'w-[80px]',
+  sm: 'w-[50px]',
 }
 
 export const DocumentsInfo = ({
   orderStatus,
   orderId,
-  editMode,
   onAddDocument,
   onRemoveDocument,
   documentFields,
   documentValues,
+  isOrderChangeableStatus,
 }: DocumentsInfoProps) => {
-  const size = {
-    xl: 'w-[160px]',
-    lg: 'w-[100px]',
-    md: 'w-[80px]',
-    sm: 'w-[50px]',
-  }
-  // const {  } = useFormContext()
   const { mutate: putDocuments } = usePutDocuments()
-
-  const changeableStatus = ADMIN_ORDER_STATUS_STEPS.filter(
-    (status) => status.index <= 3
-  )
-  const isChangeableStatus =
-    changeableStatus.some((status) => status.value === orderStatus) && editMode
 
   const isShowPdf =
     orderStatus !== 'APPLY_COMPLETED' &&
@@ -132,7 +125,7 @@ export const DocumentsInfo = ({
               <div className={clsx(columnStyle, 'w-[150px]')}>PDF 파일</div>
             </>
           )}
-          {isChangeableStatus && (
+          {isOrderChangeableStatus && (
             <div className={clsx(columnStyle, size.sm)}>작업</div>
           )}
         </div>
@@ -141,7 +134,7 @@ export const DocumentsInfo = ({
             {documentFields.map((field, idx) => (
               <DocumentItem
                 orderId={orderId}
-                isChangeableStatus={isChangeableStatus}
+                isOrderChangeableStatus={isOrderChangeableStatus}
                 key={field.id}
                 document={field}
                 idx={idx}
@@ -149,7 +142,7 @@ export const DocumentsInfo = ({
                 handleDelete={onRemoveDocument}
               />
             ))}
-            {isChangeableStatus && (
+            {isOrderChangeableStatus && (
               <div className="mt-1 flex justify-center">
                 <AdminButton
                   className="h-[38px] w-[116px]"
@@ -162,7 +155,7 @@ export const DocumentsInfo = ({
               </div>
             )}
           </div>
-          {isChangeableStatus && (
+          {isOrderChangeableStatus && (
             <button
               type="submit"
               className="mt-4 rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"

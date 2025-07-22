@@ -197,9 +197,11 @@ export interface PaymentInfo {
   default_price: number
   is_one_day_scan: boolean
   one_day_scan_price: number
+  cutting_price: number
   delivery_price: number
   coupon_discount: number
   total_price: number
+  coupon_name: string | null
 }
 export interface OrderDetail {
   order_status: OrderStatus
