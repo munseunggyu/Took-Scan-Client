@@ -3,6 +3,8 @@
 import type { RealDocument } from '@/api/orders'
 import { useManualPdf } from '@/api/orders/mutations'
 import { Icon } from '@tookscan/components'
+import { useToast } from '@tookscan/hooks'
+import type { ErrorRes } from '@tookscan/types'
 import { useRef, useState } from 'react'
 
 interface Props {
@@ -12,6 +14,7 @@ interface Props {
 export const PdfUploadRow = ({ document }: Props) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null)
   const { mutateAsync: manualPdf } = useManualPdf()
+  const { showToast } = useToast()
 
   const [isUploading, setIsUploading] = useState(false)
   const [uploadProgress, setUploadProgress] = useState(0)
@@ -73,10 +76,13 @@ export const PdfUploadRow = ({ document }: Props) => {
         setIsUploading(false)
         setUploadProgress(0)
       }, 1500)
-    } catch (error) {
+    } catch (error: unknown) {
       clearInterval(progressInterval)
       console.error('파일 업로드 중 오류가 발생했습니다:', error)
-      alert('파일 업로드 중 오류가 발생했습니다.')
+      showToast(
+        (error as ErrorRes).error?.message ?? '알 수 없는 오류가 발생했습니다.',
+        'error'
+      )
       setIsUploading(false)
       setUploadProgress(0)
     }

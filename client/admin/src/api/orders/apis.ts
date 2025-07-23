@@ -187,13 +187,18 @@ export const putDocuments = async (
   isOneDayScan: boolean,
   delivery_price: number
 ): Promise<void> => {
-  await httpInstance.put(`admins/orders/${orderId}`, {
+  const response = await httpInstance.put(`admins/orders/${orderId}`, {
     json: {
       documents,
       is_one_day_scan: isOneDayScan,
       delivery_price,
     },
   })
+  if (!response.ok) {
+    const error = await response.json()
+    throw error
+  }
+  return response.json()
 }
 
 export const postOrderScan = async (
@@ -251,6 +256,10 @@ export const manualPdf = async (documentId: string, files: File[]) => {
       body: formData,
     }
   )
+  if (!response.ok) {
+    const error = await response.json()
+    throw error
+  }
 
   return response.json()
 }
@@ -505,6 +514,10 @@ export const patchOrderUserInfo = async (
   const response = await httpInstance.put(`admins/deliveries/${delivery_id}`, {
     json: payload,
   })
+  if (!response.ok) {
+    const error = await response.json()
+    throw error
+  }
   return response.json()
 }
 

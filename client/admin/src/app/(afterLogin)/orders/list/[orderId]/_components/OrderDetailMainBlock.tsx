@@ -9,8 +9,9 @@ import {
 } from '@/api/orders/mutations'
 import { AdminAltModal } from '@/components/common'
 import { useQueryClient } from '@tanstack/react-query'
-import { AdminButton } from '@tookscan/components'
-import { useModal } from '@tookscan/hooks'
+import { AdminButton, Loading } from '@tookscan/components'
+import { useModal, useToast } from '@tookscan/hooks'
+import type { ErrorRes } from '@tookscan/types'
 import { useEffect, useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import {
@@ -49,6 +50,8 @@ interface Props {
 
 export const OrderDetailMainBlock = ({ orderId }: Props) => {
   const queryClient = useQueryClient()
+  const { showToast } = useToast()
+  const [isLoading, setIsLoading] = useState(false)
   const [editMode, setEditMode] = useState(false)
   const { data: orderDetailData } = useGetOrderDetail({ orderId })
   const { mutateAsync: deleteOrder } = useDeleteOrder()
@@ -134,22 +137,33 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
       setEditMode(true)
       return
     }
-    await handlePatchOrderUserInfo()
-    if (isOrderChangeableStatus) {
-      await handleDocumentSubmit()
+
+    setIsLoading(true)
+    try {
+      await handlePatchOrderUserInfo()
+      if (isOrderChangeableStatus) {
+        await handleDocumentSubmit()
+      }
+
+      await postOrderMemo({
+        orderId,
+        content: methods.getValues('etc.order_memo'),
+        isAsInProgress: methods.getValues('etc.is_as_in_progress'),
+      })
       setEditMode(false)
+
+      queryClient.invalidateQueries({
+        queryKey: orderKeys.all,
+        type: 'all',
+      })
+    } catch (error: unknown) {
+      showToast(
+        (error as ErrorRes).error?.message ?? '알 수 없는 오류가 발생했습니다.',
+        'error'
+      )
+    } finally {
+      setIsLoading(false)
     }
-
-    await postOrderMemo({
-      orderId,
-      content: methods.getValues('etc.order_memo'),
-      isAsInProgress: methods.getValues('etc.is_as_in_progress'),
-    })
-
-    queryClient.invalidateQueries({
-      queryKey: orderKeys.all,
-      type: 'all',
-    })
   }
 
   // 데이터 로드 후 폼 값 업데이트
@@ -198,6 +212,7 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
 
   return (
     <div>
+      {isLoading && <Loading />}
       <FormProvider {...methods}>
         <OrderInfoDetail
           orderNumber={orderDetailData?.order_number}

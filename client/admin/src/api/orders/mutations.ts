@@ -83,6 +83,10 @@ export const usePostOrderMemo = (orderId: string) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: orderKeys.detail(orderId) })
     },
+    onError: (err) => {
+      console.error(err)
+      throw err
+    },
   })
 }
 
@@ -263,6 +267,10 @@ export const useManualPdf = () => {
         type: 'all',
       })
     },
+    onError: (err) => {
+      console.error(err)
+      throw err
+    },
   })
 }
 
@@ -302,6 +310,10 @@ export const usePatchOrderUserInfo = () => {
       delivery_id: string
       payload: OrderPatchUserInfoPayload
     }) => patchOrderUserInfo(payload.delivery_id, payload.payload),
+    onError: (err) => {
+      console.error(err)
+      throw err
+    },
   })
 }
 
@@ -334,6 +346,10 @@ export const usePutDocuments = () => {
         payload.isOneDayScan,
         payload.delivery_price
       ),
+    onError: (err) => {
+      console.error(err)
+      throw err
+    },
   })
 }
 
