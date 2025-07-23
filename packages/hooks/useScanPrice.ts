@@ -1,6 +1,9 @@
 import { debounce } from 'lodash'
 import { useCallback, useMemo, useState } from 'react'
-import type { EstimateOrderPriceData } from '../api/order'
+import type {
+  EstimateOrderPriceData,
+  EstimateOrderPriceRequest,
+} from '../api/order'
 import { estimateOrderPrice } from '../api/order'
 import type { RestoreOption } from '../types'
 
@@ -50,7 +53,11 @@ export const useScanPrice = () => {
   )
 
   const handleTotalEstimatePrice = useCallback(
-    async ({ documents, is_one_day_scan, delivery_price }) => {
+    async ({
+      documents,
+      is_one_day_scan,
+      delivery_price,
+    }: EstimateOrderPriceRequest) => {
       const response = await estimateOrderPrice({
         documents,
         is_one_day_scan,
