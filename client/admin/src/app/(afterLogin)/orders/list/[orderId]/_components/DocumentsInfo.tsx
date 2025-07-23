@@ -19,6 +19,7 @@ interface DocumentsInfoProps {
   initialOrder: InitialOrder
   orderDetailData: OrderDetail
   type?: 'original' | 'detail'
+  isShowDocumentTooltip?: boolean
 }
 
 const size = {
@@ -38,6 +39,7 @@ export const DocumentsInfo = ({
   initialOrder,
   orderDetailData,
   type = 'detail',
+  isShowDocumentTooltip,
 }: DocumentsInfoProps) => {
   const { openModal, closeModal } = useModal()
   const isShowPdf =
@@ -55,7 +57,6 @@ export const DocumentsInfo = ({
         initialOrder={initialOrder}
         orderDetailData={orderDetailData}
         orderId={orderId}
-        documentFields={documentFields}
       />
     )
   }
@@ -159,11 +160,13 @@ export const DocumentsInfo = ({
           </div>
         </div>
       </div>
-      <p className="caption1 mt-2 flex items-center gap-1 text-[#909090]">
-        <Icon id="infoCircle" className="text-black-400 h-[14px] w-[14px]" />{' '}
-        주문자가 작성한 예상 금액이며, 업체 도착 후 최종 확정 금액으로 업데이트
-        필요합니다.
-      </p>
+      {type !== 'original' && isShowDocumentTooltip && (
+        <p className="caption1 mt-2 flex items-center gap-1 text-[#909090]">
+          <Icon id="infoCircle" className="text-black-400 h-[14px] w-[14px]" />{' '}
+          주문자가 작성한 예상 금액이며, 업체 도착 후 최종 확정 금액으로
+          업데이트 필요합니다.
+        </p>
+      )}
     </div>
   )
 }

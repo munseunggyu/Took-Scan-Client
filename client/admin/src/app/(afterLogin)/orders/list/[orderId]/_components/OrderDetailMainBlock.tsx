@@ -91,6 +91,9 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
   const changeableStatus = ADMIN_ORDER_STATUS_STEPS.filter(
     (status) => status.index <= 3
   )
+  const isShowDocumentTooltip = ADMIN_ORDER_STATUS_STEPS.filter(
+    (status) => status.index <= 2
+  ).some((status) => status.value === orderDetailData?.order_status)
 
   // 주문 상세 수정
   const isOrderChangeableStatus =
@@ -215,10 +218,12 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
           isOrderChangeableStatus={isOrderChangeableStatus}
           initialOrder={orderDetailData?.initial_order}
           orderDetailData={orderDetailData}
+          isShowDocumentTooltip={isShowDocumentTooltip}
         />
         <OrderPriceInfo
           isOrderChangeableStatus={isOrderChangeableStatus}
           paymentInfo={orderDetailData?.payment_info}
+          isShowDocumentTooltip={isShowDocumentTooltip}
         />
 
         <OrderEtc
