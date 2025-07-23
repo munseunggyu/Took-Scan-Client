@@ -553,9 +553,11 @@ const OrderViewsPage = () => {
         handleChangeOrderStatus={() => {
           postCompanyArrived(selectedOrders, {
             onSuccess: () => {
-              queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
               setSelectedOrders([])
               closeModal()
+            },
+            onError: (error) => {
+              console.error('[postCompanyArrived] 일괄 도착 확인 실패:', error)
             },
           })
         }}
@@ -576,9 +578,14 @@ const OrderViewsPage = () => {
         handleChangeOrderStatus={() => {
           postRecoveryCompleted(selectedOrders, {
             onSuccess: () => {
-              queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
               setSelectedOrders([])
               closeModal()
+            },
+            onError: (error) => {
+              console.error(
+                '[postRecoveryCompleted] 일괄 복원 완료 실패:',
+                error
+              )
             },
           })
         }}

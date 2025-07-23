@@ -8,7 +8,7 @@ import type { OrderStatus } from '@tookscan/types'
 import { postOrderStatus } from '../../api/orders/apis'
 import { usePhoneFormatter } from './usePhoneFormatter'
 
-import type { Document } from '@/types/api'
+
 import Link from 'next/link'
 interface Option {
   orderId: string

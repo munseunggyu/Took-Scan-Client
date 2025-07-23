@@ -50,6 +50,23 @@ export const CommonLayout = ({ children }: LayoutProps) => {
       // 회원 상세 페이지 - 나중에 구현
     }
 
+    // 공지사항 관련 페이지
+    if (pathname.startsWith('/notices')) {
+      breadcrumbs.push({
+        name: '공지 목록',
+        path: '/notices',
+        isActive: pathname === '/notices',
+      })
+
+      // 공지사항 등록 페이지
+      if (pathname === '/notices/add') {
+        breadcrumbs.push({
+          name: '공지사항',
+          isActive: true,
+        })
+      }
+    }
+
     return breadcrumbs
   }
 
@@ -59,6 +76,8 @@ export const CommonLayout = ({ children }: LayoutProps) => {
     if (pathname === '/orders/list') return '주문목록'
     if (pathname.match(/^\/orders\/list\/[\w-]+$/)) return '주문정보상세'
     if (pathname === '/customers/customersList') return '회원목록'
+    if (pathname === '/notices') return '공지사항'
+    if (pathname === '/notices/add') return '공지사항'
     // 회원 상세 페이지 - 나중에 구현
 
     if (pathname.startsWith('/orders')) {
@@ -71,6 +90,8 @@ export const CommonLayout = ({ children }: LayoutProps) => {
     } else if (pathname.startsWith('/customers')) {
       if (pathname === '/customers/Kakao') return '카카오톡 보내기'
       return '회원관리'
+    } else if (pathname.startsWith('/notices')) {
+      return '공지사항'
     } else if (pathname.startsWith('/policy')) {
       return '약관관리'
     } else if (pathname.startsWith('/system')) {

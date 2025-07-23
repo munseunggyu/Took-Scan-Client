@@ -49,12 +49,12 @@ export const OrderCard = ({ data }: { data: Order }) => {
               cancelOrder(data.id, {
                 onSuccess: () => {
                   close()
-                  showToast('주문을 삭제했어요')
+                  showToast('주문을 취소했어요')
                 },
               })
             }}
           >
-            삭제하기
+            취소하기
           </Button>
         </div>
       </div>
