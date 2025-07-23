@@ -3,7 +3,9 @@
 import type { OrderDetail } from '@/api/orders'
 import { usePatchTracking } from '@/api/orders'
 import { InfoField } from '@/components/common/InfoField'
-import { AdminButton } from '@tookscan/components'
+import { AdminButton, Icon } from '@tookscan/components'
+import { useCopy } from '@tookscan/hooks'
+import { HANJIN_TRACKING_URL } from '@tookscan/utils'
 import { useState } from 'react'
 
 interface Props {
@@ -11,6 +13,7 @@ interface Props {
 }
 
 export const OrderBasicInfo = ({ orderDetailData }: Props) => {
+  const copy = useCopy()
   const isShowDeliveryInfo =
     orderDetailData.order_status === 'RECOVERY_IN_PROGRESS' ||
     !!orderDetailData.tracking_number
@@ -44,16 +47,44 @@ export const OrderBasicInfo = ({ orderDetailData }: Props) => {
               [
                 {
                   label: '운송장 등록 일시',
-                  content: orderDetailData.tracking_number
-                    ? orderDetailData.tracking_number_registered_at
-                    : '-',
+                  content: orderDetailData.tracking_number ? (
+                    <div className="flex w-full justify-between">
+                      <span>
+                        {orderDetailData.tracking_number_registered_at}
+                      </span>
+                      <a
+                        href={`${HANJIN_TRACKING_URL}${orderDetailData?.tracking_number}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text[14px] text-text-alternative underline"
+                      >
+                        배송조회
+                      </a>
+                    </div>
+                  ) : (
+                    '-'
+                  ),
                 },
                 {
                   label: '운송장 번호',
                   content: (
                     <div className="flex w-full items-center justify-between">
                       {orderDetailData.tracking_number ? (
-                        <span>{orderDetailData?.tracking_number}</span>
+                        <div className="flex w-full items-center justify-between">
+                          <span>{orderDetailData?.tracking_number}</span>
+                          <button
+                            onClick={() =>
+                              copy(orderDetailData?.tracking_number || '')
+                            }
+                          >
+                            <Icon
+                              id="duplicate-2"
+                              className="text-text-alternative"
+                              width={14}
+                              height={14}
+                            />
+                          </button>
+                        </div>
                       ) : (
                         <>
                           <input
