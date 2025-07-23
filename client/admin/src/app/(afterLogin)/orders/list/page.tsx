@@ -259,6 +259,11 @@ const OrderViewsPage = () => {
     setSearchParams({
       page: 1,
       size: searchParams.size || 10,
+      // 검색 관련 파라미터들 제거
+      searchType: undefined,
+      searchQuery: undefined,
+      startDate: undefined,
+      endDate: undefined,
     })
     setOrderStatusFilter('all')
     setSelectedOrderStatus('')
@@ -695,10 +700,10 @@ const OrderViewsPage = () => {
               startDate={searchParams.startDate || null}
               endDate={searchParams.endDate || null}
               initialValues={{
-                searchType: searchParams.searchType || 'all',
-                searchQuery: searchParams.searchQuery || '',
-                startDate: searchParams.startDate || null,
-                endDate: searchParams.endDate || null,
+                searchType: 'all',
+                searchQuery: '',
+                startDate: null,
+                endDate: null,
               }}
               onSearch={onSearch}
               onReset={onReset}

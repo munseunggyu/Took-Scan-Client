@@ -7,7 +7,7 @@ import {
   InputField,
 } from '@tookscan/components'
 import clsx from 'clsx'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
 import { Dropdown } from '.'
 
@@ -56,11 +56,40 @@ export const AdminSearchBar = ({
   const [searchQuery, setSearchQuery] = useState(initialSearchQuery)
   const { setValue } = useFormContext()
 
+  // props가 변경될 때 내부 상태 동기화
+  useEffect(() => {
+    setSearchType(initialSearchType)
+    setSearchQuery(initialSearchQuery)
+    setStartDate(
+      initialStartDate ? new Date(initialStartDate.replace(/\./g, '-')) : null
+    )
+    setEndDate(
+      initialEndDate ? new Date(initialEndDate.replace(/\./g, '-')) : null
+    )
+  }, [initialSearchType, initialSearchQuery, initialStartDate, initialEndDate])
+
   const handleReset = () => {
+    // 내부 상태 초기화
+    setSearchType(initialValues.searchType)
+    setSearchQuery(initialValues.searchQuery)
+    setStartDate(
+      initialValues.startDate
+        ? new Date(initialValues.startDate.replace(/\./g, '-'))
+        : null
+    )
+    setEndDate(
+      initialValues.endDate
+        ? new Date(initialValues.endDate.replace(/\./g, '-'))
+        : null
+    )
+
+    // form 값 초기화
     setValue('searchType', initialValues.searchType)
     setValue('searchQuery', initialValues.searchQuery)
     setValue('startDate', initialValues.startDate)
     setValue('endDate', initialValues.endDate)
+
+    // 부모 컴포넌트의 onReset 호출
     onReset?.()
   }
   const handleSearch = ({
