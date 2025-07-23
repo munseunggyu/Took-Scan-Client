@@ -234,7 +234,7 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
         />
 
         <div className="flex items-center justify-center gap-2 py-5">
-          {orderDetailData?.order_status !== 'CANCEL' && (
+          {!editMode && orderDetailData?.order_status !== 'CANCEL' && (
             <AdminButton
               className="border-error text-error w-[116px] border-[1px] bg-transparent"
               size="md"
@@ -244,9 +244,11 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
               주문 취소
             </AdminButton>
           )}
-          <AdminButton className="w-[116px]" size="md" variant="secondary">
-            목록
-          </AdminButton>
+          {!editMode && (
+            <AdminButton className="w-[116px]" size="md" variant="secondary">
+              목록
+            </AdminButton>
+          )}
           {orderDetailData?.order_status !== 'CANCEL' && (
             <>
               {editMode && (

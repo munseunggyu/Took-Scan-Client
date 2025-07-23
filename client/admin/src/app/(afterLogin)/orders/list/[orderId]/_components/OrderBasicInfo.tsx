@@ -108,6 +108,20 @@ export const OrderBasicInfo = ({ orderDetailData }: Props) => {
               ],
             ]
           : []),
+        ...(orderDetailData.order_status === 'CANCEL'
+          ? [
+              [
+                {
+                  label: '주문 취소 일시',
+                  content: orderDetailData.cancelled_at,
+                },
+                {
+                  label: '주문 취소 사유',
+                  content: orderDetailData.cancel_reason,
+                },
+              ],
+            ]
+          : []),
       ]}
     />
   )

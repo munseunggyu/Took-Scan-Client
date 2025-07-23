@@ -130,9 +130,9 @@ export const postOrderStatus = async (
 }
 
 export const deleteOrder = async (orderIds: string[]): Promise<void> => {
-  await httpInstance.delete(`admins/orders`, {
+  await httpInstance.patch(`admins/orders/cancel`, {
     json: {
-      order_ids: orderIds.map((id) => parseInt(id, 10)),
+      orderIds: orderIds,
     },
   })
 }
