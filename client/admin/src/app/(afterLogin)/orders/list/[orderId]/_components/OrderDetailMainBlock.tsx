@@ -2,7 +2,11 @@
 import type { Address } from '@/api/account'
 import type { RealDocument } from '@/api/orders'
 import { orderKeys, useGetOrderDetail } from '@/api/orders'
-import { useDeleteOrder, usePatchOrderUserInfo } from '@/api/orders/mutations'
+import {
+  useDeleteOrder,
+  usePatchOrderUserInfo,
+  usePostOrderMemo,
+} from '@/api/orders/mutations'
 import { AdminAltModal } from '@/components/common'
 import { useQueryClient } from '@tanstack/react-query'
 import { AdminButton } from '@tookscan/components'
@@ -33,6 +37,10 @@ export interface OrderFormData {
     address: Address
     delivery_request: string
   }
+  etc: {
+    is_as_in_progress: boolean
+    order_memo: string
+  }
 }
 
 interface Props {
@@ -44,6 +52,7 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
   const [editMode, setEditMode] = useState(false)
   const { data: orderDetailData } = useGetOrderDetail({ orderId })
   const { mutateAsync: deleteOrder } = useDeleteOrder()
+  const { mutateAsync: postOrderMemo } = usePostOrderMemo(orderId)
   const { openModal, closeModal } = useModal()
   const handleEditMode = () => {
     setEditMode(!editMode)
@@ -72,12 +81,17 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
         },
         delivery_request: '선택안함',
       },
+      etc: {
+        is_as_in_progress: false,
+        order_memo: '',
+      },
     },
   })
 
   const changeableStatus = ADMIN_ORDER_STATUS_STEPS.filter(
     (status) => status.index <= 3
   )
+
   // 주문 상세 수정
   const isOrderChangeableStatus =
     changeableStatus.some(
@@ -85,7 +99,6 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
     ) && editMode
 
   const {
-    // methods,
     documentFields,
     handleDocumentRemove,
     handleAddDocument,
@@ -123,6 +136,13 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
       await handleDocumentSubmit()
       setEditMode(false)
     }
+
+    await postOrderMemo({
+      orderId,
+      content: methods.getValues('etc.order_memo'),
+      isAsInProgress: methods.getValues('etc.is_as_in_progress'),
+    })
+
     queryClient.invalidateQueries({
       queryKey: orderKeys.all,
       type: 'all',
@@ -146,6 +166,10 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
           email: orderDetailData.user.email,
           address: orderDetailData.user.address,
           delivery_request: orderDetailData.user.delivery_request || '선택안함',
+        },
+        etc: {
+          is_as_in_progress: orderDetailData.is_as_in_progress,
+          order_memo: orderDetailData.order_memo,
         },
       })
     }
@@ -177,6 +201,7 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
           orderStatus={orderDetailData?.order_status}
           editMode={editMode}
           orderId={orderId}
+          isAsInProgress={orderDetailData?.is_as_in_progress}
         />
         <OrderBasicInfo orderDetailData={orderDetailData} />
         <OrderUserInfo orderDetailData={orderDetailData} editMode={editMode} />
@@ -200,6 +225,7 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
           is_as_in_progress={orderDetailData?.is_as_in_progress}
           order_memo={orderDetailData?.order_memo}
           orderId={orderId}
+          editMode={editMode}
         />
 
         <div className="flex items-center justify-center gap-2 py-5">

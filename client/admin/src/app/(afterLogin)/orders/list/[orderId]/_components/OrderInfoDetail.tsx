@@ -15,12 +15,14 @@ interface Props {
   orderStatus?: OrderStatus
   editMode: boolean
   orderId: string
+  isAsInProgress: boolean
 }
 
 export const OrderInfoDetail = ({
   orderNumber,
   orderStatus: initialOrderStatus,
   orderId,
+  isAsInProgress,
 }: Props) => {
   const [editMode, setEditMode] = useState(false)
   const { openModal, closeModal } = useModal()
@@ -86,6 +88,7 @@ export const OrderInfoDetail = ({
                     ) : (
                       <span>{selectedStatus?.label}</span>
                     )}
+                    {isAsInProgress && <AdminOrderTag status={'AS'} />}
                     <AdminButton
                       size="sm"
                       variant="secondary"
@@ -103,6 +106,7 @@ export const OrderInfoDetail = ({
                         orderStatus as Exclude<OrderStatus, 'ALL_COMPLETED'>
                       }
                     />
+                    {isAsInProgress && <AdminOrderTag status={'AS'} />}
                   </>
                 )}
               </div>
