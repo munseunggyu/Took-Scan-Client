@@ -13,7 +13,7 @@ export default function NoticeEditPage() {
   const { register, control, handleSubmit, formState } =
     useForm<CreateNoticeReqType>({
       defaultValues: {
-        is_public: true,
+        is_public: false,
         title: '',
         content: '',
       },
@@ -78,6 +78,7 @@ export default function NoticeEditPage() {
                   </div>
                   <InputField
                     {...register('title', { required: true })}
+                    maxLength={30}
                     placeholder="공지사항 제목을 입력해주세요."
                     className="flex-1"
                   />
