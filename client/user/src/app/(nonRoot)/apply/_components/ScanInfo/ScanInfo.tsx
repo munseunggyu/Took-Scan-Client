@@ -21,7 +21,7 @@ export const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
     isChecked: true,
     is_ocr_enabled: false,
   }
-  const { debouncedEstimatePrice, priceData } = useScanPrice()
+  const { debouncedEstimatePrice, priceData, setPriceData } = useScanPrice()
   const {
     control,
     watch,
@@ -55,10 +55,11 @@ export const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
 
   const { showToast } = useToast()
 
-  const totalPrice =
-    priceData?.payment_total -
-    priceData?.cutting_price -
-    priceData?.delivery_price
+  const totalPrice = priceData
+    ? priceData?.payment_total -
+      priceData?.cutting_price -
+      priceData?.delivery_price
+    : 0
 
   const isShowPrice =
     currentBook?.name?.length > 1 &&
@@ -79,10 +80,12 @@ export const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
       update(currentBookIndex, {
         ...currentBook,
       } as Books)
-      const newBooks = [...books, { ...initialBook }]
+      const newBooks = [...books]
       replace(newBooks)
-      setCurrentBookIndex((prev) => prev + 1)
+
+      setCurrentBookIndex(books.length - 1)
       showToast(`${currentBook.name} 책을 수정했어요`)
+      setPriceData(null)
       if (totalBooks === 1) {
         goToNextStep()
       }
@@ -92,6 +95,7 @@ export const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
       setCurrentBookIndex((prev) => prev + 1)
       setValue('totalBooks', totalBooks + 1)
       showToast(`${currentBook.name} 책을 담았어요`)
+      setPriceData(null)
     }
 
     setTimeout(() => {
@@ -129,7 +133,12 @@ export const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
       is_ocr_enabled: currentBook.is_ocr_enabled,
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentBook.pages, currentBook.restoreOption, currentBook.is_ocr_enabled])
+  }, [
+    currentBook.name,
+    currentBook.pages,
+    currentBook.restoreOption,
+    currentBook.is_ocr_enabled,
+  ])
 
   return (
     <form className="mb-[48px] flex w-full flex-col py-6">
@@ -158,7 +167,9 @@ export const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
               className="h2 w-full font-semibold"
               disabled={!isAddBookValid}
             >
-              {!isShowPrice && hasBooks ? '더 ' : `${formatWon(totalPrice)} `}
+              {!isShowPrice && hasBooks
+                ? '더 '
+                : `${formatWon(totalPrice ?? 0)} `}
               담기
             </Button>
           )}
