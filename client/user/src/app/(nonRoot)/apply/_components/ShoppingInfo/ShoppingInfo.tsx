@@ -1,31 +1,42 @@
 'use client'
 
 import { useEstimatedOrderPrice } from '@/api/order/queries'
-import { BottomActionBar, Button } from '@tookscan/components'
+import { OneDayScanSection } from '@/app/(nonRoot)/profile/order/[orderId]/edit-items/_components/section/OneDayScanSection'
+import { BottomActionBar, Button, Divider } from '@tookscan/components'
 import { formatWon } from '@tookscan/utils'
-import { useApplyFunnelStore } from '../../_stores/useApplyFunnelStore'
-import {
-  CouponSection,
-  OnedayCard,
-  PricingSection,
-  ShoppingCard,
-} from './sections'
+import { useMemo } from 'react'
+import { useFormContext } from 'react-hook-form'
+import type { ApplyFormData } from '../../_types/apply'
+import { CouponSection, PricingSection, ShoppingCard } from './sections'
 
 const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
-  const {
-    context,
-    onedayScan,
-    setOnedayScan,
-    toggleBookChecked,
-    toggleAllBookChecked,
-  } = useApplyFunnelStore()
+  const { watch, setValue } = useFormContext<ApplyFormData>()
+  const onedayScan = watch('is_one_day_scan')
+
+  const totalBooks = watch('totalBooks')
+  const books = watch('books').slice(0, totalBooks)
+
+  const handleToggleBookChecked = (id: string) => {
+    setValue(
+      'books',
+      books.map((book) =>
+        book.id === id ? { ...book, isChecked: !book.isChecked } : book
+      )
+    )
+  }
+  const handleToggleAllBookChecked = () => {
+    setValue(
+      'books',
+      books.map((book) => ({ ...book, isChecked: !book.isChecked }))
+    )
+  }
 
   // 체크된 책만 사용
-  const checkedBooks = context.books.filter((book) => book.isChecked)
+  const checkedBooks = books.filter((book) => book.isChecked)
 
   // API로 가격 계산
   const { data: response } = useEstimatedOrderPrice({
-    documents: context.books.map((book) => ({
+    documents: books.map((book) => ({
       name: book.name,
       page_count: book.pages || 0,
       recovery_option: book.restoreOption || 'DISCARD',
@@ -33,8 +44,25 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
       is_checked: book.isChecked,
     })),
     is_one_day_scan: onedayScan,
-    coupon_id: context.couponInfo?.id,
+    // coupon_id: 0, // 추후 쿠폰 적용 시 수정 필요
   })
+  const documentsPriceData = useMemo(() => {
+    if (!response?.data) return []
+    return books.map((book) => {
+      const document = response?.data?.documents.find((document) => {
+        return (
+          document.name === book.name &&
+          Number(book.pages) === document.page_count &&
+          !!book.is_ocr_enabled === !!document.is_ocr_enabled &&
+          book.restoreOption === document.recovery_option
+        )
+      })
+
+      return {
+        ...document,
+      }
+    })
+  }, [response])
 
   const zeroPrice = {
     documents_price: 0,
@@ -52,18 +80,27 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
 
   return (
     <div className="mb-[48px]">
-      <div className="flex flex-col gap-2 px-4">
+      <div className="space-y-4 px-4">
         <ShoppingCard
-          toggleBookChecked={toggleBookChecked}
-          toggleAllBookChecked={toggleAllBookChecked}
-          allBooks={context.books}
+          allBooks={books}
+          toggleBookChecked={handleToggleBookChecked}
+          toggleAllBookChecked={handleToggleAllBookChecked}
           checkedBooks={checkedBooks}
-          documentsPriceData={response?.data?.documents ?? []}
+          documentsPriceData={documentsPriceData}
         />
-        <OnedayCard onedayScan={onedayScan} setOnedayScan={setOnedayScan} />
+        <OneDayScanSection />
+      </div>
+      <Divider size="md" className="mb-4 mt-8" />
+      <div className="px-6 pt-2">
         <CouponSection />
       </div>
-      <PricingSection onedayScan={onedayScan} totalPriceData={response?.data} />
+      <Divider size="md" className="mb-8 mt-4" />
+      <div className="mb-8 px-6">
+        <PricingSection
+          onedayScan={onedayScan}
+          totalPriceData={response?.data}
+        />
+      </div>
       <BottomActionBar>
         <div className="px-6 py-5">
           <Button
@@ -71,9 +108,9 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
             variant="primary"
             className="w-full"
             onClick={goToNextStep}
-            disabled={priceData.payment_total === 0}
+            disabled={priceData?.payment_total === 0}
           >
-            {formatWon(priceData.payment_total)} 주문하기
+            {formatWon(priceData?.payment_total)} 주문하기
           </Button>
         </div>
       </BottomActionBar>
