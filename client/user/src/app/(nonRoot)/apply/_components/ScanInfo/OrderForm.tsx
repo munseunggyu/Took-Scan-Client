@@ -1,136 +1,66 @@
 import { OcrEventBadge } from '@/components/Event'
-import { Checkbox, InputField, TitleLabel } from '@tookscan/components'
-import type { Books } from '@tookscan/types'
-import { formatWon } from '@tookscan/utils'
-import clsx from 'clsx'
-import { MaxBookNotice, Restore } from '.'
+import { BookPageField, ReStoreOpton } from '@/components/Order/form'
+import { BookNameField } from '@/components/Order/form/BookNameField'
+import { Checkbox } from '@tookscan/components'
+import type { Books, RestoreOption } from '@tookscan/types'
+import { formatWon, MAX_BOOKS_COUNT } from '@tookscan/utils'
+import type { FieldErrors } from 'react-hook-form'
+import { MaxBookNotice } from '.'
+import type { ApplyFormData } from '../../_types/apply'
 
 interface Props {
   currentBook: Books
-  handleChange: (key: keyof Books, value: string | number | undefined) => void
-  bookNameError: string
-  bookPagesError: boolean
   totalBooks: number
+  errors: FieldErrors<ApplyFormData>
+  currentBookIndex: number
+  handleChangeRecoveryOption: (value: RestoreOption) => void
+  handleChangeOcr: (value: boolean) => void
 }
-
-const restoreOptions = [
-  { type: 'DISCARD', title: 'PDF만 받기', price: 0 },
-  { type: 'RAW', title: '낱장으로 받기', price: 0 },
-  { type: 'SPRING', title: '스프링 제본 받기', price: 3000 },
-]
 
 export const OrderForm = ({
   currentBook,
-  handleChange,
-  bookNameError,
-  bookPagesError,
   totalBooks,
+  errors,
+  currentBookIndex,
+  handleChangeRecoveryOption,
+  handleChangeOcr,
 }: Props) => {
+  const bookIndex = currentBookIndex
+
   return (
     <>
       <div className="flex flex-col gap-2">
-        <TitleLabel
-          size="lg"
-          title="책 이름"
-          description="PDF로 변환하려는 책 이름을 입력해주세요."
+        <BookNameField
+          name={`books.${bookIndex}.name`}
+          errors={errors?.books?.[bookIndex]?.name}
+          errorMessage={errors?.books?.[bookIndex]?.name?.message}
+          length={currentBook?.name?.length}
+          key={bookIndex}
         />
-        <div>
-          <InputField
-            type="text"
-            value={currentBook.name}
-            suffix={`${currentBook.name.length}/20`}
-            onChange={(e) => {
-              const value = e.target.value.slice(0, 30)
-              if (/\s{2,}/.test(value)) {
-                return
-              }
-              handleChange('name', value)
-            }}
-            placeholder="2글자 이상 입력, 특수문자 불가"
-            className="body2 max-w-full"
-            suffixColor={
-              currentBook.name.length === 20
-                ? 'text-error'
-                : currentBook.name.length > 0
-                  ? 'text-normal'
-                  : 'text-black-400'
-            }
+      </div>
+      <BookPageField
+        name={`books.${bookIndex}.pages`}
+        errors={errors?.books?.[bookIndex]?.pages}
+        errorMessage={errors?.books?.[bookIndex]?.pages?.message}
+        suffix={`${formatWon(Number(currentBook.pages) || 0, false)}/10,000`}
+        key={bookIndex}
+      />
+      <div className="mb-8">
+        <div className="flex flex-col gap-2">
+          <ReStoreOpton
+            value={currentBook.restoreOption}
+            onChange={handleChangeRecoveryOption}
           />
-          <p className="text-error caption1 px-1 pt-1">
-            {bookNameError ? bookNameError : '\u00A0'}
-          </p>
         </div>
+        {totalBooks === MAX_BOOKS_COUNT && <MaxBookNotice />}
       </div>
-      <div className="flex flex-col gap-2">
-        <TitleLabel
-          size="lg"
-          title="페이지 수"
-          description="신청하는 책의 총 페이지 수를 입력해주세요."
-        />
-        <div>
-          <InputField
-            type="number"
-            value={currentBook.pages || ''}
-            suffix={`${formatWon(currentBook.pages || 0, false)}/10,000`}
-            suffixColor={
-              currentBook.pages && currentBook.pages >= 10000
-                ? 'text-error'
-                : currentBook.pages && currentBook.pages > 0
-                  ? 'text-normal'
-                  : 'text-black-400'
-            }
-            onChange={(e) => {
-              const value = e.target.value
-              if (/\s{2,}/.test(value)) {
-                return
-              }
-              handleChange('pages', value)
-            }}
-            placeholder="10,000페이지 까지 신청 가능"
-            className="max-w-full"
-          />
-          <p className="text-error caption1 mt-1 px-1">
-            {bookPagesError
-              ? currentBook.pages === 0
-                ? '1페이지 이상 주문할 수 있어요.'
-                : '10,000페이지 이하만 주문할 수 있어요.'
-              : '\u00A0'}
-          </p>
-        </div>
-      </div>
-      <div className="mb-6 flex flex-col gap-2">
-        <TitleLabel
-          size="lg"
-          title="복원 옵션"
-          description="PDF로 변환한 후 책은 어떻게 받을지 선택해주세요."
-        />
-        <div className={clsx('flex gap-1')}>
-          {restoreOptions.map(({ type, title, price }, index) => (
-            <Restore
-              key={index}
-              type={type as 'RAW' | 'SPRING' | 'DISCARD'}
-              title={title}
-              price={price}
-              isClicked={currentBook.restoreOption === type}
-              onClick={() => handleChange('restoreOption', type)}
-            />
-          ))}
-        </div>
-        <p className="text-text-assistive caption1">
-          *스프링 제본 비용은 300페이지를 기준으로 책정돼요.
-        </p>
-      </div>
-      {totalBooks === 20 && <MaxBookNotice />}
       <OcrEventBadge className="mb-2" />
       <div className="flex items-start gap-2">
         <div className="mt-1">
           <Checkbox
             checked={currentBook.is_ocr_enabled}
             onChange={() => {
-              handleChange(
-                'is_ocr_enabled',
-                !currentBook.is_ocr_enabled as unknown as string
-              )
+              handleChangeOcr(!currentBook.is_ocr_enabled)
             }}
           />
         </div>
