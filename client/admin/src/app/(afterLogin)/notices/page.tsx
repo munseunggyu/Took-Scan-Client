@@ -1,17 +1,16 @@
 'use client'
 
 import { useGetNoticeOverviews } from '@/api/notices/queries'
-import { Pagination } from '@/components'
-import { DataTable } from '@/components/Table/DataTable'
-import { NoticeColumns } from '@/components/Columns/NoticeColumns'
-import { AdminSearchBar } from '@/components/AdminSearchBar'
-import { FilterButton } from '@/components/FilterButton'
-import { useForm, FormProvider } from 'react-hook-form'
 import SizeDropdown from '@/app/_components/SizeDropdown'
-import { useSearchParams } from 'next/navigation'
-import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { Pagination } from '@/components'
+import { AdminSearchBar } from '@/components/AdminSearchBar'
+import { NoticeColumns } from '@/components/Columns/NoticeColumns'
+import { FilterButton } from '@/components/FilterButton'
+import { DataTable } from '@/components/Table/DataTable'
 import type { NoticeSearchParams } from '@/types/api/notices'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { useEffect, useState } from 'react'
+import { FormProvider, useForm } from 'react-hook-form'
 
 const NoticeViewsPage = () => {
   const router = useRouter()
@@ -64,6 +63,10 @@ const NoticeViewsPage = () => {
 
   const handleRegister = () => {
     router.push('/notices/add')
+  }
+
+  const handleRowClick = (row: { id: string }) => {
+    router.push(`/notices/${row.id}`)
   }
 
   useEffect(() => {
@@ -150,7 +153,11 @@ const NoticeViewsPage = () => {
             </div>
           )}
 
-          <DataTable data={notices} columns={NoticeColumns()} />
+          <DataTable
+            data={notices}
+            columns={NoticeColumns()}
+            onRowClick={handleRowClick}
+          />
 
           {/* 페이지네이션 */}
           <div className="flex justify-center">

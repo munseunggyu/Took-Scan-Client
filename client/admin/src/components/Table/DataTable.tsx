@@ -7,6 +7,7 @@ import {
   getSortedRowModel,
   useReactTable,
 } from '@tanstack/react-table'
+import clsx from 'clsx'
 import React from 'react'
 
 // 예: #sort 아이콘(스프라이트) 사용한다고 가정
@@ -16,9 +17,14 @@ import React from 'react'
 export interface DataTableProps<T> {
   data: T[]
   columns: ColumnDef<T>[]
+  onRowClick?: (row: T) => void
 }
 
-export const DataTable = <T,>({ data, columns }: DataTableProps<T>) => {
+export const DataTable = <T,>({
+  data,
+  columns,
+  onRowClick,
+}: DataTableProps<T>) => {
   const [columnSizing, setColumnSizing] = React.useState({})
   const [sorting, setSorting] = React.useState<SortingState>([])
 
@@ -120,7 +126,11 @@ export const DataTable = <T,>({ data, columns }: DataTableProps<T>) => {
             const isLastRow = row.index === table.getRowModel().rows.length - 1
 
             return (
-              <tr key={row.id} className="h-[3.5rem]">
+              <tr
+                key={row.id}
+                className={clsx('h-[3.5rem]', { 'cursor-pointer': onRowClick })}
+                {...(onRowClick && { onClick: () => onRowClick(row.original) })}
+              >
                 {row.getVisibleCells().map((cell, cellIndex) => {
                   const isFirstCell = cellIndex === 0
                   const isLastCell =
