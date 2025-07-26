@@ -5,11 +5,7 @@ interface ConfirmType {
 
 export const OrderConfirmModal = ({ title, children }: ConfirmType) => {
   return (
-    <div
-      role="dialog"
-      aria-labelledby="modal-title"
-      className="flex w-full flex-col items-center"
-    >
+    <div role="dialog" className="flex w-full flex-col items-center">
       <h3 id="modal-title" className="h3 px-5 py-6">
         {title}
       </h3>

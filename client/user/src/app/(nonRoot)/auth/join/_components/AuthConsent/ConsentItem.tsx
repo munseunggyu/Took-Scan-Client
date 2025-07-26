@@ -29,7 +29,7 @@ export const ConsentItem = ({
     openModal(
       <div role="dialog" aria-labelledby="modal-title">
         <h3 id="modal-title" className="h3 flex items-center px-5 py-4">
-          <span className="relative top-[1.5px] truncate">{title}</span>
+          <span className="relative top-[1.5px] truncate">약관상세</span>
           <button type="button" className="ml-auto" onClick={closeModal}>
             <Icon
               id="close"
@@ -42,15 +42,9 @@ export const ConsentItem = ({
 
         <div className="my-8 flex h-[calc(100vh-118px)] flex-col gap-4 overflow-y-scroll px-4 text-[#504D4D]">
           <div className="flex flex-col gap-2">
-            <span className="text-blue-primary btn1 font-semibold">
-              툭스캔 이용약관
-            </span>
-            <span className="title2">{title}</span>
+            <span className="btn1">{title}</span>
           </div>
-          <div className="body2 flex h-full flex-col gap-4">
-            <span className="btn1 mb-[-16px] mt-4">회원가입 약관</span>
-            {content}
-          </div>
+          <div className="body2 flex h-full flex-col gap-4">{content}</div>
         </div>
       </div>
     )
