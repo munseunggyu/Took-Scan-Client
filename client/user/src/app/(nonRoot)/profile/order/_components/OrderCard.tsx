@@ -83,6 +83,21 @@ export const OrderCard = ({ data }: { data: Order }) => {
       color: 'blue-primary',
     },
     {
+      label: '결제 완료',
+      value: 'SCAN_IN_PROGRESS',
+      color: 'blue-primary',
+    },
+    {
+      label: '결제 완료',
+      value: 'SCAN_COMPLETED',
+      color: 'blue-primary',
+    },
+    {
+      label: '스캔 완료',
+      value: 'POST_WAITING',
+      color: 'success-dark',
+    },
+    {
       label: '스캔 완료',
       value: 'ALL_COMPLETED',
       color: 'success-dark',
@@ -149,7 +164,7 @@ export const OrderCard = ({ data }: { data: Order }) => {
             messageColor={undefined}
             message={
               data.is_delivery &&
-              data.order_status !== 'CANCEL' && (
+              data.order_status === 'ALL_COMPLETED' && (
                 <Button
                   className="h-[46px] w-full"
                   variant="secondary"
@@ -186,11 +201,13 @@ export const OrderCard = ({ data }: { data: Order }) => {
           <strong className={clsx('h3', `text-${statusUi?.color}`)}>
             {statusUi?.label}
           </strong>
-          {data.order_status === 'PAYMENT_COMPLETED' && (
+          {data.order_status === 'PAYMENT_COMPLETED' ||
+          data.order_status === 'SCAN_IN_PROGRESS' ||
+          data.order_status === 'SCAN_COMPLETED' ? (
             <div className="text-success-dark btn2 rounded-[100px] bg-[#00E6761F]/20 px-2 py-0.5">
               스캔 중
             </div>
-          )}
+          ) : null}
         </div>
         {data.order_status === 'APPLY_COMPLETED' && (
           <button onClick={handleCancelOrder}>
