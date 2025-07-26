@@ -247,7 +247,7 @@ export const manualPdf = async (documentId: string, files: File[]) => {
 
   // 여러 파일을 FormData에 추가
   files.forEach((file) => {
-    formData.append(`file`, file)
+    formData.append(`files`, file)
   })
 
   const response = await httpInstance.post(
@@ -499,7 +499,7 @@ export const postRecoveryCompleted = async (
     'admins/orders/recovery-completed',
     {
       json: {
-        order_ids: orderIds,
+        orderIds: orderIds,
       },
     }
   )
@@ -593,7 +593,7 @@ export const completeRecovery = async (
     'admins/orders/recovery-completed',
     {
       json: {
-        order_ids: orderIds.map((id) => parseInt(id, 10)),
+        orderIds: orderIds.map((id) => parseInt(id, 10)),
       },
     }
   )

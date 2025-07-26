@@ -15,7 +15,7 @@ interface Props {
 export const OrderBasicInfo = ({ orderDetailData }: Props) => {
   const copy = useCopy()
   const isShowDeliveryInfo =
-    orderDetailData.order_status === 'RECOVERY_IN_PROGRESS' ||
+    orderDetailData.order_status === 'POST_WAITING' ||
     !!orderDetailData.tracking_number
   const [trackingNumber, setTrackingNumber] = useState<string | null>(null)
   const { mutate: patchTracking } = usePatchTracking()
