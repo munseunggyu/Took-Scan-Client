@@ -152,7 +152,7 @@ export function OrderInfo({ order }: OrderInfoProps) {
     <>
       <div className="mb-4 flex items-center justify-between gap-2">
         <h3 className="text-text-normal h3">주문 정보</h3>
-        {order.order_status === 'APPLY_COMPLETED' && (
+        {!['ALL_COMPLETED', 'AS', 'CANCEL'].includes(order.order_status) && (
           <button type="button" onClick={onEdit}>
             <p className="btn1 text-text-alternative underline">수정</p>
           </button>
@@ -178,7 +178,7 @@ export function OrderInfo({ order }: OrderInfoProps) {
             <span className="text-text-normal body2">{order.email}</span>
           </div>
         </div>
-        {order.address.address_name && (
+        {order.address?.address_name && (
           <div className="bg-black-50 rounded-md px-4 py-3">
             <div className="mr-6 flex">
               <p className="text-text-alternative body2 min-w-[86px]">

@@ -3,6 +3,7 @@
 import { useOrderDetail, useUpdateOrderInfo } from '@/api'
 import type { Address } from '@/api/auth'
 import { useUserSummaries } from '@/api/auth/queries'
+import type { OrderStatus } from '@/types'
 import { Checkbox, InputField } from '@tookscan/components'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
 import { DELIVERY_OPTIONS, formatPhone } from '@tookscan/utils'
@@ -98,7 +99,10 @@ export default function EditOrderInfoForm({ orderId }: Props) {
 
   useEffect(() => {
     if (!order) return
-    if (order.order_status !== 'APPLY_COMPLETED') {
+
+    const invalidOrderStatus: OrderStatus[] = ['ALL_COMPLETED', 'AS', 'CANCEL']
+
+    if (invalidOrderStatus.includes(order.order_status)) {
       return router.back()
     }
   }, [order, router])
