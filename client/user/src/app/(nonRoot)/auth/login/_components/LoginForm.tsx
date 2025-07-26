@@ -2,8 +2,10 @@
 
 import { useLoginMutation } from '@/api/auth'
 import { Button, Checkbox, InputField } from '@tookscan/components'
+import { useLastPath } from '@tookscan/hooks'
 import { validateId, validatePassword } from '@tookscan/utils'
 import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
 import { Fragment, useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
@@ -17,6 +19,10 @@ export const LoginForm = ({
 }: {
   isLoginPage?: boolean
 }) => {
+  const searchParams = useSearchParams()
+  const lastPath = searchParams.get('lastPath')
+  const { setLastPath } = useLastPath()
+
   const [remember_me, setRemember_me] = useState(false)
   const { register, handleSubmit, watch, setValue } = useForm<LoginFormData>({
     defaultValues: {
@@ -69,6 +75,12 @@ export const LoginForm = ({
       }
     }
   }, [])
+
+  useEffect(() => {
+    if (lastPath) {
+      setLastPath(lastPath)
+    }
+  }, [lastPath, setLastPath])
 
   return (
     <form
