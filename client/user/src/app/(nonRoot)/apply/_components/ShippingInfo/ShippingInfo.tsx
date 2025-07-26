@@ -279,8 +279,8 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
               />
 
               <RecipientSection
-                shippingInfo={shippingInfo}
-                handleChange={handleChange}
+                key={shippingInfo.recipient}
+                userName={shippingInfo.recipient}
               />
             </div>
 

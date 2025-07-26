@@ -4,12 +4,15 @@ import type { ErrorRes } from '@tookscan/types'
 import {
   applyCoupon,
   cancelOrder,
+  postOrder,
   updateOrderHistory,
   updateOrderInfo,
 } from './apis'
 import { orderKeys } from './keys'
 import type {
   ApplyCouponRes,
+  OrderRequest,
+  OrderResponse,
   UpdateOrderHistoryRequest,
   UpdateOrderInfoRequest,
 } from './type'
@@ -63,6 +66,16 @@ export const useApplyCoupon = (
 ) => {
   return useMutation({
     mutationFn: applyCoupon,
+    ...options,
+  })
+}
+
+// 회원 스캔 주문
+export const useOrderMutation = (
+  options?: UseMutationOptions<OrderResponse, ErrorRes, OrderRequest>
+) => {
+  return useMutation({
+    mutationFn: postOrder,
     ...options,
   })
 }

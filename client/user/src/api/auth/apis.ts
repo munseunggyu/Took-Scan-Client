@@ -13,6 +13,9 @@ import type {
   FindSerialIdRes,
   PWFetchRes,
   SendAuthCodeRes,
+  UserDetailPutReq,
+  UserDetailPutRes,
+  UserDetailRes,
   UserSummariesResponse,
   VerifyAuthCodeRes,
   userDeleteResponse,
@@ -171,3 +174,18 @@ export const deleteUser = async (
   })
   return response.json()
 }
+
+export const getUserDetail = async (): Promise<UserDetailRes> => {
+  const response = await httpInstance.get('users/details')
+  if (!response.ok) {
+    const error = await response.json()
+    throw error
+  }
+  return response.json()
+}
+
+// 유저 정보 수정
+export const updateUserDetail = async (
+  requestBody: UserDetailPutReq
+): Promise<UserDetailPutRes> =>
+  httpInstance.put('users', { json: requestBody }).json()

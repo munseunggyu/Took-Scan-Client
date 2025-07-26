@@ -1,25 +1,19 @@
 'use client'
 
-import type { ShippingInfo as ShippingInfoType } from '@/types/book'
 import { InputField, TitleLabel } from '@tookscan/components'
 
 interface RecipientSectionProps {
-  shippingInfo: ShippingInfoType
-  handleChange: (key: keyof ShippingInfoType, value: string) => void
+  userName: string
 }
 
-export function RecipientSection({
-  shippingInfo,
-  handleChange,
-}: RecipientSectionProps) {
+export function RecipientSection({ userName }: RecipientSectionProps) {
   return (
     <div className="flex flex-col gap-2">
       {/* 받는 이 */}
       <TitleLabel size="lg" title="받는 이" />
       <InputField
         type="text"
-        value={shippingInfo?.recipient ?? ''}
-        onChange={(e) => handleChange('recipient', e.target.value)}
+        defaultValue={userName}
         placeholder="수령인"
         readOnly
         className="max-w-full"

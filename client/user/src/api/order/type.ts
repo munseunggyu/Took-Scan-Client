@@ -8,28 +8,20 @@ import type {
   RecoveryOption,
 } from '../../types'
 
+export interface OrderDocument {
+  name: string
+  page_count: number
+  recovery_option: RecoveryOption
+  is_ocr_enabled: boolean
+}
 export interface OrderRequest {
-  documents: {
-    name: string
-    page_count: number
-    recovery_option: 'DISCARD' | 'RAW' | 'SPRING'
-  }[]
+  documents: OrderDocument[]
   delivery_info: {
     receiver_name: string
     phone_number: string
     email: string
     request: string
-    address: {
-      address_name: string
-      region_1depth_name: string
-      region_2depth_name: string
-      region_3depth_name: string
-      region_4depth_name?: string
-      address_detail: string
-      longitude: number
-      latitude: number
-      zone_code: string
-    }
+    address?: Address
   }
   coupon_id?: number | null
   is_one_day_scan?: boolean

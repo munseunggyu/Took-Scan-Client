@@ -20,7 +20,7 @@ export const OneDayScanSection = memo(function OneDayScanSection() {
 
   return (
     <section className="mb-6">
-      <div className="border-blue-primary rounded-[10px] border p-4">
+      <div className="border-blue-primary bg-blue-secondary rounded-[10px] border p-4">
         <h2 className="h2 text-blue-primary">하루 더 빠르게!</h2>
         <div className="mb-[10px] flex items-center">
           <label

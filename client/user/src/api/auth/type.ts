@@ -54,3 +54,26 @@ export type userDeleteResponse = Common<{
   data: null
   error: null
 }>
+
+export type UserDetailRes = Common<{
+  name: string
+  provider: 'DEFAULT' | 'KAKAO' | 'GOOGLE' | 'NAVER'
+  serial_id?: string
+  phone_number: string
+  email?: string
+  address?: Address
+  is_receive_email: boolean
+  is_receive_sms: boolean
+  delivery_request?: string
+}>
+
+export interface UserDetailPutReq {
+  phone_number: string
+  email?: string
+  address?: Address
+  is_receive_email: boolean
+  is_receive_sms: boolean
+  delivery_request?: string
+}
+
+export type UserDetailPutRes = Common<null>

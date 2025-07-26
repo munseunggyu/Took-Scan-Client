@@ -23,6 +23,7 @@ import {
   signUpDefault,
   signUpIDCheck,
   signUpOAuth,
+  updateUserDetail,
   verifyAuthCode,
 } from '.'
 
@@ -142,4 +143,17 @@ export function useCheckSerialId() {
 
 export const useCheckPhoneNumberExist = () => {
   return useMutation({ mutationFn: checkPhoneNumberExist })
+}
+
+export const useUpdateUserDetail = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: updateUserDetail,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [authKeys.detail()] })
+    },
+    onError: (err) => {
+      throw err
+    },
+  })
 }
