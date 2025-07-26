@@ -1,7 +1,7 @@
 import { Icon } from '@tookscan/components'
 import { useState } from 'react'
 
-const REQUEST_OPTIONS = [
+export const REQUEST_OPTIONS = [
   '선택안함',
   '문 앞에 놓아주세요',
   '배송 전 연락해주세요',
