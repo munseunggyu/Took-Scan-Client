@@ -69,7 +69,7 @@ export const additionalTerm = {
             있으며, 수신 거부 방법은 다음과 같습니다.
             <ul>
               <li>
-                <strong>카카오톡</strong>: 수신된 알림톡 설정의 ‘알림톡 차단'
+                <strong>카카오톡</strong>: 수신된 알림톡 설정의 '알림톡 차단'
                 버튼 클릭
               </li>
               <li>
@@ -555,42 +555,40 @@ export const termsData = {
       <>
         <span />
         <div>
-          <strong>
-            툭스캔(이하 &quot;사업자&quot;)은 서비스 제공을 위해 다음과 같이
-            개인정보를 수집·이용하며, 관련 법령을 준수하여 안전하게 보호하고
-            있습니다.
-          </strong>
+          툭스캔(이하 &quot;사업자&quot;)은 서비스 제공을 위해 다음과 같이
+          개인정보를 수집·이용하며, 관련 법령을 준수하여 안전하게 보호하고
+          있습니다.
         </div>
 
         <div>
-          <strong>제1조 (개인정보의 수집 및 이용 목적)</strong>
+          제1조 (개인정보의 수집 및 이용 목적)
           <br />
           사업자는 다음의 목적으로 고객의 개인정보를 수집·이용합니다.
           <ol>
             <li>
-              <strong>회원 가입 및 관리</strong>
+              회원 가입 및 관리
               <br />
               회원제 서비스 제공, 본인 확인, 계정 관리, 고객 문의 응대
             </li>
             <li>
-              <strong>서비스 제공 및 운영</strong>
+              서비스 제공 및 운영
               <br />
               원격 스캔 서비스 이용, 결제 처리, 주문 및 요청 사항 처리
               <br />
               스캔 완료 후 원본 도서의 반송 및 배송 서비스 제공
             </li>
             <li>
-              <strong>보안 및 부정 이용 방지</strong>
+              보안 및 부정 이용 방지
               <br />
               비정상적인 서비스 이용 방지 및 계정 도용 예방
             </li>
             <li>
-              <strong>법적 의무 준수</strong>
+              법적 의무 준수
               <br />
               관계 법령 및 수사기관 요청에 따른 법적 준수
             </li>
             <li>
-              <strong>신규 서비스 개발 및 통합 운영</strong>
+              신규 서비스 개발 및 통합 운영
               <br />
               사업자가 서비스 확장 또는 신규 서비스와의 통합 시 기존 회원 정보를
               연계하여 제공 가능
@@ -599,238 +597,256 @@ export const termsData = {
         </div>
 
         <div>
-          <strong>제2조 (수집하는 개인정보 항목 및 수집 방법)</strong>
+          제2조 (수집하는 개인정보 항목 및 수집 방법)
           <br />
           사업자는 다음과 같은 개인정보를 수집하며, 서비스 이용 과정에서
           자동으로 수집되는 정보도 포함됩니다.
-          {/* --- 표 시작 --- */}
-          <div className="my-4 overflow-x-auto">
-            <table className="w-full border-collapse border border-gray-300 text-xs">
-              <thead>
-                <tr className="bg-gray-100">
-                  <th className="btn2 border border-gray-300 px-2 py-1">
-                    구분
-                  </th>
-                  <th className="btn2 border border-gray-300 px-2 py-1">
-                    유형
-                  </th>
-                  <th className="btn2 border border-gray-300 px-2 py-1">
-                    수집 목적
-                  </th>
-                  <th className="btn2 border border-gray-300 px-2 py-1">
-                    필수 수집항목
-                  </th>
-                  <th className="btn2 border border-gray-300 px-2 py-1">
-                    선택 수집항목
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td
-                    className="btn2 border border-gray-300 bg-gray-50 px-2 py-1"
-                    rowSpan={1}
-                  >
-                    회원 가입
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    회원가입 \n (자사)
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    회원가입 확인 및 관리, 이용자 식별
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    아이디, 비밀번호, 이메일
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    -
-                  </td>
-                </tr>
-                <tr>
-                  <td
-                    className="btn2 border border-gray-300 bg-gray-50 px-2 py-1"
-                    rowSpan={3}
-                  >
-                    SNS 간편 로그인
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    회원가입(카카오)
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    SNS 계정 연동 및 로그인 편의 제공
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    (1) 고유ID (2) 이름(실명) (3) 이메일 주소
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    성별, 출생연도
-                  </td>
-                </tr>
-                <tr>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    회원가입(네이버)
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    SNS 계정 연동 및 로그인 편의 제공
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    (1) 고유ID (2) 이름(실명) (3) 이메일 주소
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    성별, 출생연도
-                  </td>
-                </tr>
-                <tr>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    회원가입(구글)
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    SNS 계정 연동 및 로그인 편의 제공
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    (1) 고유ID (2) 이름(실명) (3) 이메일 주소 (4) 성별 (5)
-                    출생연도
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    -
-                  </td>
-                </tr>
-                <tr>
-                  <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
-                    아이디/비밀번호 찾기
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    -
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    아이디 및 비밀번호 복구
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    아이디/이메일 주소/전화번호, 이름
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    -
-                  </td>
-                </tr>
-                <tr>
-                  <td
-                    className="btn2 border border-gray-300 bg-gray-50 px-2 py-1"
-                    rowSpan={3}
-                  >
-                    주문 및 결제
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    주문 시
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    PDF 전달, 서비스 이행, 고객 요청 사항 반영
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    주문자 정보(이름, 휴대전화번호, 이메일)
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    -
-                  </td>
-                </tr>
-                <tr>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    결제 시
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    카드 결제, 무통장 입금, 카카오페이, 토스페이 결제
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    ID, 주문내역, 결제정보
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    -
-                  </td>
-                </tr>
-                <tr>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    환불 시
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    결제 취소금액 환불
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    은행명, 계좌번호, 예금주
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    -
-                  </td>
-                </tr>
-                <tr>
-                  <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
-                    파일 업로드
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    PDF 파일
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    고객 요청 서비스 수행
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    고객이 스캔을 원하는 책 또는 종이
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    -
-                  </td>
-                </tr>
-                <tr>
-                  <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
-                    고객상담
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    -
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    주문내역 조회, 고객 요청 대응
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    이름, 이메일, 휴대전화번호, 주소, 제공한 자료
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    -
-                  </td>
-                </tr>
-                <tr>
-                  <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
-                    마케팅(선택)
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    -
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    광고 및 이벤트, 광고성 메시지
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    -
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    이름, 이메일주소, 휴대전화번호
-                  </td>
-                </tr>
-                <tr>
-                  <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
-                    배송지 정보
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    반송 요청 시
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    스캔된 원본 도서 반송 및 배송 서비스 제공
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    수령인 이름, 휴대전화번호, 배송 주소
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    -
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <ol>
+            <li>수집하는 개인정보</li>
+
+            {/* --- 표 시작 --- */}
+            <div className="my-4">
+              <table className="w-full border-collapse overflow-hidden whitespace-normal rounded-lg border border-gray-300">
+                <thead>
+                  <tr className="bg-gray-100">
+                    <th className="btn2 border border-gray-300 px-2 py-1">
+                      구분
+                    </th>
+                    <th className="btn2 border border-gray-300 px-2 py-1">
+                      유형
+                    </th>
+                    <th className="btn2 border border-gray-300 px-2 py-1">
+                      수집 목적
+                    </th>
+                    <th className="btn2 border border-gray-300 px-2 py-1">
+                      필수 수집항목
+                    </th>
+                    <th className="btn2 border border-gray-300 px-2 py-1">
+                      선택 수집항목
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="whitespace-normal">
+                  <tr>
+                    <td
+                      className="btn2 border border-gray-300 bg-gray-50 px-2 py-1"
+                      rowSpan={1}
+                    >
+                      <div className="btn2">회원 가입</div>
+                    </td>
+                    <td>
+                      <div className="caption1 text-text-alternative">
+                        회원가입 <br /> (자사)
+                      </div>
+                    </td>
+                    <td>
+                      <div className="caption1 text-text-alternative">
+                        회원가입 확인 및 관리, 이용자 식별
+                      </div>
+                    </td>
+                    <td>
+                      <div className="caption1 text-text-alternative">
+                        아이디, 비밀번호, 이메일
+                      </div>
+                    </td>
+                    <td>
+                      <div className="caption1 text-text-alternative">-</div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      className="btn2 border border-gray-300 bg-gray-50 px-2 py-1"
+                      rowSpan={3}
+                    >
+                      SNS 간편 로그인
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      회원가입(카카오)
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      SNS 계정 연동 및 로그인 편의 제공
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      (1) 고유ID (2) 이름(실명) (3) 이메일 주소
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      성별, 출생연도
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      회원가입(네이버)
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      SNS 계정 연동 및 로그인 편의 제공
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      (1) 고유ID (2) 이름(실명) (3) 이메일 주소
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      성별, 출생연도
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="!caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      회원가입(구글)
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      SNS 계정 연동 및 로그인 편의 제공
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      (1) 고유ID (2) 이름(실명) (3) 이메일 주소 (4) 성별 (5)
+                      출생연도
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
+                      아이디/비밀번호 찾기
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      아이디 및 비밀번호 복구
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      아이디/이메일 주소/전화번호, 이름
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      className="btn2 border border-gray-300 bg-gray-50 px-2 py-1"
+                      rowSpan={3}
+                    >
+                      주문 및 결제
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      주문 시
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      PDF 전달, 서비스 이행, 고객 요청 사항 반영
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      주문자 정보(이름, 휴대전화번호, 이메일)
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      결제 시
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      카드 결제, 무통장 입금, 카카오페이, 토스페이 결제
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      ID, 주문내역, 결제정보
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      환불 시
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      결제 취소금액 환불
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      은행명, 계좌번호, 예금주
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
+                      파일 업로드
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      PDF 파일
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      고객 요청 서비스 수행
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      고객이 스캔을 원하는 책 또는 종이
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
+                      고객상담
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      주문내역 조회, 고객 요청 대응
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      이름, 이메일, 휴대전화번호, 주소, 제공한 자료
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
+                      마케팅(선택)
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      광고 및 이벤트, 광고성 메시지
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      이름, 이메일주소, 휴대전화번호
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
+                      배송지 정보
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      반송 요청 시
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      스캔된 원본 도서 반송 및 배송 서비스 제공
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      수령인 이름, 휴대전화번호, 배송 주소
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <li>
+              개인정보 수집 방법
+              <ul>
+                <li>홈페이지(회원가입, 서비스 신청)</li>
+                <li>고객 문의 및 상담 시 직접 입력</li>
+                <li>자동 수집(쿠키, 로그 파일 등)</li>
+              </ul>
+            </li>
+          </ol>
         </div>
 
         <div>
@@ -1391,203 +1407,408 @@ export const policyTerms = {
         <ol className="list-decimal pl-5">
           <li>
             수집하는 개인정보 항목
-            <div className="my-4 overflow-x-auto">
-              <table className="w-full border-collapse border border-gray-300 text-xs">
+            {/* --- 표 시작 --- */}
+            <div className="my-4">
+              <table className="w-full border-collapse overflow-hidden whitespace-normal rounded-lg border border-gray-300">
                 <thead>
                   <tr className="bg-gray-100">
-                    <th className="border border-gray-300 px-2 py-1 font-bold">
+                    <th className="btn2 border border-gray-300 px-2 py-1">
                       구분
                     </th>
-                    <th className="border border-gray-300 px-2 py-1 font-bold">
+                    <th className="btn2 border border-gray-300 px-2 py-1">
                       유형
                     </th>
-                    <th className="border border-gray-300 px-2 py-1 font-bold">
+                    <th className="btn2 border border-gray-300 px-2 py-1">
                       수집 목적
                     </th>
-                    <th className="border border-gray-300 px-2 py-1 font-bold">
+                    <th className="btn2 border border-gray-300 px-2 py-1">
                       필수 수집항목
                     </th>
-                    <th className="border border-gray-300 px-2 py-1 font-bold">
+                    <th className="btn2 border border-gray-300 px-2 py-1">
                       선택 수집항목
                     </th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="whitespace-normal">
                   <tr>
                     <td
-                      className="border border-gray-300 bg-gray-50 px-2 py-1"
+                      className="btn2 border border-gray-300 bg-gray-50 px-2 py-1"
                       rowSpan={1}
                     >
                       회원 가입
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
-                      회원가입(자사)
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      회원가입 <br /> (자사)
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       회원가입 확인 및 관리, 이용자 식별
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       아이디, 비밀번호, 이메일
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">-</td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
                   </tr>
                   <tr>
                     <td
-                      className="border border-gray-300 bg-gray-50 px-2 py-1"
+                      className="btn2 border border-gray-300 bg-gray-50 px-2 py-1"
                       rowSpan={3}
                     >
                       SNS 간편 로그인
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
-                      회원가입(카카오)
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      회원가입 <br /> (카카오)
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       SNS 계정 연동 및 로그인 편의 제공
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       (1) 고유ID (2) 이름(실명) (3) 이메일 주소
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       성별, 출생연도
                     </td>
                   </tr>
                   <tr>
-                    <td className="border border-gray-300 px-2 py-1">
-                      회원가입(네이버)
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      회원가입 <br /> (네이버)
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       SNS 계정 연동 및 로그인 편의 제공
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       (1) 고유ID (2) 이름(실명) (3) 이메일 주소
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       성별, 출생연도
                     </td>
                   </tr>
                   <tr>
-                    <td className="border border-gray-300 px-2 py-1">
-                      회원가입(구글)
+                    <td className="!caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      회원가입 <br /> (구글)
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       SNS 계정 연동 및 로그인 편의 제공
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       (1) 고유ID (2) 이름(실명) (3) 이메일 주소 (4) 성별 (5)
                       출생연도
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">-</td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
                   </tr>
                   <tr>
-                    <td className="border border-gray-300 bg-gray-50 px-2 py-1">
+                    <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
                       아이디/비밀번호 찾기
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">-</td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       아이디 및 비밀번호 복구
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       아이디/이메일 주소/전화번호, 이름
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">-</td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
                   </tr>
                   <tr>
                     <td
-                      className="border border-gray-300 bg-gray-50 px-2 py-1"
+                      className="btn2 border border-gray-300 bg-gray-50 px-2 py-1"
                       rowSpan={3}
                     >
                       주문 및 결제
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       주문 시
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       PDF 전달, 서비스 이행, 고객 요청 사항 반영
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       주문자 정보(이름, 휴대전화번호, 이메일)
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">-</td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
                   </tr>
                   <tr>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       결제 시
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       카드 결제, 무통장 입금, 카카오페이, 토스페이 결제
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       ID, 주문내역, 결제정보
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">-</td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
                   </tr>
                   <tr>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       환불 시
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       결제 취소금액 환불
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       은행명, 계좌번호, 예금주
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">-</td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
                   </tr>
                   <tr>
-                    <td className="border border-gray-300 bg-gray-50 px-2 py-1">
+                    <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
                       파일 업로드
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       PDF 파일
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       고객 요청 서비스 수행
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       고객이 스캔을 원하는 책 또는 종이
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">-</td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
                   </tr>
                   <tr>
-                    <td className="border border-gray-300 bg-gray-50 px-2 py-1">
+                    <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
                       고객상담
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">-</td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       주문내역 조회, 고객 요청 대응
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       이름, 이메일, 휴대전화번호, 주소, 제공한 자료
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">-</td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
                   </tr>
                   <tr>
-                    <td className="border border-gray-300 bg-gray-50 px-2 py-1">
+                    <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
                       마케팅(선택)
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">-</td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       광고 및 이벤트, 광고성 메시지
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">-</td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       이름, 이메일주소, 휴대전화번호
                     </td>
                   </tr>
                   <tr>
-                    <td className="border border-gray-300 bg-gray-50 px-2 py-1">
+                    <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
                       배송지 정보
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       반송 요청 시
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       스캔된 원본 도서 반송 및 배송 서비스 제공
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                       수령인 이름, 휴대전화번호, 배송 주소
                     </td>
-                    <td className="border border-gray-300 px-2 py-1">-</td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </li>
+          <li>
+            개인정보 수집 방법
+            <ul>
+              <li>홈페이지(회원가입, 서비스 신청)</li>
+              <li>고객 문의 및 상담 시 직접 입력</li>
+              <li>자동 수집(쿠키, 로그 파일 등)</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+
+      <div className="body2">
+        제3조 (개인정보의 보유 및 이용 기간 및 정기 삭제 정책)
+        <ol className="list-decimal pl-5">
+          <li>
+            사업자는 원칙적으로 개인정보 이용 목적이 달성되면 즉시 파기합니다.
+          </li>
+          <li>
+            다만, 관련 법령에 따라 일정 기간 보관해야 하는 경우 다음과 같이
+            보관됩니다.
+          </li>
+        </ol>
+        <div className="my-4">
+          <table className="w-full border-collapse overflow-hidden whitespace-normal rounded-lg border border-gray-300">
+            <thead>
+              <tr className="bg-gray-100">
+                <th className="btn2 border border-gray-300 px-2 py-1">
+                  보유 항목
+                </th>
+                <th className="btn2 border border-gray-300 px-2 py-1">
+                  보유 기간
+                </th>
+                <th className="btn2 border border-gray-300 px-2 py-1">
+                  법적 근거
+                </th>
+              </tr>
+            </thead>
+            <tbody className="whitespace-normal">
+              <tr>
+                <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
+                  계약 및 청약철회 기록
+                </td>
+                <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                  5년
+                </td>
+                <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                  전자상거래법
+                </td>
+              </tr>
+              <tr>
+                <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
+                  대금 결제 및 재화 공급 기록
+                </td>
+                <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                  5년
+                </td>
+                <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                  전자상거래법
+                </td>
+              </tr>
+              <tr>
+                <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
+                  소비자 불만 및 분쟁 처리 기록
+                </td>
+                <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                  3년
+                </td>
+                <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                  전자상거래법
+                </td>
+              </tr>
+              <tr>
+                <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
+                  웹사이트 방문 기록
+                </td>
+                <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                  3개월
+                </td>
+                <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                  통신비밀보호법
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <li className="mt-4">
+          <strong>저작권 보호를 위한 정기적 스캔 파일 삭제</strong>
+          <ul className="mt-1 list-disc pl-5">
+            <li>
+              사업자는 저작권법을 준수하기 위해 스캔된 파일을 정기적으로
+              삭제합니다.
+            </li>
+            <li>
+              스캔된 파일은 고객이 서비스 이용을 완료한 후 최대 14일 이내에
+              서버에서 완전 삭제됩니다.
+            </li>
+            <li>
+              사업자는 불법적으로 스캔된 파일에 대한 책임을 지지 않으며, 모든
+              책임은 고객에게 있습니다.
+            </li>
+          </ul>
+        </li>
+      </div>
+
+      <div className="body2">
+        제4조 (개인정보 제공 및 위탁처리)
+        <ol className="list-decimal pl-5">
+          <li>
+            개인정보 제3자 제공
+            <ul className="mt-1 list-disc pl-5">
+              <li>
+                사업자는 고객의 개인정보를 원칙적으로 외부에 제공하지 않습니다.
+              </li>
+              <li>
+                단, 법적 의무에 따라 수사기관 요청이 있을 경우 제공될 수
+                있습니다.
+              </li>
+            </ul>
+          </li>
+          <li>
+            개인정보 처리 위탁업체
+            <div className="my-4">
+              <table className="w-full border-collapse overflow-hidden whitespace-normal rounded-lg border border-gray-300">
+                <thead>
+                  <tr className="bg-gray-100">
+                    <th className="btn2 border border-gray-300 px-2 py-1">
+                      위탁업무 내용
+                    </th>
+                    <th className="btn2 border border-gray-300 px-2 py-1">
+                      수탁업체
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="whitespace-normal">
+                  <tr>
+                    <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
+                      결제 서비스
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      토스페이먼츠
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
+                      카카오 알림톡 및 문자 발송
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      솔라피
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
+                      데이터 저장 및 서버 관리
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      AWS
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
+                      배송 서비스
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      한진 택배
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
+                      배송 및 수행
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      빠른발
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -1596,225 +1817,45 @@ export const policyTerms = {
         </ol>
       </div>
 
-      <h3 className="h3">
-        제3조 (개인정보의 보유 및 이용 기간 및 정기 삭제 정책)
-      </h3>
-      <ol className="list-decimal pl-5">
-        <li>
-          툭스캔은 원칙적으로{' '}
-          <strong>개인정보 이용 목적이 달성되면 즉시 파기</strong>합니다.
-        </li>
-        <li>
-          단, 관련 법령에 따라 일정 기간 보관해야 하는 경우 다음과 같이
-          보관됩니다.
-          <table className="mt-2 min-w-full border-collapse">
-            <thead className="bg-blue-secondary">
-              <tr>
-                <th className="border border-gray-300 px-4 py-2 text-left">
-                  보유 항목
-                </th>
-                <th className="border border-gray-300 px-4 py-2 text-left">
-                  보유 기간
-                </th>
-                <th className="border border-gray-300 px-4 py-2 text-left">
-                  법적 근거
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="bg-white">
-                <td className="border border-gray-300 px-4 py-2">
-                  계약 및 청약철회 기록
-                </td>
-                <td className="border border-gray-300 px-4 py-2">5년</td>
-                <td className="border border-gray-300 px-4 py-2">
-                  전자상거래법
-                </td>
-              </tr>
-              <tr className="bg-gray-50">
-                <td className="border border-gray-300 px-4 py-2">
-                  대금 결제 및 재화 공급 기록
-                </td>
-                <td className="border border-gray-300 px-4 py-2">5년</td>
-                <td className="border border-gray-300 px-4 py-2">
-                  전자상거래법
-                </td>
-              </tr>
-              <tr className="bg-white">
-                <td className="border border-gray-300 px-4 py-2">
-                  소비자 불만 및 분쟁 처리 기록
-                </td>
-                <td className="border border-gray-300 px-4 py-2">3년</td>
-                <td className="border border-gray-300 px-4 py-2">
-                  전자상거래법
-                </td>
-              </tr>
-              <tr className="bg-gray-50">
-                <td className="border border-gray-300 px-4 py-2">
-                  웹사이트 방문 기록
-                </td>
-                <td className="border border-gray-300 px-4 py-2">3개월</td>
-                <td className="border border-gray-300 px-4 py-2">
-                  통신비밀보호법
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </li>
-        <li className="mt-4">
-          <strong>저작권 보호를 위한 정기적 스캔 파일 삭제</strong>
+      <div className="body2">
+        제5조 (정보성 카카오톡 알림톡 발송 동의)
+        <ol className="list-decimal pl-5">
+          <li>
+            고객은 서비스 운영 및 원활한 이용을 위해 정보성 카카오톡 알림톡을
+            수신할 수 있습니다.
+          </li>
+          <li>알림톡 발송 목적</li>
           <ul className="mt-1 list-disc pl-5">
-            <li>
-              툭스캔은 저작권법을 준수하기 위해{' '}
-              <strong>스캔된 파일을 정기적으로 삭제</strong>하며, 불필요한
-              데이터는 자동으로 폐기됩니다.
-            </li>
-            <li>
-              스캔된 파일의 보관 기간은 고객이 서비스 이용을 완료한 후 최대 7일
-              이내이며, 이후에는 서버에서 완전 삭제됩니다.
-            </li>
-            <li>
-              툭스캔은 불법적으로 스캔된 파일에 대한 책임을 지지 않으며, 모든
-              책임은 이용자에게 있습니다.
-            </li>
+            <li>회원가입 및 본인 확인 안내</li>
+            <li>주문 및 결제 내역 확인, 배송 상태 알림</li>
+            <li>서비스 이용 관련 주요 공지사항 및 업데이트</li>
+            <li>고객 문의 및 상담 처리 관련 안내</li>
           </ul>
-        </li>
-      </ol>
-      <hr className="border-t border-gray-300" />
 
-      <h3 className="h3">제4조 (개인정보의 파기 절차 및 방법)</h3>
-      <ol className="list-decimal pl-5">
-        <li>
-          <strong>파기 절차</strong>
-          <ul className="mt-1 list-disc pl-5">
-            <li>보유 기간이 경과된 개인정보 및 스캔 파일은 즉시 파기됩니다.</li>
-          </ul>
-        </li>
-        <li>
-          <strong>파기 방법</strong>
-          <ul className="mt-1 list-disc pl-5">
-            <li>전자적 파일: 복구 불가능한 방식으로 영구 삭제</li>
-            <li>서면 문서: 분쇄 또는 소각</li>
-          </ul>
-        </li>
-      </ol>
-      <hr className="border-t border-gray-300" />
-
-      <h3 className="body2">제5조 (개인정보의 제3자 제공 및 위탁)</h3>
-      <ol className="list-decimal pl-5">
-        <li>
-          <strong>개인정보 제3자 제공</strong>
-          <ul className="mt-1 list-disc pl-5">
+          <li>
+            정보성 알림톡은 광고 목적이 아닌 필수 서비스 안내를 위한 메시지로,
+            회원이 서비스 이용을 원할 경우 수신 동의가 필요합니다.
+          </li>
+          <li>회원은 고객센터를 통해 알림톡 수신을 거부할 수 있습니다.</li>
+          <li>
+            단, 수신 거부 시 주문·배송 안내 등 서비스 이용이 제한될 수 있습니다.
+          </li>
+        </ol>
+        <div className="body2">
+          제6조 (동의 거부에 대한 안내)
+          <ol>
             <li>
-              툭스캔은 고객의 개인정보를 원칙적으로 외부에 제공하지 않습니다.
+              고객은 본 개인정보 수집 및 이용에 대한 동의를 거부할 권리가
+              있습니다.
             </li>
             <li>
-              단, 법적 의무에 따라 수사기관 요청이 있을 경우 제공될 수 있습니다.
+              단, 필수 정보 제공에 동의하지 않을 경우, 회원가입 및 서비스 이용이
+              제한될 수 있습니다.
             </li>
-          </ul>
-        </li>
-        <li>
-          <strong>개인정보 처리 위탁업체</strong>
-          <table className="mt-2 min-w-full border-collapse">
-            <thead className="bg-blue-secondary">
-              <tr>
-                <th className="border border-gray-300 px-4 py-2 text-left">
-                  위탁업무 내용
-                </th>
-                <th className="border border-gray-300 px-4 py-2 text-left">
-                  수탁자
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="bg-white">
-                <td className="border border-gray-300 px-4 py-2">
-                  결제 서비스
-                </td>
-                <td className="border border-gray-300 px-4 py-2">
-                  토스페이먼츠
-                </td>
-              </tr>
-              <tr className="bg-gray-50">
-                <td className="border border-gray-300 px-4 py-2">
-                  카카오 알림톡 및 문자 발송
-                </td>
-                <td className="border border-gray-300 px-4 py-2">솔라피</td>
-              </tr>
-              <tr className="bg-white">
-                <td className="border border-gray-300 px-4 py-2">
-                  데이터 저장 및 서버 관리
-                </td>
-                <td className="border border-gray-300 px-4 py-2">AWS</td>
-              </tr>
-            </tbody>
-          </table>
-        </li>
-      </ol>
-      <hr className="border-t border-gray-300" />
-
-      <h3 className="h3">제6조 (국외 이전에 대한 안내)</h3>
-      <ul className="list-disc pl-5">
-        <li>
-          툭스캔은 데이터 저장 및 서버 관리를 위해{' '}
-          <strong>AWS (Amazon Web Services)</strong>를 이용할 수 있으며, 이
-          과정에서 일부 개인정보가 해외 서버에 저장될 수 있습니다.
-        </li>
-        <li>
-          AWS는 국제적으로 검증된 보안 정책을 준수하고 있으며, 툭스캔은 고객의
-          개인정보가 안전하게 보호될 수 있도록 관리하고 있습니다.
-        </li>
-      </ul>
-      <hr className="border-t border-gray-300" />
-
-      <h3 className="h3">제7조 (이용자의 권리 및 행사 방법)</h3>
-      <ol className="list-decimal pl-5">
-        <li>
-          고객은 언제든지 자신의 개인정보를 조회, 수정, 삭제, 처리 정지를 요청할
-          수 있습니다.
-        </li>
-        <li>
-          개인정보 열람, 정정 및 삭제 요청은{' '}
-          <strong>고객센터를 통해 접수</strong>할 수 있으며, 툭스캔은 이에 대해
-          신속하게 처리합니다.
-        </li>
-      </ol>
-      <hr className="border-t border-gray-300" />
-
-      <h3 className="h3">제8조 (개인정보 보호 책임자 및 문의처)</h3>
-      <ul className="list-disc pl-5">
-        <li>
-          <strong>개인정보 보호 책임자</strong>: 민경훈
-        </li>
-        <li>
-          <strong>이메일</strong>: minkh0929@naver.com
-        </li>
-        <li>
-          <strong>전화번호</strong>: 010-2177-0130
-        </li>
-        <li>
-          <strong>개인정보 보호 실무 담당자</strong>: 강기환
-        </li>
-        <li>
-          <strong>이메일</strong>: sandwich5011@gmail.com
-        </li>
-        <li>
-          <strong>전화번호</strong>: 010-2107-5011
-        </li>
-      </ul>
-      <hr className="border-t border-gray-300" />
-
-      <h3 className="h3">제9조 (분쟁 해결 및 관할 법원)</h3>
-      <ol className="list-decimal pl-5">
-        <li>
-          본 개인정보처리방침과 관련된 모든 분쟁은{' '}
-          <strong>대한민국 법을 준거법으로 합니다.</strong>
-        </li>
-        <li>
-          개인정보 관련 분쟁 발생 시,{' '}
-          <strong>서울중앙지방법원을 1심 전속 관할법원으로 합니다.</strong>
-        </li>
-      </ol>
+          </ol>
+        </div>
+      </div>
+      <div className="body2">본 약관은 2025년 8월 1일부터 시행됩니다.</div>
     </div>
   ),
   refund: (
