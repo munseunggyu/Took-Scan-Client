@@ -4,7 +4,7 @@
 import { useCustomerDetail } from '@/api/account'
 import { useDeleteUser } from '@/api/account/mutations'
 import UserDetailModal from '@/app/_components/UserDetailModal'
-import { AdminButton } from '@tookscan/components'
+import { AdminButton, Confirm } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
 import { useParams, useRouter } from 'next/navigation'
 
@@ -31,9 +31,38 @@ export default function CustomerDetail() {
   }
 
   const handleDelete = () => {
-    deleteCustomer([customerId as string], {
-      onSuccess: handleList,
-    })
+    const handleDeleteConfirm = () => {
+      deleteCustomer([customerId as string], {
+        onSuccess: () => {
+          closeModal()
+          router.replace('/customers/customersList')
+        },
+      })
+    }
+
+    openModal(
+      <Confirm title="삭제 하시겠습니까?">
+        <div className="flex gap-4">
+          <AdminButton
+            variant="secondary"
+            size="md"
+            onClick={closeModal}
+            className="w-[177px]"
+          >
+            취소
+          </AdminButton>
+          <AdminButton
+            variant="primary"
+            isError
+            size="md"
+            onClick={handleDeleteConfirm}
+            className="w-[177px]"
+          >
+            삭제
+          </AdminButton>
+        </div>
+      </Confirm>
+    )
   }
 
   const handleMemoEdit = () => {
@@ -107,7 +136,7 @@ export default function CustomerDetail() {
                   회원상태
                 </div>
                 <div className="flex-1 bg-white px-3 py-3 text-base text-gray-800">
-                  정상 회원
+                  {customer.deleted_at ? '탈퇴 회원' : '정상 회원'}
                 </div>
               </div>
               <div className="flex">
