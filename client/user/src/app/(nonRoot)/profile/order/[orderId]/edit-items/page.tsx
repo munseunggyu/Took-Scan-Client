@@ -60,7 +60,9 @@ export default function OrderModificationForm() {
     closeModal: closeShippingInfoModal,
   } = useFullScreenModal()
   const { open: openSheet, close: closeSheet } = useBottomSheet()
-  const [editValues, setEditValues] = useState<Document | null>()
+  const [editValues, setEditValues] = useState<
+    (Document & { id: string }) | null
+  >()
   const [editIndex, setEditIndex] = useState<number | null>()
 
   const { data, isLoading } = useOrderDetail(orderId)
@@ -154,6 +156,7 @@ export default function OrderModificationForm() {
 
   const handleEditItem = (doc: OrderDocuments, index: number) => {
     setEditValues({
+      id: doc.id,
       name: doc.name,
       page: doc.page_count,
       price: doc.document_price,
@@ -179,6 +182,7 @@ export default function OrderModificationForm() {
     const updatedDocuments = [
       ...currentDocuments,
       {
+        id: '', // ID will be set by the backend
         cutting_price: recovery?.price || 0,
         document_price,
         is_ocr_enabled: item.is_ocr_enabled,
@@ -195,6 +199,7 @@ export default function OrderModificationForm() {
   }
 
   const onEditItem = (item: {
+    id?: string
     name: string
     page: number
     recovery_option: RecoveryOption
@@ -207,6 +212,7 @@ export default function OrderModificationForm() {
     const document_price = item.page * PRICE_PER_PAGE
 
     const updatedDocument = {
+      id: item.id,
       cutting_price: recovery?.price || 0,
       document_price,
       is_ocr_enabled: item.is_ocr_enabled,
@@ -245,7 +251,7 @@ export default function OrderModificationForm() {
       (doc) => doc.recovery_option === 'RAW' || doc.recovery_option === 'SPRING'
     )
 
-    if (!orderData.address.address_name && hasSpecialRecoveryOption) {
+    if (!orderData.address?.address_name && hasSpecialRecoveryOption) {
       openShippingInfoModal()
       return
     }
@@ -262,9 +268,11 @@ export default function OrderModificationForm() {
     const documents = getValues('documents')
     const hasOneDayScan = getValues('is_one_day_scan')
     const updatedDocuments = documents.map((doc) => ({
+      id: doc.id,
       name: doc.name,
       page_count: doc.page_count,
       recovery_option: doc.recovery_option,
+      is_ocr_enabled: doc.is_ocr_enabled,
     }))
 
     const updateData: UpdateOrderHistoryRequest = {

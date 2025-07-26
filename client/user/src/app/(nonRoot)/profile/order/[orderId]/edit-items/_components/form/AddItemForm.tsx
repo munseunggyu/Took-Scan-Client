@@ -73,6 +73,7 @@ const getRecoveryIcons = (checked: boolean) => ({
 })
 
 interface AddItemFormValues {
+  id?: string
   name: string
   page: number
   recovery_option: RecoveryOption
@@ -103,10 +104,10 @@ const AddItemForm = ({ onAddItem, defaultValues }: AddItemFormProps) => {
   const recoveryPrice =
     RESTORE_OPTIONS.find((option) => option.type === recoveryOption)?.price || 0
 
-  const onSubmit = (data: AddItemFormValues) => {
+  const onSubmit = handleSubmit((data) => {
     onAddItem(data)
     showToast(`${data.name} 책을 담았어요`, 'default')
-  }
+  })
 
   return (
     <div className="mx-auto max-w-3xl bg-white pb-20">
@@ -122,7 +123,7 @@ const AddItemForm = ({ onAddItem, defaultValues }: AddItemFormProps) => {
         </div>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="px-2 pb-20">
+      <form onSubmit={onSubmit} className="px-2 pb-20">
         <div>
           <div className="mx-4">
             <div className="mb-2">

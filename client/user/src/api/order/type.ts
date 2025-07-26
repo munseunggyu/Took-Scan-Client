@@ -123,9 +123,11 @@ export interface UpdateOrderInfoRequest {
 
 export interface UpdateOrderHistoryRequest {
   documents: {
+    id: string
     name: string
     page_count: number
     recovery_option: RecoveryOption
+    is_ocr_enabled: boolean
   }[]
 
   is_one_day_scan: boolean

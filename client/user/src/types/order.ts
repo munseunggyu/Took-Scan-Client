@@ -57,6 +57,7 @@ export interface Order {
 }
 
 export interface OrderDocuments {
+  id: string
   cutting_price: number
   document_price: number
   name: string
