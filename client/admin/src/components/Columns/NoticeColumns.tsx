@@ -1,3 +1,4 @@
+import type { ColumnDef } from '@tanstack/react-table'
 import type { Notice } from '@/types/api/notices'
 import type { ColumnDef } from '@tanstack/react-table'
 import { formatDate } from '@tookscan/components'
