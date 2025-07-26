@@ -1,5 +1,6 @@
 import { Button, Checkbox, Icon } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
+import { useBottomSheet } from '@tookscan/hooks/useBottomSheet'
 import {
   applyTerms1,
   applyTerms2,
@@ -44,6 +45,7 @@ export function TermsAgreementModal({
     Object.fromEntries(TERMS.map((t) => [t.id, false]))
   )
   const { openModal, closeModal, setFullScreen } = useModal()
+  const { open: openSheet, close: closeSheet } = useBottomSheet()
 
   const allChecked = TERMS.every((t) => checked[t.id])
 
@@ -57,36 +59,46 @@ export function TermsAgreementModal({
   }
 
   const openTermModal = (term: (typeof TERMS)[0]) => {
-    setFullScreen(true)
-    openModal(
-      <div role="dialog" aria-labelledby="modal-title" className="z-9999999999">
-        <h3 id="modal-title" className="h3 flex items-center px-5 py-4">
-          <span className="relative top-[1.5px] truncate">약관 상세</span>
-          <button
-            type="button"
-            className="ml-auto"
-            onClick={() => {
-              closeModal()
-              setFullScreen(false)
-            }}
-          >
-            <Icon
-              id="close"
-              className="text-text-normal"
-              width={20}
-              height={20}
-            />
-          </button>
-        </h3>
+    // 현재 바텀시트를 닫고 약관 상세 모달 열기
+    closeSheet()
+    setTimeout(() => {
+      setFullScreen(true)
+      openModal(
+        <div role="dialog" aria-labelledby="modal-title" className="z-[100001]">
+          <h3 id="modal-title" className="h3 flex items-center px-5 py-4">
+            <span className="relative top-[1.5px] truncate">약관 상세</span>
+            <button
+              type="button"
+              className="ml-auto"
+              onClick={() => {
+                closeModal()
+                setFullScreen(false)
+                // 약관 상세 모달을 닫은 후 원래 바텀시트를 다시 열기
+                setTimeout(() => {
+                  openSheet(<TermsAgreementModal onComplete={onComplete} />)
+                }, 100)
+              }}
+            >
+              <Icon
+                id="close"
+                className="text-text-normal"
+                width={20}
+                height={20}
+              />
+            </button>
+          </h3>
 
-        <div className="my-8 flex h-[calc(100vh-118px)] flex-col gap-4 overflow-y-scroll px-4 text-[#504D4D]">
-          <div className="flex flex-col gap-2">
-            <span className="btn1">{term.title}</span>
+          <div className="my-8 flex h-[calc(100vh-118px)] flex-col gap-4 overflow-y-scroll px-4 text-[#504D4D]">
+            <div className="flex flex-col gap-2">
+              <span className="btn1">{term.title}</span>
+            </div>
+            <div className="body2 flex h-full flex-col gap-4">
+              {term.content}
+            </div>
           </div>
-          <div className="body2 flex h-full flex-col gap-4">{term.content}</div>
         </div>
-      </div>
-    )
+      )
+    }, 100)
   }
 
   return (
