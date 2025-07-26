@@ -29,7 +29,7 @@ export const ConsentItem = ({
     openModal(
       <div role="dialog" aria-labelledby="modal-title">
         <h3 id="modal-title" className="h3 flex items-center px-5 py-4">
-          <span className="relative top-[1.5px] truncate">약관상세</span>
+          <span className="relative top-[1.5px] truncate">약관 상세</span>
           <button type="button" className="ml-auto" onClick={closeModal}>
             <Icon
               id="close"
