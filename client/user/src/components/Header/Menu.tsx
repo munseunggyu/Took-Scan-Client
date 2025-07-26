@@ -9,7 +9,7 @@ import { useDrawer } from '@tookscan/hooks/useDrawer'
 import clsx from 'clsx'
 import Image from 'next/image'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { OrderStatusCount } from '../Order/list'
 
 interface Props {
@@ -24,6 +24,7 @@ export function Menu({ menuItems }: Props) {
   const { close } = useDrawer()
   const { mutate: logoutMutate } = useLogout()
   const pathname = usePathname()
+  const router = useRouter()
   const { handleGoogleLogin, socialHref } = useSocialLogin()
 
   const { statusCount } = useGetOrderList({
@@ -124,7 +125,7 @@ export function Menu({ menuItems }: Props) {
               <Icon id="chevron-right" width={14} height={14} className="" />
             </Link>
           </div>
-          <div className="py-3">
+          <div className="py-3" onClick={() => router.push('/profile/order')}>
             <OrderStatusCount statusCount={statusCount} />
           </div>
         </div>
