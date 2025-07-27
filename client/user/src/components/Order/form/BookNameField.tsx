@@ -28,10 +28,14 @@ export const BookNameField = <T,>({
       <InputField
         // id="pages"
         {...register(name, {
-          required: '1글자 이상 입력해야 해요.',
+          required: '2글자 이상 입력해야 해요.',
           pattern: {
             value: /^(?=[^ㄱ-ㅎㅏ-ㅣ]*$)[a-zA-Z가-힣0-9 ]+$/,
             message: '완성된 한글, 영문자, 숫자만 입력해야 해요.',
+          },
+          minLength: {
+            value: 2,
+            message: '2글자 이상 입력해야 해요.',
           },
         })}
         minLength={2}
