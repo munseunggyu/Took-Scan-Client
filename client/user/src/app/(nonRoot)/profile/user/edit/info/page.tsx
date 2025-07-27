@@ -45,7 +45,6 @@ const EditInfoPage = () => {
     mode: 'onChange',
   })
 
-  const emailValue = methods.watch('email')
   const addressValue = methods.watch('address')
 
   const { data: userDetail, isLoading } = useQuery({

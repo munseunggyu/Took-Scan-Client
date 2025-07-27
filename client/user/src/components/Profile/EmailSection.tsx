@@ -1,10 +1,10 @@
 'use client'
 
 import type { ShippingInfo as ShippingInfoType } from '@/types/book'
-import { Icon, InputField, TitleLabel } from '@tookscan/components'
+import { InputField, TitleLabel } from '@tookscan/components'
 import { validateEmail } from '@tookscan/utils'
 import { debounce } from 'lodash'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useFormContext } from 'react-hook-form'
 
 export function EmailSection({

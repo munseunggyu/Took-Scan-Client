@@ -1,7 +1,7 @@
 'use client'
 
 import { type ShippingInfo as ShippingInfoType } from '@/types/book'
-import { Button, Icon, InputField, TitleLabel } from '@tookscan/components'
+import { Button, InputField, TitleLabel } from '@tookscan/components'
 import { useToast } from '@tookscan/hooks'
 import { formatPhone } from '@tookscan/utils'
 import clsx from 'clsx'
