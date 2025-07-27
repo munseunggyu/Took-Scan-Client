@@ -44,7 +44,7 @@ export function OrderEmailSection({
                 message: '이메일 주소를 정확하게 입력해주세요.',
               },
             })}
-            type="text"
+            type="email"
             placeholder="email@example.com"
             readOnly={!isEditing}
             className="max-w-full"
