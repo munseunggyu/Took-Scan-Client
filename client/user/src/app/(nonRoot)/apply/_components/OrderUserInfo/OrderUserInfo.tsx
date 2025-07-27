@@ -252,7 +252,6 @@ export function OrderUserInfo({ goToNextStep }: Props) {
           toggleEditing={(value: boolean) => {
             handleChangedField('email', value)
           }}
-          key={`email-${email}`}
         />
         {!isAllDropBooks && (
           <OrderAddressSection
