@@ -125,12 +125,9 @@ export function AddressSection({
             스캔한 책을 돌려받을 주소에요.
             {isEditable && (
               <button type="button" onClick={handleEditToggle} className="flex">
-                <Icon
-                  id="modify"
-                  width={15}
-                  height={15}
-                  className={isEditing ? 'text-blue-primary' : 'text-gray-500'}
-                />
+                <span className="btn1 text-text-alternative underline">
+                  수정
+                </span>
               </button>
             )}
           </span>

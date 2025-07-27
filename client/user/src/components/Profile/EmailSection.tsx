@@ -1,9 +1,7 @@
 'use client'
 
-import { testEmail, testedEmail } from '@/api'
 import type { ShippingInfo as ShippingInfoType } from '@/types/book'
-import { Button, Icon, InputField, TitleLabel } from '@tookscan/components'
-import { useToast } from '@tookscan/hooks'
+import { Icon, InputField, TitleLabel } from '@tookscan/components'
 import { validateEmail } from '@tookscan/utils'
 import { debounce } from 'lodash'
 import { useCallback, useEffect, useMemo, useState } from 'react'
@@ -24,40 +22,13 @@ export function EmailSection({
   const email = propValue ?? form?.watch?.('email')
   const setValue = propOnChange ?? ((v: string) => form?.setValue?.('email', v))
   const [isEditing, setIsEditing] = useState(!isEditable)
-  const [testEmailCount, setTestEmailCount] = useState(0)
-  const [cooldown, setCooldown] = useState(0)
-  const [blockUntil, setBlockUntil] = useState<number | null>(null)
-  const { showToast } = useToast()
-
-  // 10초 쿨다운 타이머
-  useEffect(() => {
-    if (cooldown > 0) {
-      const timer = setInterval(() => setCooldown((c) => c - 1), 1000)
-      return () => clearInterval(timer)
-    }
-  }, [cooldown])
-
-  // 10분 블록 타이머
-  useEffect(() => {
-    if (blockUntil && blockUntil > Date.now()) {
-      const timer = setInterval(() => {
-        if (blockUntil <= Date.now()) {
-          setBlockUntil(null)
-          setTestEmailCount(0)
-        }
-      }, 1000)
-      return () => clearInterval(timer)
-    }
-  }, [blockUntil])
 
   // 이메일 유효성 검사 API 호출을 위한 debounce 함수
   const debouncedTestEmail = useMemo(
     () =>
       debounce(async (email: string) => {
         if (validateEmail(email)) {
-          const res = await testedEmail(email)
-          const tested = res?.data?.is_sent === true
-          onEmailTested?.(tested)
+          onEmailTested?.(true)
         } else {
           debouncedTestEmail.cancel()
           onEmailTested?.(false)
@@ -79,8 +50,6 @@ export function EmailSection({
   }, [email, debouncedTestEmail, onEmailTested])
 
   const isEmailValid = validateEmail(email || '')
-  const isBlocked = !!(blockUntil && blockUntil > Date.now())
-  const isButtonDisabled = !isEmailValid || isBlocked || cooldown > 0
 
   const handleEditToggle = () => {
     if (isEditable) {
@@ -93,34 +62,6 @@ export function EmailSection({
     setValue(newEmail)
   }
 
-  const handleTestEmail = useCallback(async () => {
-    const next = Math.min(testEmailCount + 1, 3)
-    setTestEmailCount(next)
-    if (next <= 2) {
-      setCooldown(10)
-      showToast('테스트 메일을 발송했어요!')
-    } else {
-      setBlockUntil(Date.now() + 10 * 60 * 1000)
-      showToast(
-        '중복 오류를 방지하기 위해 잠시 쉬어가요. \n 10분 후에 테스트 메일을 보낼 수 있어요.'
-      )
-    }
-    try {
-      await testEmail(email || '')
-    } catch {
-      onEmailTested?.(false)
-    }
-  }, [email, showToast, testEmailCount, onEmailTested])
-
-  let buttonText =
-    testEmailCount === 0 ? '테스트 메일 발송' : '테스트 메일 재발송'
-  if (isBlocked) {
-    const remain = Math.ceil((blockUntil! - Date.now()) / 1000)
-    const min = Math.floor(remain / 60)
-    const sec = remain % 60
-    buttonText = `${min}분 ${sec}초 후에 다시 시도해주세요`
-  }
-
   return (
     <>
       <TitleLabel
@@ -131,12 +72,9 @@ export function EmailSection({
             PDF를 받을 이메일 주소에요.
             {isEditable && (
               <button type="button" onClick={handleEditToggle}>
-                <Icon
-                  id="modify"
-                  width={15}
-                  height={15}
-                  className={isEditing ? 'text-blue-primary' : 'text-gray-500'}
-                />
+                <span className="btn1 text-text-alternative underline">
+                  수정
+                </span>
               </button>
             )}
           </span>
@@ -157,18 +95,6 @@ export function EmailSection({
               이메일 주소를 정확하게 입력해주세요
             </div>
           )}
-          <Button
-            size="md"
-            variant="secondary"
-            className="w-max-full h-[2.875rem] w-full whitespace-nowrap px-6 py-3"
-            onClick={handleTestEmail}
-            disabled={isButtonDisabled}
-          >
-            {buttonText}
-          </Button>
-        </div>
-        <div className="text-blue-primary caption1">
-          테스트 메일을 발송해서 메일이 잘 왔는지 꼭 확인해주세요!
         </div>
       </div>
     </>

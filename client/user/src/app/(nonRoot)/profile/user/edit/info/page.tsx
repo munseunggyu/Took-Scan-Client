@@ -38,7 +38,6 @@ const EditInfoPage = () => {
   const { showToast } = useToast()
   const { open: openSheet, close: closeSheet } = useBottomSheet()
   const [deliveryRequest, setDeliveryRequest] = useState('')
-  const [isEmailTested, setIsEmailTested] = useState(true)
   const isDirectInput = deliveryRequest === '직접 입력'
 
   const methods = useForm<ShippingInfoType>({
@@ -48,11 +47,6 @@ const EditInfoPage = () => {
 
   const emailValue = methods.watch('email')
   const addressValue = methods.watch('address')
-  const originalEmail = useQuery({
-    queryKey: ['userDetail'],
-    queryFn: getUserDetail,
-    select: (data) => data.email,
-  }).data
 
   const { data: userDetail, isLoading } = useQuery({
     queryKey: ['userDetail'],
@@ -70,7 +64,7 @@ const EditInfoPage = () => {
     !!addressValue.address_detail
 
   const isAddressInvalid = isAddressPartiallyFilled && !isAddressFullyFilled
-  const isButtonDisabled = (!!emailValue && !isEmailTested) || isAddressInvalid
+  const isButtonDisabled = isAddressInvalid
 
   // 유저 정보 받아오면 form 초기화
   useEffect(() => {
@@ -102,14 +96,6 @@ const EditInfoPage = () => {
       setDeliveryRequest(userDetail.delivery_request || '')
     }
   }, [userDetail, methods])
-
-  useEffect(() => {
-    if (emailValue === originalEmail || !emailValue) {
-      setIsEmailTested(true)
-    } else {
-      setIsEmailTested(false)
-    }
-  }, [emailValue, originalEmail])
 
   const handleChange = (
     key: keyof ShippingInfoType,
@@ -189,10 +175,7 @@ const EditInfoPage = () => {
               <div className="mx-auto flex w-full flex-col gap-8">
                 <div className="flex flex-col gap-4">
                   <PhoneSection />
-                  <EmailSection
-                    onEmailTested={setIsEmailTested}
-                    isEditable={false}
-                  />
+                  <EmailSection isEditable={false} />
                   <AddressSection
                     onChange={(key, value) =>
                       handleChange(key as keyof ShippingInfoType, value)

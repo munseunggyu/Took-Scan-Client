@@ -256,7 +256,7 @@ const UserPage = () => {
               onClick={() => router.push('/profile/user/edit/account')}
               className="flex"
             >
-              <Icon id="modify" width={15} height={15} />
+              <span className="btn1 text-text-alternative underline">수정</span>
             </button>
           </div>
           {provider === 'DEFAULT' ? (
@@ -298,7 +298,7 @@ const UserPage = () => {
               onClick={() => router.push('/profile/user/edit/info')}
               className="flex"
             >
-              <Icon id="modify" width={15} height={15} />
+              <span className="btn1 text-text-alternative underline">수정</span>
             </button>
           </div>
           <div className="space-y-2">
