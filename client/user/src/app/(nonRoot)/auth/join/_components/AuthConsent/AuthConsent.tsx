@@ -107,11 +107,13 @@ export const AuthConsent = ({
                 maxLength={10}
                 readOnly={isVerificationSent}
                 onChange={(e) => {
-                  const value = e.target.value.replace(
-                    /[^a-zA-Z0-9가-힣ㄱ-ㅎㅏ-ㅣ]/g,
+                  const value = e.target.value
+                  // 천지인 ㆍ ᆢ 문자를 위해 \u318D\u119E\u11A2 유니코드 추가
+                  const filteredValue = value.replace(
+                    /[^ㄱ-ㅎㅏ-ㅣ가-힣a-zA-Z0-9\u318D\u119E\u11A2]/g,
                     ''
                   )
-                  field.onChange(value)
+                  field.onChange(filteredValue)
                 }}
               />
             )}
