@@ -168,7 +168,7 @@ export const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
               disabled={!isAddBookValid}
             >
               {!isShowPrice && hasBooks
-                ? '더 '
+                ? '장바구니 '
                 : `${formatWon(totalPrice ?? 0)} `}
               담기
             </Button>

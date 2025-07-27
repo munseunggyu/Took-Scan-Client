@@ -120,7 +120,7 @@ export const ReStoreOpton = ({
         })}
       </div>
       <p className="caption1 text-text-assistive">
-        *스프링으로 묶어서 받을 경우, 스프링 재단 비용이 발생해요.
+        * 스프링 제본 비용은 300페이지를 기준으로 책정돼요.
       </p>
     </>
   )
