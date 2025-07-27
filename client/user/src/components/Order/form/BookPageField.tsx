@@ -36,6 +36,13 @@ export const BookPageField = <T,>({
         suffix={`${suffix || ''}`}
         error={!!errors}
         errorMessage={errorMessage}
+        onInput={(e) => {
+          const target = e.target as HTMLInputElement
+          const cleanValue = target.value.replace(/[^\d]/g, '')
+          if (target.value !== cleanValue) {
+            target.value = cleanValue
+          }
+        }}
         {...register(name, {
           required: '1페이지 이상 주문할 수 있어요.',
           min: { value: 1, message: '1페이지 이상 주문할 수 있어요.' },
