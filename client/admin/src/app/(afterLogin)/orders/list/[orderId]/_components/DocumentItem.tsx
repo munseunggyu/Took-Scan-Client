@@ -1,7 +1,9 @@
 'use client'
 
 import { type RealDocument } from '@/api/orders'
+import { AdminAltModal } from '@/components/common/AdminAltModal'
 import { Icon, InputField } from '@tookscan/components'
+import { useModal } from '@tookscan/hooks'
 import { useScanPrice } from '@tookscan/hooks/useScanPrice'
 import type { OrderStatus, RestoreOption } from '@tookscan/types'
 import { formatWon, RESTORE_OPTIONS } from '@tookscan/utils'
@@ -17,6 +19,7 @@ interface Props {
   isOrderChangeableStatus: boolean
   handleDelete: (index: number) => void
   orderId: string
+  totalCount: number
 }
 export const DocumentItem = ({
   document: initialDocument,
@@ -24,6 +27,7 @@ export const DocumentItem = ({
   orderStatus,
   isOrderChangeableStatus,
   handleDelete,
+  totalCount,
 }: Props) => {
   const { debouncedEstimatePrice, priceData, setPriceData } = useScanPrice()
 
@@ -61,6 +65,26 @@ export const DocumentItem = ({
     document.is_ocr_enabled,
     document.recovery_option_price,
   ])
+
+  const { openModal, closeModal } = useModal()
+  const handleDeleteDocument = () => {
+    openModal(
+      <AdminAltModal
+        title="삭제 확인"
+        image={'/images/cancel-image.png'}
+        description={
+          <>
+            <p>해당 책을 삭제하시겠습니까?</p>
+          </>
+        }
+        handleChangeOrderStatus={() => {
+          handleDelete(idx)
+          closeModal()
+        }}
+        closeModal={closeModal}
+      />
+    )
+  }
 
   return (
     <div key={document.id} className="flex">
@@ -181,7 +205,7 @@ export const DocumentItem = ({
           )}
         </div>
       </div>
-      <div className="w-[100px] border-b p-3 text-center">
+      <div className="w-[150px] border-b p-3 text-center">
         {isOrderChangeableStatus ? (
           <InputField
             className="px-2"
@@ -201,11 +225,21 @@ export const DocumentItem = ({
         <div
           className={clsx(
             'flex items-center justify-center border-b border-l',
-            'w-[50px]'
+            'w-[80px]'
           )}
         >
-          <button onClick={() => handleDelete(idx)} type="button">
-            <Icon id="trash" className="text-error h-5 w-5" />
+          <button
+            disabled={totalCount === 1}
+            onClick={handleDeleteDocument}
+            type="button"
+          >
+            <Icon
+              id="trash"
+              className={clsx(
+                'h-5 w-5',
+                totalCount === 1 ? 'text-gray-300' : 'text-error'
+              )}
+            />
           </button>
         </div>
       )}

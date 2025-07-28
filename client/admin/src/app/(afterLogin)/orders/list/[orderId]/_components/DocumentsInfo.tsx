@@ -122,14 +122,14 @@ export const DocumentsInfo = ({
               </div>
             </div>
           </div>
-          <div className={clsx(columnStyle, 'w-[100px]')}>합계</div>
+          <div className={clsx(columnStyle, 'w-[150px]')}>합계</div>
           {isShowPdf && (
             <>
               <div className={clsx(columnStyle, 'w-[150px]')}>PDF 파일</div>
             </>
           )}
           {isOrderChangeableStatus && (
-            <div className={clsx(columnStyle, size.sm)}>작업</div>
+            <div className={clsx(columnStyle, 'w-[80px]')}>작업</div>
           )}
         </div>
         <div>
@@ -141,6 +141,7 @@ export const DocumentsInfo = ({
                 key={field.id}
                 document={field}
                 idx={idx}
+                totalCount={documentFields.length}
                 orderStatus={orderStatus}
                 handleDelete={onRemoveDocument}
               />
