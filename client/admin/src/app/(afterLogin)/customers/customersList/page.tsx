@@ -15,6 +15,67 @@ import { DataTable } from '@/components/Table/DataTable'
 import { useEffect, useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 
+const searchOptions = [
+  {
+    label: '전체',
+    value: 'all',
+  },
+  {
+    label: '이름',
+    value: 'name',
+  },
+  {
+    label: '전화번호',
+    value: 'phone-number',
+  },
+  {
+    label: '이메일',
+    value: 'email',
+  },
+  {
+    label: '메모',
+    value: 'memo',
+  },
+]
+
+// provider
+const providerOptions = [
+  {
+    label: '가입방식: 전체',
+    value: 'all',
+  },
+  {
+    label: '가입방식: 툭스캔',
+    value: 'DEFAULT',
+  },
+  {
+    label: '가입방식: 카카오',
+    value: 'KAKAO',
+  },
+  {
+    label: '가입방식: 네이버',
+    value: 'NAVER',
+  },
+  {
+    label: '가입방식: 구글',
+    value: 'GOOGLE',
+  },
+]
+const statusOptions = [
+  {
+    label: '상태: 전체',
+    value: 'all',
+  },
+  {
+    label: '상태: 정상',
+    value: 'enrolled',
+  },
+  {
+    label: '상태: 탈퇴',
+    value: 'withdrew',
+  },
+]
+
 const CustomersList = () => {
   const initialValues = {
     searchType: 'all',
@@ -34,8 +95,8 @@ const CustomersList = () => {
       ...initialValues,
       size: 10,
       page: 1,
-      provider: 'all',
-      status: 'all',
+      provider: undefined,
+      status: undefined,
       direction: undefined,
       sort: undefined,
     },
@@ -50,67 +111,6 @@ const CustomersList = () => {
     provider: isFilterOpen ? formValues.provider : 'all',
     status: isFilterOpen ? formValues.status : 'all',
   })
-
-  const searchOptions = [
-    {
-      label: '전체',
-      value: 'all',
-    },
-    {
-      label: '이름',
-      value: 'name',
-    },
-    {
-      label: '전화번호',
-      value: 'phone-number',
-    },
-    {
-      label: '이메일',
-      value: 'email',
-    },
-    {
-      label: '메모',
-      value: 'memo',
-    },
-  ]
-
-  // provider
-  const providerOptions = [
-    {
-      label: '가입방식: 전체',
-      value: 'all',
-    },
-    {
-      label: '가입방식: 툭스캔',
-      value: 'DEFAULT',
-    },
-    {
-      label: '가입방식: 카카오',
-      value: 'KAKAO',
-    },
-    {
-      label: '가입방식: 네이버',
-      value: 'NAVER',
-    },
-    {
-      label: '가입방식: 구글',
-      value: 'GOOGLE',
-    },
-  ]
-  const statusOptions = [
-    {
-      label: '상태: 전체',
-      value: 'all',
-    },
-    {
-      label: '상태: 정상',
-      value: 'enrolled',
-    },
-    {
-      label: '상태: 탈퇴',
-      value: 'withdrew',
-    },
-  ]
 
   useEffect(() => {
     if (!userSummaries?.data.page_info) return
@@ -145,27 +145,35 @@ const CustomersList = () => {
                 건
               </h3>
               <div className="flex gap-2">
-                <Dropdown
-                  options={statusOptions}
-                  onChange={(value) => {
-                    setValue('status', value as string)
-                  }}
-                  value={formValues.status}
-                />
-                <Dropdown
-                  options={providerOptions}
-                  onChange={(value) => {
-                    setValue('provider', value as string)
-                  }}
-                  value={formValues.provider}
-                />
+                {isFilterOpen && (
+                  <>
+                    <Dropdown
+                      options={statusOptions}
+                      onChange={(value) => {
+                        setValue('status', value as string)
+                      }}
+                      value={formValues.status}
+                      placeholder="상태"
+                      variant={!!formValues.status ? 'secondary' : 'default'}
+                    />
+                    <Dropdown
+                      options={providerOptions}
+                      onChange={(value) => {
+                        setValue('provider', value as string)
+                      }}
+                      value={formValues.provider}
+                      placeholder="가입방식"
+                      variant={!!formValues.provider ? 'secondary' : 'default'}
+                    />
+                  </>
+                )}
                 <FilterButton
                   isFilterOpen={isFilterOpen}
                   onClick={() => {
                     const newIsFilterOpen = !isFilterOpen
                     if (!newIsFilterOpen) {
-                      setValue('status', 'all')
-                      setValue('provider', 'all')
+                      setValue('status', undefined)
+                      setValue('provider', undefined)
                     }
                     setIsFilterOpen(newIsFilterOpen)
                   }}

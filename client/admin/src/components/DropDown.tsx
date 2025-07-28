@@ -14,6 +14,8 @@ interface Props {
   value?: string | number
   hasBorder?: boolean
   size?: 'sm' | 'md'
+  placeholder?: string
+  variant?: 'default' | 'secondary'
 }
 
 export const Dropdown = ({
@@ -23,6 +25,8 @@ export const Dropdown = ({
   value,
   hasBorder = true,
   size = 'md',
+  placeholder,
+  variant = 'default',
 }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
   const [position, setPosition] = useState({ x: 0, y: 0 })
@@ -71,7 +75,10 @@ export const Dropdown = ({
         className={clsx(
           'text-text-alternative body2 min-w-[160px] justify-between px-[18px] py-3',
           hasBorder ? 'border-black-200' : 'border-none',
-          getSize()
+          getSize(),
+          variant === 'secondary'
+            ? 'text-text-normal bg-blue-primary/10 border-blue-primary'
+            : 'text-text-alternative border-black-200'
         )}
         onClick={handleToggle}
         size="md"
@@ -88,7 +95,7 @@ export const Dropdown = ({
           />
         }
       >
-        {options.find((option) => option.value === value)?.label}
+        {options.find((option) => option.value === value)?.label ?? placeholder}
       </AdminButton>
       {isOpen &&
         createPortal(

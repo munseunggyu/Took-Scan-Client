@@ -35,12 +35,14 @@ export const getCustomerOverview = async ({
         ...(endDate && { 'end-date': endDate }),
         page: page,
         size: size,
-        ...(provider !== 'all' && {
-          provider,
-        }),
-        ...(status !== 'all' && {
-          status,
-        }),
+        ...(provider &&
+          provider !== 'all' && {
+            provider,
+          }),
+        ...(status &&
+          status !== 'all' && {
+            status,
+          }),
         ...(direction && {
           direction,
         }),
