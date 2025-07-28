@@ -22,6 +22,7 @@ import {
   OrderInfoDetail,
   OrderPriceInfo,
   OrderUserInfo,
+  PaymentApplyModal,
 } from '.'
 import { useDocumentEdit } from '../_hooks'
 import { ADMIN_ORDER_STATUS_STEPS } from '../_utils/adminOrderStatus'
@@ -51,12 +52,17 @@ interface Props {
 export const OrderDetailMainBlock = ({ orderId }: Props) => {
   const queryClient = useQueryClient()
   const { showToast } = useToast()
+
   const [isLoading, setIsLoading] = useState(false)
   const [editMode, setEditMode] = useState(false)
   const { data: orderDetailData } = useGetOrderDetail({ orderId })
   const { mutateAsync: deleteOrder } = useDeleteOrder()
   const { mutateAsync: postOrderMemo } = usePostOrderMemo(orderId)
   const { openModal, closeModal } = useModal()
+  const {
+    openModal: openPaymentApplyModal,
+    closeModal: closePaymentApplyModal,
+  } = useModal()
   const handleEditMode = () => {
     setEditMode(!editMode)
   }
@@ -207,6 +213,12 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
     )
   }
 
+  const handleOpenPaymentApplyModal = () => {
+    openPaymentApplyModal(
+      <PaymentApplyModal onClose={closePaymentApplyModal} orderId={orderId} />
+    )
+  }
+
   if (!orderDetailData) return null
 
   return (
@@ -216,8 +228,6 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
         <OrderInfoDetail
           orderNumber={orderDetailData?.order_number}
           orderStatus={orderDetailData?.order_status}
-          editMode={editMode}
-          orderId={orderId}
           isAsInProgress={orderDetailData?.is_as_in_progress}
         />
         <OrderBasicInfo orderDetailData={orderDetailData} />
@@ -282,6 +292,17 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
           )}
           {!editMode && (
             <div className="ml-[100px] flex gap-2">
+              {orderDetailData?.order_status === 'PAYMENT_WAITING' && (
+                <>
+                  <AdminButton
+                    className="w-[116px]"
+                    size="md"
+                    onClick={handleOpenPaymentApplyModal}
+                  >
+                    수동 결제
+                  </AdminButton>
+                </>
+              )}
               {orderDetailData?.order_status !== 'ALL_COMPLETED' && (
                 <OrderActionButton
                   orderId={orderId}
