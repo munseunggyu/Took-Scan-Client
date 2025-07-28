@@ -75,9 +75,7 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
     openModal: openPaymentApplyModal,
     closeModal: closePaymentApplyModal,
   } = useModal()
-  const handleEditMode = () => {
-    setEditMode(!editMode)
-  }
+
   const { mutateAsync: patchOrderUserInfo } = usePatchOrderUserInfo()
   const methods = useForm<OrderFormData>({
     defaultValues: {
@@ -175,31 +173,39 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
     }
   }
 
+  const resetForm = () => {
+    if (!orderDetailData) return
+    methods.reset({
+      documents: orderDetailData.documents.map((doc) => ({
+        ...doc,
+        originalId: doc.id,
+      })),
+      payment_info: {
+        is_one_day_scan: orderDetailData.payment_info.is_one_day_scan,
+        delivery_price: orderDetailData.payment_info.delivery_price,
+      },
+      userInfo: {
+        phone_number: orderDetailData.user.phone_number,
+        email: orderDetailData.user.email,
+        address: orderDetailData.user.address ?? initialAddress,
+        delivery_request: orderDetailData.user.delivery_request || '선택안함',
+      },
+      etc: {
+        is_as_in_progress: orderDetailData.is_as_in_progress,
+        order_memo: orderDetailData.order_memo,
+      },
+    })
+  }
+
   // 데이터 로드 후 폼 값 업데이트
   useEffect(() => {
-    if (orderDetailData?.documents) {
-      methods.reset({
-        documents: orderDetailData.documents.map((doc) => ({
-          ...doc,
-          originalId: doc.id,
-        })),
-        payment_info: {
-          is_one_day_scan: orderDetailData.payment_info.is_one_day_scan,
-          delivery_price: orderDetailData.payment_info.delivery_price,
-        },
-        userInfo: {
-          phone_number: orderDetailData.user.phone_number,
-          email: orderDetailData.user.email,
-          address: orderDetailData.user.address ?? initialAddress,
-          delivery_request: orderDetailData.user.delivery_request || '선택안함',
-        },
-        etc: {
-          is_as_in_progress: orderDetailData.is_as_in_progress,
-          order_memo: orderDetailData.order_memo,
-        },
-      })
-    }
+    resetForm()
   }, [orderDetailData?.documents, methods])
+
+  const handleCancelEditMode = () => {
+    setEditMode(false)
+    resetForm()
+  }
 
   const handleCancelOrder = () => {
     openModal(
@@ -284,7 +290,7 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
                   className="border-error text-error w-[116px] border-[1px] bg-transparent"
                   size="md"
                   isError
-                  onClick={handleEditMode}
+                  onClick={handleCancelEditMode}
                 >
                   수정취소
                 </AdminButton>
