@@ -3,7 +3,7 @@
 import type { OrderDetail } from '@/api/orders'
 import { usePatchTracking } from '@/api/orders'
 import { InfoField } from '@/components/common/InfoField'
-import { AdminButton, Icon } from '@tookscan/components'
+import { AdminButton, Icon, PaymentLabel } from '@tookscan/components'
 import { useCopy } from '@tookscan/hooks'
 import { HANJIN_TRACKING_URL } from '@tookscan/utils'
 import { useState } from 'react'
@@ -33,14 +33,46 @@ export const OrderBasicInfo = ({ orderDetailData }: Props) => {
       rows={[
         [
           { label: '주문 일시', content: orderDetailData.created_at },
-          { label: '결제 일시', content: '-' },
+          {
+            label: '결제 일시',
+            content: (
+              <div className="flex justify-between">
+                <div>
+                  <span>{orderDetailData.paymented_at ?? '-'}</span>
+                  {orderDetailData.payment_method && (
+                    <>
+                      {' '}
+                      |{' '}
+                      <PaymentLabel
+                        value={orderDetailData.payment_method}
+                        easyPayment={orderDetailData.payment_provider}
+                      />
+                    </>
+                  )}
+                </div>
+                {orderDetailData.receipt_url && (
+                  <a
+                    className="btn1 text-text-alternative underline"
+                    href={orderDetailData.receipt_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    영수증 보기
+                  </a>
+                )}
+              </div>
+            ),
+          },
         ],
         [
           {
             label: '업체 도착 일시',
             content: orderDetailData.arrived_at ?? '-',
           },
-          { label: 'PDF 발송 일시', content: '-' },
+          {
+            label: 'PDF 발송 일시',
+            content: <span>{orderDetailData.pdf_sended_at ?? '-'}</span>,
+          },
         ],
         ...(isShowDeliveryInfo
           ? [

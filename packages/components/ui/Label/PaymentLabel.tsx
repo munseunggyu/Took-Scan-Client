@@ -1,16 +1,11 @@
 import type { EasyPaymentProvider, PaymentMethod } from '@tookscan/types'
 
 interface PaymentLabelProps {
-  label: string
   value?: PaymentMethod | ''
   easyPayment?: EasyPaymentProvider | ''
 }
 
-export const PaymentLabel = ({
-  label,
-  value,
-  easyPayment,
-}: PaymentLabelProps) => {
+export const PaymentLabel = ({ value, easyPayment }: PaymentLabelProps) => {
   const easyPayMapping = {
     toss_pay: { label: '토스페이', color: 'text-blue-500' },
     naver_pay: { label: '네이버페이', color: 'text-green-500' },
@@ -31,9 +26,6 @@ export const PaymentLabel = ({
     ACCOUNT_TRANSFER: '계좌이체',
     GIFT_VOUCHER: '상품권',
   }
-  if (label !== '결제수단') {
-    return <span className="btn2 truncate">{value}</span>
-  }
 
   if (!value) {
     return <span className="btn2 truncate">결제 필요</span>
@@ -48,7 +40,7 @@ export const PaymentLabel = ({
       }
       return (
         <span className="btn2 truncate" title={`간편 결제 / ${mapped.label}`}>
-          간편 결제 / <span className={mapped.color}>{mapped.label}</span>
+          <span className={mapped.color}>{mapped.label}</span>
         </span>
       )
     }

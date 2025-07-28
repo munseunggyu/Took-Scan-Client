@@ -204,6 +204,7 @@ export interface InitialOrder {
   order_number: string
   is_one_day_scan: boolean
 }
+
 export interface OrderDetail {
   order_status: OrderStatus
   order_number: string
@@ -211,6 +212,11 @@ export interface OrderDetail {
   order_memo: string
   created_at: string
   arrived_at: string
+  paymented_at: string | null
+  pdf_sended_at: string | null
+  receipt_url: string | null
+  payment_provider: EasyPaymentProvider
+  payment_method: PaymentMethod
   cancel_reason: string | null
   cancelled_at: string | null
   recovery_completed_at: string | null
