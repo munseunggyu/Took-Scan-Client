@@ -130,9 +130,13 @@ export function PhoneSection({
         description={
           <span className="flex w-full items-center justify-between">
             카카오 알림톡으로 주문 및 배송 안내를 보내드려요.
-            <button type="button" onClick={toggleEdit} className="flex">
-              <span className="btn1 text-text-alternative underline">수정</span>
-            </button>
+            {!isEditing && (
+              <button type="button" onClick={toggleEdit} className="flex">
+                <span className="btn1 text-text-alternative underline">
+                  수정
+                </span>
+              </button>
+            )}
           </span>
         }
       />

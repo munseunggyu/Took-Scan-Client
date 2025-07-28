@@ -70,7 +70,7 @@ export function EmailSection({
         description={
           <span className="flex w-full items-center justify-between">
             PDF를 받을 이메일 주소에요.
-            {isEditable && (
+            {isEditable && !isEditing && (
               <button type="button" onClick={handleEditToggle}>
                 <span className="btn1 text-text-alternative underline">
                   수정

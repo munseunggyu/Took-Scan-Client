@@ -123,7 +123,7 @@ export function AddressSection({
         description={
           <span className="flex w-full items-center justify-between">
             스캔한 책을 돌려받을 주소에요.
-            {isEditable && (
+            {isEditable && !isEditing && (
               <button type="button" onClick={handleEditToggle} className="flex">
                 <span className="btn1 text-text-alternative underline">
                   수정
