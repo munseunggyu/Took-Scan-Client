@@ -92,7 +92,7 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
   })
 
   const changeableStatus = ADMIN_ORDER_STATUS_STEPS.filter(
-    (status) => status.index <= 3
+    (status) => status.index <= 2
   )
   const isShowDocumentTooltip = ADMIN_ORDER_STATUS_STEPS.filter(
     (status) => status.index <= 2
@@ -103,7 +103,6 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
     changeableStatus.some(
       (status) => status.value === orderDetailData?.order_status
     ) && editMode
-
   const {
     documentFields,
     handleDocumentRemove,
