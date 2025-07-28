@@ -19,26 +19,6 @@ export const PdfUploadRow = ({ document }: Props) => {
   const [isUploading, setIsUploading] = useState(false)
   const [uploadProgress, setUploadProgress] = useState(0)
 
-  const downloadPdf = async (pdfUrl: string, fileName?: string) => {
-    try {
-      const response = await fetch(pdfUrl)
-      if (!response.ok) throw new Error('파일 다운로드에 실패했습니다.')
-
-      const blob = await response.blob()
-      const url = window.URL.createObjectURL(blob)
-      const a = window.document.createElement('a')
-      a.href = url
-      a.download = fileName || 'document.pdf'
-      window.document.body.appendChild(a)
-      a.click()
-      window.URL.revokeObjectURL(url)
-      window.document.body.removeChild(a)
-    } catch (error) {
-      console.error('PDF 다운로드 중 오류가 발생했습니다:', error)
-      alert('PDF 다운로드 중 오류가 발생했습니다.')
-    }
-  }
-
   const handleFileChange = async (
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
@@ -143,15 +123,19 @@ export const PdfUploadRow = ({ document }: Props) => {
             ? '만료됨'
             : pdfUrl.pdf_url.split('/').pop() || `document_${pdfIdx + 1}.pdf`
           return (
-            <button
+            // pdfUrl.is_expired true면 링크 비활성화
+            <a
               key={pdfIdx}
-              onClick={() => downloadPdf(pdfUrl.pdf_url, fileName)}
-              className="flex items-center gap-2"
-              disabled={isUploading}
+              href={pdfUrl.is_expired ? '#' : pdfUrl.pdf_url}
+              target={pdfUrl.is_expired ? undefined : '_blank'}
+              rel="noopener noreferrer"
+              className={`flex items-center gap-2 ${
+                pdfUrl.is_expired ? 'text-text-disable' : ''
+              }`}
             >
               <Icon id="download" width={20} height={20} />
               <span className="w-[100px] truncate">{fileName}</span>
-            </button>
+            </a>
           )
         })}
       </div>
