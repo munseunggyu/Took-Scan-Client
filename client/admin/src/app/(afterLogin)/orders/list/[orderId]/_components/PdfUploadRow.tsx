@@ -1,9 +1,10 @@
 'use client'
 
 import type { RealDocument } from '@/api/orders'
-import { useManualPdf } from '@/api/orders/mutations'
+import { useDeletePdf, useManualPdf } from '@/api/orders/mutations'
+import { AdminAltModal } from '@/components/common'
 import { Icon } from '@tookscan/components'
-import { useToast } from '@tookscan/hooks'
+import { useModal, useToast } from '@tookscan/hooks'
 import type { ErrorRes } from '@tookscan/types'
 import { useRef, useState } from 'react'
 
@@ -15,9 +16,25 @@ export const PdfUploadRow = ({ document }: Props) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null)
   const { mutateAsync: manualPdf } = useManualPdf()
   const { showToast } = useToast()
+  const { openModal, closeModal } = useModal()
+  const { mutateAsync: deletePdf } = useDeletePdf()
 
   const [isUploading, setIsUploading] = useState(false)
   const [uploadProgress, setUploadProgress] = useState(0)
+
+  const handleDeletePdf = async (pdfId: string) => {
+    openModal(
+      <AdminAltModal
+        title="PDF 삭제"
+        image="/images/cancel-image.png"
+        description={<div>"PDF를 삭제하시겠습니까?"</div>}
+        handleChangeOrderStatus={() => {
+          deletePdf(pdfId)
+        }}
+        closeModal={closeModal}
+      />
+    )
+  }
 
   const handleFileChange = async (
     event: React.ChangeEvent<HTMLInputElement>
@@ -116,7 +133,7 @@ export const PdfUploadRow = ({ document }: Props) => {
   }
 
   return (
-    <div className="w-[150px] border-b border-l border-r p-2 text-center">
+    <div className="w-[200px] border-b border-l border-r p-2 text-center">
       <div className="flex flex-col items-center gap-1">
         {document.pdfs.map((pdfUrl, pdfIdx) => {
           const fileName = pdfUrl.is_expired
@@ -124,18 +141,28 @@ export const PdfUploadRow = ({ document }: Props) => {
             : pdfUrl.pdf_url.split('/').pop() || `document_${pdfIdx + 1}.pdf`
           return (
             // pdfUrl.is_expired true면 링크 비활성화
-            <a
-              key={pdfIdx}
-              href={pdfUrl.is_expired ? '#' : pdfUrl.pdf_url}
-              target={pdfUrl.is_expired ? undefined : '_blank'}
-              rel="noopener noreferrer"
-              className={`flex items-center gap-2 ${
-                pdfUrl.is_expired ? 'text-text-disable' : ''
-              }`}
-            >
-              <Icon id="download" width={20} height={20} />
-              <span className="w-[100px] truncate">{fileName}</span>
-            </a>
+            <div className="flex items-center px-2">
+              <a
+                key={pdfIdx}
+                href={pdfUrl.is_expired ? '#' : pdfUrl.pdf_url}
+                target={pdfUrl.is_expired ? undefined : '_blank'}
+                rel="noopener noreferrer"
+                className={`flex items-center gap-2 ${
+                  pdfUrl.is_expired ? 'text-text-disable' : ''
+                }`}
+              >
+                <Icon id="download" width={20} height={20} />
+                <span className="w-[100px] truncate">{fileName}</span>
+              </a>
+              <button onClick={() => handleDeletePdf(pdfUrl.pdf_url)}>
+                <Icon
+                  id="trash"
+                  className="text-error"
+                  width={20}
+                  height={20}
+                />
+              </button>
+            </div>
           )
         })}
       </div>

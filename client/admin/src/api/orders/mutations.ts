@@ -8,6 +8,7 @@ import type {
 } from '.'
 import {
   deleteOrder,
+  deletePdf,
   manualPdf,
   orderKeys,
   patchOrderUserInfo,
@@ -363,6 +364,23 @@ export const useSendBulkPDF = () => {
         queryKey: orderKeys.all,
         type: 'all',
       })
+    },
+  })
+}
+
+export const useDeletePdf = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (pdfId: string) => deletePdf(pdfId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: orderKeys.all,
+        type: 'all',
+      })
+    },
+    onError: (err) => {
+      console.error(err)
+      throw err
     },
   })
 }

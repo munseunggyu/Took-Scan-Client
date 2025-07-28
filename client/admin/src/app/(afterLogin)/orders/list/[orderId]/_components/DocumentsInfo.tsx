@@ -125,7 +125,7 @@ export const DocumentsInfo = ({
           <div className={clsx(columnStyle, 'w-[150px]')}>합계</div>
           {isShowPdf && (
             <>
-              <div className={clsx(columnStyle, 'w-[150px]')}>PDF 파일</div>
+              <div className={clsx(columnStyle, 'w-[200px]')}>PDF 파일</div>
             </>
           )}
           {isOrderChangeableStatus && (

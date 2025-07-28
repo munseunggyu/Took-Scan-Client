@@ -726,3 +726,15 @@ export const completeOrder = async (
   })
   return response.json()
 }
+
+// 관리자 PDF 삭제
+export const deletePdf = async (pdfId: string): Promise<void> => {
+  const response = await httpInstance.delete(
+    `admins/orders/documents/pdf/${pdfId}`
+  )
+  if (!response.ok) {
+    const error = await response.json()
+    throw error
+  }
+  return response.json()
+}
