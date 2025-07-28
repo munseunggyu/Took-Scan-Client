@@ -49,6 +49,18 @@ interface Props {
   orderId: string
 }
 
+const initialAddress = {
+  address_name: '',
+  region_1depth_name: '',
+  region_2depth_name: '',
+  region_3depth_name: '',
+  region_4depth_name: '',
+  zone_code: '',
+  address_detail: '',
+  longitude: 0,
+  latitude: 0,
+}
+
 export const OrderDetailMainBlock = ({ orderId }: Props) => {
   const queryClient = useQueryClient()
   const { showToast } = useToast()
@@ -77,17 +89,7 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
       userInfo: {
         phone_number: '',
         email: '',
-        address: {
-          address_name: '',
-          region_1depth_name: '',
-          region_2depth_name: '',
-          region_3depth_name: '',
-          region_4depth_name: '',
-          zone_code: '',
-          address_detail: '',
-          longitude: 0,
-          latitude: 0,
-        },
+        address: initialAddress,
         delivery_request: '선택안함',
       },
       etc: {
@@ -150,11 +152,13 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
         await handleDocumentSubmit()
       }
 
-      await postOrderMemo({
-        orderId,
-        content: methods.getValues('etc.order_memo'),
-        isAsInProgress: methods.getValues('etc.is_as_in_progress'),
-      })
+      if (methods.getValues('etc.order_memo')) {
+        await postOrderMemo({
+          orderId,
+          content: methods.getValues('etc.order_memo'),
+          isAsInProgress: methods.getValues('etc.is_as_in_progress'),
+        })
+      }
       setEditMode(false)
 
       queryClient.invalidateQueries({
@@ -186,7 +190,7 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
         userInfo: {
           phone_number: orderDetailData.user.phone_number,
           email: orderDetailData.user.email,
-          address: orderDetailData.user.address,
+          address: orderDetailData.user.address ?? initialAddress,
           delivery_request: orderDetailData.user.delivery_request || '선택안함',
         },
         etc: {

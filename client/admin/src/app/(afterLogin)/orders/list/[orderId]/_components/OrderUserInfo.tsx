@@ -74,8 +74,6 @@ export const OrderUserInfo = ({ orderDetailData, editMode }: Props) => {
     )
   }
 
-  if (!address) return null
-
   return (
     <>
       <InfoField
@@ -121,7 +119,7 @@ export const OrderUserInfo = ({ orderDetailData, editMode }: Props) => {
                         <InputField
                           {...field}
                           placeholder="우편번호"
-                          disabled
+                          readOnly
                         />
                       )}
                     />
@@ -134,7 +132,7 @@ export const OrderUserInfo = ({ orderDetailData, editMode }: Props) => {
                         <InputField
                           {...field}
                           placeholder="주소 입력"
-                          disabled
+                          readOnly
                         />
                       )}
                     />
@@ -186,7 +184,7 @@ export const OrderUserInfo = ({ orderDetailData, editMode }: Props) => {
                           {...field}
                           className="text-text-normal"
                           placeholder="요청 사항을 입력하세요"
-                          disabled={!showCustomInput}
+                          readOnly={!showCustomInput}
                         />
                       )}
                     />
