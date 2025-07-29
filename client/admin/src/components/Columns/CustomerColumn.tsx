@@ -111,7 +111,23 @@ export const CustomerColumn = (): ColumnDef<Customer>[] => {
     )
   }
 
+  const renderStatusCell = ({ row }: { row: Row<Customer> }) => {
+    const status = row.getValue('status')
+    if (status === 'enrolled') {
+      return <div>가입</div>
+    } else {
+      return <div className="text-text-assistive">탈퇴</div>
+    }
+  }
+
   return [
+    {
+      accessorKey: 'status',
+      header: '상태',
+      enableSorting: false,
+      size: 100,
+      cell: renderStatusCell,
+    },
     {
       accessorKey: 'provider',
       header: '가입 방식',

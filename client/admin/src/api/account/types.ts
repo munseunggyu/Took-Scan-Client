@@ -24,6 +24,7 @@ export interface Customer {
   sign_up_date: string
   memo: string
   provider: string
+  status: 'enrolled' | 'withdrew'
 }
 
 export interface CustomerParams {
