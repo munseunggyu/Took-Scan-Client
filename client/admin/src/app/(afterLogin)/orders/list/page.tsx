@@ -99,6 +99,12 @@ const IN_PROGRESS_STATUSES = [
   { value: 'POST_WAITING', label: '택배대기' },
 ]
 
+const COMPLETED_STATUSES = [
+  { value: 'FILE_COMPLETED', label: '파일 작업완료' },
+  { value: 'DELIVERY_COMPLETED', label: '택배 작업완료' },
+  { value: 'CANCEL', label: '주문 취소' },
+]
+
 // 필터 옵션들
 const ONE_DAY_SCAN_OPTIONS = [
   { value: 'all', label: '전체' },
@@ -152,6 +158,8 @@ const OrderViewsPage = () => {
 
   // 진행중 탭 상태
   const [inProgressTab, setInProgressTab] = useState('')
+  // 완료 탭 상태
+  const [completedTab, setCompletedTab] = useState('')
 
   // 현재 선택된 탭 확인
   const getCurrentTab = () => {
@@ -268,6 +276,8 @@ const OrderViewsPage = () => {
     setOrderStatusFilter('all')
     setSelectedOrderStatus('')
     setSelectedOrders([])
+    setInProgressTab('')
+    setCompletedTab('')
 
     // 추가 필터들 리셋
     setOneDayScanFilter('all')
@@ -280,7 +290,12 @@ const OrderViewsPage = () => {
   // 상태별 카운트 계산
   const getStatusCounts = () => {
     if (!restoreData?.orders)
-      return { inProgress: 0, completed: 0, inProgressDetail: {} }
+      return {
+        inProgress: 0,
+        completed: 0,
+        inProgressDetail: {},
+        completedDetail: {},
+      }
 
     const inProgressStatuses = [
       'APPLY_COMPLETED',
@@ -292,15 +307,30 @@ const OrderViewsPage = () => {
       'RECOVERY_IN_PROGRESS',
       'POST_WAITING',
     ]
-    const completedStatuses = ['ALL_COMPLETED']
 
     const inProgressCount = restoreData.orders.filter((order) =>
       inProgressStatuses.includes(order.order_status)
     ).length
 
-    const completedCount = restoreData.orders.filter((order) =>
-      completedStatuses.includes(order.order_status)
+    // 완료 상태 세분화 계산
+    const allCompletedOrders = restoreData.orders.filter(
+      (order) => order.order_status === 'ALL_COMPLETED'
+    )
+
+    const fileCompletedCount = allCompletedOrders.filter(
+      (order) => !order.has_recovery_option
     ).length
+
+    const deliveryCompletedCount = allCompletedOrders.filter(
+      (order) => order.has_recovery_option
+    ).length
+
+    const cancelCount = restoreData.orders.filter(
+      (order) => order.order_status === 'CANCEL'
+    ).length
+
+    const completedCount =
+      fileCompletedCount + deliveryCompletedCount + cancelCount
 
     // 진행중 상세 카운트
     const inProgressDetail: Record<string, number> = {}
@@ -310,14 +340,23 @@ const OrderViewsPage = () => {
       ).length
     })
 
+    // 완료 상세 카운트
+    const completedDetail: Record<string, number> = {
+      FILE_COMPLETED: fileCompletedCount,
+      DELIVERY_COMPLETED: deliveryCompletedCount,
+      CANCEL: cancelCount,
+    }
+
     return {
       inProgress: inProgressCount,
       completed: completedCount,
       inProgressDetail,
+      completedDetail,
     }
   }
 
-  const { inProgress, completed, inProgressDetail } = getStatusCounts()
+  const { inProgress, completed, inProgressDetail, completedDetail } =
+    getStatusCounts()
 
   // 필터링된 주문 목록
   const getFilteredOrders = () => {
@@ -349,8 +388,28 @@ const OrderViewsPage = () => {
         break
       case 'completed':
         filteredOrders = filteredOrders.filter((order) =>
-          ['ALL_COMPLETED'].includes(order.order_status)
+          ['ALL_COMPLETED', 'CANCEL'].includes(order.order_status)
         )
+        // 완료 탭이 선택된 경우 해당 상태만 필터링
+        if (completedTab) {
+          if (completedTab === 'FILE_COMPLETED') {
+            filteredOrders = filteredOrders.filter(
+              (order) =>
+                order.order_status === 'ALL_COMPLETED' &&
+                !order.has_recovery_option
+            )
+          } else if (completedTab === 'DELIVERY_COMPLETED') {
+            filteredOrders = filteredOrders.filter(
+              (order) =>
+                order.order_status === 'ALL_COMPLETED' &&
+                order.has_recovery_option
+            )
+          } else if (completedTab === 'CANCEL') {
+            filteredOrders = filteredOrders.filter(
+              (order) => order.order_status === 'CANCEL'
+            )
+          }
+        }
         break
       default:
         // 전체는 필터링하지 않음
@@ -359,9 +418,21 @@ const OrderViewsPage = () => {
 
     // 주문 상태 필터링 (드롭다운 필터)
     if (isFilterOpen && selectedOrderStatus) {
-      filteredOrders = filteredOrders.filter(
-        (order) => order.order_status === selectedOrderStatus
-      )
+      if (selectedOrderStatus === 'FILE_COMPLETED') {
+        filteredOrders = filteredOrders.filter(
+          (order) =>
+            order.order_status === 'ALL_COMPLETED' && !order.has_recovery_option
+        )
+      } else if (selectedOrderStatus === 'DELIVERY_COMPLETED') {
+        filteredOrders = filteredOrders.filter(
+          (order) =>
+            order.order_status === 'ALL_COMPLETED' && order.has_recovery_option
+        )
+      } else {
+        filteredOrders = filteredOrders.filter(
+          (order) => order.order_status === selectedOrderStatus
+        )
+      }
     }
 
     // 원데이스캔 필터링
@@ -686,6 +757,7 @@ const OrderViewsPage = () => {
                 onChange={(e) => {
                   setOrderStatusFilter(e.target.value)
                   setInProgressTab('')
+                  setCompletedTab('')
                   setSelectedOrders([])
                 }}
                 className="text-blue-primary"
@@ -701,6 +773,7 @@ const OrderViewsPage = () => {
                 onChange={(e) => {
                   setOrderStatusFilter(e.target.value)
                   setInProgressTab('')
+                  setCompletedTab('')
                   setSelectedOrders([])
                 }}
                 className="text-blue-primary"
@@ -716,6 +789,7 @@ const OrderViewsPage = () => {
                 onChange={(e) => {
                   setOrderStatusFilter(e.target.value)
                   setInProgressTab('')
+                  setCompletedTab('')
                   setSelectedOrders([])
                 }}
                 className="text-blue-primary"
@@ -775,6 +849,35 @@ const OrderViewsPage = () => {
                 onClick={() => setInProgressTab(status.value)}
               >
                 {status.label} {inProgressDetail[status.value] || 0}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* 완료 상태 탭 바 */}
+        {orderStatusFilter === 'completed' && (
+          <div className="mb-4 flex items-center border-b border-gray-200">
+            <button
+              className={`px-4 py-2 text-sm font-medium transition-colors ${
+                completedTab === ''
+                  ? 'border-b-2 border-blue-500 text-blue-600'
+                  : 'text-gray-500 hover:text-gray-700'
+              }`}
+              onClick={() => setCompletedTab('')}
+            >
+              전체 {completed}
+            </button>
+            {COMPLETED_STATUSES.map((status) => (
+              <button
+                key={status.value}
+                className={`px-4 py-2 text-sm font-medium transition-colors ${
+                  completedTab === status.value
+                    ? 'border-b-2 border-blue-500 text-blue-600'
+                    : 'text-gray-500 hover:text-gray-700'
+                }`}
+                onClick={() => setCompletedTab(status.value)}
+              >
+                {status.label} {completedDetail[status.value] || 0}
               </button>
             ))}
           </div>

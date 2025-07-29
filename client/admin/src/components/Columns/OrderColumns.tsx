@@ -155,7 +155,8 @@ const OrderStatusDropdownHeader = ({
     { value: 'SCAN_COMPLETED', label: '스캔완료' },
     { value: 'RECOVERY_IN_PROGRESS', label: '복원작업' },
     { value: 'POST_WAITING', label: '택배대기' },
-    { value: 'ALL_COMPLETED', label: '작업완료' },
+    { value: 'FILE_COMPLETED', label: '파일 작업완료' },
+    { value: 'DELIVERY_COMPLETED', label: '택배 작업완료' },
     { value: 'CANCEL', label: '주문 취소' },
   ]
 
@@ -569,6 +570,14 @@ export const OrderColumns = ({
           const statusText = hasRecoveryOption
             ? '스캔완료 (복원상품있음)'
             : '스캔완료 (복원상품없음)'
+          return <span className="rounded px-2 py-1">{statusText}</span>
+        }
+
+        // ALL_COMPLETED 상태에서 복원 상품 유무에 따라 다른 텍스트 표시
+        if (status === 'ALL_COMPLETED') {
+          const statusText = hasRecoveryOption
+            ? '택배 작업완료'
+            : '파일 작업완료'
           return <span className="rounded px-2 py-1">{statusText}</span>
         }
 
