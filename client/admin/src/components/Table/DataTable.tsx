@@ -40,18 +40,15 @@ export const DataTable = <T,>({
     getSortedRowModel: getSortedRowModel(),
   })
 
-  // 정렬 아이콘 클릭 시 desc → asc → none 순서로 변경하는 함수
+  // 정렬 아이콘 클릭 시 desc → asc → desc 순서로 변경하는 함수 (정렬 해제 없음)
   const handleSortCycle = (header: Header<T, unknown>) => {
     const isSorted = header.column.getIsSorted() // 'asc' | 'desc' | false
-    // desc -> asc -> none 순으로
+    // desc -> asc -> desc 순으로 (정렬 해제 없음)
     if (isSorted === 'desc') {
       // desc -> asc
       header.column.toggleSorting(false) // 인자로 false 넣으면 asc
-    } else if (isSorted === 'asc') {
-      // asc -> none
-      header.column.clearSorting()
     } else {
-      // none -> desc
+      // asc 또는 none -> desc
       header.column.toggleSorting(true) // 인자로 true 넣으면 desc
     }
   }

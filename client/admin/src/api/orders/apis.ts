@@ -711,7 +711,7 @@ export const startPostWaiting = async (
 export const completeOrder = async (
   orderIds: string[]
 ): Promise<{
-  success: boolean
+  success: boolean 
   data: object
   error?: {
     code: number

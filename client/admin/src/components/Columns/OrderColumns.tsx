@@ -400,12 +400,38 @@ export const OrderColumns = ({
       accessorKey: 'order_date',
       header: '주문일',
       cell: ({ row }) => row.getValue('order_date') ?? '-',
+      sortingFn: (rowA, rowB) => {
+        const dateA = rowA.getValue('order_date') as string
+        const dateB = rowB.getValue('order_date') as string
+
+        // 값이 없는 경우를 맨 하단으로
+        if (!dateA && !dateB) return 0
+        if (!dateA) return 1
+        if (!dateB) return -1
+
+        // 날짜 비교
+        return new Date(dateA).getTime() - new Date(dateB).getTime()
+      },
+      enableSorting: true,
     },
     // 결제일
     {
       accessorKey: 'payment_date',
       header: '결제일',
       cell: ({ row }) => row.getValue('payment_date') ?? '-',
+      sortingFn: (rowA, rowB) => {
+        const dateA = rowA.getValue('payment_date') as string
+        const dateB = rowB.getValue('payment_date') as string
+
+        // 값이 없는 경우를 맨 하단으로
+        if (!dateA && !dateB) return 0
+        if (!dateA) return 1
+        if (!dateB) return -1
+
+        // 날짜 비교
+        return new Date(dateA).getTime() - new Date(dateB).getTime()
+      },
+      enableSorting: true,
     },
     // 예상금액
     {
@@ -415,6 +441,19 @@ export const OrderColumns = ({
         row.getValue('predicted_price')
           ? formatWon(row.getValue('predicted_price'))
           : '-',
+      sortingFn: (rowA, rowB) => {
+        const priceA = rowA.getValue('predicted_price') as number
+        const priceB = rowB.getValue('predicted_price') as number
+
+        // 값이 없는 경우를 맨 하단으로
+        if (!priceA && !priceB) return 0
+        if (!priceA) return 1
+        if (!priceB) return -1
+
+        // 금액 비교
+        return priceA - priceB
+      },
+      enableSorting: true,
     },
     // 결제금액
     {
@@ -424,6 +463,19 @@ export const OrderColumns = ({
         row.getValue('payment_amount')
           ? formatWon(row.getValue('payment_amount'))
           : '-',
+      sortingFn: (rowA, rowB) => {
+        const priceA = rowA.getValue('payment_amount') as number
+        const priceB = rowB.getValue('payment_amount') as number
+
+        // 값이 없는 경우를 맨 하단으로
+        if (!priceA && !priceB) return 0
+        if (!priceA) return 1
+        if (!priceB) return -1
+
+        // 금액 비교
+        return priceA - priceB
+      },
+      enableSorting: true,
     },
     // 상품수량
     {
@@ -464,9 +516,7 @@ export const OrderColumns = ({
               onMouseEnter={handleMouseEnter}
               onMouseLeave={handleMouseLeave}
             >
-              <CountRow
-                total_count={documents.total_count}
-              />
+              <CountRow total_count={documents.total_count} />
             </div>
             <DocumentListModal
               orderId={orderId}
@@ -477,6 +527,26 @@ export const OrderColumns = ({
           </div>
         )
       },
+      sortingFn: (rowA, rowB) => {
+        const documentsA = rowA.getValue('documents') as
+          | { total_count: number }
+          | undefined
+        const documentsB = rowB.getValue('documents') as
+          | { total_count: number }
+          | undefined
+
+        const countA = documentsA?.total_count
+        const countB = documentsB?.total_count
+
+        // 값이 없는 경우를 맨 하단으로
+        if (countA === undefined && countB === undefined) return 0
+        if (countA === undefined) return 1
+        if (countB === undefined) return -1
+
+        // 수량 비교
+        return (countA || 0) - (countB || 0)
+      },
+      enableSorting: true,
     },
     // 주문상태 (드롭다운 헤더)
     {
@@ -711,6 +781,19 @@ export const OrderColumns = ({
       accessorKey: 'pdf_send_date',
       header: 'PDF 발송일',
       cell: ({ row }) => row.getValue('pdf_send_date') ?? '-',
+      sortingFn: (rowA, rowB) => {
+        const dateA = rowA.getValue('pdf_send_date') as string
+        const dateB = rowB.getValue('pdf_send_date') as string
+
+        // 값이 없는 경우를 맨 하단으로
+        if (!dateA && !dateB) return 0
+        if (!dateA) return 1
+        if (!dateB) return -1
+
+        // 날짜 비교
+        return new Date(dateA).getTime() - new Date(dateB).getTime()
+      },
+      enableSorting: true,
     },
 
     // 원데이 스캔
