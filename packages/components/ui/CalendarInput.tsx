@@ -13,12 +13,28 @@ interface CalendarInputProps
   > {
   value?: Date | null
   onChange: (date: Date | null) => void
+  onManualInput?: (isManual: boolean) => void
+  onValidationError?: (message: string) => void
 }
 
 export const CalendarInput = forwardRef<HTMLInputElement, CalendarInputProps>(
-  ({ name, value, className, onChange, onFocus, onBlur, ...rest }, ref) => {
+  (
+    {
+      name,
+      value,
+      className,
+      onChange,
+      onFocus,
+      onBlur,
+      onManualInput,
+      onValidationError,
+      ...rest
+    },
+    ref
+  ) => {
     const [showCalendar, setShowCalendar] = useState(false)
     const [focused, setFocused] = useState(false)
+    const [inputValue, setInputValue] = useState('')
     const calendarRef = useRef<HTMLDivElement>(null)
 
     const formatDate = (date?: Date | null): string => {
@@ -29,6 +45,32 @@ export const CalendarInput = forwardRef<HTMLInputElement, CalendarInputProps>(
         return `${year}.${month}.${day}`
       }
       return ''
+    }
+
+    const parseDate = (dateString: string): Date | null => {
+      const dateRegex = /^\d{4}\.\d{2}\.\d{2}$/
+      if (!dateRegex.test(dateString)) {
+        return null
+      }
+
+      const [year, month, day] = dateString.split('.').map(Number)
+      const date = new Date(year, month - 1, day)
+
+      if (
+        date.getFullYear() !== year ||
+        date.getMonth() !== month - 1 ||
+        date.getDate() !== day
+      ) {
+        return null
+      }
+
+      return date
+    }
+
+    const validateDate = (date: Date): boolean => {
+      const today = new Date()
+      today.setHours(23, 59, 59, 999)
+      return date <= today
     }
 
     const handleFocus = (e: React.FocusEvent<HTMLInputElement>) => {
@@ -67,12 +109,42 @@ export const CalendarInput = forwardRef<HTMLInputElement, CalendarInputProps>(
             ref={ref}
             id={name}
             type="text"
-            value={formatDate(value)}
+            value={focused ? inputValue : formatDate(value)}
             placeholder="YYYY.MM.DD"
-            readOnly
             onClick={() => setShowCalendar(!showCalendar)}
-            onFocus={handleFocus}
+            onFocus={(e) => {
+              setInputValue(formatDate(value))
+              handleFocus(e)
+            }}
             onBlur={handleBlur}
+            onChange={(e) => {
+              const newValue = e.target.value
+              setInputValue(newValue)
+
+              // 수동 입력 상태 알림
+              onManualInput?.(true)
+
+              // 날짜 형식 검증
+              if (newValue.length === 10) {
+                const parsedDate = parseDate(newValue)
+                if (parsedDate) {
+                  if (validateDate(parsedDate)) {
+                    onChange(parsedDate)
+                    setInputValue('')
+                  } else {
+                    onValidationError?.(
+                      'OS오류 PU: 미래 날짜를 선택할 수 없습니다.'
+                    )
+                    setInputValue('')
+                  }
+                } else {
+                  onValidationError?.(
+                    'OS오류 PU: 날짜 형식이 올바르지 않습니다. 형식: yyyy.mm.dd'
+                  )
+                  setInputValue('')
+                }
+              }
+            }}
             className={cn(
               'placeholder-text-assistive body2 w-full appearance-none rounded-md border px-4 py-[14px] outline-none transition-all duration-200 md:rounded-lg md:px-[18px] md:py-3',
               {
@@ -105,7 +177,14 @@ export const CalendarInput = forwardRef<HTMLInputElement, CalendarInputProps>(
           <div ref={calendarRef} className="absolute top-full z-20 mt-1">
             <Calendar
               onChange={(selectedValue) => {
-                onChange(selectedValue as Date | null)
+                const selectedDate = selectedValue as Date | null
+                if (selectedDate && !validateDate(selectedDate)) {
+                  onValidationError?.(
+                    'OS오류 PU: 미래 날짜를 선택할 수 없습니다.'
+                  )
+                  return
+                }
+                onChange(selectedDate)
                 setShowCalendar(false)
               }}
               value={value}
