@@ -40,6 +40,9 @@ const createApiClient = (
                 await ky.post(apiFullUrl + '/auth/reissue/token')
               } catch (error) {
                 console.error(error)
+                fetch(apiFullUrl + '/auth/logout').then(() => {
+                  window.location.href = '/auth/login'
+                })
                 throw {
                   error: {
                     code: 401,
