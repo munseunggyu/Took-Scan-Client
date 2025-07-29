@@ -3,6 +3,7 @@ import type { Address } from '@/api/account'
 import type { RealDocument } from '@/api/orders'
 import { orderKeys, useGetOrderDetail } from '@/api/orders'
 import {
+  useCancelPayment,
   useDeleteOrder,
   usePatchOrderUserInfo,
   usePostOrderMemo,
@@ -71,7 +72,10 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
   const { data: orderDetailData } = useGetOrderDetail({ orderId })
   const { mutateAsync: deleteOrder } = useDeleteOrder()
   const { mutateAsync: postOrderMemo } = usePostOrderMemo(orderId)
-  const { openModal, closeModal } = useModal()
+  const {
+    openModal: openCancelPaymentModal,
+    closeModal: closeCancelPaymentModal,
+  } = useModal()
   const {
     openModal: openPaymentApplyModal,
     closeModal: closePaymentApplyModal,
@@ -208,6 +212,7 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
     resetForm()
   }
 
+  const { openModal, closeModal } = useModal()
   const handleCancelOrder = () => {
     openModal(
       <AdminAltModal
@@ -227,6 +232,22 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
   const handleOpenPaymentApplyModal = () => {
     openPaymentApplyModal(
       <PaymentApplyModal onClose={closePaymentApplyModal} orderId={orderId} />
+    )
+  }
+
+  const { mutateAsync: cancelPayment } = useCancelPayment()
+  const handleCancelPayment = () => {
+    openCancelPaymentModal(
+      <AdminAltModal
+        title="결제 취소"
+        image="/images/cancel-image.png"
+        description="업체 대기"
+        handleChangeOrderStatus={async () => {
+          await cancelPayment(orderId)
+          closeCancelPaymentModal()
+        }}
+        closeModal={closeCancelPaymentModal}
+      />
     )
   }
 
@@ -318,6 +339,13 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
                     onClick={handleOpenPaymentApplyModal}
                   >
                     수동 결제
+                  </AdminButton>
+                  <AdminButton
+                    className="w-[116px]"
+                    size="md"
+                    onClick={handleCancelPayment}
+                  >
+                    결제 취소
                   </AdminButton>
                 </>
               )}

@@ -7,6 +7,7 @@ import type {
   RealDocument,
 } from '.'
 import {
+  cancelPayment,
   deleteOrder,
   deletePdf,
   manualPdf,
@@ -372,6 +373,24 @@ export const useDeletePdf = () => {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (pdfId: string) => deletePdf(pdfId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: orderKeys.all,
+        type: 'all',
+      })
+    },
+    onError: (err) => {
+      console.error(err)
+      throw err
+    },
+  })
+}
+
+// 결제 취소
+export const useCancelPayment = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (orderId: string) => cancelPayment(orderId),
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: orderKeys.all,

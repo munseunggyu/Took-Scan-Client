@@ -738,3 +738,11 @@ export const deletePdf = async (pdfId: string): Promise<void> => {
   }
   return response.json()
 }
+
+// 관리자 결제 취소
+export const cancelPayment = async (orderId: string): Promise<void> => {
+  const response = await httpInstance.patch(
+    `admins/orders/${orderId}/cancel-payment`
+  )
+  return response.json()
+}
