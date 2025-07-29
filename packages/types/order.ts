@@ -21,17 +21,15 @@ export type ScanStatus =
 
 export type PaymentMethod =
   | 'CARD'
-  | 'VERTUAL_ACCOUNT'
-  | 'EASY_PAY' // 백엔드 확인 후 삭제 예정
-  | 'PHONE'
-  | 'ACCOUNT_TRANSFER'
-  | 'GIFT_VOUCHER'
+  | 'VIRTUAL_ACCOUNT'
   | 'EASY_PAYMENT'
+  | 'ACCOUNT_TRANSFER'
+  | 'ETC'
 
 export type EasyPaymentProvider =
   | 'TOSS_PAY'
   | 'NAVER_PAY'
-  | 'SAMSUNGP_AY'
+  | 'SAMSUNG_PAY'
   | 'APPLE_PAY'
   | 'L_PAY'
   | 'KAKAO_PAY'
