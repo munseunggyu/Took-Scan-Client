@@ -22,7 +22,7 @@ const menuItems = [
     path: '/notices', // 고유 path로 변경
     hasSubmenu: true,
   },
-  { name: '쿠폰목록', path: '/policy', hasSubmenu: false },
+  { name: '쿠폰목록', path: '/coupons', hasSubmenu: false },
   { name: '시스템 관리', path: '/system', hasSubmenu: false },
 ]
 
