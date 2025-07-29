@@ -18,12 +18,6 @@ interface Props {
   searchQuery: string
   startDate: string | null
   endDate: string | null
-  initialValues: {
-    searchType: string
-    searchQuery: string
-    startDate: string | null
-    endDate: string | null
-  }
   variant?: 'default' | 'inline'
   onSearch?: (params: {
     searchType: string
@@ -41,7 +35,6 @@ export const AdminSearchBar = ({
   searchQuery: initialSearchQuery,
   startDate: initialStartDate,
   endDate: initialEndDate,
-  initialValues,
   variant = 'default',
   onSearch,
   onReset,
@@ -69,25 +62,18 @@ export const AdminSearchBar = ({
   }, [initialSearchType, initialSearchQuery, initialStartDate, initialEndDate])
 
   const handleReset = () => {
-    // 내부 상태 초기화
-    setSearchType(initialValues.searchType)
-    setSearchQuery(initialValues.searchQuery)
-    setStartDate(
-      initialValues.startDate
-        ? new Date(initialValues.startDate.replace(/\./g, '-'))
-        : null
-    )
-    setEndDate(
-      initialValues.endDate
-        ? new Date(initialValues.endDate.replace(/\./g, '-'))
-        : null
-    )
+    // 내부 상태 초기화 - 모든 검색 조건 제거
+    setSearchType('all')
+    setSearchQuery('')
+    setStartDate(null)
+    setEndDate(null)
+    setDateRange('all')
 
     // form 값 초기화
-    setValue('searchType', initialValues.searchType)
-    setValue('searchQuery', initialValues.searchQuery)
-    setValue('startDate', initialValues.startDate)
-    setValue('endDate', initialValues.endDate)
+    setValue('searchType', 'all')
+    setValue('searchQuery', '')
+    setValue('startDate', null)
+    setValue('endDate', null)
 
     // 부모 컴포넌트의 onReset 호출
     onReset?.()

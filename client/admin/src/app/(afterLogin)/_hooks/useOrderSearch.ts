@@ -11,9 +11,9 @@ const initialSearchParams: OrderSearchType = {
   page: 1,
   size: 10,
   searchQuery: '',
-  startDate,
-  endDate,
-  searchType: 'order-date',
+  startDate: undefined,
+  endDate: undefined,
+  searchType: 'all',
   sort: 'order-date',
   direction: 'ASC',
 }

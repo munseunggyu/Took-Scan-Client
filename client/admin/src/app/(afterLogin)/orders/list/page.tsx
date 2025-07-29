@@ -411,21 +411,54 @@ const OrderViewsPage = () => {
     if (searchParams.searchQuery && searchParams.searchType) {
       const query = searchParams.searchQuery.toLowerCase()
       switch (searchParams.searchType) {
-        case 'orderNumber':
+        case 'order-number':
           filteredOrders = filteredOrders.filter((order) =>
             order.order_number.toLowerCase().includes(query)
           )
           break
-        case 'customerName':
+        case 'name':
           filteredOrders = filteredOrders.filter((order) =>
             order.name.toLowerCase().includes(query)
+          )
+          break
+        case 'document-name':
+          filteredOrders = filteredOrders.filter((order) =>
+            order.documents.documents.some((doc) =>
+              doc.name.toLowerCase().includes(query)
+            )
+          )
+          break
+        case 'tracking-number':
+          filteredOrders = filteredOrders.filter(
+            (order) =>
+              order.tracking_number?.toLowerCase().includes(query) || false
+          )
+          break
+        case 'email':
+          // email은 OrderOverView에 없으므로 API에서 처리
+          break
+        case 'phone-number':
+          // phone-number는 OrderOverView에 없으므로 API에서 처리
+          break
+        case 'address':
+          // address는 OrderOverView에 없으므로 API에서 처리
+          break
+        case 'memo':
+          filteredOrders = filteredOrders.filter(
+            (order) => order.memo?.toLowerCase().includes(query) || false
           )
           break
         case 'all':
           filteredOrders = filteredOrders.filter(
             (order) =>
               order.order_number.toLowerCase().includes(query) ||
-              order.name.toLowerCase().includes(query)
+              order.name.toLowerCase().includes(query) ||
+              order.documents.documents.some((doc) =>
+                doc.name.toLowerCase().includes(query)
+              ) ||
+              order.tracking_number?.toLowerCase().includes(query) ||
+              order.memo?.toLowerCase().includes(query) ||
+              false
           )
           break
       }
@@ -699,19 +732,19 @@ const OrderViewsPage = () => {
               label="주문 검색"
               options={[
                 { label: '전체', value: 'all' },
-                { label: '주문번호', value: 'orderNumber' },
-                { label: '고객명', value: 'customerName' },
+                { label: '주문번호', value: 'order-number' },
+                { label: '주문자', value: 'name' },
+                { label: '책이름', value: 'document-name' },
+                { label: '운송장번호', value: 'tracking-number' },
+                { label: '이메일', value: 'email' },
+                { label: '전화번호', value: 'phone-number' },
+                { label: '주소', value: 'address' },
+                { label: '메모', value: 'memo' },
               ]}
               searchType={searchParams.searchType || 'all'}
               searchQuery={searchParams.searchQuery || ''}
               startDate={searchParams.startDate || null}
               endDate={searchParams.endDate || null}
-              initialValues={{
-                searchType: 'all',
-                searchQuery: '',
-                startDate: null,
-                endDate: null,
-              }}
               onSearch={onSearch}
               onReset={onReset}
             />

@@ -349,14 +349,14 @@ export const Statics = () => {
               searchQuery=""
               startDate={startDate}
               endDate={endDate}
-              initialValues={{
-                searchType: '',
-                searchQuery: '',
-                startDate,
-                endDate,
-              }}
               variant="inline"
               onSearch={handleSearch}
+              onReset={() => {
+                setStartDate(defaultStart.format('YYYY.MM.DD'))
+                setEndDate(defaultEnd.format('YYYY.MM.DD'))
+                setError('')
+                refetch()
+              }}
             />
           </FormProvider>
         </div>
