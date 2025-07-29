@@ -1,11 +1,6 @@
 import type { Direction } from '@/types'
 import type { OrderSearchType } from '@/types/api'
-import { formatDate } from '@tookscan/components'
 import { create } from 'zustand'
-const startDate = formatDate(
-  new Date(new Date().setMonth(new Date().getMonth() - 1))
-)
-const endDate = formatDate(new Date())
 
 const initialSearchParams: OrderSearchType = {
   page: 1,

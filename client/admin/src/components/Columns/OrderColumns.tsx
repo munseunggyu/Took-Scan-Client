@@ -49,6 +49,56 @@ const getRecoveryOptionLabel = (option: string) => {
   }
 }
 
+// 문서 수량 셀 컴포넌트
+const DocumentCountCell = ({
+  documents,
+  orderId,
+}: {
+  documents: { total_count: number; documents: Document[] } | undefined
+  orderId: string
+}) => {
+  const [showDocumentModal, setShowDocumentModal] = useState(false)
+  const [modalPosition, setModalPosition] = useState({ x: 0, y: 0 })
+  const ref = useRef<HTMLDivElement>(null)
+
+  const handleMouseEnter = () => {
+    if (ref.current) {
+      const rect = ref.current.getBoundingClientRect()
+      let left = rect.left + window.scrollX
+      let top = rect.bottom + window.scrollY + 4
+      // 화면 오른쪽 오버플로우 방지
+      const modalWidth = 350
+      if (left + modalWidth > window.innerWidth - 16) {
+        left = window.innerWidth - modalWidth - 16
+      }
+      setModalPosition({ x: left, y: top })
+      setShowDocumentModal(true)
+    }
+  }
+  const handleMouseLeave = () => setShowDocumentModal(false)
+
+  if (!documents || typeof documents !== 'object') return <span>-</span>
+
+  return (
+    <div>
+      <div
+        ref={ref}
+        className="inline-block cursor-pointer"
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+      >
+        <CountRow total_count={documents.total_count} />
+      </div>
+      <DocumentListModal
+        orderId={orderId}
+        isOpen={showDocumentModal}
+        onClose={() => setShowDocumentModal(false)}
+        position={modalPosition}
+      />
+    </div>
+  )
+}
+
 // 문서 목록 모달 컴포넌트
 const DocumentListModal = ({
   orderId,
@@ -232,6 +282,106 @@ const OrderStatusDropdownHeader = ({
         </div>
       )}
     </>
+  )
+}
+
+// 메모 셀 컴포넌트
+const MemoCell = ({
+  memo,
+  isAsInProgress,
+  orderId,
+  openModal,
+  closeModal,
+  updateOrderMemoMutation,
+}: {
+  memo: string | undefined
+  isAsInProgress: boolean
+  orderId: string
+  openModal: (modal: React.ReactNode) => void
+  closeModal: () => void
+  updateOrderMemoMutation: {
+    mutate: (params: {
+      orderId: string
+      content: string
+      isAsInProgress: boolean
+    }) => void
+  }
+}) => {
+  const [showPreview, setShowPreview] = React.useState(false)
+  const [previewPos, setPreviewPos] = React.useState<{
+    x: number
+    y: number
+  }>({ x: 0, y: 0 })
+  const ref = React.useRef<HTMLDivElement>(null)
+
+  const handleMouseEnter = () => {
+    if (ref.current) {
+      const rect = ref.current.getBoundingClientRect()
+      let left = rect.left + window.scrollX
+      let top = rect.bottom + window.scrollY + 4
+      // 화면 오른쪽 오버플로우 방지
+      const tooltipWidth = 300
+      if (left + tooltipWidth > window.innerWidth - 16) {
+        left = window.innerWidth - tooltipWidth - 16
+      }
+      setPreviewPos({ x: left, y: top })
+      setShowPreview(true)
+    }
+  }
+  const handleMouseLeave = () => setShowPreview(false)
+
+  const handleEditClick = () => {
+    openModal(
+      <MemoEditModal
+        type="order"
+        id={orderId}
+        initialMemo={memo || ''}
+        initialIsAsInProgress={isAsInProgress}
+        onSave={(content, isAsInProgress) => {
+          updateOrderMemoMutation.mutate({
+            orderId,
+            content,
+            isAsInProgress: isAsInProgress || false,
+          })
+        }}
+        onClose={closeModal}
+      />
+    )
+  }
+
+  return (
+    <div
+      className="flex cursor-pointer items-center gap-2"
+      ref={ref}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+    >
+      {isAsInProgress && (
+        <span className="rounded bg-red-100 px-2 py-1 text-xs text-red-600">
+          AS 필요
+        </span>
+      )}
+      <span className="max-w-[100px] overflow-hidden text-ellipsis whitespace-nowrap">
+        {memo || '-'}
+      </span>
+      <button className="text-text-normal underline" onClick={handleEditClick}>
+        편집
+      </button>
+      {showPreview && memo && (
+        <div
+          style={{
+            position: 'fixed',
+            top: previewPos.y,
+            left: previewPos.x,
+            zIndex: 9999,
+            minWidth: 260,
+            maxWidth: 300,
+          }}
+        >
+          <MemoPreviewTooltip memo={memo} isAsInProgress={isAsInProgress} />
+        </div>
+      )}
+    </div>
   )
 }
 
@@ -488,45 +638,7 @@ export const OrderColumns = ({
           | undefined
         const orderId = row.original.order_id
 
-        const [showDocumentModal, setShowDocumentModal] = useState(false)
-        const [modalPosition, setModalPosition] = useState({ x: 0, y: 0 })
-        const ref = useRef<HTMLDivElement>(null)
-
-        const handleMouseEnter = () => {
-          if (ref.current) {
-            const rect = ref.current.getBoundingClientRect()
-            let left = rect.left + window.scrollX
-            let top = rect.bottom + window.scrollY + 4
-            // 화면 오른쪽 오버플로우 방지
-            const modalWidth = 350
-            if (left + modalWidth > window.innerWidth - 16) {
-              left = window.innerWidth - modalWidth - 16
-            }
-            setModalPosition({ x: left, y: top })
-            setShowDocumentModal(true)
-          }
-        }
-        const handleMouseLeave = () => setShowDocumentModal(false)
-
-        if (!documents || typeof documents !== 'object') return '-'
-        return (
-          <div>
-            <div
-              ref={ref}
-              className="inline-block cursor-pointer"
-              onMouseEnter={handleMouseEnter}
-              onMouseLeave={handleMouseLeave}
-            >
-              <CountRow total_count={documents.total_count} />
-            </div>
-            <DocumentListModal
-              orderId={orderId}
-              isOpen={showDocumentModal}
-              onClose={() => setShowDocumentModal(false)}
-              position={modalPosition}
-            />
-          </div>
-        )
+        return <DocumentCountCell documents={documents} orderId={orderId} />
       },
       sortingFn: (rowA, rowB) => {
         const documentsA = rowA.getValue('documents') as
@@ -832,87 +944,15 @@ export const OrderColumns = ({
         const memo = row.getValue('memo') as string | undefined
         const orderId = row.original.order_id
 
-        const [showPreview, setShowPreview] = React.useState(false)
-        const [previewPos, setPreviewPos] = React.useState<{
-          x: number
-          y: number
-        }>({ x: 0, y: 0 })
-        const ref = React.useRef<HTMLDivElement>(null)
-
-        const handleMouseEnter = () => {
-          if (ref.current) {
-            const rect = ref.current.getBoundingClientRect()
-            let left = rect.left + window.scrollX
-            let top = rect.bottom + window.scrollY + 4
-            // 화면 오른쪽 오버플로우 방지
-            const tooltipWidth = 300
-            if (left + tooltipWidth > window.innerWidth - 16) {
-              left = window.innerWidth - tooltipWidth - 16
-            }
-            setPreviewPos({ x: left, y: top })
-            setShowPreview(true)
-          }
-        }
-        const handleMouseLeave = () => setShowPreview(false)
-
-        const handleEditClick = () => {
-          openModal(
-            <MemoEditModal
-              type="order"
-              id={orderId}
-              initialMemo={memo || ''}
-              initialIsAsInProgress={isAsInProgress}
-              onSave={(content, isAsInProgress) => {
-                updateOrderMemoMutation.mutate({
-                  orderId,
-                  content,
-                  isAsInProgress: isAsInProgress || false,
-                })
-              }}
-              onClose={closeModal}
-            />
-          )
-        }
-
         return (
-          <div
-            className="flex cursor-pointer items-center gap-2"
-            ref={ref}
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-          >
-            {isAsInProgress && (
-              <span className="rounded bg-red-100 px-2 py-1 text-xs text-red-600">
-                AS 필요
-              </span>
-            )}
-            <span className="max-w-[100px] overflow-hidden text-ellipsis whitespace-nowrap">
-              {memo || '-'}
-            </span>
-            <button
-              className="text-text-normal underline"
-              onClick={handleEditClick}
-            >
-              편집
-            </button>
-            {showPreview && memo && (
-              <div
-                style={{
-                  position: 'fixed',
-                  top: previewPos.y,
-                  left: previewPos.x,
-                  zIndex: 9999,
-                  minWidth: 260,
-                  maxWidth: 300,
-                }}
-              >
-                <MemoPreviewTooltip
-                  memo={memo}
-                  isAsInProgress={isAsInProgress}
-                />
-              </div>
-            )}
-          </div>
+          <MemoCell
+            memo={memo}
+            isAsInProgress={isAsInProgress}
+            orderId={orderId}
+            openModal={openModal}
+            closeModal={closeModal}
+            updateOrderMemoMutation={updateOrderMemoMutation}
+          />
         )
       },
     }

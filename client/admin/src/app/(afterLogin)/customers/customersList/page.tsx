@@ -135,7 +135,6 @@ const CustomersList = () => {
             searchQuery={formValues.searchQuery}
             startDate={formValues.startDate}
             endDate={formValues.endDate}
-            initialValues={initialValues}
           />
           <div className="mt-[48px] flex flex-col gap-4">
             <div className="flex items-center justify-between">

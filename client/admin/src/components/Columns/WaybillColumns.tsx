@@ -8,6 +8,71 @@ import React from 'react'
 import { OrderStatusTag } from '../../../../../packages/components/ui/Tag/OrderPaymentsTag'
 import { usePhoneFormatter } from './usePhoneFormatter'
 
+// 전화번호 셀 컴포넌트
+const PhoneCell = ({ phone }: { phone: string }) => {
+  const { formatPhoneNumber } = usePhoneFormatter()
+  return <div>{formatPhoneNumber(String(phone))}</div>
+}
+
+// 운송장 셀 컴포넌트
+const WaybillCell = ({
+  row,
+}: {
+  row: { original: { delivery_id: number } }
+}) => {
+  const { openModal, closeModal } = useModal()
+
+  const handleOpenModal = () => {
+    openModal(
+      <TrackingEditModal
+        initialValue=""
+        onClose={closeModal}
+        onConfirm={async (newValue: string) => {
+          const trackingNumber = Number(newValue)
+          if (isNaN(trackingNumber)) {
+            alert('운송장번호는 숫자여야 합니다.')
+            return
+          }
+
+          try {
+            const deliveryId = row.original.delivery_id
+            if (!deliveryId) {
+              alert('deliveryId가 없습니다.')
+              return
+            }
+
+            await patchTracking(deliveryId, {
+              tracking_number: trackingNumber,
+            })
+
+            closeModal()
+          } catch (error) {
+            alert('운송장 번호 업데이트 실패')
+          }
+        }}
+      />
+    )
+  }
+
+  return (
+    <div className="flex justify-end">
+      <Button variant="primary" size="sm" onClick={handleOpenModal}>
+        <div className="flex items-center gap-2">
+          등록하기
+          <span style={{ overflow: 'visible', display: 'inline-block' }}>
+            <Icon
+              id="pencil"
+              width={27}
+              height={26}
+              className="text-gray-900"
+            />
+          </span>
+        </div>
+      </Button>
+    </div>
+  )
+}
+
 const TrackingEditModal = ({
   initialValue,
   onClose,
@@ -100,9 +165,8 @@ export const WaybillColumns: ColumnDef<Option>[] = [
     header: '전화번호',
     enableSorting: false,
     cell: ({ row }) => {
-      const { formatPhoneNumber } = usePhoneFormatter() // 훅 사용
       const rawPhone = row.getValue('phone')
-      return <div>{formatPhoneNumber(String(rawPhone))}</div>
+      return <PhoneCell phone={String(rawPhone)} />
     },
   },
   {
@@ -116,56 +180,7 @@ export const WaybillColumns: ColumnDef<Option>[] = [
     header: '운송장번호',
     enableSorting: false,
     cell: ({ row }) => {
-      const { openModal, closeModal } = useModal()
-
-      const handleOpenModal = () => {
-        openModal(
-          <TrackingEditModal
-            initialValue=""
-            onClose={closeModal}
-            onConfirm={async (newValue: string) => {
-              const trackingNumber = Number(newValue)
-              if (isNaN(trackingNumber)) {
-                alert('운송장번호는 숫자여야 합니다.')
-                return
-              }
-
-              try {
-                const deliveryId = row.original.delivery_id
-                if (!deliveryId) {
-                  alert('deliveryId가 없습니다.')
-                  return
-                }
-
-                await patchTracking(deliveryId, {
-                  tracking_number: trackingNumber,
-                })
-
-                closeModal()
-              } catch (error) {
-                alert('운송장 번호 업데이트 실패')
-              }
-            }}
-          />
-        )
-      }
-      return (
-        <div className="flex justify-end">
-          <Button variant="primary" size="sm" onClick={handleOpenModal}>
-            <div className="flex items-center gap-2">
-              등록하기
-              <span style={{ overflow: 'visible', display: 'inline-block' }}>
-                <Icon
-                  id="pencil"
-                  width={27}
-                  height={26}
-                  className="text-gray-900"
-                />
-              </span>
-            </div>
-          </Button>
-        </div>
-      )
+      return <WaybillCell row={row} />
     },
   },
 ]

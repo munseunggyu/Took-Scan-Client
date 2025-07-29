@@ -52,24 +52,6 @@ export const AdminSearchBar = ({
   const [isManualDateInput, setIsManualDateInput] = useState(false)
   const { setValue } = useFormContext()
 
-  // 날짜 검증 함수들
-  const validateDate = (
-    date: Date
-  ): { isValid: boolean; errorMessage?: string } => {
-    const today = new Date()
-    today.setHours(23, 59, 59, 999) // 오늘 날짜의 마지막 시간
-
-    // 미래 날짜 체크
-    if (date > today) {
-      return {
-        isValid: false,
-        errorMessage: 'OS오류 PU: 미래 날짜를 선택할 수 없습니다.',
-      }
-    }
-
-    return { isValid: true }
-  }
-
   const validateDateRange = (
     start: Date | null,
     end: Date | null
@@ -93,35 +75,6 @@ export const AdminSearchBar = ({
       return {
         isValid: false,
         errorMessage: 'OS오류 PU: 최근 1년 자료만 조회 가능합니다.',
-      }
-    }
-
-    return { isValid: true }
-  }
-
-  const validateDateFormat = (
-    dateString: string
-  ): { isValid: boolean; errorMessage?: string } => {
-    const dateRegex = /^\d{4}\.\d{2}\.\d{2}$/
-    if (!dateRegex.test(dateString)) {
-      return {
-        isValid: false,
-        errorMessage:
-          'OS오류 PU: 날짜 형식이 올바르지 않습니다. 형식: yyyy.mm.dd',
-      }
-    }
-
-    const [year, month, day] = dateString.split('.').map(Number)
-    const date = new Date(year, month - 1, day)
-
-    if (
-      date.getFullYear() !== year ||
-      date.getMonth() !== month - 1 ||
-      date.getDate() !== day
-    ) {
-      return {
-        isValid: false,
-        errorMessage: 'OS오류 PU: 유효하지 않은 날짜입니다.',
       }
     }
 

@@ -10,6 +10,66 @@ import { useState } from 'react'
 import { useFormContext } from 'react-hook-form'
 import { usePhoneFormatter } from './usePhoneFormatter'
 
+// 메모 셀 컴포넌트
+const MemoCell = ({
+  memo,
+  customerId,
+}: {
+  memo: string
+  customerId: string
+}) => {
+  const [tooltip, setTooltip] = useState(false)
+  const { openModal, closeModal } = useModal()
+
+  const handleEditClick = () => {
+    openModal(
+      <MemoEditModal
+        type="customer"
+        id={customerId}
+        onSave={() => {
+          // 고객 메모는 모달 내부에서 처리됨
+        }}
+        onClose={closeModal}
+      />
+    )
+  }
+
+  return (
+    <div className="flex items-center justify-between">
+      <div> </div>
+      <Tooltip
+        isVisible={tooltip}
+        setIsVisible={setTooltip}
+        tooltipBtn={
+          <div
+            onMouseEnter={() => setTooltip(true)}
+            onMouseLeave={() => setTooltip(false)}
+            className="max-w-[100px] overflow-hidden text-ellipsis whitespace-nowrap"
+          >
+            {memo}
+          </div>
+        }
+      >
+        <div className="space-y-3 px-5 py-4">
+          <div className="h3 flex items-center justify-between">
+            메모 미리보기{' '}
+            <button onClick={() => setTooltip(false)}>
+              <Icon id="close" width={16} height={16} />
+            </button>
+          </div>
+          <pre className="body3 text-text-normal">{memo}</pre>
+        </div>
+      </Tooltip>
+      <button
+        className="text-text-alternative underline"
+        onClick={handleEditClick}
+      >
+        편집
+      </button>
+    </div>
+  )
+}
+
 // 상수 정의
 const PROVIDER_LABELS = {
   DEFAULT: '툭스캔',
@@ -39,58 +99,9 @@ export const CustomerColumn = (): ColumnDef<Customer>[] => {
   }
 
   const renderMemoCell = ({ row }: { row: Row<Customer> }) => {
-    const [tooltip, setTooltip] = useState(false)
-    const { openModal, closeModal } = useModal()
-
-    const handleEditClick = () => {
-      openModal(
-        <MemoEditModal
-          type="customer"
-          id={row.original.id}
-          onSave={() => {
-            // 고객 메모는 모달 내부에서 처리됨
-          }}
-          onClose={closeModal}
-        />
-      )
-    }
-
     const memoValue = (row.getValue('memo') as string) ?? '-'
 
-    return (
-      <div className="flex items-center justify-between">
-        <div> </div>
-        <Tooltip
-          isVisible={tooltip}
-          setIsVisible={setTooltip}
-          tooltipBtn={
-            <div
-              onMouseEnter={() => setTooltip(true)}
-              onMouseLeave={() => setTooltip(false)}
-              className="max-w-[100px] overflow-hidden text-ellipsis whitespace-nowrap"
-            >
-              {memoValue}
-            </div>
-          }
-        >
-          <div className="space-y-3 px-5 py-4">
-            <div className="h3 flex items-center justify-between">
-              메모 미리보기{' '}
-              <button onClick={() => setTooltip(false)}>
-                <Icon id="close" width={16} height={16} />
-              </button>
-            </div>
-            <pre className="body3 text-text-normal">{memoValue}</pre>
-          </div>
-        </Tooltip>
-        <button
-          className="text-text-alternative underline"
-          onClick={handleEditClick}
-        >
-          편집
-        </button>
-      </div>
-    )
+    return <MemoCell memo={memoValue} customerId={row.original.id} />
   }
 
   const renderActionCell = ({ row }: { row: Row<Customer> }) => {

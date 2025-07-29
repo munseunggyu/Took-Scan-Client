@@ -99,12 +99,7 @@ const NoticeViewsPage = () => {
               searchQuery={searchParams.get('search') || ''}
               startDate={searchParams.get('startDate') || null}
               endDate={searchParams.get('endDate') || null}
-              initialValues={{
-                searchType: 'all',
-                searchQuery: '',
-                startDate: null,
-                endDate: null,
-              }}
+
               onSearch={onSearch}
               onReset={onReset}
             />

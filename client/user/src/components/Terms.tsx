@@ -3,52 +3,52 @@ import { TermsType } from '@tookscan/types'
 import React from 'react'
 
 export const PrivacyContent = () => (
-  <div>
+    <div>
     <p className="btn1">
       툭스캔(이하 "사업자")은 서비스 제공을 위해 다음과 같이 개인정보를
       수집·이용하며, 관련 법령을 준수하여 안전하게 보호하고 있습니다.
     </p>
 
-    <div className="body2">
+        <div className="body2">
       제1조 (개인정보의 수집 및 이용 목적) <br />
-      사업자는 다음의 목적으로 고객의 개인정보를 수집·이용합니다.
+          사업자는 다음의 목적으로 고객의 개인정보를 수집·이용합니다.
       <ol className="list-decimal pl-5">
-        <li>
-          회원 가입 및 관리
+            <li>
+              회원 가입 및 관리
           <ul className="mt-1 list-disc pl-5">
             <li>회원제 서비스 제공, 본인 확인, 계정 관리, 고객 문의 응대</li>
           </ul>
-        </li>
-        <li>
-          서비스 제공 및 운영
+            </li>
+            <li>
+              서비스 제공 및 운영
           <ul className="mt-1 list-disc pl-5">
             <li>비대면 스캔 서비스 이용, 결제 처리, 주문 및 요청 사항 처리</li>
             <li>스캔 완료 후 원본 도서의 반송 및 배송 서비스 제공</li>
           </ul>
-        </li>
-        <li>
-          보안 및 부정 이용 방지
+            </li>
+            <li>
+              보안 및 부정 이용 방지
           <ul className="mt-1 list-disc pl-5">
             <li>비정상적인 서비스 이용 방지 및 계정 도용 예방</li>
           </ul>
-        </li>
-        <li>
-          법적 의무 준수
+            </li>
+            <li>
+              법적 의무 준수
           <ul className="mt-1 list-disc pl-5">
             <li>관계 법령 및 수사기관 요청에 따른 법적 준수</li>
           </ul>
-        </li>
-        <li>
-          신규 서비스 개발 및 통합 운영
+            </li>
+            <li>
+              신규 서비스 개발 및 통합 운영
           <ul className="mt-1 list-disc pl-5">
             <li>
               사업자가 서비스 확장 또는 신규 서비스와의 통합 시 기존 회원 정보를
               연계하여 제공 가능
             </li>
           </ul>
-        </li>
-      </ol>
-    </div>
+            </li>
+          </ol>
+        </div>
 
     <div className="body2">
       제2조 (수집하는 개인정보 항목 및 수집 방법) <br />
@@ -57,260 +57,260 @@ export const PrivacyContent = () => (
       <ol>
         <li>
           수집하는 개인정보 항목
-          {/* --- 표 시작 --- */}
-          <div className="my-4">
-            <table className="w-full border-collapse overflow-hidden whitespace-normal rounded-lg border border-gray-300">
-              <thead>
-                <tr className="bg-gray-100">
-                  <th className="btn2 border border-gray-300 px-2 py-1">
-                    구분
-                  </th>
-                  <th className="btn2 border border-gray-300 px-2 py-1">
-                    유형
-                  </th>
-                  <th className="btn2 border border-gray-300 px-2 py-1">
-                    수집 목적
-                  </th>
-                  <th className="btn2 border border-gray-300 px-2 py-1">
-                    필수 수집항목
-                  </th>
-                  <th className="btn2 border border-gray-300 px-2 py-1">
-                    선택 수집항목
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="whitespace-normal">
-                <tr>
-                  <td
-                    className="btn2 border border-gray-300 bg-gray-50 px-2 py-1"
-                    rowSpan={1}
-                  >
+            {/* --- 표 시작 --- */}
+            <div className="my-4">
+              <table className="w-full border-collapse overflow-hidden whitespace-normal rounded-lg border border-gray-300">
+                <thead>
+                  <tr className="bg-gray-100">
+                    <th className="btn2 border border-gray-300 px-2 py-1">
+                      구분
+                    </th>
+                    <th className="btn2 border border-gray-300 px-2 py-1">
+                      유형
+                    </th>
+                    <th className="btn2 border border-gray-300 px-2 py-1">
+                      수집 목적
+                    </th>
+                    <th className="btn2 border border-gray-300 px-2 py-1">
+                      필수 수집항목
+                    </th>
+                    <th className="btn2 border border-gray-300 px-2 py-1">
+                      선택 수집항목
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="whitespace-normal">
+                  <tr>
+                    <td
+                      className="btn2 border border-gray-300 bg-gray-50 px-2 py-1"
+                      rowSpan={1}
+                    >
                     회원 가입
-                  </td>
+                    </td>
                   <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    회원가입 <br /> (자사)
-                  </td>
+                        회원가입 <br /> (자사)
+                    </td>
                   <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    회원가입 확인 및 관리, 이용자 식별
-                  </td>
+                        회원가입 확인 및 관리, 이용자 식별
+                    </td>
                   <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    아이디, 비밀번호, 이메일
-                  </td>
+                        아이디, 비밀번호, 이메일
+                    </td>
                   <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                     -
-                  </td>
-                </tr>
-                <tr>
-                  <td
-                    className="btn2 border border-gray-300 bg-gray-50 px-2 py-1"
-                    rowSpan={3}
-                  >
-                    SNS 간편 로그인
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      className="btn2 border border-gray-300 bg-gray-50 px-2 py-1"
+                      rowSpan={3}
+                    >
+                      SNS 간편 로그인
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                     회원가입 <br /> (카카오)
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    SNS 계정 연동 및 로그인 편의 제공
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    (1) 고유ID (2) 이름(실명) (3) 이메일 주소
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    성별, 출생연도
-                  </td>
-                </tr>
-                <tr>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      SNS 계정 연동 및 로그인 편의 제공
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      (1) 고유ID (2) 이름(실명) (3) 이메일 주소
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      성별, 출생연도
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                     회원가입 <br /> (네이버)
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    SNS 계정 연동 및 로그인 편의 제공
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    (1) 고유ID (2) 이름(실명) (3) 이메일 주소
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    성별, 출생연도
-                  </td>
-                </tr>
-                <tr>
-                  <td className="!caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      SNS 계정 연동 및 로그인 편의 제공
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      (1) 고유ID (2) 이름(실명) (3) 이메일 주소
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      성별, 출생연도
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="!caption1 text-text-alternative border border-gray-300 px-2 py-1">
                     회원가입 <br /> (구글)
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    SNS 계정 연동 및 로그인 편의 제공
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    (1) 고유ID (2) 이름(실명) (3) 이메일 주소 (4) 성별 (5)
-                    출생연도
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    -
-                  </td>
-                </tr>
-                <tr>
-                  <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
-                    아이디/비밀번호 찾기
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    -
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    아이디 및 비밀번호 복구
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    아이디/이메일 주소/전화번호, 이름
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    -
-                  </td>
-                </tr>
-                <tr>
-                  <td
-                    className="btn2 border border-gray-300 bg-gray-50 px-2 py-1"
-                    rowSpan={3}
-                  >
-                    주문 및 결제
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    주문 시
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    PDF 전달, 서비스 이행, 고객 요청 사항 반영
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    주문자 정보(이름, 휴대전화번호, 이메일)
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    -
-                  </td>
-                </tr>
-                <tr>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    결제 시
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    카드 결제, 무통장 입금, 카카오페이, 토스페이 결제
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    ID, 주문내역, 결제정보
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    -
-                  </td>
-                </tr>
-                <tr>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    환불 시
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    결제 취소금액 환불
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    은행명, 계좌번호, 예금주
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    -
-                  </td>
-                </tr>
-                <tr>
-                  <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
-                    파일 업로드
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    PDF 파일
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    고객 요청 서비스 수행
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    고객이 스캔을 원하는 책 또는 종이
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    -
-                  </td>
-                </tr>
-                <tr>
-                  <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
-                    고객상담
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    -
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    주문내역 조회, 고객 요청 대응
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    이름, 이메일, 휴대전화번호, 주소, 제공한 자료
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    -
-                  </td>
-                </tr>
-                <tr>
-                  <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
-                    마케팅(선택)
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    -
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    광고 및 이벤트, 광고성 메시지
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    -
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    이름, 이메일주소, 휴대전화번호
-                  </td>
-                </tr>
-                <tr>
-                  <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
-                    배송지 정보
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    반송 요청 시
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    스캔된 원본 도서 반송 및 배송 서비스 제공
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    수령인 이름, 휴대전화번호, 배송 주소
-                  </td>
-                  <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
-                    -
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      SNS 계정 연동 및 로그인 편의 제공
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      (1) 고유ID (2) 이름(실명) (3) 이메일 주소 (4) 성별 (5)
+                      출생연도
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
+                      아이디/비밀번호 찾기
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      아이디 및 비밀번호 복구
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      아이디/이메일 주소/전화번호, 이름
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      className="btn2 border border-gray-300 bg-gray-50 px-2 py-1"
+                      rowSpan={3}
+                    >
+                      주문 및 결제
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      주문 시
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      PDF 전달, 서비스 이행, 고객 요청 사항 반영
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      주문자 정보(이름, 휴대전화번호, 이메일)
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      결제 시
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      카드 결제, 무통장 입금, 카카오페이, 토스페이 결제
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      ID, 주문내역, 결제정보
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      환불 시
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      결제 취소금액 환불
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      은행명, 계좌번호, 예금주
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
+                      파일 업로드
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      PDF 파일
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      고객 요청 서비스 수행
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      고객이 스캔을 원하는 책 또는 종이
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
+                      고객상담
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      주문내역 조회, 고객 요청 대응
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      이름, 이메일, 휴대전화번호, 주소, 제공한 자료
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
+                      마케팅(선택)
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      광고 및 이벤트, 광고성 메시지
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      이름, 이메일주소, 휴대전화번호
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
+                      배송지 정보
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      반송 요청 시
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      스캔된 원본 도서 반송 및 배송 서비스 제공
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      수령인 이름, 휴대전화번호, 배송 주소
+                    </td>
+                    <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
+                      -
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
         </li>
-        <li>
-          개인정보 수집 방법
-          <ul>
-            <li>홈페이지(회원가입, 서비스 신청)</li>
-            <li>고객 문의 및 상담 시 직접 입력</li>
-            <li>자동 수집(쿠키, 로그 파일 등)</li>
-          </ul>
-        </li>
-      </ol>
-    </div>
+            <li>
+              개인정보 수집 방법
+              <ul>
+                <li>홈페이지(회원가입, 서비스 신청)</li>
+                <li>고객 문의 및 상담 시 직접 입력</li>
+                <li>자동 수집(쿠키, 로그 파일 등)</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
 
     <div className="body2">
-      제3조 (개인정보의 보유 및 이용 기간 및 정기 삭제 정책)
+            제3조 (개인정보의 보유 및 이용 기간 및 정기 삭제 정책)
       <ol className="list-decimal pl-5">
-        <li>
+            <li>
           사업자는 원칙적으로 개인정보 이용 목적이 달성되면 즉시 파기합니다.
-        </li>
-        <li>
-          다만, 관련 법령에 따라 일정 기간 보관해야 하는 경우 다음과 같이
-          보관됩니다.
+            </li>
+            <li>
+              다만, 관련 법령에 따라 일정 기간 보관해야 하는 경우 다음과 같이
+              보관됩니다.
         </li>
       </ol>
       <div className="my-4">
         <table className="w-full border-collapse overflow-hidden whitespace-normal rounded-lg border border-gray-300">
-          <thead>
+                  <thead>
             <tr className="bg-gray-100">
               <th className="btn2 border border-gray-300 px-2 py-1">
                 보유 항목
@@ -321,8 +321,8 @@ export const PrivacyContent = () => (
               <th className="btn2 border border-gray-300 px-2 py-1">
                 법적 근거
               </th>
-            </tr>
-          </thead>
+                    </tr>
+                  </thead>
           <tbody className="whitespace-normal">
             <tr>
               <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
@@ -334,30 +334,30 @@ export const PrivacyContent = () => (
               <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                 전자상거래법
               </td>
-            </tr>
+                    </tr>
             <tr>
               <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
-                대금 결제 및 재화 공급 기록
-              </td>
+                        대금 결제 및 재화 공급 기록
+                      </td>
               <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                 5년
               </td>
               <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                 전자상거래법
               </td>
-            </tr>
+                    </tr>
             <tr>
               <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
-                소비자 불만 및 분쟁 처리 기록
-              </td>
+                        소비자 불만 및 분쟁 처리 기록
+                      </td>
               <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                 3년
               </td>
               <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                 전자상거래법
               </td>
-            </tr>
-            <tr>
+                    </tr>
+                    <tr>
               <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
                 웹사이트 방문 기록
               </td>
@@ -367,25 +367,25 @@ export const PrivacyContent = () => (
               <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                 통신비밀보호법
               </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
       <div className="body2">저작권 보호를 위한 정기적 스캔 파일 삭제 </div>
       <ul className="mt-1 list-disc pl-5">
         <li>
           사업자는 저작권법을 준수하기 위해 스캔된 파일을 정기적으로 삭제합니다.
-        </li>
+            </li>
         <li>
           스캔된 파일은 고객이 서비스 이용을 완료한 후 최대 14일 이내에 서버에서
           완전 삭제됩니다.
         </li>
         <li>
           사업자는 불법적으로 스캔된 파일에 대한 책임을 지지 않으며, 모든 책임은
-          고객에게 있습니다.
+            고객에게 있습니다.
         </li>
       </ul>
-    </div>
+        </div>
 
     <div className="body2">
       제4조 (개인정보 제공 및 위탁처리)
@@ -395,17 +395,17 @@ export const PrivacyContent = () => (
           <ul className="mt-1 list-disc pl-5">
             <li>
               사업자는 고객의 개인정보를 원칙적으로 외부에 제공하지 않습니다.
+                </li>
+                <li>
+              단, 법적 의무에 따라 수사기관 요청이 있을 경우 제공될 수 있습니다.
+                </li>
+              </ul>
             </li>
             <li>
-              단, 법적 의무에 따라 수사기관 요청이 있을 경우 제공될 수 있습니다.
-            </li>
-          </ul>
-        </li>
-        <li>
           개인정보 처리 위탁업체
           <div className="my-4">
             <table className="w-full border-collapse overflow-hidden whitespace-normal rounded-lg border border-gray-300">
-              <thead>
+                  <thead>
                 <tr className="bg-gray-100">
                   <th className="btn2 border border-gray-300 px-2 py-1">
                     위탁업무 내용
@@ -413,8 +413,8 @@ export const PrivacyContent = () => (
                   <th className="btn2 border border-gray-300 px-2 py-1">
                     수탁업체
                   </th>
-                </tr>
-              </thead>
+                    </tr>
+                  </thead>
               <tbody className="whitespace-normal">
                 <tr>
                   <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
@@ -423,24 +423,24 @@ export const PrivacyContent = () => (
                   <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                     토스페이먼츠
                   </td>
-                </tr>
+                    </tr>
                 <tr>
                   <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
-                    카카오 알림톡 및 문자 발송
-                  </td>
+                        카카오 알림톡 및 문자 발송
+                      </td>
                   <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                     솔라피
                   </td>
-                </tr>
+                    </tr>
                 <tr>
                   <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
-                    데이터 저장 및 서버 관리
-                  </td>
+                        데이터 저장 및 서버 관리
+                      </td>
                   <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                     AWS
                   </td>
-                </tr>
-                <tr>
+                    </tr>
+                    <tr>
                   <td className="btn2 border border-gray-300 bg-gray-50 px-2 py-1">
                     배송 서비스
                   </td>
@@ -455,13 +455,13 @@ export const PrivacyContent = () => (
                   <td className="caption1 text-text-alternative border border-gray-300 px-2 py-1">
                     빠른발
                   </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </li>
-      </ol>
-    </div>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+          </ol>
+        </div>
 
     <div className="body2">
       제5조 (정보성 카카오톡 알림톡 발송 동의)
@@ -469,361 +469,361 @@ export const PrivacyContent = () => (
         <li>
           고객은 서비스 운영 및 원활한 이용을 위해 정보성 카카오톡 알림톡을
           수신할 수 있습니다.
-        </li>
+            </li>
         <li>알림톡 발송 목적</li>
         <ul className="mt-1 list-disc pl-5">
-          <li>회원가입 및 본인 확인 안내</li>
-          <li>주문 및 결제 내역 확인, 배송 상태 알림</li>
-          <li>서비스 이용 관련 주요 공지사항 및 업데이트</li>
-          <li>고객 문의 및 상담 처리 관련 안내</li>
-        </ul>
+                <li>회원가입 및 본인 확인 안내</li>
+                <li>주문 및 결제 내역 확인, 배송 상태 알림</li>
+                <li>서비스 이용 관련 주요 공지사항 및 업데이트</li>
+                <li>고객 문의 및 상담 처리 관련 안내</li>
+              </ul>
 
-        <li>
+            <li>
           정보성 알림톡은 광고 목적이 아닌 필수 서비스 안내를 위한 메시지로,
           회원이 서비스 이용을 원할 경우 수신 동의가 필요합니다.
-        </li>
-        <li>회원은 고객센터를 통해 알림톡 수신을 거부할 수 있습니다.</li>
-        <li>
+            </li>
+            <li>회원은 고객센터를 통해 알림톡 수신을 거부할 수 있습니다.</li>
+            <li>
           단, 수신 거부 시 주문·배송 안내 등 서비스 이용이 제한될 수 있습니다.
-        </li>
-      </ol>
+            </li>
+          </ol>
       <div className="body2">
         제6조 (동의 거부에 대한 안내)
-        <ol>
-          <li>
-            고객은 본 개인정보 수집 및 이용에 대한 동의를 거부할 권리가
-            있습니다.
-          </li>
-          <li>
+          <ol>
+            <li>
+              고객은 본 개인정보 수집 및 이용에 대한 동의를 거부할 권리가
+              있습니다.
+            </li>
+            <li>
             단, 필수 정보 제공에 동의하지 않을 경우, 회원가입 및 서비스 이용이
             제한될 수 있습니다.
-          </li>
-        </ol>
-      </div>
+            </li>
+          </ol>
+        </div>
     </div>
     <div className="body2">본 약관은 2025년 8월 1일부터 시행됩니다.</div>
   </div>
 )
 
 export const TermsContent = () => (
-  <div className="flex flex-col gap-4 p-4">
-    <p className="body2">
+    <div className="flex flex-col gap-4 p-4">
+      <p className="body2">
       제1조 (목적) <br /> 본 약관은 툭스캔(이하 "사업자")이 제공하는 비대면 스캔
       서비스(이하 "서비스")의 이용과 관련하여 사업자와 이용자(이하 "고객") 간의
       권리, 의무 및 책임 사항을 규정하는 것을 목적으로 합니다.
-    </p>
-    <div className="body2">
-      제2조 (약관의 적용 및 효력)
-      <ol className="body2 list-decimal pl-5">
+      </p>
+      <div className="body2">
+        제2조 (약관의 적용 및 효력)
+        <ol className="body2 list-decimal pl-5">
         <li>본 약관은 툭스캔 웹사이트 및 서비스 이용과 관련하여 적용됩니다.</li>
-        <li>
-          회원이 본 약관에 동의하고 회원 가입 절차를 완료한 경우, 본 약관의
-          내용에 동의한 것으로 간주하며, 이후 모든 서비스 이용은 본 약관을
-          따릅니다.
-        </li>
-        <li>
-          사업자는 관련 법령을 위반하지 않는 범위에서 약관을 개정할 수 있으며,
-          개정 시 웹사이트 또는 이메일을 통해 사전 고지합니다.
-        </li>
-        <li>
+          <li>
+            회원이 본 약관에 동의하고 회원 가입 절차를 완료한 경우, 본 약관의
+            내용에 동의한 것으로 간주하며, 이후 모든 서비스 이용은 본 약관을
+            따릅니다.
+          </li>
+          <li>
+            사업자는 관련 법령을 위반하지 않는 범위에서 약관을 개정할 수 있으며,
+            개정 시 웹사이트 또는 이메일을 통해 사전 고지합니다.
+          </li>
+          <li>
           개정 약관 고지 후에도 회원이 서비스 이용을 계속하는 경우, 개정 약관에
           동의한 것으로 간주합니다.
-        </li>
-      </ol>
-    </div>
-    <div className="body2">
-      제3조 (서비스 개요 및 제공 방식)
-      <ol className="body2 list-decimal pl-5">
-        <li>
-          본 서비스는 회원이 신청한 도서를 사업자에게 발송하거나, 사업자가
-          지정한 수행 인력을 통해 수거한 후, 해당 도서를 비대면 방식으로
-          스캔하여 PDF 파일 형태로 제공하는 서비스입니다.
-        </li>
-        <li>
+          </li>
+        </ol>
+      </div>
+      <div className="body2">
+        제3조 (서비스 개요 및 제공 방식)
+        <ol className="body2 list-decimal pl-5">
+          <li>
+            본 서비스는 회원이 신청한 도서를 사업자에게 발송하거나, 사업자가
+            지정한 수행 인력을 통해 수거한 후, 해당 도서를 비대면 방식으로
+            스캔하여 PDF 파일 형태로 제공하는 서비스입니다.
+          </li>
+          <li>
           스캔 작업은 회원의 요청과 권한 위임에 따라 지정된 수행 인력이 오프라인
           환경에서 진행하며, 사업자는 이들에 대한 적정한 관리·감독 책임과
           개인정보 보호, 품질 유지에 필요한 주의 의무를 부담합니다.
-        </li>
-        <li>
+          </li>
+          <li>
           수행 인력은 회원을 대신하여 스캔 작업을 진행하는 법적 대리인의 지위로
           간주되며, 이로 인해 생성된 결과물에 대한 책임은 회원에게 있습니다.
-        </li>
-        <li>
-          본 서비스는 전 과정이 비대면으로 이루어지며, 회원은 스캔 요청 시
-          도서의 제목, 목적, 상태 등 필요한 정보를 제공해야 합니다.
-        </li>
-        <li>
-          회원은 스캔을 요청하는 도서에 대해 정당한 소유권 또는 이용 권한을
-          보유하고 있어야 하며, 이와 관련된 법적 책임은 회원에게 있습니다.
-        </li>
-      </ol>
-      <p>
-        ※ 스캔된 결과물의 이용 목적 및 저작권 준수에 관한 구체적인 책임은 본
-        약관 제5조에서 별도로 정합니다.
-      </p>
-    </div>
-    <div className="body2">
-      제4조 (고객의 의무 및 서비스 이용 제한)
-      <ol className="list-decimal pl-5">
-        <li>
-          고객은 서비스 이용 시 정확한 정보를 제공해야 하며, 타인의 정보를
-          도용하거나 허위 정보를 입력해서는 안 됩니다.
-        </li>
-        <li>
+          </li>
+          <li>
+            본 서비스는 전 과정이 비대면으로 이루어지며, 회원은 스캔 요청 시
+            도서의 제목, 목적, 상태 등 필요한 정보를 제공해야 합니다.
+          </li>
+          <li>
+            회원은 스캔을 요청하는 도서에 대해 정당한 소유권 또는 이용 권한을
+            보유하고 있어야 하며, 이와 관련된 법적 책임은 회원에게 있습니다.
+          </li>
+        </ol>
+        <p>
+          ※ 스캔된 결과물의 이용 목적 및 저작권 준수에 관한 구체적인 책임은 본
+          약관 제5조에서 별도로 정합니다.
+        </p>
+      </div>
+      <div className="body2">
+        제4조 (고객의 의무 및 서비스 이용 제한)
+        <ol className="list-decimal pl-5">
+          <li>
+            고객은 서비스 이용 시 정확한 정보를 제공해야 하며, 타인의 정보를
+            도용하거나 허위 정보를 입력해서는 안 됩니다.
+          </li>
+          <li>
           회원은 정확한 정보로 가입해야 하며, 타인의 정보 도용 또는 허위 정보를
           입력해서는 안 됩니다.
-        </li>
-        <li>
-          고객은 자신의 계정을 안전하게 관리할 책임이 있으며, 타인에게 계정을
-          공유하거나 양도할 수 없습니다.
-        </li>
-        <li>
-          다음과 같은 행위를 금지합니다.
-          <ul className="mt-1 list-disc pl-5">
-            <li>저작권 보호 자료를 무단으로 복사 및 배포하는 행위</li>
-            <li>
-              개인정보가 포함된 문서를 불법적으로 스캔하여 저장 또는 공유하는
-              행위
-            </li>
-            <li>
-              국가보안 및 공공질서를 해칠 수 있는 문서를 스캔 및 배포하는 행위
-            </li>
-            <li>
-              제3자의 권리(저작권, 초상권, 개인정보 보호 등)를 침해하는 행위
-            </li>
-            <li>
-              툭스캔 서비스 시스템을 해킹하거나 불법적으로 조작하려는 행위
-            </li>
-          </ul>
-        </li>
-        <li>
-          위의 행위를 한 경우, 툭스캔은 고객의 서비스 이용을 즉시 제한하거나
+          </li>
+          <li>
+            고객은 자신의 계정을 안전하게 관리할 책임이 있으며, 타인에게 계정을
+            공유하거나 양도할 수 없습니다.
+          </li>
+          <li>
+            다음과 같은 행위를 금지합니다.
+            <ul className="mt-1 list-disc pl-5">
+              <li>저작권 보호 자료를 무단으로 복사 및 배포하는 행위</li>
+              <li>
+                개인정보가 포함된 문서를 불법적으로 스캔하여 저장 또는 공유하는
+                행위
+              </li>
+              <li>
+                국가보안 및 공공질서를 해칠 수 있는 문서를 스캔 및 배포하는 행위
+              </li>
+              <li>
+                제3자의 권리(저작권, 초상권, 개인정보 보호 등)를 침해하는 행위
+              </li>
+              <li>
+                툭스캔 서비스 시스템을 해킹하거나 불법적으로 조작하려는 행위
+              </li>
+            </ul>
+          </li>
+          <li>
+            위의 행위를 한 경우, 툭스캔은 고객의 서비스 이용을 즉시 제한하거나
           탈퇴 조치할 수 있으며, 관련 법률에 따라 법적 조치를 취할 수 있습니다.
-        </li>
-      </ol>
-    </div>
-    <div className="body2">
-      제5조 (서비스 이용 및 책임)
-      <ol className="list-decimal pl-5">
-        <li>
-          본 서비스는 고객의 요청 및 위임에 따라 도서를 스캔하고 디지털
-          파일(PDF) 형태로 제공하는 것을 목적으로 하며, 해당 결과물의 사용,
-          보관, 유포 등 모든 행위에 대한 책임은 전적으로 회원에게 있습니다.
-        </li>
-        <li>
-          생성된 모든 데이터(스캔한 파일 등)의 사용, 보관 및 배포에 대한 모든
-          책임은 고객에게 있습니다.
-        </li>
-        <li>
+          </li>
+        </ol>
+      </div>
+      <div className="body2">
+        제5조 (서비스 이용 및 책임)
+        <ol className="list-decimal pl-5">
+          <li>
+            본 서비스는 고객의 요청 및 위임에 따라 도서를 스캔하고 디지털
+            파일(PDF) 형태로 제공하는 것을 목적으로 하며, 해당 결과물의 사용,
+            보관, 유포 등 모든 행위에 대한 책임은 전적으로 회원에게 있습니다.
+          </li>
+          <li>
+            생성된 모든 데이터(스캔한 파일 등)의 사용, 보관 및 배포에 대한 모든
+            책임은 고객에게 있습니다.
+          </li>
+          <li>
           회원은 본 서비스를 통해 생성된 파일을 개인적 목적(예: 보관, 열람, 인용
           등)으로만 이용해야 하며, 이를 타인에게 공유·배포하거나 상업적으로
           활용하는 등 제3자의 권리를 침해하는 행위를 해서는 안 됩니다.
-        </li>
-        <li>
+          </li>
+          <li>
           툭스캔은 고객이 생성한 콘텐츠 및 데이터의 사용과 관련하여 법적 책임을
           지지 않습니다.
-        </li>
-        <li>
-          고객이 본 서비스를 이용하여 발생하는 모든 법적 문제(저작권 침해,
+          </li>
+          <li>
+            고객이 본 서비스를 이용하여 발생하는 모든 법적 문제(저작권 침해,
           개인정보 유출, 불법 복제 등)에 대한 민·형사상 책임은 전적으로 고객에게
           있습니다.
-        </li>
-        <li>
+          </li>
+          <li>
           툭스캔은 고객의 불법 행위로 인해 발생한 문제에 대해 어떠한 배상 책임도
           부담하지 않습니다.
-        </li>
-        <li>
-          회원의 위법한 서비스 이용으로 인해 사업자에게 손해가 발생하거나
+          </li>
+          <li>
+            회원의 위법한 서비스 이용으로 인해 사업자에게 손해가 발생하거나
           제3자의 권리침해로 인한 법적 청구가 제기된 경우, 해당 회원은 이에 대한
           손해배상 책임을 집니다.
-        </li>
-      </ol>
-    </div>
-    <div className="body2">
-      제6조 (면책 조항 및 손해배상)
-      <ol className="list-decimal pl-5">
-        <li>
-          본 서비스는 회원의 요청 및 권한 위임에 따라 도서를 스캔하는 비대면
+          </li>
+        </ol>
+      </div>
+      <div className="body2">
+        제6조 (면책 조항 및 손해배상)
+        <ol className="list-decimal pl-5">
+          <li>
+            본 서비스는 회원의 요청 및 권한 위임에 따라 도서를 스캔하는 비대면
           서비스로, 툭스캔은 스캔 결과물의 이용 또는 외부 배포에 따른 모든 법적
           책임을 면합니다.
-        </li>
-        <li>
-          고객이 본 서비스를 이용하여 발생한 법적 문제(저작권 위반, 개인정보
-          유출 등)에 대한 책임은 고객 본인에게 있으며, 툭스캔은 이에 대해
-          면책됩니다.
-        </li>
-        <li>
-          회원의 불법행위로 인해 제3자가 사업자에게 손해를 청구한 경우, 해당
-          손해 및 관련 소송 비용은 회원이 부담합니다.
-        </li>
-        <li>
-          사업자는 다음과 같은 사유로 발생한 손해에 대해 책임을 지지 않습니다
-          <ul className="mt-1 list-disc pl-5">
-            <li>회원의 자료 제공 오류, 불명확한 요청</li>
-            <li>회원의 파일 미다운로드 및 보관 기한 초과</li>
-            <li>배송 중 발생한 파손 또는 분실(별도 조항 참조)</li>
-          </ul>
-        </li>
-      </ol>
-    </div>
-    <div className="body2">
-      제7조 (개인정보 보호 및 정보 제공 기준)x
-      <ol className="list-decimal pl-5">
-        <li>
-          툭스캔은 원칙적으로 고객의 개인정보를 보호하며, 법령에서 정한 경우를
-          제외하고는 고객의 동의 없이 제3자에게 제공하지 않습니다.
-        </li>
-        <li>
+          </li>
+          <li>
+            고객이 본 서비스를 이용하여 발생한 법적 문제(저작권 위반, 개인정보
+            유출 등)에 대한 책임은 고객 본인에게 있으며, 툭스캔은 이에 대해
+            면책됩니다.
+          </li>
+          <li>
+            회원의 불법행위로 인해 제3자가 사업자에게 손해를 청구한 경우, 해당
+            손해 및 관련 소송 비용은 회원이 부담합니다.
+          </li>
+          <li>
+            사업자는 다음과 같은 사유로 발생한 손해에 대해 책임을 지지 않습니다
+            <ul className="mt-1 list-disc pl-5">
+              <li>회원의 자료 제공 오류, 불명확한 요청</li>
+              <li>회원의 파일 미다운로드 및 보관 기한 초과</li>
+              <li>배송 중 발생한 파손 또는 분실(별도 조항 참조)</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+      <div className="body2">
+        제7조 (개인정보 보호 및 정보 제공 기준)x
+        <ol className="list-decimal pl-5">
+          <li>
+            툭스캔은 원칙적으로 고객의 개인정보를 보호하며, 법령에서 정한 경우를
+            제외하고는 고객의 동의 없이 제3자에게 제공하지 않습니다.
+          </li>
+          <li>
           본 서비스 제공을 위해 필요한 최소한의 개인정보는 사업자가 지정한 수행
           인력에게 제공될 수 있으며, 사업자는 해당 수탁자에 대한 관리·감독 및
           정보 보호에 관한 주의 의무를 이행합니다.
-        </li>
-        <li>
+          </li>
+          <li>
           수탁된 개인정보는 오직 서비스 수행을 위한 용도로만 활용되며, 위탁 처리
           시에도 관계 법령을 준수하여 안전하게 관리됩니다.
-        </li>
-        <li>
-          단, 법원의 영장 또는 수사기관의 적법한 요청이 있는 경우, 관련 법령에
-          따라 고객 정보를 제공할 수 있습니다.
-        </li>
-      </ol>
-    </div>
+          </li>
+          <li>
+            단, 법원의 영장 또는 수사기관의 적법한 요청이 있는 경우, 관련 법령에
+            따라 고객 정보를 제공할 수 있습니다.
+          </li>
+        </ol>
+      </div>
 
-    <div className="body2">
-      제8조 (서비스 중단 및 제한)
-      <ol className="list-decimal pl-5">
-        <li>
-          툭스캔은 다음과 같은 사유로 서비스 제공을 일시적으로 중단할 수
-          있습니다.
-          <ul className="mt-1 list-disc pl-5">
-            <li>시스템 유지보수, 보안 점검, 장애 발생 등 기술적 문제</li>
-            <li>천재지변, 정전, 네트워크 장애 등 불가항력적인 상황</li>
-            <li>정부 정책 변경, 법적 규제에 따른 서비스 운영 제한</li>
-          </ul>
-        </li>
-        <li>
-          툭스캔은 서비스 제공이 중단됨으로 인해 발생하는 고객의 손해에 대해
-          책임을 지지 않습니다.
-        </li>
-      </ol>
-    </div>
+      <div className="body2">
+        제8조 (서비스 중단 및 제한)
+        <ol className="list-decimal pl-5">
+          <li>
+            툭스캔은 다음과 같은 사유로 서비스 제공을 일시적으로 중단할 수
+            있습니다.
+            <ul className="mt-1 list-disc pl-5">
+              <li>시스템 유지보수, 보안 점검, 장애 발생 등 기술적 문제</li>
+              <li>천재지변, 정전, 네트워크 장애 등 불가항력적인 상황</li>
+              <li>정부 정책 변경, 법적 규제에 따른 서비스 운영 제한</li>
+            </ul>
+          </li>
+          <li>
+            툭스캔은 서비스 제공이 중단됨으로 인해 발생하는 고객의 손해에 대해
+            책임을 지지 않습니다.
+          </li>
+        </ol>
+      </div>
 
-    <div className="body2">
-      제9조 (분쟁 해결 및 관할 법원)
-      <ol className="list-decimal pl-5">
-        <li>
+      <div className="body2">
+        제9조 (분쟁 해결 및 관할 법원)
+        <ol className="list-decimal pl-5">
+          <li>
           툭스캔과 고객 간의 서비스 이용과 관련하여 발생한 분쟁은 대한민국 법을
           준거법으로 합니다.
-        </li>
-        <li>
-          분쟁이 발생할 경우, 서울중앙지방법원을 1심 전속 관할법원으로 합니다.
-        </li>
-      </ol>
-    </div>
+          </li>
+          <li>
+            분쟁이 발생할 경우, 서울중앙지방법원을 1심 전속 관할법원으로 합니다.
+          </li>
+        </ol>
+      </div>
 
-    <div className="body2">
-      제10조 (책 반송 및 배송 책임)
-      <ol className="list-decimal pl-5">
-        <li>
-          책 반송 프로세스
-          <ul className="mt-1 list-disc pl-5">
-            <li>
+      <div className="body2">
+        제10조 (책 반송 및 배송 책임)
+        <ol className="list-decimal pl-5">
+          <li>
+            책 반송 프로세스
+            <ul className="mt-1 list-disc pl-5">
+              <li>
               고객이 원격 스캔을 완료한 후, 고객의 요청에 따라 책을 반송합니다.
-            </li>
-            <li>
-              고객은 반송을 원하는 경우, 주문 시 반송 요청을 해야 하며, 반송
-              주소를 정확하게 입력해야 합니다.
-            </li>
-            <li>
-              반송은 고객이 선택한 배송 방법을 통해 진행되며, 배송비는 고객
-              부담입니다.
-            </li>
-          </ul>
-        </li>
-        <li>
-          배송 주소 제공 및 변경
-          <ul className="mt-1 list-disc pl-5">
-            <li>
-              고객은 정확한 반송 주소를 제공해야 하며, 주소 오류로 인한 오배송
-              또는 분실에 대한 책임은 고객에게 있습니다.
-            </li>
-            <li>
-              배송 주소 변경이 필요한 경우, 툭스캔이 지정한 기한(택배 운송장
-              접수 전) 내에 변경 요청을 해야 하며, 기한 이후 변경 요청은
-              반영되지 않을 수 있습니다.
-            </li>
-          </ul>
-        </li>
-        <li>
-          반송 과정에서의 책임
-          <ul className="mt-1 list-disc pl-5">
-            <li>
-              반송된 책이 배송 과정에서 분실되거나 훼손되는 경우, 배송사의
-              정책에 따라 보상 여부가 결정됩니다.
-            </li>
-            <li>
-              툭스캔은 배송 과정에서 발생한 분실 또는 훼손에 대해 직접적인
-              책임을 지지 않으며, 고객은 배송사와 직접 협의해야 합니다.
-            </li>
-            <li>
+              </li>
+              <li>
+                고객은 반송을 원하는 경우, 주문 시 반송 요청을 해야 하며, 반송
+                주소를 정확하게 입력해야 합니다.
+              </li>
+              <li>
+                반송은 고객이 선택한 배송 방법을 통해 진행되며, 배송비는 고객
+                부담입니다.
+              </li>
+            </ul>
+          </li>
+          <li>
+            배송 주소 제공 및 변경
+            <ul className="mt-1 list-disc pl-5">
+              <li>
+                고객은 정확한 반송 주소를 제공해야 하며, 주소 오류로 인한 오배송
+                또는 분실에 대한 책임은 고객에게 있습니다.
+              </li>
+              <li>
+                배송 주소 변경이 필요한 경우, 툭스캔이 지정한 기한(택배 운송장
+                접수 전) 내에 변경 요청을 해야 하며, 기한 이후 변경 요청은
+                반영되지 않을 수 있습니다.
+              </li>
+            </ul>
+          </li>
+          <li>
+            반송 과정에서의 책임
+            <ul className="mt-1 list-disc pl-5">
+              <li>
+                반송된 책이 배송 과정에서 분실되거나 훼손되는 경우, 배송사의
+                정책에 따라 보상 여부가 결정됩니다.
+              </li>
+              <li>
+                툭스캔은 배송 과정에서 발생한 분실 또는 훼손에 대해 직접적인
+                책임을 지지 않으며, 고객은 배송사와 직접 협의해야 합니다.
+              </li>
+              <li>
               고객이 지정한 배송사가 아닌 툭스캔이 지정한 배송사를 이용할 경우,
               툭스캔은 배송 추적을 위한 협조는 하지만 분실 및 파손에 대한 책임을
               지지 않습니다.
-            </li>
-          </ul>
-        </li>
-        <li>
-          배송 지연 및 미수령 처리
-          <ul className="mt-1 list-disc pl-5">
-            <li>
+              </li>
+            </ul>
+          </li>
+          <li>
+            배송 지연 및 미수령 처리
+            <ul className="mt-1 list-disc pl-5">
+              <li>
               고객이 제공한 주소로 책을 발송한 후, 배송 지연 또는 미수령에 대한
               문제는 배송사와 고객 간의 문제로 간주되며, 툭스캔은 이에 대한
               책임을 지지 않습니다.
-            </li>
-            <li>
-              고객이 장기간 수령하지 않아 반송될 경우, 추가 배송비는 고객
-              부담이며, 30일 이상 미수령 시 툭스캔은 고객의 책을 폐기할 수
-              있습니다.
-            </li>
-          </ul>
-        </li>
-      </ol>
-    </div>
-    <div className="body2">
-      제11조 (회원 탈퇴 및 계약 해지)
-      <ul className="list-disc pl-5">
-        <li>
-          회원은 언제든지 툭스캔 웹사이트 또는 고객센터를 통해 회원 탈퇴를
-          요청할 수 있으며, 탈퇴 즉시 이용계약은 해지됩니다. 단, 탈퇴 이전에
+              </li>
+              <li>
+                고객이 장기간 수령하지 않아 반송될 경우, 추가 배송비는 고객
+                부담이며, 30일 이상 미수령 시 툭스캔은 고객의 책을 폐기할 수
+                있습니다.
+              </li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+      <div className="body2">
+        제11조 (회원 탈퇴 및 계약 해지)
+        <ul className="list-disc pl-5">
+          <li>
+            회원은 언제든지 툭스캔 웹사이트 또는 고객센터를 통해 회원 탈퇴를
+            요청할 수 있으며, 탈퇴 즉시 이용계약은 해지됩니다. 단, 탈퇴 이전에
           진행 중인 서비스나 결제 건이 있는 경우, 해당 건의 처리 완료 후 탈퇴가
           확정됩니다.
-        </li>
-        <li>
-          회원이 탈퇴를 요청한 경우, 사업자는 관련 법령 및 내부 방침에 따라
+          </li>
+          <li>
+            회원이 탈퇴를 요청한 경우, 사업자는 관련 법령 및 내부 방침에 따라
           필요한 범위 내에서 일정 기간 개인정보 및 거래 기록을 보관할 수 있으며,
           이후에는 지체 없이 이를 파기합니다. 보관 기간 및 항목은
-          개인정보처리방침에서 별도로 정합니다.
-        </li>
-        <li>
-          다음 각 호에 해당하는 경우, 사업자는 사전 통지 후 회원 자격을
-          제한하거나 계약을 해지할 수 있습니다.
-          <ul className="mt-1 list-disc pl-5">
-            <li>본 약관 또는 관련 법령을 위반한 경우</li>
-            <li>타인의 권리를 침해하거나 명예를 훼손하는 행위를 한 경우</li>
-            <li>부정한 방법으로 서비스를 이용하거나 시스템을 악용한 경우</li>
-            <li>
+            개인정보처리방침에서 별도로 정합니다.
+          </li>
+          <li>
+            다음 각 호에 해당하는 경우, 사업자는 사전 통지 후 회원 자격을
+            제한하거나 계약을 해지할 수 있습니다.
+            <ul className="mt-1 list-disc pl-5">
+              <li>본 약관 또는 관련 법령을 위반한 경우</li>
+              <li>타인의 권리를 침해하거나 명예를 훼손하는 행위를 한 경우</li>
+              <li>부정한 방법으로 서비스를 이용하거나 시스템을 악용한 경우</li>
+              <li>
               기타 서비스의 정상적인 운영을 방해하거나 회사의 신뢰를 훼손한 경우
-            </li>
-          </ul>
-        </li>
-        <li>
-          사업자가 계약을 해지하거나 회원 자격을 박탈한 경우, 해당 회원은 추후
+              </li>
+            </ul>
+          </li>
+          <li>
+            사업자가 계약을 해지하거나 회원 자격을 박탈한 경우, 해당 회원은 추후
           재가입이 제한될 수 있으며, 손해 발생 시 손해배상을 청구할 수 있습니다.
-        </li>
-      </ul>
+          </li>
+        </ul>
+      </div>
+      <p className="body2">본 약관은 2025년 8월 1일부터 시행됩니다.</p>
     </div>
-    <p className="body2">본 약관은 2025년 8월 1일부터 시행됩니다.</p>
-  </div>
 )
 
 export const additionalTerm = {
@@ -879,7 +879,7 @@ export const additionalTerm = {
         <ul>
           <li>회원 탈퇴 시 또는 동의 철회 시까지 보유 및 이용됩니다.</li>
           <li>단, 관련 법령에 따라 일정 기간 보관할 수 있습니다.</li>
-        </ul>
+            </ul>
       </div>
       <div>
         제4조 (광고성 정보 수신 동의 및 철회 방법)
@@ -937,23 +937,23 @@ export const applyTerms1 = {
           있는 도서를 바탕으로 서비스가 이뤄질 수 있도록 운영됩니다. (저작권법
           제30조에 따라 스캔의 주체는 ‘본인’이며, 이용자는 본인의 도서에 한해
           서비스를 신청할 수 있습니다.)
-        </li>
-        <li>
+          </li>
+          <li>
           툭스캔은 비대면 스캔 서비스 전반을 기획하고 시스템을 운영하는
           플랫폼으로서, 인프라 구축, 품질 관리, 데이터 보안 등을 총괄합니다.
-        </li>
+          </li>
         <li>
           실제 스캔 작업은 이용자의 요청 및 동의에 따라, 툭스캔이 사전 기준에
           따라 선정한 제3의 수행자[빠른손]가 이용자의 위임을 받아 대리인의
           자격으로 수행합니다. 툭스캔은 해당 수행자가 정해진 절차와 기준에 따라
           운영되도록 관리하며, 스캔 행위 및 그 결과물의 사용에 대한 법적 책임은
           이용자 본인에게 있습니다.
-        </li>
-        <li>
+          </li>
+          <li>
           이용자는 본 서비스의 구조와 저작권법상 책임 주체에 대해 충분히
           이해하고 이에 동의합니다.
-        </li>
-      </ul>
+          </li>
+        </ul>
     </div>
   ),
 }
@@ -1050,29 +1050,29 @@ export const termsData = {
             <li>
               이용자는 본 약관을 동의함으로써 본인이 만 14세 이상임을 확인하고
               이에 동의하는 것으로 간주됩니다.
-            </li>
-            <li>
+              </li>
+              <li>
               만 14세 미만의 이용자가 허위로 연령을 입력하거나 동의한 경우,
               서비스 이용이 제한될 수 있으며, 이에 대한 법적 책임은 이용자 본인
               (또는 법정 대리인)에게 있습니다.
-            </li>
-            <li>
+          </li>
+          <li>
               서비스 제공자는 사후적으로 이용자의 연령을 검증할 의무를 지지
               않으며, 허위 정보 제공으로 인한 모든 손해에 대해 면책됩니다.
-            </li>
-          </ol>
-        </div>
+          </li>
+        </ol>
+      </div>
         <div>
           <div>제 3 조 (개인정보 처리)</div>
           <ol>
             <li>
               본 서비스는 만 14세 이상인 이용자의 개인정보를 수집 및 이용할 수
               있으며, 관련 내용은 [개인정보 처리방침]에서 확인할 수 있습니다.
-            </li>
+          </li>
             <li>
               서비스 제공을 위해 필요한 최소한의 정보만을 수집하며, 이용자는
               이에 동의해야 서비스를 이용할 수 있습니다.
-            </li>
+          </li>
           </ol>
         </div>
         <div>
@@ -1085,8 +1085,8 @@ export const termsData = {
             <li>
               이용자가 허위 정보를 제공함으로 인해 발생하는 모든 문제에 대한
               책임은 전적으로 이용자(또는 법정 대리인)에게 있습니다.
-            </li>
-          </ol>
+          </li>
+        </ol>
         </div>
         <div>
           <div>제 5 조 (약관의 변경 및 공지)</div>
@@ -1144,7 +1144,7 @@ export const policyTerms = {
     <div className="flex flex-col gap-4 p-4">
       <h2 className="btn1">서비스 이용약관</h2>
       <TermsContent />
-    </div>
+      </div>
   ),
   privacy: (
     <div className="flex flex-col gap-4 p-4">
