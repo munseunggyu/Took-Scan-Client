@@ -23,6 +23,7 @@ export interface EstimateOrderDocumentPrice {
   one_day_scan_price: number
   ocr_price: number
   cutting_price: number
+  page_price: number
 }
 
 export interface EstimateOrderTotalPrice {
@@ -36,6 +37,8 @@ export interface EstimateOrderTotalPrice {
   coupon_price: number
   coupon_percentage: number
   payment_total: number
+  page_price: number
+  document_price: number
 }
 export interface EstimateOrderPriceData extends EstimateOrderTotalPrice {
   documents: EstimateOrderDocumentPrice[]

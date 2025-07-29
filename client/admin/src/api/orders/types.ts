@@ -34,6 +34,7 @@ export interface Pdf {
   expired_at: string | null
   is_expired: boolean
   pdf_url: string
+  id: string
 }
 
 export type OrderDeliveryRes = Common<{

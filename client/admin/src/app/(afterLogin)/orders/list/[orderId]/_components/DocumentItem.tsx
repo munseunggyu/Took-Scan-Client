@@ -113,9 +113,9 @@ export const DocumentItem = ({
           {isOrderChangeableStatus ? (
             <InputField
               className="px-2"
-              key={priceData?.documents_price}
+              key={priceData?.page_price}
               defaultValue={formatWon(
-                priceData?.documents_price || document.page_price,
+                priceData?.page_price || document.page_price,
                 false
               )}
               readOnly
@@ -209,9 +209,9 @@ export const DocumentItem = ({
         {isOrderChangeableStatus ? (
           <InputField
             className="px-2"
-            key={priceData?.payment_total}
+            key={priceData?.document_price}
             defaultValue={formatWon(
-              priceData?.payment_total || document.total_price,
+              priceData?.document_price || document.total_price,
               false
             )}
             readOnly

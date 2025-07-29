@@ -154,7 +154,7 @@ export const PdfUploadRow = ({ document }: Props) => {
                 <Icon id="download" width={20} height={20} />
                 <span className="w-[100px] truncate">{fileName}</span>
               </a>
-              <button onClick={() => handleDeletePdf(pdfUrl.pdf_url)}>
+              <button onClick={() => handleDeletePdf(pdfUrl.id)}>
                 <Icon
                   id="trash"
                   className="text-error"
