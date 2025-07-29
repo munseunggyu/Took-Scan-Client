@@ -93,7 +93,7 @@ export const PdfUploadRow = ({ document }: Props) => {
 
   if (document.pdfs && document.pdfs.length === 0) {
     return (
-      <div className="w-[150px] border-b border-l border-r p-2 text-center">
+      <div className="w-[200px] border-b border-l border-r p-2 text-center">
         {isUploading ? (
           <div className="flex flex-col items-center gap-2">
             <div className="h-2 w-full rounded-full bg-gray-200">
