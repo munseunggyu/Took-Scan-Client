@@ -12,6 +12,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { AdminButton, Loading } from '@tookscan/components'
 import { useModal, useToast } from '@tookscan/hooks'
 import type { ErrorRes } from '@tookscan/types'
+import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import {
@@ -64,7 +65,7 @@ const initialAddress = {
 export const OrderDetailMainBlock = ({ orderId }: Props) => {
   const queryClient = useQueryClient()
   const { showToast } = useToast()
-
+  const router = useRouter()
   const [isLoading, setIsLoading] = useState(false)
   const [editMode, setEditMode] = useState(false)
   const { data: orderDetailData } = useGetOrderDetail({ orderId })
@@ -279,7 +280,14 @@ export const OrderDetailMainBlock = ({ orderId }: Props) => {
             </AdminButton>
           )}
           {!editMode && (
-            <AdminButton className="w-[116px]" size="md" variant="secondary">
+            <AdminButton
+              onClick={() => {
+                router.push('/orders/list')
+              }}
+              className="w-[116px]"
+              size="md"
+              variant="secondary"
+            >
               목록
             </AdminButton>
           )}
