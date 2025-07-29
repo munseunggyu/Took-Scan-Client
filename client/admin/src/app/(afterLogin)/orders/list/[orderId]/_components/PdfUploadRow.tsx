@@ -26,10 +26,11 @@ export const PdfUploadRow = ({ document }: Props) => {
     openModal(
       <AdminAltModal
         title="PDF 삭제"
-        image="/images/cancel-image.png"
-        description={<div>"PDF를 삭제하시겠습니까?"</div>}
-        handleChangeOrderStatus={() => {
-          deletePdf(pdfId)
+        image={'/images/cancel-image.png'}
+        description={<>해당 PDF를 삭제하시겠습니까?</>}
+        handleChangeOrderStatus={async () => {
+          await deletePdf(pdfId)
+          closeModal()
         }}
         closeModal={closeModal}
       />
@@ -141,7 +142,7 @@ export const PdfUploadRow = ({ document }: Props) => {
             : pdfUrl.pdf_url.split('/').pop() || `document_${pdfIdx + 1}.pdf`
           return (
             // pdfUrl.is_expired true면 링크 비활성화
-            <div className="flex items-center px-2">
+            <div key={pdfUrl.id} className="flex items-center px-2">
               <a
                 key={pdfIdx}
                 href={pdfUrl.is_expired ? '#' : pdfUrl.pdf_url}
