@@ -122,6 +122,7 @@ const SystemPage = () => {
                   onClick={() =>
                     openModal(
                       <FileUploadModal
+                        fileType="pdf"
                         setUploadedFileName={setUploadedFileName}
                         onUpload={handleUpload}
                       />

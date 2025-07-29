@@ -725,6 +725,7 @@ const OrderViewsPage = () => {
   const handleUploadExcel = () => {
     openModal(
       <FileUploadModal
+        fileType="excel"
         onUpload={(files) => {
           if (files.length > 0) {
             uploadTrackingNumbers(files[0])

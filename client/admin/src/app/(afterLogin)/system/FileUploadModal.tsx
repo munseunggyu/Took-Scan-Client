@@ -10,11 +10,13 @@ import { useRef, useState } from 'react'
 interface FileUploadModalProps {
   setUploadedFileName?: (fileName: string) => void
   onUpload?: (files: File[]) => void
+  fileType?: 'pdf' | 'excel' // 파일 타입 props 추가
 }
 
 const FileUploadModal = ({
   setUploadedFileName,
   onUpload,
+  fileType = 'pdf', // 기본값은 pdf
 }: FileUploadModalProps) => {
   const multiple = true
   const { closeModal } = useModal()
@@ -23,24 +25,54 @@ const FileUploadModal = ({
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.target.files || [])
-    const pdfFiles = files.filter((file) => file.type === 'application/pdf')
+
+    // 파일 타입에 따른 필터링
+    const filteredFiles = files.filter((file) => {
+      if (fileType === 'pdf') {
+        return file.type === 'application/pdf'
+      } else if (fileType === 'excel') {
+        return (
+          file.type ===
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' ||
+          file.type === 'application/vnd.ms-excel' ||
+          file.name.endsWith('.xlsx') ||
+          file.name.endsWith('.xls')
+        )
+      }
+      return false
+    })
 
     if (multiple) {
-      setSelectedFiles((prev) => [...prev, ...pdfFiles])
+      setSelectedFiles((prev) => [...prev, ...filteredFiles])
     } else {
-      setSelectedFiles(pdfFiles.slice(0, 1))
+      setSelectedFiles(filteredFiles.slice(0, 1))
     }
   }
 
   const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
     event.preventDefault()
     const files = Array.from(event.dataTransfer.files)
-    const pdfFiles = files.filter((file) => file.type === 'application/pdf')
+
+    // 파일 타입에 따른 필터링
+    const filteredFiles = files.filter((file) => {
+      if (fileType === 'pdf') {
+        return file.type === 'application/pdf'
+      } else if (fileType === 'excel') {
+        return (
+          file.type ===
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' ||
+          file.type === 'application/vnd.ms-excel' ||
+          file.name.endsWith('.xlsx') ||
+          file.name.endsWith('.xls')
+        )
+      }
+      return false
+    })
 
     if (multiple) {
-      setSelectedFiles((prev) => [...prev, ...pdfFiles])
+      setSelectedFiles((prev) => [...prev, ...filteredFiles])
     } else {
-      setSelectedFiles(pdfFiles.slice(0, 1))
+      setSelectedFiles(filteredFiles.slice(0, 1))
     }
   }
 
@@ -94,9 +126,13 @@ const FileUploadModal = ({
             <div>
               <p className="font-semibold">파일 선택</p>
               <p className="text-sm text-gray-500">
-                {multiple
-                  ? '업로드할 파일들을 올려주세요.'
-                  : '업로드할 파일을 올려주세요.'}
+                {fileType === 'pdf'
+                  ? multiple
+                    ? '업로드할 PDF 파일들을 올려주세요.'
+                    : '업로드할 PDF 파일을 올려주세요.'
+                  : multiple
+                    ? '업로드할 엑셀 파일들을 올려주세요.'
+                    : '업로드할 엑셀 파일을 올려주세요.'}
               </p>
             </div>
           </div>
@@ -116,7 +152,11 @@ const FileUploadModal = ({
             <input
               ref={fileInputRef}
               type="file"
-              accept="application/pdf"
+              accept={
+                fileType === 'pdf'
+                  ? 'application/pdf'
+                  : '.xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel'
+              }
               multiple={multiple}
               className="hidden"
               id="fileUpload"
