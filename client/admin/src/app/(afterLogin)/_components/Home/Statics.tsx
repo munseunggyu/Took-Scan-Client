@@ -26,43 +26,17 @@ export const Statics = () => {
   const { data, isLoading, refetch } = useQuery<StatisticsApiResponse>({
     queryKey: ['admin-statistics', startDate, endDate, selectedCriterion],
     queryFn: () => {
-      // 날짜가 없으면 전체 기간으로 설정
-      const defaultStartYearMonth = '2025-03'
-      const defaultEndYearMonth = dayjs().format('YYYY-MM')
-
       const params = {
-        startYearMonth: startDate
-          ? dayjs(startDate).format('YYYY-MM')
-          : defaultStartYearMonth,
-        endYearMonth: endDate
-          ? dayjs(endDate).format('YYYY-MM')
-          : defaultEndYearMonth,
+        startYearMonth: dayjs(startDate).format('YYYY-MM'),
+        endYearMonth: dayjs(endDate).format('YYYY-MM'),
         ...(selectedCriterion === 'applied' && { isApplied: true }),
         ...(selectedCriterion === 'arrived' && { isArrived: true }),
         ...(selectedCriterion === 'completed' && { isCompleted: true }),
       }
 
-      console.log('🚀 통계 API 요청 시작:', {
-        startDate,
-        endDate,
-        selectedCriterion,
-        params,
-      })
-
       return getAdminStatistics(params)
     },
-    enabled: !error, // 날짜가 없어도 요청 가능하도록 수정
-  })
-
-  // 디버깅용 로그
-  console.log('🔍 Statics 컴포넌트 상태:', {
-    startDate,
-    endDate,
-    selectedCriterion,
-    error,
     enabled: !!startDate && !!endDate && !error,
-    isLoading,
-    hasData: !!data,
   })
 
   // 날짜 유효성 검사 함수
