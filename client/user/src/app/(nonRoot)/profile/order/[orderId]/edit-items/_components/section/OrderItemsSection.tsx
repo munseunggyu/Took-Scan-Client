@@ -42,7 +42,11 @@ export const OrderItemsSection = memo(function OrderItemsSection({
 
   const totalDocuments = documents.length
   const totalPrice = documents.reduce(
-    (sum, doc) => sum + doc.recovery_price + doc.document_price + doc.ocr_price,
+    (sum, doc) =>
+      sum +
+      doc.recovery_price +
+      doc.document_price +
+      (doc.is_ocr_enabled ? doc.ocr_price : 0),
     0
   )
 
@@ -150,14 +154,14 @@ export const OrderItemsSection = memo(function OrderItemsSection({
                     <p>
                       OCR 글자인식: {doc.is_ocr_enabled ? '사용' : '미사용'}
                     </p>
-                    <p>+{doc.ocr_price}원</p>
+                    <p>+{doc.is_ocr_enabled ? doc.ocr_price : 0}원</p>
                   </div>
                 </div>
                 <div className="text-text-normal btn1 mt-2 text-right">
                   {(
                     doc.document_price +
                     doc.recovery_price +
-                    doc.ocr_price
+                    (doc.is_ocr_enabled ? doc.ocr_price : 0)
                   ).toLocaleString()}
                   원
                 </div>

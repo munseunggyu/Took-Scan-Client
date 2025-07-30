@@ -8,7 +8,7 @@ interface OrderPaymentProps {
 
 export function OrderPayment({ order }: OrderPaymentProps) {
   const totalPrice = order.documents.reduce(
-    (sum, doc) => sum + doc.document_price + doc.recovery_price + doc.ocr_price,
+    (sum, doc) => sum + doc.document_price,
     0
   )
 
