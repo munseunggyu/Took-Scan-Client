@@ -30,7 +30,6 @@ export const DocumentItem = ({
   totalCount,
 }: Props) => {
   const { debouncedEstimatePrice, priceData, setPriceData } = useScanPrice()
-
   const { register, setValue, watch } = useFormContext()
   const documents = watch('documents')
   const document = documents?.[idx]
@@ -113,9 +112,9 @@ export const DocumentItem = ({
           {isOrderChangeableStatus ? (
             <InputField
               className="px-2"
-              key={priceData?.page_price}
+              key={priceData?.documents[0].page_price}
               defaultValue={formatWon(
-                priceData?.page_price || document.page_price,
+                priceData?.documents[0].page_price || documentData.page_price,
                 false
               )}
               readOnly
@@ -209,9 +208,9 @@ export const DocumentItem = ({
         {isOrderChangeableStatus ? (
           <InputField
             className="px-2"
-            key={priceData?.document_price}
+            key={priceData?.documents[0].document_price}
             defaultValue={formatWon(
-              priceData?.document_price || document.total_price,
+              priceData?.documents[0].document_price || document.total_price,
               false
             )}
             readOnly
