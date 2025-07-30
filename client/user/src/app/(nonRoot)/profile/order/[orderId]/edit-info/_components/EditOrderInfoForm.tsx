@@ -208,8 +208,16 @@ export default function EditOrderInfoForm({ orderId }: Props) {
               <EmailInput />
               {hasSpecialRecoveryOption && (
                 <div>
-                  <AddressInput disabled={useUserInfo} />
-                  <DeliveryRequestSelect disabled={useUserInfo} />
+                  <AddressInput
+                    disabled={
+                      useUserInfo || order.order_status !== 'APPLY_COMPLETED'
+                    }
+                  />
+                  <DeliveryRequestSelect
+                    disabled={
+                      useUserInfo || order.order_status !== 'APPLY_COMPLETED'
+                    }
+                  />
                 </div>
               )}
             </div>

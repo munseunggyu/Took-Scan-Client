@@ -28,7 +28,6 @@ export function EmailInput() {
             placeholder="이메일 주소 입력"
             autoComplete="email"
             required
-            readOnly
             className="mb-2 max-w-full"
             error={!!fieldState.error}
             errorMessage={fieldState.error?.message}
