@@ -34,8 +34,6 @@ export const uploadTrackingNumbers = async (file: File): Promise<unknown> => {
   const formData = new FormData()
   formData.append('file', file)
 
-  console.log('🚀 운송장 번호 업로드 시작:', file.name)
-
   const response = await httpInstance.post(
     'admins/deliveries/tracking-number',
     {
@@ -43,11 +41,7 @@ export const uploadTrackingNumbers = async (file: File): Promise<unknown> => {
     }
   )
 
-  console.log('📡 API 응답 상태:', response.status)
-
   const result = await response.json()
-  console.log('📡 API 응답 데이터:', result)
-
   return result
 }
 
