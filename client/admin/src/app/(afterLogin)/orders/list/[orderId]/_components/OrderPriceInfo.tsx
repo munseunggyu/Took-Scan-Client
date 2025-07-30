@@ -62,6 +62,10 @@ export const OrderPriceInfo = ({
 
   useEffect(() => {
     if (!isOrderChangeableStatus) return
+    const allDiscard = documents.every(
+      (doc) => doc.recovery_option === 'DISCARD'
+    )
+
     debouncedTotalEstimatePrice({
       documents: documents.map((doc) => ({
         name: doc.name,
@@ -72,8 +76,22 @@ export const OrderPriceInfo = ({
         recovery_option_price: doc.recovery_option_price,
       })),
       is_one_day_scan: (isOneDayScan as unknown) === 'true',
-      delivery_price: deliveryPrice,
+      delivery_price: allDiscard
+        ? 0
+        : deliveryPrice === 0 && !paymentInfo?.coupon_name
+          ? 3000
+          : deliveryPrice,
     })
+    if (allDiscard) {
+      setIsCustomDeliveryPrice(false)
+      setValue('payment_info.delivery_price', 0)
+    } else {
+      if (deliveryPrice === 0 && !paymentInfo?.coupon_name) {
+        setIsCustomDeliveryPrice(true)
+        setValue('payment_info.delivery_price', 3000)
+        return
+      }
+    }
   }, [
     JSON.stringify(documents),
     isOneDayScan,
@@ -167,7 +185,7 @@ export const OrderPriceInfo = ({
         <div className="flex flex-1 justify-center py-3 text-center">
           {isOrderChangeableStatus ? (
             <div className="flex w-[150px] flex-col justify-center gap-1">
-              {isCustomDeliveryPrice ? (
+              {isCustomDeliveryPrice || deliveryPrice === 0 ? (
                 <div className="flex items-center justify-center gap-1">
                   <input
                     type="number"
