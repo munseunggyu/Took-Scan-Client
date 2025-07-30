@@ -7,7 +7,6 @@ export const validatePDF = async (
 ): Promise<Common<PDFResponse>> => {
   const response = await httpInstance.post('admins/pdfs/validation', {
     body: formData,
-    headers: { 'Content-Type': 'multipart/form-data' },
   })
 
   if (!response.ok) {

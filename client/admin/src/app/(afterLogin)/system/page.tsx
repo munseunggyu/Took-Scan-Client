@@ -37,11 +37,11 @@ const SystemPage = () => {
       setPdfResponse(null)
 
       const formData = new FormData()
-      formData.append('file', file)
-      setUploadedFileName(file.name)
-      validatePDF(formData, {
-        onSuccess: (data) => setPdfResponse(data.data),
-      })
+      formData.append(
+        'file',
+        new File([file], file.name, { type: 'application/pdf' })
+      )
+      validatePDF(formData, { onSuccess: (data) => setPdfResponse(data.data) })
     }
   }
 
@@ -137,44 +137,51 @@ const SystemPage = () => {
             {isPending ? (
               <p>loading...</p>
             ) : isError ? (
-              <p className="text-error">
-                툭스캔의 PDF 워터마크가 조회되지 않았습니다.
-              </p>
+              <p className="text-error">서버 에러입니다</p>
             ) : pdfResponse ? (
-              <div className="w-1/2 border-y border-blue-200">
-                <div className="flex border-b border-blue-200">
-                  <div className="text-text-alternative w-32 bg-blue-50 px-3 py-3 text-center text-base font-semibold">
-                    주문 번호
+              !pdfResponse.created_at &&
+              !pdfResponse.name &&
+              !pdfResponse.order_number &&
+              !pdfResponse.phone_number ? (
+                <p className="text-error">
+                  툭스캔의 PDF 워터마크가 조회되지 않았습니다.
+                </p>
+              ) : (
+                <div className="w-1/2 border-y border-blue-200">
+                  <div className="flex border-b border-blue-200">
+                    <div className="text-text-alternative w-32 bg-blue-50 px-3 py-3 text-center text-base font-semibold">
+                      주문 번호
+                    </div>
+                    <div className="flex-1 bg-white px-3 py-3 text-base text-gray-800">
+                      {pdfResponse.order_number}
+                    </div>
                   </div>
-                  <div className="flex-1 bg-white px-3 py-3 text-base text-gray-800">
-                    {pdfResponse.order_number}
+                  <div className="flex border-b border-blue-200">
+                    <div className="text-text-alternative w-32 bg-blue-50 px-3 py-3 text-center text-base font-semibold">
+                      PDF 생성일시
+                    </div>
+                    <div className="flex-1 bg-white px-3 py-3 text-base text-gray-800">
+                      {pdfResponse.created_at}
+                    </div>
+                  </div>
+                  <div className="flex border-b border-blue-200">
+                    <div className="text-text-alternative w-32 bg-blue-50 px-3 py-3 text-center text-base font-semibold">
+                      주문자
+                    </div>
+                    <div className="flex-1 bg-white px-3 py-3 text-base text-gray-800">
+                      {pdfResponse.name}
+                    </div>
+                  </div>
+                  <div className="flex">
+                    <div className="text-text-alternative w-32 bg-blue-50 px-3 py-3 text-center text-base font-semibold">
+                      연락처
+                    </div>
+                    <div className="flex-1 bg-white px-3 py-3 text-base text-gray-800">
+                      {pdfResponse.phone_number}
+                    </div>
                   </div>
                 </div>
-                <div className="flex border-b border-blue-200">
-                  <div className="text-text-alternative w-32 bg-blue-50 px-3 py-3 text-center text-base font-semibold">
-                    PDF 생성일시
-                  </div>
-                  <div className="flex-1 bg-white px-3 py-3 text-base text-gray-800">
-                    {pdfResponse.created_at}
-                  </div>
-                </div>
-                <div className="flex border-b border-blue-200">
-                  <div className="text-text-alternative w-32 bg-blue-50 px-3 py-3 text-center text-base font-semibold">
-                    주문자
-                  </div>
-                  <div className="flex-1 bg-white px-3 py-3 text-base text-gray-800">
-                    {pdfResponse.name}
-                  </div>
-                </div>
-                <div className="flex">
-                  <div className="text-text-alternative w-32 bg-blue-50 px-3 py-3 text-center text-base font-semibold">
-                    연락처
-                  </div>
-                  <div className="flex-1 bg-white px-3 py-3 text-base text-gray-800">
-                    {pdfResponse.phone_number}
-                  </div>
-                </div>
-              </div>
+              )
             ) : (
               <p>툭스캔 PDF 정보를 확인하기 위해 파일을 업로드해주세요.</p>
             )}
