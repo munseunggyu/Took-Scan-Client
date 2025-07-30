@@ -23,6 +23,7 @@ import type { OrderOverView } from '@/types/api'
 import { useModal } from '@tookscan/hooks'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import FileUploadModal from '../../system/FileUploadModal'
+import { Dropdown } from '@/components'
 
 // 필터 드롭다운 컴포넌트
 const FilterDropdown = ({
@@ -107,21 +108,21 @@ const COMPLETED_STATUSES = [
 
 // 필터 옵션들
 const ONE_DAY_SCAN_OPTIONS = [
-  { value: 'all', label: '전체' },
-  { value: 'true', label: '신청' },
-  { value: 'false', label: '해당없음' },
+  { value: 'all', label: '원데이스캔: 전체' },
+  { value: 'true', label: '원데이스캔: 신청' },
+  { value: 'false', label: '원데이스캔: 해당없음' },
 ]
 
 const RECOVERY_OPTIONS = [
-  { value: 'all', label: '전체' },
-  { value: 'true', label: '신청' },
-  { value: 'false', label: '해당없음' },
+  { value: 'all', label: '복원여부: 전체' },
+  { value: 'true', label: '복원여부: 신청' },
+  { value: 'false', label: '복원여부: 해당없음' },
 ]
 
 const AS_OPTIONS = [
-  { value: 'all', label: '전체' },
-  { value: 'true', label: '신청' },
-  { value: 'false', label: '해당없음' },
+  { value: 'all', label: 'AS여부: 전체' },
+  { value: 'true', label: 'AS여부: 신청' },
+  { value: 'false', label: 'AS여부: 해당없음' },
 ]
 
 const OrderViewsPage = () => {
@@ -149,12 +150,6 @@ const OrderViewsPage = () => {
   const [oneDayScanFilter, setOneDayScanFilter] = useState('all')
   const [recoveryFilter, setRecoveryFilter] = useState('all')
   const [asFilter, setAsFilter] = useState('all')
-
-  // 필터 드롭다운 열림/닫힘 상태
-  const [isOneDayScanDropdownOpen, setIsOneDayScanDropdownOpen] =
-    useState(false)
-  const [isRecoveryDropdownOpen, setIsRecoveryDropdownOpen] = useState(false)
-  const [isAsDropdownOpen, setIsAsDropdownOpen] = useState(false)
 
   // 진행중 탭 상태
   const [inProgressTab, setInProgressTab] = useState('')
@@ -283,6 +278,7 @@ const OrderViewsPage = () => {
     setOneDayScanFilter('all')
     setRecoveryFilter('all')
     setAsFilter('all')
+    setIsFilterOpen(false)
   }
 
   const restoreData = data?.data
@@ -417,7 +413,7 @@ const OrderViewsPage = () => {
     }
 
     // 주문 상태 필터링 (드롭다운 필터)
-    if (isFilterOpen && selectedOrderStatus) {
+    if (selectedOrderStatus) {
       if (selectedOrderStatus === 'FILE_COMPLETED') {
         filteredOrders = filteredOrders.filter(
           (order) =>
@@ -437,7 +433,6 @@ const OrderViewsPage = () => {
 
     // 원데이스캔 필터링
     if (
-      isFilterOpen &&
       oneDayScanFilter !== 'all' &&
       (selectedOrderStatus === 'PAYMENT_COMPLETED' ||
         inProgressTab === 'PAYMENT_COMPLETED')
@@ -451,7 +446,6 @@ const OrderViewsPage = () => {
 
     // 복원여부 필터링
     if (
-      isFilterOpen &&
       recoveryFilter !== 'all' &&
       (selectedOrderStatus === 'PAYMENT_COMPLETED' ||
         inProgressTab === 'PAYMENT_COMPLETED')
@@ -466,7 +460,6 @@ const OrderViewsPage = () => {
 
     // AS여부 필터링
     if (
-      isFilterOpen &&
       asFilter !== 'all' &&
       (selectedOrderStatus === 'PAYMENT_COMPLETED' ||
         inProgressTab === 'PAYMENT_COMPLETED')
@@ -583,10 +576,7 @@ const OrderViewsPage = () => {
   // 주문 상태 드롭다운 핸들러
   const handleStatusChange = (status: string) => {
     setSelectedOrderStatus(status)
-    // 필터가 열려있을 때만 실제 필터링 적용
-    if (isFilterOpen) {
-      // 여기서 실제 필터링 로직이 적용됨 (getFilteredOrders에서 처리)
-    }
+    // 필터 선택 시 자동으로 적용됨 (getFilteredOrders에서 처리)
   }
 
   const handleStatusDropdownToggle = () => {
@@ -900,49 +890,51 @@ const OrderViewsPage = () => {
           </div>
           <div className="flex items-center gap-2">
             {/* 결제완료 상태일 때만 추가 필터들 표시 */}
-            {(selectedOrderStatus === 'PAYMENT_COMPLETED' ||
-              inProgressTab === 'PAYMENT_COMPLETED') && (
-              <>
-                <FilterDropdown
-                  label="원데이스캔"
-                  value={oneDayScanFilter}
-                  onChange={setOneDayScanFilter}
-                  options={ONE_DAY_SCAN_OPTIONS}
-                  isOpen={isOneDayScanDropdownOpen}
-                  onToggle={() =>
-                    setIsOneDayScanDropdownOpen(!isOneDayScanDropdownOpen)
-                  }
-                />
-                <FilterDropdown
-                  label="복원 여부"
-                  value={recoveryFilter}
-                  onChange={setRecoveryFilter}
-                  options={RECOVERY_OPTIONS}
-                  isOpen={isRecoveryDropdownOpen}
-                  onToggle={() =>
-                    setIsRecoveryDropdownOpen(!isRecoveryDropdownOpen)
-                  }
-                />
-                <FilterDropdown
-                  label="AS 여부"
-                  value={asFilter}
-                  onChange={setAsFilter}
-                  options={AS_OPTIONS}
-                  isOpen={isAsDropdownOpen}
-                  onToggle={() => setIsAsDropdownOpen(!isAsDropdownOpen)}
-                />
-              </>
-            )}
+            {isFilterOpen &&
+              (selectedOrderStatus === 'PAYMENT_COMPLETED' ||
+                inProgressTab === 'PAYMENT_COMPLETED') && (
+                <>
+                  <Dropdown
+                    options={ONE_DAY_SCAN_OPTIONS}
+                    onChange={(value) => {
+                      setOneDayScanFilter(value as string)
+                    }}
+                    value={oneDayScanFilter}
+                    placeholder="원데이스캔"
+                    variant={
+                      oneDayScanFilter !== 'all' ? 'secondary' : 'default'
+                    }
+                  />
+                  <Dropdown
+                    options={RECOVERY_OPTIONS}
+                    onChange={(value) => {
+                      setRecoveryFilter(value as string)
+                    }}
+                    value={recoveryFilter}
+                    placeholder="복원 여부"
+                    variant={recoveryFilter !== 'all' ? 'secondary' : 'default'}
+                  />
+                  <Dropdown
+                    options={AS_OPTIONS}
+                    onChange={(value) => {
+                      setAsFilter(value as string)
+                    }}
+                    value={asFilter}
+                    placeholder="AS 여부"
+                    variant={asFilter !== 'all' ? 'secondary' : 'default'}
+                  />
+                </>
+              )}
             <FilterButton
               isFilterOpen={isFilterOpen}
               onClick={() => {
-                setIsFilterOpen(!isFilterOpen)
-                // 필터가 닫힐 때 모든 드롭다운도 닫기
-                if (isFilterOpen) {
-                  setIsOneDayScanDropdownOpen(false)
-                  setIsRecoveryDropdownOpen(false)
-                  setIsAsDropdownOpen(false)
+                const newIsFilterOpen = !isFilterOpen
+                if (!newIsFilterOpen) {
+                  setOneDayScanFilter('all')
+                  setRecoveryFilter('all')
+                  setAsFilter('all')
                 }
+                setIsFilterOpen(newIsFilterOpen)
               }}
             />
             <SizeDropdown

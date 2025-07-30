@@ -13,37 +13,56 @@ import { useQuery } from '@tanstack/react-query'
 import dayjs from 'dayjs'
 
 export const Statics = () => {
-  // 기본 조회 기간: 최근 6개월
   const today = dayjs()
-  const defaultStart = today.subtract(5, 'month').startOf('month')
-  const defaultEnd = today.endOf('month')
 
-  const [startDate, setStartDate] = useState<string>(
-    defaultStart.format('YYYY.MM.DD')
-  )
-  const [endDate, setEndDate] = useState<string>(
-    defaultEnd.format('YYYY.MM.DD')
-  )
+  const [startDate, setStartDate] = useState<string>('')
+  const [endDate, setEndDate] = useState<string>('')
   const [error, setError] = useState<string>('')
   const [selectedCriterion, setSelectedCriterion] = useState<
     'applied' | 'arrived' | 'completed'
-  >('completed')
+  >('applied')
 
   // 통계 데이터 fetch
   const { data, isLoading, refetch } = useQuery<StatisticsApiResponse>({
     queryKey: ['admin-statistics', startDate, endDate, selectedCriterion],
     queryFn: () => {
+      // 날짜가 없으면 전체 기간으로 설정
+      const defaultStartYearMonth = '2025-03'
+      const defaultEndYearMonth = dayjs().format('YYYY-MM')
+
       const params = {
-        startYearMonth: dayjs(startDate).format('YYYY-MM'),
-        endYearMonth: dayjs(endDate).format('YYYY-MM'),
+        startYearMonth: startDate
+          ? dayjs(startDate).format('YYYY-MM')
+          : defaultStartYearMonth,
+        endYearMonth: endDate
+          ? dayjs(endDate).format('YYYY-MM')
+          : defaultEndYearMonth,
         ...(selectedCriterion === 'applied' && { isApplied: true }),
         ...(selectedCriterion === 'arrived' && { isArrived: true }),
         ...(selectedCriterion === 'completed' && { isCompleted: true }),
       }
 
+      console.log('🚀 통계 API 요청 시작:', {
+        startDate,
+        endDate,
+        selectedCriterion,
+        params,
+      })
+
       return getAdminStatistics(params)
     },
+    enabled: !error, // 날짜가 없어도 요청 가능하도록 수정
+  })
+
+  // 디버깅용 로그
+  console.log('🔍 Statics 컴포넌트 상태:', {
+    startDate,
+    endDate,
+    selectedCriterion,
+    error,
     enabled: !!startDate && !!endDate && !error,
+    isLoading,
+    hasData: !!data,
   })
 
   // 날짜 유효성 검사 함수
@@ -90,8 +109,8 @@ export const Statics = () => {
   }) => {
     if (!validateDates(s, e)) return
 
-    setStartDate(s || defaultStart.format('YYYY.MM.DD'))
-    setEndDate(e || defaultEnd.format('YYYY.MM.DD'))
+    setStartDate(s || '')
+    setEndDate(e || '')
     refetch()
   }
 
@@ -352,8 +371,8 @@ export const Statics = () => {
               variant="inline"
               onSearch={handleSearch}
               onReset={() => {
-                setStartDate(defaultStart.format('YYYY.MM.DD'))
-                setEndDate(defaultEnd.format('YYYY.MM.DD'))
+                setStartDate('')
+                setEndDate('')
                 setError('')
                 refetch()
               }}
