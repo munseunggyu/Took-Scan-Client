@@ -3,22 +3,38 @@
 import type { OrderDetail } from '@/api/orders'
 import { usePatchTracking } from '@/api/orders'
 import { InfoField } from '@/components/common/InfoField'
-import { AdminButton, Icon, PaymentLabel } from '@tookscan/components'
+import {
+  AdminButton,
+  Icon,
+  InputField,
+  PaymentLabel,
+} from '@tookscan/components'
 import { useCopy } from '@tookscan/hooks'
 import { HANJIN_TRACKING_URL } from '@tookscan/utils'
-import { useState } from 'react'
-
+import { useForm } from 'react-hook-form'
 interface Props {
   orderDetailData: OrderDetail
 }
+function formatTrackingNumber(value: string): string {
+  const numbers = value.replace(/\D/g, '')
+  const limited = numbers.slice(0, 12)
 
+  if (limited.length <= 4) {
+    return limited
+  } else if (limited.length <= 8) {
+    return `${limited.slice(0, 4)}-${limited.slice(4)}`
+  } else {
+    return `${limited.slice(0, 4)}-${limited.slice(4, 8)}-${limited.slice(8)}`
+  }
+}
 export const OrderBasicInfo = ({ orderDetailData }: Props) => {
   const copy = useCopy()
+  const { register, watch, setValue } = useForm()
   const isShowDeliveryInfo =
     orderDetailData.order_status === 'POST_WAITING' ||
     !!orderDetailData.tracking_number
-  const [trackingNumber, setTrackingNumber] = useState<string | null>(null)
   const { mutate: patchTracking } = usePatchTracking()
+  const trackingNumber = watch('tracking_number')
   const handlePatchTracking = () => {
     if (!trackingNumber) return
     patchTracking({
@@ -119,16 +135,26 @@ export const OrderBasicInfo = ({ orderDetailData }: Props) => {
                         </div>
                       ) : (
                         <>
-                          <input
+                          <InputField
+                            {...register('tracking_number')}
                             placeholder="운송장 번호 입력"
                             value={trackingNumber ?? ''}
-                            className="w-[200px] rounded-md border p-2"
-                            onChange={(e) => setTrackingNumber(e.target.value)}
+                            className="w-[200px]"
+                            inputMode="numeric"
+                            onChange={(e) => {
+                              const formatted = formatTrackingNumber(
+                                e.target.value
+                              )
+                              setValue('tracking_number', formatted)
+                            }}
                           />
                           <AdminButton
                             size="sm"
                             className="btn1 h-[36px]"
                             onClick={handlePatchTracking}
+                            disabled={
+                              trackingNumber?.replace(/-/g, '')?.length !== 12
+                            }
                           >
                             등록
                           </AdminButton>
