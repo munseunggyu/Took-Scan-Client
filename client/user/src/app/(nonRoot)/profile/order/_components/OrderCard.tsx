@@ -99,6 +99,11 @@ export const OrderCard = ({ data }: { data: Order }) => {
     },
     {
       label: '스캔 완료',
+      value: 'RECOVERY_IN_PROGRESS',
+      color: 'success-dark',
+    },
+    {
+      label: '스캔 완료',
       value: 'ALL_COMPLETED',
       color: 'success-dark',
     },
