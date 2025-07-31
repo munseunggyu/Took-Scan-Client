@@ -1,10 +1,10 @@
 'use client'
 
 import type { LayoutProps } from '@/types'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Suspense } from 'react'
 import { Sidebar } from './Sidebar'
-import Link from 'next/link'
 
 // breadcrumb 아이템 타입
 interface BreadcrumbItem {
@@ -67,6 +67,13 @@ export const CommonLayout = ({ children }: LayoutProps) => {
       }
     }
 
+    if (pathname.startsWith('/coupons')) {
+      breadcrumbs.push({
+        name: '쿠폰 목록',
+        path: '/coupons',
+        isActive: pathname === '/coupons',
+      })
+    }
     return breadcrumbs
   }
 
@@ -96,6 +103,8 @@ export const CommonLayout = ({ children }: LayoutProps) => {
       return '약관관리'
     } else if (pathname.startsWith('/system')) {
       return '시스템 설정'
+    } else if (pathname.startsWith('/coupons')) {
+      return '쿠폰 목록'
     }
 
     return 'Admin'

@@ -16,6 +16,7 @@ interface Props {
   size?: 'sm' | 'md'
   placeholder?: string
   variant?: 'default' | 'secondary'
+  dropdownPosition?: 'left' | 'right'
 }
 
 export const Dropdown = ({
@@ -27,6 +28,8 @@ export const Dropdown = ({
   size = 'md',
   placeholder,
   variant = 'default',
+  children,
+  dropdownPosition = 'left',
 }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
   const [position, setPosition] = useState({ x: 0, y: 0 })
@@ -68,35 +71,42 @@ export const Dropdown = ({
 
   return (
     <div className="relative inline-block">
-      <AdminButton
-        type="button"
-        variant="secondary"
-        color="disabled"
-        className={clsx(
-          'text-text-alternative body2 min-w-[160px] justify-between px-[18px] py-3',
-          hasBorder ? 'border-black-200' : 'border-none',
-          getSize(),
-          variant === 'secondary'
-            ? 'text-text-normal bg-blue-primary/10 border-blue-primary'
-            : 'text-text-alternative border-black-200'
-        )}
-        onClick={handleToggle}
-        size="md"
-        iconPosition="right"
-        icon={
-          <Icon
-            id="chevron-right"
-            className={clsx(
-              'text-text-normal',
-              isOpen ? 'rotate-[270deg]' : 'rotate-90'
-            )}
-            width={20}
-            height={20}
-          />
-        }
-      >
-        {options.find((option) => option.value === value)?.label ?? placeholder}
-      </AdminButton>
+      {children ? (
+        <button type="button" onClick={handleToggle}>
+          {children}
+        </button>
+      ) : (
+        <AdminButton
+          type="button"
+          variant="secondary"
+          color="disabled"
+          className={clsx(
+            'text-text-alternative body2 min-w-[160px] justify-between px-[18px] py-3',
+            hasBorder ? 'border-black-200' : 'border-none',
+            getSize(),
+            variant === 'secondary'
+              ? 'text-text-normal bg-blue-primary/10 border-blue-primary'
+              : 'text-text-alternative border-black-200'
+          )}
+          onClick={handleToggle}
+          size="md"
+          iconPosition="right"
+          icon={
+            <Icon
+              id="chevron-right"
+              className={clsx(
+                'text-text-normal',
+                isOpen ? 'rotate-[270deg]' : 'rotate-90'
+              )}
+              width={20}
+              height={20}
+            />
+          }
+        >
+          {options.find((option) => option.value === value)?.label ??
+            placeholder}
+        </AdminButton>
+      )}
       {isOpen &&
         createPortal(
           <div
@@ -104,7 +114,9 @@ export const Dropdown = ({
             style={{
               position: 'absolute',
               top: `${position.y + 4}px`,
-              left: `${position.x}px`,
+              ...(dropdownPosition === 'right'
+                ? { right: `80px` }
+                : { left: `${position.x}px` }),
             }}
           >
             {options.map((option) => (

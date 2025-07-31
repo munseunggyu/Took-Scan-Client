@@ -60,17 +60,14 @@ export const getIssuedCouponOverviews = async (
 export const getCouponOverviews = async (
   params: CouponOverviewsParams
 ): Promise<Common<CouponOverviewsRes>> => {
-  const response = await httpInstance.get(
-    'admins/coupons-templates/overviews',
-    {
-      searchParams: {
-        ...(params.page && { page: params.page }),
-        ...(params.size && { size: params.size }),
-        ...(params.status && { status: params.status }),
-        ...(params.format && { format: params.format }),
-        ...(params.type && { type: params.type }),
-      },
-    }
-  )
+  const response = await httpInstance.get('admins/coupon-templates/overviews', {
+    searchParams: {
+      ...(params.page && { page: params.page }),
+      ...(params.size && { size: params.size }),
+      ...(params.status && { status: params.status }),
+      ...(params.format && { format: params.format }),
+      ...(params.type && { type: params.type }),
+    },
+  })
   return response.json()
 }
