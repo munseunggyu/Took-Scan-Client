@@ -315,19 +315,26 @@ export const getAdminStatistics = async ({
   isArrived,
   isCompleted,
 }: {
-  startYearMonth: string
-  endYearMonth: string
+  startYearMonth?: string
+  endYearMonth?: string
   isApplied?: boolean
   isArrived?: boolean
   isCompleted?: boolean
 }): Promise<StatisticsApiResponse> => {
-  const params = {
-    'start-year-month': startYearMonth,
-    'end-year-month': endYearMonth,
+  const params: any = {
     ...(isApplied !== undefined && { 'is-applied': isApplied }),
-    ...(isArrived !== undefined && { is_arrived: isArrived }),
-    ...(isCompleted !== undefined && { is_completed: isCompleted }),
+    ...(isArrived !== undefined && { 'is-arrived': isArrived }),
+    ...(isCompleted !== undefined && { 'is-completed': isCompleted }),
   }
+
+  // 날짜가 있을 때만 파라미터에 추가
+  if (startYearMonth) {
+    params['start-year-month'] = startYearMonth
+  }
+  if (endYearMonth) {
+    params['end-year-month'] = endYearMonth
+  }
+
   const response = await httpInstance.get('admins/statistics/summaries', {
     searchParams: params,
   })

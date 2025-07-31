@@ -26,17 +26,23 @@ export const Statics = () => {
   const { data, isLoading, refetch } = useQuery<StatisticsApiResponse>({
     queryKey: ['admin-statistics', startDate, endDate, selectedCriterion],
     queryFn: () => {
-      const params = {
-        startYearMonth: dayjs(startDate).format('YYYY-MM'),
-        endYearMonth: dayjs(endDate).format('YYYY-MM'),
+      const params: any = {
         ...(selectedCriterion === 'applied' && { isApplied: true }),
         ...(selectedCriterion === 'arrived' && { isArrived: true }),
         ...(selectedCriterion === 'completed' && { isCompleted: true }),
       }
 
+      // 날짜가 있을 때만 파라미터에 추가
+      if (startDate) {
+        params.startYearMonth = dayjs(startDate).format('YYYY-MM')
+      }
+      if (endDate) {
+        params.endYearMonth = dayjs(endDate).format('YYYY-MM')
+      }
+
       return getAdminStatistics(params)
     },
-    enabled: !!startDate && !!endDate && !error,
+    enabled: !error, // 날짜가 없어도 요청 가능하도록 수정
   })
 
   // 날짜 유효성 검사 함수
