@@ -321,7 +321,7 @@ export const getAdminStatistics = async ({
   isArrived?: boolean
   isCompleted?: boolean
 }): Promise<StatisticsApiResponse> => {
-  const params: any = {
+  const params: Record<string, string | boolean> = {
     ...(isApplied !== undefined && { 'is-applied': isApplied }),
     ...(isArrived !== undefined && { 'is-arrived': isArrived }),
     ...(isCompleted !== undefined && { 'is-completed': isCompleted }),

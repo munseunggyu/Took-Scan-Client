@@ -34,7 +34,7 @@ export const uploadTrackingNumbers = async (
   file: File
 ): Promise<{
   success: boolean
-  data: any
+  data: Record<string, unknown>
   error?: {
     code: number
     message: string
@@ -53,7 +53,7 @@ export const uploadTrackingNumbers = async (
   const result = await response.json()
   return result as {
     success: boolean
-    data: any
+    data: Record<string, unknown>
     error?: {
       code: number
       message: string

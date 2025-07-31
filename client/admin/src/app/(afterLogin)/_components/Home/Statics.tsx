@@ -26,7 +26,7 @@ export const Statics = () => {
   const { data, isLoading, refetch } = useQuery<StatisticsApiResponse>({
     queryKey: ['admin-statistics', startDate, endDate, selectedCriterion],
     queryFn: () => {
-      const params: any = {
+      const params: Record<string, string | boolean> = {
         ...(selectedCriterion === 'applied' && { isApplied: true }),
         ...(selectedCriterion === 'arrived' && { isArrived: true }),
         ...(selectedCriterion === 'completed' && { isCompleted: true }),
