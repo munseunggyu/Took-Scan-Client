@@ -13,6 +13,7 @@ import type { PageInfo } from '@tookscan/types'
 import { useEffect, useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { CouponColumn } from './_component'
+import CreateCouponModal from './_component/CreateCouponModal'
 
 const initialValues = {
   page: 1,
@@ -102,9 +103,15 @@ export default function CouponPage() {
   }, [couponOverviews])
 
   const { openModal } = useModal()
+
   const handleOpenDetail = (couponId: string) => {
     openModal(<div>wow{couponId} </div>)
   }
+
+  const handleNewCoupon = () => {
+    openModal(<CreateCouponModal />)
+  }
+
   return (
     <FormProvider {...methods}>
       <div className="flex flex-1 flex-col bg-white p-6">
@@ -203,7 +210,7 @@ export default function CouponPage() {
               setValue('page', page)
             }}
           />
-          <AdminButton>쿠폰 등록</AdminButton>
+          <AdminButton onClick={handleNewCoupon}>쿠폰 등록</AdminButton>
         </div>
       </div>
     </FormProvider>
