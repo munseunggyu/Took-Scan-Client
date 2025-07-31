@@ -1,5 +1,15 @@
+import type {
+  CouponOverviewsParams,
+  IssuedCouponOverviewsParams,
+  UsedCouponOverviewsParams,
+} from './type'
+
 export const couponKeys = {
   all: ['coupon'] as const,
-  lists: () => [...couponKeys.all, 'lists'] as const,
-  detail: (id: string) => [...couponKeys.all, 'detail', id] as const,
+  used: (params: Partial<UsedCouponOverviewsParams>) =>
+    [...couponKeys.all, 'used', params] as const,
+  issued: (params: Partial<IssuedCouponOverviewsParams>) =>
+    [...couponKeys.all, 'issued', params] as const,
+  overview: (params: Partial<CouponOverviewsParams>) =>
+    [...couponKeys.all, 'overview', params] as const,
 }

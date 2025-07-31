@@ -1,14 +1,76 @@
 import { httpInstance } from '@tookscan/config'
-import type { Coupon } from '.'
+import type { Common } from '@tookscan/types'
+import type {
+  Coupon,
+  CouponOverviewsParams,
+  CouponOverviewsRes,
+  IssuedCouponOverviewsParams,
+  IssuedCouponOverviewsRes,
+  UsedCouponOverviewsParams,
+  UsedCouponOverviewsRes,
+} from '.'
 
-// 쿠폰 등록
-export const postCoupon = async (coupon: Coupon) => {
-  const response = await httpInstance.post('/coupons', {
+// 관리자 쿠폰 등록
+export const postCoupon = async (coupon: Coupon): Promise<Common<Coupon>> => {
+  const response = await httpInstance.post('admins/coupons', {
     json: coupon,
   })
   if (!response.ok) {
     const error = await response.json()
     throw error
   }
+  return response.json()
+}
+
+// 관리자 사용 쿠폰 요약 정보 조회
+export const getUsedCouponOverviews = async (
+  params: UsedCouponOverviewsParams
+): Promise<Common<UsedCouponOverviewsRes>> => {
+  const response = await httpInstance.get(
+    `admins/coupons-templates/${params.id}/used-coupons/overviews`,
+    {
+      searchParams: {
+        ...(params.search && { search: params.search }),
+        ...(params.searchType && { 'search-type': params.searchType }),
+        ...(params.page && { page: params.page }),
+        ...(params.size && { size: params.size }),
+      },
+    }
+  )
+  return response.json()
+}
+
+// 관리자 쿠폰 템플릿 요약 정보 조회
+export const getIssuedCouponOverviews = async (
+  params: IssuedCouponOverviewsParams
+): Promise<Common<IssuedCouponOverviewsRes>> => {
+  const response = await httpInstance.get(
+    `admins/coupons-templates/${params.id}/issued-coupons/overviews`,
+    {
+      searchParams: {
+        ...(params.page && { page: params.page }),
+        ...(params.size && { size: params.size }),
+      },
+    }
+  )
+  return response.json()
+}
+
+// 관리자 쿠폰 템플릿 요약 정보 조회
+export const getCouponOverviews = async (
+  params: CouponOverviewsParams
+): Promise<Common<CouponOverviewsRes>> => {
+  const response = await httpInstance.get(
+    'admins/coupons-templates/overviews',
+    {
+      searchParams: {
+        ...(params.page && { page: params.page }),
+        ...(params.size && { size: params.size }),
+        ...(params.status && { status: params.status }),
+        ...(params.format && { format: params.format }),
+        ...(params.type && { type: params.type }),
+      },
+    }
+  )
   return response.json()
 }
