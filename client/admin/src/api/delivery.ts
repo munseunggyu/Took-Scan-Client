@@ -30,7 +30,16 @@ export const exportDeliveries = async (orderIds: string[]): Promise<Blob> => {
 }
 
 // 운송장 번호 일괄 등록
-export const uploadTrackingNumbers = async (file: File): Promise<unknown> => {
+export const uploadTrackingNumbers = async (
+  file: File
+): Promise<{
+  success: boolean
+  data: any
+  error?: {
+    code: number
+    message: string
+  }
+}> => {
   const formData = new FormData()
   formData.append('file', file)
 
@@ -42,7 +51,14 @@ export const uploadTrackingNumbers = async (file: File): Promise<unknown> => {
   )
 
   const result = await response.json()
-  return result
+  return result as {
+    success: boolean
+    data: any
+    error?: {
+      code: number
+      message: string
+    }
+  }
 }
 
 export const getTrackingOverview = async (

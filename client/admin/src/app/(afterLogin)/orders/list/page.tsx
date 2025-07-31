@@ -655,13 +655,37 @@ const OrderViewsPage = () => {
         onUpload={(files) => {
           if (files.length > 0) {
             uploadTrackingNumbers(files[0])
-              .then(() => {
-                queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
-                alert('운송장 번호가 성공적으로 등록되었습니다.')
+              .then((response) => {
+                // API 응답 확인
+                if (response && response.success) {
+                  queryClient.invalidateQueries({
+                    queryKey: ['orders', 'list'],
+                  })
+                  alert('운송장 번호가 성공적으로 등록되었습니다.')
+                } else {
+                  // API에서 에러 응답을 받은 경우
+                  const errorMessage =
+                    response?.error?.message ||
+                    '운송장 번호 등록에 실패했습니다.'
+                  alert(`운송장 번호 등록 실패: ${errorMessage}`)
+                }
               })
               .catch((error) => {
                 console.error('운송장 번호 등록 실패:', error)
-                alert('운송장 번호 등록에 실패했습니다.')
+                // 네트워크 에러 또는 기타 에러
+                let errorMessage = '운송장 번호 등록에 실패했습니다.'
+
+                if (error?.response?.status === 400) {
+                  errorMessage =
+                    '잘못된 요청 파라미터입니다. 엑셀 파일 형식을 확인해주세요.'
+                } else if (error?.response?.status === 403) {
+                  errorMessage = '접근 권한이 없습니다.'
+                } else if (error?.response?.status === 500) {
+                  errorMessage =
+                    '서버 오류가 발생했습니다. 잠시 후 다시 시도해주세요.'
+                }
+
+                alert(errorMessage)
               })
           }
         }}
