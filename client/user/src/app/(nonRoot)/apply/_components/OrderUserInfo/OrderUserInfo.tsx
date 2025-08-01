@@ -157,7 +157,7 @@ export function OrderUserInfo({ goToNextStep }: Props) {
         phone_number: phone.replace(/\D/g, ''),
         email: email,
         request: userDetail?.delivery_request || '',
-        address: isAllDropBooks ? undefined : userDetail?.address,
+        address: isAllDropBooks ? undefined : address,
       },
       is_one_day_scan: onedayScan,
       coupon_id: coupon?.id,
@@ -196,7 +196,7 @@ export function OrderUserInfo({ goToNextStep }: Props) {
     !email ||
     !phone ||
     !!errors.delivery_info ||
-    (!isAllDropBooks && !address?.latitude)
+    (!isAllDropBooks && (!address?.latitude || !address?.address_detail))
 
   // 유저 정보 초기화
   useEffect(() => {

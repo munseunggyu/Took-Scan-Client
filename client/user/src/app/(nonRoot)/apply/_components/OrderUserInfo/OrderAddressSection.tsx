@@ -126,7 +126,9 @@ export function OrderAddressSection({
       />
       <InputField
         type="text"
-        {...register('delivery_info.address.address_detail')}
+        {...register('delivery_info.address.address_detail', {
+          required: true,
+        })}
         placeholder="상세주소 입력"
         readOnly={(!address?.zone_code && !address?.address_name) || !isEditing}
         className="max-w-full"
