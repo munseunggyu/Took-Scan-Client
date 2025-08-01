@@ -59,7 +59,9 @@ export const useDocumentEdit = ({
             (document.is_ocr_enabled as unknown) === 'true' ? true : false,
         }
       }) as RealDocument[],
-      isOneDayScan: paymentInfo.is_one_day_scan,
+      isOneDayScan:
+        paymentInfo.is_one_day_scan === true ||
+        (paymentInfo.is_one_day_scan as unknown) === 'true',
       delivery_price: paymentInfo.delivery_price,
     })
   }

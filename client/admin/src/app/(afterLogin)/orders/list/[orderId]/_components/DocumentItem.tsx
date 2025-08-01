@@ -53,7 +53,9 @@ export const DocumentItem = ({
       name: document.name,
       pages: document.page_count,
       restoreOption: document.recovery_option as RestoreOption,
-      is_ocr_enabled: document.is_ocr_enabled,
+      is_ocr_enabled:
+        document.is_ocr_enabled === true ||
+        (document.is_ocr_enabled as unknown) === 'true',
       recovery_option_price: document.recovery_option_price,
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -190,15 +192,9 @@ export const DocumentItem = ({
         </div>
         <div className="flex-1 border border-r p-3">
           {isOrderChangeableStatus ? (
-            <InputField
-              className="px-2"
-              key={priceData?.ocr_price}
-              defaultValue={formatWon(
-                priceData?.ocr_price || document.ocr_price,
-                false
-              )}
-              readOnly
-            />
+            <div className="bg-black-50 body2 flex h-[48px] items-center rounded-lg border px-4">
+              {formatWon(priceData?.ocr_price, false)}
+            </div>
           ) : (
             formatWon(documentData.ocr_price, false)
           )}

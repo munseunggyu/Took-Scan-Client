@@ -75,7 +75,7 @@ export const OrderPriceInfo = ({
         is_checked: true,
         recovery_option_price: doc.recovery_option_price,
       })),
-      is_one_day_scan: (isOneDayScan as unknown) === 'true',
+      is_one_day_scan: isOneDayScan || (isOneDayScan as unknown) === 'true',
       delivery_price: allDiscard
         ? 0
         : deliveryPrice === 0 && !paymentInfo?.coupon_name
