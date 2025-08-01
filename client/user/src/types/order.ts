@@ -99,10 +99,14 @@ export interface OrderDetail {
   zone_code: string
 }
 
-export type CouponType = 'PERCENTAGE' | 'AMOUNT' | 'DELIVERY_PRICE_FREE'
+export type CouponType =
+  | 'DELIVERY_PRICE_FREE'
+  | 'PERCENTAGE'
+  | 'AMOUNT'
+  | 'OCR_FREE'
 
 export interface Coupon {
-  id: number
+  id: string
   name: string
   description: string
   type: CouponType

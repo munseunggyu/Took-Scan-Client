@@ -13,7 +13,10 @@ export interface ApplyFormData {
   totalBooks: number
   isChangedUserInfo: boolean
   is_one_day_scan: boolean
-  coupon_id: number | null
+  coupon?: {
+    id: string
+    code: string
+  }
   delivery_info: {
     email: string
     phone_number: string

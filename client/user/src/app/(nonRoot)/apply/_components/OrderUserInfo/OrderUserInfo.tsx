@@ -81,7 +81,7 @@ export function OrderUserInfo({ goToNextStep }: Props) {
   const totalBooks = watch('totalBooks')
   const books = allBooks.slice(0, totalBooks).filter((book) => book.isChecked)
   const onedayScan = watch('is_one_day_scan')
-
+  const coupon = watch('coupon')
   const isAllDropBooks = books.every(
     (book) => book.isChecked && book.restoreOption === 'DISCARD'
   )
@@ -160,6 +160,7 @@ export function OrderUserInfo({ goToNextStep }: Props) {
         address: isAllDropBooks ? undefined : userDetail?.address,
       },
       is_one_day_scan: onedayScan,
+      coupon_id: coupon?.id,
     }
     const response = await orderMutation(payload)
     if (response.success) {

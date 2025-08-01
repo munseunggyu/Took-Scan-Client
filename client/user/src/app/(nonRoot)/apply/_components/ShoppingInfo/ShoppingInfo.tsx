@@ -15,6 +15,7 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
 
   const totalBooks = watch('totalBooks')
   const books = watch('books').slice(0, totalBooks)
+  const coupon = watch('coupon')
 
   const handleToggleBookChecked = (id: string) => {
     setValue(
@@ -31,6 +32,10 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
     )
   }
 
+  const handleChangeCoupon = (couponId: string) => {
+    setValue('coupon', { id: couponId, code: coupon?.code })
+  }
+
   // 체크된 책만 사용
   const checkedBooks = books.filter((book) => book.isChecked)
 
@@ -43,6 +48,7 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
       is_ocr_enabled: book.is_ocr_enabled,
       is_checked: book.isChecked,
     })),
+    coupon_id: coupon?.id,
     is_one_day_scan: onedayScan,
     // coupon_id: 0, // 추후 쿠폰 적용 시 수정 필요
   })
@@ -92,7 +98,14 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
       </div>
       <Divider size="md" className="mb-4 mt-8" />
       <div className="px-6 pt-2">
-        <CouponSection />
+        <CouponSection
+          couponId={coupon?.id}
+          couponCode={coupon?.code}
+          handleChangeCoupon={handleChangeCoupon}
+          couponPercentage={response?.data?.coupon_percentage}
+          couponPrice={response?.data?.coupon_price}
+          couponType={response?.data?.coupon_type}
+        />
       </div>
       <Divider size="md" className="mb-8 mt-4" />
       <div className="mb-8 px-6">

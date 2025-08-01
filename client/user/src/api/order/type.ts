@@ -23,7 +23,7 @@ export interface OrderRequest {
     request: string
     address?: Address
   }
-  coupon_id?: number | null
+  coupon_id?: string | null
   is_one_day_scan?: boolean
 }
 
@@ -97,7 +97,7 @@ export interface EstimateOrderPriceRequest {
     is_checked: boolean
   }[]
   is_one_day_scan: boolean
-  coupon_id?: number
+  coupon_id?: string
 }
 
 export type EstimateOrderPrice = Pick<

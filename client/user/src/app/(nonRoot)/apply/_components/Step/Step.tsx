@@ -39,6 +39,7 @@ const StepSheet = ({ step, goToNextStep }: StepSheetProps) => {
       totalBooks: 0,
       isChangedUserInfo: false,
       is_one_day_scan: false,
+      coupon: undefined,
       delivery_info: {
         address: undefined,
         email: '',
