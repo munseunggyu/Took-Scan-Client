@@ -14,6 +14,7 @@ import { useEffect, useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { CouponColumn } from './_component/CouponColumn'
 import { CouponCreateListModal } from './_component/CouponCreateListModal'
+import { CouponIssuedListModal } from './_component/CouponIssuedListModal'
 import CreateCouponModal from './_component/CreateCouponModal'
 
 const initialValues = {
@@ -115,12 +116,14 @@ export default function CouponPage() {
 
   const handleOpenUsedList = (couponId: string) => {
     openModal(
-      <CouponCreateListModal couponId={couponId} closeModal={closeModal} />
+      <CouponIssuedListModal couponId={couponId} closeModal={closeModal} />
     )
   }
 
   const handleOpenList = (couponId: string) => {
-    openModal(<div>wow{couponId} </div>)
+    openModal(
+      <CouponCreateListModal couponId={couponId} closeModal={closeModal} />
+    )
   }
 
   const handleDeleteCoupon = (couponId: string) => {
