@@ -109,7 +109,9 @@ export default function OrderModificationForm() {
       is_checked: true,
     })),
     is_one_day_scan: isOneDayScan,
-    ...(orderData?.coupon_id && { coupon_id: orderData.coupon_id }),
+    ...(orderData?.coupon_id && {
+      coupon_id: orderData.coupon_id as unknown as string,
+    }),
   })
 
   const estimated =

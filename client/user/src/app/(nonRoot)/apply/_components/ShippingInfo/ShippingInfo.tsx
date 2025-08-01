@@ -199,7 +199,7 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
           }
         : { ...formValues, address: undefined },
       onedayScan: onedayScan,
-      couponId: context.couponInfo?.id,
+      couponId: 0,
     })
     orderMutation.mutate(orderRequest)
   }, [

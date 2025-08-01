@@ -44,7 +44,7 @@ export function makeOrderRequest({
         zone_code: shippingInfo.address?.zone_code || '',
       },
     },
-    coupon_id: couponId,
+    coupon_id: couponId as unknown as string,
     is_one_day_scan: onedayScan,
   }
   return orderRequest
