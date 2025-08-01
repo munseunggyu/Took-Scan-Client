@@ -107,7 +107,7 @@ export default function CouponPage() {
   const { openModal, closeModal } = useModal()
 
   const handleOpenDetail = (couponId: string) => {
-    openModal(<div>wow{couponId} </div>)
+    openModal(<div>서버 개발중 {couponId} </div>)
   }
 
   const handleNewCoupon = () => {
@@ -127,7 +127,7 @@ export default function CouponPage() {
   }
 
   const handleDeleteCoupon = (couponId: string) => {
-    openModal(<div>wow{couponId} </div>)
+    openModal(<div>서버 개발중 {couponId} </div>)
   }
 
   return (
