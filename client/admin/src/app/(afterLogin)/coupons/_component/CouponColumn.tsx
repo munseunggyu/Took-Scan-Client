@@ -6,10 +6,16 @@ import dayjs from 'dayjs'
 
 interface CouponColumnProps {
   handleOpenDetail: (couponId: string) => void
+  handleOpenUsedList: (couponId: string) => void
+  handleOpenList: (couponId: string) => void
+  handleDeleteCoupon: (couponId: string) => void
 }
 
 export const CouponColumn = ({
   handleOpenDetail,
+  handleOpenUsedList,
+  handleOpenList,
+  handleDeleteCoupon,
 }: CouponColumnProps): ColumnDef<CouponOverview>[] => {
   return [
     {
@@ -97,6 +103,15 @@ export const CouponColumn = ({
         const end_at = row.getValue('end_at') as string
         const start_date = dayjs(start_at).format('YYYY.MM.DD HH:mm')
         const end_date = dayjs(end_at).format('YYYY.MM.DD HH:mm')
+        if (!start_at && !end_at) {
+          return <div>-</div>
+        }
+        if (!start_at) {
+          return <div> ~ {end_date}</div>
+        }
+        if (!end_at) {
+          return <div>{start_date} ~ 무기한</div>
+        }
         return (
           <div>
             {start_date} ~ <br />
@@ -157,8 +172,16 @@ export const CouponColumn = ({
                   label: '쿠폰 삭제',
                 },
               ]}
-              onChange={() => {
-                handleOpenDetail(row.original.id)
+              onChange={(value) => {
+                if (value === 'detail') {
+                  handleOpenDetail(row.original.id)
+                } else if (value === 'used') {
+                  handleOpenUsedList(row.original.id)
+                } else if (value === 'list') {
+                  handleOpenList(row.original.id)
+                } else if (value === 'delete') {
+                  handleDeleteCoupon(row.original.id)
+                }
               }}
               value={undefined}
               placeholder="관리"

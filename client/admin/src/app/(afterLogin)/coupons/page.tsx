@@ -12,7 +12,8 @@ import { useModal } from '@tookscan/hooks'
 import type { PageInfo } from '@tookscan/types'
 import { useEffect, useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
-import { CouponColumn } from './_component'
+import { CouponColumn } from './_component/CouponColumn'
+import { CouponCreateListModal } from './_component/CouponCreateListModal'
 import CreateCouponModal from './_component/CreateCouponModal'
 
 const initialValues = {
@@ -102,7 +103,7 @@ export default function CouponPage() {
     })
   }, [couponOverviews])
 
-  const { openModal } = useModal()
+  const { openModal, closeModal } = useModal()
 
   const handleOpenDetail = (couponId: string) => {
     openModal(<div>wow{couponId} </div>)
@@ -110,6 +111,20 @@ export default function CouponPage() {
 
   const handleNewCoupon = () => {
     openModal(<CreateCouponModal />)
+  }
+
+  const handleOpenUsedList = (couponId: string) => {
+    openModal(
+      <CouponCreateListModal couponId={couponId} closeModal={closeModal} />
+    )
+  }
+
+  const handleOpenList = (couponId: string) => {
+    openModal(<div>wow{couponId} </div>)
+  }
+
+  const handleDeleteCoupon = (couponId: string) => {
+    openModal(<div>wow{couponId} </div>)
   }
 
   return (
@@ -196,8 +211,60 @@ export default function CouponPage() {
           <div className="flex-1">
             <DataTable
               data={couponOverviews?.data.coupons ?? []}
-              columns={CouponColumn({ handleOpenDetail })}
+              columns={CouponColumn({
+                handleOpenDetail,
+                handleOpenUsedList,
+                handleOpenList,
+                handleDeleteCoupon,
+              })}
             />
+            {/* <DataTable
+              data={data?.data.issued_coupons ?? []}
+              columns={[
+                {
+                  accessorKey: 'code',
+                  header: '쿠폰 코드',
+                  enableSorting: false,
+                  size: 100,
+                  cell: ({ row }) => {
+                    const code = row.getValue('code') as string
+                    return (
+                      <div>
+                        <span>{code}</span>
+                      </div>
+                    )
+                  },
+                },
+                {
+                  accessorKey: 'created_at',
+                  header: '발행일 ',
+                  enableSorting: false,
+                  size: 100,
+                  cell: ({ row }) => {
+                    const created_at = row.getValue('created_at') as string
+                    return (
+                      <div>
+                        <span>{created_at}</span>
+                      </div>
+                    )
+                  },
+                },
+                {
+                  accessorKey: 'end_at',
+                  header: '만료일 ',
+                  enableSorting: false,
+                  size: 100,
+                  cell: ({ row }) => {
+                    const end_at = row.getValue('end_at') as string
+                    return (
+                      <div>
+                        <span>{end_at}</span>
+                      </div>
+                    )
+                  },
+                },
+              ]}
+            /> */}
           </div>
         )}
 

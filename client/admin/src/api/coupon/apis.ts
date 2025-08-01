@@ -45,7 +45,7 @@ export const getIssuedCouponOverviews = async (
   params: IssuedCouponOverviewsParams
 ): Promise<Common<IssuedCouponOverviewsRes>> => {
   const response = await httpInstance.get(
-    `admins/coupons-templates/${params.id}/issued-coupons/overviews`,
+    `admins/coupon-templates/${params.id}/issued-coupons/overviews`,
     {
       searchParams: {
         ...(params.page && { page: params.page }),
