@@ -94,6 +94,7 @@ export function AddressInput({ disabled = false }: AddressInputProps) {
 
         <Controller
           control={control}
+          rules={{ required: true }}
           name="address.address_detail"
           render={({ field }) => (
             <InputField
