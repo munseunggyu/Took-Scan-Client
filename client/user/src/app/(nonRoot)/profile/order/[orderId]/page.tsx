@@ -23,10 +23,6 @@ export default function OrderDetailPage() {
 
   const orderNumber = searchParams.get('order-number')
   const paymentTotal = Number(searchParams.get('payment-total'))
-  const orderName = searchParams.get('order-name')
-  const email = searchParams.get('email')
-  const phoneNumber = searchParams.get('phone-number')
-  const receiverName = searchParams.get('user-name')
 
   if (!data) {
     return
@@ -34,23 +30,16 @@ export default function OrderDetailPage() {
 
   const order = data.data
 
-  if (
-    orderNumber &&
-    paymentTotal &&
-    orderName &&
-    email &&
-    phoneNumber &&
-    receiverName
-  ) {
+  if (orderNumber && paymentTotal) {
     return (
       <TossPaymentResult
         orderId={orderId as string}
-        orderName={orderName}
+        orderName={order.documents[0].name}
         orderNumber={orderNumber}
         paymentTotal={paymentTotal}
-        customerEmail={email}
-        customerName={receiverName}
-        customerMobilePhone={phoneNumber}
+        customerEmail={order.email}
+        customerName={order.receiver_name}
+        customerMobilePhone={order.phone_number}
       />
     )
   }
