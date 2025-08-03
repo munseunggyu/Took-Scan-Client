@@ -99,6 +99,7 @@ export function AddressInput({ disabled = false }: AddressInputProps) {
             <InputField
               {...field}
               placeholder="상세주소 입력"
+              required
               className="max-w-full"
               disabled={disabled}
             />
