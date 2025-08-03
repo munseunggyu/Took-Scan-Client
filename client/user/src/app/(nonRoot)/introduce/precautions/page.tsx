@@ -51,6 +51,11 @@ const PrecautionsPage = () => {
     visit: [
       '택배기사님이 직접 방문해서 택배를 수거해요.',
       '편의점 방문 택배보다 오히려 저렴해요.',
+      `방문 택배는 <a href="${
+        isMobile
+          ? 'https://www.cupost.co.kr/postbox/main.cupost'
+          : 'https://www.cupost.co.kr/postbox/home/general/selectReservation.cupost'
+      }" target="_blank" rel="noopener noreferrer" class="underline">여기</a>서 할인된 가격으로 예약해요.`,
     ],
   }
 
@@ -192,35 +197,7 @@ const PrecautionsPage = () => {
             imageUrl={delivery3}
             imageAlt="방문 택배 아이콘"
             listItems={deliveryPrecautions.visit}
-          >
-            <ul className="body2 space-y-1.5">
-              {deliveryPrecautions.visit.map((item, index) => (
-                <li key={index} className="flex items-start">
-                  <span className="bg-black-800 mr-2 mt-1.5 h-1.5 w-1.5 rounded-full" />
-                  <span className="text-normal body2">{item}</span>
-                </li>
-              ))}
-              <li className="flex items-start">
-                <span className="bg-black-800 mr-2 mt-1.5 h-1.5 w-1.5 rounded-full" />
-                <span className="text-normal body2">
-                  방문 택배는{' '}
-                  <a
-                    href={
-                      isMobile
-                        ? 'https://www.cupost.co.kr/postbox/main.cupost'
-                        : 'https://www.cupost.co.kr/postbox/home/general/selectReservation.cupost'
-                    }
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline"
-                  >
-                    여기
-                  </a>
-                  서 할인된 가격으로 예약해요.
-                </span>
-              </li>
-            </ul>
-          </InfoCard>
+          />
 
           <InfoCard
             title="편의점 택배 이용 방법"

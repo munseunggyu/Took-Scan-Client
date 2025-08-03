@@ -46,7 +46,10 @@ export const InfoCard = ({
               {listItems.map((item, index) => (
                 <li key={index} className="flex items-start">
                   <span className="bg-black-800 mr-2 mt-1.5 h-1.5 w-1.5 rounded-full" />
-                  <span className="text-normal body2">{item}</span>
+                  <span
+                    className="text-normal body2"
+                    dangerouslySetInnerHTML={{ __html: item }}
+                  />
                 </li>
               ))}
             </ul>
