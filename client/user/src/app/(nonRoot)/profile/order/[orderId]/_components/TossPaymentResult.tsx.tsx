@@ -54,29 +54,21 @@ const getPaymentMethodLabel = (method: PaymentMethod): string => {
   }
 }
 
-export const TossPaymentResult = ({
-  order,
-  orderNumber,
-}: {
-  order: OrderDetail
-  orderNumber: string
-}) => {
+export const TossPaymentResult = ({ order }: { order: OrderDetail }) => {
   const router = useRouter()
   const searchParams = useSearchParams()
   const queryClient = useQueryClient()
   const { openModal } = useModal()
 
   const requestData = {
-    order: orderNumber,
+    order: searchParams.get('order-number'),
     amount: Number(searchParams.get('amount')) || 0,
-    paymentKey: searchParams.get('paymentKey') || '',
   }
 
   const { data, isPending, isSuccess, isError } = useQuery({
     queryKey: ['Toss Payment', requestData.order],
     queryFn: () => loadTossPayments(requestData),
-    enabled:
-      !!requestData.order && !!requestData.amount && !!requestData.paymentKey,
+    enabled: !!requestData.order && !!requestData.amount,
   })
 
   const paymentResult = data?.data

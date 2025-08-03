@@ -21,8 +21,8 @@ export default function OrderDetailPage() {
   const { data } = useOrderDetail(orderId as string)
   const searchParams = useSearchParams()
 
-  const orderAmount = Number(searchParams.get('amount')) || 0
-  const paymentKey = searchParams.get('paymentKey') || ''
+  const orderAmount = Number(searchParams.get('amount'))
+  const orderNumber = Number(searchParams.get('order-number'))
 
   if (!data) {
     return
@@ -30,8 +30,8 @@ export default function OrderDetailPage() {
 
   const order = data.data
 
-  if (orderAmount && paymentKey) {
-    return <TossPaymentResult order={order} orderNumber={order.order_number} />
+  if (orderAmount && orderNumber) {
+    return <TossPaymentResult order={order} />
   }
 
   const openOfficeAddress = () => {

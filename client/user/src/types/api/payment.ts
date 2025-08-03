@@ -16,6 +16,5 @@ export type PaymentRes = Common<{
 
 export interface PaymentReq {
   order: string
-  paymentKey: string
   amount: string | number
 }
