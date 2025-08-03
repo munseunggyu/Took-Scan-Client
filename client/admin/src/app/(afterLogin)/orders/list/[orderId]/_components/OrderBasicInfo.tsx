@@ -3,14 +3,9 @@
 import type { OrderDetail } from '@/api/orders'
 import { usePatchTracking } from '@/api/orders'
 import { InfoField } from '@/components/common/InfoField'
-import {
-  AdminButton,
-  Icon,
-  InputField,
-  PaymentLabel,
-} from '@tookscan/components'
-import { useCopy } from '@tookscan/hooks'
+import { AdminButton, InputField, PaymentLabel } from '@tookscan/components'
 import { HANJIN_TRACKING_URL } from '@tookscan/utils'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 interface Props {
   orderDetailData: OrderDetail
@@ -28,20 +23,22 @@ function formatTrackingNumber(value: string): string {
   }
 }
 export const OrderBasicInfo = ({ orderDetailData }: Props) => {
-  const copy = useCopy()
   const { register, watch, setValue } = useForm()
   const isShowDeliveryInfo =
     orderDetailData.order_status === 'POST_WAITING' ||
     !!orderDetailData.tracking_number
-  const { mutate: patchTracking } = usePatchTracking()
+  const { mutateAsync: patchTracking } = usePatchTracking()
   const trackingNumber = watch('tracking_number')
-  const handlePatchTracking = () => {
+  const handlePatchTracking = async () => {
     if (!trackingNumber) return
-    patchTracking({
+    await patchTracking({
       delivery_id: orderDetailData.user.delivery_id,
       tracking_number: trackingNumber,
     })
+    setTrackingEditMode(false)
   }
+
+  const [trackingEditMode, setTrackingEditMode] = useState(false)
 
   return (
     <InfoField
@@ -117,21 +114,17 @@ export const OrderBasicInfo = ({ orderDetailData }: Props) => {
                   label: '운송장 번호',
                   content: (
                     <div className="flex w-full items-center justify-between">
-                      {orderDetailData.tracking_number ? (
+                      {orderDetailData.tracking_number && !trackingEditMode ? (
                         <div className="flex w-full items-center justify-between">
                           <span>{orderDetailData?.tracking_number}</span>
-                          <button
-                            onClick={() =>
-                              copy(orderDetailData?.tracking_number || '')
-                            }
+                          <AdminButton
+                            variant="secondary"
+                            size="sm"
+                            className="btn1 h-[36px] !text-[14px]"
+                            onClick={() => setTrackingEditMode(true)}
                           >
-                            <Icon
-                              id="duplicate-2"
-                              className="text-text-alternative"
-                              width={14}
-                              height={14}
-                            />
-                          </button>
+                            변경
+                          </AdminButton>
                         </div>
                       ) : (
                         <>
@@ -148,16 +141,28 @@ export const OrderBasicInfo = ({ orderDetailData }: Props) => {
                               setValue('tracking_number', formatted)
                             }}
                           />
-                          <AdminButton
-                            size="sm"
-                            className="btn1 h-[36px]"
-                            onClick={handlePatchTracking}
-                            disabled={
-                              trackingNumber?.replace(/-/g, '')?.length !== 12
-                            }
-                          >
-                            등록
-                          </AdminButton>
+                          <>
+                            {trackingEditMode && (
+                              <AdminButton
+                                size="sm"
+                                className="btn1 h-[36px]"
+                                onClick={() => setTrackingEditMode(false)}
+                                isError
+                              >
+                                취소
+                              </AdminButton>
+                            )}
+                            <AdminButton
+                              size="sm"
+                              className="btn1 h-[36px]"
+                              onClick={handlePatchTracking}
+                              disabled={
+                                trackingNumber?.replace(/-/g, '')?.length !== 12
+                              }
+                            >
+                              등록
+                            </AdminButton>
+                          </>
                         </>
                       )}
                     </div>
