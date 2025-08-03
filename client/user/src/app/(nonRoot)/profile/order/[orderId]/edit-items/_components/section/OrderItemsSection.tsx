@@ -168,7 +168,7 @@ export const OrderItemsSection = memo(function OrderItemsSection({
               </div>
             ))}
             <p className="caption1 text-text-alternative mt-1">
-              *책 1권이 1,000 페이지 이상일 경우 PDF는 나눠서 발송됩니다.
+              *1권당 1,000원의 기본 재단비가 적용됩니다.
             </p>
           </div>
 
