@@ -1,6 +1,5 @@
 'use client'
 
-import type { Order } from '@/types'
 import { devConsole } from '@tookscan/utils'
 import type { TossPaymentsWidgets } from '@tosspayments/tosspayments-sdk'
 import { ANONYMOUS, loadTossPayments } from '@tosspayments/tosspayments-sdk'
@@ -9,13 +8,24 @@ import { useEffect, useMemo, useState } from 'react'
 const clientKey = process.env.NEXT_PUBLIC_TOSS_PAYMENT_CLIENT_KEY ?? ''
 
 interface CheckoutPageProps {
-  data: Pick<
-    Order,
-    'payment_total' | 'order_number' | 'documents' | 'delivery_info' | 'id'
-  >
+  orderId: string
+  orderName: string
+  orderNumber: string
+  paymentTotal: number
+  customerEmail: string
+  customerName: string
+  customerMobilePhone: string
 }
 
-export function CheckoutPage({ data }: CheckoutPageProps) {
+export function CheckoutPage({
+  orderId,
+  orderName,
+  orderNumber,
+  paymentTotal,
+  customerEmail,
+  customerName,
+  customerMobilePhone,
+}: CheckoutPageProps) {
   const [ready, setReady] = useState(false)
   const [widgets, setWidgets] = useState<TossPaymentsWidgets | null>(null)
 
@@ -24,9 +34,9 @@ export function CheckoutPage({ data }: CheckoutPageProps) {
   const amount = useMemo(
     () => ({
       currency: 'KRW',
-      value: data.payment_total ?? 0,
+      value: paymentTotal,
     }),
-    [data.payment_total]
+    [paymentTotal]
   )
 
   useEffect(() => {
@@ -39,7 +49,7 @@ export function CheckoutPage({ data }: CheckoutPageProps) {
     }
 
     fetchPaymentWidgets()
-  }, [clientKey, customerKey])
+  }, [customerKey])
 
   useEffect(() => {
     async function renderPaymentWidgets() {
@@ -66,7 +76,7 @@ export function CheckoutPage({ data }: CheckoutPageProps) {
     }
 
     renderPaymentWidgets()
-  }, [widgets])
+  }, [amount, widgets])
 
   useEffect(() => {
     if (widgets == null) {
@@ -94,14 +104,14 @@ export function CheckoutPage({ data }: CheckoutPageProps) {
               // 결제를 요청하기 전에 orderId, amount를 서버에 저장하세요.
               // 결제 과정에서 악의적으로 결제 금액이 바뀌는 것을 확인하는 용도입니다.
               await widgets?.requestPayment({
-                orderId: data.order_number,
-                orderName: data.documents[0].name,
-                customerEmail: data.delivery_info.email,
-                customerName: data.delivery_info.receiver_name,
-                customerMobilePhone: data.delivery_info.phone_number,
+                orderId: orderNumber,
+                orderName,
+                customerEmail,
+                customerName,
+                customerMobilePhone,
                 // 추후 상세페이지 이동
-                successUrl: `${window.location.origin}/profile/order/${data.id}`,
-                failUrl: `${window.location.origin}/profile/order/${data.id}`,
+                successUrl: `${window.location.origin}/profile/order/${orderId}`,
+                failUrl: `${window.location.origin}/profile/order/${orderId}`,
               })
               // 결제창 닫기
             } catch (error) {

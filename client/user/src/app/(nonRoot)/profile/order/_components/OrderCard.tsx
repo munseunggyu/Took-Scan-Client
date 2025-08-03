@@ -1,3 +1,4 @@
+/* eslint-disable max-lines */
 'use client'
 
 import { useCancelOrder } from '@/api/order'
@@ -19,7 +20,17 @@ export const OrderCard = ({ data }: { data: Order }) => {
   const { open, close } = useBottomSheet()
 
   const handlePayment = () => {
-    openModal(<CheckoutPage data={data} />)
+    openModal(
+      <CheckoutPage
+        orderId={data.id}
+        orderName={data.documents[0].name}
+        orderNumber={data.order_number}
+        paymentTotal={data.payment_total}
+        customerEmail={data.delivery_info.email}
+        customerName={data.delivery_info.receiver_name}
+        customerMobilePhone={data.delivery_info.phone_number}
+      />
+    )
   }
 
   const handleCancelOrder = () => {

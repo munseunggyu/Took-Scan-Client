@@ -21,8 +21,12 @@ export default function OrderDetailPage() {
   const { data } = useOrderDetail(orderId as string)
   const searchParams = useSearchParams()
 
-  const orderAmount = Number(searchParams.get('amount'))
-  const orderNumber = Number(searchParams.get('order-number'))
+  const orderNumber = searchParams.get('order-number')
+  const paymentTotal = Number(searchParams.get('payment-total'))
+  const orderName = searchParams.get('order-name')
+  const email = searchParams.get('email')
+  const phoneNumber = searchParams.get('phone-number')
+  const receiverName = searchParams.get('user-name')
 
   if (!data) {
     return
@@ -30,8 +34,25 @@ export default function OrderDetailPage() {
 
   const order = data.data
 
-  if (orderAmount && orderNumber) {
-    return <TossPaymentResult order={order} />
+  if (
+    orderNumber &&
+    paymentTotal &&
+    orderName &&
+    email &&
+    phoneNumber &&
+    receiverName
+  ) {
+    return (
+      <TossPaymentResult
+        orderId={orderId as string}
+        orderName={orderName}
+        orderNumber={orderNumber}
+        paymentTotal={paymentTotal}
+        customerEmail={email}
+        customerName={receiverName}
+        customerMobilePhone={phoneNumber}
+      />
+    )
   }
 
   const openOfficeAddress = () => {
@@ -108,21 +129,13 @@ export default function OrderDetailPage() {
   const handlePayment = async () => {
     openModal(
       <CheckoutPage
-        data={{
-          id: `${order.id}`,
-          order_number: order.order_number,
-          payment_total: order.payment_total,
-          documents: order.documents.map((doc) => ({
-            ...doc,
-            page: doc.page_count,
-            price: doc.document_price,
-          })),
-          delivery_info: {
-            email: order.email,
-            phone_number: order.phone_number,
-            receiver_name: order.receiver_name,
-          },
-        }}
+        orderId={orderId as string}
+        orderName={order.documents[0].name}
+        orderNumber={order.order_number}
+        paymentTotal={order.payment_total}
+        customerEmail={order.email}
+        customerName={order.receiver_name}
+        customerMobilePhone={order.phone_number}
       />
     )
   }

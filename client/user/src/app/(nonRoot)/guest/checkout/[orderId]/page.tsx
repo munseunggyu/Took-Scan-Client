@@ -1,30 +1,51 @@
 'use client'
 
-import { useOrderDetail } from '@/api'
 import { useParams, useRouter, useSearchParams } from 'next/navigation'
 import { useEffect } from 'react'
 import { TossPaymentResult } from '../../../profile/order/[orderId]/_components/TossPaymentResult.tsx'
 
 export default function GuestCheckoutPage() {
   const { orderId } = useParams()
-  const { data } = useOrderDetail(orderId as string)
   const router = useRouter()
   const searchParams = useSearchParams()
 
-  const orderNumber = Number(searchParams.get('order-number'))
-  const orderAmount = Number(searchParams.get('amount'))
+  const orderNumber = searchParams.get('order-number')
+  const paymentTotal = Number(searchParams.get('payment-total'))
+  const orderName = searchParams.get('order-name')
+  const email = searchParams.get('email')
+  const phoneNumber = searchParams.get('phone-number')
+  const userName = searchParams.get('user-name')
 
   useEffect(() => {
-    if (!orderNumber && !orderAmount) {
+    if (
+      !orderNumber ||
+      !paymentTotal ||
+      !orderName ||
+      !email ||
+      !phoneNumber ||
+      !userName
+    ) {
       router.replace('/')
     }
-  }, [orderAmount, orderNumber, router])
+  }, [
+    email,
+    orderName,
+    orderNumber,
+    paymentTotal,
+    phoneNumber,
+    userName,
+    router,
+  ])
 
-  if (!data) {
-    return
-  }
-
-  const order = data.data
-
-  return <TossPaymentResult order={order} />
+  return (
+    <TossPaymentResult
+      orderId={orderId as string}
+      orderName={orderName}
+      orderNumber={orderNumber}
+      paymentTotal={paymentTotal}
+      customerEmail={email}
+      customerName={userName}
+      customerMobilePhone={phoneNumber}
+    />
+  )
 }

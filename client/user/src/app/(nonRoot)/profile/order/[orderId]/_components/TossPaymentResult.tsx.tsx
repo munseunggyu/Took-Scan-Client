@@ -4,13 +4,12 @@ import { loadTossPayments } from '@/api'
 import paymentComplete from '@/assets/images/order/paymentComplete.svg'
 import paymentFailure from '@/assets/images/order/paymentFailure.svg'
 import { CheckoutPage } from '@/components'
-import type { OrderDetail } from '@/types'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Button } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
 import type { EasyPaymentProvider, PaymentMethod } from '@tookscan/types'
 import Image from 'next/image'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 
 const getPaymentProviderLabel = (provider: EasyPaymentProvider): string => {
@@ -54,16 +53,30 @@ const getPaymentMethodLabel = (method: PaymentMethod): string => {
   }
 }
 
-export const TossPaymentResult = ({ order }: { order: OrderDetail }) => {
+type TossPaymentResultProps = {
+  orderId: string
+  orderName: string
+  orderNumber: string
+  paymentTotal: number
+  customerEmail: string
+  customerName: string
+  customerMobilePhone: string
+}
+
+export const TossPaymentResult = ({
+  orderId,
+  orderName,
+  orderNumber,
+  paymentTotal,
+  customerEmail,
+  customerName,
+  customerMobilePhone,
+}: TossPaymentResultProps) => {
   const router = useRouter()
-  const searchParams = useSearchParams()
   const queryClient = useQueryClient()
   const { openModal } = useModal()
 
-  const requestData = {
-    order: searchParams.get('order-number'),
-    amount: Number(searchParams.get('amount')) || 0,
-  }
+  const requestData = { order: orderNumber, amount: paymentTotal }
 
   const { data, isPending, isSuccess, isError } = useQuery({
     queryKey: ['Toss Payment', requestData.order],
@@ -76,21 +89,13 @@ export const TossPaymentResult = ({ order }: { order: OrderDetail }) => {
   const handlePayment = async () => {
     openModal(
       <CheckoutPage
-        data={{
-          id: `${order.id}`,
-          order_number: order.order_number,
-          payment_total: order.payment_total,
-          documents: order.documents.map((doc) => ({
-            ...doc,
-            page: doc.page_count,
-            price: doc.document_price,
-          })),
-          delivery_info: {
-            email: order.email,
-            phone_number: order.phone_number,
-            receiver_name: order.receiver_name,
-          },
-        }}
+        orderId={orderId}
+        orderName={orderName}
+        orderNumber={orderNumber}
+        paymentTotal={paymentTotal}
+        customerEmail={customerEmail}
+        customerName={customerName}
+        customerMobilePhone={customerMobilePhone}
       />
     )
   }
@@ -100,9 +105,9 @@ export const TossPaymentResult = ({ order }: { order: OrderDetail }) => {
       queryClient.invalidateQueries({ queryKey: ['order'] })
     }
     if (isError) {
-      router.replace(`/profile/order/${order.id}`)
+      router.replace(`/profile/order/${orderId}`)
     }
-  }, [data, isError, order.id, queryClient, router])
+  }, [data, isError, orderId, queryClient, router])
 
   if (isPending)
     return (
@@ -233,7 +238,7 @@ export const TossPaymentResult = ({ order }: { order: OrderDetail }) => {
           <Button
             variant="primary"
             size="md"
-            onClick={() => router.replace(`/profile/order/${order.id}`)}
+            onClick={() => router.replace(`/profile/order/${orderId}`)}
             className="mb-3 w-full"
           >
             주문 상세 보기
