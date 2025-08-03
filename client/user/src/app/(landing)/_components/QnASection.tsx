@@ -44,7 +44,7 @@ export default function QnASection() {
 
         {/* FAQ 목록 */}
         <div className="space-y-0">
-          {faqData.map((item, index) => (
+          {faqData.map((item) => (
             <div key={item.id}>
               {/* 질문과 답변 */}
               <div className="border-b border-gray-600">

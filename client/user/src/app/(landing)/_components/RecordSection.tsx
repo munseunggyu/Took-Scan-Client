@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import { Icon } from '@tookscan/components'
 import { TookProfile } from '../_assets/image/tookprofile'
 
 const testimonials = [

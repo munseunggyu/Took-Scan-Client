@@ -8,7 +8,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { ColumnDef } from '@tanstack/react-table'
 
 import { formatWon } from '@tookscan/utils'
-import { Icon } from '@tookscan/components'
+
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import React, { useRef, useEffect, useState } from 'react'
@@ -118,7 +118,13 @@ const DocumentListModal = ({
   if (!isOpen) return null
 
   // 개별 문서의 총 가격 계산 함수
-  const calculateDocumentPrice = (doc: any) => {
+  const calculateDocumentPrice = (doc: {
+    page_count: number
+    recovery_option_price: number
+    is_ocr_enabled: boolean
+    is_one_day_scan: boolean
+    cutting_price: number
+  }) => {
     const pagePrice = doc.page_count * 10 // 페이지당 10원
     const recoveryPrice = doc.recovery_option_price || 0 // 복원옵션 가격
     const ocrPrice = doc.is_ocr_enabled ? doc.page_count * 5 : 0 // OCR 사용시 페이지당 5원
