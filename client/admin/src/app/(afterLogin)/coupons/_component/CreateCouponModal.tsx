@@ -608,7 +608,7 @@ export default function CreateCouponModal() {
                         }
                       }}
                     >
-                      기한 제한 없음
+                      횟수 제한 없음
                     </Checkbox>
                   )}
                 />

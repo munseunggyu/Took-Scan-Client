@@ -237,53 +237,6 @@ export default function CouponPage() {
                 handleDeleteCoupon,
               })}
             />
-            {/* <DataTable
-              data={data?.data.issued_coupons ?? []}
-              columns={[
-                {
-                  accessorKey: 'code',
-                  header: '쿠폰 코드',
-                  enableSorting: false,
-                  size: 100,
-                  cell: ({ row }) => {
-                    const code = row.getValue('code') as string
-                    return (
-                      <div>
-                        <span>{code}</span>
-                      </div>
-                    )
-                  },
-                },
-                {
-                  accessorKey: 'created_at',
-                  header: '발행일 ',
-                  enableSorting: false,
-                  size: 100,
-                  cell: ({ row }) => {
-                    const created_at = row.getValue('created_at') as string
-                    return (
-                      <div>
-                        <span>{created_at}</span>
-                      </div>
-                    )
-                  },
-                },
-                {
-                  accessorKey: 'end_at',
-                  header: '만료일 ',
-                  enableSorting: false,
-                  size: 100,
-                  cell: ({ row }) => {
-                    const end_at = row.getValue('end_at') as string
-                    return (
-                      <div>
-                        <span>{end_at}</span>
-                      </div>
-                    )
-                  },
-                },
-              ]}
-            /> */}
           </div>
         )}
 
