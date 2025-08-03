@@ -24,7 +24,7 @@ export interface Customer {
   sign_up_date: string
   memo: string
   provider: string
-  status: 'enrolled' | 'withdrew'
+  status: 'enrolled' | 'withdrawn'
 }
 
 export interface CustomerParams {
@@ -34,7 +34,7 @@ export interface CustomerParams {
   endDate: string | null
   page: number
   size: number
-  status?: string // all, enrolled withdrew
+  status?: string // all, enrolled withdrawn
   provider?: string // DEFAULT, KAKAO, GOOGLE, NAVER
   sort?: string // order-count, total-pages, total-amount
   direction?: Direction

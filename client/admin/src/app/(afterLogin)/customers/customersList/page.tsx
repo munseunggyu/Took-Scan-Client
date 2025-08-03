@@ -72,7 +72,7 @@ const statusOptions = [
   },
   {
     label: '상태: 탈퇴',
-    value: 'withdrew',
+    value: 'withdrawn',
   },
 ]
 
