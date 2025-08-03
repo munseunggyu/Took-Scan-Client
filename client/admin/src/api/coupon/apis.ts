@@ -31,7 +31,8 @@ export const getUsedCouponOverviews = async (
     {
       searchParams: {
         ...(params.search && { search: params.search }),
-        ...(params.searchType && { 'search-type': params.searchType }),
+        ...(params.searchType &&
+          params.searchType !== 'all' && { 'search-type': params.searchType }),
         ...(params.page && { page: params.page }),
         ...(params.size && { size: params.size }),
       },

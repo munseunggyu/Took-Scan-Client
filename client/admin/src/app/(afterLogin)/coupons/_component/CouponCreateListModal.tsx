@@ -2,6 +2,7 @@ import { useGetIssuedCouponOverviews } from '@/api/coupon/queries'
 import { Pagination } from '@/components/Pagination'
 import { DataTable } from '@/components/Table/DataTable'
 import { AdminButton, Checkbox, Icon } from '@tookscan/components'
+import dayjs from 'dayjs'
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 
@@ -37,7 +38,7 @@ export function CouponCreateListModal({ couponId, closeModal }: Props) {
           <div className="h3">[TAG: {issuedCouponOverviews?.tag}]</div>
           <div className="flex items-center justify-between">
             <div>
-              쿠폰명: [{issuedCouponOverviews?.tag}]{' '}
+              쿠폰명:
               {issuedCouponOverviews?.name}
             </div>
             <AdminButton>엑셀 다운로드</AdminButton>
@@ -46,7 +47,7 @@ export function CouponCreateListModal({ couponId, closeModal }: Props) {
             총 {issuedCouponOverviews?.page_info?.total_item}건
           </div>
           <DataTable
-            data={dataSource ? [dataSource] : []}
+            data={dataSource}
             columns={[
               {
                 accessorKey: 'code',
@@ -69,9 +70,10 @@ export function CouponCreateListModal({ couponId, closeModal }: Props) {
                 size: 100,
                 cell: ({ row }) => {
                   const created_at = row.getValue('created_at') as string
+                  if (!created_at) return '-'
                   return (
                     <div>
-                      <span>{created_at}</span>
+                      <span>{formatDate(created_at)}</span>
                     </div>
                   )
                 },
@@ -83,9 +85,10 @@ export function CouponCreateListModal({ couponId, closeModal }: Props) {
                 size: 100,
                 cell: ({ row }) => {
                   const end_at = row.getValue('end_at') as string
+                  if (!end_at) return '-'
                   return (
                     <div>
-                      <span>{end_at}</span>
+                      <span>{formatDate(end_at)}</span>
                     </div>
                   )
                 },
@@ -112,11 +115,18 @@ export function CouponCreateListModal({ couponId, closeModal }: Props) {
                 cell: ({ row }) => {
                   const order = row.getValue('order') as {
                     id: string
+                    order_number: string
                   }
                   if (!order) return '-'
                   return (
                     <div>
-                      <Link href={`/orders/list/${order?.id}`}>관리</Link>
+                      <Link
+                        className="underline"
+                        href={`/orders/list/${order?.id}`}
+                        onClick={closeModal}
+                      >
+                        {order?.order_number}
+                      </Link>
                     </div>
                   )
                 },
@@ -139,4 +149,8 @@ export function CouponCreateListModal({ couponId, closeModal }: Props) {
       </div>
     </div>
   )
+}
+
+const formatDate = (date: string) => {
+  return dayjs(date).format('YYYY.MM.DD HH:mm')
 }

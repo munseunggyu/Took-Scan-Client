@@ -68,7 +68,7 @@ export interface IssuedCoupon {
 }
 export interface IssuedCouponOverviewsRes {
   page_info: PageInfo
-  issued_coupons: IssuedCoupon
+  issued_coupons: IssuedCoupon[]
   name: string
   tag: string
 }

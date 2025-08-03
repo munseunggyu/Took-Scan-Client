@@ -16,7 +16,7 @@ import { useEffect, useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { CouponColumn } from './_component/CouponColumn'
 import { CouponCreateListModal } from './_component/CouponCreateListModal'
-import { CouponIssuedListModal } from './_component/CouponIssuedListModal'
+import { CouponUsedListModal } from './_component/CouponUsedListModal'
 import CreateCouponModal from './_component/CreateCouponModal'
 
 const initialValues = {
@@ -116,9 +116,10 @@ export default function CouponPage() {
     openModal(<CreateCouponModal />)
   }
 
+  // 쿠폰 발급
   const handleOpenUsedList = (couponId: string) => {
     openModal(
-      <CouponIssuedListModal couponId={couponId} closeModal={closeModal} />
+      <CouponUsedListModal couponId={couponId} closeModal={closeModal} />
     )
   }
 
