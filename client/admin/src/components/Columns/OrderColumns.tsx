@@ -8,6 +8,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { ColumnDef } from '@tanstack/react-table'
 
 import { formatWon } from '@tookscan/utils'
+import { Icon } from '@tookscan/components'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import React, { useRef, useEffect, useState } from 'react'
@@ -116,6 +117,17 @@ const DocumentListModal = ({
 
   if (!isOpen) return null
 
+  // 개별 문서의 총 가격 계산 함수
+  const calculateDocumentPrice = (doc: any) => {
+    const pagePrice = doc.page_count * 10 // 페이지당 10원
+    const recoveryPrice = doc.recovery_option_price || 0 // 복원옵션 가격
+    const ocrPrice = doc.is_ocr_enabled ? doc.page_count * 5 : 0 // OCR 사용시 페이지당 5원
+    const oneDayScanPrice = doc.is_one_day_scan ? 5000 : 0 // 원데이스캔 5000원
+    const cuttingPrice = doc.cutting_price || 0 // 재단비
+
+    return pagePrice + recoveryPrice + ocrPrice + oneDayScanPrice + cuttingPrice
+  }
+
   return (
     <div
       className="fixed z-[9999] rounded-xl border-2 bg-white p-4 shadow-xl"
@@ -149,7 +161,12 @@ const DocumentListModal = ({
               recovery_option: string
               is_ocr_enabled: boolean
               recovery_option_price: number
+              is_one_day_scan: boolean
+              cutting_price: number
             }
+
+            const totalPrice = calculateDocumentPrice(docData)
+
             return (
               <div key={docData.id} className="body3">
                 <span>
@@ -166,9 +183,12 @@ const DocumentListModal = ({
                 {docData.is_ocr_enabled && (
                   <span className="text-blue-600"> / OCR 사용</span>
                 )}
+                {docData.is_one_day_scan && (
+                  <span className="text-orange-600"> / 원데이스캔</span>
+                )}
                 <span className="text-gray-600">
                   {' '}
-                  / {formatWon(docData.recovery_option_price)}
+                  / {formatWon(totalPrice)}
                 </span>
               </div>
             )
@@ -539,32 +559,20 @@ export const OrderColumns = ({
           </Link>
         )
       },
+      enableSorting: false,
     },
     // 주문자
     {
       accessorKey: 'name',
       header: '주문자',
       cell: ({ row }) => <div>{row.getValue('name')}</div>,
+      enableSorting: false,
     },
     // 주문일
     {
       accessorKey: 'order_date',
       header: '주문일',
       cell: ({ row }) => row.getValue('order_date') ?? '-',
-      sortingFn: (rowA, rowB, columnId) => {
-        const a = rowA.getValue(columnId)
-        const b = rowB.getValue(columnId)
-
-        // 빈 값들을 맨 아래로 보내기 위해 큰 값 할당
-        const valueA = a
-          ? new Date(a as string).getTime()
-          : Number.MAX_SAFE_INTEGER
-        const valueB = b
-          ? new Date(b as string).getTime()
-          : Number.MAX_SAFE_INTEGER
-
-        return valueA - valueB
-      },
       enableSorting: true,
     },
     // 결제일
@@ -572,18 +580,6 @@ export const OrderColumns = ({
       accessorKey: 'payment_date',
       header: '결제일',
       cell: ({ row }) => row.getValue('payment_date') ?? '-',
-      sortingFn: (rowA, rowB, columnId) => {
-        const a = rowA.getValue(columnId)
-        const b = rowB.getValue(columnId)
-
-        // null 값들을 맨 아래로 보내기
-        if (a === null && b === null) return 0
-        if (a === null) return 1
-        if (b === null) return -1
-
-        // 실제 값들만 정렬
-        return new Date(a as string).getTime() - new Date(b as string).getTime()
-      },
       enableSorting: true,
     },
     // 예상금액
@@ -594,16 +590,6 @@ export const OrderColumns = ({
         row.getValue('predicted_price')
           ? formatWon(row.getValue('predicted_price'))
           : '-',
-      sortingFn: (rowA, rowB, columnId) => {
-        const a = rowA.getValue(columnId)
-        const b = rowB.getValue(columnId)
-
-        // 빈 값들을 맨 아래로 보내기 위해 큰 값 할당
-        const valueA = a || Number.MAX_SAFE_INTEGER
-        const valueB = b || Number.MAX_SAFE_INTEGER
-
-        return (valueA as number) - (valueB as number)
-      },
       enableSorting: true,
     },
     // 결제금액
@@ -614,18 +600,6 @@ export const OrderColumns = ({
         row.getValue('payment_amount')
           ? formatWon(row.getValue('payment_amount'))
           : '-',
-      sortingFn: (rowA, rowB, columnId) => {
-        const a = rowA.getValue(columnId)
-        const b = rowB.getValue(columnId)
-
-        // null 값들을 맨 아래로 보내기
-        if (a === null && b === null) return 0
-        if (a === null) return 1
-        if (b === null) return -1
-
-        // 실제 값들만 정렬
-        return (a as number) - (b as number)
-      },
       enableSorting: true,
     },
     // 상품수량
@@ -640,23 +614,6 @@ export const OrderColumns = ({
 
         return <DocumentCountCell documents={documents} orderId={orderId} />
       },
-      sortingFn: (rowA, rowB, columnId) => {
-        const documentsA = rowA.getValue(columnId) as
-          | { total_count: number }
-          | undefined
-        const documentsB = rowB.getValue(columnId) as
-          | { total_count: number }
-          | undefined
-
-        const countA = documentsA?.total_count
-        const countB = documentsB?.total_count
-
-        // 빈 값들을 맨 아래로 보내기 위해 큰 값 할당
-        const valueA = countA || Number.MAX_SAFE_INTEGER
-        const valueB = countB || Number.MAX_SAFE_INTEGER
-
-        return valueA - valueB
-      },
       enableSorting: true,
     },
     // 주문상태 (드롭다운 헤더)
@@ -670,7 +627,7 @@ export const OrderColumns = ({
           onToggle={onStatusDropdownToggle}
         />
       ),
-      enableSorting: false, // 정렬 비활성화
+      enableSorting: true, // 정렬 활성화
       cell: ({ row }) => {
         const status = row.getValue('order_status') as string
         const hasRecoveryOption = row.original.has_recovery_option
@@ -900,20 +857,6 @@ export const OrderColumns = ({
       accessorKey: 'pdf_send_date',
       header: 'PDF 발송일',
       cell: ({ row }) => row.getValue('pdf_send_date') ?? '-',
-      sortingFn: (rowA, rowB, columnId) => {
-        const a = rowA.getValue(columnId)
-        const b = rowB.getValue(columnId)
-
-        // 빈 값들을 맨 아래로 보내기 위해 큰 값 할당
-        const valueA = a
-          ? new Date(a as string).getTime()
-          : Number.MAX_SAFE_INTEGER
-        const valueB = b
-          ? new Date(b as string).getTime()
-          : Number.MAX_SAFE_INTEGER
-
-        return valueA - valueB
-      },
       enableSorting: true,
     },
 
@@ -922,18 +865,21 @@ export const OrderColumns = ({
       accessorKey: 'is_one_day_scan',
       header: '원데이 스캔',
       cell: ({ row }) => (row.getValue('is_one_day_scan') ? 'O' : 'X'),
+      enableSorting: false,
     },
     // 복원여부
     {
       accessorKey: 'has_recovery_option',
       header: '복원 여부',
       cell: ({ row }) => (row.getValue('has_recovery_option') ? 'O' : 'X'),
+      enableSorting: false,
     },
     // 운송장번호
     {
       accessorKey: 'tracking_number',
       header: '운송장 번호',
       cell: ({ row }) => row.getValue('tracking_number') ?? '-',
+      enableSorting: false,
     },
     // AS/기타메모
     {
@@ -955,6 +901,7 @@ export const OrderColumns = ({
           />
         )
       },
+      enableSorting: false,
     }
   )
 

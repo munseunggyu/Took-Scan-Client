@@ -2,12 +2,11 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import System1 from '../_assets/image/system1.png'
+import System1 from '../_assets/image/system1.svg'
 import System2 from '../_assets/image/system2.svg'
 import System3 from '../_assets/image/system3.svg'
-
-import { Develop1Icon } from '@/app/(nonRoot)/introduce/_assets/images/Develop1Icon'
-import { Develop2Icon } from '@/app/(nonRoot)/introduce/_assets/images/Develop2Icon'
+import Develop1 from '../_assets/image/develop1.svg'
+import Develop2 from '../_assets/image/develop2.svg'
 
 type Tab = 'system' | 'development'
 
@@ -54,11 +53,23 @@ const DevelopmentContent = () => (
   <div className="mt-4">
     <div className="flex flex-col items-center gap-3">
       <div className="w-full max-w-sm rounded-lg">
-        <Develop1Icon />
+        <Image
+          src={Develop1}
+          alt="시스템 2"
+          width={300}
+          height={200}
+          className="w-full rounded-lg"
+        />
       </div>
 
       <div className="w-full max-w-sm rounded-lg">
-        <Develop2Icon />
+        <Image
+          src={Develop2}
+          alt="시스템 2"
+          width={300}
+          height={200}
+          className="w-full rounded-lg"
+        />
       </div>
     </div>
   </div>

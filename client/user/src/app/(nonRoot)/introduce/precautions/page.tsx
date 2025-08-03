@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useIsMobile } from '@tookscan/hooks'
 
 import { CopyButton } from '@/components/common/CopyButton'
 import delivery1 from './_assets/images/delivery1.svg'
@@ -18,6 +19,9 @@ const PrecautionsPage = () => {
   const searchParams = useSearchParams()
   const tab = searchParams.get('tab')
   const [activeTab, setActiveTab] = useState(tab || 'book')
+
+  const { isLargeScreen } = useIsMobile()
+  const isMobile = !isLargeScreen
 
   const address = ` \n 인천시 서구 청라한울로96, \n 321동 101호 툭스캔(본인이름)`
   const fullAddressToCopy = `받는이 : 툭스캔(본인이름)\n연락처 : 010-2177-0130\n주소 : (22747) ${address}`
@@ -47,7 +51,6 @@ const PrecautionsPage = () => {
     visit: [
       '택배기사님이 직접 방문해서 택배를 수거해요.',
       '편의점 방문 택배보다 오히려 저렴해요.',
-      '방문 택배는 여기서 할인된 가격으로 예약해요.',
     ],
   }
 
@@ -189,7 +192,35 @@ const PrecautionsPage = () => {
             imageUrl={delivery3}
             imageAlt="방문 택배 아이콘"
             listItems={deliveryPrecautions.visit}
-          />
+          >
+            <ul className="body2 space-y-1.5">
+              {deliveryPrecautions.visit.map((item, index) => (
+                <li key={index} className="flex items-start">
+                  <span className="bg-black-800 mr-2 mt-1.5 h-1.5 w-1.5 rounded-full" />
+                  <span className="text-normal body2">{item}</span>
+                </li>
+              ))}
+              <li className="flex items-start">
+                <span className="bg-black-800 mr-2 mt-1.5 h-1.5 w-1.5 rounded-full" />
+                <span className="text-normal body2">
+                  방문 택배는{' '}
+                  <a
+                    href={
+                      isMobile
+                        ? 'https://www.cupost.co.kr/postbox/main.cupost'
+                        : 'https://www.cupost.co.kr/postbox/home/general/selectReservation.cupost'
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline"
+                  >
+                    여기
+                  </a>
+                  서 할인된 가격으로 예약해요.
+                </span>
+              </li>
+            </ul>
+          </InfoCard>
 
           <InfoCard
             title="편의점 택배 이용 방법"

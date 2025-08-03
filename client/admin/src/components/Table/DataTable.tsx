@@ -26,12 +26,18 @@ export const DataTable = <T,>({
   onRowClick,
 }: DataTableProps<T>) => {
   const [columnSizing, setColumnSizing] = React.useState({})
-  const [sorting, setSorting] = React.useState<SortingState>([])
+  const [sorting, setSorting] = React.useState<SortingState>([
+    { id: 'order_date', desc: true }, // 주문일 기준 내림차순 정렬 (최신순)
+  ])
 
   const table = useReactTable({
     data,
     columns,
-
+    initialState: {
+      sorting: [
+        { id: 'order_date', desc: true }, // 주문일 기준 내림차순 정렬 (최신순)
+      ],
+    },
     state: { sorting, columnSizing },
     onSortingChange: setSorting,
     onColumnSizingChange: setColumnSizing,

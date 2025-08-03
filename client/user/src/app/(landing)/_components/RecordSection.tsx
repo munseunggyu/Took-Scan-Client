@@ -105,7 +105,7 @@ export default function RecordSection() {
   const goToSlide = (index: number) => {
     setIsAutoPlaying(false)
     setCurrentIndex(index + 1)
-    setTimeout(() => setIsAutoPlaying(true), 5000)
+    setTimeout(() => setIsAutoPlaying(true), 3000)
   }
 
   return (

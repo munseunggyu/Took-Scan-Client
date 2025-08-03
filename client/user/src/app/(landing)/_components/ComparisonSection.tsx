@@ -2,6 +2,7 @@
 import Table from '../_assets/image/table.svg'
 import LowPrice from '../_assets/image/low-price.svg'
 import Image from 'next/image'
+import Fast from '../_assets/image/fast.svg'
 
 export default function Page() {
   return (
@@ -24,6 +25,9 @@ export default function Page() {
           alt="price"
           className="mb-4 w-full justify-center"
         />
+        <div className="w-full">
+          <Image src={Fast} alt="fast" className="w-full" />
+        </div>
       </div>
     </div>
   )
