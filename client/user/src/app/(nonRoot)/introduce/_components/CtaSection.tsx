@@ -6,6 +6,22 @@ import { useMemo, useState } from 'react'
 export const CtaSection = () => {
   const [pages, setPages] = useState('')
 
+  const handlePageInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value.replace(/,/g, '') // 쉼표 제거
+
+    // 숫자만 허용
+    if (!/^\d*$/.test(value)) {
+      return
+    }
+
+    // 최대 4자리까지만 허용
+    if (value.length > 4) {
+      return
+    }
+
+    setPages(value)
+  }
+
   const { offlinePrice, tookscanPrice, savings } = useMemo(() => {
     const pageCount = Number(pages)
     if (!pageCount || pageCount <= 0) {
@@ -16,8 +32,8 @@ export const CtaSection = () => {
       }
     }
 
-    const offline = 3000 + 20 * pageCount
-    const tookscan = 3000 + 10 * pageCount
+    const offline = 25 * pageCount
+    const tookscan = 10 * pageCount
     const savingAmount = offline - tookscan
 
     return {
@@ -29,9 +45,14 @@ export const CtaSection = () => {
 
   const formatPrice = (price: number | null) => {
     if (price === null) {
-      return <span className="font-bold text-gray-400">?</span>
+      return <span className="font-bold text-gray-400">미입력</span>
     }
     return price.toLocaleString()
+  }
+
+  const formatPages = (pages: string) => {
+    if (!pages) return ''
+    return Number(pages).toLocaleString()
   }
 
   return (
@@ -48,12 +69,13 @@ export const CtaSection = () => {
           <div className="flex items-center gap-4">
             <div className="relative flex justify-between">
               <input
-                type="number"
-                value={pages}
-                onChange={(e) => setPages(e.target.value)}
+                type="text"
+                value={formatPages(pages)}
+                onChange={handlePageInput}
                 placeholder="0"
                 className="w-full rounded-lg border border-gray-300 py-3 pl-4 pr-16 text-right focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-                min="0"
+                inputMode="numeric"
+                pattern="[0-9]*"
               />
               <span className="text-text-alternative btn1 absolute right-4 top-1/2 -translate-y-1/2">
                 페이지
@@ -89,7 +111,7 @@ export const CtaSection = () => {
               <span className="text-[0.875rem] font-bold">
                 약{' '}
                 <span className="text-red-500">
-                  {savings ? savings.toLocaleString() : '?'}
+                  {savings ? savings.toLocaleString() : '미입력'}
                 </span>{' '}
                 원 더 아낄 수 있어요!
               </span>{' '}
@@ -98,7 +120,7 @@ export const CtaSection = () => {
         </div>
 
         <div className="text-black-600 caption1 mt-2">
-          <p>*오프라인 평균 단가 : 1장당 20원 / 툭스캔 단가 : 1장당 10원</p>
+          <p>*오프라인 평균 단가 : 1장당 25원 / 툭스캔 단가 : 1장당 10원</p>
           <p>*가장 많이 사용하는 스프링 제본(3,000원)을 포함한 금액이에요.</p>
         </div>
 

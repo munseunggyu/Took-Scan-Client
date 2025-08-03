@@ -28,47 +28,6 @@ export const PricingSection = ({ totalPriceData, onedayScan }: Props) => {
           <span>상품금액</span>
           <span>+{formatWon(documentsPrice)}</span>
         </p>
-        <div className="flex justify-between">
-          <div>
-            <Tooltip
-              isVisible={tooltip}
-              setIsVisible={setTooltip}
-              isClickable
-              tooltipBtn={
-                <span className="flex items-center gap-0.5">
-                  <span className="relative top-[1px] cursor-pointer">
-                    배송비
-                  </span>{' '}
-                  <Icon id="infoCircle" width={16} height={16} />
-                </span>
-              }
-            >
-              <div className="text-text-alternative px-4 py-2">
-                <div className="flex items-center gap-1 py-2.5">
-                  <Icon
-                    id="infoCircle"
-                    width={16}
-                    height={16}
-                    className="relative"
-                  />
-                  <span className="btn1">
-                    택배 무게에 따라 배송비가 측정돼요
-                  </span>
-                  <button className="ml-auto" onClick={() => setTooltip(false)}>
-                    <Icon id="close" width={16} height={16} />
-                  </button>
-                </div>
-                <Divider />
-                <ul className="body2 mt-1">
-                  <li>0~5kg : 3,000원</li>
-                  <li>5~10kg : 4,000원</li>
-                  <li>10~15kg : 5,000원</li>
-                </ul>
-              </div>
-            </Tooltip>
-          </div>
-          <span>+{formatWon(deliveryPrice)}</span>
-        </div>
 
         {onedayScan && (
           <p className="flex justify-between">
@@ -86,6 +45,45 @@ export const PricingSection = ({ totalPriceData, onedayScan }: Props) => {
         </p>
       </div>
       <Divider />
+      <div className="text-text-alternative body2 flex justify-between">
+        <div>
+          <Tooltip
+            isVisible={tooltip}
+            setIsVisible={setTooltip}
+            isClickable
+            tooltipBtn={
+              <span className="flex items-center gap-0.5">
+                <span className="relative top-[1px] cursor-pointer">
+                  배송비
+                </span>{' '}
+                <Icon id="infoCircle" width={16} height={16} />
+              </span>
+            }
+          >
+            <div className="text-text-alternative mb-4 px-4 py-2">
+              <div className="flex items-center gap-1 py-2.5">
+                <Icon
+                  id="infoCircle"
+                  width={16}
+                  height={16}
+                  className="relative"
+                />
+                <span className="btn1">택배 무게에 따라 배송비가 측정돼요</span>
+                <button className="ml-auto" onClick={() => setTooltip(false)}>
+                  <Icon id="close" width={16} height={16} />
+                </button>
+              </div>
+              <Divider />
+              <ul className="body2 mt-1">
+                <li>0~5kg : 3,000원</li>
+                <li>5~10kg : 4,000원</li>
+                <li>10~15kg : 5,000원</li>
+              </ul>
+            </div>
+          </Tooltip>
+        </div>
+        <span>+{formatWon(deliveryPrice)}</span>
+      </div>
       <p className="btn1 flex">
         최종 예상 금액
         <span className="text-blue-primary ml-auto">

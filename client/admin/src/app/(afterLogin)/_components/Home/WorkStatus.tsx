@@ -38,16 +38,16 @@ export const workStatusList = ({ data }: OrderBriefsRes) => [
     status: 'PAYMENT_COMPLETED',
   },
   {
-    label: '스캔 대기',
+    label: '스캔 작업',
     iconId: 'incoming-box',
     alert: data?.scan_waiting_count,
-    status: 'SCAN_WAITING',
+    status: 'SCAN_IN_PROGRESS',
   },
   {
-    label: '스캔 중',
+    label: '스캔 완료',
     iconId: 'barcode-read',
     alert: data?.scan_in_progress_count,
-    status: 'SCAN_IN_PROGRESS',
+    status: 'SCAN_COMPLETED',
   },
   {
     label: '복원 작업',
@@ -56,7 +56,7 @@ export const workStatusList = ({ data }: OrderBriefsRes) => [
     status: 'RECOVERY_IN_PROGRESS',
   },
   {
-    label: '발송 대기',
+    label: '택배 대기',
     iconId: 'box2',
     alert: data?.post_waiting_count,
     status: 'POST_WAITING',
@@ -68,7 +68,7 @@ export const workStatusList = ({ data }: OrderBriefsRes) => [
     status: 'ALL_COMPLETED',
   },
   {
-    label: '취소 접수',
+    label: '주문 취소',
     iconId: 'error-circle',
     alert: data?.cancel_count,
     status: 'CANCEL',

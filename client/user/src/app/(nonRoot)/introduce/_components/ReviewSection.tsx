@@ -3,19 +3,12 @@
 import { useState } from 'react'
 import { Develop1Icon } from '../_assets/images/Develop1Icon'
 import { Develop2Icon } from '../_assets/images/Develop2Icon'
-import { System1Icon } from '../_assets/images/System1Icon'
-import { System2Icon } from '../_assets/images/System2Icon'
-import { System3Icon } from '../_assets/images/System3Icon'
 
 type Tab = 'system' | 'development'
 
 const SystemContent = () => (
   <div className="mt-4">
-    <div className="flex flex-col items-center gap-3 text-center md:flex-row md:gap-12 md:text-left">
-      <System1Icon />
-      <System2Icon />
-      <System3Icon />
-    </div>
+    <div className="flex flex-col items-center gap-3 text-center md:flex-row md:gap-12 md:text-left"></div>
   </div>
 )
 

@@ -11,19 +11,19 @@ const ComparisonTable = () => {
       ours: '전문 스캐너 사용\n최대 600dpi 고화질\n워터마크 자체시스템O',
     },
     {
-      category: '주문\n방법',
-      competitor: '직접 계좌이체\n바로 처리되지않고\n확인될때까지 대기',
-      ours: '간편결제 시스템\n접수 시 자동으로\n전산화되어 처리',
+      category: '작업\n환경',
+      competitor: '수동 처리\n오랜 시간 소모',
+      ours: '자동화 시스템\n4배 빠른 속도',
     },
     {
-      category: '과정\n확인',
+      category: '스캔\n과정',
       competitor: '진행상황\n확인하기 어려움',
-      ours: '자체 시스템\n진행 과정 실시간 공유\n알림톡도 발송',
+      ours: '실시간 공유\n& 알림톡 발송',
     },
     {
       category: '주문\n수정',
-      competitor: '업체에 직접 연락해서\n관리자에게 수정 요청',
-      ours: '책 도착 전까지\n직접 수정 가능',
+      competitor: '영업시간 내 \n 유선/문자 문의 필요',
+      ours: '툭스캔 사이트에서 \n자유로운 수정',
     },
   ]
 
@@ -163,7 +163,7 @@ export const PricingSection = () => {
           </p>
           <DeliveryFeeTable />
           <p className="text-black-600 caption1 mt-2">
-            *툭스캔 제휴업체는 한진택배에요.
+            *제주도/도서산간 지역은 추가 운임비가 책정돼요.
           </p>
         </div>
       </div>

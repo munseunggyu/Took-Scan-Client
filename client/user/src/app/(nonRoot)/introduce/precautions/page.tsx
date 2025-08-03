@@ -41,13 +41,13 @@ const PrecautionsPage = () => {
     ],
     convenienceStore: [
       '편의점에 가서 직접 택배를 접수해요.',
-      '편의점에서 편의점으로 택배를 보내기 때문에 일반 택배사보다 배송비가 저렴해요.',
+      '무게가 500g 이하인 경우 방문 택배보다 저렴해요. ',
       'GS25 또는 CU 편의점에서 이용할 수 있어요.',
     ],
     visit: [
       '택배기사님이 직접 방문해서 택배를 수거해요.',
-      '예약하기 때문에 다른 택배에 비해 배송비가 비싸요.',
-      '방문 택배는 각 택배사를 참고해주세요.',
+      '편의점 방문 택배보다 오히려 저렴해요.',
+      '방문 택배는 여기서 할인된 가격으로 예약해요.',
     ],
   }
 
@@ -184,6 +184,12 @@ const PrecautionsPage = () => {
               *주문자가 확인이 되지 않을 경우, 해당 책은 7일 뒤 폐기됩니다.
             </p>
           </div>
+          <InfoCard
+            title="방문 택배 이용 방법"
+            imageUrl={delivery3}
+            imageAlt="방문 택배 아이콘"
+            listItems={deliveryPrecautions.visit}
+          />
 
           <InfoCard
             title="편의점 택배 이용 방법"
@@ -226,12 +232,6 @@ const PrecautionsPage = () => {
               </a>
             </div>
           </div>
-          <InfoCard
-            title="방문 택배 이용 방법"
-            imageUrl={delivery3}
-            imageAlt="방문 택배 아이콘"
-            listItems={deliveryPrecautions.visit}
-          />
         </div>
       )
     }

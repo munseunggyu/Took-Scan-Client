@@ -1,43 +1,70 @@
 'use server'
 
 import { Footer } from '@/components'
-import Link from 'next/link'
-import { HeroIcon } from './_assets/image/HeroIcon'
+import Image from 'next/image'
 import HowItWorksSection from './_components/HowItWorksSection'
-import IntroductionSection from './_components/IntroductionSection'
-import QualitySection from './_components/QualitySection'
+
 import ReviewSection from './_components/ReviewSection'
+import HeroIcon from './_assets/image/hero.svg'
+import Link from 'next/link'
+import ComparisonSection from './_components/ComparisonSection'
+import ProblemSection from './_components/ProblemSection'
+import RecordSection from './_components/RecordSection'
+import QnASection from './_components/QnASection'
 
 const Landing = async () => {
   return (
     <div>
-      <section className="relative z-10 flex w-full flex-col items-center justify-center bg-[linear-gradient(180deg,_var(--surface-primary,_#5592FC)_0%,_var(--Black-White,_#FFF)_100%)] px-6 py-10">
-        <div className="mb-5 inline-block rounded-full border border-white px-2 py-1">
-          <p className="caption1 text-white">비대면 스캔 플랫폼</p>
+      <section className="relative z-10 flex w-full flex-col items-center justify-center bg-[#B5D5FF] px-6 py-10">
+        <div className="flex flex-col items-center justify-center gap-3">
+          <div className="borderborder-blue-100 inline-block rounded-full bg-white px-2 py-1">
+            <p className="caption1 text-blue-primary">비대면 스캔 플랫폼</p>
+          </div>
+          <div>
+            <p className="text-center text-[1.75rem] font-bold text-black">
+              무거운 책을 PDF로 <br /> 간편하게 툭, 스캔
+            </p>
+          </div>
+          <div>
+            <p className="mb-4 text-center text-[1rem] text-[#1F45AA]">
+              요즘은 다들 PDF로 공부하잖아요.
+            </p>
+          </div>
         </div>
-        <div>
-          <h1 className="body2 text-center text-white">
-            언제까지 무거운 책 들고 다닐래?
-          </h1>
-          <p className="h1 mb-2 text-center text-white">
-            무거운 책을 PDF로 간편하게
-          </p>
-          <p className="mb-4 text-center text-[2.5rem] font-bold text-white">
-            툭- 스캔
-          </p>
-        </div>
-        <Link href="/apply" className="w-fit">
-          <button className="text-blue-primary btn1 border-blue-primary mb-8 w-full rounded-md border bg-white px-4 py-2">
-            + 신청하러 가기
+
+        <Image src={HeroIcon} alt="hero" />
+        <Link href="/apply" className="w-full">
+          <button className="text-blue-primary border-blue-primary mb-8 mt-14 w-full rounded-lg border bg-white px-4 py-5 text-[1.125rem]">
+            지금 바로 신청하기
           </button>
         </Link>
-        <HeroIcon />
+      </section>
+      <ComparisonSection />
+
+      {/* 새로운 섹션 */}
+      <section className="w-full bg-black px-6 py-14">
+        <div className="mx-auto max-w-md text-center">
+          <div className="mb-4">
+            <p className="text-[0.875rem] text-white">
+              무거운 책, 꼭 들고 다녀야 할까요?
+              <br /> 언제 어디서나 가볍게 공부할 방법, 없을까요?
+            </p>
+          </div>
+
+          <div>
+            <p className="text-[1.25rem] font-bold text-[#84B1FF]">
+              툭스캔은 이 질문에서 출발했습니다.
+            </p>
+          </div>
+        </div>
       </section>
 
-      <IntroductionSection />
-      <HowItWorksSection />
-      <QualitySection />
+      <ProblemSection />
       <ReviewSection />
+
+      <HowItWorksSection />
+      <RecordSection />
+      <QnASection />
 
       <Footer />
 

@@ -551,17 +551,19 @@ export const OrderColumns = ({
       accessorKey: 'order_date',
       header: '주문일',
       cell: ({ row }) => row.getValue('order_date') ?? '-',
-      sortingFn: (rowA, rowB) => {
-        const dateA = rowA.getValue('order_date') as string
-        const dateB = rowB.getValue('order_date') as string
+      sortingFn: (rowA, rowB, columnId) => {
+        const a = rowA.getValue(columnId)
+        const b = rowB.getValue(columnId)
 
-        // 값이 없는 경우를 맨 하단으로
-        if (!dateA && !dateB) return 0
-        if (!dateA) return 1
-        if (!dateB) return -1
+        // 빈 값들을 맨 아래로 보내기 위해 큰 값 할당
+        const valueA = a
+          ? new Date(a as string).getTime()
+          : Number.MAX_SAFE_INTEGER
+        const valueB = b
+          ? new Date(b as string).getTime()
+          : Number.MAX_SAFE_INTEGER
 
-        // 날짜 비교
-        return new Date(dateA).getTime() - new Date(dateB).getTime()
+        return valueA - valueB
       },
       enableSorting: true,
     },
@@ -570,17 +572,17 @@ export const OrderColumns = ({
       accessorKey: 'payment_date',
       header: '결제일',
       cell: ({ row }) => row.getValue('payment_date') ?? '-',
-      sortingFn: (rowA, rowB) => {
-        const dateA = rowA.getValue('payment_date') as string
-        const dateB = rowB.getValue('payment_date') as string
+      sortingFn: (rowA, rowB, columnId) => {
+        const a = rowA.getValue(columnId)
+        const b = rowB.getValue(columnId)
 
-        // 값이 없는 경우를 맨 하단으로
-        if (!dateA && !dateB) return 0
-        if (!dateA) return 1
-        if (!dateB) return -1
+        // null 값들을 맨 아래로 보내기
+        if (a === null && b === null) return 0
+        if (a === null) return 1
+        if (b === null) return -1
 
-        // 날짜 비교
-        return new Date(dateA).getTime() - new Date(dateB).getTime()
+        // 실제 값들만 정렬
+        return new Date(a as string).getTime() - new Date(b as string).getTime()
       },
       enableSorting: true,
     },
@@ -592,17 +594,15 @@ export const OrderColumns = ({
         row.getValue('predicted_price')
           ? formatWon(row.getValue('predicted_price'))
           : '-',
-      sortingFn: (rowA, rowB) => {
-        const priceA = rowA.getValue('predicted_price') as number
-        const priceB = rowB.getValue('predicted_price') as number
+      sortingFn: (rowA, rowB, columnId) => {
+        const a = rowA.getValue(columnId)
+        const b = rowB.getValue(columnId)
 
-        // 값이 없는 경우를 맨 하단으로
-        if (!priceA && !priceB) return 0
-        if (!priceA) return 1
-        if (!priceB) return -1
+        // 빈 값들을 맨 아래로 보내기 위해 큰 값 할당
+        const valueA = a || Number.MAX_SAFE_INTEGER
+        const valueB = b || Number.MAX_SAFE_INTEGER
 
-        // 금액 비교
-        return priceA - priceB
+        return (valueA as number) - (valueB as number)
       },
       enableSorting: true,
     },
@@ -614,17 +614,17 @@ export const OrderColumns = ({
         row.getValue('payment_amount')
           ? formatWon(row.getValue('payment_amount'))
           : '-',
-      sortingFn: (rowA, rowB) => {
-        const priceA = rowA.getValue('payment_amount') as number
-        const priceB = rowB.getValue('payment_amount') as number
+      sortingFn: (rowA, rowB, columnId) => {
+        const a = rowA.getValue(columnId)
+        const b = rowB.getValue(columnId)
 
-        // 값이 없는 경우를 맨 하단으로
-        if (!priceA && !priceB) return 0
-        if (!priceA) return 1
-        if (!priceB) return -1
+        // null 값들을 맨 아래로 보내기
+        if (a === null && b === null) return 0
+        if (a === null) return 1
+        if (b === null) return -1
 
-        // 금액 비교
-        return priceA - priceB
+        // 실제 값들만 정렬
+        return (a as number) - (b as number)
       },
       enableSorting: true,
     },
@@ -640,24 +640,22 @@ export const OrderColumns = ({
 
         return <DocumentCountCell documents={documents} orderId={orderId} />
       },
-      sortingFn: (rowA, rowB) => {
-        const documentsA = rowA.getValue('documents') as
+      sortingFn: (rowA, rowB, columnId) => {
+        const documentsA = rowA.getValue(columnId) as
           | { total_count: number }
           | undefined
-        const documentsB = rowB.getValue('documents') as
+        const documentsB = rowB.getValue(columnId) as
           | { total_count: number }
           | undefined
 
         const countA = documentsA?.total_count
         const countB = documentsB?.total_count
 
-        // 값이 없는 경우를 맨 하단으로
-        if (countA === undefined && countB === undefined) return 0
-        if (countA === undefined) return 1
-        if (countB === undefined) return -1
+        // 빈 값들을 맨 아래로 보내기 위해 큰 값 할당
+        const valueA = countA || Number.MAX_SAFE_INTEGER
+        const valueB = countB || Number.MAX_SAFE_INTEGER
 
-        // 수량 비교
-        return (countA || 0) - (countB || 0)
+        return valueA - valueB
       },
       enableSorting: true,
     },
@@ -902,17 +900,19 @@ export const OrderColumns = ({
       accessorKey: 'pdf_send_date',
       header: 'PDF 발송일',
       cell: ({ row }) => row.getValue('pdf_send_date') ?? '-',
-      sortingFn: (rowA, rowB) => {
-        const dateA = rowA.getValue('pdf_send_date') as string
-        const dateB = rowB.getValue('pdf_send_date') as string
+      sortingFn: (rowA, rowB, columnId) => {
+        const a = rowA.getValue(columnId)
+        const b = rowB.getValue(columnId)
 
-        // 값이 없는 경우를 맨 하단으로
-        if (!dateA && !dateB) return 0
-        if (!dateA) return 1
-        if (!dateB) return -1
+        // 빈 값들을 맨 아래로 보내기 위해 큰 값 할당
+        const valueA = a
+          ? new Date(a as string).getTime()
+          : Number.MAX_SAFE_INTEGER
+        const valueB = b
+          ? new Date(b as string).getTime()
+          : Number.MAX_SAFE_INTEGER
 
-        // 날짜 비교
-        return new Date(dateA).getTime() - new Date(dateB).getTime()
+        return valueA - valueB
       },
       enableSorting: true,
     },

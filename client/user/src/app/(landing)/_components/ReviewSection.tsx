@@ -1,22 +1,51 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
+import System1 from '../_assets/image/system1.png'
+import System2 from '../_assets/image/system2.svg'
+import System3 from '../_assets/image/system3.svg'
 
-import { System1Icon } from '../../(nonRoot)/introduce/_assets/images/System1Icon'
-import { System2Icon } from '../../(nonRoot)/introduce/_assets/images/System2Icon'
-import { System3Icon } from '../../(nonRoot)/introduce/_assets/images/System3Icon'
 import { Develop1Icon } from '@/app/(nonRoot)/introduce/_assets/images/Develop1Icon'
 import { Develop2Icon } from '@/app/(nonRoot)/introduce/_assets/images/Develop2Icon'
+
 type Tab = 'system' | 'development'
 
 const SystemContent = () => (
   <div className="mt-4">
     <div className="flex flex-col items-center gap-3">
-      <System1Icon />
+      {/* 방법 1: Next.js Image 컴포넌트 사용 */}
+      <div className="w-full max-w-sm rounded-lg">
+        <Image
+          src={System1}
+          alt="시스템 1"
+          width={300}
+          height={200}
+          className="w-full rounded-lg"
+        />
+      </div>
 
-      <System2Icon />
+      {/* 방법 2: SVG 파일 직접 import */}
+      <div className="w-full max-w-sm rounded-lg">
+        <Image
+          src={System2}
+          alt="시스템 2"
+          width={300}
+          height={200}
+          className="w-full rounded-lg"
+        />
+      </div>
 
-      <System3Icon />
+      {/* 방법 3: 외부 이미지 URL 사용 */}
+      <div className="w-full max-w-sm rounded-lg">
+        <Image
+          src={System3}
+          alt="시스템 3"
+          width={300}
+          height={200}
+          className="w-full rounded-lg"
+        />
+      </div>
     </div>
   </div>
 )
@@ -24,8 +53,13 @@ const SystemContent = () => (
 const DevelopmentContent = () => (
   <div className="mt-4">
     <div className="flex flex-col items-center gap-3">
-      <Develop1Icon />
-      <Develop2Icon />
+      <div className="w-full max-w-sm rounded-lg">
+        <Develop1Icon />
+      </div>
+
+      <div className="w-full max-w-sm rounded-lg">
+        <Develop2Icon />
+      </div>
     </div>
   </div>
 )
@@ -34,31 +68,30 @@ export default function ReviewSection() {
   const [activeTab, setActiveTab] = useState<Tab>('system')
 
   return (
-    <section className="flex w-full justify-center bg-[#DBE9FF] px-6 py-14">
+    <section className="flex w-full justify-center bg-[#B5D5FF] px-6 py-14">
       <div>
         <div className="flex flex-col items-center justify-center">
-          <div className="bg-blue-primary mb-4 inline-block rounded-full px-2 py-1">
-            <p className="caption1 text-white">다른 업체는 지원하지 않아요!</p>
+          <div className="mb-3 inline-block px-2">
+            <p className="caption1 text-[#416AD7]">
+              오직 툭스캔에서만 가능한 경험
+            </p>
           </div>
-          <div className="caption1 text-blue-primary">
-            비대면 스캔이어도
-            <br />
-          </div>
-          <div className="title2 text-blue-primary mb-3">툭스캔은 달라요</div>
+
+          <div className="mb-8 text-[1.75rem] font-bold">툭스캔은 다릅니다</div>
         </div>
 
-        <div className="mb-12 flex w-full justify-center gap-3">
+        <div className="mb-12 flex w-full gap-3">
           <button
             onClick={() => setActiveTab('system')}
-            className={`btn2 rounded-full px-4 py-2 transition-all duration-300 ${activeTab === 'system' ? 'bg-blue-primary text-white' : 'border-blue-primary text-blue-primary border bg-white'}`}
+            className={`btn2 w-full rounded-full px-4 py-2 transition-all duration-300 ${activeTab === 'system' ? 'bg-blue-primary text-white' : 'border-blue-primary text-blue-primary border bg-white'}`}
           >
-            자체 시스템
+            자동화 시스템
           </button>
           <button
             onClick={() => setActiveTab('development')}
-            className={`btn2 rounded-full px-4 py-2 transition-all duration-300 ${activeTab === 'development' ? 'bg-blue-primary text-white' : 'border-blue-primary text-blue-primary border bg-white'}`}
+            className={`btn2 w-full rounded-full px-4 py-2 transition-all duration-300 ${activeTab === 'development' ? 'bg-blue-primary text-white' : 'border-blue-primary text-blue-primary border bg-white'}`}
           >
-            꾸준한 개발
+            법률 시스템
           </button>
         </div>
 

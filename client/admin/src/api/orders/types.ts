@@ -151,11 +151,11 @@ export interface OrderOverView {
   name: string
   order_status: OrderStatus
   predicted_price: number
-  payment_amount: number
+  payment_amount: number | null
   payment_method: PaymentMethod
   easy_payment_provider?: EasyPaymentProvider
   order_date: string
-  payment_date: string
+  payment_date: string | null
   pdf_send_date?: string
   is_one_day_scan: boolean
   has_recovery_option: boolean

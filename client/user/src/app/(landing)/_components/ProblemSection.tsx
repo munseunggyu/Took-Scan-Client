@@ -1,0 +1,54 @@
+// components/OverlapCards.tsx
+import React from 'react'
+import Image from 'next/image'
+import Heavy from '../_assets/image/heavy.svg'
+import Time from '../_assets/image/time.svg'
+import Innovation from '../_assets/image/innovation.svg'
+
+const ProblemSection = () => {
+  return (
+    <div className="flex w-full flex-col justify-center px-6 py-10">
+      <div className="mb-12 flex flex-col items-center justify-center gap-2">
+        <div className="text-blue-primary btn1 flex w-full flex-col items-center justify-center">
+          툭 스캔은 진짜 문제를 해결했어요
+        </div>
+        <div className="flex w-full flex-col items-center justify-center text-center text-[1.75rem] font-bold">
+          책이 무거운게 문제일까요?
+        </div>
+        <div className="text-black-700 text-center text-[1rem]">
+          진짜 문제는 따로 있어요
+          <br />
+          스캔 문화는 10년 전 그대로 라는 것
+        </div>
+      </div>
+      <div className="flex w-full flex-col gap-4">
+        <div className="text-text-normal flex w-full flex-col items-center justify-center gap-3 rounded-lg bg-[#ECEEF0] p-6 text-center text-[1.125rem] font-bold">
+          <div>
+            책은 무겁고, <br /> 오프라인 스캔방은 멀다
+          </div>
+          <Image src={Heavy} alt="problem" />
+        </div>
+        <div className="text-text-normal flex w-full flex-col items-center justify-center gap-3 rounded-lg bg-[#ECEEF0] p-6 text-center text-[1.125rem] font-bold">
+          <div>
+            이동과 대기,
+            <br />두 번 낭비되는 시간
+          </div>
+          <Image src={Time} alt="problem" />
+        </div>
+        <div className="text-text-normal flex w-full flex-col items-center justify-center gap-3 rounded-lg bg-[#B5D5FF] p-6 text-center text-[1.125rem] font-bold">
+          <div>
+            이제는 달라져야 합니다 <br />
+            3분이면 끝, PDF 신청하기
+          </div>
+          <div className="text-text-normal text-center text-[0.875rem] font-normal">
+            책은 여전히 무겁습니다. <br />
+            하지만 공부는 더 가볍게 할 수 있죠.
+          </div>
+          <Image src={Innovation} alt="problem" />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default ProblemSection

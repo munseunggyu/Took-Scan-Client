@@ -171,13 +171,37 @@ const OrderViewsPage = () => {
     },
   })
 
+  // completed-tab 파라미터를 컴포넌트 최상위에서 가져오기
+  const completedTabParam = useSearchParams().get('completed-tab')
+
   useEffect(() => {
     if (orderStatus) {
-      setSearchParams({
+      const newSearchParams: Record<string, string> = {
         orderStatus: orderStatus as OrderStatus,
-      })
+      }
+
+      setSearchParams(newSearchParams)
+
+      // orderStatus에 따라 적절한 탭 설정
+      if (orderStatus === 'completed') {
+        setOrderStatusFilter('completed')
+        if (completedTabParam) {
+          setCompletedTab(completedTabParam)
+        }
+      } else if (orderStatus === 'ALL_COMPLETED') {
+        setOrderStatusFilter('completed')
+        // 작업완료는 완료 탭의 전체로 이동
+        setCompletedTab('')
+      } else if (orderStatus === 'CANCEL') {
+        setOrderStatusFilter('completed')
+        // 주문취소는 완료 탭의 주문취소로 이동
+        setCompletedTab('CANCEL')
+      } else {
+        setOrderStatusFilter('inProgress')
+        setInProgressTab(orderStatus)
+      }
     }
-  }, [orderStatus, setSearchParams])
+  }, [orderStatus, setSearchParams, completedTabParam])
 
   const onSearch = (params: {
     searchType: string
@@ -368,11 +392,7 @@ const OrderViewsPage = () => {
     }
 
     // 원데이스캔 필터링
-    if (
-      oneDayScanFilter !== 'all' &&
-      (selectedOrderStatus === 'PAYMENT_COMPLETED' ||
-        inProgressTab === 'PAYMENT_COMPLETED')
-    ) {
+    if (oneDayScanFilter !== 'all') {
       filteredOrders = filteredOrders.filter((order) => {
         if (oneDayScanFilter === 'true') return order.is_one_day_scan === true
         if (oneDayScanFilter === 'false') return order.is_one_day_scan === false
@@ -381,11 +401,7 @@ const OrderViewsPage = () => {
     }
 
     // 복원여부 필터링
-    if (
-      recoveryFilter !== 'all' &&
-      (selectedOrderStatus === 'PAYMENT_COMPLETED' ||
-        inProgressTab === 'PAYMENT_COMPLETED')
-    ) {
+    if (recoveryFilter !== 'all') {
       filteredOrders = filteredOrders.filter((order) => {
         if (recoveryFilter === 'true') return order.has_recovery_option === true
         if (recoveryFilter === 'false')
@@ -395,11 +411,7 @@ const OrderViewsPage = () => {
     }
 
     // AS여부 필터링
-    if (
-      asFilter !== 'all' &&
-      (selectedOrderStatus === 'PAYMENT_COMPLETED' ||
-        inProgressTab === 'PAYMENT_COMPLETED')
-    ) {
+    if (asFilter !== 'all') {
       filteredOrders = filteredOrders.filter((order) => {
         if (asFilter === 'true') return order.is_as_in_progress === true
         if (asFilter === 'false') return order.is_as_in_progress === false
@@ -849,42 +861,38 @@ const OrderViewsPage = () => {
             )}
           </div>
           <div className="flex items-center gap-2">
-            {/* 결제완료 상태일 때만 추가 필터들 표시 */}
-            {isFilterOpen &&
-              (selectedOrderStatus === 'PAYMENT_COMPLETED' ||
-                inProgressTab === 'PAYMENT_COMPLETED') && (
-                <>
-                  <Dropdown
-                    options={ONE_DAY_SCAN_OPTIONS}
-                    onChange={(value) => {
-                      setOneDayScanFilter(value as string)
-                    }}
-                    value={oneDayScanFilter}
-                    placeholder="원데이스캔"
-                    variant={
-                      oneDayScanFilter !== 'all' ? 'secondary' : 'default'
-                    }
-                  />
-                  <Dropdown
-                    options={RECOVERY_OPTIONS}
-                    onChange={(value) => {
-                      setRecoveryFilter(value as string)
-                    }}
-                    value={recoveryFilter}
-                    placeholder="복원 여부"
-                    variant={recoveryFilter !== 'all' ? 'secondary' : 'default'}
-                  />
-                  <Dropdown
-                    options={AS_OPTIONS}
-                    onChange={(value) => {
-                      setAsFilter(value as string)
-                    }}
-                    value={asFilter}
-                    placeholder="AS 여부"
-                    variant={asFilter !== 'all' ? 'secondary' : 'default'}
-                  />
-                </>
-              )}
+            {/* 필터가 열려있을 때 추가 필터들 표시 */}
+            {isFilterOpen && (
+              <>
+                <Dropdown
+                  options={ONE_DAY_SCAN_OPTIONS}
+                  onChange={(value) => {
+                    setOneDayScanFilter(value as string)
+                  }}
+                  value={oneDayScanFilter}
+                  placeholder="원데이스캔"
+                  variant={oneDayScanFilter !== 'all' ? 'secondary' : 'default'}
+                />
+                <Dropdown
+                  options={RECOVERY_OPTIONS}
+                  onChange={(value) => {
+                    setRecoveryFilter(value as string)
+                  }}
+                  value={recoveryFilter}
+                  placeholder="복원 여부"
+                  variant={recoveryFilter !== 'all' ? 'secondary' : 'default'}
+                />
+                <Dropdown
+                  options={AS_OPTIONS}
+                  onChange={(value) => {
+                    setAsFilter(value as string)
+                  }}
+                  value={asFilter}
+                  placeholder="AS 여부"
+                  variant={asFilter !== 'all' ? 'secondary' : 'default'}
+                />
+              </>
+            )}
             <FilterButton
               isFilterOpen={isFilterOpen}
               onClick={() => {
