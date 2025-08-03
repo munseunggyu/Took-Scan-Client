@@ -178,6 +178,8 @@ const AddItemForm = ({ onAddItem, defaultValues }: AddItemFormProps) => {
                   {...field}
                   id="page"
                   type="number"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
                   min={1}
                   max={10000}
                   placeholder="10,000페이지 까지 신청 가능"

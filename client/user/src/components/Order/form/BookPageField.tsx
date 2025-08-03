@@ -25,10 +25,11 @@ export const BookPageField = <T,>({
           신청하는 책의 총 페이지 수를 입력해주세요.
         </p>
       </div>
-
       <InputField
         id="pages"
         type="number"
+        inputMode="numeric"
+        pattern="[0-9]*"
         min={1}
         max={10000}
         placeholder="10,000페이지 까지 신청 가능"
@@ -36,6 +37,29 @@ export const BookPageField = <T,>({
         suffix={`${suffix || ''}`}
         error={!!errors}
         errorMessage={errorMessage}
+        onKeyDown={(e) => {
+          // 숫자, 백스페이스, 딜리트, 탭, ESC, 엔터, 화살표 키만 허용
+          const allowedKeys = [
+            'Backspace',
+            'Delete',
+            'Tab',
+            'Escape',
+            'Enter',
+            'ArrowLeft',
+            'ArrowRight',
+            'ArrowUp',
+            'ArrowDown',
+          ]
+
+          if (allowedKeys.includes(e.key)) {
+            return
+          }
+
+          // 숫자가 아닌 경우 입력 차단 (소수점, 특수문자 등 모두 차단)
+          if (!/[0-9]/.test(e.key)) {
+            e.preventDefault()
+          }
+        }}
         onInput={(e) => {
           const target = e.target as HTMLInputElement
           const cleanValue = target.value.replace(/[^\d]/g, '')
