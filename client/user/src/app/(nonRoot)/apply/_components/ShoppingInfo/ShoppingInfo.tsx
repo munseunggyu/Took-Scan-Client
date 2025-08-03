@@ -32,8 +32,8 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
     )
   }
 
-  const handleChangeCoupon = (couponId: string) => {
-    setValue('coupon', { id: couponId, code: coupon?.code })
+  const handleChangeCoupon = (couponId: string, couponCode: string) => {
+    setValue('coupon', { id: couponId, code: couponCode })
   }
 
   // 체크된 책만 사용
@@ -108,7 +108,7 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
         />
       </div>
       <Divider size="md" className="mb-8 mt-4" />
-      <div className="mb-8 px-6">
+      <div className="mb-8">
         <PricingSection
           onedayScan={onedayScan}
           totalPriceData={response?.data}

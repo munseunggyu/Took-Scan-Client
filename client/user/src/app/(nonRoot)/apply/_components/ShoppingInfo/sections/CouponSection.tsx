@@ -6,14 +6,9 @@ import { Button, InputField } from '@tookscan/components'
 import { formatWon } from '@tookscan/utils'
 import clsx from 'clsx'
 import { useEffect, useState } from 'react'
-// XLGFXDR2FH
-// export type CouponType =
-//   | 'DELIVERY_PRICE_FREE'
-//   | 'PERCENTAGE'
-//   | 'AMOUNT'
-//   | 'OCR_FREE'
+
 interface Props {
-  handleChangeCoupon: (couponId: string) => void
+  handleChangeCoupon: (couponId: string, couponCode: string) => void
   couponId?: string
   couponCode?: string
   couponPercentage?: number
@@ -45,7 +40,7 @@ export function CouponSection({
       case 'AMOUNT':
         return `${formatWon(couponPrice ?? 0)} 할인`
       case 'OCR_FREE':
-        return 'OCR 비용'
+        return 'OCR 비용 할인'
       default:
         return ''
     }
@@ -53,7 +48,7 @@ export function CouponSection({
 
   const { mutate: applyCoupon } = useApplyCoupon({
     onSuccess: (data) => {
-      handleChangeCoupon(data.data.id)
+      handleChangeCoupon(data.data.id, coupon)
     },
     onError: (error) => {
       if (error.error.code === 40415) {
@@ -72,7 +67,7 @@ export function CouponSection({
           couponType,
           couponPrice,
           couponPercentage
-        )} 할인 받았어요!`
+        )} 받았어요!`
       )
     }
   }, [couponType])
