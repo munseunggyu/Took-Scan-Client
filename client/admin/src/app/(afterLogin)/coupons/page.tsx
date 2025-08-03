@@ -2,9 +2,11 @@
 
 import type { CouponFormat, CouponStatus, CouponType } from '@/api/coupon'
 import { type CouponOverviewsParams } from '@/api/coupon'
+import { useDeleteCouponTemplate } from '@/api/coupon/mutations'
 import { useGetCouponOverviews } from '@/api/coupon/queries'
 import SizeDropdown from '@/app/_components/SizeDropdown'
 import { Dropdown, FilterButton } from '@/components'
+import { AdminAltModal } from '@/components/common'
 import { Pagination } from '@/components/Pagination'
 import { DataTable } from '@/components/Table/DataTable'
 import { AdminButton } from '@tookscan/components'
@@ -126,8 +128,21 @@ export default function CouponPage() {
     )
   }
 
+  const { mutate: deleteCouponTemplate } = useDeleteCouponTemplate()
   const handleDeleteCoupon = (couponId: string) => {
-    openModal(<div>서버 개발중 {couponId} </div>)
+    openModal(
+      <AdminAltModal
+        title="쿠폰 템플릿 삭제"
+        isError
+        image="/images/cancel-image.png"
+        description={<>해당 쿠폰 템플릿을 삭제하시겠습니까?</>}
+        handleChangeOrderStatus={() => {
+          deleteCouponTemplate(couponId)
+          closeModal()
+        }}
+        closeModal={closeModal}
+      />
+    )
   }
 
   return (

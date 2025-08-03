@@ -71,3 +71,15 @@ export const getCouponOverviews = async (
   })
   return response.json()
 }
+
+// 쿠폰 템플릿 삭제
+export const deleteCouponTemplate = async (
+  id: string
+): Promise<Common<null>> => {
+  const response = await httpInstance.delete(`admins/coupon-templates/${id}`)
+  if (!response.ok) {
+    const error = await response.json()
+    throw error
+  }
+  return response.json()
+}
