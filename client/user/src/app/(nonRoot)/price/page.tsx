@@ -3,14 +3,14 @@ import { Icon } from '@tookscan/components/ui/Icon/Icon'
 
 const Price = () => {
   return (
-    <div>
+    <div className="bg-blue-primary/20">
       <Banner type={1} />
-      <div className="flex flex-col items-center justify-center px-[1rem] md:px-[6rem] md:py-[6.25rem]">
-        <div className="flex h-auto w-full max-w-[72rem] flex-col items-start justify-start py-[3.125rem] text-start">
+      <div className="mb-6 flex flex-col items-center justify-center px-[1rem] md:px-[6rem] md:py-[6.25rem]">
+        <div className="flex h-auto w-full max-w-[72rem] flex-col items-start justify-start py-5 text-start">
           <h2 className="text-blue-primary mb-2 text-[1.125rem] font-medium">
             가격안내
           </h2>
-          <h1 className="mb-6 text-[2rem] font-bold text-gray-800">
+          <h1 className="mb-3 text-[2rem] font-bold text-gray-800">
             스캔 상세안내
           </h1>
         </div>

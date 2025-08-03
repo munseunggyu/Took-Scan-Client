@@ -18,7 +18,7 @@ export const ProgressHeader = ({
       <div className="z-50">
         <div
           className={clsx(
-            'fixed flex w-full items-center justify-center bg-white p-5',
+            'fixed left-0 flex w-full items-center justify-center bg-white p-5',
             topHeightSize
           )}
         >
