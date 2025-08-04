@@ -2,12 +2,13 @@
 
 import { CommonLayout, Providers } from '@/app/_components'
 import Maintenance from '@/app/_components/Layout/Maintenance'
-import { GoogleTagManager, GoogleTagManagerNoScript } from '@/components'
+import { GoogleTagManagerScript } from '@/components/GoogleTagManager'
 import type { LayoutProps } from '@/types/common'
 import { generateMetadata } from '@/utils'
 import { generateViewport } from '@tookscan/utils'
 import VhScript from './_components/VhScript'
 
+import { IS_PROD } from '@/utils/constants'
 import '@tookscan/styles/globals.css'
 import '@tookscan/styles/reset.css'
 
@@ -23,14 +24,13 @@ export default async function RootLayout({ children }: LayoutProps) {
   return (
     <html lang="ko">
       <head>
-        <GoogleTagManager />
+        {IS_PROD && <GoogleTagManagerScript />}
         <VhScript />
       </head>
 
       {/* <body>  */}
       {/* 추후 삭제 - 임시 배경 색 적용 */}
       <body className="bg-gray-100">
-        <GoogleTagManagerNoScript />
         <Providers>
           <CommonLayout>{children}</CommonLayout>
         </Providers>
