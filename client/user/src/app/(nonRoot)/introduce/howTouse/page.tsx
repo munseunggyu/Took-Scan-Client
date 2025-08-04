@@ -7,9 +7,9 @@ import { InfoCard } from '../_components/InfoCard'
 
 import use1 from './_assets/use1.svg'
 import use2 from './_assets/use2.svg'
-import use3 from './_assets/use3.svg'
-import use3_5 from './_assets/use3.5.svg'
 import use3_5_hover from './_assets/use3.5-2.svg'
+import use3_5 from './_assets/use3.5.svg'
+import use3 from './_assets/use3.svg'
 import use4 from './_assets/use4.svg'
 
 const HowToUsePage = () => {
@@ -39,7 +39,7 @@ const HowToUsePage = () => {
               <div>*복원옵션이란?</div>
               <p className="text-text-normal mt-1">
                 PDF 스캔한 책을 어떻게 처리할지 선택할 수 있어요. <br />
-                낱장으로 두거나, 스프링으로 다시 만들 수 있어요.
+                낱장으로 두거나, 스프링으로 제본할 수 있어요.
               </p>
             </div>
           </div>

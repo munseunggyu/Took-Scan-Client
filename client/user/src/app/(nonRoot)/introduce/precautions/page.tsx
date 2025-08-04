@@ -1,7 +1,7 @@
 'use client'
 
-import { useState } from 'react'
 import { useIsMobile } from '@tookscan/hooks'
+import { useState } from 'react'
 
 import { CopyButton } from '@/components/common/CopyButton'
 import delivery1 from './_assets/images/delivery1.svg'
@@ -53,7 +53,7 @@ const PrecautionsPage = () => {
       '편의점 방문 택배보다 오히려 저렴해요.',
       `방문 택배는 <a href="${
         isMobile
-          ? 'https://www.cupost.co.kr/postbox/main.cupost'
+          ? 'https://www.cupost.co.kr/mobile/home/general/reservationServices.cupost'
           : 'https://www.cupost.co.kr/mobile/home/general/reservationServices.cupost'
       }" target="_blank" rel="noopener noreferrer" class="underline">여기</a>서 할인된 가격으로 예약해요.`,
     ],
