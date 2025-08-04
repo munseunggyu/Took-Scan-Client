@@ -1,7 +1,6 @@
 'use server'
 
 import { Footer } from '@/components'
-import Image from 'next/image'
 import HowItWorksSection from './_components/HowItWorksSection'
 
 import ReviewSection from './_components/ReviewSection'
