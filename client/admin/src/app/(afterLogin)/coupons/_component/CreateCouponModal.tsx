@@ -119,8 +119,8 @@ export default function CreateCouponModal() {
       discount_price: data.type === 'AMOUNT' ? data.discount_price : 0,
       discount_percent:
         data.type === 'PERCENTAGE' ? data.discount_percent : 100,
-      max_discount_price: data.hasMaxDiscount ? data.max_discount_price : 0,
-      min_order_price: data.hasMinPurchase ? data.min_order_price : 0,
+      max_discount_price: data.hasMaxDiscount ? data.max_discount_price : null,
+      min_order_price: data.hasMinPurchase ? data.min_order_price : null,
       start_date_time: data.noDateLimit ? '' : data.start_date_time,
       end_date_time: data.noDateLimit ? '' : data.end_date_time,
       max_used_per_user_count: data.noUsageLimit
@@ -223,46 +223,66 @@ export default function CreateCouponModal() {
         {/* 가변 영역 - 자동 발행일 때 */}
         {format === 'AUTO_GENERATED' && (
           <div className="space-y-4 rounded-md">
-            {/* 태그 지정 */}
+            {/* 쿠폰 개수와 태그 지정 */}
             <div className="flex items-center gap-4">
+              <div className="flex min-w-[56px] items-center gap-1">
+                <label className="btn2 text-text-normal">쿠폰 개수</label>
+              </div>
               <div className="flex-1">
-                <div className="flex items-center gap-4">
-                  <Controller
-                    name="hasTag"
-                    control={control}
-                    render={({ field }) => (
-                      <Checkbox
-                        checked={field.value}
-                        onChange={(e) => {
-                          field.onChange(e.target.checked)
-                          if (!e.target.checked) {
-                            setValue('auto_generated_tag', '')
-                          }
-                        }}
-                      >
-                        태그지정
-                      </Checkbox>
-                    )}
-                  />
-                  <InputField
-                    placeholder="영문 대문자 2~5자리 (예: TUK)"
-                    {...register('auto_generated_tag', {
-                      pattern: {
-                        value: /^[A-Z]{2,5}$/,
-                        message: '영문 대문자 2~5자리를 입력해주세요.',
-                      },
-                      validate: (value) => {
-                        if (hasTag && !value) {
-                          return '태그를 입력해주세요.'
+                <InputField
+                  type="number"
+                  placeholder="개수 입력"
+                  {...register('auto_generated_count', {
+                    required: '쿠폰 개수를 입력해주세요.',
+                    min: { value: 1, message: '최소 1개 이상 입력해주세요.' },
+                  })}
+                  error={!!errors.auto_generated_count}
+                  errorMessage={errors.auto_generated_count?.message}
+                  className="w-[100px]"
+                />
+              </div>
+
+              <div className="flex items-center gap-1">
+                <Controller
+                  name="hasTag"
+                  control={control}
+                  render={({ field }) => (
+                    <Checkbox
+                      checked={field.value}
+                      onChange={(e) => {
+                        field.onChange(e.target.checked)
+                        if (!e.target.checked) {
+                          setValue('auto_generated_tag', '')
                         }
-                        return true
-                      },
-                    })}
-                    disabled={!hasTag}
-                    error={!!errors.auto_generated_tag}
-                    errorMessage={errors.auto_generated_tag?.message}
-                    className="flex-1"
-                  />
+                      }}
+                    />
+                  )}
+                />
+                <div className="flex min-w-[80px] items-center gap-1">
+                  <label className="btn1 text-text-normal">태그 지정</label>
+                </div>
+                <div className="flex-1">
+                  <div className="flex items-center gap-4">
+                    <InputField
+                      placeholder="영문 대문자 2~5자리 (예: TUK)"
+                      {...register('auto_generated_tag', {
+                        pattern: {
+                          value: /^[A-Z]{2,5}$/,
+                          message: '영문 대문자 2~5자리를 입력해주세요.',
+                        },
+                        validate: (value) => {
+                          if (hasTag && !value) {
+                            return '태그를 입력해주세요.'
+                          }
+                          return true
+                        },
+                      })}
+                      disabled={!hasTag}
+                      error={!!errors.auto_generated_tag}
+                      errorMessage={errors.auto_generated_tag?.message}
+                      className="flex-1"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
@@ -272,50 +292,10 @@ export default function CreateCouponModal() {
         {/* 가변 영역 - 코드 지정일 때만 표시 */}
         {format === 'DEFINED' && (
           <div className="space-y-4 rounded-md">
-            {/* 쿠폰 개수 */}
-            <div className="flex items-center gap-4">
-              <div className="flex min-w-[80px] items-center gap-1">
-                <label className="btn1 text-text-normal">개수 제한</label>
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-4">
-                  <Controller
-                    name="hasCountLimit"
-                    control={control}
-                    render={({ field }) => (
-                      <Checkbox
-                        checked={field.value}
-                        onChange={(e) => {
-                          field.onChange(e.target.checked)
-                          if (!e.target.checked) {
-                            setValue('defined_max_used_count', 0)
-                          }
-                        }}
-                      />
-                    )}
-                  />
-                  <InputField
-                    type="number"
-                    placeholder="개수 입력 (예: 200개)"
-                    {...register('defined_max_used_count', {
-                      required: watch('hasCountLimit')
-                        ? '쿠폰 개수를 입력해주세요.'
-                        : false,
-                      min: { value: 1, message: '최소 1개 이상 입력해주세요.' },
-                    })}
-                    disabled={!watch('hasCountLimit')}
-                    error={!!errors.defined_max_used_count}
-                    errorMessage={errors.defined_max_used_count?.message}
-                    className="flex-1"
-                  />
-                </div>
-              </div>
-            </div>
-
             {/* 쿠폰 번호 */}
             <div className="flex items-center gap-4">
               <div className="flex min-w-[80px] items-center gap-1">
-                <label className="btn1 text-text-normal">쿠폰 번호</label>
+                <label className="btn2 text-text-normal">쿠폰 번호</label>
               </div>
               <div className="flex-1">
                 <InputField
@@ -332,6 +312,49 @@ export default function CreateCouponModal() {
                   errorMessage={errors.defined_code?.message}
                   helperText="사용자에게 공유되는 쿠폰 번호입니다."
                 />
+              </div>
+            </div>
+
+            {/* 쿠폰 개수 */}
+            <div className="flex items-center gap-4">
+              <div className="flex min-w-[80px] items-center gap-1">
+                <label className="btn2 text-text-normal">개수 제한</label>
+              </div>
+              <div className="flex-1">
+                <div className="flex items-center gap-1">
+                  <Controller
+                    name="hasCountLimit"
+                    control={control}
+                    render={({ field }) => (
+                      <Checkbox
+                        checked={field.value}
+                        onChange={(e) => {
+                          field.onChange(e.target.checked)
+                          if (!e.target.checked) {
+                            setValue('defined_max_used_count', 0)
+                          }
+                        }}
+                      />
+                    )}
+                  />
+                  <div className="flex min-w-[80px] items-center gap-1">
+                    <label className="btn1 text-text-normal">개수 설정</label>
+                  </div>
+                  <InputField
+                    type="number"
+                    placeholder="N개 사용시 만료"
+                    {...register('defined_max_used_count', {
+                      required: watch('hasCountLimit')
+                        ? '쿠폰 개수를 입력해주세요.'
+                        : false,
+                      min: { value: 1, message: '최소 1개 이상 입력해주세요.' },
+                    })}
+                    disabled={!watch('hasCountLimit')}
+                    error={!!errors.defined_max_used_count}
+                    errorMessage={errors.defined_max_used_count?.message}
+                    className="flex-1"
+                  />
+                </div>
               </div>
             </div>
           </div>

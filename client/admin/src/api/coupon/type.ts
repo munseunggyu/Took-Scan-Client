@@ -17,8 +17,8 @@ export interface Coupon {
   type: CouponType
   discount_price: number
   discount_percent: number
-  max_discount_price: number
-  min_order_price: number
+  max_discount_price: number | null
+  min_order_price: number | null
   start_date_time: string
   end_date_time: string
   max_used_per_user_count: number
