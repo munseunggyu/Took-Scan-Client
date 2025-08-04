@@ -4,7 +4,7 @@ import { Footer } from '@/components'
 import HowItWorksSection from './_components/HowItWorksSection'
 
 import ReviewSection from './_components/ReviewSection'
-import { HeroIcon } from './_assets/image/heroIcon'
+import { HeroIcon } from './_assets/image/HeroIcon'
 import Link from 'next/link'
 import ComparisonSection from './_components/ComparisonSection'
 import ProblemSection from './_components/ProblemSection'
