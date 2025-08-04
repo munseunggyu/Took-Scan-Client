@@ -1,4 +1,7 @@
+import { IS_PROD } from './constants'
+
 export async function generateMetadata() {
+  if (!IS_PROD) return {}
   return {
     title: '툭스캔',
     description:
