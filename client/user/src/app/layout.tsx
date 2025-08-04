@@ -2,7 +2,7 @@
 
 import { CommonLayout, Providers } from '@/app/_components'
 import Maintenance from '@/app/_components/Layout/Maintenance'
-import { GoogleTagManagerScript } from '@/components/GoogleTagManager'
+import { GoogleTagManagerScript, NaverAnalytics } from '@/components'
 import type { LayoutProps } from '@/types/common'
 import { generateMetadata } from '@/utils'
 import { generateViewport } from '@tookscan/utils'
@@ -25,6 +25,7 @@ export default async function RootLayout({ children }: LayoutProps) {
     <html lang="ko">
       <head>
         {IS_PROD && <GoogleTagManagerScript />}
+        {IS_PROD && <NaverAnalytics />}
         <VhScript />
       </head>
 
