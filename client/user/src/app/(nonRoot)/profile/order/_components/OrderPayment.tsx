@@ -31,14 +31,7 @@ export function OrderPayment({ order }: OrderPaymentProps) {
             </span>
           </div>
         )}
-        <div className="mb-[6px] flex items-center justify-between">
-          <div className="flex items-center">
-            <span className="body2 text-text-alternative">배송비</span>
-          </div>
-          <span className="body2 text-text-alternative">
-            +{order.delivery_price.toLocaleString()}원
-          </span>
-        </div>
+
         <div className="mb-[6px] flex items-center justify-between">
           <span className="body2 text-text-alternative">재단비</span>
           <span className="body2 text-text-alternative">
@@ -53,16 +46,25 @@ export function OrderPayment({ order }: OrderPaymentProps) {
           </span>
         </div>
       </div>
-
-      <div className="flex items-center justify-between pt-3">
-        <span className="h2 text-black">
-          {order.payment_date ? '결제 금액' : '결제 예상 금액'}
-        </span>
-        <div>
-          <span className="h2 text-blue-primary">
-            {order.payment_total.toLocaleString()}
+      <div>
+        <div className="mb-[4px] flex items-center justify-between mt-2">
+          <div className="flex items-center">
+            <span className="body2 text-text-alternative">배송비</span>
+          </div>
+          <span className="body2 text-text-alternative">
+            +{order.delivery_price.toLocaleString()}원
           </span>
-          <span className="h2 text-black">원</span>
+        </div>
+        <div className="flex items-center justify-between pt-3">
+          <span className="h2 text-black">
+            {order.payment_date ? '결제 금액' : '결제 예상 금액'}
+          </span>
+          <div>
+            <span className="h2 text-blue-primary">
+              {order.payment_total.toLocaleString()}
+            </span>
+            <span className="h2 text-black">원</span>
+          </div>
         </div>
       </div>
     </div>
