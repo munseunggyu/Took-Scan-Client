@@ -10,7 +10,7 @@ const ProblemSection = () => {
     <div className="flex w-full flex-col justify-center px-6 py-10">
       <div className="mb-12 flex flex-col items-center justify-center gap-2">
         <div className="text-blue-primary btn1 flex w-full flex-col items-center justify-center">
-          툭 스캔은 진짜 문제를 해결했어요
+          툭스캔은 진짜 문제를 해결했어요
         </div>
         <div className="flex w-full flex-col items-center justify-center text-center text-[1.75rem] font-bold">
           책이 무거운게 문제일까요?

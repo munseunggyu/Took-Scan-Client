@@ -47,11 +47,11 @@ export default function HowItWorksSection() {
   return (
     <section className="flex flex-col items-center bg-white px-6 py-14">
       <h2 className="mb-3 text-center text-[1.75rem] font-bold text-gray-800">
-        툭스캔, 쉽게 이용해요
+        툭스캔 이용방법
       </h2>
       <div className="text-black-700 mb-8 text-center text-[1rem]">
         카카오 알림톡으로
-        <br />전 과정을 손쉽게 안내해 드려요
+        <br />전 과정을 안내합니다
       </div>
 
       <div className="flex w-full max-w-md flex-col gap-6">
@@ -72,7 +72,7 @@ export default function HowItWorksSection() {
       </div>
 
       {/* Bottom note */}
-      <div className="mt-8 w-full max-w-md rounded-lg bg-[#F9F9FA] p-3 ">
+      <div className="mt-8 w-full max-w-md rounded-lg bg-[#F9F9FA] p-3">
         <div className="flex items-start gap-2">
           <Icon
             id="alert"

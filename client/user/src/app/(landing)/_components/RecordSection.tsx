@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { TookProfile } from '../_assets/image/tookprofile'
 
 const testimonials = [
@@ -40,18 +40,18 @@ export default function RecordSection() {
     testimonials[0],
   ]
 
+  const nextSlide = useCallback(() => {
+    if (isTransitioning) return
+    setIsTransitioning(true)
+    setCurrentIndex((prev) => prev + 1)
+  }, [isTransitioning])
+
   // 자동 슬라이드
   useEffect(() => {
     if (!isAutoPlaying) return
     const interval = setInterval(() => nextSlide(), 3000)
     return () => clearInterval(interval)
-  }, [isAutoPlaying])
-
-  const nextSlide = () => {
-    if (isTransitioning) return
-    setIsTransitioning(true)
-    setCurrentIndex((prev) => prev + 1)
-  }
+  }, [isAutoPlaying, nextSlide])
 
   const prevSlide = () => {
     if (isTransitioning) return

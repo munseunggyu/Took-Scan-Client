@@ -5,7 +5,7 @@ import Image from 'next/image'
 import HowItWorksSection from './_components/HowItWorksSection'
 
 import ReviewSection from './_components/ReviewSection'
-import HeroIcon from './_assets/image/hero.svg'
+import { HeroIcon } from './_assets/image/heroIcon'
 import Link from 'next/link'
 import ComparisonSection from './_components/ComparisonSection'
 import ProblemSection from './_components/ProblemSection'
@@ -32,7 +32,7 @@ const Landing = async () => {
           </div>
         </div>
 
-        <Image src={HeroIcon} alt="hero" />
+        <HeroIcon />
         <Link href="/apply" className="w-full">
           <button className="text-blue-primary border-blue-primary mb-8 mt-14 w-full rounded-lg border bg-white px-4 py-5 text-[1.125rem]">
             지금 바로 신청하기

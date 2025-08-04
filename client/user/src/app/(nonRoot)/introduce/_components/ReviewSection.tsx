@@ -65,7 +65,7 @@ export function ReviewSection() {
             onClick={() => setActiveTab('system')}
             className={`btn2 w-full rounded-full px-4 py-2 transition-all duration-300 ${activeTab === 'system' ? 'bg-blue-primary text-white' : 'border-blue-primary text-blue-primary border bg-white'}`}
           >
-            자동화 시스템
+          스캔 시스템
           </button>
           <button
             onClick={() => setActiveTab('development')}
