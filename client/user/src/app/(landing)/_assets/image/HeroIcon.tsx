@@ -1,5 +1,3 @@
-import React from 'react'
-
 export const HeroIcon = () => {
   return (
     <div className="w-full justify-center">
@@ -33,7 +31,7 @@ export const HeroIcon = () => {
             d="M163.023 4C201.907 4 233.385 35.3127 233.385 73.8848C233.385 112.457 201.907 143.77 163.023 143.77C124.14 143.769 92.6621 112.457 92.6621 73.8848C92.6621 35.3127 124.14 4.0001 163.023 4Z"
             fill="white"
             stroke="#5592FC"
-            stroke-width="8"
+            strokeWidth="8"
           />
           <path
             d="M176.051 30.3862H134.575C132.318 30.4006 130.49 32.2353 130.49 34.5V114.64C130.49 116.905 132.318 118.74 134.575 118.74H191.476C193.733 118.74 195.561 116.905 195.561 114.64V49.9662C195.561 48.8768 195.133 47.8305 194.361 47.0708L178.936 31.5903C178.165 30.8162 177.137 30.3862 176.051 30.3862Z"
@@ -235,8 +233,8 @@ export const HeroIcon = () => {
               y2="227.852"
               gradientUnits="userSpaceOnUse"
             >
-              <stop stop-color="#5592FC" />
-              <stop offset="1" stop-color="#5592FC" stop-opacity="0" />
+              <stop stopColor="#5592FC" />
+              <stop offset="1" stopColor="#5592FC" stopOpacity="0" />
             </linearGradient>
             <image
               id="image0_14036_79324"
