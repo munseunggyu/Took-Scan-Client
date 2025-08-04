@@ -68,7 +68,22 @@ const OrderViewsPage = () => {
     total_item: 0,
     current_page: 0,
   })
-  const { data, isLoading } = useGetOrderOverviews(searchParams)
+
+  // URL에서 customerId 파라미터 읽기
+  const urlSearchParams = useSearchParams()
+  const customerId = urlSearchParams.get('customerId')
+  const customerName = urlSearchParams.get('name')
+
+  // customerId가 있으면 검색 파라미터에 추가
+  const finalSearchParams = customerId
+    ? {
+        ...searchParams,
+        customerId,
+        ...(customerName && { name: customerName }),
+      }
+    : searchParams
+
+  const { data, isLoading } = useGetOrderOverviews(finalSearchParams)
   const { openModal, closeModal } = useModal()
   const queryClient = useQueryClient()
 
