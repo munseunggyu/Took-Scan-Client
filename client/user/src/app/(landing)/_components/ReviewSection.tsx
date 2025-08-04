@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
 import { SystemIcon1 } from '../_assets/image/systemIcon1'
 import { SystemIcon2 } from '../_assets/image/systemIcon2'
 import { SystemIcon3 } from '../_assets/image/systemIcon3'

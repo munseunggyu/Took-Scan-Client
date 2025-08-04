@@ -1,8 +1,10 @@
+'use client'
+
 import WriteMemoModal from '@/app/_components/WriteMemoModal'
 import { InfoField } from '@/components/common/InfoField'
 import { AdminButton, Checkbox } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
-import { useFormContext } from 'react-hook-form'
+import { useState } from 'react'
 
 interface Props {
   is_as_in_progress: boolean
@@ -16,8 +18,8 @@ export const OrderEtc = ({
   orderId,
   editMode,
 }: Props) => {
-  const { watch, setValue, register } = useFormContext()
-  const isAsInProgress = watch('etc.is_as_in_progress')
+  const [isAsInProgress, setIsAsInProgress] = useState(is_as_in_progress)
+  const [memo, setMemo] = useState(order_memo)
 
   const { openModal, closeModal } = useModal()
   const handleWriteMemoModal = () => {
@@ -68,7 +70,7 @@ export const OrderEtc = ({
         <div className="flex items-center gap-2 pb-4">
           <Checkbox
             checked={isAsInProgress}
-            onChange={() => setValue('etc.is_as_in_progress', !isAsInProgress)}
+            onChange={() => setIsAsInProgress(!isAsInProgress)}
           />
           <p>AS 작업 필요</p>
         </div>
@@ -78,7 +80,8 @@ export const OrderEtc = ({
           placeholder={
             '주문 관련 메모를 작성해주세요.\nAS 작업이 필요한 경우 체크하고 이유를 작성해주세요.\nAS 작업이 완료된 경우 AS 작업 체크를 해제해주세요.'
           }
-          {...register('etc.order_memo')}
+          value={memo}
+          onChange={(e) => setMemo(e.target.value)}
         />
       </div>
     </div>
