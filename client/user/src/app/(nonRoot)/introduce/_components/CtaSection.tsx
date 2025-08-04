@@ -45,7 +45,7 @@ export const CtaSection = () => {
 
   const formatPrice = (price: number | null) => {
     if (price === null) {
-      return <span className="font-bold text-gray-400">미입력</span>
+      return <span className="font-bold">?</span>
     }
     return price.toLocaleString()
   }
@@ -111,7 +111,7 @@ export const CtaSection = () => {
               <span className="text-[0.875rem] font-bold">
                 약{' '}
                 <span className="text-red-500">
-                  {savings ? savings.toLocaleString() : '미입력'}
+                  {savings ? savings.toLocaleString() : '?'}
                 </span>{' '}
                 원 더 아낄 수 있어요!
               </span>{' '}
@@ -121,7 +121,6 @@ export const CtaSection = () => {
 
         <div className="text-black-600 caption1 mt-2">
           <p>*오프라인 평균 단가 : 1장당 25원 / 툭스캔 단가 : 1장당 10원</p>
-          <p>*가장 많이 사용하는 스프링 제본(3,000원)을 포함한 금액이에요.</p>
         </div>
 
         <Link href="/apply" className="mt-8 w-full">

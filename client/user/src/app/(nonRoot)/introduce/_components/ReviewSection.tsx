@@ -1,55 +1,78 @@
 'use client'
 
 import { useState } from 'react'
-import { Develop1Icon } from '../_assets/images/Develop1Icon'
-import { Develop2Icon } from '../_assets/images/Develop2Icon'
+import Image from 'next/image'
+import { SystemIcon1 } from '../../../(landing)/_assets/image/systemIcon1'
+import { SystemIcon2 } from '../../../(landing)/_assets/image/systemIcon2'
+import { SystemIcon3 } from '../../../(landing)/_assets/image/systemIcon3'
+import { DevelopIcon1 } from '../../../(landing)/_assets/image/developIcon1'
+import { DevelopIcon2 } from '../../../(landing)/_assets/image/developIcon2'
 
 type Tab = 'system' | 'development'
 
 const SystemContent = () => (
   <div className="mt-4">
-    <div className="flex flex-col items-center gap-3 text-center md:flex-row md:gap-12 md:text-left"></div>
+    <div className="flex flex-col items-center gap-3">
+      {/* 방법 1: Next.js Image 컴포넌트 사용 */}
+      <div className="w-full max-w-sm rounded-lg">
+        <SystemIcon1 />
+      </div>
+
+      {/* 방법 2: SVG 파일 직접 import */}
+      <div className="w-full max-w-sm rounded-lg">
+        <SystemIcon2 />
+      </div>
+
+      {/* 방법 3: 외부 이미지 URL 사용 */}
+      <div className="w-full max-w-sm rounded-lg">
+        <SystemIcon3 />
+      </div>
+    </div>
   </div>
 )
 
 const DevelopmentContent = () => (
   <div className="mt-4">
-    <div className="flex flex-col items-center gap-3 text-center md:flex-row md:gap-12 md:text-left">
-      <Develop1Icon />
-      <Develop2Icon />
+    <div className="flex flex-col items-center gap-3">
+      <div className="w-full max-w-sm rounded-lg">
+        <DevelopIcon1 />
+      </div>
+
+      <div className="w-full max-w-sm rounded-lg">
+        <DevelopIcon2 />
+      </div>
     </div>
   </div>
 )
 
-export const ReviewSection = () => {
+export function ReviewSection() {
   const [activeTab, setActiveTab] = useState<Tab>('system')
 
   return (
-    <section className="w-full bg-white px-6 py-8">
+    <section className="flex w-full justify-center bg-[#B5D5FF] px-6 py-14">
       <div>
-        <div className="text-start">
-          <div className="bg-blue-primary mb-4 inline-block rounded-full px-2 py-1">
-            <p className="caption1 text-white">다른 업체는 지원하지 않아요!</p>
+        <div className="flex flex-col items-center justify-center">
+          <div className="mb-3 inline-block px-2">
+            <p className="caption1 text-[#416AD7]">
+              오직 툭스캔에서만 가능한 경험
+            </p>
           </div>
-          <h2 className="h2 text-gray-800">
-            비대면 스캔이어도
-            <br />
-            툭스캔은 달라요
-          </h2>
+
+          <div className="mb-8 text-[1.75rem] font-bold">툭스캔은 다릅니다</div>
         </div>
 
-        <div className="mt-8 flex justify-start gap-3">
+        <div className="mb-12 flex w-full gap-3">
           <button
             onClick={() => setActiveTab('system')}
-            className={`btn2 rounded-full px-4 py-2 transition-all duration-300 ${activeTab === 'system' ? 'bg-blue-primary text-white' : 'border-blue-primary text-blue-primary border bg-white'}`}
+            className={`btn2 w-full rounded-full px-4 py-2 transition-all duration-300 ${activeTab === 'system' ? 'bg-blue-primary text-white' : 'border-blue-primary text-blue-primary border bg-white'}`}
           >
-            자체 시스템
+            자동화 시스템
           </button>
           <button
             onClick={() => setActiveTab('development')}
-            className={`btn2 rounded-full px-4 py-2 transition-all duration-300 ${activeTab === 'development' ? 'bg-blue-primary text-white' : 'border-blue-primary text-blue-primary border bg-white'}`}
+            className={`btn2 w-full rounded-full px-4 py-2 transition-all duration-300 ${activeTab === 'development' ? 'bg-blue-primary text-white' : 'border-blue-primary text-blue-primary border bg-white'}`}
           >
-            꾸준한 개발
+            법률 시스템
           </button>
         </div>
 

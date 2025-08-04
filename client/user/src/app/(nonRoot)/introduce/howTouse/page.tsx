@@ -38,8 +38,8 @@ const HowToUsePage = () => {
             <div className="caption1">
               <div>*복원옵션이란?</div>
               <p className="text-text-normal mt-1">
-                PDF 스캔한 책을 어떻게 처리할지 선택할 수 있어요. 낱장으로
-                두거나, 스프링으로 다시 만들 수 있어요.
+                PDF 스캔한 책을 어떻게 처리할지 선택할 수 있어요. <br />
+                낱장으로 두거나, 스프링으로 다시 만들 수 있어요.
               </p>
             </div>
           </div>
@@ -88,8 +88,8 @@ const HowToUsePage = () => {
         >
           <div className="body2">
             <p>
-              견적결과는 실시간 알림톡으로 받을 수 있어요. 토스페이먼츠로
-              편리하게 결제하세요.
+              최종 견적는 카카오 알림톡으로 받아볼 수 있어요. 금액을 확인하고,
+              원하는 결제수단으로 결제해요.
             </p>
             <p className="caption1 text-text-alternative mt-2">
               *견적금액은 내 주문 목록에서 확인할 수 있어요.
@@ -131,8 +131,8 @@ const HowToUsePage = () => {
         >
           <div className="body2">
             <p>
-              스캔 완료도 실시간 알림톡으로 알려드려요! 만약 복원 옵션을
-              선택해서 책을 돌려받을 경우, 입력하신 주문 정보로 책을 보내드려요.
+              스캔이 끝나면 입력하신 이메일로 PDF 파일을 보내드려요. (복원
+              옵션을 선택하셨다면 복원된 책은 배송지로 안전하게 보내드려요.)
             </p>
             <p className="caption1 text-text-alternative mt-2">
               *배송현황은 내 주문 목록에서 확인할 수 있어요.

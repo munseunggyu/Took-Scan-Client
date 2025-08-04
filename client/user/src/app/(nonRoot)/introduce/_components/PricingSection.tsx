@@ -2,13 +2,13 @@ const ComparisonTable = () => {
   const comparisonData = [
     {
       category: '가격',
-      competitor: '1장당 15원',
+      competitor: '1장당 20원',
       ours: '1장당 10원',
     },
     {
       category: '스캔\n퀄리티',
-      competitor: '일반 스캐너 사용\n일정하지 않은 화질\n불법복제방지시스템X',
-      ours: '전문 스캐너 사용\n최대 600dpi 고화질\n워터마크 자체시스템O',
+      competitor: '일반 스캐너 사용\n일정하지 않은 화질',
+      ours: '전문 스캐너 사용\n최대 600dpi 고화질',
     },
     {
       category: '작업\n환경',
@@ -121,7 +121,7 @@ export const PricingSection = () => {
               <div className="p-4 text-center text-gray-500">
                 직접 찾아서 방문
                 <br />
-                독점으로 높은 가격
+                높은 가격
               </div>
               <div className="bg-blue-secondary text-blue-dark p-4 text-center font-bold">
                 언제 어디서나 쉽게 주문

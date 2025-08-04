@@ -54,7 +54,7 @@ const PrecautionsPage = () => {
       `방문 택배는 <a href="${
         isMobile
           ? 'https://www.cupost.co.kr/postbox/main.cupost'
-          : 'https://www.cupost.co.kr/postbox/home/general/selectReservation.cupost'
+          : 'https://www.cupost.co.kr/mobile/home/general/reservationServices.cupost'
       }" target="_blank" rel="noopener noreferrer" class="underline">여기</a>서 할인된 가격으로 예약해요.`,
     ],
   }

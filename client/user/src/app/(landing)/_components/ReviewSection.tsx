@@ -2,11 +2,11 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import System1 from '../_assets/image/system1.svg'
-import System2 from '../_assets/image/system2.svg'
-import System3 from '../_assets/image/system3.svg'
-import Develop1 from '../_assets/image/develop1.svg'
-import Develop2 from '../_assets/image/develop2.svg'
+import { SystemIcon1 } from '../_assets/image/systemIcon1'
+import { SystemIcon2 } from '../_assets/image/systemIcon2'
+import { SystemIcon3 } from '../_assets/image/systemIcon3'
+import { DevelopIcon1 } from '../_assets/image/developIcon1'
+import { DevelopIcon2 } from '../_assets/image/developIcon2'
 
 type Tab = 'system' | 'development'
 
@@ -15,35 +15,17 @@ const SystemContent = () => (
     <div className="flex flex-col items-center gap-3">
       {/* 방법 1: Next.js Image 컴포넌트 사용 */}
       <div className="w-full max-w-sm rounded-lg">
-        <Image
-          src={System1}
-          alt="시스템 1"
-          width={300}
-          height={200}
-          className="w-full rounded-lg"
-        />
+        <SystemIcon1 />
       </div>
 
       {/* 방법 2: SVG 파일 직접 import */}
       <div className="w-full max-w-sm rounded-lg">
-        <Image
-          src={System2}
-          alt="시스템 2"
-          width={300}
-          height={200}
-          className="w-full rounded-lg"
-        />
+        <SystemIcon2 />
       </div>
 
       {/* 방법 3: 외부 이미지 URL 사용 */}
       <div className="w-full max-w-sm rounded-lg">
-        <Image
-          src={System3}
-          alt="시스템 3"
-          width={300}
-          height={200}
-          className="w-full rounded-lg"
-        />
+        <SystemIcon3 />
       </div>
     </div>
   </div>
@@ -53,23 +35,11 @@ const DevelopmentContent = () => (
   <div className="mt-4">
     <div className="flex flex-col items-center gap-3">
       <div className="w-full max-w-sm rounded-lg">
-        <Image
-          src={Develop1}
-          alt="시스템 2"
-          width={300}
-          height={200}
-          className="w-full rounded-lg"
-        />
+        <DevelopIcon1 />
       </div>
 
       <div className="w-full max-w-sm rounded-lg">
-        <Image
-          src={Develop2}
-          alt="시스템 2"
-          width={300}
-          height={200}
-          className="w-full rounded-lg"
-        />
+        <DevelopIcon2 />
       </div>
     </div>
   </div>
