@@ -34,5 +34,9 @@ export async function generateMetadata() {
       index: true,
       follow: true,
     },
+    verification: {
+      google: 'danhaNZ8O6rhENJEPhAXFOs2th_DZTnsHNPJPefzR08',
+      naver: 'e357ebd1873800f145fbb8bd4b66f7cf062474aa',
+    },
   }
 }
