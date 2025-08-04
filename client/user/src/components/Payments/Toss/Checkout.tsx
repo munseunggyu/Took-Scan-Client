@@ -110,8 +110,8 @@ export function CheckoutPage({
                 customerName,
                 customerMobilePhone,
                 // 추후 상세페이지 이동
-                successUrl: `${window.location.origin}/profile/order/${orderId}`,
-                failUrl: `${window.location.origin}/profile/order/${orderId}`,
+                successUrl: `${window.location.origin}/profile/order/${orderId}?order-name=${orderName}&email=${customerEmail}&phone-number=${customerMobilePhone}&user-name=${customerName}`,
+                failUrl: `${window.location.origin}/profile/order/${orderId}?order-name=${orderName}&email=${customerEmail}&phone-number=${customerMobilePhone}&user-name=${customerName}`,
               })
               // 결제창 닫기
             } catch (error) {

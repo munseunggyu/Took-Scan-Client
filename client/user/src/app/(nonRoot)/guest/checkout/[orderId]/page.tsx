@@ -1,13 +1,15 @@
 'use client'
 
+import { CheckoutPage } from '@/components/index'
+import { useModal } from '@tookscan/hooks'
 import { useParams, useRouter, useSearchParams } from 'next/navigation'
 import { useEffect } from 'react'
-import { TossPaymentResult } from '../../../profile/order/[orderId]/_components/TossPaymentResult.tsx'
 
 export default function GuestCheckoutPage() {
   const { orderId } = useParams()
   const router = useRouter()
   const searchParams = useSearchParams()
+  const { openModal } = useModal()
 
   const orderNumber = searchParams.get('order-number')
   const paymentTotal = Number(searchParams.get('payment-total'))
@@ -26,26 +28,31 @@ export default function GuestCheckoutPage() {
       !userName
     ) {
       router.replace('/')
+      return
     }
+
+    openModal(
+      <CheckoutPage
+        orderId={orderId as string}
+        orderName={orderName}
+        orderNumber={orderNumber}
+        paymentTotal={paymentTotal}
+        customerEmail={email}
+        customerName={userName}
+        customerMobilePhone={phoneNumber}
+      />
+    )
   }, [
     email,
+    openModal,
+    orderId,
     orderName,
     orderNumber,
     paymentTotal,
     phoneNumber,
-    userName,
     router,
+    userName,
   ])
 
-  return (
-    <TossPaymentResult
-      orderId={orderId as string}
-      orderName={orderName}
-      orderNumber={orderNumber}
-      paymentTotal={paymentTotal}
-      customerEmail={email}
-      customerName={userName}
-      customerMobilePhone={phoneNumber}
-    />
-  )
+  return null
 }

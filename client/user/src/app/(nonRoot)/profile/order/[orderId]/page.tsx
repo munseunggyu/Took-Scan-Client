@@ -23,26 +23,30 @@ export default function OrderDetailPage() {
 
   const orderNumber = searchParams.get('orderId')
   const amount = Number(searchParams.get('amount'))
+  const orderName = searchParams.get('order-name')
+  const email = searchParams.get('email')
+  const phoneNumber = searchParams.get('phone-number')
+  const userName = searchParams.get('user-name')
+
+  if (orderNumber && amount && orderName && email && phoneNumber && userName) {
+    return (
+      <TossPaymentResult
+        orderId={orderId as string}
+        orderName={orderName}
+        orderNumber={orderNumber}
+        paymentTotal={amount}
+        customerEmail={email}
+        customerName={userName}
+        customerMobilePhone={phoneNumber}
+      />
+    )
+  }
 
   if (!data) {
     return
   }
 
   const order = data.data
-
-  if (orderNumber && amount) {
-    return (
-      <TossPaymentResult
-        orderId={orderId as string}
-        orderName={order.documents[0].name}
-        orderNumber={orderNumber}
-        paymentTotal={amount}
-        customerEmail={order.email}
-        customerName={order.receiver_name}
-        customerMobilePhone={order.phone_number}
-      />
-    )
-  }
 
   const openOfficeAddress = () => {
     const copyOfficeAddress = async () => {
