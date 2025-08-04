@@ -9,7 +9,7 @@ import { Button } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
 import type { EasyPaymentProvider, PaymentMethod } from '@tookscan/types'
 import Image from 'next/image'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect } from 'react'
 
 const getPaymentProviderLabel = (provider: EasyPaymentProvider): string => {
@@ -75,8 +75,10 @@ export const TossPaymentResult = ({
   const router = useRouter()
   const queryClient = useQueryClient()
   const { openModal } = useModal()
+  const searchParams = useSearchParams()
 
-  const requestData = { order: orderNumber, amount: paymentTotal }
+  const paymentKey = searchParams.get('paymentKey')
+  const requestData = { order: orderNumber, amount: paymentTotal, paymentKey }
 
   const { data, isPending, isSuccess, isError } = useQuery({
     queryKey: ['Toss Payment', requestData.order],
