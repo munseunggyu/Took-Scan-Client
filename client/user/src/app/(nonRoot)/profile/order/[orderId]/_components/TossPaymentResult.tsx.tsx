@@ -6,7 +6,7 @@ import paymentFailure from '@/assets/images/order/paymentFailure.svg'
 import { CheckoutPage } from '@/components'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Button } from '@tookscan/components'
-import { useModal } from '@tookscan/hooks'
+import { useModal, useToast } from '@tookscan/hooks'
 import type { EasyPaymentProvider, PaymentMethod } from '@tookscan/types'
 import Image from 'next/image'
 import { useRouter, useSearchParams } from 'next/navigation'
@@ -75,6 +75,7 @@ export const TossPaymentResult = ({
   const router = useRouter()
   const queryClient = useQueryClient()
   const { openModal } = useModal()
+  const { showToast } = useToast()
   const searchParams = useSearchParams()
 
   const paymentKey = searchParams.get('paymentKey')
@@ -103,20 +104,20 @@ export const TossPaymentResult = ({
   }
 
   useEffect(() => {
-    if (data && data.success) {
+    if (data && data.data.payment_result === true) {
       queryClient.invalidateQueries({ queryKey: ['order'] })
     }
     if (isError) {
-      router.replace(`/profile/order/${orderId}`)
+      showToast('잠시 후 다시 시도해주세요.', 'error')
     }
-  }, [data, isError, orderId, queryClient, router])
+  }, [data, isError, queryClient, showToast])
 
   if (isPending)
     return (
       <div className="bg-blue-secondary flex h-[calc(100vh-64px)] flex-col" />
     )
 
-  if (data && data.success === false)
+  if (data && data.data.payment_result === false)
     return (
       <div className="bg-blue-secondary flex h-[calc(100vh-64px)] flex-col items-center justify-between">
         <div className="px-6 pb-[50px] pt-8">
