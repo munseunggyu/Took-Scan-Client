@@ -1,4 +1,3 @@
-/* eslint-disable max-lines */
 'use client'
 
 import { useOrderDetail } from '@/api'
@@ -6,12 +5,11 @@ import { BottomSheetModal } from '@/app/_components'
 import { CheckoutPage } from '@/components'
 import { Button, Icon } from '@tookscan/components'
 import { useBottomSheet, useModal, useToast } from '@tookscan/hooks'
-import { useParams, useSearchParams } from 'next/navigation'
+import { useParams } from 'next/navigation'
 import { OrderInfo } from '../_components/OrderInfo'
 import { OrderItems } from '../_components/OrderItems'
 import { OrderPayment } from '../_components/OrderPayment'
 import { OrderSummary } from '../_components/OrderSummary'
-import { TossPaymentResult } from './_components/TossPaymentResult.tsx'
 
 export default function OrderDetailPage() {
   const { orderId } = useParams()
@@ -19,28 +17,6 @@ export default function OrderDetailPage() {
   const { open: openSheet } = useBottomSheet()
   const { showToast } = useToast()
   const { data } = useOrderDetail(orderId as string)
-  const searchParams = useSearchParams()
-
-  const orderNumber = searchParams.get('orderId')
-  const amount = Number(searchParams.get('amount'))
-  const orderName = searchParams.get('order-name')
-  const email = searchParams.get('email')
-  const phoneNumber = searchParams.get('phone-number')
-  const userName = searchParams.get('user-name')
-
-  if (orderNumber && amount && orderName && email && phoneNumber && userName) {
-    return (
-      <TossPaymentResult
-        orderId={orderId as string}
-        orderName={orderName}
-        orderNumber={orderNumber}
-        paymentTotal={amount}
-        customerEmail={email}
-        customerName={userName}
-        customerMobilePhone={phoneNumber}
-      />
-    )
-  }
 
   if (!data) {
     return

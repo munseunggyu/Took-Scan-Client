@@ -33,7 +33,7 @@ const getPaymentProviderLabel = (provider: EasyPaymentProvider): string => {
     case 'SSG_PAY':
       return 'SSG페이'
     default:
-      return '알 수 없는 결제수단'
+      return '신용카드'
   }
 }
 
