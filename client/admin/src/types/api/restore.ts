@@ -14,6 +14,7 @@ export interface Document {
   page_count: number
   price: number
   recovery_option: 'DISCARD' | 'RAW' | 'SPRING'
+  is_ocr_enabled: boolean
 }
 
 export interface RestoreOrder {
