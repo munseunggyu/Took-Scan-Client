@@ -136,7 +136,7 @@ export default function CustomerDetail() {
                   회원상태
                 </div>
                 <div className="flex-1 bg-white px-3 py-3 text-base text-gray-800">
-                  {customer.deleted_at ? '탈퇴 회원' : '정상 회원'}
+                  {customer.is_deleted ? '탈퇴 회원' : '정상 회원'}
                 </div>
               </div>
               <div className="flex">

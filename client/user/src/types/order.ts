@@ -84,7 +84,7 @@ export interface OrderDetail {
   documents: OrderDocuments[]
   documents_price: number
   email: string
-  id: number
+  id: string
   is_one_day_scan: boolean
   one_day_scan_price: number
   order_date: string

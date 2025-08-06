@@ -89,7 +89,7 @@ export const useGetOrderList = ({
   }
 }
 
-export const useDeliveryTracking = (orderId: number) => {
+export const useDeliveryTracking = (orderId: string) => {
   return useQuery({
     queryKey: orderKeys.deliveryTracking(orderId),
     queryFn: () => getDeliveryTracking(orderId),

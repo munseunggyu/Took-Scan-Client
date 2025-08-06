@@ -14,7 +14,7 @@ interface Props {
 
 export const PaymentApplyModal = ({ onClose, orderId }: Props) => {
   const { mutateAsync: postPaymentInfo } = usePostPaymentInfo()
-  const { register, handleSubmit, setValue } = useForm({
+  const { register, handleSubmit, setValue, watch } = useForm({
     mode: 'onChange',
     defaultValues: {
       approved_at: '',
@@ -32,7 +32,7 @@ export const PaymentApplyModal = ({ onClose, orderId }: Props) => {
     onClose()
   })
 
-  const nowDate = dayjs().format('YYYY-MM-DDTHH:mm:ss.SSS')
+  const nowDate = dayjs().format('YYYY.MM.DD HH:mm')
   return (
     <div className="z-2 fixed inset-0 flex items-center justify-center bg-black/50 p-4">
       <div className="relative w-full max-w-[40rem] overflow-hidden rounded-md bg-white shadow-lg">
@@ -82,15 +82,15 @@ export const PaymentApplyModal = ({ onClose, orderId }: Props) => {
                       <Dropdown
                         options={[
                           { label: '카드결제', value: 'CARD' },
+                          { label: '가상계좌', value: 'VIRTUAL_ACCOUNT' },
+                          { label: '간편결제', value: 'EASY_PAYMENT' },
                           { label: '계좌이체', value: 'ACCOUNT_TRANSFER' },
-                          { label: '휴대폰', value: 'PHONE' },
-                          { label: '가상계좌', value: 'VERTUAL_ACCOUNT' },
-                          { label: '간편결제', value: 'EASY_PAY' },
+                          { label: '기타', value: 'ETC' },
                         ]}
                         onChange={(value) => {
                           setValue('method', value as string)
                         }}
-                        value={'CARD'}
+                        value={watch('method')}
                       />
                     </div>
                   ),

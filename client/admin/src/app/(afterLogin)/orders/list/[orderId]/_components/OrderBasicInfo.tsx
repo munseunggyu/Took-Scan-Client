@@ -3,7 +3,8 @@
 import type { OrderDetail } from '@/api/orders'
 import { usePatchTracking } from '@/api/orders'
 import { InfoField } from '@/components/common/InfoField'
-import { AdminButton, InputField, PaymentLabel } from '@tookscan/components'
+import { AdminButton, InputField } from '@tookscan/components'
+import type { PaymentMethod } from '@tookscan/types'
 import { HANJIN_TRACKING_URL } from '@tookscan/utils'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -56,10 +57,9 @@ export const OrderBasicInfo = ({ orderDetailData }: Props) => {
                     <>
                       {' '}
                       |{' '}
-                      <PaymentLabel
-                        value={orderDetailData.payment_method}
-                        easyPayment={orderDetailData.payment_provider}
-                      />
+                      <span className="text-blue-primary">
+                        {getPaymentMethodLabel(orderDetailData.payment_method)}
+                      </span>
                     </>
                   )}
                 </div>
@@ -188,4 +188,20 @@ export const OrderBasicInfo = ({ orderDetailData }: Props) => {
       ]}
     />
   )
+}
+
+const getPaymentMethodLabel = (method: PaymentMethod): string => {
+  switch (method) {
+    case 'CARD':
+      return '카드'
+    case 'VIRTUAL_ACCOUNT':
+      return '가상계좌'
+    case 'EASY_PAYMENT':
+      return '간편결제'
+    case 'ACCOUNT_TRANSFER':
+      return '계좌이체'
+    case 'ETC':
+    default:
+      return '기타'
+  }
 }
