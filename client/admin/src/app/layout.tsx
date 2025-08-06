@@ -6,6 +6,7 @@ import type { LayoutProps } from '@/types/common'
 import { generateMetadata } from '@/utils'
 import { generateViewport } from '@tookscan/utils'
 
+import { ProtectAdmin } from '@/components/common/ProtectAdmin'
 import '@tookscan/styles/globals.css'
 import '@tookscan/styles/reset.css'
 
@@ -23,6 +24,7 @@ export default async function RootLayout({ children }: LayoutProps) {
       <body>
         <Providers>
           <Common>{children}</Common>
+          <ProtectAdmin />
         </Providers>
       </body>
     </html>

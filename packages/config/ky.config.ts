@@ -58,12 +58,6 @@ const createApiClient = (
             // 원래 요청 재시도
             return ky(request, options)
           }
-          if (response.status === 403) {
-            alert('권한이 맞지 않습니다.')
-            fetch(apiFullUrl + '/auth/logout').then(() => {
-              window.location.href = '/auth/login'
-            })
-          }
           return response
         },
       ],

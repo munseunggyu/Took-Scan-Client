@@ -9,6 +9,11 @@ export const userInfo = async (): Promise<UserInfoRes> => {
   }
   const response = await httpInstance.get('auth/briefs')
 
+  if (!response.ok) {
+    const error = await response.json()
+    throw error
+  }
+
   return response.json()
 }
 
