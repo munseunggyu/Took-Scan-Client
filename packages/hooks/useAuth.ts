@@ -1,5 +1,9 @@
+'use client'
+
 import { useQueryClient } from '@tanstack/react-query'
-import { rootAuthKeys, useUserInfo } from '../api/auth'
+import { usePathname } from 'next/navigation'
+import { useEffect } from 'react'
+import { logout, rootAuthKeys, useUserInfo } from '../api/auth'
 import type { AccountType } from '../types'
 
 export interface AuthState {
@@ -13,6 +17,7 @@ export interface AuthState {
 
 export const useAuth = () => {
   const queryClient = useQueryClient()
+  const pathname = usePathname()
 
   const { data, isLoading, error } = useUserInfo()
 
@@ -26,6 +31,13 @@ export const useAuth = () => {
     })
   }
 
+  useEffect(() => {
+    if (data?.data?.account_type === 'ADMIN') {
+      alert('권한이 맞지 않습니다.')
+      logout()
+      window.location.href = '/auth/login'
+    }
+  }, [data?.data?.account_type, pathname])
   return {
     isLogin,
     username: data?.data?.name || 'USER',
