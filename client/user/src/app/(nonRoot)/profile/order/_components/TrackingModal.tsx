@@ -1,7 +1,7 @@
-import { getDeliveryTracking } from '@/api'
-import { useQuery } from '@tanstack/react-query'
+import { useDeliveryTracking } from '@/api'
 import { Button, Icon } from '@tookscan/components'
 import { useCopy } from '@tookscan/hooks'
+import { HANJIN_TRACKING_URL } from '@tookscan/utils'
 
 export const TrackingModal = ({
   orderId,
@@ -13,12 +13,7 @@ export const TrackingModal = ({
   close: () => void
 }) => {
   const copy = useCopy()
-  const { data } = useQuery({
-    queryKey: ['Delivery Tracking', orderId],
-    queryFn: () => getDeliveryTracking(orderId),
-    enabled: isDelivering,
-    staleTime: 1000 * 60 * 5,
-  })
+  const { data } = useDeliveryTracking(orderId)
   return (
     <div>
       <div className="p-8 pb-[18px]">
@@ -36,12 +31,12 @@ export const TrackingModal = ({
                     className="underline"
                     onClick={() => {
                       copy(
-                        data?.data.tracking_number || '-',
+                        data?.data?.tracking_number || '-',
                         '운송장번호를 복사했어요'
                       )
                     }}
                   >
-                    {data?.data.tracking_number || '-'}
+                    {data?.data?.tracking_number || '-'}
                   </button>
                   <Icon width={9} height={11} id="duplicate-2" />
                 </span>
@@ -67,7 +62,7 @@ export const TrackingModal = ({
         {isDelivering && (
           <a
             className="btn2 text-text-alternative mt-2 flex items-center gap-[2px]"
-            href="https://www.hanjin.com/kor/CMS/DeliveryMgr/WaybillSch.do?mCode=MN038"
+            href={HANJIN_TRACKING_URL + data?.data?.tracking_number}
             target="_blank"
           >
             배송 현황 확인하기

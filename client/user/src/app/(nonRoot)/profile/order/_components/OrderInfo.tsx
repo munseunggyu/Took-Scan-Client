@@ -5,24 +5,24 @@ import { BottomSheetModal } from '@/app/_components'
 import type { OrderDetail } from '@/types'
 import { Button } from '@tookscan/components'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
+import { HANJIN_TRACKING_URL } from '@tookscan/utils'
 import { useRouter } from 'next/navigation'
 
 const DELIVERY_PREPARE_STATUS = ['UNKNOWN', 'SCAN_COMPLETED', 'POST_WAITING']
 
-const DeliveryTrackingModal = ({ orderId }: { orderId: number }) => {
+const DeliveryTrackingModal = ({ orderId }: { orderId: string }) => {
   const { showToast } = useToast()
   const { data } = useDeliveryTracking(orderId)
 
-  const deliveryTracking = data.data
+  const deliveryTracking = data?.data
 
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(deliveryTracking.tracking_number)
+    await navigator.clipboard.writeText(deliveryTracking?.tracking_number)
     showToast('운송장번호를 복사했어요')
   }
 
   const openHanjinTracking = () => {
-    const url =
-      'https://www.hanjin.com/kor/CMS/DeliveryMgr/WaybillSch.do?mCode=MN038'
+    const url = HANJIN_TRACKING_URL + deliveryTracking?.tracking_number
     window.open(url, '_blank')
   }
 
@@ -36,7 +36,7 @@ const DeliveryTrackingModal = ({ orderId }: { orderId: number }) => {
           </p>
 
           {DELIVERY_PREPARE_STATUS.includes(
-            deliveryTracking.delivery_status
+            deliveryTracking?.delivery_status
           ) ? (
             <div className="bg-black-50 rounded-md p-[10px]">
               <p className="body2 text-text-alternative">
@@ -74,7 +74,7 @@ const DeliveryTrackingModal = ({ orderId }: { orderId: number }) => {
                     운송장번호
                   </p>
                   <p className="text-text-normal body2">
-                    {deliveryTracking.tracking_number}
+                    {deliveryTracking?.tracking_number}
                   </p>
                 </div>
                 <div className="my-2 flex items-center">
@@ -82,7 +82,7 @@ const DeliveryTrackingModal = ({ orderId }: { orderId: number }) => {
                     택배사
                   </p>
                   <p className="text-text-normal body2">
-                    {deliveryTracking.carrier_name}
+                    {deliveryTracking?.carrier_name}
                   </p>
                 </div>
                 <div className="flex items-center">
