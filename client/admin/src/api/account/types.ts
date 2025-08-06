@@ -58,4 +58,5 @@ export interface DetailCustomer {
   birth: string
   deleted_at: string
   reason_deletion: string
+  is_deleted: boolean
 }
