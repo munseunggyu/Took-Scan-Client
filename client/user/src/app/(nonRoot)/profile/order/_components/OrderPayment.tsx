@@ -47,7 +47,7 @@ export function OrderPayment({ order }: OrderPaymentProps) {
         </div>
       </div>
       <div>
-        <div className="mb-[4px] flex items-center justify-between mt-2">
+        <div className="mb-[4px] mt-2 flex items-center justify-between">
           <div className="flex items-center">
             <span className="body2 text-text-alternative">배송비</span>
           </div>

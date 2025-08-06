@@ -14,7 +14,7 @@ import { useRouter } from 'next/navigation'
 import React, { useRef, useEffect, useState } from 'react'
 import MemoEditModal from '@/app/_components/UserDetailModal'
 import { useModal } from '@tookscan/hooks'
-import { useGetOrderDetail } from '@/api/orders/queries'
+
 import { AdminAltModal } from '@/components/common/AdminAltModal'
 import {
   usePostCompanyArrived,
@@ -53,10 +53,10 @@ const getRecoveryOptionLabel = (option: string) => {
 // 문서 수량 셀 컴포넌트
 const DocumentCountCell = ({
   documents,
-  orderId,
+  order,
 }: {
   documents: { total_count: number; documents: Document[] } | undefined
-  orderId: string
+  order: OrderOverView
 }) => {
   const [showDocumentModal, setShowDocumentModal] = useState(false)
   const [modalPosition, setModalPosition] = useState({ x: 0, y: 0 })
@@ -91,7 +91,7 @@ const DocumentCountCell = ({
         <CountRow total_count={documents.total_count} />
       </div>
       <DocumentListModal
-        orderId={orderId}
+        order={order}
         isOpen={showDocumentModal}
         onClose={() => setShowDocumentModal(false)}
         position={modalPosition}
@@ -102,36 +102,65 @@ const DocumentCountCell = ({
 
 // 문서 목록 모달 컴포넌트
 const DocumentListModal = ({
-  orderId,
+  order,
   isOpen,
   onClose,
   position,
 }: {
-  orderId: string
+  order: OrderOverView
   isOpen: boolean
   onClose: () => void
   position: { x: number; y: number }
 }) => {
-  const { data, isLoading } = useGetOrderDetail({ orderId })
-  const documents = data?.documents || []
+  const documents = order.documents?.documents || []
 
   if (!isOpen) return null
 
-  // 개별 문서의 총 가격 계산 함수
-  const calculateDocumentPrice = (doc: {
-    page_count: number
-    recovery_option_price: number
-    is_ocr_enabled: boolean
-    is_one_day_scan: boolean
-    cutting_price: number
-  }) => {
-    const pagePrice = doc.page_count * 10 // 페이지당 10원
-    const recoveryPrice = doc.recovery_option_price || 0 // 복원옵션 가격
-    const ocrPrice = doc.is_ocr_enabled ? doc.page_count * 5 : 0 // OCR 사용시 페이지당 5원
-    const oneDayScanPrice = doc.is_one_day_scan ? 5000 : 0 // 원데이스캔 5000원
-    const cuttingPrice = doc.cutting_price || 0 // 재단비
+  // OrderOverView의 predicted_price를 사용하여 개별 문서 가격 계산
+  const calculateDocumentPrice = (
+    doc: Document,
+    totalPrice: number,
+    totalCount: number,
+    isOneDayScan: boolean
+  ) => {
+    // 기본 페이지 가격 계산 (페이지당 10원)
+    const pagePrice = doc.page_count * 10
 
-    return pagePrice + recoveryPrice + ocrPrice + oneDayScanPrice + cuttingPrice
+    // 복원옵션 가격 계산
+    let recoveryPrice = 0
+    switch (doc.recovery_option) {
+      case 'SPRING':
+        recoveryPrice = 3000
+        break
+      case 'RAW':
+        recoveryPrice = 1000
+        break
+      case 'DISCARD':
+        recoveryPrice = 0
+        break
+      default:
+        recoveryPrice = 0
+    }
+
+    // OCR 가격 계산 (페이지당 5원)
+    const ocrPrice = doc.is_ocr_enabled ? doc.page_count * 5 : 0
+
+    // 기본 재단비 (문서당 1000원)
+    const cuttingPrice = 1000
+
+    // 원데이스캔 가격 (문서당 5000원, 주문 전체에 적용)
+    const oneDayScanPrice = isOneDayScan ? 5000 : 0
+
+    // 개별 문서의 기본 가격 계산
+    const individualPrice =
+      pagePrice + recoveryPrice + ocrPrice + cuttingPrice + oneDayScanPrice
+
+    // 전체 예상 가격에서 개별 문서 가격을 차감하여 기타 비용 분배
+    const remainingPrice = totalPrice - individualPrice * totalCount
+    const additionalPricePerDoc =
+      remainingPrice > 0 ? Math.round(remainingPrice / totalCount) : 0
+
+    return individualPrice + additionalPricePerDoc
   }
 
   return (
@@ -153,43 +182,32 @@ const DocumentListModal = ({
         </button>
       </div>
 
-      {isLoading ? (
-        <div className="py-4 text-center text-gray-500">로딩 중...</div>
-      ) : documents.length === 0 ? (
+      {documents.length === 0 ? (
         <div className="py-4 text-center text-gray-500">문서가 없습니다.</div>
       ) : (
         <div className="space-y-2">
-          {documents.map((doc: unknown, index: number) => {
-            const docData = doc as {
-              id: string
-              name: string
-              page_count: number
-              recovery_option: string
-              is_ocr_enabled: boolean
-              recovery_option_price: number
-              is_one_day_scan: boolean
-              cutting_price: number
-            }
-
-            const totalPrice = calculateDocumentPrice(docData)
+          {documents.map((doc: Document, index: number) => {
+            const totalPrice = calculateDocumentPrice(
+              doc,
+              order.predicted_price,
+              documents.length,
+              order.is_one_day_scan
+            )
 
             return (
-              <div key={docData.id} className="body3">
+              <div key={index} className="body3">
                 <span>
-                  {index + 1}. {docData.name}
+                  {index + 1}. {doc.name}
                 </span>
+                <span className="text-gray-600"> / {doc.page_count} Page</span>
                 <span className="text-gray-600">
                   {' '}
-                  / {docData.page_count} Page
+                  / {getRecoveryOptionLabel(doc.recovery_option)}
                 </span>
-                <span className="text-gray-600">
-                  {' '}
-                  / {getRecoveryOptionLabel(docData.recovery_option)}
-                </span>
-                {docData.is_ocr_enabled && (
-                  <span className="text-blue-600"> / OCR 사용</span>
+                {doc.is_ocr_enabled && (
+                  <span className="text-green-600"> / OCR 사용</span>
                 )}
-                {docData.is_one_day_scan && (
+                {order.is_one_day_scan && (
                   <span className="text-orange-600"> / 원데이스캔</span>
                 )}
                 <span className="text-gray-600">
@@ -616,9 +634,8 @@ export const OrderColumns = ({
         const documents = row.getValue('documents') as
           | { total_count: number; documents: Document[] }
           | undefined
-        const orderId = row.original.order_id
 
-        return <DocumentCountCell documents={documents} orderId={orderId} />
+        return <DocumentCountCell documents={documents} order={row.original} />
       },
       enableSorting: true,
     },
