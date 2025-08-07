@@ -246,7 +246,7 @@ const AddItemForm = ({ onAddItem, defaultValues }: AddItemFormProps) => {
                       <div
                         key={option.type}
                         className={clsx(
-                          'flex w-full cursor-pointer flex-col justify-between rounded-lg border px-3 pb-2 pt-3 transition-all',
+                          'flex h-[124px] w-full cursor-pointer flex-col justify-between rounded-lg border px-3 pb-2 pt-3 transition-all',
                           { 'border-blue-primary bg-blue-secondary': isChecked }
                         )}
                         onClick={() => onChange(option.type)}
