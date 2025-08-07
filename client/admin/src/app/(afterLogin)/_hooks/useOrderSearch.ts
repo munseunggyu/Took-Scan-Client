@@ -1,5 +1,5 @@
+import type { OrderSearchType } from '@/api/orders'
 import type { Direction } from '@/types'
-import type { OrderSearchType } from '@/types/api'
 import { create } from 'zustand'
 
 const initialSearchParams: OrderSearchType = {

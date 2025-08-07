@@ -2,11 +2,11 @@
 
 import { postOrderMemo } from '@/api/orders/apis'
 
+import type { OrderOverView } from '@/api/orders'
 import CountRow from '@/app/_components/CountRow'
-import type { Document, OrderOverView } from '@/types/api'
+import type { Document } from '@/types/api'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { ColumnDef } from '@tanstack/react-table'
-
 import { formatWon } from '@tookscan/utils'
 
 import MemoEditModal from '@/app/_components/UserDetailModal'
