@@ -65,6 +65,8 @@ export type UserDetailRes = Common<{
   is_receive_email: boolean
   is_receive_sms: boolean
   delivery_request?: string
+  gender?: 'MALE' | 'FEMALE'
+  birth?: string // yyyy-MM-dd 형태
 }>
 
 export interface UserDetailPutReq {
@@ -74,6 +76,8 @@ export interface UserDetailPutReq {
   is_receive_email: boolean
   is_receive_sms: boolean
   delivery_request?: string
+  gender?: 'MALE' | 'FEMALE'
+  birth?: string // yyyy-MM-dd 형태
 }
 
 export type UserDetailPutRes = Common<null>

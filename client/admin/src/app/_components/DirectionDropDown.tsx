@@ -1,6 +1,6 @@
+import type { OrderSearchType } from '@/api/orders'
 import DropDown from '@/components/DropDownOld'
 import type { Direction } from '@/types'
-import type { OrderSearchType } from '@/types/api'
 import { Icon } from '@tookscan/components'
 
 interface Props {

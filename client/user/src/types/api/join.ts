@@ -7,6 +7,8 @@ export interface SignUpDefaultRequest {
   phone_number: string
   is_receive_email: boolean
   is_receive_sms: boolean
+  gender: 'MALE' | 'FEMALE'
+  birth: string
 }
 
 export interface SignUpOAuthRequest {

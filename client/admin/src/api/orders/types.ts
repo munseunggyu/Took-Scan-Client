@@ -31,6 +31,7 @@ export type OrderDetailDocumentsRes = Common<{
 }>
 
 export interface Pdf {
+  name: string
   expired_at: string | null
   is_expired: boolean
   pdf_url: string
@@ -66,18 +67,18 @@ export type OrderDeliveryRes = Common<{
 }>
 
 export type OrderBriefsRes = Common<{
-  total_count: number
-  apply_completed_count: number
-  company_arrived_count: number
-  payment_waiting_count: number
-  payment_completed_count: number
-  scan_waiting_count: number
-  scan_in_progress_count: number
-  recovery_in_progress_count: number
-  post_waiting_count: number
-  cancel_count: number
-  as_count: number
   all_completed_count: number
+  apply_completed_count: number
+  cancel_count: number
+  company_arrived_count: number
+  payment_completed_count: number
+  payment_waiting_count: number
+  post_waiting_count: number
+  recovery_in_progress_count: number
+  scan_completed_count: number
+  scan_in_progress_count: number
+  total_count: number
+  as_count: number
 }>
 
 export type OrderScanBriefsRes = Common<{

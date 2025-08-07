@@ -116,7 +116,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
 
         {/* 라벨 */}
         {label && (
-          <span className="btn1 text-text-normal select-none">{label}</span>
+          <span className="caption1 text-text-normal select-none">{label}</span>
         )}
       </label>
     )

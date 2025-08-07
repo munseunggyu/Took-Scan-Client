@@ -1,4 +1,4 @@
-import type { OrderSearchType } from '@/types/api'
+import type { OrderSearchType } from '@/api/orders'
 import { useQuery } from '@tanstack/react-query'
 import {
   getOrderDeliverOverviews,

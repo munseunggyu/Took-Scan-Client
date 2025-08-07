@@ -1,5 +1,5 @@
+import type { OrderOverView } from '@/api/orders'
 import { OrderColumns } from '@/components/Columns/OrderColumns'
-import type { OrderOverView } from '@/types/api'
 import { DataTable } from '../DataTable'
 
 interface RestoreTableProps {

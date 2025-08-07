@@ -1,19 +1,18 @@
-import { useDeliveryTracking } from '@/api'
 import { Button, Icon } from '@tookscan/components'
 import { useCopy } from '@tookscan/hooks'
 import { HANJIN_TRACKING_URL } from '@tookscan/utils'
 
 export const TrackingModal = ({
-  orderId,
+  tracking_number,
   isDelivering,
   close,
 }: {
-  orderId: string
+  tracking_number: string
   isDelivering: boolean
   close: () => void
 }) => {
   const copy = useCopy()
-  const { data } = useDeliveryTracking(orderId)
+
   return (
     <div>
       <div className="p-8 pb-[18px]">
@@ -30,13 +29,10 @@ export const TrackingModal = ({
                   <button
                     className="underline"
                     onClick={() => {
-                      copy(
-                        data?.data?.tracking_number || '-',
-                        '운송장번호를 복사했어요'
-                      )
+                      copy(tracking_number || '-', '운송장번호를 복사했어요')
                     }}
                   >
-                    {data?.data?.tracking_number || '-'}
+                    {tracking_number || '-'}
                   </button>
                   <Icon width={9} height={11} id="duplicate-2" />
                 </span>
@@ -62,7 +58,7 @@ export const TrackingModal = ({
         {isDelivering && (
           <a
             className="btn2 text-text-alternative mt-2 flex items-center gap-[2px]"
-            href={HANJIN_TRACKING_URL + data?.data?.tracking_number}
+            href={HANJIN_TRACKING_URL + tracking_number}
             target="_blank"
           >
             배송 현황 확인하기

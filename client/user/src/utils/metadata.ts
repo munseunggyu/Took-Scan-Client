@@ -36,7 +36,12 @@ export async function generateMetadata() {
     },
     verification: {
       google: 'danhaNZ8O6rhENJEPhAXFOs2th_DZTnsHNPJPefzR08',
-      naver: 'e357ebd1873800f145fbb8bd4b66f7cf062474aa',
+      other: [
+        {
+          name: 'naver-site-verification',
+          content: 'e357ebd1873800f145fbb8bd4b66f7cf062474aa',
+        },
+      ],
     },
   }
 }

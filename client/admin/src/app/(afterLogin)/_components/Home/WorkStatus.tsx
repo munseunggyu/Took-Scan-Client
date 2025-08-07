@@ -1,8 +1,8 @@
 'use client'
 
+import type { OrderBriefsRes } from '@/api/orders'
 import { orderBriefs } from '@/api/orders/apis'
 import { WorkStatusButton } from '@/app/(afterLogin)/_components/Home/WorkStatusButton'
-import type { OrderBriefsRes } from '@/types/api'
 import { useQuery } from '@tanstack/react-query'
 import type { OrderStatus } from '@tookscan/types'
 
@@ -40,13 +40,13 @@ export const workStatusList = ({ data }: OrderBriefsRes) => [
   {
     label: '스캔 작업',
     iconId: 'incoming-box',
-    alert: data?.scan_waiting_count,
+    alert: data?.scan_in_progress_count,
     status: 'SCAN_IN_PROGRESS',
   },
   {
     label: '스캔 완료',
     iconId: 'barcode-read',
-    alert: data?.scan_in_progress_count,
+    alert: data?.scan_completed_count,
     status: 'SCAN_COMPLETED',
   },
   {
