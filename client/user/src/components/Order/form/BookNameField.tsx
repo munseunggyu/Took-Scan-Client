@@ -19,10 +19,10 @@ export const BookNameField = <T,>({
     <>
       <div className="mb-2">
         <label htmlFor="name" className="text-text-normal h3">
-          책 이름
+          책 제목
         </label>
         <p className="caption1 text-text-alternative">
-          PDF로 변환하려는 책 이름을 입력해주세요.
+          PDF로 스캔하려는 책 제목을 입력해주세요.
         </p>
       </div>
       <InputField

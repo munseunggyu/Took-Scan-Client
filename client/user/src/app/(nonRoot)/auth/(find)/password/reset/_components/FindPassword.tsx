@@ -16,7 +16,12 @@ interface FindPasswordForm {
   authCode: string
 }
 
-export const FindPassword = () => {
+interface Props {
+  setSerialId: (serialId: string) => void
+  setOldPassword: (oldPassword: string) => void
+}
+
+export const FindPassword = ({ setSerialId, setOldPassword }: Props) => {
   const { sendAuth, timeLeft, formattedTime } = usePhoneVerfication()
   const router = useRouter()
   const { notTookScanUser } = useNoTookScanUser()
@@ -52,6 +57,8 @@ export const FindPassword = () => {
       if (res.success) {
         const res = await findPassword({ serial_id, phone_number: phone })
         if (res.success) {
+          setSerialId(serial_id)
+          setOldPassword(res.data.temporary_password)
           router.replace('/auth/password/reset?step=foundPassword')
         }
       }

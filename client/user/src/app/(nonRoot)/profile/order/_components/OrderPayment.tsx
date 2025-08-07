@@ -23,6 +23,14 @@ export function OrderPayment({ order }: OrderPaymentProps) {
             +{totalPrice.toLocaleString()}원
           </span>
         </div>
+
+        <div className="mb-[6px] flex items-center justify-between">
+          <span className="body2 text-text-alternative">재단비</span>
+          <span className="body2 text-text-alternative">
+            +{order.cutting_price.toLocaleString()}원
+          </span>
+        </div>
+
         {order.is_one_day_scan && (
           <div className="mb-[6px] flex items-center justify-between">
             <span className="body2 text-text-alternative">원데이 스캔</span>
@@ -31,13 +39,6 @@ export function OrderPayment({ order }: OrderPaymentProps) {
             </span>
           </div>
         )}
-
-        <div className="mb-[6px] flex items-center justify-between">
-          <span className="body2 text-text-alternative">재단비</span>
-          <span className="body2 text-text-alternative">
-            +{order.cutting_price.toLocaleString()}원
-          </span>
-        </div>
 
         <div className="mb-[6px] flex items-center justify-between">
           <span className="body2 text-text-alternative">쿠폰 할인</span>

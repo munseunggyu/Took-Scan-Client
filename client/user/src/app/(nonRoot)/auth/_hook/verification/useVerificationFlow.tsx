@@ -59,7 +59,6 @@ export function useVerificationFlow() {
             buttons={[{ label: '확인' }]}
           />
         )
-        return
       }
 
       setIsVerificationSent(true)

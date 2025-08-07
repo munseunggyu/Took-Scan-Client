@@ -10,7 +10,7 @@ const initialSearchParams: OrderSearchType = {
   endDate: undefined,
   searchType: 'all',
   sort: 'order-date',
-  direction: 'ASC',
+  direction: 'DESC',
 }
 
 interface OrderSearchTypeState {

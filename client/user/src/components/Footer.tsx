@@ -39,13 +39,11 @@ export const Footer = () => {
         <p className="text-[10px] text-black/55 lg:text-[14px]">
           대표자 민경훈 |{' '}
           <button
-            onClick={() =>
-              navigator.clipboard.writeText('support@tookscan.com')
-            }
+            onClick={() => navigator.clipboard.writeText('tookscan@gmail.com')}
             className="hover:text-blue-500 hover:underline"
             title="Copy"
           >
-            support@tookscan.com
+            tookscan@gmail.com
           </button>{' '}
           |{' '}
           <button
@@ -65,7 +63,7 @@ export const Footer = () => {
 
         <p className="text-[10px] text-black/55 lg:text-[14px]">
           <Link href="/" className="hover:text-blue-500 hover:underline">
-            상호명 | 툭스캔
+            상호명 | 툭스캔 | 2025-인천서구-2996
           </Link>
         </p>
 

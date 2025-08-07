@@ -88,6 +88,9 @@ export function CouponSection({
             onChange={(e) => {
               const value = e.target.value
               const noSpaces = value.replace(/\s/g, '')
+              if (noSpaces.length > 10) {
+                return
+              }
               setCoupon(noSpaces)
             }}
             placeholder="쿠폰 코드"
@@ -95,7 +98,7 @@ export function CouponSection({
           />
           <Button
             size="md"
-            disabled={coupon?.length < 9 || aleadyApplied}
+            disabled={aleadyApplied}
             onClick={() => applyCoupon(coupon)}
             className="h-[46px] min-w-[104px]"
             variant="secondary"

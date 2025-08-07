@@ -59,7 +59,7 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
         return (
           document.name === book.name &&
           Number(book.pages) === document.page_count &&
-          !!book.is_ocr_enabled === !!document.is_ocr_enabled &&
+          !!book.is_ocr_enabled === document?.ocr_price > 0 &&
           book.restoreOption === document.recovery_option
         )
       })

@@ -68,10 +68,15 @@ export const useFindSerialIdMutation = () => {
     mutationKey: ['findSerialId'],
     mutationFn: ({ username, phone }) => findSerialId(username, phone),
     onSuccess: (data) => {
-      queryClient.setQueryData(authKeys.findSerialId(), data)
+      if (typeof window !== 'undefined' && data?.success) {
+        sessionStorage.setItem('foundUserInfo', JSON.stringify(data?.data))
+      }
     },
     onError: (err) => {
       queryClient.removeQueries({ queryKey: [authKeys.findSerialId()] })
+      if (typeof window !== 'undefined') {
+        sessionStorage.removeItem('foundUserInfo')
+      }
       showToast(
         err.error?.message ?? '알 수 없는 오류가 발생했습니다.',
         'error'
@@ -94,9 +99,12 @@ export const useFindPasswordMutation = (serial_id: string) => {
     mutationFn: ({ serial_id, phone_number }) =>
       findPassword(serial_id, phone_number),
     onSuccess: (data) => {
+      // 🚨 보안: 민감한 정보는 절대 저장하지 않음
+      // 단순히 성공 여부만 저장
       queryClient.setQueryData(authKeys.findPassword(), {
-        ...data,
+        success: data.success,
         serial_id: serial_id,
+        // temporary_password는 저장하지 않음!
       })
     },
     onError: (err) => {

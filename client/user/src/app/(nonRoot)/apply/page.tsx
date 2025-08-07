@@ -23,7 +23,7 @@ const Apply = () => {
     {
       Step1: {
         title: '주문서를\n작성해주세요',
-        description: 'PDF로 변환할 책 정보를 입력해주세요.',
+        description: 'PDF로 스캔할 책 정보를 입력해주세요.',
       },
       Step2: {
         title: '주문 내역과\n예상 금액을 확인해 주세요',
@@ -57,7 +57,7 @@ const Apply = () => {
   return (
     <div className="flex w-full flex-col">
       <ProgressHeader
-        title="신청하기"
+        title="스캔하기"
         prgressWidth={step !== 'Step3' ? '50%' : '100%'}
         handlePrevPage={handlePrevPage}
       />
