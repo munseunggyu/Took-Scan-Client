@@ -1,6 +1,4 @@
-import type { FindPasswordRes } from '@/api/auth'
-import { authKeys, updatePW } from '@/api/auth'
-import { useQueryClient } from '@tanstack/react-query'
+import { updatePW } from '@/api/auth'
 import { login, logout } from '@tookscan/api'
 import { Button, InputField } from '@tookscan/components'
 import ValidationInput from '@tookscan/components/ValidationInput'
@@ -8,15 +6,16 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
-export const FoundPassword = () => {
+interface Props {
+  serialId: string
+  oldPassword: string
+}
+
+export const FoundPassword = ({ serialId, oldPassword }: Props) => {
   const router = useRouter()
-  const [oldPassword, setOldPassword] = useState('')
-  const [serialId, setSerialId] = useState('')
   const { register, setValue, watch, handleSubmit } = useForm()
   const password = watch('password')
   const confirmPassword = watch('confirmPassword')
-
-  const queryClient = useQueryClient()
 
   const initialPwValidationList = [
     {
@@ -185,14 +184,6 @@ export const FoundPassword = () => {
       router.replace('/auth/password/login')
     }
   }
-
-  useEffect(() => {
-    const cachedData: (FindPasswordRes & { serial_id: string }) | undefined =
-      queryClient.getQueryData([...authKeys.findPassword()])
-    if (!cachedData || !cachedData.success) return
-    setOldPassword(cachedData?.data.temporary_password)
-    setSerialId(cachedData?.serial_id)
-  }, [queryClient])
 
   return (
     <form
