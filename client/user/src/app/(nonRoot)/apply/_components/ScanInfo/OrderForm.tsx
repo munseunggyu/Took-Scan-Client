@@ -42,7 +42,7 @@ export const OrderForm = ({
         name={`books.${bookIndex}.pages`}
         errors={errors?.books?.[bookIndex]?.pages}
         errorMessage={errors?.books?.[bookIndex]?.pages?.message}
-        suffix={`${formatWon(Number(currentBook.pages) || 0, false)}/10,000`}
+        suffix={`${formatWon(Number(currentBook.pages) >= 10000 ? 10000 : Number(currentBook.pages) || 0, false)}/10,000`}
         key={bookIndex}
       />
       <div className="mb-8">
