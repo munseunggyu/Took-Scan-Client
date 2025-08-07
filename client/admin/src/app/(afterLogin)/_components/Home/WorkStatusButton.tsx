@@ -20,9 +20,9 @@ export const WorkStatusButton = ({
   const getHref = () => {
     if (!status) return '/orders/list'
 
-    if (status === 'ALL_COMPLETED') {
-      return '/orders/list?order-status=completed'
-    }
+    // if (status === 'ALL_COMPLETED') {
+    //   return '/orders/list?order-status=completed'
+    // }
 
     if (status === 'CANCEL') {
       return '/orders/list?order-status=completed&completed-tab=CANCEL'
