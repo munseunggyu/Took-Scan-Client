@@ -187,7 +187,7 @@ export const OrderCard = ({ data }: { data: Order }) => {
                   onClick={() => {
                     open(
                       <TrackingModal
-                        orderId={data.id}
+                        tracking_number={data.delivery_info.tracking_number}
                         isDelivering={data.is_delivery}
                         close={close}
                       />

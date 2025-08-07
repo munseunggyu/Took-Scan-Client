@@ -33,7 +33,6 @@ export interface Order {
   order_status: OrderStatus
   order_date: string
   receiver_name: string
-  tracking_number: string
   delivery_price: number
   address: string
   documents: (Document & {
@@ -48,6 +47,7 @@ export interface Order {
     email: string
     phone_number: string
     receiver_name: string
+    tracking_number: string
   }
   coupon_name?: string
   discount_price?: number
@@ -97,6 +97,9 @@ export interface OrderDetail {
   receipt_url: null | string
   receiver_name: string
   zone_code: string
+  carrier_name: string
+  tracking_number: string
+  is_delivery: boolean
 }
 
 export type CouponType =
