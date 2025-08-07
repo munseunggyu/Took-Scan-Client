@@ -1,4 +1,5 @@
 import { httpInstance } from '@tookscan/config'
+import type { Common } from '@tookscan/types'
 import type {
   ApplyCouponRes,
   DeliveryRes,
@@ -125,6 +126,30 @@ export const applyCoupon = async (coupon: string): Promise<ApplyCouponRes> => {
 // 주문 취소
 export const cancelOrder = async (orderId: string) => {
   const response = await httpInstance.patch(`users/orders/${orderId}/cancel`)
+  if (!response.ok) {
+    const error = await response.json()
+    throw error
+  }
+  return response.json()
+}
+
+export const getGuestOrderDetails = async (
+  orderNumber: string
+): Promise<
+  Common<{
+    id: string
+    order_number: string
+    amount: number
+    order_name: string
+    phone_number: string
+    user_name: string
+    email: string
+    customer_key: string
+  }>
+> => {
+  const response = await httpInstance.get(
+    `guests/orders/${orderNumber}/details`
+  )
   if (!response.ok) {
     const error = await response.json()
     throw error

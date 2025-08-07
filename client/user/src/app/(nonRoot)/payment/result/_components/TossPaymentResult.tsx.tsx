@@ -33,7 +33,7 @@ const getPaymentProviderLabel = (provider: EasyPaymentProvider): string => {
     case 'SSG_PAY':
       return 'SSG페이'
     default:
-      return '신용카드'
+      return null
   }
 }
 
@@ -88,17 +88,20 @@ export const TossPaymentResult = ({
   })
 
   const paymentResult = data?.data
+  const paymentProviderLabel = getPaymentProviderLabel(
+    paymentResult.easy_payment_provider
+  )
 
   const handlePayment = async () => {
     openModal(
       <CheckoutPage
-        orderId={orderId}
         orderName={orderName}
         orderNumber={orderNumber}
         paymentTotal={paymentTotal}
         customerEmail={customerEmail}
         customerName={customerName}
         customerMobilePhone={customerMobilePhone}
+        customerKey={paymentResult.customer_key}
       />
     )
   }
@@ -149,8 +152,8 @@ export const TossPaymentResult = ({
               <div className="flex justify-between">
                 <p className="text-black-500 body1">결제수단</p>
                 <p className="text-black-700 body1">
-                  {getPaymentProviderLabel(paymentResult.easy_payment_provider)}
-                  /{getPaymentMethodLabel(paymentResult.method)}
+                  {paymentProviderLabel ? `${paymentProviderLabel}/` : ''}
+                  {getPaymentMethodLabel(paymentResult.method)}
                 </p>
               </div>
             </div>

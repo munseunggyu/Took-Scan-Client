@@ -18,6 +18,7 @@ const OrderHistory = () => {
     searchDuration: 'all',
   })
   const {
+    data,
     orderList,
     isLoading,
     fetchNextPage,
@@ -97,7 +98,10 @@ const OrderHistory = () => {
                     {order.order_date.split(' ')[0]}
                   </div>
                 )}
-                <OrderCard data={order} />
+                <OrderCard
+                  data={order}
+                  customerKey={data.pages[0].data.customer_key}
+                />
               </li>
             ))}
             {(isLoading || isFetchingNextPage) &&
