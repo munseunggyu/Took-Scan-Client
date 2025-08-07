@@ -141,6 +141,8 @@ export function OrderUserInfo({ goToNextStep }: Props) {
       is_receive_sms: userDetail.is_receive_sms,
       delivery_request: request,
       address: address,
+      gender: userDetail?.gender,
+      birth: userDetail?.birth,
     }
     await updateUserDetail(requestBody)
   }
