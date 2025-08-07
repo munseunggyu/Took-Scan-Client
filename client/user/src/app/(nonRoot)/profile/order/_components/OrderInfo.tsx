@@ -1,28 +1,33 @@
 'use client'
 
-import { useDeliveryTracking } from '@/api'
 import { BottomSheetModal } from '@/app/_components'
 import type { OrderDetail } from '@/types'
 import { Button } from '@tookscan/components'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
+import type { OrderStatus } from '@tookscan/types'
 import { HANJIN_TRACKING_URL } from '@tookscan/utils'
 import { useRouter } from 'next/navigation'
 
 const DELIVERY_PREPARE_STATUS = ['UNKNOWN', 'SCAN_COMPLETED', 'POST_WAITING']
 
-const DeliveryTrackingModal = ({ orderId }: { orderId: string }) => {
+const DeliveryTrackingModal = ({
+  tracking_number,
+  carrier_name,
+  order_status,
+}: {
+  tracking_number: string
+  carrier_name: string
+  order_status: OrderStatus
+}) => {
   const { showToast } = useToast()
-  const { data } = useDeliveryTracking(orderId)
-
-  const deliveryTracking = data?.data
 
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(deliveryTracking?.tracking_number)
+    await navigator.clipboard.writeText(tracking_number)
     showToast('운송장번호를 복사했어요')
   }
 
   const openHanjinTracking = () => {
-    const url = HANJIN_TRACKING_URL + deliveryTracking?.tracking_number
+    const url = HANJIN_TRACKING_URL + tracking_number
     window.open(url, '_blank')
   }
 
@@ -35,9 +40,7 @@ const DeliveryTrackingModal = ({ orderId }: { orderId: string }) => {
             자세한 정보는 아래에서 확인할 수 있어요.
           </p>
 
-          {DELIVERY_PREPARE_STATUS.includes(
-            deliveryTracking?.delivery_status
-          ) ? (
+          {DELIVERY_PREPARE_STATUS.includes(order_status) ? (
             <div className="bg-black-50 rounded-md p-[10px]">
               <p className="body2 text-text-alternative">
                 선택하신 옵션으로 책을 복원하고
@@ -73,17 +76,13 @@ const DeliveryTrackingModal = ({ orderId }: { orderId: string }) => {
                   <p className="text-text-alternative body2 min-w-[82px]">
                     운송장번호
                   </p>
-                  <p className="text-text-normal body2">
-                    {deliveryTracking?.tracking_number}
-                  </p>
+                  <p className="text-text-normal body2">{tracking_number}</p>
                 </div>
                 <div className="my-2 flex items-center">
                   <p className="text-text-alternative body2 min-w-[82px]">
                     택배사
                   </p>
-                  <p className="text-text-normal body2">
-                    {deliveryTracking?.carrier_name}
-                  </p>
+                  <p className="text-text-normal body2">{carrier_name}</p>
                 </div>
                 <div className="flex items-center">
                   <p className="text-text-alternative body2 min-w-[82px]">
@@ -146,7 +145,13 @@ export function OrderInfo({ order }: OrderInfoProps) {
   }
 
   const handleTrackingModal = () => {
-    openSheet(<DeliveryTrackingModal orderId={order.id} />)
+    openSheet(
+      <DeliveryTrackingModal
+        tracking_number={order.tracking_number}
+        carrier_name={order.carrier_name}
+        order_status={order.order_status}
+      />
+    )
   }
   return (
     <>
@@ -211,7 +216,7 @@ export function OrderInfo({ order }: OrderInfoProps) {
           </div>
         )}
       </div>
-      {order.order_status === 'ALL_COMPLETED' && (
+      {order.is_delivery && (
         <Button
           type="button"
           variant="primary"
