@@ -1,15 +1,14 @@
 'use client'
 
-import { authKeys, type FindSerialIdRes } from '@/api/auth'
-import { useQueryClient } from '@tanstack/react-query'
 import { Icon } from '@tookscan/components'
 import { useCopy } from '@tookscan/hooks'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
 export const FoundUserInfo = () => {
-  const queryClient = useQueryClient()
   const copy = useCopy()
+  const router = useRouter()
 
   const [findData, setFindData] = useState<{
     serial_id: string
@@ -24,12 +23,13 @@ export const FoundUserInfo = () => {
   }
 
   useEffect(() => {
-    const cachedData: FindSerialIdRes | undefined = queryClient.getQueryData([
-      ...authKeys.findSerialId(),
-    ])
-    if (!cachedData || !cachedData.success) return
-    setFindData(cachedData.data)
-  }, [queryClient])
+    const sessionData = getFoundUserInfo()
+    if (sessionData) {
+      setFindData(sessionData)
+      return
+    }
+  }, [router])
+
   return (
     <div className="px-6 py-1">
       <div className="h3 mb-4">계정정보</div>
@@ -62,4 +62,19 @@ export const FoundUserInfo = () => {
       </div>
     </div>
   )
+}
+
+const getFoundUserInfo = () => {
+  if (typeof window !== 'undefined') {
+    const data = sessionStorage.getItem('foundUserInfo')
+    if (data) {
+      try {
+        return JSON.parse(data)
+      } catch (error) {
+        console.error('Session storage 데이터 파싱 오류:', error)
+        return null
+      }
+    }
+  }
+  return null
 }
