@@ -127,6 +127,8 @@ const EditInfoPage = () => {
       is_receive_email: userDetail.is_receive_email ?? false,
       is_receive_sms: userDetail.is_receive_sms ?? false,
       delivery_request: deliveryRequest,
+      gender: userDetail?.gender,
+      birth: userDetail?.birth?.split('.')?.join('-'),
     }
 
     // 주소가 모두 비어있지 않으면 address 포함

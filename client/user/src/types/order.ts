@@ -77,6 +77,7 @@ export interface OrderDetail {
   coupon_percentage: null | number
   coupon_price: null | number
   coupon_type: null | CouponType
+  customer_key: string
   cutting_price: number
   delivery_expiration_date: string
   delivery_price: number

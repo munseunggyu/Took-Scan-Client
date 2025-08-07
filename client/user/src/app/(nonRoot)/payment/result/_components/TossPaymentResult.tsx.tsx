@@ -33,7 +33,7 @@ const getPaymentProviderLabel = (provider: EasyPaymentProvider): string => {
     case 'SSG_PAY':
       return 'SSG페이'
     default:
-      return '신용카드'
+      return null
   }
 }
 
@@ -99,6 +99,7 @@ export const TossPaymentResult = ({
         customerEmail={customerEmail}
         customerName={customerName}
         customerMobilePhone={customerMobilePhone}
+        customerKey={paymentResult.customer_key}
       />
     )
   }
@@ -149,8 +150,12 @@ export const TossPaymentResult = ({
               <div className="flex justify-between">
                 <p className="text-black-500 body1">결제수단</p>
                 <p className="text-black-700 body1">
-                  {getPaymentProviderLabel(paymentResult.easy_payment_provider)}
-                  /{getPaymentMethodLabel(paymentResult.method)}
+                  {getPaymentProviderLabel(paymentResult.easy_payment_provider)
+                    ? `${getPaymentProviderLabel(
+                        paymentResult.easy_payment_provider
+                      )}/`
+                    : ''}
+                  {getPaymentMethodLabel(paymentResult.method)}
                 </p>
               </div>
             </div>

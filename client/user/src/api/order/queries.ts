@@ -4,6 +4,7 @@ import { useMemo } from 'react'
 import {
   estimateOrderPrice,
   getDeliveryTracking,
+  getGuestOrderDetails,
   getOrderDetail,
   getOrderList,
 } from './apis'
@@ -94,5 +95,13 @@ export const useDeliveryTracking = (orderId: string) => {
     queryKey: orderKeys.deliveryTracking(orderId),
     queryFn: () => getDeliveryTracking(orderId),
     enabled: !!orderId,
+  })
+}
+
+export const useOrderDetailByNumber = (orderNumber: string) => {
+  return useQuery({
+    queryKey: orderKeys.detailByNumber(orderNumber),
+    queryFn: () => getGuestOrderDetails(orderNumber),
+    enabled: !!orderNumber,
   })
 }

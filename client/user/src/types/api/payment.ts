@@ -5,13 +5,14 @@ import type {
 } from '@tookscan/types'
 
 export type PaymentRes = Common<{
-  payment_result: boolean
-  order_number: string
   approved_at: string
+  customer_key: string
+  easy_payment_provider: EasyPaymentProvider | null
+  fail_reason: string | null
   method: PaymentMethod
-  easy_payment_provider: EasyPaymentProvider
-  total_amount: 0
-  fail_reason: string
+  order_number: string
+  payment_result: boolean
+  total_amount: number
 }>
 
 export interface PaymentReq {

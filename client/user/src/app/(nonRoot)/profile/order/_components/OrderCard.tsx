@@ -11,7 +11,12 @@ import clsx from 'clsx'
 import { useRouter } from 'next/navigation'
 import { StatusSection, TrackingModal } from '.'
 
-export const OrderCard = ({ data }: { data: Order }) => {
+interface OrderCardProps {
+  data: Order
+  customerKey: string
+}
+
+export const OrderCard = ({ data, customerKey }: OrderCardProps) => {
   const { mutate: cancelOrder } = useCancelOrder()
   const copy = useCopy()
   const router = useRouter()
@@ -29,6 +34,7 @@ export const OrderCard = ({ data }: { data: Order }) => {
         customerEmail={data.delivery_info.email}
         customerName={data.delivery_info.receiver_name}
         customerMobilePhone={data.delivery_info.phone_number}
+        customerKey={customerKey}
       />
     )
   }

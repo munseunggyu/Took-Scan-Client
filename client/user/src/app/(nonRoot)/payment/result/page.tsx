@@ -5,39 +5,39 @@ import { useEffect } from 'react'
 import { TossPaymentResult } from './_components/TossPaymentResult.tsx'
 
 export default function PaymentResultPage() {
+  // const { orderNumber } = useParams()
   const searchParams = useSearchParams()
   const router = useRouter()
 
   const orderId = searchParams.get('order-id')
-  const orderNumber = searchParams.get('order-number')
-  const amount = Number(searchParams.get('amount'))
   const orderName = searchParams.get('order-name')
-  const email = searchParams.get('email')
-  const phoneNumber = searchParams.get('phone-number')
-  const userName = searchParams.get('user-name')
+  const orderNumber = searchParams.get('order-number')
+  const paymentTotal = Number(searchParams.get('payment-total'))
+  const customerEmail = searchParams.get('email')
+  const customerName = searchParams.get('user-name')
+  const customerMobilePhone = searchParams.get('phone-number')
 
   useEffect(() => {
     if (
       !orderId ||
-      !orderNumber ||
-      !amount ||
       !orderName ||
-      !email ||
-      !phoneNumber ||
-      !userName
+      !orderNumber ||
+      !paymentTotal ||
+      !customerEmail ||
+      !customerName ||
+      !customerMobilePhone
     ) {
       router.replace('/')
-      return
     }
   }, [
-    amount,
-    email,
     orderId,
     orderName,
     orderNumber,
-    phoneNumber,
+    paymentTotal,
+    customerEmail,
+    customerName,
+    customerMobilePhone,
     router,
-    userName,
   ])
 
   return (
@@ -45,10 +45,10 @@ export default function PaymentResultPage() {
       orderId={orderId}
       orderName={orderName}
       orderNumber={orderNumber}
-      paymentTotal={amount}
-      customerEmail={email}
-      customerName={userName}
-      customerMobilePhone={phoneNumber}
+      paymentTotal={paymentTotal}
+      customerEmail={customerEmail}
+      customerName={customerName}
+      customerMobilePhone={customerMobilePhone}
     />
   )
 }

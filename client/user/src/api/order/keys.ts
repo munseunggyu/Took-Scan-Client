@@ -9,4 +9,6 @@ export const orderKeys = {
     [...orderKeys.all, 'estimate', params] as const,
   deliveryTracking: (orderId: string) =>
     [...orderKeys.all, 'deliveryTracking', orderId] as const,
+  detailByNumber: (orderNumber: string) =>
+    [...orderKeys.all, 'detailByNumber', orderNumber] as const,
 }

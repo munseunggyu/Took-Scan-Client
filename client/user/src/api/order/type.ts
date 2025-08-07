@@ -51,6 +51,7 @@ export type GetOrderListRes = Common<{
   orders: Order[]
   page_info: PageInfo
   status_count: GetOrderStatusCount
+  customer_key: string
 }>
 
 export type GetOrderDetailRes = Common<OrderDetail>

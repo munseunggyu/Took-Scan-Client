@@ -17,6 +17,7 @@ export default function GuestCheckoutPage() {
   const email = searchParams.get('email')
   const phoneNumber = searchParams.get('phone-number')
   const userName = searchParams.get('user-name')
+  const customerKey = searchParams.get('customer-key')
 
   useEffect(() => {
     if (
@@ -25,7 +26,8 @@ export default function GuestCheckoutPage() {
       !orderName ||
       !email ||
       !phoneNumber ||
-      !userName
+      !userName ||
+      !customerKey
     ) {
       router.replace('/')
       return
@@ -40,9 +42,11 @@ export default function GuestCheckoutPage() {
         customerEmail={email}
         customerName={userName}
         customerMobilePhone={phoneNumber}
+        customerKey={customerKey}
       />
     )
   }, [
+    customerKey,
     email,
     openModal,
     orderId,

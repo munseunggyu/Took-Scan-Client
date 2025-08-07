@@ -2,7 +2,7 @@
 
 import { devConsole } from '@tookscan/utils'
 import type { TossPaymentsWidgets } from '@tosspayments/tosspayments-sdk'
-import { ANONYMOUS, loadTossPayments } from '@tosspayments/tosspayments-sdk'
+import { loadTossPayments } from '@tosspayments/tosspayments-sdk'
 import { useEffect, useMemo, useState } from 'react'
 
 const clientKey = process.env.NEXT_PUBLIC_TOSS_PAYMENT_CLIENT_KEY ?? ''
@@ -15,6 +15,7 @@ interface CheckoutPageProps {
   customerEmail: string
   customerName: string
   customerMobilePhone: string
+  customerKey: string
 }
 
 export function CheckoutPage({
@@ -25,11 +26,10 @@ export function CheckoutPage({
   customerEmail,
   customerName,
   customerMobilePhone,
+  customerKey,
 }: CheckoutPageProps) {
   const [ready, setReady] = useState(false)
   const [widgets, setWidgets] = useState<TossPaymentsWidgets | null>(null)
-
-  const customerKey = 'tookscan_customer_key' // TODO: 고객 식별자로 교체
 
   const amount = useMemo(
     () => ({
@@ -42,9 +42,7 @@ export function CheckoutPage({
   useEffect(() => {
     async function fetchPaymentWidgets() {
       const tossPayments = await loadTossPayments(clientKey)
-      const widgets = tossPayments.widgets({
-        customerKey: ANONYMOUS, // TODO: 고객 식별자로 교체
-      })
+      const widgets = tossPayments.widgets({ customerKey })
       setWidgets(widgets)
     }
 
@@ -109,8 +107,8 @@ export function CheckoutPage({
                 customerEmail,
                 customerName,
                 customerMobilePhone,
-                successUrl: `${window.location.origin}/payment/result?order-id=${orderId}&order-number=${orderNumber}&amount=${paymentTotal}&order-name=${orderName}&email=${customerEmail}&phone-number=${customerMobilePhone}&user-name=${customerName}`,
-                failUrl: `${window.location.origin}/payment/result?order-id=${orderId}&order-number=${orderNumber}&amount=${paymentTotal}&order-name=${orderName}&email=${customerEmail}&phone-number=${customerMobilePhone}&user-name=${customerName}`,
+                successUrl: `${window.location.origin}/payment/result/?order-id=${orderId}&order-name=${orderName}&order-number=${orderNumber}&payment-total=${paymentTotal}&email=${customerEmail}&user-name=${customerName}&phone-number=${customerMobilePhone}`,
+                failUrl: `${window.location.origin}/payment/result/?order-id=${orderId}&order-name=${orderName}&order-number=${orderNumber}&payment-total=${paymentTotal}&email=${customerEmail}&user-name=${customerName}&phone-number=${customerMobilePhone}`,
               })
               // 결제창 닫기
             } catch (error) {

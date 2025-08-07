@@ -216,17 +216,18 @@ export function OrderInfo({ order }: OrderInfoProps) {
           </div>
         )}
       </div>
-      {order.is_delivery && (
-        <Button
-          type="button"
-          variant="primary"
-          size="md"
-          className="mt-3 w-full"
-          onClick={handleTrackingModal}
-        >
-          배송 조회
-        </Button>
-      )}
+      {order.is_delivery &&
+        DELIVERY_PREPARE_STATUS.includes(order.order_status) && (
+          <Button
+            type="button"
+            variant="primary"
+            size="md"
+            className="mt-3 w-full"
+            onClick={handleTrackingModal}
+          >
+            배송 조회
+          </Button>
+        )}
     </>
   )
 }
