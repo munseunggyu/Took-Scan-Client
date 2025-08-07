@@ -21,7 +21,7 @@ export const OneDayScanSection = memo(function OneDayScanSection() {
   return (
     <section className="mb-6">
       <div className="border-blue-primary bg-blue-secondary rounded-[10px] border p-4">
-        <h2 className="h2 text-blue-primary">하루 더 빠르게!</h2>
+        <h2 className="h2 text-blue-primary">PDF 빠르게 받고 싶다면?</h2>
         <div className="mb-[10px] flex items-center">
           <label
             htmlFor="same-day-delivery"
@@ -44,7 +44,7 @@ export const OneDayScanSection = memo(function OneDayScanSection() {
         </div>
         <div className="flex items-center justify-between">
           <span className="body2 text-text-alternative">
-            페이지당 5원 추가 시 <br /> PDF를 하루 일찍 받아볼 수 있어요.
+            스캔 시작 후 1영업일 이내 <br /> PDF 파일 전달 (1p/5원)
           </span>
           <ToggleButton checked={checked} onChange={onChange} />
         </div>

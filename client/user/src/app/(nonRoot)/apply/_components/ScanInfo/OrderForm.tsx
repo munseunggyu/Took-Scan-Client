@@ -68,7 +68,7 @@ export const OrderForm = ({
           <strong className="btn1">OCR 사용 (글자 인식 기능)</strong>
           <br />
           <p className="caption1 text-text-alternative">
-            페이지당 5원 추가 시 텍스트를 CTRL+F로 검색할 수 있어요
+            원하는 내용을 Ctrl+F로 검색해요 (1p/5원)
           </p>
         </div>
       </div>

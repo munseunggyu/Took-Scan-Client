@@ -72,7 +72,7 @@ export const ReStoreOpton = ({
           복원 옵션
         </label>
         <p className="caption1 text-text-alternative">
-          PDF로 변환한 후 책은 어떻게 받을지 선택해주세요.
+          스캔 완료 후 책을 어떤 형태로 돌려받을지 선택해 주세요.
         </p>
       </div>
 
@@ -120,7 +120,7 @@ export const ReStoreOpton = ({
         })}
       </div>
       <p className="caption1 text-text-assistive">
-        * 스프링 제본 비용은 300페이지를 기준으로 책정돼요.
+        *스프링 제본: 300p 기준, 이후 100p/1,000원
       </p>
     </>
   )

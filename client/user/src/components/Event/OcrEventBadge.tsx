@@ -15,7 +15,7 @@ export const OcrEventBadge = ({ className }: { className?: string }) => {
       <div className="bg-other rounded-[100px] px-2 py-[2px]">
         <p className="text-xs font-semibold text-white">EVENT</p>
       </div>
-      <p className="btn1 text-other">OCR 지금만 무료! ~25.12.31 까지</p>
+      <p className="btn1 text-other">제휴 대학 OCR 무료! ~25.12.31 까지</p>
     </div>
   )
 }

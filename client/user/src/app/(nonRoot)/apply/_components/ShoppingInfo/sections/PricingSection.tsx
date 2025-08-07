@@ -60,7 +60,7 @@ export const PricingSection = ({ totalPriceData, onedayScan }: Props) => {
               </span>
             }
           >
-            <div className="text-text-alternative mb-4 px-4 py-2">
+            <div className="text-text-alternative mb-4 px-4 pt-2">
               <div className="flex items-center gap-1 py-2.5">
                 <Icon
                   id="infoCircle"
@@ -68,17 +68,23 @@ export const PricingSection = ({ totalPriceData, onedayScan }: Props) => {
                   height={16}
                   className="relative"
                 />
-                <span className="btn1">택배 무게에 따라 배송비가 측정돼요</span>
+                <span className="btn1">배송비 안내</span>
                 <button className="ml-auto" onClick={() => setTooltip(false)}>
                   <Icon id="close" width={16} height={16} />
                 </button>
               </div>
               <Divider />
-              <ul className="body2 mt-1">
-                <li>0~5kg : 3,000원</li>
-                <li>5~10kg : 4,000원</li>
-                <li>10~15kg : 5,000원</li>
-              </ul>
+              <div className="body2 mt-1">
+                <span>낱장 또는 스프링 제본 복원은 배송비가 발생해요.</span>
+                <ul>
+                  <li>0~5kg : 3,000원</li>
+                  <li>5~10kg : 4,000원</li>
+                  <li>10~15kg : 5,000원</li>
+                </ul>
+                <p className="mt-4">
+                  ※제주도/도서산간 지역은 추가 운임비가 책정돼요.
+                </p>
+              </div>
             </div>
           </Tooltip>
         </div>

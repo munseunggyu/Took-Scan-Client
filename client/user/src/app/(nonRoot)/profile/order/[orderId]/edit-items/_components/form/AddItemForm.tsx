@@ -128,10 +128,10 @@ const AddItemForm = ({ onAddItem, defaultValues }: AddItemFormProps) => {
           <div className="mx-4">
             <div className="mb-2">
               <label htmlFor="name" className="text-text-normal h3">
-                책 이름
+                책 제목
               </label>
               <p className="caption1 text-text-alternative">
-                PDF로 변환하려는 책 이름을 입력해주세요.
+                PDF로 스캔하려는 책 제목을 입력해주세요.
               </p>
             </div>
             <InputField
@@ -213,7 +213,7 @@ const AddItemForm = ({ onAddItem, defaultValues }: AddItemFormProps) => {
                 복원 옵션
               </label>
               <p className="caption1 text-text-alternative">
-                PDF로 변환한 후 책은 어떻게 받을지 선택해주세요.
+                스캔 완료 후 책을 어떤 형태로 돌려받을지 선택해 주세요.
               </p>
             </div>
 
@@ -263,7 +263,7 @@ const AddItemForm = ({ onAddItem, defaultValues }: AddItemFormProps) => {
               )}
             />
             <p className="caption1 text-text-assistive mb-[66px]">
-              *스프링 제본 비용은 300페이지를 기준으로 책정돼요.
+              *스프링 제본: 300p 기준, 이후 100p/1,000원
             </p>
 
             <OcrEventBadge className="mb-2" />
@@ -281,7 +281,7 @@ const AddItemForm = ({ onAddItem, defaultValues }: AddItemFormProps) => {
                 )}
               />
               <p className="caption1 text-text-alternative ml-6">
-                페이지당 5원 추가 시 텍스트를 CTRL+F로 검색할 수 있어요
+                원하는 내용을 Ctrl+F로 검색해요 (1p/5원)
               </p>
             </div>
           </div>

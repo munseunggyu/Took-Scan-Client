@@ -19,7 +19,9 @@ export const OnedayCard = ({ onedayScan, setOnedayScan }: Props) => {
       )}
     >
       <div>
-        <strong className="text-blue-primary btn1">하루 더 빠르게!</strong>
+        <strong className="text-blue-primary btn1">
+          PDF 빠르게 받고 싶다면?
+        </strong>
         <p className="h2 flex items-center gap-0.5">
           <span className="h2 relative top-[0.5px]">원데이 스캔 신청하기</span>
           <svg
@@ -38,8 +40,8 @@ export const OnedayCard = ({ onedayScan, setOnedayScan }: Props) => {
       </div>
       <div className="flex items-center justify-between">
         <p className="text-text-alternative caption1">
-          페이지당 5원 추가 시 PDF를 <br />
-          하루 일찍 받아볼 수 있어요.
+          스캔 시작 후 1영업일 이내 <br />
+          PDF 파일 전달 (1p/5원)
         </p>
         <ToggleButton
           checked={onedayScan}
