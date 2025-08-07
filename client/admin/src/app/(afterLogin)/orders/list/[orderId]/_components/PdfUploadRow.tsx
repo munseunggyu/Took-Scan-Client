@@ -137,9 +137,7 @@ export const PdfUploadRow = ({ document }: Props) => {
     <div className="w-[200px] border-b border-l border-r p-2 text-center">
       <div className="flex flex-col items-center gap-1">
         {document.pdfs.map((pdfUrl, pdfIdx) => {
-          const fileName = pdfUrl.is_expired
-            ? '만료됨'
-            : pdfUrl.pdf_url.split('/').pop() || `document_${pdfIdx + 1}.pdf`
+          const fileName = pdfUrl.is_expired ? '만료됨' : pdfUrl.name
           return (
             // pdfUrl.is_expired true면 링크 비활성화
             <div key={pdfUrl.id} className="flex items-center px-2">

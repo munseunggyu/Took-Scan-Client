@@ -31,6 +31,7 @@ export type OrderDetailDocumentsRes = Common<{
 }>
 
 export interface Pdf {
+  name: string
   expired_at: string | null
   is_expired: boolean
   pdf_url: string
