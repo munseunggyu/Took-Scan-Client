@@ -9,18 +9,18 @@ import type { ColumnDef } from '@tanstack/react-table'
 
 import { formatWon } from '@tookscan/utils'
 
-import Link from 'next/link'
-import { useRouter } from 'next/navigation'
-import React, { useRef, useEffect, useState } from 'react'
 import MemoEditModal from '@/app/_components/UserDetailModal'
 import { useModal } from '@tookscan/hooks'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import React, { useEffect, useRef, useState } from 'react'
 
-import { AdminAltModal } from '@/components/common/AdminAltModal'
 import {
   usePostCompanyArrived,
   usePostRecoveryCompleted,
   useSendPDF,
 } from '@/api/orders/mutations'
+import { AdminAltModal } from '@/components/common/AdminAltModal'
 
 // 주문 상태 매핑
 const orderStatusMap: Record<string, string> = {
@@ -116,53 +116,6 @@ const DocumentListModal = ({
 
   if (!isOpen) return null
 
-  // OrderOverView의 predicted_price를 사용하여 개별 문서 가격 계산
-  const calculateDocumentPrice = (
-    doc: Document,
-    totalPrice: number,
-    totalCount: number,
-    isOneDayScan: boolean
-  ) => {
-    // 기본 페이지 가격 계산 (페이지당 10원)
-    const pagePrice = doc.page_count * 10
-
-    // 복원옵션 가격 계산
-    let recoveryPrice = 0
-    switch (doc.recovery_option) {
-      case 'SPRING':
-        recoveryPrice = 3000
-        break
-      case 'RAW':
-        recoveryPrice = 1000
-        break
-      case 'DISCARD':
-        recoveryPrice = 0
-        break
-      default:
-        recoveryPrice = 0
-    }
-
-    // OCR 가격 계산 (페이지당 5원)
-    const ocrPrice = doc.is_ocr_enabled ? doc.page_count * 5 : 0
-
-    // 기본 재단비 (문서당 1000원)
-    const cuttingPrice = 1000
-
-    // 원데이스캔 가격 (문서당 5000원, 주문 전체에 적용)
-    const oneDayScanPrice = isOneDayScan ? 5000 : 0
-
-    // 개별 문서의 기본 가격 계산
-    const individualPrice =
-      pagePrice + recoveryPrice + ocrPrice + cuttingPrice + oneDayScanPrice
-
-    // 전체 예상 가격에서 개별 문서 가격을 차감하여 기타 비용 분배
-    const remainingPrice = totalPrice - individualPrice * totalCount
-    const additionalPricePerDoc =
-      remainingPrice > 0 ? Math.round(remainingPrice / totalCount) : 0
-
-    return individualPrice + additionalPricePerDoc
-  }
-
   return (
     <div
       className="fixed z-[9999] rounded-xl border-2 bg-white p-4 shadow-xl"
@@ -187,12 +140,7 @@ const DocumentListModal = ({
       ) : (
         <div className="space-y-2">
           {documents.map((doc: Document, index: number) => {
-            const totalPrice = calculateDocumentPrice(
-              doc,
-              order.predicted_price,
-              documents.length,
-              order.is_one_day_scan
-            )
+            const totalPrice = doc.price
 
             return (
               <div key={index} className="body3">
