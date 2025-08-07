@@ -23,27 +23,6 @@ export const OrderPriceInfo = ({
 }: OrderPriceInfoProps) => {
   const [isCustomDeliveryPrice, setIsCustomDeliveryPrice] = useState(false)
 
-  const col = [
-    {
-      label: '전체 상품 금액',
-    },
-    {
-      label: '재단비',
-    },
-    {
-      label: '원데이 스캔',
-    },
-    {
-      label: '배송비',
-    },
-    {
-      label: '쿠폰 할인',
-    },
-    {
-      label: '최종금액',
-    },
-  ]
-
   const { watch, setValue } = useFormContext<OrderFormData>()
   const { debouncedTotalEstimatePrice, totalPriceData, setTotalPriceData } =
     useScanPrice()
@@ -86,7 +65,11 @@ export const OrderPriceInfo = ({
       setIsCustomDeliveryPrice(false)
       setValue('payment_info.delivery_price', 0)
     } else {
-      if (deliveryPrice === 0 && !paymentInfo?.coupon_name) {
+      if (
+        !isCustomDeliveryPrice &&
+        deliveryPrice === 0 &&
+        !paymentInfo?.coupon_name
+      ) {
         setIsCustomDeliveryPrice(true)
         setValue('payment_info.delivery_price', 3000)
         return
@@ -262,3 +245,24 @@ export const OrderPriceInfo = ({
     </div>
   )
 }
+
+const col = [
+  {
+    label: '전체 상품 금액',
+  },
+  {
+    label: '재단비',
+  },
+  {
+    label: '원데이 스캔',
+  },
+  {
+    label: '배송비',
+  },
+  {
+    label: '쿠폰 할인',
+  },
+  {
+    label: '최종금액',
+  },
+]
