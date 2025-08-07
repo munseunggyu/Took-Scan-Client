@@ -2,10 +2,11 @@
 
 import { CheckoutPage } from '@/components/index'
 import { useModal } from '@tookscan/hooks'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useParams, useRouter, useSearchParams } from 'next/navigation'
 import { useEffect } from 'react'
 
 export default function GuestCheckoutPage() {
+  const { orderId } = useParams()
   const router = useRouter()
   const searchParams = useSearchParams()
   const { openModal } = useModal()
@@ -34,6 +35,7 @@ export default function GuestCheckoutPage() {
 
     openModal(
       <CheckoutPage
+        orderId={orderId as string}
         orderName={orderName}
         orderNumber={orderNumber}
         paymentTotal={paymentTotal}
@@ -47,6 +49,7 @@ export default function GuestCheckoutPage() {
     customerKey,
     email,
     openModal,
+    orderId,
     orderName,
     orderNumber,
     paymentTotal,

@@ -98,6 +98,7 @@ export default function OrderDetailPage() {
   const handlePayment = async () => {
     openModal(
       <CheckoutPage
+        orderId={order.id}
         orderName={order.documents[0].name}
         orderNumber={order.order_number}
         paymentTotal={order.payment_total}
