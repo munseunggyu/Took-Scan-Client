@@ -11,6 +11,8 @@ export type UserDetailRes = Common<{
   is_receive_email: boolean
   is_receive_sms: boolean
   delivery_request?: string
+  gender?: 'MALE' | 'FEMALE'
+  birth?: string
 }>
 
 export interface UserDetailFetchRequest {
@@ -20,6 +22,8 @@ export interface UserDetailFetchRequest {
   is_receive_email: boolean
   is_receive_sms: boolean
   delivery_request?: string
+  gender?: 'MALE' | 'FEMALE'
+  birth?: string
 }
 
 export type UserDetailFetchRes = Common<null>

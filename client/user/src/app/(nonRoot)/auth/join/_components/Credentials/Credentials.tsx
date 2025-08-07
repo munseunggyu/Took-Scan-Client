@@ -1,9 +1,10 @@
 /* eslint-disable max-lines */
 'use client'
 
+import Dropdown from '@/app/_components/Dropdown'
 import { useSignValidation } from '@/hooks/useSignValidation'
 import { sanitizeInput } from '@/utils/validation'
-import { Button, Icon, InputField } from '@tookscan/components'
+import { Button, Icon, InputField, Radio } from '@tookscan/components'
 import clsx from 'clsx'
 import type { ControllerFieldState } from 'react-hook-form'
 import { Controller, useFormContext } from 'react-hook-form'
@@ -46,14 +47,22 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
   const serialId = watch('serialId', '')
   const password = watch('password', '')
   const confirmPassword = watch('confirmPassword', '')
+  const gender = watch('gender', 'MALE')
+  const birthYear = watch('birthYear', '')
+  const birthMonth = watch('birthMonth', '')
+  const birthDay = watch('birthDay', '')
 
   const {
     usernameValidation,
     passwordValidation,
     passwordConfirmEnabled,
-    isFormValid,
+    isFormValid: baseFormValid,
     isUsernameValid,
   } = useSignValidation(serialId, password, confirmPassword)
+
+  // 전체 폼 유효성 검사 (성별과 생년월일 포함)
+  const isFormValid =
+    baseFormValid && gender && birthYear && birthMonth && birthDay
 
   // 아이디 유효성 검사 상태
   const usernameValidations = [
@@ -272,6 +281,99 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
             )
           }}
         />
+
+        {/* 성별 선택 */}
+        <div className="space-y-2 pt-5">
+          <h3 className="h3 text-text-normal">성별</h3>
+          <div className="flex gap-4">
+            <Controller
+              name="gender"
+              control={control}
+              rules={{ required: true }}
+              render={({ field }) => (
+                <Radio
+                  label="남자"
+                  value="MALE"
+                  checked={field.value === 'MALE'}
+                  onChange={(e) => field.onChange(e.target.value)}
+                />
+              )}
+            />
+            <Controller
+              name="gender"
+              control={control}
+              rules={{ required: true }}
+              render={({ field }) => (
+                <Radio
+                  label="여자"
+                  value="FEMALE"
+                  checked={field.value === 'FEMALE'}
+                  onChange={(e) => field.onChange(e.target.value)}
+                />
+              )}
+            />
+          </div>
+        </div>
+
+        {/* 생년월일 선택 */}
+        <div className="space-y-2 pt-5">
+          <h3 className="h3 text-text-normal">생년월일</h3>
+          <div className="flex gap-2">
+            <Controller
+              name="birthYear"
+              control={control}
+              rules={{ required: true }}
+              render={({ field }) => {
+                const currentYear = new Date().getFullYear()
+                const startYear = 1900
+                const yearRange = currentYear - startYear + 1
+                return (
+                  <Dropdown
+                    options={Array.from({ length: yearRange }, (_, i) => ({
+                      label: `${currentYear - i}년`,
+                      value: `${currentYear - i}`,
+                    }))}
+                    value={field.value}
+                    onChange={field.onChange}
+                    placeholder="년"
+                  />
+                )
+              }}
+            />
+            <Controller
+              name="birthMonth"
+              control={control}
+              rules={{ required: true }}
+              render={({ field }) => (
+                <Dropdown
+                  options={Array.from({ length: 12 }, (_, i) => ({
+                    label: `${i + 1}월`,
+                    value: `${i + 1}`.padStart(2, '0'),
+                  }))}
+                  value={field.value}
+                  onChange={field.onChange}
+                  placeholder="월"
+                />
+              )}
+            />
+            <Controller
+              name="birthDay"
+              control={control}
+              rules={{ required: true }}
+              render={({ field }) => (
+                <Dropdown
+                  options={Array.from({ length: 31 }, (_, i) => ({
+                    label: `${i + 1}일`,
+                    value: `${(i + 1).toString().padStart(2, '0')}`,
+                  }))}
+                  value={field.value}
+                  onChange={field.onChange}
+                  placeholder="일"
+                />
+              )}
+            />
+          </div>
+        </div>
       </div>
 
       <Button
