@@ -1,5 +1,6 @@
 'use client'
-import { getUserDetail, updateUserDetail } from '@/api/user'
+import { authKeys, updateUserDetail } from '@/api/auth'
+import { getUserDetail } from '@/api/user'
 import GoogleCircle from '@/assets/images/login/GoogleCircle.svg'
 import KakaoCircle from '@/assets/images/login/KakaoCircle.svg'
 import NaverCircle from '@/assets/images/login/NaverCircle.svg'
@@ -76,39 +77,6 @@ function InfoRow({
   )
 }
 
-/*
-function AddressAndRequestBox({
-  addressLines,
-  request,
-}: {
-  addressLines: string[]
-  request: string
-}) {
-  const isAddressEmpty = !addressLines.some((line) => line)
-
-  return (
-    <div className={infoBoxGrayClass}>
-      <div className="flex items-start gap-2">
-        <span className={infoLabelClass}>책 받을 주소</span>
-        <div className={infoValueClass}>
-          {isAddressEmpty ? (
-            <span className="text-error">
-              스캔한 책을 돌려받을 주소를 등록해주세요.
-            </span>
-          ) : (
-            addressLines.map((line, idx) => line && <div key={idx}>{line}</div>)
-          )}
-        </div>
-      </div>
-      <div className="flex items-center gap-2">
-        <span className={infoLabelClass}>배송요청사항</span>
-        <span className={infoValueClass}>{request}</span>
-      </div>
-    </div>
-  )
-}
-*/
-
 const UserPage = () => {
   const [emailConsent, setEmailConsent] = useState(false)
   const [smsConsent, setSmsConsent] = useState(false)
@@ -136,6 +104,8 @@ const UserPage = () => {
         delivery_request: userDetail.delivery_request,
         is_receive_email: email,
         is_receive_sms: sms,
+        gender: userDetail.gender,
+        birth: userDetail.birth,
       }
 
       const res = await updateUserDetail(requestBody)
@@ -143,7 +113,7 @@ const UserPage = () => {
       return res
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['userDetail'] })
+      queryClient.invalidateQueries({ queryKey: [authKeys.detail()] })
     },
     onError: () => {
       showToast('수신동의 설정에 실패했습니다.')

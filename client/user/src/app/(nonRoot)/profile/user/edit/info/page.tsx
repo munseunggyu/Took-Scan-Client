@@ -1,5 +1,5 @@
 'use client'
-import { updateUserDetail } from '@/api'
+import { useUpdateUserDetail } from '@/api/auth/mutations'
 import { getUserDetail } from '@/api/user'
 import { DeliveryRequestModal } from '@/app/(nonRoot)/apply/_components/Modal/DeliveryRequest'
 import { AddressSection, EmailSection, PhoneSection } from '@/components'
@@ -10,7 +10,7 @@ import type {
 } from '@/types/book'
 import { INITIAL_SHIPPING_INFO } from '@/types/book'
 import { useQuery } from '@tanstack/react-query'
-import { Button } from '@tookscan/components'
+import { Button, Loading } from '@tookscan/components'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -36,6 +36,7 @@ const getInitialFormInfo = (): ShippingInfoType => ({
 const EditInfoPage = () => {
   const router = useRouter()
   const { showToast } = useToast()
+  const { mutateAsync: updateUserDetail } = useUpdateUserDetail()
   const { open: openSheet, close: closeSheet } = useBottomSheet()
   const [deliveryRequest, setDeliveryRequest] = useState('')
   const isDirectInput = deliveryRequest === '직접 입력'
@@ -128,7 +129,7 @@ const EditInfoPage = () => {
       is_receive_sms: userDetail.is_receive_sms ?? false,
       delivery_request: deliveryRequest,
       gender: userDetail?.gender,
-      birth: userDetail?.birth?.split('.')?.join('-'),
+      birth: userDetail?.birth,
     }
 
     // 주소가 모두 비어있지 않으면 address 포함
@@ -155,7 +156,7 @@ const EditInfoPage = () => {
     router.push('/profile/user')
   }
 
-  if (isLoading) return <div>로딩중...</div>
+  if (isLoading) return <Loading />
 
   return (
     <FormProvider {...methods}>
