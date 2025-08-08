@@ -1,3 +1,4 @@
+import { ACCESS_TOKEN_NAME, REFRESH_TOKEN_NAME } from '@/utils/constants'
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
 
@@ -9,14 +10,14 @@ export async function DELETE() {
     { message: 'Token deleted' },
     { status: 200 }
   )
-  if (cookieStore.get('access_token')) {
-    cookieStore.delete('access_token')
+  if (cookieStore.get(ACCESS_TOKEN_NAME)) {
+    cookieStore.delete(ACCESS_TOKEN_NAME)
   }
-  if (cookieStore.get('refresh_token')) {
-    cookieStore.delete('refresh_token')
+  if (cookieStore.get(REFRESH_TOKEN_NAME)) {
+    cookieStore.delete(REFRESH_TOKEN_NAME)
   }
-  response.cookies.delete('access_token')
-  response.cookies.delete('refresh_token')
+  response.cookies.delete(ACCESS_TOKEN_NAME)
+  response.cookies.delete(REFRESH_TOKEN_NAME)
 
   return response
 }
