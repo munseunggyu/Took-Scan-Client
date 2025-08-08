@@ -1,8 +1,9 @@
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
+import { ACCESS_TOKEN_NAME } from './utils/constants'
 
 export async function middleware(req: NextRequest) {
-  const accessToken = req.cookies.get('access_token')?.value
+  const accessToken = req.cookies.get(ACCESS_TOKEN_NAME)?.value
   const { pathname } = req.nextUrl
 
   const protectedRoutes = ['/profile', '/apply']
