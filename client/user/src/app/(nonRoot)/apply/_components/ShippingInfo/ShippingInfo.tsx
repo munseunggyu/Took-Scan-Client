@@ -11,7 +11,8 @@ import type {
   ShippingInfo as ShippingInfoType,
 } from '@/types/book'
 
-import { getUserDetail, updateUserDetail } from '@/api/user'
+import { updateUserDetail } from '@/api/auth'
+import { getUserDetail } from '@/api/user'
 import { useOrderMutation } from '@/app/(nonRoot)/apply/_hooks/useOrderMutation'
 import type { UserDetailFetchRequest } from '@/types/api/user'
 import { INITIAL_SHIPPING_INFO } from '@/types/book'

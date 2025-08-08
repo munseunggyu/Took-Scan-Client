@@ -142,7 +142,7 @@ export function OrderUserInfo({ goToNextStep }: Props) {
       delivery_request: request,
       address: address,
       gender: userDetail?.gender,
-      birth: userDetail?.birth?.split('.')?.join('-'),
+      birth: userDetail?.birth,
     }
     await updateUserDetail(requestBody)
   }

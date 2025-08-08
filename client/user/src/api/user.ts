@@ -1,6 +1,4 @@
 import type {
-  UserDetailFetchRequest,
-  UserDetailFetchRes,
   UserDetailRes,
   testEmailRes,
   testPWRes,
@@ -15,11 +13,6 @@ export const getUserDetail = async (): Promise<
   const result: UserDetailRes = await response.json()
   return result?.data ?? null
 }
-
-export const updateUserDetail = async (
-  requestBody: UserDetailFetchRequest
-): Promise<UserDetailFetchRes> =>
-  httpInstance.put('users', { json: requestBody }).json()
 
 export const testPW = async (password: string): Promise<testPWRes> =>
   httpInstance.post('auth/verification/password', { json: { password } }).json()
