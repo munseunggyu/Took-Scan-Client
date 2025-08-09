@@ -174,6 +174,7 @@ export const Statics = () => {
         spring_count: acc.spring_count + stat.spring_count,
         raw_count: acc.raw_count + stat.raw_count,
         discarded_count: acc.discarded_count + stat.discarded_count,
+        // 평균값들도 집계
         spring_average_page_count:
           acc.spring_average_page_count + stat.spring_average_page_count,
         raw_average_page_count:
@@ -205,7 +206,7 @@ export const Statics = () => {
       }
     )
 
-    // 평균 계산
+    // 평균값 계산
     const statCount = stats.length
     const avgSpringPages =
       statCount > 0 ? totalStats.spring_average_page_count / statCount : 0
@@ -232,19 +233,19 @@ export const Statics = () => {
 
     // 각 기준별 복원 옵션 분할
     const getOptionCounts = (total: number) => {
-      if (total === 0) return { spring: 0, raw: 0, none: 0 }
+      if (total === 0) return { spring: 0, raw: 0, discarded: 0 }
 
-      const totalOptions = springCount + rawCount + discardedCount
-      if (totalOptions === 0) return { spring: 0, raw: 0, none: 0 }
+      const totalRecoveryCount = springCount + rawCount + discardedCount
+      if (totalRecoveryCount === 0) return { spring: 0, raw: 0, discarded: 0 }
 
-      const springRatio = springCount / totalOptions
-      const rawRatio = rawCount / totalOptions
-      const discardedRatio = discardedCount / totalOptions
+      const springRatio = springCount / totalRecoveryCount
+      const rawRatio = rawCount / totalRecoveryCount
+      const discardedRatio = discardedCount / totalRecoveryCount
 
       return {
         spring: Math.round(springRatio * total),
         raw: Math.round(rawRatio * total),
-        none: Math.round(discardedRatio * total),
+        discarded: Math.round(discardedRatio * total),
       }
     }
 
@@ -262,9 +263,9 @@ export const Statics = () => {
           avgPrice: Math.round(avgSpringPrice),
         },
         none: {
-          count: appliedOptions.none,
-          books: appliedOptions.none,
-          pages: Math.round(appliedOptions.none * avgDiscardPages),
+          count: appliedOptions.discarded,
+          books: appliedOptions.discarded,
+          pages: Math.round(appliedOptions.discarded * avgDiscardPages),
           avgPages: Math.round(avgDiscardPages),
           avgPrice: Math.round(avgDiscardPrice),
         },
@@ -286,9 +287,9 @@ export const Statics = () => {
           avgPrice: Math.round(avgSpringPrice),
         },
         none: {
-          count: arrivedOptions.none,
-          books: arrivedOptions.none,
-          pages: Math.round(arrivedOptions.none * avgDiscardPages),
+          count: arrivedOptions.discarded,
+          books: arrivedOptions.discarded,
+          pages: Math.round(arrivedOptions.discarded * avgDiscardPages),
           avgPages: Math.round(avgDiscardPages),
           avgPrice: Math.round(avgDiscardPrice),
         },
@@ -310,9 +311,9 @@ export const Statics = () => {
           avgPrice: Math.round(avgSpringPrice),
         },
         none: {
-          count: completedOptions.none,
-          books: completedOptions.none,
-          pages: Math.round(completedOptions.none * avgDiscardPages),
+          count: completedOptions.discarded,
+          books: completedOptions.discarded,
+          pages: Math.round(completedOptions.discarded * avgDiscardPages),
           avgPages: Math.round(avgDiscardPages),
           avgPrice: Math.round(avgDiscardPrice),
         },
