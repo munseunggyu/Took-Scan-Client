@@ -48,10 +48,6 @@ export default function CustomerEditPage() {
     router.push('/customers/customersList')
   }
 
-  const handleEdit = () => {
-    router.push(`/customers/${customerId}/edit`)
-  }
-
   const onBack = () => {
     router.back()
   }
@@ -174,7 +170,7 @@ export default function CustomerEditPage() {
                     회원상태
                   </div>
                   <div className="flex-1 bg-white px-3 py-3 text-base text-gray-800">
-                    {customer.deleted_at ? '탈퇴 회원' : '정상 회원'}
+                    {customer.is_deleted ? '탈퇴 회원' : '정상 회원'}
                   </div>
                 </div>
                 <div className="flex">
@@ -269,7 +265,7 @@ export default function CustomerEditPage() {
                 <div className="flex gap-x-2">
                   <Controller
                     control={control}
-                    rules={{ required: true }}
+                    rules={{ required: !!customer.address?.zone_code }}
                     name="address.zone_code"
                     render={({ field }) => (
                       <InputField {...field} placeholder="우편번호" disabled />
@@ -278,7 +274,7 @@ export default function CustomerEditPage() {
 
                   <Controller
                     control={control}
-                    rules={{ required: true }}
+                    rules={{ required: !!customer.address?.address_name }}
                     name="address.address_name"
                     render={({ field }) => (
                       <InputField {...field} placeholder="주소 입력" disabled />
@@ -423,7 +419,6 @@ export default function CustomerEditPage() {
               size="md"
               className="w-[116px]"
               type="submit"
-              onClick={handleEdit}
             >
               저장
             </AdminButton>
