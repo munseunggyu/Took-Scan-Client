@@ -19,8 +19,8 @@ export const InfoCard = ({
   children,
 }: InfoCardProps) => {
   return (
-    <div className="bg-whiteshadow-lg w-full overflow-hidden rounded-xl">
-      <div className="bg-blue-primary flex items-start gap-3 px-4 py-3 text-white">
+    <div className="w-full rounded-xl">
+      <div className="bg-blue-primary flex items-start gap-3 rounded-t-xl px-4 py-3 text-white">
         {step && (
           <span className="text-blue-primary h3 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-white">
             {step}
@@ -40,7 +40,7 @@ export const InfoCard = ({
             />
           )}
         </div>
-        <div className="border-blue-primary-20% border-[1px] px-4 py-6">
+        <div className="border-blue-primary-20% rounded-b-xl border-[1px] bg-white px-4 py-6">
           {listItems ? (
             <ul className="body2 space-y-1.5">
               {listItems.map((item, index) => (
