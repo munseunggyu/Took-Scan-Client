@@ -116,6 +116,7 @@ const AddItemForm = ({ onAddItem, defaultValues }: AddItemFormProps) => {
   const name = watch('name')
   const page = watch('page') || 0
   const recoveryOption = watch('recovery_option')
+  const isOcrEnabled = watch('is_ocr_enabled')
 
   const recoveryPrice =
     RESTORE_OPTIONS.find((option) => option.type === recoveryOption)?.price || 0
@@ -306,7 +307,7 @@ const AddItemForm = ({ onAddItem, defaultValues }: AddItemFormProps) => {
             onCancel={router.back}
             disabled={!isValid}
             cancelText="취소"
-            confirmText={`${(page * PRICE_PER_PAGE + recoveryPrice + page * PRICE_PRE_OCR_PRICE).toLocaleString()}원 담기`}
+            confirmText={`${(page * PRICE_PER_PAGE + recoveryPrice + (isOcrEnabled ? page * PRICE_PRE_OCR_PRICE : 0)).toLocaleString()}원 담기`}
           />
         </div>
       </form>

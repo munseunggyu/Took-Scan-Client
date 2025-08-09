@@ -22,22 +22,25 @@ export default function ConfirmBottomSheet({
 
   return (
     <div>
-      <div className="px-8 pb-12 pt-8">
+      <div className="p-8">
         <p className="h1 mb-4 whitespace-pre text-black">{title}</p>
         <p className="body2 text-black">{description}</p>
       </div>
-      <div className="flex">
-        <button
+      <div className="flex gap-2 px-6 py-5">
+        <Button
           type="button"
-          className="bg-blue-shadow text-blue-primary flex h-[70px] w-full items-center justify-center"
+          size="md"
+          className="w-full"
+          variant="secondary"
           onClick={closeSheet}
         >
           <span className="h2"> {cancelText} </span>
-        </button>
+        </Button>
         <Button
           type="button"
+          size="md"
+          className="w-full"
           variant="primary"
-          className="h-[70px] w-full rounded-none"
           onClick={onConfirm}
         >
           <span className="h2">{confirmText}</span>
