@@ -120,6 +120,7 @@ export const useOrderListFilter = ({
         title="조회 기간"
         searchValue={searchParams.searchDuration}
         onClick={handleOrderDateFilter}
+        onClose={close}
       />
     )
   }
@@ -136,6 +137,7 @@ export const useOrderListFilter = ({
         onClick={(value) => {
           handleOrderStatusFilter(value as OrderStatus)
         }}
+        onClose={close}
       />
     )
   }
