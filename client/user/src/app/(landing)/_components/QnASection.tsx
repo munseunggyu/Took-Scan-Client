@@ -75,7 +75,7 @@ export default function QnASection() {
         {/* 더 알아보기 링크 */}
         <div className="mt-8 flex w-full justify-end text-right">
           <Link
-            href="/introduce/faq"
+            href="/introduce/faq?tab=faq"
             className="btn2 flex items-center gap-1 text-white hover:text-gray-300"
           >
             더 알아보기

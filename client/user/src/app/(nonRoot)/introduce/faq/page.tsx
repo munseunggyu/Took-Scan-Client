@@ -1,3 +1,5 @@
+'use client'
+
 import { AccordionItem } from '@/components/common/Accordion'
 
 const faqData = [
