@@ -2,7 +2,7 @@ import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
 
 const isLocal = process.env.NEXT_PUBLIC_IS_LOCAL === 'true'
-const nodeEnv = process.env.NODE_ENV
+const nodeEnv = process.env.NEXT_PUBLIC_APP_ENV
 
 let accessToken: string | undefined
 let refreshToken: string | undefined

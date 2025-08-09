@@ -2,7 +2,7 @@ import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 
 const isLocal = process.env.NEXT_PUBLIC_IS_LOCAL === 'true'
-const nodeEnv = process.env.NODE_ENV
+const nodeEnv = process.env.NEXT_PUBLIC_APP_ENV
 
 export async function middleware(req: NextRequest) {
   let accessToken: string | undefined
