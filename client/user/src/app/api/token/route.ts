@@ -1,6 +1,25 @@
-import { ACCESS_TOKEN_NAME, REFRESH_TOKEN_NAME } from '@/utils/constants'
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
+
+const isLocal = process.env.NEXT_PUBLIC_IS_LOCAL === 'true'
+const nodeEnv = process.env.NEXT_PUBLIC_APP_ENV
+
+let accessToken: string | undefined
+let refreshToken: string | undefined
+
+if (isLocal) {
+  accessToken = 'local_access_token'
+  refreshToken = 'local_refresh_token'
+} else if (nodeEnv === 'development') {
+  accessToken = 'dev_access_token'
+  refreshToken = 'dev_refresh_token'
+} else if (nodeEnv === 'production') {
+  accessToken = 'prod_access_token'
+  refreshToken = 'prod_refresh_token'
+} else {
+  accessToken = 'access_token'
+  refreshToken = 'refresh_token'
+}
 
 // token 삭제
 export async function DELETE() {
@@ -10,14 +29,14 @@ export async function DELETE() {
     { message: 'Token deleted' },
     { status: 200 }
   )
-  if (cookieStore.get(ACCESS_TOKEN_NAME)) {
-    cookieStore.delete(ACCESS_TOKEN_NAME)
+  if (cookieStore.get(accessToken)) {
+    cookieStore.delete(accessToken)
   }
-  if (cookieStore.get(REFRESH_TOKEN_NAME)) {
-    cookieStore.delete(REFRESH_TOKEN_NAME)
+  if (cookieStore.get(refreshToken)) {
+    cookieStore.delete(refreshToken)
   }
-  response.cookies.delete(ACCESS_TOKEN_NAME)
-  response.cookies.delete(REFRESH_TOKEN_NAME)
+  response.cookies.delete(accessToken)
+  response.cookies.delete(refreshToken)
 
   return response
 }

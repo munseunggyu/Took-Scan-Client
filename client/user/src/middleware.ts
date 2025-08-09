@@ -1,9 +1,21 @@
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
-import { ACCESS_TOKEN_NAME } from './utils/constants'
+
+const isLocal = process.env.NEXT_PUBLIC_IS_LOCAL === 'true'
+const nodeEnv = process.env.NEXT_PUBLIC_APP_ENV
 
 export async function middleware(req: NextRequest) {
-  const accessToken = req.cookies.get(ACCESS_TOKEN_NAME)?.value
+  let accessToken: string | undefined
+  if (isLocal) {
+    accessToken = req.cookies.get('local_access_token')?.value
+  } else if (nodeEnv === 'development') {
+    accessToken = req.cookies.get('dev_access_token')?.value
+  } else if (nodeEnv === 'production') {
+    accessToken = req.cookies.get('prod_access_token')?.value
+  } else {
+    accessToken = req.cookies.get('access_token')?.value
+  }
+
   const { pathname } = req.nextUrl
 
   const protectedRoutes = ['/profile', '/apply']
