@@ -1,6 +1,26 @@
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
 
+const isLocal = process.env.NEXT_PUBLIC_IS_LOCAL === 'true'
+const nodeEnv = process.env.NODE_ENV
+
+let accessToken: string | undefined
+let refreshToken: string | undefined
+
+if (isLocal) {
+  accessToken = 'local_access_token'
+  refreshToken = 'local_refresh_token'
+} else if (nodeEnv === 'development') {
+  accessToken = 'dev_access_token'
+  refreshToken = 'dev_refresh_token'
+} else if (nodeEnv === 'production') {
+  accessToken = 'prod_access_token'
+  refreshToken = 'prod_refresh_token'
+} else {
+  accessToken = 'access_token'
+  refreshToken = 'refresh_token'
+}
+
 // token 삭제
 export async function DELETE() {
   //   cookie에 존재하는 token 모두 삭제
@@ -9,14 +29,14 @@ export async function DELETE() {
     { message: 'Token deleted' },
     { status: 200 }
   )
-  if (cookieStore.get('access_token')) {
-    cookieStore.delete('access_token')
+  if (cookieStore.get(accessToken)) {
+    cookieStore.delete(accessToken)
   }
-  if (cookieStore.get('refresh_token')) {
-    cookieStore.delete('refresh_token')
+  if (cookieStore.get(refreshToken)) {
+    cookieStore.delete(refreshToken)
   }
-  response.cookies.delete('access_token')
-  response.cookies.delete('refresh_token')
+  response.cookies.delete(accessToken)
+  response.cookies.delete(refreshToken)
 
   return response
 }
