@@ -292,6 +292,12 @@ export interface Statistic {
   discarded_count: number
   spring_count: number
   raw_count: number
+  spring_average_page_count: number
+  raw_average_page_count: number
+  discard_average_page_count: number
+  spring_average_document_price: number
+  raw_average_document_price: number
+  discard_average_document_price: number
 }
 
 export interface StatisticsApiResponse {
