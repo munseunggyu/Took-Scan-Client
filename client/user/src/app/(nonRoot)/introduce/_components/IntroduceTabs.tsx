@@ -2,8 +2,8 @@
 
 import { useIsMobile } from '@tookscan/hooks'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { useRef, useState } from 'react'
+import { usePathname, useSearchParams } from 'next/navigation'
+import { useRef, useState, useEffect } from 'react'
 
 const tabs = [
   { path: '/introduce', name: '서비스 소개' },
@@ -14,12 +14,28 @@ const tabs = [
 
 export const IntroduceTabs = () => {
   const pathname = usePathname()
+  const searchParams = useSearchParams()
   useIsMobile()
 
   const scrollRef = useRef<HTMLDivElement>(null)
   const [isDragging, setIsDragging] = useState(false)
   const [startX, setStartX] = useState(0)
   const [scrollLeft, setScrollLeft] = useState(0)
+
+  // tab=faq 파라미터가 있을 때 자동으로 FAQ 탭으로 스크롤
+  useEffect(() => {
+    const tab = searchParams.get('tab')
+    if (tab === 'faq' && scrollRef.current) {
+      // FAQ 탭의 위치를 찾아서 스크롤
+      const faqTabIndex = tabs.findIndex((tab) => tab.path === '/introduce/faq')
+      if (faqTabIndex !== -1) {
+        // 탭 너비와 패딩을 고려하여 스크롤 위치 계산
+        const tabWidth = 120 // 대략적인 탭 너비 (px)
+        const scrollPosition = faqTabIndex * tabWidth
+        scrollRef.current.scrollLeft = scrollPosition
+      }
+    }
+  }, [searchParams])
 
   const onMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!scrollRef.current) return

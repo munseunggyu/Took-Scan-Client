@@ -1,3 +1,5 @@
+'use client'
+
 import { AccordionItem } from '@/components/common/Accordion'
 
 const faqData = [
@@ -56,7 +58,7 @@ const faqData = [
 const FaqPage = () => {
   return (
     <div className="w-full bg-white px-4 py-8">
-      <div className="space-y-4">
+      <div className="space-y-2">
         <h2 className="h1 text-text-normal">자주 묻는 질문</h2>
         {faqData.map((item, index) => (
           <AccordionItem key={index} question={item.question}>

@@ -6,18 +6,20 @@ interface Props {
   title: string
   searchValue: string
   onClick: (value: string) => void
+  onClose: () => void
 }
 export const OrderFilterBottomSheetContainer = ({
   options,
   title,
   searchValue,
   onClick,
+  onClose,
 }: Props) => {
   return (
     <div className="flex w-full flex-col overflow-hidden rounded-t-[20px] bg-white p-5">
       <div className="h1 mb-5 flex w-full justify-between px-1">
         <span>{title}</span>
-        <button onClick={close}>
+        <button onClick={onClose}>
           <Icon id="close" width={16} height={16} />
         </button>
       </div>

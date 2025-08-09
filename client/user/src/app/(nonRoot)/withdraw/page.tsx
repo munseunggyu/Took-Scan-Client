@@ -146,21 +146,24 @@ export default function WithdrawPage() {
       <div className="absolute inset-0 bg-black/50" />
       {/* 모달 본문 */}
       <div className="relative flex h-full flex-1 flex-col overflow-y-auto bg-white pb-32">
-        <div className="flex items-center justify-between border-b px-4 py-3">
-          <span className="h2 text-text-normal flex w-full justify-center font-semibold">
+        <div className="flex items-center border-b px-4 py-3">
+          <div className="flex-1" />
+          <span className="h2 text-text-normal font-semibold">
             회원 탈퇴 확인
           </span>
-          <button
-            onClick={() => window.history.back()}
-            className="rounded-lg p-2 hover:bg-gray-100"
-          >
-            <Icon
-              id="close"
-              className="text-text-normal"
-              width={20}
-              height={20}
-            />
-          </button>
+          <div className="flex flex-1 justify-end">
+            <button
+              onClick={() => window.history.back()}
+              className="rounded-lg p-2 hover:bg-gray-100"
+            >
+              <Icon
+                id="close"
+                className="text-text-normal"
+                width={20}
+                height={20}
+              />
+            </button>
+          </div>
         </div>
         <div className="flex flex-1 flex-col gap-6 px-6 py-8">
           <div className="flex flex-col gap-1">

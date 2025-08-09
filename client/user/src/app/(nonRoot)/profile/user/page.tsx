@@ -7,10 +7,12 @@ import NaverCircle from '@/assets/images/login/NaverCircle.svg'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Checkbox, Icon } from '@tookscan/components'
 import { ToggleButton } from '@tookscan/components/ui/ToggleButton'
+import { useModal } from '@tookscan/hooks'
 import { useToast } from '@tookscan/hooks'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import { additionalTerm } from '@/components/Terms'
 
 const getNowString = () => {
   const now = new Date()
@@ -83,6 +85,7 @@ const UserPage = () => {
   const router = useRouter()
   const { showToast } = useToast()
   const queryClient = useQueryClient()
+  const { openModal, closeModal, setFullScreen } = useModal()
 
   const { data: userDetail } = useQuery({
     queryKey: ['userDetail'],
@@ -208,6 +211,41 @@ const UserPage = () => {
 
   const provider = userDetail?.provider ?? 'DEFAULT'
 
+  const openAdditionalTermModal = () => {
+    setFullScreen(true)
+    openModal(
+      <div role="dialog" aria-labelledby="modal-title" className="z-[100001]">
+        <h3 id="modal-title" className="h3 flex items-center px-5 py-4">
+          <span className="relative top-[1.5px] truncate">약관 상세</span>
+          <button
+            type="button"
+            className="ml-auto"
+            onClick={() => {
+              closeModal()
+              setFullScreen(false)
+            }}
+          >
+            <Icon
+              id="close"
+              className="text-text-normal"
+              width={20}
+              height={20}
+            />
+          </button>
+        </h3>
+
+        <div className="my-8 flex h-[calc(100vh-118px)] flex-col gap-4 overflow-y-scroll px-4 text-[#504D4D]">
+          <div className="flex flex-col gap-2">
+            <span className="btn1">{additionalTerm.title}</span>
+          </div>
+          <div className="body2 flex h-full flex-col gap-4">
+            {additionalTerm.content}
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div>
       <div className="flex w-full flex-col gap-8 bg-white px-6 py-8">
@@ -322,7 +360,11 @@ const UserPage = () => {
         <div className="rounded bg-white p-4">
           <div className="text-text-normal body2 mb-2 flex flex-row items-center gap-2">
             [선택] 광고 및 이벤트 목적의 개인정보 수집 및 이용 동의
-            <button className="flex">
+            <button
+              className="flex"
+              type="button"
+              onClick={openAdditionalTermModal}
+            >
               <Icon id="vector" width={7} height={14} />
             </button>
           </div>

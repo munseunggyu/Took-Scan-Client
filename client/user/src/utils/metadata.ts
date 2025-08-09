@@ -17,7 +17,7 @@ export async function generateMetadata() {
       description: '무거운 전공책, 툭! 하고 PDF로 가볍게',
       metadataBase: new URL('https://tookscan.com'),
       url: 'https://tookscan.com',
-      images: ['/images/tookscan-thumbnail.png'],
+      images: ['/images/thumbnail.png'],
       locale: 'ko_KR',
     },
     twitter: {
@@ -25,7 +25,7 @@ export async function generateMetadata() {
       title: '툭스캔 | 비대면 PDF스캔의 새로운 기준',
       description: '무거운 전공책, 툭! 하고 PDF로 가볍게',
       metadataBase: new URL('https://tookscan.com'),
-      images: ['/images/tookscan-thumbnail.png'],
+      images: ['/images/thumbnail.png'],
     },
     robots: {
       index: true,
