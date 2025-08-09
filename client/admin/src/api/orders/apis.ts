@@ -306,6 +306,17 @@ export interface StatisticsApiResponse {
     today_visitant_count: number
     today_page_view_count: number
     statistics: Statistic[]
+    total_statistics: {
+      discarded_count: number
+      spring_count: number
+      raw_count: number
+      spring_average_page_count: number
+      raw_average_page_count: number
+      discard_average_page_count: number
+      spring_average_document_price: number
+      raw_average_document_price: number
+      discard_average_document_price: number
+    }
   }
   error?: {
     code: number

@@ -165,71 +165,36 @@ export const Statics = () => {
       }
     }
 
-    // 통계 데이터 집계
-    const totalStats = stats.reduce(
-      (acc, stat) => ({
-        applied_count: acc.applied_count + stat.applied_count,
-        arrived_count: acc.arrived_count + stat.arrived_count,
-        completed_count: acc.completed_count + stat.completed_count,
-        spring_count: acc.spring_count + stat.spring_count,
-        raw_count: acc.raw_count + stat.raw_count,
-        discarded_count: acc.discarded_count + stat.discarded_count,
-        // 평균값들도 집계
-        spring_average_page_count:
-          acc.spring_average_page_count + stat.spring_average_page_count,
-        raw_average_page_count:
-          acc.raw_average_page_count + stat.raw_average_page_count,
-        discard_average_page_count:
-          acc.discard_average_page_count + stat.discard_average_page_count,
-        spring_average_document_price:
-          acc.spring_average_document_price +
-          stat.spring_average_document_price,
-        raw_average_document_price:
-          acc.raw_average_document_price + stat.raw_average_document_price,
-        discard_average_document_price:
-          acc.discard_average_document_price +
-          stat.discard_average_document_price,
-      }),
-      {
-        applied_count: 0,
-        arrived_count: 0,
-        completed_count: 0,
-        spring_count: 0,
-        raw_count: 0,
-        discarded_count: 0,
-        spring_average_page_count: 0,
-        raw_average_page_count: 0,
-        discard_average_page_count: 0,
-        spring_average_document_price: 0,
-        raw_average_document_price: 0,
-        discard_average_document_price: 0,
-      }
-    )
+    const totalStats = data?.data?.total_statistics || {
+      spring_count: 0,
+      raw_count: 0,
+      discarded_count: 0,
+      spring_average_page_count: 0,
+      raw_average_page_count: 0,
+      discard_average_page_count: 0,
+      spring_average_document_price: 0,
+      raw_average_document_price: 0,
+      discard_average_document_price: 0,
+    }
 
-    // 평균값 계산
-    const statCount = stats.length
-    const avgSpringPages =
-      statCount > 0 ? totalStats.spring_average_page_count / statCount : 0
-    const avgRawPages =
-      statCount > 0 ? totalStats.raw_average_page_count / statCount : 0
-    const avgDiscardPages =
-      statCount > 0 ? totalStats.discard_average_page_count / statCount : 0
-    const avgSpringPrice =
-      statCount > 0 ? totalStats.spring_average_document_price / statCount : 0
-    const avgRawPrice =
-      statCount > 0 ? totalStats.raw_average_document_price / statCount : 0
-    const avgDiscardPrice =
-      statCount > 0 ? totalStats.discard_average_document_price / statCount : 0
+    // 각 기준별 총 주문 수 (statistics 배열에서 집계)
+    const appliedTotal = stats.reduce(
+      (sum, stat) => sum + stat.applied_count,
+      0
+    )
+    const arrivedTotal = stats.reduce(
+      (sum, stat) => sum + stat.arrived_count,
+      0
+    )
+    const completedTotal = stats.reduce(
+      (sum, stat) => sum + stat.completed_count,
+      0
+    )
 
     // 복원 옵션별 분할 (스프링, 낱장, 받지 않음)
     const springCount = totalStats.spring_count
     const rawCount = totalStats.raw_count
     const discardedCount = totalStats.discarded_count
-
-    // 각 기준별 총 주문 수
-    const appliedTotal = totalStats.applied_count
-    const arrivedTotal = totalStats.arrived_count
-    const completedTotal = totalStats.completed_count
 
     // 각 기준별 복원 옵션 분할
     const getOptionCounts = (total: number) => {
@@ -252,6 +217,14 @@ export const Statics = () => {
     const appliedOptions = getOptionCounts(appliedTotal)
     const arrivedOptions = getOptionCounts(arrivedTotal)
     const completedOptions = getOptionCounts(completedTotal)
+
+    // 서버에서 제공하는 평균값 직접 사용
+    const avgSpringPages = totalStats.spring_average_page_count
+    const avgRawPages = totalStats.raw_average_page_count
+    const avgDiscardPages = totalStats.discard_average_page_count
+    const avgSpringPrice = totalStats.spring_average_document_price
+    const avgRawPrice = totalStats.raw_average_document_price
+    const avgDiscardPrice = totalStats.discard_average_document_price
 
     return {
       applyCompleted: {
