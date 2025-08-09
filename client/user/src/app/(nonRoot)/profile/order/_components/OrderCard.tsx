@@ -27,7 +27,6 @@ export const OrderCard = ({ data, customerKey }: OrderCardProps) => {
   const handlePayment = () => {
     openModal(
       <CheckoutPage
-        orderId={data.id}
         orderName={data.documents[0].name}
         orderNumber={data.order_number}
         paymentTotal={data.payment_total}
