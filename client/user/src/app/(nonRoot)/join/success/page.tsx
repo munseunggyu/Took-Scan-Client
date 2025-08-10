@@ -29,12 +29,8 @@ const SuccessPage = () => {
           width={253}
           className="mx-auto mb-8"
         />
-        <Link
-          href="/apply"
-         
-        >
-         
-         <Image src={GoOrder} alt="searching" className="w-full" />
+        <Link href="/apply">
+          <Image src={GoOrder} alt="searching" className="mb-4 w-full" />
         </Link>
         <Link href="/introduce/howTouse">
           <Image src={Method} alt="searching" className="w-full" />
