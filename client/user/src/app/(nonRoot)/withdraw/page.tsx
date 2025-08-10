@@ -56,30 +56,35 @@ export default function WithdrawPage() {
 
       const orders = data.orders
 
-      // 취소 가능한 상태 (APPLY_COMPLETED, PAYMENT_WAITING, PAYMENT_COMPLETED)
-      const cancelableOrders = orders.filter((order) =>
-        ['APPLY_COMPLETED', 'PAYMENT_WAITING', 'COMPANY_ARRIVED'].includes(
-          order.order_status
-        )
+      // 취소 가능한 상태 (APPLY_COMPLETED만)
+      const cancelableOrders = orders.filter(
+        (order) => order.order_status === 'APPLY_COMPLETED'
       )
 
-      // 탈퇴 불가능한 상태 (COMPANY_ARRIVED, SCAN_IN_PROGRESS, RECOVERY_IN_PROGRESS, POST_WAITING)
+      // 탈퇴 불가능한 상태 (COMPANY_ARRIVED, PAYMENT_WAITING, PAYMENT_COMPLETED, SCAN_IN_PROGRESS, SCAN_COMPLETED, RECOVERY_IN_PROGRESS)
       const inProgressOrders = orders.filter((order) =>
-        ['PAYMENT_COMPLETED', 'SCAN_IN_PROGRESS', 'SCAN_COMPLETED'].includes(
-          order.order_status
-        )
+        [
+          'COMPANY_ARRIVED',
+          'PAYMENT_WAITING',
+          'PAYMENT_COMPLETED',
+          'SCAN_IN_PROGRESS',
+          'SCAN_COMPLETED',
+          'RECOVERY_IN_PROGRESS',
+        ].includes(order.order_status)
       )
 
-      // 배송 확인 필요한 상태 (ALL_COMPLETED, RECOVERY_IN_PROGRESS, POST_WAITING)
+      // 배송 확인 필요한 상태 (POST_WAITING, ALL_COMPLETED)
       const completedOrders = orders.filter((order) =>
-        ['ALL_COMPLETED', 'RECOVERY_IN_PROGRESS', 'POST_WAITING'].includes(
-          order.order_status
-        )
+        ['POST_WAITING', 'ALL_COMPLETED'].includes(order.order_status)
       )
 
-      // 상태별 분기
-      if (cancelableOrders.length > 0) {
-        // 취소 가능한 주문이 있음
+      // 우선순위에 따른 상태별 분기
+      if (inProgressOrders.length > 0) {
+        // 1순위: 진행중인 작업이 있어 탈퇴 불가능
+        openSheet(<WithdrawNotAllowedModal onClose={closeSheet} />)
+        return
+      } else if (cancelableOrders.length > 0) {
+        // 2순위: 취소 가능한 주문이 있음 (APPLY_COMPLETED만)
         openSheet(
           <OrderCancelModal
             onContinue={closeSheet}
@@ -103,12 +108,8 @@ export default function WithdrawPage() {
           />
         )
         return
-      } else if (inProgressOrders.length > 0) {
-        // 진행중인 주문이 있음
-        openSheet(<WithdrawNotAllowedModal onClose={closeSheet} />)
-        return
       } else if (completedOrders.length > 0) {
-        // 완료된 주문이 있음
+        // 3순위: 완료된 주문이 있음 (POST_WAITING, ALL_COMPLETED)
         openSheet(
           <DeliveryCheckModal
             onClose={() => {
