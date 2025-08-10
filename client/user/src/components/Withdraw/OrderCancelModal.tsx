@@ -43,12 +43,13 @@ export const OrderCancelModal = ({
       <div className="flex w-full flex-col items-center">
         <div className="w-full bg-white p-8">
           <h1 className="h1 mb-4">
-            회원 탈퇴를 하려면 <br />
-            진행중인 주문을 취소해야해요.
+            회원 탈퇴시
+            <br />
+            모든 주문 정보가 삭제돼요.
           </h1>
           <p className="text-text-normal body2">
-            아직 툭스캔 사무실로 책을 보내기 전이면 주문은 언제든지 수정할 수
-            있어요. 주문을 취소하시겠어요?
+            탈퇴하시면 회원님의 모든 정보가 삭제돼요. 기존에 주문했던 주문
+            정보와 택배정보를 확인할 수 없어요.
           </p>
           <div className="btn2 text-text-alternative flex flex-row">
             <Link href="/profile/order">내 주문목록 확인하기</Link>

@@ -18,7 +18,13 @@ export const WorkStatusButton = ({
 }: WorkStatusButtonProps) => {
   // 특별한 상태들에 대한 URL 생성
   const getHref = () => {
-    if (!status) return '/orders/list'
+    if (!status) {
+      // A/S 접수 버튼인 경우 (iconId가 'tools'인 경우)
+      if (iconId === 'tools') {
+        return '/orders/list?is_as_in_progress=true'
+      }
+      return '/orders/list'
+    }
 
     // if (status === 'ALL_COMPLETED') {
     //   return '/orders/list?order-status=completed'

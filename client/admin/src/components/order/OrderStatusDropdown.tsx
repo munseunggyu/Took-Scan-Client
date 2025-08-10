@@ -49,10 +49,6 @@ export const OrderStatusDropdown = ({ orderStatus, onChange }: Props) => {
       label: '취소 접수',
       value: 'CANCEL',
     },
-    {
-      label: 'A/S 접수',
-      value: 'AS',
-    },
   ]
   const selectedStatus = orderStatusList.find(
     (step) => step.value === orderStatus
