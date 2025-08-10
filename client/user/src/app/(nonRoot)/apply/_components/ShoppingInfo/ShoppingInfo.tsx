@@ -50,7 +50,6 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
     })),
     coupon_id: coupon?.id,
     is_one_day_scan: onedayScan,
-    // coupon_id: 0, // 추후 쿠폰 적용 시 수정 필요
   })
   const documentsPriceData = useMemo(() => {
     if (!response?.data) return []
@@ -71,7 +70,7 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
   }, [response])
 
   const zeroPrice = {
-    documents_price: 0,
+    page_price: 0,
     cutting_price: 0,
     delivery_price: 0,
     one_day_scan_price: 0,

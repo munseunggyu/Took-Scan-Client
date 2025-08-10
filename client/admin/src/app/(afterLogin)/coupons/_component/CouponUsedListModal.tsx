@@ -1,3 +1,4 @@
+import { downloadUsedCouponExcel } from '@/api/coupon/apis'
 import { useGetUsedCouponOverviews } from '@/api/coupon/queries'
 import { Dropdown } from '@/components'
 import { Pagination } from '@/components/Pagination'
@@ -47,6 +48,29 @@ export function CouponUsedListModal({ couponId, closeModal }: Props) {
       searchType: '',
       searchQuery: '',
     })
+  }
+
+  const handleDownloadExcel = async () => {
+    try {
+      const blob = await downloadUsedCouponExcel(couponId)
+
+      // 파일명 생성 (현재 날짜 + 쿠폰명)
+      const date = new Date().toISOString().split('T')[0]
+      const fileName = `쿠폰_사용내역_${usedCouponOverviews?.name || 'unknown'}_${date}.xlsx`
+
+      // blob을 다운로드 링크로 변환
+      const url = window.URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = fileName
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+      window.URL.revokeObjectURL(url)
+    } catch (error) {
+      console.error('엑셀 다운로드 실패:', error)
+      alert('엑셀 다운로드에 실패했습니다.')
+    }
   }
 
   const dataSource = useMemo(() => {
@@ -103,7 +127,11 @@ export function CouponUsedListModal({ couponId, closeModal }: Props) {
             <AdminButton className="!text-[14px]" onClick={handleSearch}>
               조회
             </AdminButton>
-            <AdminButton variant="secondary" className="ml-auto !text-[14px]">
+            <AdminButton
+              variant="secondary"
+              className="ml-auto !text-[14px]"
+              onClick={handleDownloadExcel}
+            >
               엑셀 다운로드
             </AdminButton>
           </div>

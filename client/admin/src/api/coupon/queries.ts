@@ -7,6 +7,7 @@ import type {
 import {
   couponKeys,
   getCouponOverviews,
+  getCouponTemplateDetail,
   getIssuedCouponOverviews,
   getUsedCouponOverviews,
 } from '.'
@@ -26,6 +27,14 @@ export const useGetCouponOverviews = (params: CouponOverviewsParams) => {
   return useQuery({
     queryKey: couponKeys.overview(params),
     queryFn: () => getCouponOverviews(params),
+  })
+}
+
+// 관리자 쿠폰 템플릿 상세 조회
+export const useGetCouponTemplateDetail = (id: string) => {
+  return useQuery({
+    queryKey: couponKeys.templateDetail(id),
+    queryFn: () => getCouponTemplateDetail(id),
   })
 }
 

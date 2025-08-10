@@ -2,7 +2,7 @@
 
 import { useSignUpDefault, useSignUpOAuth } from '@/api/auth'
 import { AuthConsent, Credentials } from '@/app/(nonRoot)/auth/join/_components'
-import { useToast } from '@tookscan/hooks'
+import { useAuth, useToast } from '@tookscan/hooks'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { FormProvider, useForm } from 'react-hook-form'
 import { useSignupVerificationFlow } from '../_hooks'
@@ -44,6 +44,7 @@ interface JoinFormProps {
 export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
   const searchParams = useSearchParams()
   const isEasyLogin = searchParams.get('provider') === 'easy'
+  const { refetchAuth } = useAuth()
 
   const {
     // state
@@ -122,8 +123,10 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
           signUpOauthMutate(signUpPayload, {
             onSuccess: (res) => {
               if (res.success) {
+                refetchAuth()
                 return router.push('/join/success')
               }
+
               showToast(res.error?.message ?? DEFAULT_ERROR_MESSAGE, 'error')
             },
             onError: (error) => {
@@ -157,6 +160,7 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
     signUpMutate(signUpPayload, {
       onSuccess: (res) => {
         if (res.success) {
+          refetchAuth()
           return router.push('/join/success')
         }
         showToast(res.error?.message ?? DEFAULT_ERROR_MESSAGE, 'error')

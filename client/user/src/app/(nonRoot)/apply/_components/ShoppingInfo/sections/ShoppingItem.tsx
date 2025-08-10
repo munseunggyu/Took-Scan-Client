@@ -26,7 +26,7 @@ export const ShoppingItem = ({
 
   const recoveryPrice = documentsPriceData?.recovery_price || 0
 
-  const documentPrice = documentsPriceData?.document_price || 0
+  const pagePrice = documentsPriceData?.page_price || 0
 
   const ocrPrice = documentsPriceData?.ocr_price || 0
 
@@ -51,7 +51,7 @@ export const ShoppingItem = ({
       <ul className="text-text-alternative body2 list-none p-0 [&>li]:flex [&>li]:justify-between">
         <li>
           <span>페이지수: {formatWon(book.pages || 0, false)}P</span>
-          <span>+{formatWon(documentPrice)}</span>
+          <span>+{formatWon(pagePrice)}</span>
         </li>
         <li>
           <span>
@@ -65,7 +65,7 @@ export const ShoppingItem = ({
         </li>
       </ul>
       <div className="btn1 text-end">
-        {formatWon(documentPrice + recoveryPrice + ocrPrice)}
+        {formatWon(pagePrice + recoveryPrice + ocrPrice)}
       </div>
     </div>
   )

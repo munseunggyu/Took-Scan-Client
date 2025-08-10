@@ -194,6 +194,7 @@ export default function OrderModificationForm() {
         page_count: item.page,
         recovery_option: item.recovery_option,
         recovery_price: recovery?.price || 0,
+        page_price: document_price,
       },
     ]
     setValue('documents', updatedDocuments)
@@ -224,6 +225,7 @@ export default function OrderModificationForm() {
       page_count: item.page,
       recovery_option: item.recovery_option,
       recovery_price: recovery?.price || 0,
+      page_price: document_price,
     }
 
     const updatedDocuments = [...currentDocuments]

@@ -119,25 +119,25 @@ export const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
 
   useEffect(() => {
     if (
-      !currentBook.name ||
-      !currentBook.pages ||
-      !currentBook.restoreOption ||
+      !currentBook?.name ||
+      !currentBook?.pages ||
+      !currentBook?.restoreOption ||
       !isAddBookValid
     ) {
       return
     }
     debouncedEstimatePrice({
       name: currentBook.name,
-      pages: currentBook.pages,
-      restoreOption: currentBook.restoreOption as RestoreOption,
-      is_ocr_enabled: currentBook.is_ocr_enabled,
+      pages: currentBook?.pages,
+      restoreOption: currentBook?.restoreOption as RestoreOption,
+      is_ocr_enabled: currentBook?.is_ocr_enabled,
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    currentBook.name,
-    currentBook.pages,
-    currentBook.restoreOption,
-    currentBook.is_ocr_enabled,
+    currentBook?.name,
+    currentBook?.pages,
+    currentBook?.restoreOption,
+    currentBook?.is_ocr_enabled,
   ])
 
   return (
