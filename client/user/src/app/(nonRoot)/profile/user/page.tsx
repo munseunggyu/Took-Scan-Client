@@ -259,13 +259,17 @@ const UserPage = () => {
         <div>
           <div className="mb-4 flex items-center justify-between">
             <span className="h3">계정 정보</span>
-            <button
-              type="button"
-              onClick={() => router.push('/profile/user/edit/account')}
-              className="flex"
-            >
-              <span className="btn1 text-text-alternative underline">수정</span>
-            </button>
+            {provider === 'DEFAULT' && (
+              <button
+                type="button"
+                onClick={() => router.push('/profile/user/edit/account')}
+                className="flex"
+              >
+                <span className="btn1 text-text-alternative underline">
+                  수정
+                </span>
+              </button>
+            )}
           </div>
           {provider === 'DEFAULT' ? (
             <div className="space-y-2">
