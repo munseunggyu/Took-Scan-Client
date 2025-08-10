@@ -5,8 +5,9 @@ import type {
 } from '@/types'
 import type { UseMutationOptions } from '@tanstack/react-query'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { useLastPath, useToast } from '@tookscan/hooks'
+import { useAuth, useLastPath, useToast } from '@tookscan/hooks'
 import type { ErrorRes, LoginRes } from '@tookscan/types'
+import { useRouter } from 'next/navigation'
 import type {
   FindPasswordRes,
   FindSerialIdRes,
@@ -30,11 +31,14 @@ import {
 export const useLoginMutation = () => {
   const { lastPath } = useLastPath()
   const { showToast } = useToast()
+  const { refetchAuth } = useAuth()
+  const router = useRouter()
   return useMutation({
     mutationFn: postLogin,
     onSuccess: (data: LoginRes) => {
       if (data.success && !data.error) {
-        window.location.href = lastPath || '/apply'
+        refetchAuth()
+        router.replace(lastPath || '/apply')
       }
     },
     onError: (error: ErrorRes) => {
