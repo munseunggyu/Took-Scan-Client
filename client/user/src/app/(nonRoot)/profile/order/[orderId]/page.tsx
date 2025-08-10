@@ -27,7 +27,7 @@ export default function OrderDetailPage() {
   const openOfficeAddress = () => {
     const copyOfficeAddress = async () => {
       await navigator.clipboard.writeText(order.order_number)
-      showToast('주문 번호를 복사했어요!')
+      showToast('주소를 복사했어요.')
     }
 
     openSheet(

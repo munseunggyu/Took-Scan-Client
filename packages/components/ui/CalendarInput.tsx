@@ -67,12 +67,6 @@ export const CalendarInput = forwardRef<HTMLInputElement, CalendarInputProps>(
       return date
     }
 
-    const validateDate = (date: Date): boolean => {
-      const today = new Date()
-      today.setHours(23, 59, 59, 999)
-      return date <= today
-    }
-
     const handleFocus = (e: React.FocusEvent<HTMLInputElement>) => {
       setFocused(true)
       onFocus?.(e)
@@ -128,15 +122,8 @@ export const CalendarInput = forwardRef<HTMLInputElement, CalendarInputProps>(
               if (newValue.length === 10) {
                 const parsedDate = parseDate(newValue)
                 if (parsedDate) {
-                  if (validateDate(parsedDate)) {
-                    onChange(parsedDate)
-                    setInputValue('')
-                  } else {
-                    onValidationError?.(
-                      'OS오류 PU: 미래 날짜를 선택할 수 없습니다.'
-                    )
-                    setInputValue('')
-                  }
+                  onChange(parsedDate)
+                  setInputValue('')
                 } else {
                   onValidationError?.(
                     'OS오류 PU: 날짜 형식이 올바르지 않습니다. 형식: yyyy.mm.dd'
@@ -178,12 +165,6 @@ export const CalendarInput = forwardRef<HTMLInputElement, CalendarInputProps>(
             <Calendar
               onChange={(selectedValue) => {
                 const selectedDate = selectedValue as Date | null
-                if (selectedDate && !validateDate(selectedDate)) {
-                  onValidationError?.(
-                    'OS오류 PU: 미래 날짜를 선택할 수 없습니다.'
-                  )
-                  return
-                }
                 onChange(selectedDate)
                 setShowCalendar(false)
               }}
