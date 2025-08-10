@@ -22,10 +22,12 @@ export const OrderCancelModal = ({
         page: 1,
         size: 100,
         sort: 'createdAt',
-        orderStatus: 'APPLY_COMPLETED', // 실제 진행중 상태
+        orderStatus: 'all', // 모든 상태에서 APPLY_COMPLETED만 필터링
         searchDuration: 'all',
       })
-      const orders = data.orders
+      const orders = data.orders.filter(
+        (order) => order.order_status === 'APPLY_COMPLETED'
+      )
       await Promise.all(orders.map((order) => cancelOrder(order.id)))
       showToast('주문을 모두 취소했어요.')
       onCancel?.()
