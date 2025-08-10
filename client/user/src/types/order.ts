@@ -60,6 +60,7 @@ export interface OrderDocuments {
   id: string
   cutting_price: number
   document_price: number
+  page_price: number
   name: string
   ocr_price: number
   one_day_scan_price: number
