@@ -100,7 +100,7 @@ export default function OrderModificationForm() {
       name: doc.name,
       page_count: doc.page_count,
       recovery_option: doc.recovery_option,
-      is_ocr_enabled: doc.is_ocr_enabled,
+      is_ocr_enabled: doc.is_ocr_enabled || false,
       is_checked: true,
     })),
     is_one_day_scan: isOneDayScan,
@@ -158,7 +158,7 @@ export default function OrderModificationForm() {
       page: doc.page_count,
       price: doc.document_price,
       recovery_option: doc.recovery_option,
-      is_ocr_enabled: doc.is_ocr_enabled,
+      is_ocr_enabled: doc.is_ocr_enabled || false,
     })
     setEditIndex(index)
     openEditItemModal()
@@ -178,14 +178,14 @@ export default function OrderModificationForm() {
         name: doc.name,
         page_count: doc.page_count,
         recovery_option: doc.recovery_option,
-        is_ocr_enabled: doc.is_ocr_enabled,
+        is_ocr_enabled: doc.is_ocr_enabled || false,
         is_checked: true,
       })),
       {
         name: item.name,
         page_count: item.page,
         recovery_option: item.recovery_option,
-        is_ocr_enabled: item.is_ocr_enabled,
+        is_ocr_enabled: item.is_ocr_enabled || false,
         is_checked: true,
       },
     ]
@@ -199,10 +199,9 @@ export default function OrderModificationForm() {
       }),
     })
 
-    // estimate 결과에서 해당 문서의 가격 정보 추출
-    const estimatedDocument = estimatedPrice.data.documents.find(
-      (doc) => doc.name === item.name && doc.page_count === item.page
-    )
+    // estimate 결과에서 새로 추가된 문서의 가격 정보 추출 (마지막 요소)
+    const estimatedDocument =
+      estimatedPrice.data.documents[estimatedPrice.data.documents.length - 1]
 
     const cutting_price = estimatedDocument.cutting_price
     const document_price = estimatedDocument.document_price
@@ -217,7 +216,7 @@ export default function OrderModificationForm() {
         id: '', // ID will be set by the backend
         cutting_price,
         document_price,
-        is_ocr_enabled: item.is_ocr_enabled,
+        is_ocr_enabled: item.is_ocr_enabled || false,
         name: item.name,
         ocr_price,
         one_day_scan_price,
@@ -248,14 +247,14 @@ export default function OrderModificationForm() {
           name: doc.name,
           page_count: doc.page_count,
           recovery_option: doc.recovery_option,
-          is_ocr_enabled: doc.is_ocr_enabled,
+          is_ocr_enabled: doc.is_ocr_enabled || false,
           is_checked: true,
         })),
       {
         name: item.name,
         page_count: item.page,
         recovery_option: item.recovery_option,
-        is_ocr_enabled: item.is_ocr_enabled,
+        is_ocr_enabled: item.is_ocr_enabled || false,
         is_checked: true,
       },
     ]
@@ -269,10 +268,9 @@ export default function OrderModificationForm() {
       }),
     })
 
-    // estimate 결과에서 해당 문서의 가격 정보 추출
-    const estimatedDocument = estimatedPrice.data.documents.find(
-      (doc) => doc.name === item.name && doc.page_count === item.page
-    )
+    // estimate 결과에서 수정된 문서의 가격 정보 추출 (마지막 요소)
+    const estimatedDocument =
+      estimatedPrice.data.documents[estimatedPrice.data.documents.length - 1]
 
     const cutting_price = estimatedDocument.cutting_price
     const document_price = estimatedDocument.document_price
@@ -285,7 +283,7 @@ export default function OrderModificationForm() {
       id: item.id,
       cutting_price,
       document_price,
-      is_ocr_enabled: item.is_ocr_enabled,
+      is_ocr_enabled: item.is_ocr_enabled || false,
       name: item.name,
       ocr_price,
       one_day_scan_price,
@@ -343,7 +341,7 @@ export default function OrderModificationForm() {
       name: doc.name,
       page_count: doc.page_count,
       recovery_option: doc.recovery_option,
-      is_ocr_enabled: doc.is_ocr_enabled,
+      is_ocr_enabled: doc.is_ocr_enabled || false,
     }))
 
     const updateData: UpdateOrderHistoryRequest = {
