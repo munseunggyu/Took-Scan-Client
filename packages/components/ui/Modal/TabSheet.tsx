@@ -26,7 +26,7 @@ export function TabSheet({}: PropsWithChildren) {
 
   return (
     <div
-      className="fixed inset-0 z-[10000] bg-black bg-opacity-50 backdrop-blur-sm"
+      className="fixed inset-0 z-[100000] bg-black bg-opacity-50 backdrop-blur-sm"
       onClick={close}
     >
       <div

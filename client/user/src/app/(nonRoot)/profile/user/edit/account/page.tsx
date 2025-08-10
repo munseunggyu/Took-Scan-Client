@@ -219,6 +219,7 @@ const PasswordManagement = () => {
                   minLength: current ? 8 : undefined,
                 })}
                 placeholder="현재 비밀번호 입력"
+                disabled={isSocialLogin}
               />
               {errors.current && (
                 <p className="text-error mb-2 text-xs">
@@ -233,7 +234,7 @@ const PasswordManagement = () => {
                   minLength: current ? 8 : undefined,
                 })}
                 placeholder="변경할 비밀번호 입력"
-                disabled={!isCurrentPasswordVerified}
+                disabled={!isCurrentPasswordVerified || isSocialLogin}
               />
               <div className="mb-2 flex gap-2 text-sm text-gray-400">
                 <span
@@ -267,7 +268,7 @@ const PasswordManagement = () => {
                   minLength: newPw ? 8 : undefined,
                 })}
                 placeholder="변경할 비밀번호 확인"
-                disabled={!isCurrentPasswordVerified}
+                disabled={!isCurrentPasswordVerified || isSocialLogin}
               />
               {confirm && !isConfirmMatch && (
                 <p className="text-error mb-2 text-xs">
