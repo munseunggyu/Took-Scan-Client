@@ -118,7 +118,7 @@ export type EstimateOrderPriceResponse = Common<EstimateOrderPrice>
 
 export interface UpdateOrderInfoRequest {
   email: string
-  address: Address
+  address?: Address
   delivery_request?: string
 }
 
