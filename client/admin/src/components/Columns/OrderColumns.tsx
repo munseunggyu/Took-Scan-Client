@@ -432,7 +432,9 @@ export const OrderColumns = ({
   const handlePostCompanyArrived = (orderId: string): void => {
     postCompanyArrived([orderId], {
       onSuccess: () => {
+        // 주문 목록과 홈 화면 통계 모두 무효화
         queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+        queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
       },
     })
   }
@@ -440,7 +442,9 @@ export const OrderColumns = ({
   const handlePostRecoveryCompleted = (orderId: string): void => {
     postRecoveryCompleted([orderId], {
       onSuccess: () => {
+        // 주문 목록과 홈 화면 통계 모두 무효화
         queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+        queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
       },
     })
   }
@@ -448,7 +452,9 @@ export const OrderColumns = ({
   const handleSendPDF = (orderId: string): void => {
     sendPDF(orderId, {
       onSuccess: () => {
+        // 주문 목록과 홈 화면 통계 모두 무효화
         queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+        queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
       },
     })
   }
@@ -465,7 +471,9 @@ export const OrderColumns = ({
       isAsInProgress: boolean
     }) => postOrderMemo(orderId, content, isAsInProgress),
     onSuccess: () => {
+      // 주문 목록과 홈 화면 통계 모두 무효화
       queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+      queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
     },
     onError: (error) => {
       console.error('Error updating order memo:', error)

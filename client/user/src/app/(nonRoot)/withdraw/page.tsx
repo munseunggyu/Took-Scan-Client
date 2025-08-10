@@ -6,7 +6,6 @@ import { useBottomSheet, useToast } from '@tookscan/hooks'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AllowModal } from '../../../components/Withdraw/AllowModal'
-import { DeliveryCheckModal } from '../../../components/Withdraw/DeliveryCheckModal'
 import { OrderCancelModal } from '../../../components/Withdraw/OrderCancelModal'
 import { WithdrawNotAllowedModal } from '../../../components/Withdraw/WithdrawNotAllowedModal'
 
@@ -56,12 +55,7 @@ export default function WithdrawPage() {
 
       const orders = data.orders
 
-      // 취소 가능한 상태 (APPLY_COMPLETED만)
-      const cancelableOrders = orders.filter(
-        (order) => order.order_status === 'APPLY_COMPLETED'
-      )
-
-      // 탈퇴 불가능한 상태 (COMPANY_ARRIVED, PAYMENT_WAITING, PAYMENT_COMPLETED, SCAN_IN_PROGRESS, SCAN_COMPLETED, RECOVERY_IN_PROGRESS)
+      // 탈퇴 불가능한 상태 (진행중인 작업)
       const inProgressOrders = orders.filter((order) =>
         [
           'COMPANY_ARRIVED',
@@ -70,12 +64,13 @@ export default function WithdrawPage() {
           'SCAN_IN_PROGRESS',
           'SCAN_COMPLETED',
           'RECOVERY_IN_PROGRESS',
+          'POST_WAITING',
         ].includes(order.order_status)
       )
 
-      // 배송 확인 필요한 상태 (POST_WAITING, ALL_COMPLETED)
-      const completedOrders = orders.filter((order) =>
-        ['POST_WAITING', 'ALL_COMPLETED'].includes(order.order_status)
+      // 취소 가능한 상태 (APPLY_COMPLETED, ALL_COMPLETED)
+      const cancelableOrders = orders.filter((order) =>
+        ['APPLY_COMPLETED', 'ALL_COMPLETED'].includes(order.order_status)
       )
 
       // 우선순위에 따른 상태별 분기
@@ -84,7 +79,7 @@ export default function WithdrawPage() {
         openSheet(<WithdrawNotAllowedModal onClose={closeSheet} />)
         return
       } else if (cancelableOrders.length > 0) {
-        // 2순위: 취소 가능한 주문이 있음 (APPLY_COMPLETED만)
+        // 2순위: 취소 가능한 주문이 있음 (APPLY_COMPLETED, ALL_COMPLETED)
         openSheet(
           <OrderCancelModal
             onContinue={closeSheet}
@@ -101,25 +96,6 @@ export default function WithdrawPage() {
                       window.location.href = '/'
                       window.location.reload()
                     }, 500)
-                  }}
-                />
-              )
-            }}
-          />
-        )
-        return
-      } else if (completedOrders.length > 0) {
-        // 3순위: 완료된 주문이 있음 (POST_WAITING, ALL_COMPLETED)
-        openSheet(
-          <DeliveryCheckModal
-            onClose={() => {
-              closeSheet()
-              openSheet(
-                <AllowModal
-                  onClose={closeSheet}
-                  onWithdrawSuccess={() => {
-                    closeSheet()
-                    showToast('탈퇴가 정상적으로 처리됐어요.')
                   }}
                 />
               )
@@ -147,7 +123,7 @@ export default function WithdrawPage() {
   }
 
   const modalContent = (
-    <div className="pointer-events-auto fixed inset-0 z-[99999] flex h-screen max-h-none w-screen max-w-none flex-col">
+    <div className="pointer-events-auto fixed inset-0 z-[9998] flex h-screen max-h-none w-screen max-w-none flex-col">
       {/* 오버레이 */}
       <div className="absolute inset-0 bg-black/50" />
       {/* 모달 본문 */}
