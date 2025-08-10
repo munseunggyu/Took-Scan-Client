@@ -1,6 +1,5 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
 
 interface TooltipProps {
   children: React.ReactNode
@@ -57,25 +56,25 @@ export const Tooltip = ({
           if (!isClickable) return
           handleMouseEnter(e)
         }}
+        type="button"
+        className="relative"
       >
         {tooltipBtn}
       </button>
-      {isVisible &&
-        createPortal(
-          <div
-            ref={tooltipRef}
-            className="border-text-disable absolute right-2 flex min-w-[296px] max-w-[350px] flex-col rounded-2xl border bg-white"
-            style={{
-              position: 'absolute',
-              top: `${tooltip.y}px`,
-              left: `${tooltip.x}px`,
-              zIndex: 10,
-            }}
-          >
-            {children}
-          </div>,
-          document.body
-        )}
+      {isVisible && (
+        <div
+          ref={tooltipRef}
+          className="border-text-disable absolute right-2 flex min-w-[296px] max-w-[350px] flex-col rounded-2xl border bg-white"
+          style={{
+            position: 'absolute',
+            bottom: '0px',
+            left: `30px`,
+            zIndex: 10,
+          }}
+        >
+          {children}
+        </div>
+      )}
     </div>
   )
 }

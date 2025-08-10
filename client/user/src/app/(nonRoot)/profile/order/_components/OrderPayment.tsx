@@ -1,12 +1,15 @@
 'use client'
 
+import { TrackingTooltip } from '@/components'
 import type { OrderDetail } from '@/types'
+import { useState } from 'react'
 
 interface OrderPaymentProps {
   order: OrderDetail
 }
 
 export function OrderPayment({ order }: OrderPaymentProps) {
+  const [tooltip, setTooltip] = useState(false)
   const totalPrice = order.documents.reduce(
     (sum, doc) => sum + doc.document_price,
     0
@@ -49,8 +52,8 @@ export function OrderPayment({ order }: OrderPaymentProps) {
       </div>
       <div>
         <div className="mb-[4px] mt-2 flex items-center justify-between">
-          <div className="flex items-center">
-            <span className="body2 text-text-alternative">배송비</span>
+          <div className="relative flex items-center">
+            <TrackingTooltip tooltip={tooltip} setTooltip={setTooltip} />
           </div>
           <span className="body2 text-text-alternative">
             +{order.delivery_price.toLocaleString()}원
