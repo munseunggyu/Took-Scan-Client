@@ -2,7 +2,7 @@
 
 import { useIsMobile } from '@tookscan/hooks'
 import Link from 'next/link'
-import { usePathname, useSearchParams } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 import { useRef, useState, useEffect } from 'react'
 
 const tabs = [
