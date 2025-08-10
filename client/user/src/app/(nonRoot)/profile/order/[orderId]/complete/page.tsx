@@ -8,6 +8,7 @@ import {
   CompleteOrderInfo,
   CompleteOrderStepSection,
 } from './_components'
+import KakaoBook from './assets/kakaobook.svg'
 
 export default function OrderComplete() {
   const params = useParams()
@@ -21,14 +22,17 @@ export default function OrderComplete() {
   const order = data.data
   return (
     <div className="px-6 pb-8">
-      <div className="space-y-5 py-8">
+      <div className="space-y-5 pb-4 pt-8">
         <h2 className="title2">
-          주문완료!
+          주문 완료!
           <br />
           이제 책만 보내면 PDF로 받아요
         </h2>
         <CompleteOrderStepSection orderId={orderId} />
       </div>
+      <Link href="/introduce/precautions?tab=delivery">
+        <Image src={KakaoBook} alt="스캔완료" className="w-full pb-8" />
+      </Link>
       <CompleteOrderInfo order={order} />
       <CompleteAddress order={order} />
       <div
@@ -46,15 +50,6 @@ export default function OrderComplete() {
       <p className="caption1 text-text-alternative mb-8 px-1 py-0.5">
         *툭스캔 사무실에 책이 도착하기 전까지 주문을 수정할 수 있어요.
       </p>
-      <Link href="/introduce/precautions?tab=delivery">
-        <Image
-          src="/images/complete-order-banner.png"
-          alt="스캔완료"
-          width={327}
-          height={110}
-          className="w-full"
-        />
-      </Link>
     </div>
   )
 }

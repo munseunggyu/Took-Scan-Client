@@ -12,7 +12,7 @@ export function CompleteOrderStepSection({ orderId }: { orderId: string }) {
   //   빈 배열 4개
   const steps = [
     {
-      title: '주문 작성',
+      title: '주문 완료',
     },
     {
       title: '책 배송',
@@ -27,7 +27,6 @@ export function CompleteOrderStepSection({ orderId }: { orderId: string }) {
 
   return (
     <div className="space-y-2">
-      <p>단계 미리보기</p>
       <ul className="flex list-none justify-between gap-1 p-0">
         {steps.map((step, index) => (
           <li
@@ -42,7 +41,7 @@ export function CompleteOrderStepSection({ orderId }: { orderId: string }) {
           </li>
         ))}
       </ul>
-      <p className="caption2 text-text-alternative text-right">
+      <p className="caption2 text-text-alternative text-left">
         *선택한 옵션에 따라 책을 돌려받을 수 있어요.
       </p>
     </div>

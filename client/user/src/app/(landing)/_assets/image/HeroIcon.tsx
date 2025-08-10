@@ -230,8 +230,8 @@ export const HeroIcon = () => {
             y2="280.528"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="#DBE9FF" />
-            <stop offset="1" stop-color="#B5D5FF" stop-opacity="0" />
+            <stop stopColor="#DBE9FF" />
+            <stop offset="1" stopColor="#B5D5FF" stopOpacity="0" />
           </linearGradient>
           <linearGradient
             id="paint1_linear_14584_79573"
@@ -241,8 +241,8 @@ export const HeroIcon = () => {
             y2="210.824"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="#5592FC" />
-            <stop offset="1" stop-color="#5592FC" stop-opacity="0" />
+            <stop stopColor="#5592FC" />
+            <stop offset="1" stopColor="#5592FC" stopOpacity="0" />
           </linearGradient>
           <linearGradient
             id="paint2_linear_14584_79573"
@@ -252,8 +252,8 @@ export const HeroIcon = () => {
             y2="136.726"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="#1250BB" />
-            <stop offset="1" stop-color="#5592FC" />
+            <stop stopColor="#1250BB" />
+            <stop offset="1" stopColor="#5592FC" />
           </linearGradient>
           <image
             id="image0_14584_79573"
