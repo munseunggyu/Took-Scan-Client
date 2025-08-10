@@ -2,10 +2,10 @@
 
 import { useLoginMutation } from '@/api/auth'
 import { Button, Checkbox, InputField } from '@tookscan/components'
-import { useLastPath } from '@tookscan/hooks'
+import { useAuth, useLastPath } from '@tookscan/hooks'
 import { validateId, validatePassword } from '@tookscan/utils'
 import Link from 'next/link'
-import { useSearchParams } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { Fragment, useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
@@ -22,6 +22,7 @@ export const LoginForm = ({
   const searchParams = useSearchParams()
   const lastPath = searchParams.get('lastPath')
   const { setLastPath } = useLastPath()
+  const { isLogin } = useAuth()
 
   const [remember_me, setRemember_me] = useState(false)
   const { register, handleSubmit, watch, setValue } = useForm<LoginFormData>({
@@ -81,6 +82,11 @@ export const LoginForm = ({
       setLastPath(lastPath)
     }
   }, [lastPath, setLastPath])
+  const router = useRouter()
+
+  useEffect(() => {
+    router.replace(lastPath || '/apply')
+  }, [isLogin])
 
   return (
     <form

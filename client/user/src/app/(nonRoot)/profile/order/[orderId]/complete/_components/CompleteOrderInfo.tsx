@@ -79,8 +79,11 @@ export function CompleteOrderInfo({ order }: { order: OrderDetail }) {
         <Divider className="my-3" />
         <div className="h3 flex justify-between">
           <span>예상금액</span>
-          <span className="text-error">
-            <span>{formatWon(order.payment_total, false)}</span>원
+          <span>
+            <span className="text-error">
+              {formatWon(order.payment_total, false)}
+            </span>
+            원
           </span>
         </div>
       </div>
