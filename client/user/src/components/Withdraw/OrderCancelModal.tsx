@@ -64,7 +64,7 @@ export const OrderCancelModal = ({
           variant="secondary"
           onClick={onContinue}
         >
-          아니오, 주문 유지할게요
+          취소
         </Button>
         <Button
           className="w-full"
@@ -73,7 +73,7 @@ export const OrderCancelModal = ({
           onClick={handleCancelAll}
           disabled={loading}
         >
-          네, 주문 취소할게요
+          탈퇴하기
         </Button>
       </div>
     </div>
