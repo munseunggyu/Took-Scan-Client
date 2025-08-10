@@ -351,9 +351,9 @@ export default function OrderModificationForm() {
       is_one_day_scan: hasOneDayScan,
       address: data.address,
       delivery_request:
-        data.customDeliveryRequest || data.deliveryRequest === '선택안함'
+        (data.customDeliveryRequest || data.deliveryRequest === '선택안함'
           ? ''
-          : data.deliveryRequest,
+          : data.deliveryRequest) || null,
     }
 
     updateOrder(updateData, {

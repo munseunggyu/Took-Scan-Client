@@ -116,9 +116,9 @@ export default function EditOrderInfoForm({ orderId }: Props) {
             email: data.email,
             address: data.address,
             delivery_request:
-              data.customDeliveryRequest || data.deliveryRequest === '선택안함'
+              (data.customDeliveryRequest || data.deliveryRequest === '선택안함'
                 ? ''
-                : data.deliveryRequest,
+                : data.deliveryRequest) || null,
           }
         : { email: data.email }
 
