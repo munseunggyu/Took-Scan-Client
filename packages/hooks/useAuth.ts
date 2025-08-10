@@ -1,9 +1,8 @@
 'use client'
 
-import { useQueryClient } from '@tanstack/react-query'
 import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
-import { logout, rootAuthKeys, useUserInfo } from '../api/auth'
+import { logout, useUserInfo } from '../api/auth'
 import type { AccountType } from '../types'
 
 export interface AuthState {
@@ -16,19 +15,16 @@ export interface AuthState {
 }
 
 export const useAuth = () => {
-  const queryClient = useQueryClient()
   const pathname = usePathname()
 
-  const { data, isLoading, error } = useUserInfo()
+  const { data, isLoading, error, refetch } = useUserInfo()
 
   const isLogin = Boolean(
     data?.data && !error && data?.data?.account_type !== 'GUEST'
   )
 
   const refetchAuth = () => {
-    queryClient.invalidateQueries({
-      queryKey: rootAuthKeys.all,
-    })
+    refetch()
   }
 
   useEffect(() => {
