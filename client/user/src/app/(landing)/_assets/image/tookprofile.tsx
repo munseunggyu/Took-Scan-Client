@@ -1,6 +1,6 @@
 import React from 'react'
 
-export const TookProfile = () => {
+export const TookProfile1 = () => {
   return (
     <div className="w-full justify-center">
       <svg
