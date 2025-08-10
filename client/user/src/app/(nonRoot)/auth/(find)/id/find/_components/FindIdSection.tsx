@@ -110,6 +110,7 @@ export const FindIdSection = () => {
             })}
             disabled={timeLeft <= 0}
             suffix={timeLeft > 0 ? formattedTime : null}
+            suffixColor="text-blue-primary"
           />
         </div>
         <Button

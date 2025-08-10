@@ -105,3 +105,21 @@ export interface CouponOverviewsRes {
   active_count: number
   inactive_count: number
 }
+
+export interface CouponTemplateDetail {
+  id: string
+  name: string
+  format: CouponFormat
+  auto_generated_count: number
+  auto_generated_tag: string
+  defined_code: string
+  defined_max_used_count: number
+  type: CouponType
+  discount_price: number
+  discount_percent: number
+  max_discount_price: number | null
+  min_order_price: number | null
+  start_date_time: string
+  end_date_time: string
+  max_used_per_user_count: number
+}

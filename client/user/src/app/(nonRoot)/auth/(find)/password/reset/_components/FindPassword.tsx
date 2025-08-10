@@ -116,6 +116,7 @@ export const FindPassword = ({ setSerialId, setOldPassword }: Props) => {
         })}
         disabled={timeLeft <= 0}
         suffix={timeLeft > 0 ? formattedTime : null}
+        suffixColor="text-blue-primary"
       />
       <div style={{ marginTop: 'auto', marginBottom: '20px' }}>
         <Button

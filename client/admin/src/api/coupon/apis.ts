@@ -4,6 +4,7 @@ import type {
   Coupon,
   CouponOverviewsParams,
   CouponOverviewsRes,
+  CouponTemplateDetail,
   IssuedCouponOverviewsParams,
   IssuedCouponOverviewsRes,
   UsedCouponOverviewsParams,
@@ -15,6 +16,20 @@ export const postCoupon = async (coupon: Coupon): Promise<Common<Coupon>> => {
   const response = await httpInstance.post('admins/coupons', {
     json: coupon,
   })
+  if (!response.ok) {
+    const error = await response.json()
+    throw error
+  }
+  return response.json()
+}
+
+// 관리자 쿠폰 템플릿 상세 조회
+export const getCouponTemplateDetail = async (
+  id: string
+): Promise<Common<CouponTemplateDetail>> => {
+  const response = await httpInstance.get(
+    `admins/coupon-templates/${id}/details`
+  )
   if (!response.ok) {
     const error = await response.json()
     throw error
@@ -83,4 +98,28 @@ export const deleteCouponTemplate = async (
     throw error
   }
   return response.json()
+}
+
+// 사용 쿠폰 엑셀 다운로드
+export const downloadUsedCouponExcel = async (id: string): Promise<Blob> => {
+  const response = await httpInstance.post(
+    `admins/coupon-templates/${id}/used-coupons/export`
+  )
+  if (!response.ok) {
+    const error = await response.json()
+    throw error
+  }
+  return response.blob()
+}
+
+// 발행 쿠폰 엑셀 다운로드
+export const downloadIssuedCouponExcel = async (id: string): Promise<Blob> => {
+  const response = await httpInstance.post(
+    `admins/coupon-templates/${id}/issued-coupons/export`
+  )
+  if (!response.ok) {
+    const error = await response.json()
+    throw error
+  }
+  return response.blob()
 }
