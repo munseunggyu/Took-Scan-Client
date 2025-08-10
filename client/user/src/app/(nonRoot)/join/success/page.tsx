@@ -1,6 +1,6 @@
 'use client'
 
-import ConvertPDF from '@/assets/images/signup/convert-pdf.png'
+import GoOrder from '@/assets/images/signup/goorder.svg'
 import Method from '@/assets/images/signup/method.svg'
 import Success from '@/assets/images/signup/success.png'
 import { Button } from '@tookscan/components'
@@ -31,12 +31,10 @@ const SuccessPage = () => {
         />
         <Link
           href="/apply"
-          className="mb-4 flex h-[110px] w-full items-center justify-between rounded-2xl bg-[#DBE9FF] pl-5 pr-9"
+         
         >
-          <p className="text-blue-primary h3">
-            지금 바로 PDF <br /> 주문하러 가기
-          </p>
-          <Image src={ConvertPDF} alt="convert-pdf" width={76} />
+         
+         <Image src={GoOrder} alt="searching" className="w-full" />
         </Link>
         <Link href="/introduce/howTouse">
           <Image src={Method} alt="searching" className="w-full" />
