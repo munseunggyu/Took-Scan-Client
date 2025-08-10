@@ -177,7 +177,9 @@ const OrderViewsPage = () => {
       return cancelOrders(orderIds)
     },
     onSuccess: () => {
+      // 주문 목록과 홈 화면 통계 모두 무효화
       queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+      queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
       setSelectedOrders([])
       closeModal()
     },
@@ -608,15 +610,18 @@ const OrderViewsPage = () => {
         image="/images/arrive-image.png"
         description={`총 ${selectedOrders.length}건의 주문 상태를\n업체도착으로 변경합니다.`}
         handleChangeOrderStatus={() => {
-          postCompanyArrived(selectedOrders, {
-            onSuccess: () => {
-              setSelectedOrders([])
-              closeModal()
-            },
-            onError: (error) => {
-              console.error('[postCompanyArrived] 일괄 도착 확인 실패:', error)
-            },
-          })
+                  postCompanyArrived(selectedOrders, {
+          onSuccess: () => {
+            // 주문 목록과 홈 화면 통계 모두 무효화
+            queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+            queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+            setSelectedOrders([])
+            closeModal()
+          },
+          onError: (error) => {
+            console.error('[postCompanyArrived] 일괄 도착 확인 실패:', error)
+          },
+        })
         }}
         closeModal={closeModal}
       />
@@ -633,18 +638,21 @@ const OrderViewsPage = () => {
         image="/images/delivery-image.png"
         description={`총 ${selectedOrders.length}건의 주문 상태를\n택배대기로 변경합니다.`}
         handleChangeOrderStatus={() => {
-          postRecoveryCompleted(selectedOrders, {
-            onSuccess: () => {
-              setSelectedOrders([])
-              closeModal()
-            },
-            onError: (error) => {
-              console.error(
-                '[postRecoveryCompleted] 일괄 복원 완료 실패:',
-                error
-              )
-            },
-          })
+                  postRecoveryCompleted(selectedOrders, {
+          onSuccess: () => {
+            // 주문 목록과 홈 화면 통계 모두 무효화
+            queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+            queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+            setSelectedOrders([])
+            closeModal()
+          },
+          onError: (error) => {
+            console.error(
+              '[postRecoveryCompleted] 일괄 복원 완료 실패:',
+              error
+            )
+          },
+        })
         }}
         closeModal={closeModal}
       />
@@ -685,8 +693,12 @@ const OrderViewsPage = () => {
               .then((response) => {
                 // API 응답 확인
                 if (response && response.success) {
+                  // 주문 목록과 홈 화면 통계 모두 무효화
                   queryClient.invalidateQueries({
                     queryKey: ['orders', 'list'],
+                  })
+                  queryClient.invalidateQueries({
+                    queryKey: ['orderBriefs'],
                   })
                   alert('운송장 번호가 성공적으로 등록되었습니다.')
                 } else {
