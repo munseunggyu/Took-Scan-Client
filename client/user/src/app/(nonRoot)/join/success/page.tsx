@@ -1,7 +1,7 @@
 'use client'
 
 import ConvertPDF from '@/assets/images/signup/convert-pdf.png'
-import Searching from '@/assets/images/signup/searching.png'
+import Method from '@/assets/images/signup/method.svg'
 import Success from '@/assets/images/signup/success.png'
 import { Button } from '@tookscan/components'
 import Image from 'next/image'
@@ -38,14 +38,8 @@ const SuccessPage = () => {
           </p>
           <Image src={ConvertPDF} alt="convert-pdf" width={76} />
         </Link>
-        <Link
-          href="/introduce/howTouse"
-          className="flex h-[110px] w-full items-center justify-between rounded-2xl bg-[#DBE9FF] px-5"
-        >
-          <p className="text-blue-primary h3">
-            PDF 신청방법 <br /> 알아보기
-          </p>
-          <Image src={Searching} alt="searching" width={110} />
+        <Link href="/introduce/howTouse">
+          <Image src={Method} alt="searching" className="w-full" />
         </Link>
       </div>
       <div className="p-6">

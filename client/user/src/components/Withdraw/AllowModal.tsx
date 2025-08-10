@@ -20,8 +20,9 @@ export const AllowModal = ({
           .replace(/=.*/, '=;expires=' + new Date().toUTCString() + ';path=/')
       })
       if (onWithdrawSuccess) onWithdrawSuccess()
+      // 모달을 먼저 닫고 홈으로 이동
+      if (onClose) onClose()
       setTimeout(() => {
-        if (onClose) onClose()
         // 홈으로 이동하고 현재 페이지를 히스토리에서 제거
         window.location.replace('/')
       }, 1000)

@@ -146,7 +146,7 @@ export default function WithdrawPage() {
   }
 
   const modalContent = (
-    <div className="pointer-events-auto fixed inset-0 z-[99998] flex h-screen max-h-none w-screen max-w-none flex-col">
+    <div className="pointer-events-auto fixed inset-0 z-[99999] flex h-screen max-h-none w-screen max-w-none flex-col">
       {/* 오버레이 */}
       <div className="absolute inset-0 bg-black/50" />
       {/* 모달 본문 */}
