@@ -1,3 +1,4 @@
+import { downloadIssuedCouponExcel } from '@/api/coupon/apis'
 import { useGetIssuedCouponOverviews } from '@/api/coupon/queries'
 import { Pagination } from '@/components/Pagination'
 import { DataTable } from '@/components/Table/DataTable'
@@ -20,6 +21,29 @@ export function CouponCreateListModal({ couponId, closeModal }: Props) {
   })
   const issuedCouponOverviews = data?.data
 
+  const handleDownloadExcel = async () => {
+    try {
+      const blob = await downloadIssuedCouponExcel(couponId)
+
+      // 파일명 생성 (현재 날짜 + 쿠폰명)
+      const date = new Date().toISOString().split('T')[0]
+      const fileName = `쿠폰_발행목록_${issuedCouponOverviews?.name || 'unknown'}_${date}.xlsx`
+
+      // blob을 다운로드 링크로 변환
+      const url = window.URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = fileName
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+      window.URL.revokeObjectURL(url)
+    } catch (error) {
+      console.error('엑셀 다운로드 실패:', error)
+      alert('엑셀 다운로드에 실패했습니다.')
+    }
+  }
+
   const dataSource = useMemo(() => {
     return issuedCouponOverviews?.issued_coupons
   }, [issuedCouponOverviews?.issued_coupons])
@@ -41,7 +65,9 @@ export function CouponCreateListModal({ couponId, closeModal }: Props) {
               쿠폰명:
               {issuedCouponOverviews?.name}
             </div>
-            <AdminButton>엑셀 다운로드</AdminButton>
+            <AdminButton onClick={handleDownloadExcel}>
+              엑셀 다운로드
+            </AdminButton>
           </div>
           <div className="h3">
             총 {issuedCouponOverviews?.page_info?.total_item}건

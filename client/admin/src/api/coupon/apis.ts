@@ -99,3 +99,27 @@ export const deleteCouponTemplate = async (
   }
   return response.json()
 }
+
+// 사용 쿠폰 엑셀 다운로드
+export const downloadUsedCouponExcel = async (id: string): Promise<Blob> => {
+  const response = await httpInstance.post(
+    `admins/coupon-templates/${id}/used-coupons/export`
+  )
+  if (!response.ok) {
+    const error = await response.json()
+    throw error
+  }
+  return response.blob()
+}
+
+// 발행 쿠폰 엑셀 다운로드
+export const downloadIssuedCouponExcel = async (id: string): Promise<Blob> => {
+  const response = await httpInstance.post(
+    `admins/coupon-templates/${id}/issued-coupons/export`
+  )
+  if (!response.ok) {
+    const error = await response.json()
+    throw error
+  }
+  return response.blob()
+}
