@@ -1,10 +1,10 @@
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 
-const isLocal = process.env.NEXT_PUBLIC_IS_LOCAL === 'true'
-const nodeEnv = process.env.NEXT_PUBLIC_APP_ENV
-
 export async function middleware(req: NextRequest) {
+  const isLocal = process.env.NEXT_PUBLIC_IS_LOCAL === 'true'
+  const nodeEnv = process.env.NEXT_PUBLIC_APP_ENV
+
   let accessToken: string | undefined
   if (isLocal) {
     accessToken = req.cookies.get('local_access_token')?.value
@@ -24,9 +24,11 @@ export async function middleware(req: NextRequest) {
     protectedRoutes.some((route) => pathname.startsWith(route)) &&
     !accessToken
   ) {
-    return NextResponse.redirect(
+    const redirectResponse = NextResponse.redirect(
       new URL(`/auth/login?lastPath=${pathname}`, req.url)
     )
+    redirectResponse.headers.set('x-middleware-cache', 'no-cache')
+    return redirectResponse
   }
 
   return NextResponse.next()
@@ -38,5 +40,6 @@ export const config = {
     '/join/success',
     '/apply/:path*',
     '/auth/:path*',
+    '/introduce',
   ],
 }
