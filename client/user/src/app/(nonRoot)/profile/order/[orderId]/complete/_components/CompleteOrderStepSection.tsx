@@ -15,7 +15,7 @@ export function CompleteOrderStepSection({ orderId }: { orderId: string }) {
       title: '주문 완료',
     },
     {
-      title: '책 배송',
+      title: '책 보내기',
     },
     {
       title: '간편 결제',
@@ -33,11 +33,27 @@ export function CompleteOrderStepSection({ orderId }: { orderId: string }) {
             key={index}
             className={clsx(
               'flex-1 space-y-0.5 rounded-lg border px-2 py-1',
-              index === 0 && 'border-blue-primary text-blue-primary'
+              index === 0
+                ? 'border-blue-primary text-blue-primary bg-[#F2F7FF]'
+                : 'text-text-normal border-gray-200 bg-white'
             )}
           >
-            <span className="text-blue-primary caption2">Step {index + 1}</span>
-            <p className="btn1">{step.title}</p>
+            <span
+              className={clsx(
+                'caption1',
+                index === 0 ? 'text-blue-primary' : 'text-blue-primary'
+              )}
+            >
+              Step {index + 1}
+            </span>
+            <p
+              className={clsx(
+                'btn1',
+                index === 0 ? 'text-blue-primary' : 'text-text-normal'
+              )}
+            >
+              {step.title}
+            </p>
           </li>
         ))}
       </ul>
