@@ -348,7 +348,7 @@ const UserPage = () => {
       </div>
 
       {/* 이벤트 소식 */}
-      <div className="h-[100vh] rounded-xl bg-blue-50 px-6 py-8">
+      <div className="bg-blue-50 px-6 pb-12 pt-8">
         <div className="mb-4 flex items-center justify-between">
           <span className="h3 leading-tight">
             툭스캔 이벤트 소식
