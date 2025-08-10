@@ -91,6 +91,11 @@ export default function WithdrawPage() {
                   onWithdrawSuccess={() => {
                     closeSheet()
                     showToast('탈퇴가 정상적으로 처리됐어요.')
+                    // 탈퇴 성공 후 새로고침하면서 홈으로 이동
+                    setTimeout(() => {
+                      window.location.href = '/'
+                      window.location.reload()
+                    }, 500)
                   }}
                 />
               )
@@ -270,31 +275,32 @@ export default function WithdrawPage() {
             <Checkbox checked={agree} onChange={() => setAgree(!agree)} />
             <span>해당 내용을 모두 확인했으며, 회원탈퇴에 동의합니다</span>
           </label>
+
+          {/* 하단 버튼들 */}
+          <div className="flex w-full gap-2 bg-white px-4 py-3">
+            <Button
+              className="w-full flex-[1]"
+              size="lg"
+              variant="secondary"
+              onClick={() => window.history.back()}
+            >
+              취소
+            </Button>
+            <Button
+              className="w-full flex-[2]"
+              size="lg"
+              onClick={handleWithdraw}
+              disabled={
+                !agree ||
+                (selectedReasons.filter((r) => r !== '기타 (직접 입력)')
+                  .length === 0 &&
+                  (!isCustom || customReason.length === 0))
+              }
+            >
+              탈퇴하기
+            </Button>
+          </div>
         </div>
-      </div>
-      {/* 하단 버튼을 fixed로 분리 */}
-      <div className="fixed bottom-0 left-0 z-[99999] flex w-full gap-2 bg-white px-4 py-3">
-        <Button
-          className="w-full flex-[1]"
-          size="lg"
-          variant="secondary"
-          onClick={() => window.history.back()}
-        >
-          취소
-        </Button>
-        <Button
-          className="w-full flex-[2]"
-          size="lg"
-          onClick={handleWithdraw}
-          disabled={
-            !agree ||
-            (selectedReasons.filter((r) => r !== '기타 (직접 입력)').length ===
-              0 &&
-              (!isCustom || customReason.length === 0))
-          }
-        >
-          탈퇴하기
-        </Button>
       </div>
     </div>
   )
