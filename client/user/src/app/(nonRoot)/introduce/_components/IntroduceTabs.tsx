@@ -14,7 +14,7 @@ const tabs = [
 
 export const IntroduceTabs = () => {
   const pathname = usePathname()
-  const searchParams = useSearchParams()
+
   useIsMobile()
 
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -22,20 +22,32 @@ export const IntroduceTabs = () => {
   const [startX, setStartX] = useState(0)
   const [scrollLeft, setScrollLeft] = useState(0)
 
-  // tab=faq 파라미터가 있을 때 자동으로 FAQ 탭으로 스크롤
-  useEffect(() => {
-    const tab = searchParams.get('tab')
-    if (tab === 'faq' && scrollRef.current) {
-      // FAQ 탭의 위치를 찾아서 스크롤
-      const faqTabIndex = tabs.findIndex((tab) => tab.path === '/introduce/faq')
-      if (faqTabIndex !== -1) {
-        // 탭 너비와 패딩을 고려하여 스크롤 위치 계산
-        const tabWidth = 120 // 대략적인 탭 너비 (px)
-        const scrollPosition = faqTabIndex * tabWidth
-        scrollRef.current.scrollLeft = scrollPosition
-      }
+  // 탭이 화면에 완전히 보이도록 스크롤하는 함수
+  const scrollToTab = (tabIndex: number) => {
+    if (!scrollRef.current) return
+
+    const tabWidth = 120 // 대략적인 탭 너비 (px)
+    const scrollPosition = tabIndex * tabWidth
+    const containerWidth = scrollRef.current.clientWidth
+
+    // 탭이 오른쪽 끝에 가까우면 적절한 여백을 두고 스크롤
+    if (scrollPosition + tabWidth > containerWidth) {
+      scrollRef.current.scrollLeft = Math.max(0, scrollPosition - 40)
+    } else {
+      scrollRef.current.scrollLeft = scrollPosition
     }
-  }, [searchParams])
+  }
+
+  // 현재 활성 탭을 화면에 보이도록 스크롤
+  useEffect(() => {
+    const currentTabIndex = tabs.findIndex((tab) => tab.path === pathname)
+    if (currentTabIndex !== -1) {
+      // 약간의 지연을 두어 DOM이 완전히 렌더링된 후 스크롤
+      setTimeout(() => {
+        scrollToTab(currentTabIndex)
+      }, 100)
+    }
+  }, [pathname])
 
   const onMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!scrollRef.current) return
