@@ -25,7 +25,7 @@ export const WithdrawNotAllowedModal = ({
           </div>
         </div>
       </div>
-      <div className="flex w-full px-6">
+      <div className="flex w-full px-6 py-4">
         <Button
           size="md"
           type="button"
