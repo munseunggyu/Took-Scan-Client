@@ -27,20 +27,19 @@ export const ConsentItem = ({
   const openTermModal = () => {
     setFullScreen(true)
     openModal(
-      <div role="dialog" aria-labelledby="modal-title">
-        <h3 id="modal-title" className="h3 flex items-center px-5 py-4">
-          <span className="relative top-[1.5px] truncate">약관 상세</span>
-          <button type="button" className="ml-auto" onClick={closeModal}>
-            <Icon
-              id="close"
-              className="text-text-normal"
-              width={20}
-              height={20}
-            />
-          </button>
-        </h3>
-
-        <div className="my-8 flex h-[calc(100vh-118px)] flex-col gap-4 overflow-y-scroll px-4 text-[#504D4D]">
+      <div role="dialog">
+        <div className="flex h-[calc(100vh)] flex-col gap-4 overflow-y-scroll px-4 text-[#504D4D]">
+          <h3 id="modal-title" className="h3 flex items-center py-4">
+            <span className="relative top-[1.5px] truncate">약관 상세</span>
+            <button type="button" className="ml-auto" onClick={closeModal}>
+              <Icon
+                id="close"
+                className="text-text-normal"
+                width={20}
+                height={20}
+              />
+            </button>
+          </h3>
           <div className="flex flex-col gap-2">
             <span className="btn1">{title}</span>
           </div>

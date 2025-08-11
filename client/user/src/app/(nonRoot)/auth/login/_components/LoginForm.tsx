@@ -85,7 +85,8 @@ export const LoginForm = ({
   const router = useRouter()
 
   useEffect(() => {
-    router.replace(lastPath || '/apply')
+    if (!isLogin) return
+    router.replace(lastPath || '/')
   }, [isLogin])
 
   return (
