@@ -213,9 +213,25 @@ const OrderViewsPage = () => {
         setOrderStatusFilter('completed')
         // 주문취소는 완료 탭의 주문취소로 이동
         setCompletedTab('CANCEL')
-      } else {
+      } else if (
+        [
+          'APPLY_COMPLETED',
+          'COMPANY_ARRIVED',
+          'PAYMENT_WAITING',
+          'PAYMENT_COMPLETED',
+          'SCAN_IN_PROGRESS',
+          'SCAN_COMPLETED',
+          'RECOVERY_IN_PROGRESS',
+          'POST_WAITING',
+        ].includes(orderStatus)
+      ) {
         setOrderStatusFilter('inProgress')
         setInProgressTab(orderStatus)
+      } else {
+        // 기타 상태들
+        setOrderStatusFilter('all')
+        setInProgressTab('')
+        setCompletedTab('')
       }
     }
   }, [orderStatus, setSearchParams, completedTabParam])

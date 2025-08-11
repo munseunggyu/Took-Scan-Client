@@ -31,7 +31,7 @@ export const WorkStatusButton = ({
     // }
 
     if (status === 'CANCEL') {
-      return '/orders/list?order-status=completed&completed-tab=CANCEL'
+      return '/orders/list?order-status=CANCEL'
     }
 
     return `/orders/list?order-status=${status}`
