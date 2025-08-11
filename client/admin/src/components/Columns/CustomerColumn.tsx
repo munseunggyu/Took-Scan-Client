@@ -3,11 +3,12 @@
 import type { Customer } from '@/api/account/types'
 import MemoEditModal from '@/app/_components/UserDetailModal'
 import type { ColumnDef, Row } from '@tanstack/react-table'
-import { Icon, Tooltip } from '@tookscan/components'
+import { Icon } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { useFormContext } from 'react-hook-form'
+import { Tooltip } from '../Tooltip'
 import { usePhoneFormatter } from './usePhoneFormatter'
 
 // 메모 셀 컴포넌트

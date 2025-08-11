@@ -50,7 +50,7 @@ const SignupTerms = ({ disabled }: Props) => {
   }
 
   useEffect(() => {
-    const shouldMarketingAllBeChecked = emailConsent && smsConsent
+    const shouldMarketingAllBeChecked = emailConsent || smsConsent
     if (marketingAll !== shouldMarketingAllBeChecked) {
       setValue('marketingAll', shouldMarketingAllBeChecked)
     }

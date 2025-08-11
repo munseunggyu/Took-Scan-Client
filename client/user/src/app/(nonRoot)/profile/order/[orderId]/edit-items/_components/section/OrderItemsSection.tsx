@@ -67,7 +67,7 @@ export const OrderItemsSection = memo(function OrderItemsSection({
     openSheet(
       <ConfirmBottomSheet
         title={`주문 내역에 담은 책을\n삭제하시겠어요?`}
-        description="책을 삭제하시면 작성하신 내용이 모두 사라져서 처음부터 다시 작성해야해요."
+        description="책을 삭제하시면 작성하신 내용이 모두 사라져서 처음부터 다시 작성해야 해요."
         confirmText="책 삭제하기"
         cancelText="책 유지하기"
         onConfirm={() => onDeleteConfirm(index)}

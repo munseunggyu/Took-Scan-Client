@@ -1,15 +1,15 @@
 'use client'
 
-import { postOrderMemo } from '@/api/orders/apis'
+// postOrderMemo는 MemoCell 컴포넌트로 이동됨
 
 import type { OrderOverView } from '@/api/orders'
 import CountRow from '@/app/_components/CountRow'
 import type { Document } from '@/types/api'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useQueryClient } from '@tanstack/react-query'
 import type { ColumnDef } from '@tanstack/react-table'
 import { formatWon } from '@tookscan/utils'
 
-import MemoEditModal from '@/app/_components/UserDetailModal'
+// MemoEditModal은 MemoCell 컴포넌트로 이동됨
 import { useModal } from '@tookscan/hooks'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -21,6 +21,7 @@ import {
   useSendPDF,
 } from '@/api/orders/mutations'
 import { AdminAltModal } from '@/components/common/AdminAltModal'
+import { MemoCell } from './MemoCell'
 
 // 주문 상태 매핑
 const orderStatusMap: Record<string, string> = {
@@ -277,128 +278,7 @@ const OrderStatusDropdownHeader = ({
   )
 }
 
-// 메모 셀 컴포넌트
-const MemoCell = ({
-  memo,
-  isAsInProgress,
-  orderId,
-  openModal,
-  closeModal,
-  updateOrderMemoMutation,
-}: {
-  memo: string | undefined
-  isAsInProgress: boolean
-  orderId: string
-  openModal: (modal: React.ReactNode) => void
-  closeModal: () => void
-  updateOrderMemoMutation: {
-    mutate: (params: {
-      orderId: string
-      content: string
-      isAsInProgress: boolean
-    }) => void
-  }
-}) => {
-  const [showPreview, setShowPreview] = React.useState(false)
-  const [previewPos, setPreviewPos] = React.useState<{
-    x: number
-    y: number
-  }>({ x: 0, y: 0 })
-  const ref = React.useRef<HTMLDivElement>(null)
-
-  const handleMouseEnter = () => {
-    if (ref.current) {
-      const rect = ref.current.getBoundingClientRect()
-      let left = rect.left + window.scrollX
-      let top = rect.bottom + window.scrollY + 4
-      // 화면 오른쪽 오버플로우 방지
-      const tooltipWidth = 300
-      if (left + tooltipWidth > window.innerWidth - 16) {
-        left = window.innerWidth - tooltipWidth - 16
-      }
-      setPreviewPos({ x: left, y: top })
-      setShowPreview(true)
-    }
-  }
-  const handleMouseLeave = () => setShowPreview(false)
-
-  const handleEditClick = () => {
-    openModal(
-      <MemoEditModal
-        type="order"
-        id={orderId}
-        initialMemo={memo || ''}
-        initialIsAsInProgress={isAsInProgress}
-        onSave={(content, isAsInProgress) => {
-          updateOrderMemoMutation.mutate({
-            orderId,
-            content,
-            isAsInProgress: isAsInProgress || false,
-          })
-        }}
-        onClose={closeModal}
-      />
-    )
-  }
-
-  return (
-    <div
-      className="flex cursor-pointer items-center gap-2"
-      ref={ref}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-    >
-      {isAsInProgress && (
-        <span className="rounded bg-red-100 px-2 py-1 text-xs text-red-600">
-          AS 필요
-        </span>
-      )}
-      <span className="max-w-[100px] overflow-hidden text-ellipsis whitespace-nowrap">
-        {memo || '-'}
-      </span>
-      <button className="text-text-normal underline" onClick={handleEditClick}>
-        편집
-      </button>
-      {showPreview && memo && (
-        <div
-          style={{
-            position: 'fixed',
-            top: previewPos.y,
-            left: previewPos.x,
-            zIndex: 9999,
-            minWidth: 260,
-            maxWidth: 300,
-          }}
-        >
-          <MemoPreviewTooltip memo={memo} isAsInProgress={isAsInProgress} />
-        </div>
-      )}
-    </div>
-  )
-}
-
-// 미리보기 툴팁 컴포넌트
-const MemoPreviewTooltip = ({
-  memo,
-  isAsInProgress,
-}: {
-  memo: string
-  isAsInProgress?: boolean
-}) => (
-  <div className="pointer-events-none z-[9999] min-w-[260px] max-w-xs rounded-xl border border-gray-200 bg-white p-4 shadow-xl">
-    <div className="mb-2 flex items-center gap-2">
-      <span className="h3">메모 미리보기</span>
-      <span className="flex-1" />
-      {/* 닫기 버튼은 미리보기에는 없음 */}
-    </div>
-    {isAsInProgress && (
-      <span className="mb-2 inline-block rounded bg-red-100 px-2 py-1 text-xs text-red-600">
-        AS 필요
-      </span>
-    )}
-    <div className="body3 whitespace-pre-line">{memo}</div>
-  </div>
-)
+// MemoCell 컴포넌트는 별도 파일로 분리됨
 
 export const OrderColumns = ({
   selectedStatus,
@@ -432,7 +312,9 @@ export const OrderColumns = ({
   const handlePostCompanyArrived = (orderId: string): void => {
     postCompanyArrived([orderId], {
       onSuccess: () => {
+        // 주문 목록과 홈 화면 통계 모두 무효화
         queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+        queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
       },
     })
   }
@@ -440,7 +322,9 @@ export const OrderColumns = ({
   const handlePostRecoveryCompleted = (orderId: string): void => {
     postRecoveryCompleted([orderId], {
       onSuccess: () => {
+        // 주문 목록과 홈 화면 통계 모두 무효화
         queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+        queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
       },
     })
   }
@@ -448,29 +332,14 @@ export const OrderColumns = ({
   const handleSendPDF = (orderId: string): void => {
     sendPDF(orderId, {
       onSuccess: () => {
+        // 주문 목록과 홈 화면 통계 모두 무효화
         queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+        queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
       },
     })
   }
 
-  // 주문 메모 저장 mutation
-  const updateOrderMemoMutation = useMutation({
-    mutationFn: ({
-      orderId,
-      content,
-      isAsInProgress,
-    }: {
-      orderId: string
-      content: string
-      isAsInProgress: boolean
-    }) => postOrderMemo(orderId, content, isAsInProgress),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
-    },
-    onError: (error) => {
-      console.error('Error updating order memo:', error)
-    },
-  })
+  // 주문 메모 저장 mutation은 MemoCell 컴포넌트로 이동됨
 
   const columns: ColumnDef<OrderOverView>[] = []
 
@@ -868,7 +737,6 @@ export const OrderColumns = ({
             orderId={orderId}
             openModal={openModal}
             closeModal={closeModal}
-            updateOrderMemoMutation={updateOrderMemoMutation}
           />
         )
       },

@@ -2,9 +2,8 @@
 
 import { useOrderDetail, useUpdateOrderInfo } from '@/api'
 import type { Address } from '@/api/auth'
-import { useUserSummaries } from '@/api/auth/queries'
 import type { OrderStatus } from '@/types'
-import { Checkbox, InputField } from '@tookscan/components'
+import { InputField } from '@tookscan/components'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
 import { DELIVERY_OPTIONS, formatPhone } from '@tookscan/utils'
 import { useRouter } from 'next/navigation'
@@ -36,8 +35,6 @@ export default function EditOrderInfoForm({ orderId }: Props) {
   const { open: openSheet } = useBottomSheet()
 
   const { data } = useOrderDetail(orderId)
-
-  const { data: userInfo } = useUserSummaries()
 
   const order = data?.data
   const isDeleveryOption = DELIVERY_OPTIONS.slice(1, -1).includes(
@@ -80,7 +77,6 @@ export default function EditOrderInfoForm({ orderId }: Props) {
 
   const {
     watch,
-    setValue,
     handleSubmit,
     control,
     formState: { isValid },
@@ -113,36 +109,25 @@ export default function EditOrderInfoForm({ orderId }: Props) {
     (doc) => doc.recovery_option === 'RAW' || doc.recovery_option === 'SPRING'
   )
 
-  const handleUseUserInfoToggle = (checked: boolean) => {
-    setValue('sameAsMemberInfo', checked)
-
-    if (checked && userInfo) {
-      if (userInfo.email) {
-        setValue('email', userInfo.email, { shouldValidate: true })
-      }
-      if (userInfo.address) {
-        setValue('address', userInfo.address, { shouldValidate: true })
-      }
-    }
-  }
-
   const onSubmit = (data: FormValues) => {
-    updateOrderInfo(
-      {
-        email: data.email,
-        address: data.address,
-        delivery_request:
-          data.customDeliveryRequest || data.deliveryRequest === '선택안함'
-            ? ''
-            : data.deliveryRequest,
+    const payload =
+      order.order_status === 'APPLY_COMPLETED'
+        ? {
+            email: data.email,
+            address: data.address,
+            delivery_request:
+              (data.customDeliveryRequest || data.deliveryRequest === '선택안함'
+                ? ''
+                : data.deliveryRequest) || null,
+          }
+        : { email: data.email }
+
+    updateOrderInfo(payload, {
+      onSuccess: () => {
+        showToast('주문 정보를 수정했어요.')
+        router.push(`/profile/order/${orderId}`)
       },
-      {
-        onSuccess: () => {
-          showToast('주문 정보를 수정했어요.')
-          router.push(`/profile/order/${orderId}`)
-        },
-      }
-    )
+    })
   }
 
   return (
@@ -157,35 +142,6 @@ export default function EditOrderInfoForm({ orderId }: Props) {
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="mx-auto max-w-3xl bg-white px-6 py-8">
             <div className="space-y-8">
-              <Controller
-                name="sameAsMemberInfo"
-                control={control}
-                render={({ field: { value: checked, onChange } }) => (
-                  <div className="flex items-center gap-2">
-                    <label
-                      className="flex cursor-pointer select-none items-center gap-2 py-1 text-sm"
-                      role="checkbox"
-                      aria-checked={checked}
-                      tabIndex={0}
-                      onKeyDown={(e) => {
-                        if (e.key === ' ' || e.key === 'Enter') {
-                          e.preventDefault()
-                          onChange(!checked)
-                        }
-                      }}
-                    >
-                      <Checkbox
-                        checked={checked}
-                        onChange={() => handleUseUserInfoToggle(!checked)}
-                      />
-                      <span className="caption1 text-blue-primary">
-                        회원 정보와 동일해요
-                      </span>
-                    </label>
-                  </div>
-                )}
-              />
-
               <Controller
                 control={control}
                 name="phoneNumber"

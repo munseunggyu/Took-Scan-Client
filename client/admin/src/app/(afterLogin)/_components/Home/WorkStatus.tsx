@@ -73,7 +73,7 @@ export const workStatusList = ({ data }: OrderBriefsRes) => [
     alert: data?.cancel_count,
     status: 'CANCEL',
   },
-  { label: 'A/S 접수', iconId: 'tools', alert: data?.as_count, status: 'AS' },
+  { label: 'A/S 접수', iconId: 'tools', alert: data?.as_count, status: null },
 ]
 
 export const WorkStatus = () => {

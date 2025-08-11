@@ -2,6 +2,7 @@ import { Icon, Tag } from '@tookscan/components'
 import type { OrderStatus } from '@tookscan/types'
 import clsx from 'clsx'
 import Link from 'next/link'
+import { useQueryClient } from '@tanstack/react-query'
 
 interface WorkStatusButtonProps {
   iconId: string
@@ -16,24 +17,41 @@ export const WorkStatusButton = ({
   children,
   status,
 }: WorkStatusButtonProps) => {
+  const queryClient = useQueryClient()
+
   // 특별한 상태들에 대한 URL 생성
   const getHref = () => {
-    if (!status) return '/orders/list'
+    if (!status) {
+      // A/S 접수 버튼인 경우 (iconId가 'tools'인 경우)
+      if (iconId === 'tools') {
+        return '/orders/list?is_as_in_progress=true'
+      }
+      return '/orders/list'
+    }
 
     // if (status === 'ALL_COMPLETED') {
     //   return '/orders/list?order-status=completed'
     // }
 
     if (status === 'CANCEL') {
-      return '/orders/list?order-status=completed&completed-tab=CANCEL'
+      return '/orders/list?order-status=CANCEL'
     }
 
     return `/orders/list?order-status=${status}`
   }
 
+  const handleClick = () => {
+    // 윈도우 호환성을 위해 모든 관련 쿼리 무효화
+    queryClient.invalidateQueries({ queryKey: ['orders'] })
+    queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+    queryClient.invalidateQueries({ queryKey: ['customers'] })
+    queryClient.invalidateQueries({ queryKey: ['statistics'] })
+  }
+
   return (
     <Link
       href={getHref()}
+      onClick={handleClick}
       className="hover:bg-blue-pressed relative flex w-24 flex-col items-center justify-center gap-3 rounded-2xl p-4 transition-colors duration-300"
     >
       <Icon

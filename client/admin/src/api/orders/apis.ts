@@ -292,6 +292,12 @@ export interface Statistic {
   discarded_count: number
   spring_count: number
   raw_count: number
+  spring_average_page_count: number
+  raw_average_page_count: number
+  discard_average_page_count: number
+  spring_average_document_price: number
+  raw_average_document_price: number
+  discard_average_document_price: number
 }
 
 export interface StatisticsApiResponse {
@@ -300,6 +306,17 @@ export interface StatisticsApiResponse {
     today_visitant_count: number
     today_page_view_count: number
     statistics: Statistic[]
+    total_statistics: {
+      discarded_count: number
+      spring_count: number
+      raw_count: number
+      spring_average_page_count: number
+      raw_average_page_count: number
+      discard_average_page_count: number
+      spring_average_document_price: number
+      raw_average_document_price: number
+      discard_average_document_price: number
+    }
   }
   error?: {
     code: number
@@ -619,19 +636,11 @@ export const cancelOrders = async (
   }
 }> => {
   const response = await httpInstance.patch('admins/orders/cancel', {
-    json: { order_ids: orderIds.map((id) => parseInt(id, 10)) },
+    json: {
+      orderIds: orderIds,
+    },
   })
-
-  const result = (await response.json()) as {
-    success: boolean
-    data: object
-    error?: {
-      code: number
-      message: string
-    }
-  }
-
-  return result
+  return response.json()
 }
 
 // 주문 상태 변경 - 결제요청 (업체도착 → 결제대기)

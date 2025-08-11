@@ -8,14 +8,9 @@ import {
   useOrderDetail,
   useUpdateOrderHistory,
 } from '@/api'
+import { estimateOrderPrice } from '@/api/order/apis'
 import type { Document, OrderDocuments, RecoveryOption } from '@/types'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
-import {
-  PRICE_PER_ONEDAY_SCAN,
-  PRICE_PER_PAGE,
-  PRICE_PRE_OCR_PRICE,
-  RESTORE_OPTIONS,
-} from '@tookscan/utils'
 import { useParams, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
@@ -105,7 +100,7 @@ export default function OrderModificationForm() {
       name: doc.name,
       page_count: doc.page_count,
       recovery_option: doc.recovery_option,
-      is_ocr_enabled: doc.is_ocr_enabled,
+      is_ocr_enabled: doc.is_ocr_enabled || false,
       is_checked: true,
     })),
     is_one_day_scan: isOneDayScan,
@@ -163,44 +158,79 @@ export default function OrderModificationForm() {
       page: doc.page_count,
       price: doc.document_price,
       recovery_option: doc.recovery_option,
-      is_ocr_enabled: doc.is_ocr_enabled,
+      is_ocr_enabled: doc.is_ocr_enabled || false,
     })
     setEditIndex(index)
     openEditItemModal()
   }
 
-  const onAddItem = (item: {
+  const onAddItem = async (item: {
     name: string
     page: number
     recovery_option: RecoveryOption
     is_ocr_enabled: boolean
   }) => {
     const currentDocuments = getValues('documents')
-    const recovery = RESTORE_OPTIONS.find(
-      (opt) => opt.type === item.recovery_option
-    )
-    const document_price = item.page * PRICE_PER_PAGE
+
+    // 새로운 문서를 포함한 전체 문서 목록으로 estimate API 호출
+    const allDocuments = [
+      ...currentDocuments.map((doc) => ({
+        name: doc.name,
+        page_count: doc.page_count,
+        recovery_option: doc.recovery_option,
+        is_ocr_enabled: doc.is_ocr_enabled || false,
+        is_checked: true,
+      })),
+      {
+        name: item.name,
+        page_count: item.page,
+        recovery_option: item.recovery_option,
+        is_ocr_enabled: item.is_ocr_enabled || false,
+        is_checked: true,
+      },
+    ]
+
+    // estimate API를 직접 호출하여 가격 계산
+    const estimatedPrice = await estimateOrderPrice({
+      documents: allDocuments,
+      is_one_day_scan: isOneDayScan,
+      ...(orderData?.coupon_id && {
+        coupon_id: orderData.coupon_id as unknown as string,
+      }),
+    })
+
+    // estimate 결과에서 새로 추가된 문서의 가격 정보 추출 (마지막 요소)
+    const estimatedDocument =
+      estimatedPrice.data.documents[estimatedPrice.data.documents.length - 1]
+
+    const cutting_price = estimatedDocument.cutting_price
+    const document_price = estimatedDocument.document_price
+    const ocr_price = estimatedDocument.ocr_price
+    const one_day_scan_price = estimatedDocument.one_day_scan_price
+    const recovery_price = estimatedDocument.recovery_price
+    const page_price = estimatedDocument.page_price
 
     const updatedDocuments = [
       ...currentDocuments,
       {
         id: '', // ID will be set by the backend
-        cutting_price: recovery?.price || 0,
+        cutting_price,
         document_price,
-        is_ocr_enabled: item.is_ocr_enabled,
+        is_ocr_enabled: item.is_ocr_enabled || false,
         name: item.name,
-        ocr_price: item.page * PRICE_PRE_OCR_PRICE,
-        one_day_scan_price: document_price + item.page * PRICE_PER_ONEDAY_SCAN,
+        ocr_price,
+        one_day_scan_price,
         page_count: item.page,
         recovery_option: item.recovery_option,
-        recovery_price: recovery?.price || 0,
+        recovery_price,
+        page_price,
       },
     ]
     setValue('documents', updatedDocuments)
     closeAddItemModal()
   }
 
-  const onEditItem = (item: {
+  const onEditItem = async (item: {
     id?: string
     name: string
     page: number
@@ -208,22 +238,59 @@ export default function OrderModificationForm() {
     is_ocr_enabled: boolean
   }) => {
     const currentDocuments = getValues('documents')
-    const recovery = RESTORE_OPTIONS.find(
-      (opt) => opt.type === item.recovery_option
-    )
-    const document_price = item.page * PRICE_PER_PAGE
+
+    // 수정된 문서를 포함한 전체 문서 목록으로 estimate API 호출
+    const allDocuments = [
+      ...currentDocuments
+        .filter((_, index) => index !== editIndex)
+        .map((doc) => ({
+          name: doc.name,
+          page_count: doc.page_count,
+          recovery_option: doc.recovery_option,
+          is_ocr_enabled: doc.is_ocr_enabled || false,
+          is_checked: true,
+        })),
+      {
+        name: item.name,
+        page_count: item.page,
+        recovery_option: item.recovery_option,
+        is_ocr_enabled: item.is_ocr_enabled || false,
+        is_checked: true,
+      },
+    ]
+
+    // estimate API를 직접 호출하여 가격 계산
+    const estimatedPrice = await estimateOrderPrice({
+      documents: allDocuments,
+      is_one_day_scan: isOneDayScan,
+      ...(orderData?.coupon_id && {
+        coupon_id: orderData.coupon_id as unknown as string,
+      }),
+    })
+
+    // estimate 결과에서 수정된 문서의 가격 정보 추출 (마지막 요소)
+    const estimatedDocument =
+      estimatedPrice.data.documents[estimatedPrice.data.documents.length - 1]
+
+    const cutting_price = estimatedDocument.cutting_price
+    const document_price = estimatedDocument.document_price
+    const ocr_price = estimatedDocument.ocr_price
+    const one_day_scan_price = estimatedDocument.one_day_scan_price
+    const recovery_price = estimatedDocument.recovery_price
+    const page_price = estimatedDocument.page_price
 
     const updatedDocument = {
       id: item.id,
-      cutting_price: recovery?.price || 0,
+      cutting_price,
       document_price,
-      is_ocr_enabled: item.is_ocr_enabled,
+      is_ocr_enabled: item.is_ocr_enabled || false,
       name: item.name,
-      ocr_price: item.page * PRICE_PRE_OCR_PRICE,
-      one_day_scan_price: document_price + item.page * PRICE_PER_ONEDAY_SCAN,
+      ocr_price,
+      one_day_scan_price,
       page_count: item.page,
       recovery_option: item.recovery_option,
-      recovery_price: recovery?.price || 0,
+      recovery_price,
+      page_price,
     }
 
     const updatedDocuments = [...currentDocuments]
@@ -274,7 +341,7 @@ export default function OrderModificationForm() {
       name: doc.name,
       page_count: doc.page_count,
       recovery_option: doc.recovery_option,
-      is_ocr_enabled: doc.is_ocr_enabled,
+      is_ocr_enabled: doc.is_ocr_enabled || false,
     }))
 
     const updateData: UpdateOrderHistoryRequest = {
@@ -282,9 +349,9 @@ export default function OrderModificationForm() {
       is_one_day_scan: hasOneDayScan,
       address: data.address,
       delivery_request:
-        data.customDeliveryRequest || data.deliveryRequest === '선택안함'
+        (data.customDeliveryRequest || data.deliveryRequest === '선택안함'
           ? ''
-          : data.deliveryRequest,
+          : data.deliveryRequest) || null,
     }
 
     updateOrder(updateData, {

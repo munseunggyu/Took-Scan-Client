@@ -7,4 +7,4 @@
 - **UI 컴포넌트**: Custom UI Library (packages/components)
 - **API 통신**: [Ky](https://github.com/sindresorhus/ky)
 - **인증 및 보안**: HTTP-Only 쿠키 기반 인증
-- **배포**: [Vercel](https://vercel.com/)
+- **배포**:[Vercel](https://vercel.com/)

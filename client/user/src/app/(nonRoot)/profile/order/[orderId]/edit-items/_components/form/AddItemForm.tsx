@@ -1,15 +1,12 @@
 /* eslint-disable max-lines */
 'use client'
 
+import { useEstimatedOrderPrice } from '@/api'
 import { OcrEventBadge } from '@/components/Event'
 import type { Document, RecoveryOption } from '@/types'
 import { Checkbox, InputField } from '@tookscan/components'
 import { useToast } from '@tookscan/hooks'
-import {
-  PRICE_PER_PAGE,
-  PRICE_PRE_OCR_PRICE,
-  RESTORE_OPTIONS,
-} from '@tookscan/utils'
+import { RESTORE_OPTIONS } from '@tookscan/utils'
 import clsx from 'clsx'
 import { useRouter } from 'next/navigation'
 import { Controller, useForm } from 'react-hook-form'
@@ -116,9 +113,24 @@ const AddItemForm = ({ onAddItem, defaultValues }: AddItemFormProps) => {
   const name = watch('name')
   const page = watch('page') || 0
   const recoveryOption = watch('recovery_option')
+  const isOcrEnabled = watch('is_ocr_enabled')
 
-  const recoveryPrice =
-    RESTORE_OPTIONS.find((option) => option.type === recoveryOption)?.price || 0
+  // estimate API를 사용하여 가격 계산
+  const { data: estimatedPrice } = useEstimatedOrderPrice({
+    documents: [
+      {
+        name,
+        page_count: page,
+        recovery_option: recoveryOption,
+        is_ocr_enabled: isOcrEnabled || false,
+        is_checked: true,
+      },
+    ],
+    is_one_day_scan: false,
+  })
+
+  const estimatedDocument = estimatedPrice?.data?.documents?.[0]
+  const totalPrice = estimatedDocument ? estimatedDocument.document_price : 0
 
   const onSubmit = handleSubmit((data) => {
     onAddItem(data)
@@ -306,7 +318,7 @@ const AddItemForm = ({ onAddItem, defaultValues }: AddItemFormProps) => {
             onCancel={router.back}
             disabled={!isValid}
             cancelText="취소"
-            confirmText={`${(page * PRICE_PER_PAGE + recoveryPrice + page * PRICE_PRE_OCR_PRICE).toLocaleString()}원 담기`}
+            confirmText={`${totalPrice.toLocaleString()}원 담기`}
           />
         </div>
       </form>

@@ -14,18 +14,18 @@ import QnASection from './_components/QnASection'
 const Landing = async () => {
   return (
     <div>
-      <section className="relative z-10 flex w-full flex-col items-center justify-center bg-[#B5D5FF] px-6 py-10">
+      <section className="relative z-10 flex w-full flex-col items-center justify-center bg-gradient-to-b from-[#147AFF] to-[#C8E0FF] px-6 py-10">
         <div className="flex flex-col items-center justify-center gap-3">
           <div className="borderborder-blue-100 inline-block rounded-full bg-white px-2 py-1">
             <p className="caption1 text-blue-primary">비대면 스캔 플랫폼</p>
           </div>
           <div>
-            <p className="text-center text-[1.75rem] font-bold text-black">
+            <p className="text-center text-[1.75rem] font-bold text-white">
               무거운 책을 PDF로 <br /> 간편하게 툭, 스캔
             </p>
           </div>
           <div>
-            <p className="mb-4 text-center text-[1rem] text-[#1F45AA]">
+            <p className="mb-4 text-center text-[1rem] text-[#B5D5FF]">
               요즘은 다들 PDF로 공부하잖아요.
             </p>
           </div>
@@ -33,8 +33,8 @@ const Landing = async () => {
 
         <HeroIcon />
         <Link href="/apply" className="w-full">
-          <button className="text-blue-primary border-blue-primary mb-8 mt-14 w-full rounded-lg border bg-white px-4 py-5 text-[1.125rem]">
-            지금 바로 신청하기
+          <button className="text-blue-primary border-blue-primary mb-8 mt-14 w-full rounded-full border bg-white px-4 py-5 text-[1.125rem]">
+            지금 바로 스캔하기
           </button>
         </Link>
       </section>
@@ -74,7 +74,7 @@ const Landing = async () => {
       <div className="fixed bottom-6 left-1/2 z-[9998] w-[calc(100%-3rem)] max-w-md -translate-x-1/2 transform">
         <Link href="/apply" className="block w-full">
           <button className="btn1 bg-blue-primary w-full rounded-lg px-6 py-3 text-white shadow-lg transition-all hover:bg-[#1F45AA] hover:shadow-xl">
-            PDF 스캔하러 가기
+            ⚡딱 3분, PDF 스캔하기
           </button>
         </Link>
       </div>

@@ -12,4 +12,6 @@ export const couponKeys = {
     [...couponKeys.all, 'issued', params] as const,
   overview: (params: Partial<CouponOverviewsParams>) =>
     [...couponKeys.all, 'overview', params] as const,
+  templateDetail: (id: string) =>
+    [...couponKeys.all, 'templateDetail', id] as const,
 }

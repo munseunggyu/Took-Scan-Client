@@ -88,7 +88,7 @@ export const useScanPrice = () => {
             is_ocr_enabled,
             recovery_option_price,
           }),
-        300
+        150
       ),
     [handleEstimatePrice]
   )

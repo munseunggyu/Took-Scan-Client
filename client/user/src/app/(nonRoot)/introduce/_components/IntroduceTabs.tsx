@@ -3,7 +3,7 @@
 import { useIsMobile } from '@tookscan/hooks'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useRef, useState } from 'react'
+import { useRef, useState, useEffect } from 'react'
 
 const tabs = [
   { path: '/introduce', name: '서비스 소개' },
@@ -14,12 +14,40 @@ const tabs = [
 
 export const IntroduceTabs = () => {
   const pathname = usePathname()
+
   useIsMobile()
 
   const scrollRef = useRef<HTMLDivElement>(null)
   const [isDragging, setIsDragging] = useState(false)
   const [startX, setStartX] = useState(0)
   const [scrollLeft, setScrollLeft] = useState(0)
+
+  // 탭이 화면에 완전히 보이도록 스크롤하는 함수
+  const scrollToTab = (tabIndex: number) => {
+    if (!scrollRef.current) return
+
+    const tabWidth = 120 // 대략적인 탭 너비 (px)
+    const scrollPosition = tabIndex * tabWidth
+    const containerWidth = scrollRef.current.clientWidth
+
+    // 탭이 오른쪽 끝에 가까우면 적절한 여백을 두고 스크롤
+    if (scrollPosition + tabWidth > containerWidth) {
+      scrollRef.current.scrollLeft = Math.max(0, scrollPosition - 40)
+    } else {
+      scrollRef.current.scrollLeft = scrollPosition
+    }
+  }
+
+  // 현재 활성 탭을 화면에 보이도록 스크롤
+  useEffect(() => {
+    const currentTabIndex = tabs.findIndex((tab) => tab.path === pathname)
+    if (currentTabIndex !== -1) {
+      // 약간의 지연을 두어 DOM이 완전히 렌더링된 후 스크롤
+      setTimeout(() => {
+        scrollToTab(currentTabIndex)
+      }, 100)
+    }
+  }, [pathname])
 
   const onMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!scrollRef.current) return

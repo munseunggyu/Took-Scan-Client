@@ -17,6 +17,7 @@ interface Props {
   placeholder?: string
   variant?: 'default' | 'secondary'
   dropdownPosition?: 'left' | 'right'
+  readOnly?: boolean
 }
 
 export const Dropdown = ({
@@ -30,6 +31,7 @@ export const Dropdown = ({
   variant = 'default',
   children,
   dropdownPosition = 'left',
+  readOnly = false,
 }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
   const [position, setPosition] = useState({ x: 0, y: 0 })
@@ -88,7 +90,7 @@ export const Dropdown = ({
               ? 'text-text-normal bg-blue-primary/10 border-blue-primary'
               : 'text-text-alternative border-black-200'
           )}
-          onClick={handleToggle}
+          onClick={readOnly ? undefined : handleToggle}
           size="md"
           iconPosition="right"
           icon={

@@ -16,24 +16,24 @@ export function EditInfoModal({
           회원정보를 저장하시겠어요?
         </div>
         <div className="body2 mb-8 text-gray-500">
-          회원 정보는 마이페이지에서 확인할 수 있어요.
+          회원 정보는 내정보에서 확인할 수 있어요.
         </div>
       </div>
-      <div className="border-black-100 flex w-full flex-row gap-0 border-t pt-0">
+      <div className="flex w-full flex-row gap-2 px-6 py-5">
         <Button
           size="md"
           type="button"
           variant="secondary"
-          className="h2 w-1/2 flex-1 rounded-none py-4 font-semibold"
+          className="h2 w-full"
           onClick={onCancel}
         >
-          취소
+          아니오, 저장안할게요
         </Button>
         <Button
           size="md"
           type="button"
           variant="primary"
-          className="h2 w-1/2 flex-1 rounded-none py-4 font-semibold"
+          className="h2 w-full"
           onClick={onConfirm}
         >
           네, 저장할게요

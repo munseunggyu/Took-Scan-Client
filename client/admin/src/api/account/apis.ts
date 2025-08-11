@@ -73,9 +73,19 @@ export const putUserDetail = async (
   id: string,
   userData: DetailCustomer
 ): Promise<void> => {
-  await httpInstance.put(`admins/users/${id}`, {
-    json: userData,
+  const response = await httpInstance.put(`admins/users/${id}`, {
+    json: {
+      ...userData,
+      birth:
+        userData.birth && userData.birth !== ' - '
+          ? userData.birth.split('.')?.join('-')
+          : null,
+    },
   })
+  if (!response.ok) {
+    const error = await response.json()
+    throw error
+  }
 }
 
 export const sendPDF = async (id: string): Promise<void> => {

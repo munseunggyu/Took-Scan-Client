@@ -42,13 +42,13 @@ export const OrderForm = ({
         name={`books.${bookIndex}.pages`}
         errors={errors?.books?.[bookIndex]?.pages}
         errorMessage={errors?.books?.[bookIndex]?.pages?.message}
-        suffix={`${formatWon(Number(currentBook.pages) >= 10000 ? 10000 : Number(currentBook.pages) || 0, false)}/10,000`}
+        suffix={`${formatWon(Number(currentBook?.pages) >= 10000 ? 10000 : Number(currentBook?.pages) || 0, false)}/10,000`}
         key={bookIndex}
       />
       <div className="mb-8">
         <div className="flex flex-col gap-2">
           <ReStoreOpton
-            value={currentBook.restoreOption}
+            value={currentBook?.restoreOption}
             onChange={handleChangeRecoveryOption}
           />
         </div>
@@ -58,9 +58,9 @@ export const OrderForm = ({
       <div className="flex items-start gap-2">
         <div className="mt-1">
           <Checkbox
-            checked={currentBook.is_ocr_enabled}
+            checked={currentBook?.is_ocr_enabled}
             onChange={() => {
-              handleChangeOcr(!currentBook.is_ocr_enabled)
+              handleChangeOcr(!currentBook?.is_ocr_enabled)
             }}
           />
         </div>

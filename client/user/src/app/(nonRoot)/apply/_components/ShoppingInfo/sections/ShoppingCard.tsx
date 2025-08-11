@@ -37,7 +37,7 @@ export const ShoppingCard = ({
       .reduce(
         (acc, curr) =>
           acc +
-          (curr?.document_price || 0) +
+          (curr?.page_price || 0) +
           (curr?.recovery_price || 0) +
           (curr?.ocr_price || 0),
         0

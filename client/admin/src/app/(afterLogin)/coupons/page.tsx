@@ -14,6 +14,7 @@ import { useModal } from '@tookscan/hooks'
 import type { PageInfo } from '@tookscan/types'
 import { useEffect, useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
+import { CouponDetailModal } from './_component'
 import { CouponColumn } from './_component/CouponColumn'
 import { CouponCreateListModal } from './_component/CouponCreateListModal'
 import { CouponUsedListModal } from './_component/CouponUsedListModal'
@@ -109,7 +110,7 @@ export default function CouponPage() {
   const { openModal, closeModal } = useModal()
 
   const handleOpenDetail = (couponId: string) => {
-    openModal(<div>서버 개발중 {couponId} </div>)
+    openModal(<CouponDetailModal id={couponId} />)
   }
 
   const handleNewCoupon = () => {

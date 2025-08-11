@@ -1,7 +1,9 @@
 'use client'
 
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { TookProfile } from '../_assets/image/tookprofile'
+import { TookProfile1 } from '../_assets/image/tookprofile'
+import { TookProfile2 } from '../_assets/image/tookprofile2'
+import { TookProfile3 } from '../_assets/image/tookprofile3'
 
 const testimonials = [
   {
@@ -146,8 +148,10 @@ export default function RecordSection() {
                 <div className="flex flex-col gap-3">
                   <div className="flex flex-row items-center gap-3">
                     <div className="flex-shrink-0">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100">
-                        <TookProfile />
+                      <div className="flex h-12 w-12 items-center justify-center rounded-full">
+                        {testimonial.id === 1 && <TookProfile1 />}
+                        {testimonial.id === 2 && <TookProfile2 />}
+                        {testimonial.id === 3 && <TookProfile3 />}
                       </div>
                     </div>
                     <div className="flex-1 justify-center">

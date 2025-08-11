@@ -1,3 +1,5 @@
+'use client'
+
 import { AccordionItem } from '@/components/common/Accordion'
 
 const faqData = [
@@ -29,12 +31,12 @@ const faqData = [
   {
     question: 'Q. 결제는 어떻게 하나요?',
     answer:
-      '스캔이 완료되면, 고객님이 작성한 주문서에 등록된 이메일 주소로 PDF 파일을 발송해 드립니다. 발송 후 14일 이후에는 저작권법 준수를 위해 완전히 삭제되니, 꼭 기한 내에 다운로드 해주세요!',
+      '카카오 알림톡으로 도착한 최종 견적서를 확인한 후, 간편 결제를 통해 원하는 방법(카드,계좌이체,카카오페이,네이버페이 등)으로 결제할 수 있습니다.',
   },
   {
     question: 'Q. 스캔 파일은 어떻게 받을 수 있나요?',
     answer:
-      '카카오 알림톡으로 도착한 최종 견적서를 확인한 후, 간편 결제를 통해 원하는 방법(카드,계좌이체,카카오페이,네이버페이 등)으로 결제할 수 있습니다.',
+      '스캔이 완료되면, 고객님이 작성한 주문서에 등록된 이메일 주소로 PDF 파일을 발송해 드립니다. 발송 후 14일 이후에는 저작권법 준수를 위해 완전히 삭제되니, 꼭 기한 내에 다운로드 해주세요!',
   },
   {
     question: 'Q. 주문완료 후 작성한 주문 정보를 수정할 수 있나요?',
@@ -56,7 +58,7 @@ const faqData = [
 const FaqPage = () => {
   return (
     <div className="w-full bg-white px-4 py-8">
-      <div className="space-y-4">
+      <div className="space-y-2">
         <h2 className="h1 text-text-normal">자주 묻는 질문</h2>
         {faqData.map((item, index) => (
           <AccordionItem key={index} question={item.question}>

@@ -5,7 +5,7 @@ import type {
 } from '@/types'
 import type { UseMutationOptions } from '@tanstack/react-query'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { useLastPath, useToast } from '@tookscan/hooks'
+import { useAuth, useToast } from '@tookscan/hooks'
 import type { ErrorRes, LoginRes } from '@tookscan/types'
 import type {
   FindPasswordRes,
@@ -28,13 +28,15 @@ import {
 } from '.'
 
 export const useLoginMutation = () => {
-  const { lastPath } = useLastPath()
   const { showToast } = useToast()
+  const { refetchAuth } = useAuth()
+
   return useMutation({
     mutationFn: postLogin,
     onSuccess: (data: LoginRes) => {
       if (data.success && !data.error) {
-        window.location.href = lastPath || '/apply'
+        window.location.reload()
+        refetchAuth()
       }
     },
     onError: (error: ErrorRes) => {

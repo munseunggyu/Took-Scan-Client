@@ -8,7 +8,6 @@ import { useEffect, useMemo, useState } from 'react'
 const clientKey = process.env.NEXT_PUBLIC_TOSS_PAYMENT_CLIENT_KEY ?? ''
 
 interface CheckoutPageProps {
-  orderId: string
   orderName: string
   orderNumber: string
   paymentTotal: number
@@ -19,7 +18,6 @@ interface CheckoutPageProps {
 }
 
 export function CheckoutPage({
-  orderId,
   orderName,
   orderNumber,
   paymentTotal,
@@ -107,8 +105,8 @@ export function CheckoutPage({
                 customerEmail,
                 customerName,
                 customerMobilePhone,
-                successUrl: `${window.location.origin}/payment/result/?order-id=${orderId}&order-name=${orderName}&order-number=${orderNumber}&payment-total=${paymentTotal}&email=${customerEmail}&user-name=${customerName}&phone-number=${customerMobilePhone}`,
-                failUrl: `${window.location.origin}/payment/result/?order-id=${orderId}&order-name=${orderName}&order-number=${orderNumber}&payment-total=${paymentTotal}&email=${customerEmail}&user-name=${customerName}&phone-number=${customerMobilePhone}`,
+                successUrl: `${window.location.origin}/payment/result/${orderNumber}`,
+                failUrl: `${window.location.origin}/payment/result/${orderNumber}`,
               })
               // 결제창 닫기
             } catch (error) {

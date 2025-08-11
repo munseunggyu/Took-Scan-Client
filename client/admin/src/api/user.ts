@@ -1,4 +1,4 @@
-import type { UserDetailRes, UserListRes } from '@/types'
+import type { UserListRes } from '@/types'
 import { httpInstance } from '@tookscan/config'
 import type { PageInfo } from '@tookscan/types'
 
@@ -16,11 +16,6 @@ interface MappedUser {
 }
 
 export interface DetailUser {
-  serialId: string
-  name: string
-  provider: 'DEFAULT' | 'KAKAO' | 'GOOGLE'
-  phone_number: string
-  email: string
   address: {
     address_name: string
     region_1depth_name: string
@@ -31,48 +26,28 @@ export interface DetailUser {
     longitude: number
     latitude: number
     zone_code: string
-  }
-  memo: string
+  } | null
+  birth: string
+  deleted_at: string
+  delivery_request: null
+  email: string | null
+  gender: 'MALE' | 'FEMALE'
+  is_deleted: false
+  memo: string | null
+  name: string
+  phone_number: string
+  provider: 'DEFAULT' | 'KAKAO' | 'GOOGLE' | 'NAVER'
+  reason_deletion: string
+  serial_id: string
+  sign_up_date: string
+  total_order_count: number
+  total_order_document_count: number
+  total_payment_amount: number
 }
 
-export const getUserDetail = async (id: string): Promise<DetailUser | null> => {
-  try {
-    const response = await httpInstance.get(`admins/users/${id}/details`)
-    const result: UserDetailRes = await response.json()
-
-    if (result?.data) {
-      return {
-        serialId: result.data.serial_id,
-        name: result.data.name,
-        provider: result.data.provider,
-        phone_number: result.data.phone_number,
-        email: result.data.email,
-        address: result.data.address,
-        memo: result.data.memo ?? '',
-      }
-    }
-    return {
-      serialId: '',
-      name: '',
-      provider: 'DEFAULT',
-      phone_number: '',
-      email: '',
-      address: {
-        address_name: '',
-        region_1depth_name: '',
-        region_2depth_name: '',
-        region_3depth_name: '',
-        address_detail: '',
-        longitude: 0,
-        latitude: 0,
-        zone_code: '',
-      },
-      memo: '',
-    }
-  } catch (error) {
-    console.error('Error fetching user details:', error)
-    return null
-  }
+export const getUserDetail = async (id: string): Promise<DetailUser> => {
+  const response = await httpInstance.get(`admins/users/${id}/details`)
+  return response.json()
 }
 
 export const getUserOverview = async ({
@@ -148,7 +123,13 @@ export const putUserDetail = async (
   userData: DetailUser
 ): Promise<void> => {
   await httpInstance.put(`admins/users/${id}`, {
-    json: userData,
+    json: {
+      ...userData,
+      birth:
+        userData.birth && userData.birth !== ' - '
+          ? userData.birth.split('.')?.join('-')
+          : null,
+    },
   })
 }
 
