@@ -636,19 +636,11 @@ export const cancelOrders = async (
   }
 }> => {
   const response = await httpInstance.patch('admins/orders/cancel', {
-    json: { order_ids: orderIds.map((id) => parseInt(id, 10)) },
+    json: {
+      orderIds: orderIds,
+    },
   })
-
-  const result = (await response.json()) as {
-    success: boolean
-    data: object
-    error?: {
-      code: number
-      message: string
-    }
-  }
-
-  return result
+  return response.json()
 }
 
 // 주문 상태 변경 - 결제요청 (업체도착 → 결제대기)
