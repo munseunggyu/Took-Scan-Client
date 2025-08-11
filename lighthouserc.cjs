@@ -3,7 +3,7 @@ module.exports = {
     collect: {
       startServerCommand: 'pnpm run start:user',
       url: [
-        'http://localhost:3000/',
+        'http://localhost:3000',
         'http://localhost:3000/price',
         'http://localhost:3000/apply',
         'http://localhost:3000/auth/login',
