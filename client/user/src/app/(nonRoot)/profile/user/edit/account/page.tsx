@@ -41,8 +41,6 @@ const PasswordManagement = () => {
       confirm: '',
       gender: '',
       birthYear: '',
-      birthMonth: '',
-      birthDay: '',
     },
     mode: 'onChange',
     values: userDetail
@@ -51,15 +49,7 @@ const PasswordManagement = () => {
           new: '',
           confirm: '',
           gender: userDetail.gender || '',
-          birthYear: userDetail.birth
-            ? userDetail.birth.split('.')[0] || ''
-            : '',
-          birthMonth: userDetail.birth
-            ? userDetail.birth.split('.')[1] || ''
-            : '',
-          birthDay: userDetail.birth
-            ? userDetail.birth.split('.')[2] || ''
-            : '',
+          birthYear: userDetail.birth || '',
         }
       : undefined,
   })
@@ -73,8 +63,6 @@ const PasswordManagement = () => {
   const confirm = watch('confirm')
   const gender = watch('gender')
   const birthYear = watch('birthYear')
-  const birthMonth = watch('birthMonth')
-  const birthDay = watch('birthDay')
 
   // 비밀번호 유효성 체크
   const isNewPwValid =
@@ -128,8 +116,6 @@ const PasswordManagement = () => {
     confirm: string
     gender: 'MALE' | 'FEMALE'
     birthYear: string
-    birthMonth: string
-    birthDay: string
   }) => {
     try {
       // 비밀번호 변경
@@ -146,21 +132,11 @@ const PasswordManagement = () => {
         const currentBirthYear = userDetail.birth
           ? userDetail.birth.split(/[.-]/)[0] || ''
           : ''
-        const currentBirthMonth = userDetail.birth
-          ? userDetail.birth.split(/[.-]/)[1] || ''
-          : ''
-        const currentBirthDay = userDetail.birth
-          ? userDetail.birth.split(/[.-]/)[2] || ''
-          : ''
 
         const isGenderChanged = data.gender !== userDetail.gender
-        const isBirthChanged =
-          data.birthYear !== currentBirthYear ||
-          data.birthMonth !== currentBirthMonth ||
-          data.birthDay !== currentBirthDay
+        const isBirthChanged = data.birthYear !== currentBirthYear
 
         if (isGenderChanged || isBirthChanged) {
-          const birthDate = `${data.birthYear}-${data.birthMonth}-${data.birthDay}`
           const updateData = {
             phone_number: userDetail.phone_number,
             email: userDetail.email,
@@ -169,7 +145,7 @@ const PasswordManagement = () => {
             is_receive_sms: userDetail.is_receive_sms,
             delivery_request: userDetail.delivery_request,
             gender: data.gender,
-            birth: birthDate,
+            birth: data.birthYear,
           }
           await updateUserDetail(updateData)
           showToast('계정 정보를 수정했어요', 'success')
@@ -338,40 +314,6 @@ const PasswordManagement = () => {
                     )
                   }}
                 />
-                <Controller
-                  name="birthMonth"
-                  control={control}
-                  rules={{ required: !isSocialLogin }}
-                  render={({ field }) => (
-                    <Dropdown
-                      options={Array.from({ length: 12 }, (_, i) => ({
-                        label: `${i + 1}월`,
-                        value: `${i + 1}`.padStart(2, '0'),
-                      }))}
-                      value={field.value}
-                      onChange={field.onChange}
-                      placeholder="월"
-                      disabled={isSocialLogin}
-                    />
-                  )}
-                />
-                <Controller
-                  name="birthDay"
-                  control={control}
-                  rules={{ required: !isSocialLogin }}
-                  render={({ field }) => (
-                    <Dropdown
-                      options={Array.from({ length: 31 }, (_, i) => ({
-                        label: `${i + 1}일`,
-                        value: `${(i + 1).toString().padStart(2, '0')}`,
-                      }))}
-                      value={field.value}
-                      onChange={field.onChange}
-                      placeholder="일"
-                      disabled={isSocialLogin}
-                    />
-                  )}
-                />
               </div>
             </div>
           </div>
@@ -409,19 +351,8 @@ const PasswordManagement = () => {
               // 성별과 생년월일 수정 시 조건 (소셜 로그인이 아닌 경우, 실제 변경사항이 있는 경우에만)
               (!isSocialLogin &&
                 (gender !== userDetail?.gender ||
-                  birthYear !==
-                    (userDetail?.birth
-                      ? userDetail.birth.split(/[.-]/)[0] || ''
-                      : '') ||
-                  birthMonth !==
-                    (userDetail?.birth
-                      ? userDetail.birth.split(/[.-]/)[1] || ''
-                      : '') ||
-                  birthDay !==
-                    (userDetail?.birth
-                      ? userDetail.birth.split(/[.-]/)[2] || ''
-                      : '')) &&
-                (!gender || !birthYear || !birthMonth || !birthDay))
+                  birthYear !== (userDetail?.birth || '')) &&
+                (!gender || !birthYear))
             }
           >
             저장

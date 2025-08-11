@@ -49,8 +49,6 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
   const confirmPassword = watch('confirmPassword', '')
   const gender = watch('gender', 'MALE')
   const birthYear = watch('birthYear', '')
-  const birthMonth = watch('birthMonth', '')
-  const birthDay = watch('birthDay', '')
 
   const {
     usernameValidation,
@@ -61,8 +59,7 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
   } = useSignValidation(serialId, password, confirmPassword)
 
   // 전체 폼 유효성 검사 (성별과 생년월일 포함)
-  const isFormValid =
-    baseFormValid && gender && birthYear && birthMonth && birthDay
+  const isFormValid = baseFormValid && gender && birthYear
 
   // 아이디 유효성 검사 상태
   const usernameValidations = [
@@ -339,38 +336,6 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
                   />
                 )
               }}
-            />
-            <Controller
-              name="birthMonth"
-              control={control}
-              rules={{ required: true }}
-              render={({ field }) => (
-                <Dropdown
-                  options={Array.from({ length: 12 }, (_, i) => ({
-                    label: `${i + 1}월`,
-                    value: `${i + 1}`.padStart(2, '0'),
-                  }))}
-                  value={field.value}
-                  onChange={field.onChange}
-                  placeholder="월"
-                />
-              )}
-            />
-            <Controller
-              name="birthDay"
-              control={control}
-              rules={{ required: true }}
-              render={({ field }) => (
-                <Dropdown
-                  options={Array.from({ length: 31 }, (_, i) => ({
-                    label: `${i + 1}일`,
-                    value: `${(i + 1).toString().padStart(2, '0')}`,
-                  }))}
-                  value={field.value}
-                  onChange={field.onChange}
-                  placeholder="일"
-                />
-              )}
             />
           </div>
         </div>

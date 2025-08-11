@@ -12,12 +12,18 @@ export default function VhScript() {
     setVh()
     window.addEventListener('resize', setVh)
     window.addEventListener('orientationchange', setVh)
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', setVh)
+    }
 
     return () => {
       window.removeEventListener('resize', setVh)
       window.removeEventListener('orientationchange', setVh)
+      if (window.visualViewport) {
+        window.visualViewport.removeEventListener('resize', setVh)
+      }
     }
   }, [])
 
-  return null // DOM에 아무것도 안 찍힘
+  return null
 }

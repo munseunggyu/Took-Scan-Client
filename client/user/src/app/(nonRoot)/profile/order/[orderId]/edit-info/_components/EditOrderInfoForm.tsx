@@ -2,7 +2,6 @@
 
 import { useOrderDetail, useUpdateOrderInfo } from '@/api'
 import type { Address } from '@/api/auth'
-import type { OrderStatus } from '@/types'
 import { InputField } from '@tookscan/components'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
 import { DELIVERY_OPTIONS, formatPhone } from '@tookscan/utils'
@@ -96,7 +95,13 @@ export default function EditOrderInfoForm({ orderId }: Props) {
   useEffect(() => {
     if (!order) return
 
-    const invalidOrderStatus: OrderStatus[] = ['ALL_COMPLETED', 'AS', 'CANCEL']
+    const invalidOrderStatus = [
+      'ALL_COMPLETED',
+      'AS',
+      'CANCEL',
+      'RECOVERY_IN_PROGRESS',
+      'POST_WAITING',
+    ]
 
     if (invalidOrderStatus.includes(order.order_status)) {
       return router.back()
