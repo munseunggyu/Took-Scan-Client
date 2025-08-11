@@ -213,12 +213,36 @@ const OrderViewsPage = () => {
         setOrderStatusFilter('completed')
         // 주문취소는 완료 탭의 주문취소로 이동
         setCompletedTab('CANCEL')
-      } else {
+        console.log('CANCEL 상태 감지됨 - completedTab을 CANCEL로 설정')
+      } else if (
+        [
+          'APPLY_COMPLETED',
+          'COMPANY_ARRIVED',
+          'PAYMENT_WAITING',
+          'PAYMENT_COMPLETED',
+          'SCAN_IN_PROGRESS',
+          'SCAN_COMPLETED',
+          'RECOVERY_IN_PROGRESS',
+          'POST_WAITING',
+        ].includes(orderStatus)
+      ) {
         setOrderStatusFilter('inProgress')
         setInProgressTab(orderStatus)
+      } else {
+        // 기타 상태들
+        setOrderStatusFilter('all')
+        setInProgressTab('')
+        setCompletedTab('')
       }
     }
   }, [orderStatus, setSearchParams, completedTabParam])
+
+  // completedTab 상태 변경 디버깅
+  useEffect(() => {
+    console.log('=== completedTab 상태 변경 ===')
+    console.log('completedTab:', completedTab)
+    console.log('orderStatusFilter:', orderStatusFilter)
+  }, [completedTab, orderStatusFilter])
 
   const onSearch = (params: {
     searchType: string
@@ -306,6 +330,18 @@ const OrderViewsPage = () => {
       (order) => order.order_status === 'CANCEL'
     ).length
 
+    // 디버깅 로그 추가
+    console.log('=== 상태별 카운트 디버깅 ===')
+    console.log('전체 주문 수:', restoreData.orders.length)
+    console.log(
+      'CANCEL 상태 주문들:',
+      restoreData.orders.filter((order) => order.order_status === 'CANCEL')
+    )
+    console.log('CANCEL 카운트:', cancelCount)
+    console.log('ALL_COMPLETED 카운트:', allCompletedOrders.length)
+    console.log('FILE_COMPLETED 카운트:', fileCompletedCount)
+    console.log('DELIVERY_COMPLETED 카운트:', deliveryCompletedCount)
+
     const completedCount =
       fileCompletedCount + deliveryCompletedCount + cancelCount
 
@@ -369,6 +405,10 @@ const OrderViewsPage = () => {
         )
         // 완료 탭이 선택된 경우 해당 상태만 필터링
         if (completedTab) {
+          console.log('=== 완료 탭 필터링 디버깅 ===')
+          console.log('completedTab:', completedTab)
+          console.log('필터링 전 주문 수:', filteredOrders.length)
+
           if (completedTab === 'FILE_COMPLETED') {
             filteredOrders = filteredOrders.filter(
               (order) =>
@@ -385,6 +425,8 @@ const OrderViewsPage = () => {
             filteredOrders = filteredOrders.filter(
               (order) => order.order_status === 'CANCEL'
             )
+            console.log('CANCEL 탭 선택됨 - CANCEL 상태 주문만 필터링')
+            console.log('CANCEL 필터링 후 주문 수:', filteredOrders.length)
           }
         }
         break
