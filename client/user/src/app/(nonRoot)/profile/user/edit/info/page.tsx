@@ -149,6 +149,8 @@ const EditInfoPage = () => {
     try {
       await updateUserDetail(requestBody)
       showToast('기본정보를 수정했어요.')
+      // 저장 완료 후 UserPage로 이동
+      router.push('/profile/user')
     } catch (e) {}
   }
 
