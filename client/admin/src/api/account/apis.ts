@@ -74,13 +74,7 @@ export const putUserDetail = async (
   userData: DetailCustomer
 ): Promise<void> => {
   const response = await httpInstance.put(`admins/users/${id}`, {
-    json: {
-      ...userData,
-      birth:
-        userData.birth && userData.birth !== ' - '
-          ? userData.birth.split('.')?.join('-')
-          : null,
-    },
+    json: userData,
   })
   if (!response.ok) {
     const error = await response.json()

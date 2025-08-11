@@ -157,7 +157,13 @@ export function OrderInfo({ order }: OrderInfoProps) {
     <>
       <div className="mb-4 flex items-center justify-between gap-2">
         <h3 className="text-text-normal h3">주문 정보</h3>
-        {!['ALL_COMPLETED', 'AS', 'CANCEL'].includes(order.order_status) && (
+        {![
+          'ALL_COMPLETED',
+          'AS',
+          'CANCEL',
+          'RECOVERY_IN_PROGRESS',
+          'POST_WAITING',
+        ].includes(order.order_status) && (
           <button type="button" onClick={onEdit}>
             <p className="btn1 text-text-alternative underline">수정</p>
           </button>

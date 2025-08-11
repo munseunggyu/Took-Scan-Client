@@ -1,12 +1,12 @@
-import { Button, Checkbox, Icon } from '@tookscan/components'
-import { useModal } from '@tookscan/hooks'
-import { useBottomSheet } from '@tookscan/hooks/useBottomSheet'
 import {
   applyTerms1,
   applyTerms2,
   applyTerms3,
   applyTerms4,
 } from '@/components/Terms'
+import { Button, Checkbox, Icon } from '@tookscan/components'
+import { useModal } from '@tookscan/hooks'
+import { useBottomSheet } from '@tookscan/hooks/useBottomSheet'
 import { useState } from 'react'
 
 const TERMS = [
@@ -65,30 +65,29 @@ export function TermsAgreementModal({
       setFullScreen(true)
       openModal(
         <div role="dialog" aria-labelledby="modal-title" className="z-[100001]">
-          <h3 id="modal-title" className="h3 flex items-center px-5 py-4">
-            <span className="relative top-[1.5px] truncate">약관 상세</span>
-            <button
-              type="button"
-              className="ml-auto"
-              onClick={() => {
-                closeModal()
-                setFullScreen(false)
-                // 약관 상세 모달을 닫은 후 원래 바텀시트를 다시 열기
-                setTimeout(() => {
-                  openSheet(<TermsAgreementModal onComplete={onComplete} />)
-                }, 100)
-              }}
-            >
-              <Icon
-                id="close"
-                className="text-text-normal"
-                width={20}
-                height={20}
-              />
-            </button>
-          </h3>
-
-          <div className="my-8 flex h-[calc(100vh-118px)] flex-col gap-4 overflow-y-scroll px-4 text-[#504D4D]">
+          <div className="flex h-[calc(100vh)] flex-col gap-4 overflow-y-scroll px-4 text-[#504D4D]">
+            <h3 id="modal-title" className="h3 flex items-center py-4">
+              <span className="relative top-[1.5px] truncate">약관 상세</span>
+              <button
+                type="button"
+                className="ml-auto"
+                onClick={() => {
+                  closeModal()
+                  setFullScreen(false)
+                  // 약관 상세 모달을 닫은 후 원래 바텀시트를 다시 열기
+                  setTimeout(() => {
+                    openSheet(<TermsAgreementModal onComplete={onComplete} />)
+                  }, 100)
+                }}
+              >
+                <Icon
+                  id="close"
+                  className="text-text-normal"
+                  width={20}
+                  height={20}
+                />
+              </button>
+            </h3>
             <div className="flex flex-col gap-2">
               <span className="btn1">{term.title}</span>
             </div>

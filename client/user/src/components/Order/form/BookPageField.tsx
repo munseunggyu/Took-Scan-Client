@@ -22,7 +22,7 @@ export const BookPageField = <T,>({
           페이지 수
         </label>
         <p className="caption1 text-text-alternative">
-          신청하는 책의 총 페이지 수를 입력해주세요.
+          스캔하는 책의 총 페이지 수를 입력해주세요.
         </p>
       </div>
       <InputField

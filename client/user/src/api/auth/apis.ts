@@ -188,14 +188,4 @@ export const getUserDetail = async (): Promise<UserDetailRes> => {
 export const updateUserDetail = async (
   requestBody: UserDetailPutReq
 ): Promise<UserDetailPutRes> =>
-  httpInstance
-    .put('users', {
-      json: {
-        ...requestBody,
-        birth:
-          requestBody.birth && requestBody.birth !== ' - '
-            ? requestBody.birth.split('.')?.join('-')
-            : null,
-      },
-    })
-    .json()
+  httpInstance.put('users', { json: requestBody }).json()
