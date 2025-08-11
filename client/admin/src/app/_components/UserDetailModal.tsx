@@ -31,7 +31,7 @@ const MemoEditModal = ({
 
   // 고객 상세 정보 가져오기 (고객의 경우에만)
   const { data: customerData } = useCustomerDetail(
-    type === 'customer' ? id : ''
+    type === 'customer' && id ? id : ''
   )
 
   const handleSubmit = async () => {
@@ -45,7 +45,8 @@ const MemoEditModal = ({
         queryClient.invalidateQueries({ queryKey: accountKeys.all })
         onSave(memo || '')
       } else {
-        onSave(memo || '', isAsInProgress)
+        // 메모가 없으면 "-"로 처리 (API 요구사항)
+        onSave(memo || '-', isAsInProgress)
       }
       onClose()
     } catch (error) {

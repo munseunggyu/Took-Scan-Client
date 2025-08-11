@@ -330,9 +330,10 @@ const MemoCell = ({
         initialMemo={memo || ''}
         initialIsAsInProgress={isAsInProgress}
         onSave={(content, isAsInProgress) => {
+          // 메모가 없으면 "-"로 처리 (API 요구사항)
           updateOrderMemoMutation.mutate({
             orderId,
-            content,
+            content: content || '-', // "-"로 처리
             isAsInProgress: isAsInProgress || false,
           })
         }}
@@ -459,7 +460,7 @@ export const OrderColumns = ({
     })
   }
 
-  // 주문 메모 저장 mutation
+  // 주문 메모 저장 mutation (낙관적 업데이트 적용)
   const updateOrderMemoMutation = useMutation({
     mutationFn: ({
       orderId,
@@ -470,13 +471,60 @@ export const OrderColumns = ({
       content: string
       isAsInProgress: boolean
     }) => postOrderMemo(orderId, content, isAsInProgress),
-    onSuccess: () => {
-      // 주문 목록과 홈 화면 통계 모두 무효화
-      queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
-      queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+    onMutate: async ({ orderId, content, isAsInProgress }) => {
+      // 이전 데이터 백업 (롤백용)
+      const previousOrders = queryClient.getQueryData(['orders', 'list'])
+      const previousBriefs = queryClient.getQueryData(['orderBriefs'])
+
+      // 낙관적 업데이트: UI를 즉시 업데이트
+      queryClient.setQueryData(['orders', 'list'], (old: any) => {
+        if (!old?.data?.orders) return old
+
+        return {
+          ...old,
+          data: {
+            ...old.data,
+            orders: old.data.orders.map((order: any) =>
+              order.order_id === orderId
+                ? { ...order, memo: content, is_as_in_progress: isAsInProgress }
+                : order
+            ),
+          },
+        }
+      })
+
+      // 홈 화면 통계도 낙관적 업데이트
+      queryClient.setQueryData(['orderBriefs'], (old: any) => {
+        if (!old?.data) return old
+
+        return {
+          ...old,
+          data: {
+            ...old.data,
+            as_count: old.data.as_count + (isAsInProgress ? 1 : -1),
+          },
+        }
+      })
+
+      // 롤백용 컨텍스트 반환
+      return { previousOrders, previousBriefs }
     },
-    onError: (error) => {
+    onSuccess: () => {
+      // 성공 시 모든 관련 쿼리 무효화
+      queryClient.invalidateQueries({ queryKey: ['orders'] })
+      queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+      queryClient.invalidateQueries({ queryKey: ['customers'] })
+    },
+    onError: (error, variables, context) => {
       console.error('Error updating order memo:', error)
+
+      // 실패 시 이전 데이터로 롤백
+      if (context?.previousOrders) {
+        queryClient.setQueryData(['orders', 'list'], context.previousOrders)
+      }
+      if (context?.previousBriefs) {
+        queryClient.setQueryData(['orderBriefs'], context.previousBriefs)
+      }
     },
   })
 
