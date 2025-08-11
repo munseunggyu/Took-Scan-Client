@@ -69,19 +69,19 @@ const OrderViewsPage = () => {
     current_page: 0,
   })
 
-  // URL에서 customerId 파라미터 읽기
+  // URL에서 파라미터 읽기
   const urlSearchParams = useSearchParams()
   const customerId = urlSearchParams.get('customerId')
   const customerName = urlSearchParams.get('name')
+  const isAsInProgress = urlSearchParams.get('is_as_in_progress')
 
-  // customerId가 있으면 검색 파라미터에 추가
-  const finalSearchParams = customerId
-    ? {
-        ...searchParams,
-        customerId,
-        ...(customerName && { name: customerName }),
-      }
-    : searchParams
+  // URL 파라미터가 있으면 검색 파라미터에 추가
+  const finalSearchParams = {
+    ...searchParams,
+    ...(customerId && { customerId }),
+    ...(customerName && { name: customerName }),
+    ...(isAsInProgress && { isAsInProgress: isAsInProgress === 'true' }),
+  }
 
   const { data, isLoading } = useGetOrderOverviews(finalSearchParams)
   const { openModal, closeModal } = useModal()
@@ -244,6 +244,10 @@ const OrderViewsPage = () => {
       searchQuery: undefined,
       startDate: undefined,
       endDate: undefined,
+      // URL 파라미터들도 제거
+      customerId: undefined,
+      name: undefined,
+      isAsInProgress: undefined,
     })
     setOrderStatusFilter('all')
     setSelectedOrderStatus('')
@@ -427,13 +431,20 @@ const OrderViewsPage = () => {
       })
     }
 
-    // AS여부 필터링
+    // AS여부 필터링 (UI 필터)
     if (asFilter !== 'all') {
       filteredOrders = filteredOrders.filter((order) => {
         if (asFilter === 'true') return order.is_as_in_progress === true
         if (asFilter === 'false') return order.is_as_in_progress === false
         return true
       })
+    }
+
+    // URL 파라미터로 받은 AS 진행중 필터링 (홈에서 tools 아이콘 클릭 시)
+    if (finalSearchParams.isAsInProgress === true) {
+      filteredOrders = filteredOrders.filter(
+        (order) => order.is_as_in_progress === true
+      )
     }
 
     // 검색어 필터링
@@ -610,18 +621,18 @@ const OrderViewsPage = () => {
         image="/images/arrive-image.png"
         description={`총 ${selectedOrders.length}건의 주문 상태를\n업체도착으로 변경합니다.`}
         handleChangeOrderStatus={() => {
-                  postCompanyArrived(selectedOrders, {
-          onSuccess: () => {
-            // 주문 목록과 홈 화면 통계 모두 무효화
-            queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
-            queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
-            setSelectedOrders([])
-            closeModal()
-          },
-          onError: (error) => {
-            console.error('[postCompanyArrived] 일괄 도착 확인 실패:', error)
-          },
-        })
+          postCompanyArrived(selectedOrders, {
+            onSuccess: () => {
+              // 주문 목록과 홈 화면 통계 모두 무효화
+              queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+              queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+              setSelectedOrders([])
+              closeModal()
+            },
+            onError: (error) => {
+              console.error('[postCompanyArrived] 일괄 도착 확인 실패:', error)
+            },
+          })
         }}
         closeModal={closeModal}
       />
@@ -638,21 +649,21 @@ const OrderViewsPage = () => {
         image="/images/delivery-image.png"
         description={`총 ${selectedOrders.length}건의 주문 상태를\n택배대기로 변경합니다.`}
         handleChangeOrderStatus={() => {
-                  postRecoveryCompleted(selectedOrders, {
-          onSuccess: () => {
-            // 주문 목록과 홈 화면 통계 모두 무효화
-            queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
-            queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
-            setSelectedOrders([])
-            closeModal()
-          },
-          onError: (error) => {
-            console.error(
-              '[postRecoveryCompleted] 일괄 복원 완료 실패:',
-              error
-            )
-          },
-        })
+          postRecoveryCompleted(selectedOrders, {
+            onSuccess: () => {
+              // 주문 목록과 홈 화면 통계 모두 무효화
+              queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+              queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+              setSelectedOrders([])
+              closeModal()
+            },
+            onError: (error) => {
+              console.error(
+                '[postRecoveryCompleted] 일괄 복원 완료 실패:',
+                error
+              )
+            },
+          })
         }}
         closeModal={closeModal}
       />
@@ -734,6 +745,31 @@ const OrderViewsPage = () => {
 
   return (
     <div className="flex flex-1 flex-col">
+      {/* AS 진행중 필터 적용 시 안내 배너 */}
+      {finalSearchParams.isAsInProgress && (
+        <div className="mb-4 rounded-lg border border-blue-200 bg-blue-50 p-4">
+          <div className="flex items-center gap-2">
+            <span className="text-blue-600">🔧</span>
+            <span className="text-sm font-medium text-blue-800">
+              AS 진행중인 주문만 표시됩니다
+            </span>
+            <button
+              onClick={() => {
+                setSearchParams({
+                  page: 1,
+                  size: searchParams.size || 10,
+                  // AS 필터 제거
+                  isAsInProgress: undefined,
+                })
+              }}
+              className="ml-auto text-xs text-blue-600 underline hover:text-blue-800"
+            >
+              필터 해제
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* 주문 상태 필터 및 검색/필터/사이즈 드롭다운 */}
       <div className="flex flex-col gap-4 rounded-2xl bg-white p-4">
         <div className="mb-6">

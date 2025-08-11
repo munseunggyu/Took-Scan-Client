@@ -145,6 +145,9 @@ export interface OrderSearchType extends SearchType {
   direction?: Direction
   sort?: string
   orderStatus?: OrderStatus
+  customerId?: string
+  name?: string
+  isAsInProgress?: boolean
 }
 export interface OrderOverView {
   order_id: string
