@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
+import { REFRESH_TOKEN_NAME } from './utils/constants'
 
 const isLocal = process.env.NEXT_PUBLIC_IS_LOCAL === 'true'
 const nodeEnv = process.env.NEXT_PUBLIC_APP_ENV
@@ -26,7 +27,7 @@ export async function middleware(req: NextRequest) {
   // // 1) 토큰 자체가 없으면 바로 로그인 페이지로
   if (!accessToken) {
     const cookieStore = await cookies()
-    cookieStore.delete('refresh_token')
+    cookieStore.delete(REFRESH_TOKEN_NAME)
     return NextResponse.redirect(new URL('/auth/login', req.url))
   }
 

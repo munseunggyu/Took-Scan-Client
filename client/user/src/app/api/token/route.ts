@@ -29,6 +29,7 @@ export async function DELETE() {
     { message: 'Token deleted' },
     { status: 200 }
   )
+
   if (cookieStore.get(accessToken)) {
     cookieStore.delete(accessToken)
   }

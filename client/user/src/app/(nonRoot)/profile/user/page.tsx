@@ -8,10 +8,11 @@ import { additionalTerm } from '@/components/Terms'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Checkbox, Icon } from '@tookscan/components'
 import { ToggleButton } from '@tookscan/components/ui/ToggleButton'
-import { useModal, useToast } from '@tookscan/hooks'
+import { useToast } from '@tookscan/hooks'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import { FullScreenModal } from '../order/_components/FullScreenModal'
 
 const getNowString = () => {
   const now = new Date()
@@ -81,10 +82,11 @@ function InfoRow({
 const UserPage = () => {
   const [emailConsent, setEmailConsent] = useState(false)
   const [smsConsent, setSmsConsent] = useState(false)
+  const [isOpen, setIsOpen] = useState(false)
+
   const router = useRouter()
   const { showToast } = useToast()
   const queryClient = useQueryClient()
-  const { openModal, closeModal, setFullScreen } = useModal()
 
   const { data: userDetail } = useQuery({
     queryKey: ['userDetail'],
@@ -211,37 +213,7 @@ const UserPage = () => {
   const provider = userDetail?.provider ?? 'DEFAULT'
 
   const openAdditionalTermModal = () => {
-    setFullScreen(true)
-    openModal(
-      <div role="dialog" aria-labelledby="modal-title" className="z-[100001]">
-        <div className="flex h-[calc(100vh)] flex-col gap-4 overflow-y-scroll px-4 text-[#504D4D]">
-          <h3 id="modal-title" className="h3 flex items-center py-4">
-            <span className="relative top-[1.5px] truncate">약관 상세</span>
-            <button
-              type="button"
-              className="ml-auto"
-              onClick={() => {
-                closeModal()
-                setFullScreen(false)
-              }}
-            >
-              <Icon
-                id="close"
-                className="text-text-normal"
-                width={20}
-                height={20}
-              />
-            </button>
-          </h3>
-          <div className="flex flex-col gap-2">
-            <span className="btn1">{additionalTerm.title}</span>
-          </div>
-          <div className="body2 flex h-full flex-col gap-4">
-            {additionalTerm.content}
-          </div>
-        </div>
-      </div>
-    )
+    setIsOpen(true)
   }
 
   return (
@@ -382,6 +354,18 @@ const UserPage = () => {
           </div>
         </div>
       </div>
+      <FullScreenModal
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        title="약관 상세"
+      >
+        <div className="flex flex-col gap-4 overflow-y-scroll px-4 text-[#504D4D]">
+          <h3 id="modal-title" className="h3 flex items-center py-4">
+            <span className="btn1">{additionalTerm?.title}</span>
+          </h3>
+          <div className="body2 mb-2">{additionalTerm?.content}</div>
+        </div>
+      </FullScreenModal>
     </div>
   )
 }
