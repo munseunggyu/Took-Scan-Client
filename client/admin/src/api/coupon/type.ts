@@ -13,7 +13,7 @@ export interface Coupon {
   auto_generated_count: number
   auto_generated_tag: string
   defined_code: string
-  defined_max_used_count: number
+  defined_max_used_count: number | null
   type: CouponType
   discount_price: number
   discount_percent: number
@@ -21,7 +21,7 @@ export interface Coupon {
   min_order_price: number | null
   start_date_time: string
   end_date_time: string
-  max_used_per_user_count: number
+  max_used_per_user_count: number | null
 }
 
 export interface UsedCouponOverviewsParams {
@@ -113,7 +113,7 @@ export interface CouponTemplateDetail {
   auto_generated_count: number
   auto_generated_tag: string
   defined_code: string
-  defined_max_used_count: number
+  defined_max_used_count: number | null
   type: CouponType
   discount_price: number
   discount_percent: number
@@ -121,5 +121,5 @@ export interface CouponTemplateDetail {
   min_order_price: number | null
   start_date_time: string
   end_date_time: string
-  max_used_per_user_count: number
+  max_used_per_user_count: number | null
 }

@@ -9,6 +9,7 @@ import {
   CalendarInput,
   Checkbox,
   InputField,
+  Radio,
 } from '@tookscan/components'
 import { useModal, useToast } from '@tookscan/hooks'
 import { Controller, useForm } from 'react-hook-form'
@@ -125,7 +126,7 @@ export default function CreateCouponModal() {
       defined_max_used_count:
         data.format === 'DEFINED' && data.hasCountLimit
           ? data.defined_max_used_count
-          : 0,
+          : null,
       type: data.type,
       discount_price: data.type === 'AMOUNT' ? data.discount_price : 0,
       discount_percent:
@@ -137,14 +138,13 @@ export default function CreateCouponModal() {
         : formatStartDate(data.start_date_time),
       end_date_time: data.noDateLimit ? '' : formatEndDate(data.end_date_time),
       max_used_per_user_count: data.noUsageLimit
-        ? 0
+        ? null
         : data.max_used_per_user_count,
     }
   }
 
   const onSubmit = async (data: CouponFormData) => {
     const couponData = transformFormDataToCoupon(data)
-
     createCoupon(couponData, {
       onSuccess: () => {
         showToast('쿠폰이 성공적으로 등록되었습니다.', 'success')
@@ -211,24 +211,30 @@ export default function CreateCouponModal() {
           </div>
           <div className="flex-1">
             <div className="flex gap-4">
-              <label className="flex items-center gap-2">
-                <input
-                  type="radio"
-                  value="AUTO_GENERATED"
-                  {...register('format')}
-                  className="text-blue-primary"
-                />
-                <span className="text-sm">자동 발행</span>
-              </label>
-              <label className="flex items-center gap-2">
-                <input
-                  type="radio"
-                  value="DEFINED"
-                  {...register('format')}
-                  className="text-blue-primary"
-                />
-                <span className="text-sm">코드 지정</span>
-              </label>
+              <Controller
+                name="format"
+                control={control}
+                render={({ field }) => (
+                  <Radio
+                    label="자동 발행"
+                    value="AUTO_GENERATED"
+                    checked={field.value === 'AUTO_GENERATED'}
+                    onChange={(e) => field.onChange(e.target.value)}
+                  />
+                )}
+              />
+              <Controller
+                name="format"
+                control={control}
+                render={({ field }) => (
+                  <Radio
+                    label="코드 지정"
+                    value="DEFINED"
+                    checked={field.value === 'DEFINED'}
+                    onChange={(e) => field.onChange(e.target.value)}
+                  />
+                )}
+              />
             </div>
           </div>
         </div>
