@@ -16,10 +16,7 @@ export function OrderItems({ order }: OrderItemsProps) {
   const totalDocuments = documents.length
 
   // 총 가격
-  const totalPrice = documents.reduce(
-    (sum, doc) => sum + doc.document_price + doc.recovery_price + doc.ocr_price,
-    0
-  )
+  const totalPrice = documents.reduce((sum, doc) => sum + doc.document_price, 0)
 
   const onEdit = () => {
     router.push(`/profile/order/${order.id}/edit-items`)

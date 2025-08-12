@@ -180,6 +180,8 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
       is_receive_sms:
         typeof data.is_receive_sms === 'boolean' ? data.is_receive_sms : false,
       delivery_request: deliveryRequest,
+      gender: userDetail?.gender,
+      birth: userDetail?.birth,
     }
     const addr = data.address
     const hasAddress = addr && addr.region_1depth_name && addr.zone_code
@@ -203,13 +205,7 @@ export function ShippingInfo({ goToNextStep }: ShippingInfoProps) {
       couponId: 0,
     })
     orderMutation.mutate(orderRequest)
-  }, [
-    context.books,
-    context.couponInfo?.id,
-    formValues,
-    onedayScan,
-    orderMutation,
-  ])
+  }, [context.books, deliveryRequest, formValues, onedayScan, orderMutation])
 
   const handleNext = () => {
     if (isInfoChanged) {
