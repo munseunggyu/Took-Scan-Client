@@ -102,7 +102,7 @@ export default function CreateCouponModal() {
   const type = watch('type')
   const hasTag = watch('hasTag')
 
-  // 폼을 API 타입으로 변환
+  // 폼 데이터를 API 타입으로 변환
   const transformFormDataToCoupon = (data: CouponFormData): Coupon => {
     // 날짜 형식 변환 함수
     const formatStartDate = (dateString: string) => {
