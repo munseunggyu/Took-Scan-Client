@@ -1,4 +1,3 @@
-/* eslint-disable max-lines */
 'use client'
 
 import { OcrEventBadge } from '@/components/Event'
@@ -41,14 +40,7 @@ export const OrderItemsSection = memo(function OrderItemsSection({
     usePagination(documents)
 
   const totalDocuments = documents.length
-  const totalPrice = documents.reduce(
-    (sum, doc) =>
-      sum +
-      doc.recovery_price +
-      doc.document_price +
-      (doc.is_ocr_enabled ? doc.ocr_price : 0),
-    0
-  )
+  const totalPrice = documents.reduce((sum, doc) => sum + doc.document_price, 0)
 
   const onDeleteConfirm = (index: number) => {
     if (index !== null) {
@@ -142,7 +134,7 @@ export const OrderItemsSection = memo(function OrderItemsSection({
                 <div className="caption1 text-text-alternative pt-2">
                   <div className="body2 text-text-alternative flex items-center justify-between">
                     <p>페이지 수: {doc.page_count}P</p>
-                    <p>+{doc.document_price.toLocaleString()}원</p>
+                    <p>+{doc.page_price.toLocaleString()}원</p>
                   </div>
                   <div className="body2 text-text-alternative my-[2px] flex items-center justify-between">
                     <p>
@@ -158,12 +150,7 @@ export const OrderItemsSection = memo(function OrderItemsSection({
                   </div>
                 </div>
                 <div className="text-text-normal btn1 mt-2 text-right">
-                  {(
-                    doc.document_price +
-                    doc.recovery_price +
-                    (doc.is_ocr_enabled ? doc.ocr_price : 0)
-                  ).toLocaleString()}
-                  원
+                  {doc.document_price.toLocaleString()}원
                 </div>
               </div>
             ))}
