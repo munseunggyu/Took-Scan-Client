@@ -33,7 +33,7 @@ export function Pagination({ documents }: SimpleOrderItemsPaginationProps) {
 
             <div className="text-text-alternative body2 flex justify-between pt-2">
               <p>페이지 수: {doc.page_count}P</p>
-              <p>+{doc.document_price.toLocaleString()}원</p>
+              <p>+{doc.page_price.toLocaleString()}원</p>
             </div>
             <div className="text-text-alternative body2 my-[2px] flex justify-between">
               <p>복원 옵션: {getRecoveryOptionText(doc.recovery_option)}</p>
@@ -45,12 +45,7 @@ export function Pagination({ documents }: SimpleOrderItemsPaginationProps) {
             </div>
             <div className="mt-3 flex justify-end">
               <span className="h3 text-text-normal">
-                {(
-                  doc.document_price +
-                  doc.recovery_price +
-                  doc.ocr_price
-                ).toLocaleString()}
-                원
+                {doc.document_price.toLocaleString()}원
               </span>
             </div>
           </div>

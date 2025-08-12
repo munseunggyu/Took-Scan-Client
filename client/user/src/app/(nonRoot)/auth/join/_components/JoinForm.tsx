@@ -121,8 +121,6 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
                 refetchAuth()
                 window.location.replace('/join/success')
               }
-
-              showToast(res.error?.message ?? DEFAULT_ERROR_MESSAGE, 'error')
             },
             onError: (error) => {
               showToast(error?.error?.message ?? DEFAULT_ERROR_MESSAGE, 'error')
@@ -155,7 +153,6 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
           refetchAuth()
           window.location.replace('/join/success')
         }
-        showToast(res.error?.message ?? DEFAULT_ERROR_MESSAGE, 'error')
       },
       onError: (error) => {
         showToast(error?.error?.message ?? DEFAULT_ERROR_MESSAGE, 'error')

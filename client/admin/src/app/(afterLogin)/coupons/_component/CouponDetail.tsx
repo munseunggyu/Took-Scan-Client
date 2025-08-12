@@ -160,7 +160,7 @@ export const CouponDetailModal = ({ id }: { id: string }) => {
               <div className="flex-1">
                 <div className="flex items-center gap-1">
                   <Checkbox
-                    checked={coupon.defined_max_used_count > 0}
+                    checked={coupon.defined_max_used_count !== null}
                     readOnly
                   />
                   <div className="flex min-w-[80px] items-center gap-1">
@@ -168,7 +168,7 @@ export const CouponDetailModal = ({ id }: { id: string }) => {
                   </div>
                   <InputField
                     type="number"
-                    value={coupon.defined_max_used_count}
+                    value={coupon.defined_max_used_count || ''}
                     readOnly
                     className="flex-1 bg-gray-50"
                   />
@@ -321,14 +321,14 @@ export const CouponDetailModal = ({ id }: { id: string }) => {
               <span className="text-sm">동일 회원이 최대</span>
               <InputField
                 type="number"
-                value={coupon.max_used_per_user_count}
+                value={coupon.max_used_per_user_count || ''}
                 readOnly
                 className="w-20 bg-gray-50"
               />
               <span className="text-sm">회 까지 사용 가능</span>
               <div className="ml-auto">
                 <Checkbox
-                  checked={coupon.max_used_per_user_count === 0}
+                  checked={coupon.max_used_per_user_count === null}
                   readOnly
                 >
                   횟수 제한 없음
