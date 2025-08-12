@@ -90,9 +90,9 @@ export default function CouponPage() {
   const [isFilterOpen, setIsFilterOpen] = useState(false)
 
   useEffect(() => {
-    if (!couponOverviews?.data.page_info) return
+    if (!couponOverviews?.data?.page_info) return
     setPageInfo(
-      couponOverviews?.data.page_info ?? {
+      couponOverviews?.data?.page_info ?? {
         total_item: 0,
         total_page: 0,
         current_page: 1,
@@ -100,10 +100,10 @@ export default function CouponPage() {
       }
     )
     setCouponStatusCount({
-      ALL: couponOverviews?.data.total_count ?? 0,
-      WAITING: couponOverviews?.data.waiting_count ?? 0,
-      ACTIVE: couponOverviews?.data.active_count ?? 0,
-      INACTIVE: couponOverviews?.data.inactive_count ?? 0,
+      ALL: couponOverviews?.data?.total_count ?? 0,
+      WAITING: couponOverviews?.data?.waiting_count ?? 0,
+      ACTIVE: couponOverviews?.data?.active_count ?? 0,
+      INACTIVE: couponOverviews?.data?.inactive_count ?? 0,
     })
   }, [couponOverviews])
 
@@ -230,7 +230,7 @@ export default function CouponPage() {
         ) : (
           <div className="flex-1">
             <DataTable
-              data={couponOverviews?.data.coupons ?? []}
+              data={couponOverviews?.data?.coupons ?? []}
               columns={CouponColumn({
                 handleOpenDetail,
                 handleOpenUsedList,
@@ -244,7 +244,7 @@ export default function CouponPage() {
         <div className="flex w-full items-center justify-between">
           <div></div>
           <Pagination
-            totalPages={pageInfo.total_page}
+            totalPages={pageInfo?.total_page ?? 0}
             currentPage={params.page ?? 1}
             onPageChange={(page: number): void => {
               setValue('page', page)
