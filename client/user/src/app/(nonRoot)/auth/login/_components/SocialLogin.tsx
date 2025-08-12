@@ -14,6 +14,7 @@ const SocialLogin = () => {
         <Link
           className="flex h-[54px] w-full items-center justify-center gap-2 rounded-md bg-[#FEE500]"
           href={socialHref('kakao')}
+          replace
         >
           <Icon id="kakao" width={18} height={18} />
           카카오 로그인
@@ -21,6 +22,7 @@ const SocialLogin = () => {
         <Link
           className="flex h-[54px] w-full items-center justify-center gap-2 rounded-md bg-[#03C75A] text-[18px] leading-6 text-white"
           href={socialHref('naver')}
+          replace
         >
           <Icon id="naver" width={18} height={18} />
           네이버 로그인
@@ -29,6 +31,7 @@ const SocialLogin = () => {
           className="flex h-[54px] w-full items-center justify-center gap-2 rounded-md border border-black"
           href={socialHref('google')}
           onClick={handleGoogleLogin}
+          replace
         >
           <Icon id="google" width={24} height={24} />
           <span className="font-semibold">Google</span> 로그인

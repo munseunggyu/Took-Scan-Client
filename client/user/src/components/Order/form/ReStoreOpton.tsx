@@ -84,7 +84,7 @@ export const ReStoreOpton = ({
   return (
     <>
       <div className="mb-2">
-        <label htmlFor="recovery_option" className="text-text-normal btn1">
+        <label htmlFor="recovery_option" className="text-text-normal h3">
           복원 옵션
         </label>
         <p className="caption1 text-text-alternative">

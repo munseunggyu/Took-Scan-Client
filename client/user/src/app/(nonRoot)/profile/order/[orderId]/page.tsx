@@ -4,7 +4,8 @@ import { useOrderDetail } from '@/api'
 import { BottomSheetModal } from '@/app/_components'
 import { CheckoutPage } from '@/components'
 import { Button, Icon } from '@tookscan/components'
-import { useBottomSheet, useModal, useToast } from '@tookscan/hooks'
+import { useBottomSheet, useCopy, useModal } from '@tookscan/hooks'
+import { formatPhone } from '@tookscan/utils'
 import { useParams } from 'next/navigation'
 import { OrderInfo } from '../_components/OrderInfo'
 import { OrderItems } from '../_components/OrderItems'
@@ -15,7 +16,7 @@ export default function OrderDetailPage() {
   const { orderId } = useParams()
   const { openModal } = useModal()
   const { open: openSheet } = useBottomSheet()
-  const { showToast } = useToast()
+  const copy = useCopy()
   const { data } = useOrderDetail(orderId as string)
 
   if (!data) {
@@ -24,10 +25,11 @@ export default function OrderDetailPage() {
 
   const order = data.data
 
+  const copyText = `받는이 : 툭스캔(${order.receiver_name})\n연락처 : ${formatPhone(order.phone_number)}\n주소 : (22747) 인천시 서구 청라한울로 96, 321동 101호 툭스캔(${order.receiver_name})`
+
   const openOfficeAddress = () => {
     const copyOfficeAddress = async () => {
-      await navigator.clipboard.writeText(order.order_number)
-      showToast('주소를 복사했어요.')
+      copy(copyText)
     }
 
     openSheet(
@@ -76,15 +78,18 @@ export default function OrderDetailPage() {
                 <p className="text-text-alternative body2 min-w-[82px]">
                   연락처
                 </p>
-                <p className="text-text-normal body2">{order.phone_number}</p>
+                <p className="text-text-normal body2">
+                  {formatPhone(order.phone_number)}
+                </p>
               </div>
               <div className="flex gap-2">
                 <p className="text-text-alternative body2 min-w-[82px]">
                   책 보낼 주소
                 </p>
                 <p className="text-text-normal body2">
-                  (22776) 인천시 서구 청라한울로 96, 321동 101호 툭스캔(
-                  {order.receiver_name})
+                  (22747)
+                  <br /> 인천시 서구 청라한울로96
+                  <br /> 321동 101호 툭스캔({order?.receiver_name || '-'})
                 </p>
               </div>
             </div>
