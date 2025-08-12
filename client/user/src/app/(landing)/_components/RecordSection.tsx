@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { TookProfile1 } from '../_assets/image/tookprofile'
 import { TookProfile2 } from '../_assets/image/tookprofile2'
 import { TookProfile3 } from '../_assets/image/tookprofile3'
@@ -23,7 +23,7 @@ const testimonials = [
   {
     id: 3,
     name: '이*연',
-    role: ' 직장인, 취미서적 위주',
+    role: '직장인, 취미서적 위주',
     content:
       '사이트에서 주문을 바로 수정할 수 있어 편했어요. \n 원하는 걸 정확히 챙겨주는 느낌이었습니다.',
   },
