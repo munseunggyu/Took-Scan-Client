@@ -104,6 +104,17 @@ export default function CreateCouponModal() {
 
   // 폼 데이터를 API 타입으로 변환
   const transformFormDataToCoupon = (data: CouponFormData): Coupon => {
+    // 날짜 형식 변환 함수
+    const formatStartDate = (dateString: string) => {
+      if (!dateString) return ''
+      return `${dateString}T00:00:00`
+    }
+
+    const formatEndDate = (dateString: string) => {
+      if (!dateString) return ''
+      return `${dateString}T23:59:59`
+    }
+
     return {
       name: data.name,
       format: data.format,
@@ -121,8 +132,10 @@ export default function CreateCouponModal() {
         data.type === 'PERCENTAGE' ? data.discount_percent : 100,
       max_discount_price: data.hasMaxDiscount ? data.max_discount_price : null,
       min_order_price: data.hasMinPurchase ? data.min_order_price : null,
-      start_date_time: data.noDateLimit ? '' : data.start_date_time,
-      end_date_time: data.noDateLimit ? '' : data.end_date_time,
+      start_date_time: data.noDateLimit
+        ? ''
+        : formatStartDate(data.start_date_time),
+      end_date_time: data.noDateLimit ? '' : formatEndDate(data.end_date_time),
       max_used_per_user_count: data.noUsageLimit
         ? 0
         : data.max_used_per_user_count,
@@ -235,6 +248,7 @@ export default function CreateCouponModal() {
                   {...register('auto_generated_count', {
                     required: '쿠폰 개수를 입력해주세요.',
                     min: { value: 1, message: '최소 1개 이상 입력해주세요.' },
+                    valueAsNumber: true,
                   })}
                   error={!!errors.auto_generated_count}
                   errorMessage={errors.auto_generated_count?.message}
@@ -348,6 +362,7 @@ export default function CreateCouponModal() {
                         ? '쿠폰 개수를 입력해주세요.'
                         : false,
                       min: { value: 1, message: '최소 1개 이상 입력해주세요.' },
+                      valueAsNumber: true,
                     })}
                     disabled={!watch('hasCountLimit')}
                     error={!!errors.defined_max_used_count}
@@ -398,6 +413,7 @@ export default function CreateCouponModal() {
                 required: '할인율을 입력해주세요.',
                 min: { value: 1, message: '1% 이상 입력해주세요.' },
                 max: { value: 100, message: '100% 이하로 입력해주세요.' },
+                valueAsNumber: true,
               })}
               error={!!errors.discount_percent}
               errorMessage={errors.discount_percent?.message}
@@ -412,6 +428,7 @@ export default function CreateCouponModal() {
               {...register('discount_price', {
                 required: '할인 금액을 입력해주세요.',
                 min: { value: 1, message: '1원 이상 입력해주세요.' },
+                valueAsNumber: true,
               })}
               error={!!errors.discount_price}
               errorMessage={errors.discount_price?.message}
@@ -465,6 +482,7 @@ export default function CreateCouponModal() {
                 placeholder="0"
                 {...register('max_discount_price', {
                   min: { value: 0, message: '0원 이상 입력해주세요.' },
+                  valueAsNumber: true,
                 })}
                 disabled={!hasMaxDiscount}
                 suffix="KRW"
@@ -501,6 +519,7 @@ export default function CreateCouponModal() {
                 placeholder="0"
                 {...register('min_order_price', {
                   min: { value: 0, message: '0원 이상 입력해주세요.' },
+                  valueAsNumber: true,
                 })}
                 disabled={!hasMinPurchase}
                 suffix="KRW"
@@ -610,6 +629,7 @@ export default function CreateCouponModal() {
                 {...register('max_used_per_user_count', {
                   required: !noUsageLimit ? '사용 횟수를 입력해주세요.' : false,
                   min: { value: 1, message: '최소 1회 이상 입력해주세요.' },
+                  valueAsNumber: true,
                 })}
                 disabled={noUsageLimit}
                 error={!!errors.max_used_per_user_count}
