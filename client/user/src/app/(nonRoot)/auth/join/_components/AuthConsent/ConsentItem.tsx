@@ -1,7 +1,7 @@
+import { FullScreenModal } from '@/app/(nonRoot)/profile/order/_components/FullScreenModal'
 import { Icon } from '@tookscan/components'
-import { useModal } from '@tookscan/hooks'
 import clsx from 'clsx'
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
 interface ConsentItemProps {
@@ -21,32 +21,11 @@ export const ConsentItem = ({
   onChange,
   disabled,
 }: ConsentItemProps) => {
-  const { openModal, closeModal, setFullScreen } = useModal()
   const { control } = useFormContext()
+  const [isOpen, setIsOpen] = useState(false)
 
   const openTermModal = () => {
-    setFullScreen(true)
-    openModal(
-      <div role="dialog">
-        <div className="flex h-[calc(100vh)] flex-col gap-4 overflow-y-scroll px-4 text-[#504D4D]">
-          <h3 id="modal-title" className="h3 flex items-center py-4">
-            <span className="relative top-[1.5px] truncate">약관 상세</span>
-            <button type="button" className="ml-auto" onClick={closeModal}>
-              <Icon
-                id="close"
-                className="text-text-normal"
-                width={20}
-                height={20}
-              />
-            </button>
-          </h3>
-          <div className="flex flex-col gap-2">
-            <span className="btn1">{title}</span>
-          </div>
-          <div className="body2 flex h-full flex-col gap-4">{content}</div>
-        </div>
-      </div>
-    )
+    setIsOpen(true)
   }
 
   return (
@@ -105,6 +84,18 @@ export const ConsentItem = ({
           />
         </button>
       </div>
+      <FullScreenModal
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        title="약관 상세"
+      >
+        <div className="flex flex-col gap-4 overflow-y-scroll px-4 text-[#504D4D]">
+          <h3 id="modal-title" className="h3 flex items-center py-4">
+            <span className="btn1">{title}</span>
+          </h3>
+          <div className="body2 mb-2">{content}</div>
+        </div>
+      </FullScreenModal>
     </div>
   )
 }
