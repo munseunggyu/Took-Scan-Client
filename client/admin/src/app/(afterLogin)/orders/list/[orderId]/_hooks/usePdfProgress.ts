@@ -2,9 +2,7 @@ import { orderKeys, type Pdf } from '@/api/orders'
 import { useQueryClient } from '@tanstack/react-query'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL
-const isLocal = process.env.NEXT_PUBLIC_IS_LOCAL === 'true'
-const apiFullUrl = isLocal ? appUrl + '/v1' : appUrl + '/api/v1'
+const apiUrl = process.env.NEXT_PUBLIC_API_URL
 
 export const usePdfProgress = (pdfs: Pdf[]) => {
   const queryClient = useQueryClient()
@@ -22,18 +20,16 @@ export const usePdfProgress = (pdfs: Pdf[]) => {
     )
   }, [pdfs])
   const connectSSE = useCallback(async () => {
+    if (process.env.NEXT_PUBLIC_IS_LOCAL === 'true') return
     if (eventSourceRef.current) {
       eventSourceRef.current.close()
     }
     if (!uploadingPdf) {
       return
     }
-    // `http://localhost:8080/v1/admins/orders/pdfs/${uploadingPdf.id}/subscribe`
+
     const eventSource = new EventSource(
-      `${apiFullUrl}/admins/orders/pdfs/${uploadingPdf.id}/subscribe`
-    )
-    new EventSource(
-      `${appUrl}/api/v1/admins/orders/pdfs/${uploadingPdf.id}/subscribe`
+      `${apiUrl}/api/v1/admins/orders/pdfs/${uploadingPdf.id}/subscribe`
     )
 
     eventSourceRef.current = eventSource
