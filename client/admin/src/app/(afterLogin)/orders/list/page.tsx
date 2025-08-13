@@ -177,9 +177,11 @@ const OrderViewsPage = () => {
       return cancelOrders(orderIds)
     },
     onSuccess: () => {
-      // 주문 목록과 홈 화면 통계 모두 무효화
-      queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+      // 윈도우 호환성을 위해 모든 관련 쿼리 무효화
+      queryClient.invalidateQueries({ queryKey: ['orders'] })
       queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+      queryClient.invalidateQueries({ queryKey: ['customers'] })
+      queryClient.invalidateQueries({ queryKey: ['statistics'] })
       setSelectedOrders([])
       closeModal()
     },
@@ -235,6 +237,17 @@ const OrderViewsPage = () => {
       }
     }
   }, [orderStatus, setSearchParams, completedTabParam])
+
+  // 윈도우 환경에서의 쿼리 무효화를 위한 useEffect
+  useEffect(() => {
+    // 페이지 로드 시 모든 관련 쿼리 무효화
+    queryClient.invalidateQueries({ queryKey: ['orders'] })
+    queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+    queryClient.invalidateQueries({ queryKey: ['customers'] })
+    queryClient.invalidateQueries({ queryKey: ['statistics'] })
+    queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+    queryClient.invalidateQueries({ queryKey: ['orders', 'overviews'] })
+  }, [queryClient])
 
   const onSearch = (params: {
     searchType: string
@@ -639,9 +652,11 @@ const OrderViewsPage = () => {
         handleChangeOrderStatus={() => {
           postCompanyArrived(selectedOrders, {
             onSuccess: () => {
-              // 주문 목록과 홈 화면 통계 모두 무효화
-              queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+              // 윈도우 호환성을 위해 모든 관련 쿼리 무효화
+              queryClient.invalidateQueries({ queryKey: ['orders'] })
               queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+              queryClient.invalidateQueries({ queryKey: ['customers'] })
+              queryClient.invalidateQueries({ queryKey: ['statistics'] })
               setSelectedOrders([])
               closeModal()
             },
@@ -667,9 +682,11 @@ const OrderViewsPage = () => {
         handleChangeOrderStatus={() => {
           postRecoveryCompleted(selectedOrders, {
             onSuccess: () => {
-              // 주문 목록과 홈 화면 통계 모두 무효화
-              queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+              // 윈도우 호환성을 위해 모든 관련 쿼리 무효화
+              queryClient.invalidateQueries({ queryKey: ['orders'] })
               queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+              queryClient.invalidateQueries({ queryKey: ['customers'] })
+              queryClient.invalidateQueries({ queryKey: ['statistics'] })
               setSelectedOrders([])
               closeModal()
             },
@@ -720,12 +737,18 @@ const OrderViewsPage = () => {
               .then((response) => {
                 // API 응답 확인
                 if (response && response.success) {
-                  // 주문 목록과 홈 화면 통계 모두 무효화
+                  // 윈도우 호환성을 위해 모든 관련 쿼리 무효화
                   queryClient.invalidateQueries({
-                    queryKey: ['orders', 'list'],
+                    queryKey: ['orders'],
                   })
                   queryClient.invalidateQueries({
                     queryKey: ['orderBriefs'],
+                  })
+                  queryClient.invalidateQueries({
+                    queryKey: ['customers'],
+                  })
+                  queryClient.invalidateQueries({
+                    queryKey: ['statistics'],
                   })
                   alert('운송장 번호가 성공적으로 등록되었습니다.')
                 } else {

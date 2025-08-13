@@ -312,9 +312,11 @@ export const OrderColumns = ({
   const handlePostCompanyArrived = (orderId: string): void => {
     postCompanyArrived([orderId], {
       onSuccess: () => {
-        // 주문 목록과 홈 화면 통계 모두 무효화
-        queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+        // 윈도우 호환성을 위해 모든 관련 쿼리 무효화
+        queryClient.invalidateQueries({ queryKey: ['orders'] })
         queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+        queryClient.invalidateQueries({ queryKey: ['customers'] })
+        queryClient.invalidateQueries({ queryKey: ['statistics'] })
       },
     })
   }
@@ -322,9 +324,11 @@ export const OrderColumns = ({
   const handlePostRecoveryCompleted = (orderId: string): void => {
     postRecoveryCompleted([orderId], {
       onSuccess: () => {
-        // 주문 목록과 홈 화면 통계 모두 무효화
-        queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+        // 윈도우 호환성을 위해 모든 관련 쿼리 무효화
+        queryClient.invalidateQueries({ queryKey: ['orders'] })
         queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+        queryClient.invalidateQueries({ queryKey: ['customers'] })
+        queryClient.invalidateQueries({ queryKey: ['statistics'] })
       },
     })
   }
@@ -332,9 +336,11 @@ export const OrderColumns = ({
   const handleSendPDF = (orderId: string): void => {
     sendPDF(orderId, {
       onSuccess: () => {
-        // 주문 목록과 홈 화면 통계 모두 무효화
-        queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+        // 윈도우 호환성을 위해 모든 관련 쿼리 무효화
+        queryClient.invalidateQueries({ queryKey: ['orders'] })
         queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+        queryClient.invalidateQueries({ queryKey: ['customers'] })
+        queryClient.invalidateQueries({ queryKey: ['statistics'] })
       },
     })
   }
