@@ -242,7 +242,17 @@ export const getPdf = async (documentId: string): Promise<PdfResponse> => {
 }
 
 // 수동 파일 등록
-export const manualPdf = async (documentId: string, files: File[]) => {
+export const manualPdf = async (
+  documentId: string,
+  files: File[]
+): Promise<
+  Common<{
+    pdfs: {
+      id: string
+      name: string
+    }[]
+  }>
+> => {
   const formData = new FormData()
 
   // 여러 파일을 FormData에 추가

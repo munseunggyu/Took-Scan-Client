@@ -6,7 +6,8 @@ import { AdminAltModal } from '@/components/common'
 import { Icon } from '@tookscan/components'
 import { useModal, useToast } from '@tookscan/hooks'
 import type { ErrorRes } from '@tookscan/types'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { usePdfProgress } from '../_hooks/usePdfProgress'
 
 interface Props {
   document: RealDocument
@@ -21,6 +22,8 @@ export const PdfUploadRow = ({ document }: Props) => {
 
   const [isUploading, setIsUploading] = useState(false)
   const [uploadProgress, setUploadProgress] = useState(0)
+
+  const { uploadingPdf, setUploadingPdf, connectSSE } = usePdfProgress()
 
   const handleDeletePdf = async (pdfId: string) => {
     openModal(
@@ -60,10 +63,11 @@ export const PdfUploadRow = ({ document }: Props) => {
     }, 300)
 
     try {
-      await manualPdf({
+      const res = await manualPdf({
         documentId: document.id as unknown as string,
         files: pdfFiles,
       })
+      setUploadingPdf(res.data.pdfs)
 
       // API 완료시 즉시 100%
       clearInterval(progressInterval)
@@ -90,6 +94,10 @@ export const PdfUploadRow = ({ document }: Props) => {
       fileInputRef.current.value = ''
     }
   }
+
+  useEffect(() => {
+    connectSSE()
+  }, [uploadingPdf])
 
   if (document.pdfs && document.pdfs.length === 0) {
     return (
