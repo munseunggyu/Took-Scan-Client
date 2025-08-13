@@ -30,12 +30,14 @@ export type OrderDetailDocumentsRes = Common<{
   }
 }>
 
+export type UploadStatus = 'IN_PROGRESS' | 'COMPLETED' | 'FAILED' | 'PENDING'
 export interface Pdf {
   name: string
   expired_at: string | null
   is_expired: boolean
   pdf_url: string
   id: string
+  upload_status: UploadStatus
 }
 
 export type OrderDeliveryRes = Common<{
