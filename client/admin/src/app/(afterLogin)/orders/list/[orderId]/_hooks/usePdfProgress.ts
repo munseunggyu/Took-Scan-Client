@@ -35,7 +35,18 @@ export const usePdfProgress = (pdfs: Pdf[]) => {
     new EventSource(
       `${process.env.NEXT_PUBLIC_APP_URL}/api/v1/admins/orders/pdfs/${uploadingPdf.id}/subscribe`
     )
-    fetch(`${apiUrl}/api/v1/admins/orders/pdfs/${uploadingPdf.id}/subscribe`)
+
+    fetch(`${apiUrl}/api/v1/admins/orders/pdfs/${uploadingPdf.id}/subscribe`, {
+      method: 'GET',
+      credentials: 'include',
+    })
+    fetch(
+      `${process.env.NEXT_PUBLIC_APP_URL}/api/v1/admins/orders/pdfs/${uploadingPdf.id}/subscribe`,
+      {
+        method: 'GET',
+        credentials: 'include',
+      }
+    )
 
     eventSourceRef.current = eventSource
 
