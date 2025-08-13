@@ -32,6 +32,9 @@ export const usePdfProgress = (pdfs: Pdf[]) => {
     const eventSource = new EventSource(
       `${apiFullUrl}/admins/orders/pdfs/${uploadingPdf.id}/subscribe`
     )
+    new EventSource(
+      `${appUrl}/api/v1/admins/orders/pdfs/${uploadingPdf.id}/subscribe`
+    )
 
     eventSourceRef.current = eventSource
 
