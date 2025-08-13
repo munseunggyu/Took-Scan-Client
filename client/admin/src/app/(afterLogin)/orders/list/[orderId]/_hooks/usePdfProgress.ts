@@ -1,62 +1,76 @@
-import { useRef, useState } from 'react'
+import { orderKeys, type Pdf } from '@/api/orders'
+import { useQueryClient } from '@tanstack/react-query'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL
 const isLocal = process.env.NEXT_PUBLIC_IS_LOCAL === 'true'
 const apiFullUrl = isLocal ? appUrl + '/v1' : appUrl + '/api/v1'
 
-export const usePdfProgress = () => {
-  const eventSourceRef = useRef<EventSource | null>(null)
-  const [uploadingPdf, setUploadingPdf] = useState<
-    {
-      id: string
-      name: string
-    }[]
-  >([])
+export const usePdfProgress = (pdfs: Pdf[]) => {
+  const queryClient = useQueryClient()
+  const [uploadProgress, setUploadProgress] = useState(0)
 
-  const connectSSE = () => {
+  const eventSourceRef = useRef<EventSource | null>(null)
+  const [isUploading, setIsUploading] = useState(false)
+  const uploadingPdf = useMemo(() => {
+    return pdfs.find((pdf) => pdf.upload_status === 'IN_PROGRESS')
+  }, [pdfs])
+  const isProgressing = useMemo(() => {
+    return !!pdfs.find(
+      (pdf) =>
+        pdf.upload_status === 'IN_PROGRESS' || pdf.upload_status === 'PENDING'
+    )
+  }, [pdfs])
+  const connectSSE = useCallback(async () => {
     if (eventSourceRef.current) {
       eventSourceRef.current.close()
     }
-    if (uploadingPdf.length === 0) {
+    if (!uploadingPdf) {
       return
     }
     // v1/admins/orders/pdfs/:pdfId/progress
+    // `http://localhost:8080/v1/admins/orders/pdfs/${uploadingPdf.id}/subscribe`
     const eventSource = new EventSource(
-      // http://localhost:8080/v1/admins/orders/pdfs/743305086524224052/progress
-      `http://localhost:8080/v1/admins/orders/pdfs/${uploadingPdf[0].id}/subscribe`
+      `${apiFullUrl}/admins/orders/pdfs/${uploadingPdf.id}/subscribe`
     )
 
-    const eventSource2 = new EventSource(
-      // http://localhost:8080/v1/admins/orders/pdfs/743305086524224052/progress
-      `http://localhost:8080/v1/test/sse/wow`
-    )
     eventSourceRef.current = eventSource
-
-    // 연결 성공
-    eventSource.onopen = () => {
-      console.log('SSE 연결 성공')
-    }
-
-    // 연결 이벤트 (초기 연결 메시지)
-    eventSource.addEventListener('connection', (event) => {
-      console.log('Connection event:', event.data)
-    })
 
     // 시간 업데이트 이벤트
     eventSource.addEventListener('pdf_upload_progress', (event) => {
-      console.log('Time update:', event.data)
+      const progress = Number(event.data)
+      setUploadProgress(progress)
+    })
+    eventSource.addEventListener('pdf_upload_status', async () => {
+      await delay(1000)
+      setIsUploading(false)
+      queryClient.invalidateQueries({
+        queryKey: orderKeys.all,
+        type: 'all',
+      })
     })
 
-    // 커스텀 메시지 이벤트
-    eventSource.addEventListener('custom_message', (event) => {
-      console.log('Custom message:', event.data)
-    })
+    //
 
     // 오류 처리
     eventSource.onerror = (error) => {
       console.error('SSE 연결 오류:', error)
     }
-  }
+  }, [uploadingPdf])
 
-  return { uploadingPdf, setUploadingPdf, connectSSE }
+  // delay 함수
+  const delay = (ms: number) =>
+    new Promise((resolve) => setTimeout(resolve, ms))
+
+  useEffect(() => {
+    connectSSE()
+  }, [connectSSE])
+
+  return {
+    uploadingPdf,
+    uploadProgress,
+    isProgressing,
+    isUploading,
+    setIsUploading,
+  }
 }
