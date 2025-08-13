@@ -28,7 +28,6 @@ export const usePdfProgress = (pdfs: Pdf[]) => {
     if (!uploadingPdf) {
       return
     }
-    // v1/admins/orders/pdfs/:pdfId/progress
     // `http://localhost:8080/v1/admins/orders/pdfs/${uploadingPdf.id}/subscribe`
     const eventSource = new EventSource(
       `${apiFullUrl}/admins/orders/pdfs/${uploadingPdf.id}/subscribe`
