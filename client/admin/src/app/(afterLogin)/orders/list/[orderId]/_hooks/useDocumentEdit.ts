@@ -50,13 +50,19 @@ export const useDocumentEdit = ({
           return {
             ...documentWithoutId,
             is_ocr_enabled:
-              (is_ocr_enabled as unknown) === 'true' ? true : false,
+              (is_ocr_enabled as unknown) === 'true' || is_ocr_enabled === true
+                ? true
+                : false,
           }
         }
+
         return {
           ...document,
           is_ocr_enabled:
-            (document.is_ocr_enabled as unknown) === 'true' ? true : false,
+            (document.is_ocr_enabled as unknown) === 'true' ||
+            document.is_ocr_enabled === true
+              ? true
+              : false,
         }
       }) as RealDocument[],
       isOneDayScan:
