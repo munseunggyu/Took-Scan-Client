@@ -24,7 +24,7 @@ export const usePdfProgress = (pdfs: Pdf[]) => {
     )
   }, [pdfs])
   const connectSSE = useCallback(async () => {
-    // if (process.env.NEXT_PUBLIC_IS_LOCAL === 'true') return
+    if (process.env.NEXT_PUBLIC_IS_LOCAL === 'true') return
     if (eventSourceRef.current) {
       eventSourceRef.current.close()
     }
