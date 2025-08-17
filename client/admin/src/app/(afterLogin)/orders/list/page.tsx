@@ -1,6 +1,7 @@
 'use client'
 import { exportDeliveries, uploadTrackingNumbers } from '@/api/delivery'
 import { cancelOrders } from '@/api/orders/apis'
+import { orderKeys } from '@/api/orders/keys'
 import {
   usePostCompanyArrived,
   usePostRecoveryCompleted,
@@ -177,9 +178,9 @@ const OrderViewsPage = () => {
       return cancelOrders(orderIds)
     },
     onSuccess: () => {
-      // 윈도우 호환성을 위해 모든 관련 쿼리 무효화
-      queryClient.invalidateQueries({ queryKey: ['orders'] })
-      queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+      // order 도메인 쿼리들 (계층적 무효화)
+      queryClient.invalidateQueries({ queryKey: orderKeys.all })
+      // 다른 도메인 쿼리들 (개별 무효화)
       queryClient.invalidateQueries({ queryKey: ['customers'] })
       queryClient.invalidateQueries({ queryKey: ['statistics'] })
       setSelectedOrders([])
@@ -274,13 +275,11 @@ const OrderViewsPage = () => {
 
   // 윈도우 환경에서의 쿼리 무효화를 위한 useEffect
   useEffect(() => {
-    // 페이지 로드 시 모든 관련 쿼리 무효화
-    queryClient.invalidateQueries({ queryKey: ['orders'] })
-    queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+    // order 도메인 쿼리들 (계층적 무효화)
+    queryClient.invalidateQueries({ queryKey: orderKeys.all })
+    // 다른 도메인 쿼리들 (개별 무효화)
     queryClient.invalidateQueries({ queryKey: ['customers'] })
     queryClient.invalidateQueries({ queryKey: ['statistics'] })
-    queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
-    queryClient.invalidateQueries({ queryKey: ['orders', 'overviews'] })
   }, [queryClient])
 
   const onSearch = (params: {
@@ -686,9 +685,9 @@ const OrderViewsPage = () => {
         handleChangeOrderStatus={() => {
           postCompanyArrived(selectedOrders, {
             onSuccess: () => {
-              // 윈도우 호환성을 위해 모든 관련 쿼리 무효화
-              queryClient.invalidateQueries({ queryKey: ['orders'] })
-              queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+              // order 도메인 쿼리들 (계층적 무효화)
+              queryClient.invalidateQueries({ queryKey: orderKeys.all })
+              // 다른 도메인 쿼리들 (개별 무효화)
               queryClient.invalidateQueries({ queryKey: ['customers'] })
               queryClient.invalidateQueries({ queryKey: ['statistics'] })
               setSelectedOrders([])
@@ -716,9 +715,9 @@ const OrderViewsPage = () => {
         handleChangeOrderStatus={() => {
           postRecoveryCompleted(selectedOrders, {
             onSuccess: () => {
-              // 윈도우 호환성을 위해 모든 관련 쿼리 무효화
-              queryClient.invalidateQueries({ queryKey: ['orders'] })
-              queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+              // order 도메인 쿼리들 (계층적 무효화)
+              queryClient.invalidateQueries({ queryKey: orderKeys.all })
+              // 다른 도메인 쿼리들 (개별 무효화)
               queryClient.invalidateQueries({ queryKey: ['customers'] })
               queryClient.invalidateQueries({ queryKey: ['statistics'] })
               setSelectedOrders([])
@@ -771,19 +770,11 @@ const OrderViewsPage = () => {
               .then((response) => {
                 // API 응답 확인
                 if (response && response.success) {
-                  // 윈도우 호환성을 위해 모든 관련 쿼리 무효화
-                  queryClient.invalidateQueries({
-                    queryKey: ['orders'],
-                  })
-                  queryClient.invalidateQueries({
-                    queryKey: ['orderBriefs'],
-                  })
-                  queryClient.invalidateQueries({
-                    queryKey: ['customers'],
-                  })
-                  queryClient.invalidateQueries({
-                    queryKey: ['statistics'],
-                  })
+                  // order 도메인 쿼리들 (계층적 무효화)
+                  queryClient.invalidateQueries({ queryKey: orderKeys.all })
+                  // 다른 도메인 쿼리들 (개별 무효화)
+                  queryClient.invalidateQueries({ queryKey: ['customers'] })
+                  queryClient.invalidateQueries({ queryKey: ['statistics'] })
                   alert('운송장 번호가 성공적으로 등록되었습니다.')
                 } else {
                   // API에서 에러 응답을 받은 경우
