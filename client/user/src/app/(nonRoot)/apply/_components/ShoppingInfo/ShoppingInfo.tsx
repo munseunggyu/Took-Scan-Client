@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation'
 import { useMemo } from 'react'
 import { useFormContext } from 'react-hook-form'
 import type { ApplyFormData } from '../../_types/apply'
+import { initialBook } from '../../_utils/initialBook'
 import { CouponSection, PricingSection, ShoppingCard } from './sections'
 
 const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
@@ -38,11 +39,14 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
   }
 
   const handleRemoveBook = (id: string) => {
-    setValue(
-      'books',
-      books.filter((book) => book.id !== id)
-    )
+    setValue('books', [
+      ...books.filter((book) => book.id !== id),
+      {
+        ...initialBook,
+      },
+    ])
     setValue('totalBooks', totalBooks - 1)
+
     if (books.length === 1) {
       router.replace(`/apply?step=Step1`)
     }
