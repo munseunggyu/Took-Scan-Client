@@ -1,6 +1,6 @@
 'use client'
 
-import GoOrder from '@/assets/images/signup/goOrder.svg'
+import GoOrder from '@/assets/images/signup/goorder.svg'
 import Method from '@/assets/images/signup/method.svg'
 
 import Success from '@/assets/images/signup/success.png'
