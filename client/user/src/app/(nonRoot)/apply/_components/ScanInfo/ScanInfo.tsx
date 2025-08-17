@@ -20,6 +20,8 @@ export const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
     restoreOption: undefined,
     isChecked: true,
     is_ocr_enabled: false,
+    estimated_ocr_price: 0,
+    estimated_one_day_scan_price: 0,
   }
   const { debouncedEstimatePrice, priceData, setPriceData } = useScanPrice()
   const {
@@ -55,11 +57,7 @@ export const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
 
   const { showToast } = useToast()
 
-  const totalPrice = priceData
-    ? priceData?.payment_total -
-      priceData?.cutting_price -
-      priceData?.delivery_price
-    : 0
+  const totalPrice = priceData ? priceData?.documents_price : 0
 
   const isShowPrice =
     currentBook?.name?.length > 1 &&
@@ -149,6 +147,7 @@ export const ScanInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
         currentBookIndex={currentBookIndex}
         handleChangeOcr={handleChangeOcr}
         handleChangeRecoveryOption={handleChangeRecoveryOption}
+        estimated_ocr_price={priceData?.estimated_ocr_price}
       />
 
       <BottomActionBar>

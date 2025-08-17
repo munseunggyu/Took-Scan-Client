@@ -12,6 +12,7 @@ import {
   Radio,
 } from '@tookscan/components'
 import { useModal, useToast } from '@tookscan/hooks'
+import dayjs from 'dayjs'
 import { Controller, useForm } from 'react-hook-form'
 
 export function generateRandomUppercase() {
@@ -552,10 +553,10 @@ export default function CreateCouponModal() {
                 render={({ field, fieldState }) => (
                   <div className="flex-1">
                     <CalendarInput
-                      value={field.value ? new Date(field.value) : null}
+                      value={field.value ? dayjs(field.value).toDate() : null}
                       onChange={(date) =>
                         field.onChange(
-                          date ? date.toISOString().split('T')[0] : ''
+                          date ? dayjs(date).format('YYYY-MM-DD') : ''
                         )
                       }
                       disabled={noDateLimit}
@@ -579,10 +580,10 @@ export default function CreateCouponModal() {
                 render={({ field, fieldState }) => (
                   <div className="flex-1">
                     <CalendarInput
-                      value={field.value ? new Date(field.value) : null}
+                      value={field.value ? dayjs(field.value).toDate() : null}
                       onChange={(date) =>
                         field.onChange(
-                          date ? date.toISOString().split('T')[0] : ''
+                          date ? dayjs(date).format('YYYY-MM-DD') : ''
                         )
                       }
                       disabled={noDateLimit}

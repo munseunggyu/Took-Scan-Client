@@ -1,4 +1,5 @@
 import { orderKeys, type Pdf } from '@/api/orders'
+import { delay } from '@/utils'
 import { useQueryClient } from '@tanstack/react-query'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
@@ -11,7 +12,10 @@ export const usePdfProgress = (pdfs: Pdf[]) => {
   const eventSourceRef = useRef<EventSource | null>(null)
   const [isUploading, setIsUploading] = useState(false)
   const uploadingPdf = useMemo(() => {
-    return pdfs.find((pdf) => pdf.upload_status === 'IN_PROGRESS')
+    return pdfs.find(
+      (pdf) =>
+        pdf.upload_status === 'IN_PROGRESS' || pdf.upload_status === 'PENDING'
+    )
   }, [pdfs])
   const isProgressing = useMemo(() => {
     return !!pdfs.find(
@@ -20,7 +24,7 @@ export const usePdfProgress = (pdfs: Pdf[]) => {
     )
   }, [pdfs])
   const connectSSE = useCallback(async () => {
-    if (process.env.NEXT_PUBLIC_IS_LOCAL === 'true') return
+    // if (process.env.NEXT_PUBLIC_IS_LOCAL === 'true') return
     if (eventSourceRef.current) {
       eventSourceRef.current.close()
     }
@@ -29,7 +33,7 @@ export const usePdfProgress = (pdfs: Pdf[]) => {
     }
 
     const eventSource = new EventSource(
-      `${apiUrl}/api/v1/admins/orders/pdfs/${uploadingPdf.id}/subscribe`
+      `${apiUrl}/v1/admins/orders/pdfs/${uploadingPdf.id}/subscribe`
     )
 
     eventSourceRef.current = eventSource
@@ -46,6 +50,8 @@ export const usePdfProgress = (pdfs: Pdf[]) => {
         queryKey: orderKeys.all,
         type: 'all',
       })
+      eventSource.close()
+      eventSourceRef.current = null
     })
 
     //
@@ -56,12 +62,14 @@ export const usePdfProgress = (pdfs: Pdf[]) => {
     }
   }, [uploadingPdf])
 
-  // delay 함수
-  const delay = (ms: number) =>
-    new Promise((resolve) => setTimeout(resolve, ms))
-
   useEffect(() => {
     connectSSE()
+    return () => {
+      if (eventSourceRef.current) {
+        eventSourceRef.current.close()
+        eventSourceRef.current = null
+      }
+    }
   }, [connectSSE])
 
   return {

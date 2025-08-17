@@ -68,6 +68,8 @@ export interface OrderDocuments {
   recovery_option: RecoveryOption
   recovery_price: number
   is_ocr_enabled: boolean
+  estimated_one_day_scan_price: number
+  estimated_ocr_price: number
 }
 
 export interface OrderDetail {

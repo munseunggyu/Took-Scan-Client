@@ -1,8 +1,7 @@
 'use client'
 
-import { OcrEventBadge } from '@/components/Event'
 import type { OrderDocuments, RecoveryOption } from '@/types'
-import { Button } from '@tookscan/components'
+import { Button, Divider } from '@tookscan/components'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
 import { memo } from 'react'
 import { useFormContext } from 'react-hook-form'
@@ -39,9 +38,6 @@ export const OrderItemsSection = memo(function OrderItemsSection({
   const { currentPage, totalPages, currentItems, goToPrevPage, goToNextPage } =
     usePagination(documents)
 
-  const totalDocuments = documents.length
-  const totalPrice = documents.reduce((sum, doc) => sum + doc.document_price, 0)
-
   const onDeleteConfirm = (index: number) => {
     if (index !== null) {
       // 배열에서 아이템 직접 삭제
@@ -68,9 +64,8 @@ export const OrderItemsSection = memo(function OrderItemsSection({
   }
 
   return (
-    <section className="mb-8">
+    <section className="mb-10">
       <h2 className="h3 text-text-normal mb-[6px]">주문 내역</h2>
-      <OcrEventBadge className="mb-4" />
 
       {currentItems.length > 0 ? (
         <>
@@ -83,33 +78,34 @@ export const OrderItemsSection = memo(function OrderItemsSection({
                 <div className="border-black-100 flex items-center justify-between border-b pb-2">
                   <div className="flex items-center">
                     <h3 className="text-text-normal btn1">{doc.name}</h3>
-                    <button
-                      type="button"
-                      onClick={() => onEditItem(doc, index)}
-                    >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="16"
-                        height="16"
-                        fill="none"
-                        viewBox="0 0 16 16"
-                      >
-                        <rect
-                          width="3.952"
-                          height="9.484"
-                          x="7.102"
-                          y="11.496"
-                          fill="#ADB3BE"
-                          rx="0.79"
-                          transform="rotate(-135 7.102 11.496)"
-                        ></rect>
-                        <path
-                          fill="#ADB3BE"
-                          d="M3.797 12.292a.25.25 0 0 1-.305-.304l.595-2.337a.25.25 0 0 1 .42-.116l1.742 1.743a.25.25 0 0 1-.115.42z"
-                        ></path>
-                      </svg>
-                    </button>
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => onEditItem(doc, index)}
+                    className="ml-auto mr-[5px]"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      fill="none"
+                      viewBox="0 0 16 16"
+                    >
+                      <rect
+                        width="3.952"
+                        height="9.484"
+                        x="7.102"
+                        y="11.496"
+                        fill="#ADB3BE"
+                        rx="0.79"
+                        transform="rotate(-135 7.102 11.496)"
+                      ></rect>
+                      <path
+                        fill="#ADB3BE"
+                        d="M3.797 12.292a.25.25 0 0 1-.305-.304l.595-2.337a.25.25 0 0 1 .42-.116l1.742 1.743a.25.25 0 0 1-.115.42z"
+                      ></path>
+                    </svg>
+                  </button>
                   <button
                     type="button"
                     onClick={() =>
@@ -248,16 +244,7 @@ export const OrderItemsSection = memo(function OrderItemsSection({
         </Button>
       )}
 
-      <div className="border-black-100 flex items-center justify-end border-t pt-3">
-        <span className="body1 text-text-alternative mr-1">{`(${totalDocuments}권)`}</span>
-        <span className="h2 text-black">
-          총{' '}
-          <span className="h2 text-blue-primary">
-            {totalPrice.toLocaleString()}
-          </span>
-          <span className="h2 text-black">원</span>
-        </span>
-      </div>
+      <Divider />
     </section>
   )
 })

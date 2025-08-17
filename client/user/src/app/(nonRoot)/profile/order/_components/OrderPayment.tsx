@@ -10,10 +10,6 @@ interface OrderPaymentProps {
 
 export function OrderPayment({ order }: OrderPaymentProps) {
   const [tooltip, setTooltip] = useState(false)
-  const totalPrice = order.documents.reduce(
-    (sum, doc) => sum + doc.document_price,
-    0
-  )
 
   return (
     <div className="space-y-3 divide-y">
@@ -23,7 +19,7 @@ export function OrderPayment({ order }: OrderPaymentProps) {
         <div className="mb-[6px] flex items-center justify-between">
           <span className="body2 text-text-alternative">상품 금액</span>
           <span className="body2 text-text-alternative">
-            +{totalPrice.toLocaleString()}원
+            +{order?.documents_price.toLocaleString()}원
           </span>
         </div>
 

@@ -3,6 +3,7 @@
 import type { Pdf, RealDocument } from '@/api/orders'
 import { useDeletePdf, useManualPdf } from '@/api/orders/mutations'
 import { AdminAltModal } from '@/components/common'
+import { delay } from '@/utils'
 import { Icon } from '@tookscan/components'
 import { useModal, useToast } from '@tookscan/hooks'
 import type { ErrorRes } from '@tookscan/types'
@@ -11,9 +12,15 @@ import { usePdfProgress } from '../_hooks/usePdfProgress'
 
 interface Props {
   document: RealDocument
+  isManualPdf: boolean
+  setIsManualPdf: (isManualPdf: boolean) => void
 }
 
-export const PdfUploadRow = ({ document }: Props) => {
+export const PdfUploadRow = ({
+  document,
+  isManualPdf,
+  setIsManualPdf,
+}: Props) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null)
   const { mutateAsync: manualPdf } = useManualPdf()
   const { showToast } = useToast()
@@ -50,9 +57,10 @@ export const PdfUploadRow = ({ document }: Props) => {
     }
 
     setIsUploading(true)
+    setIsManualPdf(true)
 
     try {
-      manualPdf({
+      await manualPdf({
         documentId: document.id as unknown as string,
         files: pdfFiles,
       })
@@ -61,6 +69,9 @@ export const PdfUploadRow = ({ document }: Props) => {
         (error as ErrorRes).error?.message ?? '알 수 없는 오류가 발생했습니다.',
         'error'
       )
+    } finally {
+      await delay(500)
+      setIsManualPdf(false)
     }
 
     // 파일 input 초기화
@@ -107,8 +118,8 @@ export const PdfUploadRow = ({ document }: Props) => {
               onClick={() => {
                 fileInputRef.current?.click()
               }}
-              className="text-text-alternative underline"
-              disabled={isUploading}
+              className="text-text-alternative underline disabled:opacity-50"
+              disabled={isUploading || isManualPdf}
             >
               PDF 파일 업로드
             </button>
