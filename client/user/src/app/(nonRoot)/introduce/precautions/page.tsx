@@ -2,6 +2,7 @@
 
 import { useIsMobile } from '@tookscan/hooks'
 import { useState } from 'react'
+import Link from 'next/link'
 
 import { CopyButton } from '@/components/common/CopyButton'
 import delivery1 from './_assets/images/delivery1.svg'
@@ -206,38 +207,57 @@ const PrecautionsPage = () => {
             listItems={deliveryPrecautions.convenienceStore}
           />
 
-          <div className="mt-6 grid grid-cols-2 gap-4">
-            <div className="flex flex-col items-center gap-1 rounded-md bg-blue-50 p-4">
-              <span className="bg-blue-primary caption2 rounded-md px-2 py-1 text-white">
-                GS25편의점
+          <div className="flex flex-col items-center gap-1 rounded-md bg-blue-50 p-4">
+            <span className="bg-blue-primary caption2 rounded-md px-2 py-1 text-white">
+              GS25편의점
+            </span>
+            <p className="text-text-normal h3">반값택배</p>
+            <p className="h2 text-text-normal">GS25 청라드림점</p>
+          </div>
+
+          <div className="flex flex-row justify-between">
+            <p className="body2 text-gray-500">
+              책이 준비되면 아래 주소로 보내주세요.
+            </p>
+
+            <Link
+              href="https://www.cvsnet.co.kr/reservation-inquiry/slow/non-member/index.do"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn1 text-text-alternative underline"
+            >
+              택배 예약
+            </Link>
+          </div>
+
+          <div className="body2 mt-4 space-y-2 rounded-lg bg-white">
+            <div className="bg-black-50 flex items-start rounded-lg p-3">
+              <span className="text-text-alternative w-[86px] flex-shrink-0">
+                점포명
               </span>
-              <p className="text-text-normal h3">반값택배</p>
-              <p className="h2 text-text-normal">GS25 청라드림점</p>
-              <a
-                href="https://m.blog.naver.com/PostView.naver?blogId=tookscan&logNo=223873524949&navType=by"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn2 text-text-alternative inline-flex items-center justify-center hover:text-blue-600"
-              >
-                사용방법 알아보기
-                <Icon id="search" className="ml-1 h-3 w-3" />
-              </a>
+              <span className="text-text-normal">GS25 청라드림점</span>
             </div>
-            <div className="flex flex-col items-center gap-1 rounded-md bg-blue-50 p-4">
-              <span className="bg-blue-primary caption2 rounded-md px-2 py-1 text-white">
-                CU편의점
+            <div className="bg-black-50 flex items-start rounded-lg p-3">
+              <span className="text-text-alternative w-[86px] flex-shrink-0">
+                보낸사람
               </span>
-              <p className="text-text-normal h3">알뜰택배</p>
-              <p className="h2 text-text-normal">CU 청라풍경채점</p>
-              <a
-                href="https://m.blog.naver.com/PostView.naver?blogId=tookscan&logNo=223873524949&navType=by"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn2 inline-flex items-center justify-center text-gray-500 hover:text-blue-600"
-              >
-                사용방법 알아보기
-                <Icon id="search" className="ml-1 h-3 w-3" />
-              </a>
+              <span className="text-text-normal">본인 이름</span>
+            </div>
+            <div className="bg-black-50 flex items-start rounded-lg p-3">
+              <span className="text-text-alternative w-[86px] flex-shrink-0">
+                받는사람
+              </span>
+              <span className="text-text-normal whitespace-pre-line">
+                툭스캔 (본인 이름)
+              </span>
+            </div>
+            <div className="bg-black-50 flex items-start rounded-lg p-3">
+              <span className="text-text-alternative w-[86px] flex-shrink-0">
+                연락처
+              </span>
+              <span className="text-text-normal whitespace-pre-line">
+                010-2177-0130
+              </span>
             </div>
           </div>
         </div>

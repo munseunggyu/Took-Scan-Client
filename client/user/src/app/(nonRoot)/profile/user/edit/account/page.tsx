@@ -127,7 +127,7 @@ const PasswordManagement = () => {
         setValue('confirm', '')
       }
 
-      // 성별과 생년월일 업데이트 (소셜 로그인이 아닌 경우에만, 실제 변경된 경우에만)
+      // 성별과 출생연도 업데이트 (소셜 로그인이 아닌 경우에만, 실제 변경된 경우에만)
       if (userDetail && !isSocialLogin) {
         const currentBirthYear = userDetail.birth
           ? userDetail.birth.split(/[.-]/)[0] || ''
@@ -152,7 +152,7 @@ const PasswordManagement = () => {
         }
       } else if (userDetail && isSocialLogin) {
         showToast(
-          '소셜 로그인 회원은 성별과 생년월일을 수정할 수 없어요',
+          '소셜 로그인 회원은 성별과 출생연도를 수정할 수 없어요',
           'info'
         )
       }
@@ -288,9 +288,9 @@ const PasswordManagement = () => {
               </div>
             </div>
 
-            {/* 생년월일 선택 */}
+            {/* 출생연도 선택 */}
             <div className="flex flex-col gap-2">
-              <TitleLabel size="lg" title="생년월일" />
+              <TitleLabel size="lg" title="출생연도" />
               <div className="flex gap-2">
                 <Controller
                   name="birthYear"
@@ -348,7 +348,7 @@ const PasswordManagement = () => {
                   !newPw ||
                   !confirm ||
                   !!errors.current)) ||
-              // 성별과 생년월일 수정 시 조건 (소셜 로그인이 아닌 경우, 실제 변경사항이 있는 경우에만)
+              // 성별과 출생연도 수정 시 조건 (소셜 로그인이 아닌 경우, 실제 변경사항이 있는 경우에만)
               (!isSocialLogin &&
                 (gender !== userDetail?.gender ||
                   birthYear !== (userDetail?.birth || '')) &&

@@ -1,15 +1,14 @@
 'use client'
 import { authKeys, updateUserDetail } from '@/api/auth'
 import { getUserDetail } from '@/api/user'
-import GoogleCircle from '@/assets/images/login/GoogleCircle.svg'
-import KakaoCircle from '@/assets/images/login/KakaoCircle.svg'
-import NaverCircle from '@/assets/images/login/NaverCircle.svg'
+import GoogleIcon from '@/assets/images/login/googleIcon'
+import KakaoIcon from '@/assets/images/login/kakaoIcon'
+import NaverIcon from '@/assets/images/login/naverIcon'
 import { additionalTerm } from '@/components/Terms'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Checkbox, Icon } from '@tookscan/components'
 import { ToggleButton } from '@tookscan/components/ui/ToggleButton'
 import { useToast } from '@tookscan/hooks'
-import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { FullScreenModal } from '../order/_components/FullScreenModal'
@@ -29,33 +28,27 @@ const providerInfo: Record<
 > = {
   KAKAO: {
     icon: (
-      <Image
-        src={KakaoCircle}
-        alt="카카오 로그인"
-        className="h-[1rem] w-[1rem]"
-      />
+      <div>
+        <KakaoIcon width={16} height={16} />
+      </div>
     ),
     label: '카카오톡',
     content: '카카오톡으로 로그인했어요',
   },
   GOOGLE: {
     icon: (
-      <Image
-        src={GoogleCircle}
-        alt="구글 로그인"
-        className="h-[1rem] w-[1rem]"
-      />
+      <div>
+        <GoogleIcon width={16} height={16} />
+      </div>
     ),
     label: '구글',
     content: '구글로 로그인했어요',
   },
   NAVER: {
     icon: (
-      <Image
-        src={NaverCircle}
-        alt="네이버 로그인"
-        className="h-[1rem] w-[1rem]"
-      />
+      <div>
+        <NaverIcon width={16} height={16} />
+      </div>
     ),
     label: '네이버',
     content: '네이버로 로그인했어요',
