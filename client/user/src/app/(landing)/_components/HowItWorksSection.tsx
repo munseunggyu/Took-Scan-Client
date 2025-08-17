@@ -33,7 +33,7 @@ const steps = [
   },
   {
     step: 'STEP 04',
-    text: '완료된 PDF 파일을 확인해요',
+    text: 'PDF 파일이 이메일에 도착해요',
     icon: (
       <Icon
         id="scan-complete"
