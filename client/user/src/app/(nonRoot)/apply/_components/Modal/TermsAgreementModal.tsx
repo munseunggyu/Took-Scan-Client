@@ -67,14 +67,24 @@ export function TermsAgreementModal({
     <div>
       <div className="flex w-full flex-col px-6 py-3">
         <div className="flex w-full flex-col items-start">
-          <div className="flex flex-row items-center gap-2 py-3">
-            <Checkbox checked={allChecked} onChange={handleAllCheck} />
-            <span className="h2">툭스캔 주문 약관 전체 동의</span>
-          </div>
+          <span className="h2 py-3">약관 동의</span>
 
-          <hr className="h-[1px] w-full bg-gray-300 px-8" />
+          <button
+            type="button"
+            onClick={handleAllCheck}
+            className={`w-full rounded-lg p-2 transition-colors duration-200 ${
+              allChecked ? 'bg-blue-50' : 'bg-gray-50'
+            }`}
+          >
+            <div className="flex items-center gap-2">
+              <div onClick={(e) => e.stopPropagation()}>
+                <Checkbox checked={allChecked} onChange={handleAllCheck} />
+              </div>
+              <span className="h3">전체 동의</span>
+            </div>
+          </button>
         </div>
-        <div className="text-blue-primary pt-2">
+        <div className="text-blue-primary pl-2 pt-2">
           {TERMS.map((term) => (
             <div key={term.id} className="flex items-center py-1">
               <Checkbox
