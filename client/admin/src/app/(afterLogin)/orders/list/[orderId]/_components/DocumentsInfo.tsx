@@ -72,6 +72,7 @@ export const DocumentsInfo = ({
             className="!text-[14px]"
             variant="secondary"
             size="sm"
+            disabled={!initialOrder}
             onClick={handleOpenOriginalOrder}
           >
             주문 신청서 원본
