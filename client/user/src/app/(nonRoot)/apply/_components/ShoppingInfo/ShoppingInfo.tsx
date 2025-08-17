@@ -1,9 +1,10 @@
 'use client'
 
 import { useEstimatedOrderPrice } from '@/api/order/queries'
-import { OneDayScanSection } from '@/app/(nonRoot)/profile/order/[orderId]/edit-items/_components/section/OneDayScanSection'
+import { OneDayCard } from '@/components/Order/form'
 import { BottomActionBar, Button, Divider } from '@tookscan/components'
 import { formatWon } from '@tookscan/utils'
+import { useRouter } from 'next/navigation'
 import { useMemo } from 'react'
 import { useFormContext } from 'react-hook-form'
 import type { ApplyFormData } from '../../_types/apply'
@@ -12,7 +13,7 @@ import { CouponSection, PricingSection, ShoppingCard } from './sections'
 const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
   const { watch, setValue } = useFormContext<ApplyFormData>()
   const onedayScan = watch('is_one_day_scan')
-
+  const router = useRouter()
   const totalBooks = watch('totalBooks')
   const books = watch('books').slice(0, totalBooks)
   const coupon = watch('coupon')
@@ -34,6 +35,17 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
 
   const handleChangeCoupon = (couponId: string, couponCode: string) => {
     setValue('coupon', { id: couponId, code: couponCode })
+  }
+
+  const handleRemoveBook = (id: string) => {
+    setValue(
+      'books',
+      books.filter((book) => book.id !== id)
+    )
+    setValue('totalBooks', totalBooks - 1)
+    if (books.length === 1) {
+      router.replace(`/apply?step=Step1`)
+    }
   }
 
   // 체크된 책만 사용
@@ -65,6 +77,8 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
 
       return {
         ...document,
+        id: book.id,
+        is_ocr_enabled: document?.ocr_price > 0,
       }
     })
   }, [response])
@@ -85,15 +99,19 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
 
   return (
     <div className="mb-[48px]">
-      <div className="space-y-4 px-4">
+      <div className="px-4">
         <ShoppingCard
           allBooks={books}
           toggleBookChecked={handleToggleBookChecked}
           toggleAllBookChecked={handleToggleAllBookChecked}
-          checkedBooks={checkedBooks}
           documentsPriceData={documentsPriceData}
+          onRemoveBook={handleRemoveBook}
         />
-        <OneDayScanSection />
+        <OneDayCard
+          estimated_one_day_scan_price={
+            response?.data?.estimated_one_day_scan_price || 0
+          }
+        />
       </div>
       <Divider size="md" className="mb-4 mt-8" />
       <div className="px-6 pt-2">

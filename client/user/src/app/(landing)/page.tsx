@@ -3,13 +3,13 @@
 import { Footer } from '@/components'
 import HowItWorksSection from './_components/HowItWorksSection'
 
-import ReviewSection from './_components/ReviewSection'
-import { HeroIcon } from './_assets/image/HeroIcon'
 import Link from 'next/link'
+import { HeroIcon } from './_assets/image/HeroIcon'
 import ComparisonSection from './_components/ComparisonSection'
 import ProblemSection from './_components/ProblemSection'
-import RecordSection from './_components/RecordSection'
 import QnASection from './_components/QnASection'
+import RecordSection from './_components/RecordSection'
+import ReviewSection from './_components/ReviewSection'
 
 const Landing = async () => {
   return (
@@ -33,7 +33,7 @@ const Landing = async () => {
 
         <HeroIcon />
         <Link href="/apply" className="w-full">
-          <button className="text-blue-primary border-blue-primary mb-8 mt-14 w-full rounded-full border bg-white px-4 py-5 text-[1.125rem]">
+          <button className="text-blue-primary border-blue-primary mb-8 mt-14 w-full rounded-full border bg-white px-4 py-5 text-[1.125rem] font-semibold">
             지금 바로 스캔하기
           </button>
         </Link>

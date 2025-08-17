@@ -46,6 +46,9 @@ export const WorkStatusButton = ({
     queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
     queryClient.invalidateQueries({ queryKey: ['customers'] })
     queryClient.invalidateQueries({ queryKey: ['statistics'] })
+    // 추가적인 무효화로 윈도우 환경에서의 문제 해결
+    queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
+    queryClient.invalidateQueries({ queryKey: ['orders', 'overviews'] })
   }
 
   return (

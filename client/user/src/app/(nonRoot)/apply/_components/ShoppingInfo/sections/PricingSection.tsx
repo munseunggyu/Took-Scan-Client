@@ -1,13 +1,13 @@
 'use client'
 
-import type { EstimateOrderPrice } from '@/api/order'
 import { TrackingTooltip } from '@/components/Order'
+import type { EstimateOrderTotalPrice } from '@tookscan/api/order'
 import { Divider } from '@tookscan/components'
 import { formatWon } from '@tookscan/utils'
 import { useState } from 'react'
 
 interface Props {
-  totalPriceData?: EstimateOrderPrice
+  totalPriceData?: EstimateOrderTotalPrice
   onedayScan: boolean
 }
 
@@ -21,8 +21,8 @@ export const PricingSection = ({ totalPriceData, onedayScan }: Props) => {
   const couponPrice = totalPriceData?.coupon_price || 0
 
   return (
-    <div className="mt-4 flex flex-col gap-3 bg-white p-8">
-      <p className="btn1">최종 예상 금액</p>
+    <div className="mt-4 flex flex-col gap-3 bg-white px-8">
+      <p className="btn1">최종 금액</p>
       <Divider />
       <div className="text-text-alternative body2 flex flex-col gap-2">
         <p className="flex justify-between">
@@ -52,8 +52,8 @@ export const PricingSection = ({ totalPriceData, onedayScan }: Props) => {
         </div>
         <span>+{formatWon(deliveryPrice)}</span>
       </div>
-      <p className="btn1 flex">
-        최종 예상 금액
+      <p className="h3 flex">
+        결제 예상 금액
         <span className="text-blue-primary ml-auto">
           {formatWon(paymentTotal, false)}
         </span>

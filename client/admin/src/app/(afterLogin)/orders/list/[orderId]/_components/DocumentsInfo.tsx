@@ -6,6 +6,7 @@ import { AdminButton, Icon } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
 import type { OrderStatus } from '@tookscan/types'
 import clsx from 'clsx'
+import { useState } from 'react'
 import { DocumentItem, OriginalOrder } from '.'
 
 interface DocumentsInfoProps {
@@ -41,6 +42,7 @@ export const DocumentsInfo = ({
   type = 'detail',
   isShowDocumentTooltip,
 }: DocumentsInfoProps) => {
+  const [isManualPdf, setIsManualPdf] = useState(false)
   const { openModal, closeModal } = useModal()
   const isShowPdf =
     orderStatus !== 'APPLY_COMPLETED' &&
@@ -144,6 +146,8 @@ export const DocumentsInfo = ({
                 totalCount={documentFields.length}
                 orderStatus={orderStatus}
                 handleDelete={onRemoveDocument}
+                isManualPdf={isManualPdf}
+                setIsManualPdf={setIsManualPdf}
               />
             ))}
             {isOrderChangeableStatus && (

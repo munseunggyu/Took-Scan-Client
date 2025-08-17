@@ -1,3 +1,5 @@
 export * from './BookNameField'
 export * from './BookPageField'
+export * from './OcrCard'
+export * from './OneDayCard'
 export * from './ReStoreOpton'

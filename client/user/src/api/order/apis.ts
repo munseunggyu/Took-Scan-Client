@@ -1,10 +1,10 @@
+import type { EstimateOrderPriceResponse } from '@tookscan/api/order'
 import { httpInstance } from '@tookscan/config'
 import type { Common } from '@tookscan/types'
 import type {
   ApplyCouponRes,
   DeliveryRes,
   EstimateOrderPriceRequest,
-  EstimateOrderPriceResponse,
   GetOrderDetailRes,
   GetOrderListParams,
   GetOrderListRes,

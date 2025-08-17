@@ -9,6 +9,7 @@ import {
   useUpdateOrderHistory,
 } from '@/api'
 import { estimateOrderPrice } from '@/api/order/apis'
+import { OneDayCard } from '@/components/Order/form'
 import type { Document, OrderDocuments, RecoveryOption } from '@/types'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
 import { useParams, useRouter } from 'next/navigation'
@@ -25,7 +26,6 @@ import AddItemForm from './_components/form/AddItemForm'
 import type { ShippingInfoFormValues } from './_components/form/ShippingInfoForm'
 import ShippingInfoForm from './_components/form/ShippingInfoForm'
 import { DiscountCouponSection } from './_components/section/DiscountCouponSection'
-import { OneDayScanSection } from './_components/section/OneDayScanSection'
 import { OrderItemsSection } from './_components/section/OrderItemsSection'
 
 interface FormValues {
@@ -120,6 +120,7 @@ export default function OrderModificationForm() {
           delivery_price: 0,
           coupon_price: 0,
           payment_total: 0,
+          estimated_one_day_scan_price: 0,
         }
 
   const { mutate: cancelOrder } = useCancelOrder({
@@ -224,6 +225,8 @@ export default function OrderModificationForm() {
         recovery_option: item.recovery_option,
         recovery_price,
         page_price,
+        estimated_one_day_scan_price: one_day_scan_price,
+        estimated_ocr_price: ocr_price,
       },
     ]
     setValue('documents', updatedDocuments)
@@ -291,6 +294,8 @@ export default function OrderModificationForm() {
       recovery_option: item.recovery_option,
       recovery_price,
       page_price,
+      estimated_one_day_scan_price: one_day_scan_price,
+      estimated_ocr_price: ocr_price,
     }
 
     const updatedDocuments = [...currentDocuments]
@@ -384,12 +389,23 @@ export default function OrderModificationForm() {
                 onAddItem={openAddItemModal}
                 onEditItem={handleEditItem}
               />
-              <OneDayScanSection />
+              <div className="my-6">
+                <OneDayCard
+                  estimated_one_day_scan_price={
+                    estimated?.estimated_one_day_scan_price || 0
+                  }
+                />
+              </div>
               <DiscountCouponSection order={orderData} />
               <OrderPayment
                 order={{
                   ...orderData,
-                  ...estimated,
+                  documents_price: estimated?.documents_price || 0,
+                  cutting_price: estimated?.cutting_price || 0,
+                  one_day_scan_price: estimated?.one_day_scan_price || 0,
+                  delivery_price: estimated?.delivery_price || 0,
+                  coupon_price: estimated?.coupon_price || 0,
+                  payment_total: estimated?.payment_total || 0,
                   is_one_day_scan: isOneDayScan,
                 }}
               />

@@ -1,9 +1,7 @@
 'use client'
-import { OcrEventBadge } from '@/components/Event'
-import type { OrderDocuments } from '@/types/order'
+import type { EstimateOrderDocumentPrice } from '@tookscan/api/order'
 import { Checkbox, Divider, Icon } from '@tookscan/components'
 import type { Books } from '@tookscan/types'
-import { formatWon } from '@tookscan/utils'
 import clsx from 'clsx'
 import { useMemo, useState } from 'react'
 import { ShoppingItem } from './ShoppingItem'
@@ -12,37 +10,22 @@ interface ShoppingCardProps {
   toggleBookChecked: (id: string) => void
   toggleAllBookChecked: () => void
   allBooks: Books[]
-  checkedBooks: Books[]
-  documentsPriceData: OrderDocuments[]
+  documentsPriceData: EstimateOrderDocumentPrice[]
+  onRemoveBook: (id: string) => void
 }
 
 export const ShoppingCard = ({
   toggleBookChecked,
   toggleAllBookChecked,
   allBooks,
-  checkedBooks,
   documentsPriceData,
+  onRemoveBook,
 }: ShoppingCardProps) => {
   const [page, setPage] = useState(1)
 
   const books = useMemo(() => {
     return allBooks.slice((page - 1) * 5, page * 5)
   }, [allBooks, page])
-
-  const totalPrice = useMemo(() => {
-    return documentsPriceData
-      .filter((_, index) => {
-        return allBooks[index].isChecked
-      })
-      .reduce(
-        (acc, curr) =>
-          acc +
-          (curr?.page_price || 0) +
-          (curr?.recovery_price || 0) +
-          (curr?.ocr_price || 0),
-        0
-      )
-  }, [documentsPriceData, allBooks])
 
   return (
     <div className="rounded-xl bg-white py-4">
@@ -56,7 +39,6 @@ export const ShoppingCard = ({
           />
           전체 주문하기
         </div>
-        <OcrEventBadge className="my-2" />
         <ul className="flex list-none flex-col gap-2 p-0">
           {books.map((book, index) => (
             <li
@@ -67,6 +49,7 @@ export const ShoppingCard = ({
                 book={book}
                 toggleBookChecked={toggleBookChecked}
                 documentsPriceData={documentsPriceData[index]}
+                onRemoveBook={onRemoveBook}
               />
             </li>
           ))}
@@ -108,18 +91,6 @@ export const ShoppingCard = ({
           </div>
         )}
         <Divider className="my-3" />
-        <div className="h2 ml-auto flex items-center gap-1.5">
-          <span className="text-text-alternative body1">
-            ({checkedBooks.length}권)
-          </span>{' '}
-          <span>
-            <span className="mr-0.5">총</span>
-            <strong className="text-blue-primary">
-              {formatWon(totalPrice, false)}
-            </strong>
-            <span>원</span>
-          </span>
-        </div>
       </div>
     </div>
   )
