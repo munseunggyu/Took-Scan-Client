@@ -29,15 +29,8 @@ export const WorkStatusButton = ({
       return '/orders/list'
     }
 
-    // if (status === 'ALL_COMPLETED') {
-    //   return '/orders/list?order-status=completed'
-    // }
-
-    if (status === 'CANCEL') {
-      return '/orders/list?order-status=CANCEL'
-    }
-
-    return `/orders/list?order-status=${status}`
+    // 모든 상태는 기본 URL로 이동하고, page.tsx에서 자동 필터링
+    return '/orders/list'
   }
 
   const handleClick = () => {
@@ -49,6 +42,11 @@ export const WorkStatusButton = ({
     // 추가적인 무효화로 윈도우 환경에서의 문제 해결
     queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
     queryClient.invalidateQueries({ queryKey: ['orders', 'overviews'] })
+
+    // 상태 정보를 sessionStorage에 저장하여 page.tsx에서 읽을 수 있도록 함
+    if (status) {
+      sessionStorage.setItem('selectedOrderStatus', status)
+    }
   }
 
   return (
