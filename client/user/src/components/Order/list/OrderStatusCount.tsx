@@ -10,7 +10,7 @@ export const OrderStatusCount = ({ statusCount }: Props) => {
     <ul className="flex list-none flex-row justify-between gap-2 p-0">
       <li className="flex items-center gap-2">
         <Image
-          src="/images/scan-waiting.png"
+          src="/images/scan-waiting.svg"
           alt="스캔대기"
           width={36}
           height={36}
@@ -23,7 +23,7 @@ export const OrderStatusCount = ({ statusCount }: Props) => {
       <li className="bg-black-100 h-[36px] w-[1px]"></li>
       <li className="flex items-center gap-2">
         <Image
-          src="/images/scan-progressing.png"
+          src="/images/scan-progressing.svg"
           alt="스캔중"
           width={36}
           height={36}
@@ -38,7 +38,7 @@ export const OrderStatusCount = ({ statusCount }: Props) => {
       <li className="bg-black-100 h-[36px] w-[1px]"></li>
       <li className="flex items-center gap-2">
         <Image
-          src="/images/scan-completed.png"
+          src="/images/scan-completed.svg"
           alt="스캔완료"
           width={36}
           height={36}
