@@ -3,6 +3,7 @@ import type { OrderStatus } from '@tookscan/types'
 import clsx from 'clsx'
 import Link from 'next/link'
 import { useQueryClient } from '@tanstack/react-query'
+import { orderKeys } from '@/api/orders/keys'
 
 interface WorkStatusButtonProps {
   iconId: string
@@ -29,26 +30,21 @@ export const WorkStatusButton = ({
       return '/orders/list'
     }
 
-    // if (status === 'ALL_COMPLETED') {
-    //   return '/orders/list?order-status=completed'
-    // }
-
-    if (status === 'CANCEL') {
-      return '/orders/list?order-status=CANCEL'
-    }
-
-    return `/orders/list?order-status=${status}`
+    // 모든 상태는 기본 URL로 이동하고, page.tsx에서 자동 필터링
+    return '/orders/list'
   }
 
   const handleClick = () => {
-    // 윈도우 호환성을 위해 모든 관련 쿼리 무효화
-    queryClient.invalidateQueries({ queryKey: ['orders'] })
-    queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+    // order 도메인 쿼리들 (계층적 무효화)
+    queryClient.invalidateQueries({ queryKey: orderKeys.all })
+    // 다른 도메인 쿼리들 (개별 무효화)
     queryClient.invalidateQueries({ queryKey: ['customers'] })
     queryClient.invalidateQueries({ queryKey: ['statistics'] })
-    // 추가적인 무효화로 윈도우 환경에서의 문제 해결
-    queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
-    queryClient.invalidateQueries({ queryKey: ['orders', 'overviews'] })
+
+    // 상태 정보를 sessionStorage에 저장하여 page.tsx에서 읽을 수 있도록 함
+    if (status) {
+      sessionStorage.setItem('selectedOrderStatus', status)
+    }
   }
 
   return (

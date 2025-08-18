@@ -1,6 +1,7 @@
 'use client'
 import { exportDeliveries, uploadTrackingNumbers } from '@/api/delivery'
 import { cancelOrders } from '@/api/orders/apis'
+import { orderKeys } from '@/api/orders/keys'
 import {
   usePostCompanyArrived,
   usePostRecoveryCompleted,
@@ -177,9 +178,9 @@ const OrderViewsPage = () => {
       return cancelOrders(orderIds)
     },
     onSuccess: () => {
-      // 윈도우 호환성을 위해 모든 관련 쿼리 무효화
-      queryClient.invalidateQueries({ queryKey: ['orders'] })
-      queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+      // order 도메인 쿼리들 (계층적 무효화)
+      queryClient.invalidateQueries({ queryKey: orderKeys.all })
+      // 다른 도메인 쿼리들 (개별 무효화)
       queryClient.invalidateQueries({ queryKey: ['customers'] })
       queryClient.invalidateQueries({ queryKey: ['statistics'] })
       setSelectedOrders([])
@@ -194,7 +195,41 @@ const OrderViewsPage = () => {
   const completedTabParam = useSearchParams().get('completed-tab')
 
   useEffect(() => {
-    if (orderStatus) {
+    // sessionStorage에서 WorkStatusButton에서 전달받은 상태 정보 확인
+    const selectedStatus = sessionStorage.getItem('selectedOrderStatus')
+
+    if (selectedStatus) {
+      // sessionStorage에서 상태 정보를 읽어서 자동으로 필터링 적용
+      const status = selectedStatus as OrderStatus
+
+      if (status === 'ALL_COMPLETED') {
+        setOrderStatusFilter('completed')
+        // 작업완료는 완료 탭의 전체로 이동
+        setCompletedTab('')
+      } else if (status === 'CANCEL') {
+        setOrderStatusFilter('completed')
+        // 주문취소는 완료 탭의 주문취소로 이동
+        setCompletedTab('CANCEL')
+      } else if (
+        [
+          'APPLY_COMPLETED',
+          'COMPANY_ARRIVED',
+          'PAYMENT_WAITING',
+          'PAYMENT_COMPLETED',
+          'SCAN_IN_PROGRESS',
+          'SCAN_COMPLETED',
+          'RECOVERY_IN_PROGRESS',
+          'POST_WAITING',
+        ].includes(status)
+      ) {
+        setOrderStatusFilter('inProgress')
+        setInProgressTab(status)
+      }
+
+      // 사용 후 sessionStorage에서 제거
+      sessionStorage.removeItem('selectedOrderStatus')
+    } else if (orderStatus) {
+      // 기존 URL 파라미터 처리 로직
       const newSearchParams: Record<string, string> = {
         orderStatus: orderStatus as OrderStatus,
       }
@@ -240,13 +275,11 @@ const OrderViewsPage = () => {
 
   // 윈도우 환경에서의 쿼리 무효화를 위한 useEffect
   useEffect(() => {
-    // 페이지 로드 시 모든 관련 쿼리 무효화
-    queryClient.invalidateQueries({ queryKey: ['orders'] })
-    queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+    // order 도메인 쿼리들 (계층적 무효화)
+    queryClient.invalidateQueries({ queryKey: orderKeys.all })
+    // 다른 도메인 쿼리들 (개별 무효화)
     queryClient.invalidateQueries({ queryKey: ['customers'] })
     queryClient.invalidateQueries({ queryKey: ['statistics'] })
-    queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
-    queryClient.invalidateQueries({ queryKey: ['orders', 'overviews'] })
   }, [queryClient])
 
   const onSearch = (params: {
@@ -652,9 +685,9 @@ const OrderViewsPage = () => {
         handleChangeOrderStatus={() => {
           postCompanyArrived(selectedOrders, {
             onSuccess: () => {
-              // 윈도우 호환성을 위해 모든 관련 쿼리 무효화
-              queryClient.invalidateQueries({ queryKey: ['orders'] })
-              queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+              // order 도메인 쿼리들 (계층적 무효화)
+              queryClient.invalidateQueries({ queryKey: orderKeys.all })
+              // 다른 도메인 쿼리들 (개별 무효화)
               queryClient.invalidateQueries({ queryKey: ['customers'] })
               queryClient.invalidateQueries({ queryKey: ['statistics'] })
               setSelectedOrders([])
@@ -682,9 +715,9 @@ const OrderViewsPage = () => {
         handleChangeOrderStatus={() => {
           postRecoveryCompleted(selectedOrders, {
             onSuccess: () => {
-              // 윈도우 호환성을 위해 모든 관련 쿼리 무효화
-              queryClient.invalidateQueries({ queryKey: ['orders'] })
-              queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+              // order 도메인 쿼리들 (계층적 무효화)
+              queryClient.invalidateQueries({ queryKey: orderKeys.all })
+              // 다른 도메인 쿼리들 (개별 무효화)
               queryClient.invalidateQueries({ queryKey: ['customers'] })
               queryClient.invalidateQueries({ queryKey: ['statistics'] })
               setSelectedOrders([])
@@ -737,19 +770,11 @@ const OrderViewsPage = () => {
               .then((response) => {
                 // API 응답 확인
                 if (response && response.success) {
-                  // 윈도우 호환성을 위해 모든 관련 쿼리 무효화
-                  queryClient.invalidateQueries({
-                    queryKey: ['orders'],
-                  })
-                  queryClient.invalidateQueries({
-                    queryKey: ['orderBriefs'],
-                  })
-                  queryClient.invalidateQueries({
-                    queryKey: ['customers'],
-                  })
-                  queryClient.invalidateQueries({
-                    queryKey: ['statistics'],
-                  })
+                  // order 도메인 쿼리들 (계층적 무효화)
+                  queryClient.invalidateQueries({ queryKey: orderKeys.all })
+                  // 다른 도메인 쿼리들 (개별 무효화)
+                  queryClient.invalidateQueries({ queryKey: ['customers'] })
+                  queryClient.invalidateQueries({ queryKey: ['statistics'] })
                   alert('운송장 번호가 성공적으로 등록되었습니다.')
                 } else {
                   // API에서 에러 응답을 받은 경우
@@ -784,31 +809,6 @@ const OrderViewsPage = () => {
 
   return (
     <div className="flex flex-1 flex-col">
-      {/* AS 진행중 필터 적용 시 안내 배너 */}
-      {finalSearchParams.isAsInProgress && (
-        <div className="mb-4 rounded-lg border border-blue-200 bg-blue-50 p-4">
-          <div className="flex items-center gap-2">
-            <span className="text-blue-600">🔧</span>
-            <span className="text-sm font-medium text-blue-800">
-              AS 진행중인 주문만 표시됩니다
-            </span>
-            <button
-              onClick={() => {
-                setSearchParams({
-                  page: 1,
-                  size: searchParams.size || 10,
-                  // AS 필터 제거
-                  isAsInProgress: undefined,
-                })
-              }}
-              className="ml-auto text-xs text-blue-600 underline hover:text-blue-800"
-            >
-              필터 해제
-            </button>
-          </div>
-        </div>
-      )}
-
       {/* 주문 상태 필터 및 검색/필터/사이즈 드롭다운 */}
       <div className="flex flex-col gap-4 rounded-2xl bg-white p-4">
         <div className="mb-6">

@@ -10,7 +10,7 @@ import {
 // queries
 export const useGetOrderOverviews = (params: OrderSearchType) => {
   return useQuery({
-    queryKey: ['orders', 'list', params],
+    queryKey: orderKeys.list(params),
     queryFn: () => getOrderOverviews(params),
     staleTime: 500,
     // Remove the select to return the full response
