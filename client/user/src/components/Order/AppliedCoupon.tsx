@@ -66,14 +66,16 @@ export const AppliedCoupon = ({
 
       <div className="w-full rounded-[10px] bg-white p-4 shadow-[0_0_4px_0_rgba(38,61,139,0.40)]">
         <div className="mb-1 flex w-full items-center justify-between">
-          <strong className="title2 text-blue-primary font-bold">{name}</strong>
+          <strong className="title2 text-blue-primary font-bold">
+            {description}
+          </strong>
           {handleRemoveCoupon && (
             <button onClick={handleRemoveCoupon}>
               <Icon id="close" className="text-text-alternative h-6 w-6" />
             </button>
           )}
         </div>
-        <p className="h1 mb-[2px] font-semibold">[{description}]</p>
+        <p className="h1 mb-[2px] font-semibold">[{name}]</p>
         <p className="text-text-alternative body2">
           {start_date && end_date
             ? `${start_date} ~ ${end_date}`
