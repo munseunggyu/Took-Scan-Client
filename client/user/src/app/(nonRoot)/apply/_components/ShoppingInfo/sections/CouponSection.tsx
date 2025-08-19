@@ -1,54 +1,26 @@
 'use client'
 
 import { useApplyCoupon } from '@/api'
-import type { CouponType } from '@/types/order'
+import { AppliedCoupon } from '@/components'
+import type { Coupon } from '@/types/order'
+import { couponDiscountMessage } from '@/utils'
 import { Button, InputField } from '@tookscan/components'
-import { formatWon } from '@tookscan/utils'
 import clsx from 'clsx'
 import { useEffect, useState } from 'react'
 
 interface Props {
-  handleChangeCoupon: (couponId: string, couponCode: string) => void
-  couponId?: string
-  couponCode?: string
-  couponPercentage?: number
-  couponPrice?: number
-  couponType?: CouponType
+  handleChangeCoupon: (coupon: Coupon | undefined) => void
+  coupon?: Coupon
 }
-export function CouponSection({
-  handleChangeCoupon,
-  couponId,
-  couponCode,
-  couponPercentage,
-  couponPrice,
-  couponType,
-}: Props) {
-  const [coupon, setCoupon] = useState('')
+export function CouponSection({ handleChangeCoupon, coupon }: Props) {
+  const [couponCode, setCouponCode] = useState('')
   const [msg, setMsg] = useState('')
 
-  const aleadyApplied = !!couponId
-  const couponDiscountMessage = (
-    couponType: CouponType,
-    couponPrice: number,
-    couponPercentage: number
-  ) => {
-    switch (couponType) {
-      case 'DELIVERY_PRICE_FREE':
-        return '배송비 할인'
-      case 'PERCENTAGE':
-        return `${couponPercentage}% 할인`
-      case 'AMOUNT':
-        return `${formatWon(couponPrice ?? 0)} 할인`
-      case 'OCR_FREE':
-        return 'OCR 비용 할인'
-      default:
-        return ''
-    }
-  }
+  const aleadyApplied = !!coupon?.id
 
   const { mutate: applyCoupon } = useApplyCoupon({
     onSuccess: (data) => {
-      handleChangeCoupon(data.data.id, coupon)
+      handleChangeCoupon(data.data)
     },
     onError: (error) => {
       if (error.error.code === 40415) {
@@ -60,62 +32,79 @@ export function CouponSection({
   })
 
   useEffect(() => {
-    if (couponType) {
-      setCoupon(couponCode)
+    if (coupon?.type) {
+      setCouponCode(couponCode)
       setMsg(
-        `쿠폰을 적용해서 ${couponDiscountMessage(
-          couponType,
-          couponPrice,
-          couponPercentage
-        )} 받았어요!`
+        couponDiscountMessage(
+          coupon?.type,
+          coupon?.discount_price,
+          coupon?.discount_percent
+        )
       )
     }
-  }, [couponType])
+  }, [coupon?.type, coupon?.discount_price, coupon?.discount_percent])
   return (
     <div className="space-y-1 rounded-xl bg-white">
-      <div className="space-y-2">
-        <div className="space-y-[2px]">
-          <strong className="h3">할인 쿠폰</strong>
-          <p className="text-text-alternative caption1">
-            쿠폰코드를 입력하면 즉시 할인혜택이 적용됩니다.
-          </p>
+      {aleadyApplied ? (
+        <AppliedCoupon
+          name={coupon?.name}
+          description={coupon?.description}
+          start_date={coupon?.start_date}
+          end_date={coupon?.end_date}
+          discountMessage={msg}
+          handleRemoveCoupon={() => {
+            handleChangeCoupon(undefined)
+            setMsg('')
+            setCouponCode('')
+          }}
+        />
+      ) : (
+        <div className="space-y-2">
+          <div className="space-y-[2px]">
+            <strong className="h3">할인 쿠폰</strong>
+            <p className="text-text-alternative caption1">
+              쿠폰코드를 입력하면 즉시 할인혜택이 적용됩니다.
+            </p>
+          </div>
+          <div className="flex w-full flex-row gap-2">
+            <InputField
+              type="text"
+              className="max-w-full"
+              value={couponCode}
+              onChange={(e) => {
+                const value = e.target.value
+                const noSpaces = value.replace(/\s/g, '')
+                if (noSpaces.length > 10) {
+                  return
+                }
+                setCouponCode(noSpaces)
+              }}
+              placeholder="쿠폰 코드"
+              disabled={aleadyApplied}
+            />
+            <Button
+              size="md"
+              disabled={aleadyApplied}
+              onClick={() => applyCoupon(couponCode)}
+              className="h-[46px] min-w-[104px]"
+              variant="secondary"
+            >
+              <p className="btn1">확인</p>
+            </Button>
+          </div>
         </div>
-        <div className="flex w-full flex-row gap-2">
-          <InputField
-            type="text"
-            className="max-w-full"
-            value={coupon}
-            onChange={(e) => {
-              const value = e.target.value
-              const noSpaces = value.replace(/\s/g, '')
-              if (noSpaces.length > 10) {
-                return
-              }
-              setCoupon(noSpaces)
-            }}
-            placeholder="쿠폰 코드"
-            disabled={aleadyApplied}
-          />
-          <Button
-            size="md"
-            disabled={aleadyApplied}
-            onClick={() => applyCoupon(coupon)}
-            className="h-[46px] min-w-[104px]"
-            variant="secondary"
-          >
-            <p className="btn1">확인</p>
-          </Button>
-        </div>
-      </div>
+      )}
 
-      <p
-        className={clsx(
-          'caption1 mt-[-4px]',
-          aleadyApplied ? 'text-blue-primary' : 'text-error'
-        )}
-      >
-        {msg ? msg : '\u00A0'}
-      </p>
+      {!aleadyApplied && (
+        <p
+          className={clsx(
+            'caption1 mt-[-4px]',
+            aleadyApplied ? 'text-blue-primary' : 'text-error'
+          )}
+        >
+          {msg ? msg : '\u00A0'}
+        </p>
+      )}
     </div>
   )
 }
