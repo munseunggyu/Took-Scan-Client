@@ -398,7 +398,9 @@ export default function OrderModificationForm() {
                   }
                 />
               </div>
-              <Divider size="md" className="bg-black-100 mx-[-24px] my-6" />
+              {orderData.coupon_name && (
+                <Divider size="md" className="bg-black-100 mx-[-24px] my-6" />
+              )}
               <AppliedCoupon
                 name={orderData.coupon_name}
                 description={orderData.coupon_description}
@@ -409,8 +411,13 @@ export default function OrderModificationForm() {
                   orderData.coupon_price,
                   orderData.coupon_percentage
                 )}
+                isOrderDetail
               />
-              <Divider size="md" className="bg-black-100 mx-[-24px] my-6" />
+              {orderData.coupon_name ? (
+                <Divider size="md" className="bg-black-100 mx-[-24px] my-6" />
+              ) : (
+                <div className="mb-8" />
+              )}
               <OrderPayment
                 order={{
                   ...orderData,

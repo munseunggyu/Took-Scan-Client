@@ -201,20 +201,22 @@ export default function OrderDetailPage() {
 
         {/* 4. 할인 쿠폰 섹션 */}
 
-        <div className="mx-auto mb-4 max-w-3xl bg-white px-6 py-4">
-          <AppliedCoupon
-            name={order?.coupon_name}
-            description={order?.coupon_description}
-            start_date={order?.coupon_start_date}
-            end_date={order?.coupon_end_date}
-            discountMessage={couponDiscountMessage(
-              order?.coupon_type,
-              order?.coupon_price,
-              order?.coupon_percentage
-            )}
-            isOrderDetail
-          />
-        </div>
+        {order?.coupon_name && (
+          <div className="mx-auto mb-4 max-w-3xl bg-white px-6 py-4">
+            <AppliedCoupon
+              name={order?.coupon_name}
+              description={order?.coupon_description}
+              start_date={order?.coupon_start_date}
+              end_date={order?.coupon_end_date}
+              discountMessage={couponDiscountMessage(
+                order?.coupon_type,
+                order?.coupon_price,
+                order?.coupon_percentage
+              )}
+              isOrderDetail
+            />
+          </div>
+        )}
 
         {/* 5. 최종 금액 섹션 */}
 

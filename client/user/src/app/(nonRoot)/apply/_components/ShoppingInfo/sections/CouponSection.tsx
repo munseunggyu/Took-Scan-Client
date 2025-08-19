@@ -61,7 +61,7 @@ export function CouponSection({ handleChangeCoupon, coupon }: Props) {
       ) : (
         <div className="space-y-2">
           <div className="space-y-[2px]">
-            <strong className="h3">할인 쿠폰</strong>
+            <strong className="h3 text-text-normal">할인 쿠폰</strong>
             <p className="text-text-alternative caption1">
               쿠폰코드를 입력하면 즉시 할인혜택이 적용됩니다.
             </p>
@@ -86,7 +86,7 @@ export function CouponSection({ handleChangeCoupon, coupon }: Props) {
               size="md"
               disabled={aleadyApplied}
               onClick={() => applyCoupon(couponCode)}
-              className="h-[46px] min-w-[104px]"
+              className="h-[50px] min-w-[104px]"
               variant="secondary"
             >
               <p className="btn1">확인</p>
