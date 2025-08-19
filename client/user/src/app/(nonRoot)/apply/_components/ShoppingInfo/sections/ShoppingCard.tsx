@@ -29,10 +29,10 @@ export const ShoppingCard = ({
 
   return (
     <div className="rounded-xl bg-white py-4">
-      <p className="h3 px-0.5 pb-4">주문 내역</p>
+      <p className="h3 text-text-normal px-0.5 pb-4">주문 내역</p>
       <Divider />
       <div className="flex flex-col pt-3">
-        <div className="btn1 flex items-center gap-2">
+        <div className="btn1 mb-2 flex items-center gap-2">
           <Checkbox
             checked={allBooks.every((book) => book.isChecked)}
             onChange={toggleAllBookChecked}

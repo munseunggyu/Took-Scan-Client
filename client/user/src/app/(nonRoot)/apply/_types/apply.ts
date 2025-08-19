@@ -1,4 +1,5 @@
 import type { Address } from '@/api/auth'
+import type { Coupon } from '@/types/order'
 import type { Books } from '@tookscan/types'
 
 export interface Terms {
@@ -13,10 +14,7 @@ export interface ApplyFormData {
   totalBooks: number
   isChangedUserInfo: boolean
   is_one_day_scan: boolean
-  coupon?: {
-    id: string
-    code: string
-  }
+  coupon?: Coupon
   delivery_info: {
     email: string
     phone_number: string

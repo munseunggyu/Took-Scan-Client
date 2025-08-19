@@ -22,7 +22,7 @@ export const PricingSection = ({ totalPriceData, onedayScan }: Props) => {
 
   return (
     <div className="mt-4 flex flex-col gap-3 bg-white px-8">
-      <p className="btn1">최종 금액</p>
+      <p className="h3 text-text-normal">최종 금액</p>
       <Divider />
       <div className="text-text-alternative body2 flex flex-col gap-2">
         <p className="flex justify-between">

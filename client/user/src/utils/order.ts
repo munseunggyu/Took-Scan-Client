@@ -1,3 +1,6 @@
+import type { CouponType } from '@/types'
+import { formatWon } from '@tookscan/utils'
+
 export const easyPayMapping = {
   toss_pay: { label: '토스페이', color: 'text-blue-500' },
   naver_pay: { label: '네이버페이', color: 'text-green-500' },
@@ -74,3 +77,22 @@ export const orderStatusSteps = [
     value: 'CANCEL',
   },
 ]
+
+export const couponDiscountMessage = (
+  couponType: CouponType,
+  couponPrice: number,
+  couponPercentage: number
+) => {
+  switch (couponType) {
+    case 'DELIVERY_PRICE_FREE':
+      return '쿠폰을 적용해서 배송비 할인 받았어요!'
+    case 'PERCENTAGE':
+      return `쿠폰을 적용해서 ${couponPercentage}% 할인 받았어요!`
+    case 'AMOUNT':
+      return `쿠폰을 적용해서 ${formatWon(couponPrice ?? 0)} 할인 받았어요!`
+    case 'OCR_FREE':
+      return '쿠폰을 적용해서 OCR 비용 할인 받았어요!'
+    default:
+      return ''
+  }
+}

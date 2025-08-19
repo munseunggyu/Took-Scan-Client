@@ -1,20 +1,28 @@
 import { Icon } from '@tookscan/components'
+import clsx from 'clsx'
+
+interface Props {
+  children: React.ReactNode
+  color: 'blue' | 'red'
+  className?: string
+  isTwoLine?: boolean
+}
 
 export const StatusMessage = ({
   children,
   color,
-}: {
-  children: React.ReactNode
-  color: string
-}) => {
+  className,
+  isTwoLine = false,
+}: Props) => {
   if (color === 'red') {
     return (
-      <div className="bg-error/10 flex gap-2 rounded-[4px] p-2">
+      <div className="bg-error/10 flex gap-2 rounded-[6px] p-2">
         <Icon
           id="infoCircle"
-          width={16}
-          height={16}
-          className="text-error opacity-50"
+          className={clsx(
+            'text-error h-[14px] min-h-[14px] w-[14px] min-w-[14px] opacity-50',
+            isTwoLine && 'relative top-0.5'
+          )}
         />
         {children}
       </div>
@@ -22,7 +30,7 @@ export const StatusMessage = ({
   }
   return (
     <div
-      className="flex gap-2 rounded-[4px] p-2"
+      className={clsx('flex gap-2 rounded-[4px] p-2', className)}
       style={{
         background:
           'linear-gradient(90deg, rgba(53, 80, 255, 0.10) 0%, rgba(85, 146, 252, 0.10) 100%)',
@@ -30,9 +38,10 @@ export const StatusMessage = ({
     >
       <Icon
         id="infoCircle"
-        width={16}
-        height={16}
-        className="text-[#3550FF] opacity-50"
+        className={clsx(
+          'h-[14px] min-h-[14px] w-[14px] min-w-[14px] text-[#3550FF] opacity-50',
+          isTwoLine && 'relative top-0.5'
+        )}
       />
       {children}
     </div>

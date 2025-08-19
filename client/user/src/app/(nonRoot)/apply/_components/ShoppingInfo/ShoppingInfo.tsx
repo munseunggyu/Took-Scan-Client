@@ -2,6 +2,7 @@
 
 import { useEstimatedOrderPrice } from '@/api/order/queries'
 import { OneDayCard } from '@/components/Order/form'
+import type { Coupon } from '@/types'
 import { BottomActionBar, Button, Divider } from '@tookscan/components'
 import { formatWon } from '@tookscan/utils'
 import { useRouter } from 'next/navigation'
@@ -34,8 +35,8 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
     )
   }
 
-  const handleChangeCoupon = (couponId: string, couponCode: string) => {
-    setValue('coupon', { id: couponId, code: couponCode })
+  const handleChangeCoupon = (coupon: Coupon) => {
+    setValue('coupon', coupon)
   }
 
   const handleRemoveBook = (id: string) => {
@@ -120,12 +121,8 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
       <Divider size="md" className="mb-4 mt-8" />
       <div className="px-6 pt-2">
         <CouponSection
-          couponId={coupon?.id}
-          couponCode={coupon?.code}
           handleChangeCoupon={handleChangeCoupon}
-          couponPercentage={response?.data?.coupon_percentage}
-          couponPrice={response?.data?.coupon_price}
-          couponType={response?.data?.coupon_type}
+          coupon={coupon}
         />
       </div>
       <Divider size="md" className="mb-8 mt-4" />
