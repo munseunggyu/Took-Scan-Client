@@ -8,12 +8,14 @@ export const StatusSection = ({
   amountClass,
   messageColor,
   message,
+  isTwoLine,
 }: {
   label: string
   amount?: number
   amountClass: string
   messageColor?: 'red' | 'blue'
   message?: React.ReactNode
+  isTwoLine?: boolean
 }) => {
   return (
     <div className="space-y-3">
@@ -27,7 +29,13 @@ export const StatusSection = ({
         </span>
       </div>
       {messageColor ? (
-        <StatusMessage color={messageColor}>{message}</StatusMessage>
+        <StatusMessage
+          color={messageColor}
+          isTwoLine={isTwoLine}
+          className={clsx(!isTwoLine && 'items-center')}
+        >
+          {message}
+        </StatusMessage>
       ) : (
         message
       )}
