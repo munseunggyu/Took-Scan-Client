@@ -9,8 +9,11 @@ import {
   useUpdateOrderHistory,
 } from '@/api'
 import { estimateOrderPrice } from '@/api/order/apis'
+import { AppliedCoupon } from '@/components'
 import { OneDayCard } from '@/components/Order/form'
 import type { Document, OrderDocuments, RecoveryOption } from '@/types'
+import { couponDiscountMessage } from '@/utils'
+import { Divider } from '@tookscan/components'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
 import { useParams, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -25,7 +28,6 @@ import { useFullScreenModal } from '../_hooks/useFullScreenModal'
 import AddItemForm from './_components/form/AddItemForm'
 import type { ShippingInfoFormValues } from './_components/form/ShippingInfoForm'
 import ShippingInfoForm from './_components/form/ShippingInfoForm'
-import { DiscountCouponSection } from './_components/section/DiscountCouponSection'
 import { OrderItemsSection } from './_components/section/OrderItemsSection'
 
 interface FormValues {
@@ -396,7 +398,19 @@ export default function OrderModificationForm() {
                   }
                 />
               </div>
-              <DiscountCouponSection order={orderData} />
+              <Divider size="md" className="bg-black-100 mx-[-24px] my-6" />
+              <AppliedCoupon
+                name={orderData.coupon_name}
+                description={orderData.coupon_description}
+                start_date={orderData.coupon_start_date}
+                end_date={orderData.coupon_end_date}
+                discountMessage={couponDiscountMessage(
+                  orderData.coupon_type,
+                  orderData.coupon_price,
+                  orderData.coupon_percentage
+                )}
+              />
+              <Divider size="md" className="bg-black-100 mx-[-24px] my-6" />
               <OrderPayment
                 order={{
                   ...orderData,

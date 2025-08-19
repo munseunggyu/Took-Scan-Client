@@ -2,7 +2,8 @@
 
 import { useOrderDetail } from '@/api'
 import { BottomSheetModal } from '@/app/_components'
-import { CheckoutPage } from '@/components'
+import { AppliedCoupon, CheckoutPage, StatusMessage } from '@/components'
+import { couponDiscountMessage } from '@/utils'
 import { Button, Icon } from '@tookscan/components'
 import { useBottomSheet, useCopy, useModal } from '@tookscan/hooks'
 import { formatPhone } from '@tookscan/utils'
@@ -129,40 +130,33 @@ export default function OrderDetailPage() {
         <div className="mx-auto mb-4 max-w-3xl bg-white px-6 py-8">
           <OrderSummary order={order} />
           {order.order_status === 'PAYMENT_WAITING' && (
-            <div className="my-2 rounded bg-[rgba(255,94,71,0.10)] px-2 py-3">
-              <div className="flex items-center">
-                <Icon
-                  id="infoCircle"
-                  width={16}
-                  height={16}
-                  className="text-error opacity-50"
-                />
-                <p className="text-error btn2">최종 견적 금액이 나왔어요!</p>
-              </div>
-
-              <p className="caption1 ml-4 text-[#FF5E47]">
-                기한 내 결제하지 않으면 자동으로 주문 취소되니 꼭 확인해주세요.
-              </p>
+            <div className="my-2">
+              <StatusMessage color="red" isTwoLine>
+                <div className="space-y-[2px]">
+                  <p className="btn2 text-[#FF5E47]">
+                    최종 견적 금액이 나왔어요!
+                  </p>
+                  <p className="caption1 text-[#FF5E47]">
+                    기한 내 결제하지 않으면 자동으로 주문 취소되니 꼭
+                    확인해주세요.
+                  </p>
+                </div>
+              </StatusMessage>
             </div>
           )}
           {order.order_status === 'COMPANY_ARRIVED' && (
-            <div className="my-2 rounded bg-[rgba(53,80,255,0.10)] px-2 py-3">
-              <div className="flex items-center">
-                <Icon
-                  id="infoCircle"
-                  width={16}
-                  height={16}
-                  className="text-[#3550FF] opacity-50"
-                />
-                <p className="btn2 text-[#3550FF]">
-                  보내주신 책이 툭스캔 사무실에 잘 도착했어요.
-                </p>
-              </div>
-
-              <p className="caption1 ml-4 text-[#3550FF]">
-                책을 확인하고 견적 금액을 보내드릴 예정이니, 조금만
-                기다려주세요!
-              </p>
+            <div className="my-2">
+              <StatusMessage color="blue" isTwoLine>
+                <div className="space-y-[2px]">
+                  <p className="btn2 text-[#3550FF]">
+                    보내주신 책이 툭스캔 사무실에 잘 도착했어요.
+                  </p>
+                  <p className="caption1 text-[#3550FF]">
+                    책을 확인하고 견적 금액을 보내드릴 예정이니, 조금만
+                    기다려주세요!
+                  </p>
+                </div>
+              </StatusMessage>
             </div>
           )}
           {order.order_status === 'APPLY_COMPLETED' && (
@@ -170,24 +164,19 @@ export default function OrderDetailPage() {
               <p className="text-text-alternative caption1 mt-1">
                 *툭스캔 사무실에 책이 도착하기 전까지 주문을 수정할 수 있어요.
               </p>
-              <div className="my-2 rounded bg-[rgba(255,94,71,0.10)] px-2 py-3">
-                <div className="flex items-center">
-                  <Icon
-                    id="infoCircle"
-                    width={16}
-                    height={16}
-                    className="text-error opacity-50"
-                  />
-                  <p className="text-error btn2">
-                    책을 툭스캔 사무실로 보내주세요!
-                  </p>
-                </div>
-
-                <p className="caption1 ml-4 text-[#FF5E47]">
-                  {order.delivery_expiration_date.split(' ')[0]} 까지 책이
-                  도착하지 않으면 자동으로 주문이 취소되니 잊지말고 꼭
-                  보내주세요!
-                </p>
+              <div className="my-2">
+                <StatusMessage color="red" isTwoLine>
+                  <div className="space-y-[2px]">
+                    <p className="btn2 text-[#FF5E47]">
+                      책을 툭스캔 사무실로 보내주세요!
+                    </p>
+                    <p className="caption1 text-[#FF5E47]">
+                      {order.delivery_expiration_date.split(' ')[0]} 까지 책이
+                      도착하지 않으면 자동으로 주문이 취소되니 잊지말고 꼭
+                      보내주세요!
+                    </p>
+                  </div>
+                </StatusMessage>
               </div>
               <button
                 className="text-error ml-auto flex items-center"
@@ -209,7 +198,25 @@ export default function OrderDetailPage() {
         <div className="mx-auto mb-4 max-w-3xl bg-white px-6 py-4">
           <OrderItems order={order} />
         </div>
-        {/* 4. 최종 금액 섹션 */}
+
+        {/* 4. 할인 쿠폰 섹션 */}
+
+        <div className="mx-auto mb-4 max-w-3xl bg-white px-6 py-4">
+          <AppliedCoupon
+            name={order?.coupon_name}
+            description={order?.coupon_description}
+            start_date={order?.coupon_start_date}
+            end_date={order?.coupon_end_date}
+            discountMessage={couponDiscountMessage(
+              order?.coupon_type,
+              order?.coupon_price,
+              order?.coupon_percentage
+            )}
+            isOrderDetail
+          />
+        </div>
+
+        {/* 5. 최종 금액 섹션 */}
 
         <div className="mx-auto max-w-3xl bg-white px-6 py-8">
           <OrderPayment order={order} />
