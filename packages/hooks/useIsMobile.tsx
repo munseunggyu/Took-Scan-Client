@@ -14,7 +14,7 @@ const useIsMobileStore = create<IsMobileStore>((set) => ({
 // 전역 이벤트 리스너 설정
 if (typeof window !== 'undefined') {
   const checkScreenSize = () => {
-    useIsMobileStore.getState().setIsLargeScreen(window.innerWidth >= 1024)
+    useIsMobileStore.getState().setIsLargeScreen(window.innerWidth >= 620)
   }
 
   // 초기 체크
