@@ -174,6 +174,22 @@ export interface OrderOverView {
   }
 }
 export type OrderOverViewRes = Common<{
+  orders_info: {
+    total_count: number
+    apply_completed_count: number
+    company_arrived_count: number
+    payment_waiting_count: number
+    payment_completed_count: number
+    scan_in_progress_count: number
+    scan_completed_count: number
+    recovery_in_progress_count: number
+    post_waiting_count: number
+    all_completed_count: number
+    cancel_count: number
+    overall_total_count: number
+    overall_in_progress_count: number
+    overall_completed_count: number
+  }
   orders: OrderOverView[]
   page_info: PageInfo
 }>

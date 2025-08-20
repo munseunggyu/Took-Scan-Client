@@ -120,7 +120,7 @@ export const CommonLayout = ({ children }: LayoutProps) => {
         <main className="flex flex-1 flex-col gap-4 overflow-auto px-12 py-16">
           {/* White Container with Breadcrumb and Page Title - Hide on Home page */}
           {pathname !== '/' && (
-            <div className="rounded-lg bg-white p-6 shadow-sm">
+            <div className="mx-auto flex w-full max-w-7xl flex-col rounded-lg bg-white p-6 shadow-sm">
               {/* Breadcrumb */}
               <div className="flex items-center gap-2 text-sm">
                 {breadcrumbs.map((item, index) => (
