@@ -328,30 +328,41 @@ const OrderViewsPage = () => {
 
   // 상태별 카운트 계산
   const getStatusCounts = () => {
-    if (!restoreData?.orders)
+    if (!restoreData?.orders_info) {
       return {
         inProgress: 0,
         completed: 0,
         inProgressDetail: {},
         completedDetail: {},
       }
+    }
 
-    const inProgressStatuses = [
-      'APPLY_COMPLETED',
-      'COMPANY_ARRIVED',
-      'PAYMENT_WAITING',
-      'PAYMENT_COMPLETED',
-      'SCAN_IN_PROGRESS',
-      'SCAN_COMPLETED',
-      'RECOVERY_IN_PROGRESS',
-      'POST_WAITING',
-    ]
+    // API에서 받은 overall 카운트 사용
+    const inProgressCount =
+      restoreData.orders_info.overall_in_progress_count || 0
+    const completedCount = restoreData.orders_info.overall_completed_count || 0
 
-    const inProgressCount = restoreData.orders.filter((order) =>
-      inProgressStatuses.includes(order.order_status)
-    ).length
+    // 진행중 상세 카운트 - API 응답값 사용
+    const inProgressDetail: Record<string, number> = {
+      APPLY_COMPLETED: restoreData.orders_info.apply_completed_count || 0,
+      COMPANY_ARRIVED: restoreData.orders_info.company_arrived_count || 0,
+      PAYMENT_WAITING: restoreData.orders_info.payment_waiting_count || 0,
+      PAYMENT_COMPLETED: restoreData.orders_info.payment_completed_count || 0,
+      SCAN_IN_PROGRESS: restoreData.orders_info.scan_in_progress_count || 0,
+      SCAN_COMPLETED: restoreData.orders_info.scan_completed_count || 0,
+      RECOVERY_IN_PROGRESS:
+        restoreData.orders_info.recovery_in_progress_count || 0,
+      POST_WAITING: restoreData.orders_info.post_waiting_count || 0,
+    }
 
-    // 완료 상태 세분화 계산
+    // 완료 상세 카운트 - API 응답값 사용
+    const completedDetail: Record<string, number> = {
+      FILE_COMPLETED: 0, // API에서 제공하지 않으므로 계산 필요
+      DELIVERY_COMPLETED: 0, // API에서 제공하지 않으므로 계산 필요
+      CANCEL: restoreData.orders_info.cancel_count || 0,
+    }
+
+    // ALL_COMPLETED 주문들을 파일/택배 완료로 분류 (여전히 계산 필요)
     const allCompletedOrders = restoreData.orders.filter(
       (order) => order.order_status === 'ALL_COMPLETED'
     )
@@ -364,27 +375,8 @@ const OrderViewsPage = () => {
       (order) => order.has_recovery_option
     ).length
 
-    const cancelCount = restoreData.orders.filter(
-      (order) => order.order_status === 'CANCEL'
-    ).length
-
-    const completedCount =
-      fileCompletedCount + deliveryCompletedCount + cancelCount
-
-    // 진행중 상세 카운트
-    const inProgressDetail: Record<string, number> = {}
-    inProgressStatuses.forEach((status) => {
-      inProgressDetail[status] = restoreData.orders.filter(
-        (order) => order.order_status === status
-      ).length
-    })
-
-    // 완료 상세 카운트
-    const completedDetail: Record<string, number> = {
-      FILE_COMPLETED: fileCompletedCount,
-      DELIVERY_COMPLETED: deliveryCompletedCount,
-      CANCEL: cancelCount,
-    }
+    completedDetail.FILE_COMPLETED = fileCompletedCount
+    completedDetail.DELIVERY_COMPLETED = deliveryCompletedCount
 
     return {
       inProgress: inProgressCount,
