@@ -11,6 +11,11 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { OrderStatusCount } from '../Order/list'
+// 아이콘 컴포넌트들 import
+import { KakaoCircle } from '@/assets/login-circle/kakaoCircle'
+import { NaverCircle } from '@/assets/login-circle/naverCircle'
+import { GoogleCircle } from '@/assets/login-circle/googleCircle'
+import { TookscanCircle } from '@/assets/login-circle/tookscanCircle'
 
 interface Props {
   menuItems: {
@@ -39,20 +44,20 @@ export function Menu({ menuItems }: Props) {
 
   const loginItems = [
     {
-      img: '/images/login-circle/kakao_circle.png',
+      icon: KakaoCircle,
       href: socialHref('kakao'),
     },
     {
-      img: '/images/login-circle/naver_circle.png',
+      icon: NaverCircle,
       href: socialHref('naver'),
     },
     {
-      img: '/images/login-circle/google_circle.png',
+      icon: GoogleCircle,
       href: socialHref('google'),
       onClick: handleGoogleLogin,
     },
     {
-      img: '/images/login-circle/tookscan_circle.png',
+      icon: TookscanCircle,
       href: '/auth/join',
     },
   ]
@@ -105,9 +110,9 @@ export function Menu({ menuItems }: Props) {
       {!isLogin && (
         <ul className="flex list-none justify-center gap-[15px] p-0 py-3">
           {loginItems.map((item) => (
-            <li key={item.img}>
+            <li key={item.href}>
               <Link href={item.href} onClick={item.onClick}>
-                <Image src={item.img} alt={item.img} width={44} height={44} />
+                <item.icon width={50} height={50} />
               </Link>
             </li>
           ))}
