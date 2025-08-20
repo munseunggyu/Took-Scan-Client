@@ -114,7 +114,7 @@ export default function CouponPage() {
   }
 
   const handleNewCoupon = () => {
-    openModal(<CreateCouponModal />)
+    openModal(<CreateCouponModal onClose={closeModal} />)
   }
 
   // 쿠폰 발급
@@ -250,7 +250,9 @@ export default function CouponPage() {
               setValue('page', page)
             }}
           />
-          <AdminButton onClick={handleNewCoupon}>쿠폰 등록</AdminButton>
+          <AdminButton className="mt-4" onClick={handleNewCoupon}>
+            쿠폰 등록
+          </AdminButton>
         </div>
       </div>
     </FormProvider>
