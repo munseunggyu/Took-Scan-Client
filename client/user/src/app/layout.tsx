@@ -29,8 +29,7 @@ export default async function RootLayout({ children }: LayoutProps) {
         <VhScript />
       </head>
 
-      {/* 추후 삭제 - 임시 배경 색 적용 */}
-      <body className="bg-gray-100">
+      <body className="bg-blue-primary/20">
         <Providers>
           <CommonLayout>{children}</CommonLayout>
         </Providers>

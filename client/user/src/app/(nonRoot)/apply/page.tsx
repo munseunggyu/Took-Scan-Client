@@ -18,7 +18,6 @@ const Apply = () => {
   const { isLogin, isLoading: authIsLoading } = useAuth()
   const [isOnboarding, setIsOnboarding] = useState(false)
   const { reset } = useApplyFunnelStore()
-
   const stepDetails: Record<ApplyStep, { title: string; description: string }> =
     {
       Step1: {

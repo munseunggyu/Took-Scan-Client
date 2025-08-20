@@ -39,7 +39,6 @@ const Landing = async () => {
         </Link>
       </section>
       <ComparisonSection />
-
       {/* 새로운 섹션 */}
       <section className="w-full bg-black px-6 py-14">
         <div className="mx-auto max-w-md text-center">
@@ -57,19 +56,14 @@ const Landing = async () => {
           </div>
         </div>
       </section>
-
       <ProblemSection />
       <ReviewSection />
-
       <HowItWorksSection />
       <RecordSection />
       <QnASection />
-
-      <Footer />
-
+      <Footer isShow={true} />
       {/* 플로팅 버튼을 위한 여백 */}
       <div className="h-20"></div>
-
       {/* 플로팅 버튼 */}
       <div className="fixed bottom-6 left-1/2 z-[9998] w-[calc(100%-3rem)] max-w-md -translate-x-1/2 transform">
         <Link href="/apply" className="block w-full">

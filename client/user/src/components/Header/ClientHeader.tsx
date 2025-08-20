@@ -87,7 +87,8 @@ export const ClientHeader = () => {
 
   const noHeaderPath = ['/auth/join', '/apply']
 
-  if (noHeaderPath.some((path) => pathname.includes(path))) return null
+  if (noHeaderPath.some((path) => pathname.includes(path)) && isMobile)
+    return null
 
   const otherHeaderPath = [
     {
@@ -110,7 +111,7 @@ export const ClientHeader = () => {
 
   if (otherHeaderPath.some((path) => pathname.includes(path.path))) {
     return (
-      <div className="z-50">
+      <div className="z-50 lg:hidden">
         <div
           className={clsx(
             'flex w-full items-center',
