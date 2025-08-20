@@ -76,7 +76,7 @@ const SystemPage = () => {
   })
 
   return (
-    <div className="flex flex-col gap-6 pb-20 pt-6">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 pb-20 pt-6">
       <div className="flex flex-col gap-6 rounded-lg bg-white p-12">
         <div className="self-start">
           <TapBar

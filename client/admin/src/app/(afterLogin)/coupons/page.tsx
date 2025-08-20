@@ -149,7 +149,7 @@ export default function CouponPage() {
 
   return (
     <FormProvider {...methods}>
-      <div className="flex flex-1 flex-col bg-white p-6">
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col rounded-md bg-white p-6">
         <div className="mb-6">
           <div className="mb-6 flex gap-4">
             {couponStatusOptions.map((option) => (

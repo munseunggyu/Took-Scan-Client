@@ -800,9 +800,9 @@ const OrderViewsPage = () => {
   }
 
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col">
       {/* 주문 상태 필터 및 검색/필터/사이즈 드롭다운 */}
-      <div className="flex flex-col gap-4 rounded-2xl bg-white p-4">
+      <div className="flex flex-col gap-4 rounded-md bg-white p-4">
         <div className="mb-6">
           <div className="flex gap-4">
             <label className="flex cursor-pointer items-center gap-2">
