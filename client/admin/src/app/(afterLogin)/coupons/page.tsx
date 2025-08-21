@@ -114,7 +114,7 @@ export default function CouponPage() {
   }
 
   const handleNewCoupon = () => {
-    openModal(<CreateCouponModal />)
+    openModal(<CreateCouponModal onClose={closeModal} />)
   }
 
   // 쿠폰 발급
@@ -149,7 +149,7 @@ export default function CouponPage() {
 
   return (
     <FormProvider {...methods}>
-      <div className="flex flex-1 flex-col bg-white p-6">
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col rounded-md bg-white p-6">
         <div className="mb-6">
           <div className="mb-6 flex gap-4">
             {couponStatusOptions.map((option) => (
@@ -250,7 +250,9 @@ export default function CouponPage() {
               setValue('page', page)
             }}
           />
-          <AdminButton onClick={handleNewCoupon}>쿠폰 등록</AdminButton>
+          <AdminButton className="mt-4" onClick={handleNewCoupon}>
+            쿠폰 등록
+          </AdminButton>
         </div>
       </div>
     </FormProvider>

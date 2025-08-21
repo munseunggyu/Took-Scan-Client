@@ -307,7 +307,7 @@ export const Statics = () => {
   const methods = useForm()
 
   return (
-    <div className="flex w-full flex-col gap-5 rounded-xl bg-white p-5">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 rounded-xl bg-white p-5">
       <div className="mb-2 flex w-full flex-row items-center justify-between">
         <div className="h2 p-3">기간별 분석</div>
         <div className="flex flex-1 flex-col items-end gap-2">

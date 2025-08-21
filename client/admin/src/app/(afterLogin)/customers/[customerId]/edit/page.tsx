@@ -116,7 +116,7 @@ export default function CustomerEditPage() {
   }
 
   return (
-    <div>
+    <div className="mx-auto w-full max-w-7xl">
       <form onSubmit={onSubmit}>
         <div className="rounded-lg border-gray-200 bg-white p-6 shadow-sm">
           {/* Section 1: 가입 정보 */}

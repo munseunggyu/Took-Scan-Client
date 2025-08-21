@@ -83,7 +83,7 @@ export const WorkStatus = () => {
   })
 
   return (
-    <div className="flex w-full flex-col gap-5 rounded-xl bg-white p-5">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 rounded-xl bg-white p-5">
       <div className="h2 p-3">주문상태</div>
       <div className="flex flex-col gap-12">
         <div className="flex flex-wrap gap-x-8 gap-y-4">
