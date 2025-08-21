@@ -1,8 +1,8 @@
 'use client'
 
+import { useDevice } from '@/components/common/DeviceProvider'
 import { topHeightSize } from '@/utils/constants'
 import { Icon } from '@tookscan/components'
-import { useIsMobile } from '@tookscan/hooks'
 import clsx from 'clsx'
 
 export const ProgressHeader = ({
@@ -14,8 +14,8 @@ export const ProgressHeader = ({
   prgressWidth: string
   handlePrevPage: () => void
 }) => {
-  const { isLargeScreen } = useIsMobile()
-  if (isLargeScreen)
+  const { isMobile } = useDevice()
+  if (!isMobile)
     return (
       <div className="z-50">
         <div

@@ -2,20 +2,20 @@
 
 import { topHeightSize } from '@/utils/constants'
 import { Icon } from '@tookscan/components'
-import { useAuth, useDrawer, useIsMobile } from '@tookscan/hooks'
+import { useAuth, useDrawer } from '@tookscan/hooks'
 import clsx from 'clsx'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
+import { useDevice } from '@/components/common/DeviceProvider'
 import { Menu } from '.'
 
 export const ClientHeader = () => {
   const pathname = usePathname()
-  const { isLargeScreen } = useIsMobile()
+  const { isMobile } = useDevice()
   const { open, close, isOpen } = useDrawer()
 
-  const isMobile = !isLargeScreen
   const textSize = isMobile ? 'text-[12px]' : 'text-[14px]'
   const [menuOpen, setMenuOpen] = useState(false)
 
