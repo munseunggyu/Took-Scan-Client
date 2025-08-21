@@ -109,7 +109,10 @@ export const ClientHeader = () => {
     },
   ]
 
-  if (otherHeaderPath.some((path) => pathname.includes(path.path))) {
+  if (
+    otherHeaderPath.some((path) => pathname.includes(path.path)) &&
+    isMobile
+  ) {
     return (
       <div className="z-50 lg:hidden">
         <div
