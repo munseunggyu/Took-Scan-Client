@@ -113,11 +113,7 @@ export default function RecordSection() {
     <section className="flex w-full justify-center bg-[#DBE9FF] px-6 py-14">
       <div className="w-full">
         <div className="mb-8 text-center">
-          <h2 className="text-[1.75rem] font-bold">
-            툭스캔,
-            <br />
-            써보니까 어땠나요?
-          </h2>
+          <h2 className="text-[1.75rem] font-bold">툭스캔 후기</h2>
         </div>
 
         <div

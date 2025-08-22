@@ -5,6 +5,7 @@ import HowItWorksSection from './_components/HowItWorksSection'
 
 import Link from 'next/link'
 import { HeroIcon } from './_assets/image/HeroIcon'
+import { HeroIcon as HeroIconPc } from './_assets/image/HeroIconPc'
 import ComparisonSection from './_components/ComparisonSection'
 import ProblemSection from './_components/ProblemSection'
 import QnASection from './_components/QnASection'
@@ -13,8 +14,8 @@ import ReviewSection from './_components/ReviewSection'
 
 const Landing = async () => {
   return (
-    <div>
-      <section className="relative z-10 flex w-full flex-col items-center justify-center bg-gradient-to-b from-[#147AFF] to-[#C8E0FF] px-6 py-10">
+    <div className="lg:m-[2.5rem]">
+      <section className="relative z-10 flex w-full flex-col items-center justify-center rounded-t-lg bg-gradient-to-b from-[#147AFF] to-[#C8E0FF] px-6 py-10">
         <div className="flex flex-col items-center justify-center gap-3">
           <div className="borderborder-blue-100 inline-block rounded-full bg-white px-2 py-1">
             <p className="caption1 text-blue-primary">비대면 스캔 플랫폼</p>
@@ -31,7 +32,13 @@ const Landing = async () => {
           </div>
         </div>
 
-        <HeroIcon />
+        {/* 모바일에서는 기존 아이콘, PC에서는 새로운 아이콘 */}
+        <div className="lg:hidden">
+          <HeroIcon />
+        </div>
+        <div className="mt-10 hidden lg:block">
+          <HeroIconPc />
+        </div>
         <Link href="/apply" className="w-full">
           <button className="text-blue-primary border-blue-primary mb-8 mt-14 w-full rounded-full border bg-white px-4 py-5 text-[1.125rem] font-semibold">
             지금 바로 스캔하기
@@ -61,11 +68,13 @@ const Landing = async () => {
       <HowItWorksSection />
       <RecordSection />
       <QnASection />
-      <Footer isShow={true} />
+
+   
+
       {/* 플로팅 버튼을 위한 여백 */}
       <div className="h-20"></div>
       {/* 플로팅 버튼 */}
-      <div className="fixed bottom-6 left-1/2 z-[9998] w-[calc(100%-3rem)] max-w-md -translate-x-1/2 transform">
+      <div className="fixed bottom-6 left-1/2 z-[9998] w-[calc(100%-3rem)] max-w-md -translate-x-1/2 transform lg:hidden">
         <Link href="/apply" className="block w-full">
           <button className="btn1 bg-blue-primary w-full rounded-lg px-6 py-3 text-white shadow-lg transition-all hover:bg-[#1F45AA] hover:shadow-xl">
             ⚡딱 3분, PDF 스캔하기

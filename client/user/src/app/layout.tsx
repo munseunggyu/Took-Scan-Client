@@ -7,6 +7,7 @@ import type { LayoutProps } from '@/types/common'
 import { generateMetadata } from '@/utils'
 import { generateViewport } from '@tookscan/utils'
 import VhScript from './_components/VhScript'
+import { Footer } from '@/components'
 
 import { DeviceProvider } from '@/components/common/DeviceProvider'
 import { IS_PROD } from '@/utils/constants'
@@ -32,12 +33,12 @@ export default async function RootLayout({ children }: LayoutProps) {
         <VhScript />
       </head>
 
-      <body className="bg-blue-primary/20">
-        <DeviceProvider initialIsMobile={isMobile}>
-          <Providers>
-            <CommonLayout>{children}</CommonLayout>
-          </Providers>
-        </DeviceProvider>
+      {/* 추후 삭제 - 임시 배경 색 적용 */}
+      <body className="bg-[#DBE9FF]">
+        <Providers>
+          <CommonLayout>{children}</CommonLayout>
+          <Footer isShow={true} />
+        </Providers>
       </body>
     </html>
   )
