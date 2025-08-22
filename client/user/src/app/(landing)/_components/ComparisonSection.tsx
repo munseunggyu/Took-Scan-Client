@@ -15,10 +15,10 @@ export default function Page() {
         <div className="text-blue-primary btn1 flex w-full flex-col items-center justify-center">
           비교할수록 툭스캔
         </div>
-        <div className="flex w-full flex-col items-center justify-center text-center text-[1.75rem] font-bold">
+        <div className="flex w-full flex-col items-center justify-center text-center text-[1.75rem] font-bold lg:text-[2.235rem]">
           가격과 품질 <br /> 꼭 비교해주세요!
         </div>
-        <div className="text-black-700 text-center text-[1rem]">
+        <div className="text-black-700 lg:h3 text-center text-[1rem]">
           툭스캔은 더 빠르고, 더 저렴합니다.
         </div>
       </div>

@@ -110,14 +110,14 @@ export default function RecordSection() {
   }
 
   return (
-    <section className="flex w-full justify-center bg-[#DBE9FF] px-6 py-14">
+    <section className="flex w-full justify-center bg-[#B5D5FF] px-6 py-14">
       <div className="w-full">
         <div className="mb-8 text-center">
           <h2 className="text-[1.75rem] font-bold">툭스캔 후기</h2>
         </div>
 
         <div
-          className="relative mb-8 w-full overflow-hidden rounded-2xl bg-white"
+          className="relative mb-8 w-full justify-center overflow-hidden rounded-2xl bg-white"
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
