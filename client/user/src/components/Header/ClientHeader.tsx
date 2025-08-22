@@ -206,12 +206,20 @@ export const ClientHeader = () => {
             </Link>
 
             {isLogin && (
-              <Link
-                className="hover:text-blue-primary text-black"
-                href="/profile/order"
-              >
-                주문조회
-              </Link>
+              <>
+                <Link
+                  className="hover:text-blue-primary text-black"
+                  href="/profile/order"
+                >
+                  주문조회
+                </Link>
+                <Link
+                  className="hover:text-blue-primary text-black"
+                  href="/profile/user"
+                >
+                  내 정보
+                </Link>
+              </>
             )}
           </nav>
 

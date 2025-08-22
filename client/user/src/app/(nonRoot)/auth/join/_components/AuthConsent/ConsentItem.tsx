@@ -1,5 +1,4 @@
-import { FullScreenModal } from '@/app/(nonRoot)/profile/order/_components/FullScreenModal'
-import { Icon } from '@tookscan/components'
+import { Icon, TermsModal } from '@tookscan/components'
 import clsx from 'clsx'
 import { useState, type ReactNode } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
@@ -84,18 +83,13 @@ export const ConsentItem = ({
           />
         </button>
       </div>
-      <FullScreenModal
+      <TermsModal
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
         title="약관 상세"
-      >
-        <div className="flex flex-col gap-4 overflow-y-scroll px-4 text-[#504D4D]">
-          <h3 id="modal-title" className="h3 flex items-center py-4">
-            <span className="btn1">{title}</span>
-          </h3>
-          <div className="body2 mb-2">{content}</div>
-        </div>
-      </FullScreenModal>
+        subtitle={title}
+        content={content}
+      />
     </div>
   )
 }

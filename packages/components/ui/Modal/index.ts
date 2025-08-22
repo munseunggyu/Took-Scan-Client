@@ -7,4 +7,5 @@ export * from './Drawer'
 export * from './ModalSheet'
 
 export * from './TabSheet'
+export * from './TermsModal'
 export * from './ToastSheet'

@@ -1,11 +1,10 @@
-import { FullScreenModal } from '@/app/(nonRoot)/profile/order/_components/FullScreenModal'
 import {
   applyTerms1,
   applyTerms2,
   applyTerms3,
   applyTerms4,
 } from '@/components/Terms'
-import { Button, Checkbox, Icon } from '@tookscan/components'
+import { Button, Checkbox, Icon, TermsModal } from '@tookscan/components'
 import { useState } from 'react'
 
 const TERMS = [
@@ -111,18 +110,13 @@ export function TermsAgreementModal({
       >
         주문 완료하기
       </Button>
-      <FullScreenModal
+      <TermsModal
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
         title="약관 상세"
-      >
-        <div className="flex flex-col gap-4 overflow-y-scroll px-4 text-[#504D4D]">
-          <h3 id="modal-title" className="h3 flex items-center py-4">
-            <span className="btn1">{term?.title}</span>
-          </h3>
-          <div className="body2 mb-2">{term?.content}</div>
-        </div>
-      </FullScreenModal>
+        subtitle={term?.title}
+        content={term?.content}
+      ></TermsModal>
     </div>
   )
 }
