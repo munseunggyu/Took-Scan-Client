@@ -14,7 +14,7 @@ export const OcrCard = ({ isOcrEnabled, setIsOcrEnabled, price }: Props) => {
   return (
     <div
       className={clsx(
-        'flex h-[136px] flex-col justify-between rounded-[10px] border p-4',
+        'flex h-[136px] flex-col justify-between rounded-[10px] border p-4 lg:h-[166px] lg:p-5',
         isOcrEnabled
           ? 'border-blue-primary bg-blue-secondary'
           : 'border-black-200 bg-white'
