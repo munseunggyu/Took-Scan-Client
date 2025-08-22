@@ -2,6 +2,7 @@
 
 import { StepSheet } from '@/app/(nonRoot)/apply/_components'
 import Onboarding from '@/app/(nonRoot)/apply/_components/Onboarding/OnboardingContent'
+import { useDevice } from '@/components/common/DeviceProvider'
 import { ProgressHeader } from '@/components/Header/ProgressHeader'
 import { useAuth } from '@tookscan/hooks'
 import clsx from 'clsx'
@@ -15,13 +16,14 @@ import type { ApplyStep } from './_types/funnel'
 const Apply = () => {
   const { step, currentStepNumber, goToNextStep } = useStepNavigation()
   const router = useRouter()
+  const { isMobile } = useDevice()
   const { isLogin, isLoading: authIsLoading } = useAuth()
   const [isOnboarding, setIsOnboarding] = useState(false)
   const { reset } = useApplyFunnelStore()
   const stepDetails: Record<ApplyStep, { title: string; description: string }> =
     {
       Step1: {
-        title: '주문서를\n작성해주세요',
+        title: `주문서를${isMobile ? '\n' : ' '}작성해주세요`,
         description: 'PDF로 스캔할 책 정보를 입력해주세요.',
       },
       Step2: {
@@ -64,12 +66,12 @@ const Apply = () => {
 
       <div
         className={clsx(
-          'flex w-full max-w-[72rem] flex-col items-center',
-          step === 'Step2' ? '' : 'px-6',
-          'py-8'
+          'flex w-full flex-col items-center',
+          'px-6 lg:px-10',
+          'py-8 lg:py-10'
         )}
       >
-        <div className={clsx('w-full', step === 'Step2' ? 'px-6' : '')}>
+        <div className={clsx('w-full')}>
           <div className="py-4">
             <p className="title2 whitespace-break-spaces">
               {stepDetails[step].title || '잘못된 단계입니다.'}
