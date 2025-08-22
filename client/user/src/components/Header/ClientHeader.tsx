@@ -9,6 +9,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
 import { useDevice } from '@/components/common/DeviceProvider'
+import { useLogout } from '@tookscan/api'
 import { Menu } from '.'
 
 export const ClientHeader = () => {
@@ -20,6 +21,7 @@ export const ClientHeader = () => {
   const [menuOpen, setMenuOpen] = useState(false)
 
   const { username, isLogin } = useAuth()
+  const { mutate: logoutMutate } = useLogout()
   const router = useRouter()
 
   const menuItems = [
@@ -218,15 +220,35 @@ export const ClientHeader = () => {
           ------------------------ */}
           <div className={clsx('flex w-fit items-center gap-4', textSize)}>
             <div className="flex flex-row items-center gap-2">
-              {isLogin && <span className="text-blue-primary">{username}</span>}
-              <button onClick={handleOpenMenu}>
-                <Icon
-                  id="menu"
-                  width={24}
-                  height={24}
-                  className="text-blue-primary hover:text-blue-primary flex items-center justify-center"
-                />
-              </button>
+              {isLogin && (
+                <span className="text-blue-primary font-medium">
+                  {username}{' '}
+                  <span className="text-text-assistive font-semibold">
+                    님
+                  </span>{' '}
+                </span>
+              )}
+              {isMobile ? (
+                <button onClick={handleOpenMenu}>
+                  <Icon
+                    id="menu"
+                    width={24}
+                    height={24}
+                    className="text-blue-primary hover:text-blue-primary flex items-center justify-center"
+                  />
+                </button>
+              ) : isLogin ? (
+                <button
+                  onClick={() => logoutMutate()}
+                  className="btn2 text-text-assistive ml-2"
+                >
+                  로그아웃
+                </button>
+              ) : (
+                <Link href="/auth/login" className="btn2 text-blue-primary">
+                  로그인
+                </Link>
+              )}
             </div>
           </div>
         </div>
