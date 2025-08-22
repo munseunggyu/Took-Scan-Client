@@ -10,7 +10,7 @@ const FindPwPage = () => {
   const [serialId, setSerialId] = useState('')
   const [oldPassword, setOldPassword] = useState('')
   return (
-    <div className="flex w-full flex-1 flex-col gap-8">
+    <div className="flex w-full flex-1 flex-col gap-8 px-6 lg:px-[40px]">
       {(!passwordStep || passwordStep === 'findPassword') && (
         <FindPassword
           setSerialId={setSerialId}

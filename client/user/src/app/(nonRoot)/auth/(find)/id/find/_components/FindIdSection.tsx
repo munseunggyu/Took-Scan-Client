@@ -3,8 +3,10 @@
 import { useFindSerialIdMutation, verifyAuthCode } from '@/api/auth'
 import { useAlreadySocialUser } from '@/app/(nonRoot)/auth/_hook/useAlreadySocialUser'
 import { useNoTookScanUser } from '@/app/(nonRoot)/auth/_hook/useNoTookScanUser'
+import { useDevice } from '@/components/common/DeviceProvider'
 import { usePhoneVerfication } from '@/hooks/usePhoneVerfication'
 import { Button, InputField } from '@tookscan/components'
+import { useToast } from '@tookscan/hooks'
 import type { ErrorRes } from '@tookscan/types'
 import { formatPhone } from '@tookscan/utils'
 import { useRouter } from 'next/navigation'
@@ -12,6 +14,8 @@ import { useForm } from 'react-hook-form'
 
 export const FindIdSection = () => {
   const router = useRouter()
+  const { isMobile } = useDevice()
+  const { showToast } = useToast()
 
   const { notTookScanUser } = useNoTookScanUser()
   const { alreadySocialUser } = useAlreadySocialUser()
@@ -54,12 +58,18 @@ export const FindIdSection = () => {
       console.error(err)
       if ((err as ErrorRes)?.error.code === 40402) {
         notTookScanUser()
+      } else {
+        showToast(
+          (err as ErrorRes)?.error?.message ??
+            '알 수 없는 오류가 발생했습니다.',
+          'error'
+        )
       }
     }
   }
 
   return (
-    <div className="flex w-full flex-1 flex-col px-6">
+    <div className="flex w-full flex-1 flex-col px-6 lg:px-[40px]">
       <form
         className="flex w-full flex-1 flex-col gap-4"
         onSubmit={handleSubmit(handleFindSerialId)}
@@ -113,15 +123,26 @@ export const FindIdSection = () => {
             suffixColor="text-blue-primary"
           />
         </div>
-        <Button
-          className="mb-5 mt-auto w-full"
-          variant="primary"
-          size="md"
-          // onClick={() => verifyAuth().then((res) => res.success && findId())}
-          disabled={!username || !phone || !verificationCode || timeLeft <= 0}
-        >
-          다음
-        </Button>
+        <div className="gap-2 lg:mt-8 lg:flex lg:px-[100px]">
+          {!isMobile && (
+            <Button
+              onClick={() => router.back()}
+              variant="secondary"
+              size="md"
+              className="w-full"
+            >
+              취소
+            </Button>
+          )}
+          <Button
+            className="mb-5 mt-auto w-full"
+            variant="primary"
+            size="md"
+            disabled={!username || !phone || !verificationCode || timeLeft <= 0}
+          >
+            다음
+          </Button>
+        </div>
       </form>
     </div>
   )

@@ -1,4 +1,5 @@
 import { updatePW } from '@/api/auth'
+import { useDevice } from '@/components/common/DeviceProvider'
 import { login, logout } from '@tookscan/api'
 import { Button, InputField } from '@tookscan/components'
 import ValidationInput from '@tookscan/components/ValidationInput'
@@ -16,6 +17,7 @@ export const FoundPassword = ({ serialId, oldPassword }: Props) => {
   const { register, setValue, watch, handleSubmit } = useForm()
   const password = watch('password')
   const confirmPassword = watch('confirmPassword')
+  const { isMobile } = useDevice()
 
   const initialPwValidationList = [
     {
@@ -188,7 +190,7 @@ export const FoundPassword = ({ serialId, oldPassword }: Props) => {
   return (
     <form
       onSubmit={handleSubmit(handleChangePw)}
-      className="flex flex-1 flex-col gap-2 px-6"
+      className="flex flex-1 flex-col gap-2"
     >
       <ValidationInput
         id="password"
@@ -201,28 +203,40 @@ export const FoundPassword = ({ serialId, oldPassword }: Props) => {
         })}
         allValidTxt={pwValidationMessage.success}
         validationList={pwValidationList}
-        placeholder="비밀번호 입력"
+        placeholder="새 비밀번호 입력"
         type="password"
         errTxt={pwValidationMessage.error}
       />
       <InputField
         id="confirmPassword"
         type="password"
-        placeholder="비밀번호 확인"
+        placeholder="새 비밀번호 확인"
         {...register('confirmPassword')}
         disabled={!pwValidationMessage.success}
       />
       <p className="text-error caption1 !mt-1 px-1 py-0.5">
         {doPasswordsMatch === 2 ? '비밀번호가 일치하지 않습니다.' : '\u00A0'}
       </p>
-      <Button
-        type="submit"
-        disabled={!isFormValid}
-        size="md"
-        className="mb-5 mt-auto w-full"
-      >
-        확인
-      </Button>
+      <div className="mb-5 mt-auto gap-2 lg:mt-[32px] lg:flex lg:px-[100px]">
+        {!isMobile && (
+          <Button
+            onClick={() => router.back()}
+            variant="secondary"
+            size="md"
+            className="w-full"
+          >
+            취소
+          </Button>
+        )}
+        <Button
+          type="submit"
+          disabled={!isFormValid}
+          size="md"
+          className="w-full"
+        >
+          확인
+        </Button>
+      </div>
     </form>
   )
 }
