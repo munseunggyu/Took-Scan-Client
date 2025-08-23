@@ -117,7 +117,7 @@ export default function RecordSection() {
         </div>
 
         <div
-          className="relative mb-8 w-full justify-center overflow-hidden rounded-2xl bg-white"
+          className="relative mx-auto mb-8 w-full max-w-[37.5rem] justify-center overflow-hidden rounded-2xl bg-white"
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
