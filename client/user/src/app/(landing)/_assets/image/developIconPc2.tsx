@@ -4,8 +4,6 @@ export const DevelopIconPc2 = () => {
   return (
     <div className="w-full justify-center">
       <svg
-        width="1280"
-        height="300"
         viewBox="0 0 1280 300"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"

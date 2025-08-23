@@ -7,7 +7,7 @@ const steps = [
     icon: (
       <Icon
         id="clipboard-check"
-        className="h-[3.5rem] w-[3.5rem] text-gray-400"
+        className="h-[3.5rem] w-[3.5rem] text-gray-400 lg:h-[6.25rem] lg:w-[6.25rem]"
       />
     ),
   },
@@ -17,7 +17,7 @@ const steps = [
     icon: (
       <Icon
         id="book-delivery"
-        className="h-[3.5rem] w-[3.5rem] text-gray-400"
+        className="h-[3.5rem] w-[3.5rem] text-gray-400 lg:h-[6.25rem] lg:w-[6.25rem]"
       />
     ),
   },
@@ -27,7 +27,7 @@ const steps = [
     icon: (
       <Icon
         id="simple-payment"
-        className="h-[3.5rem] w-[3.5rem] text-gray-400"
+        className="h-[3.5rem] w-[3.5rem] text-gray-400 lg:h-[6.25rem] lg:w-[6.25rem]"
       />
     ),
   },
@@ -37,7 +37,7 @@ const steps = [
     icon: (
       <Icon
         id="scan-complete"
-        className="h-[3.5rem] w-[3.5rem] text-gray-400"
+        className="h-[3.5rem] w-[3.5rem] text-gray-400 lg:h-[6.25rem] lg:w-[6.25rem]"
       />
     ),
   },
@@ -55,7 +55,7 @@ export default function HowItWorksSection() {
       </div>
       <div className="flex w-full max-w-md flex-col justify-center gap-6">
         {steps.map((step, i) => (
-          <div key={i} className="flex items-start gap-4">
+          <div key={i} className="flex items-start gap-4 lg:items-center">
             {/* Icon */}
             <div className="flex-shrink-0 pt-1">{step.icon}</div>
 
