@@ -1,4 +1,4 @@
-import { Header } from '@/components' //이후 푸터 추가예정
+import { Footer, Header } from '@/components' //이후 푸터 추가예정
 
 import type { LayoutProps } from '@/types'
 import { Loading } from '@tookscan/components'
@@ -6,12 +6,14 @@ import { Suspense } from 'react'
 
 export const CommonLayout = ({ children }: LayoutProps) => {
   return (
-    // 임시 적용 <div className="flex min-h-screen w-full flex-col bg-white">
     <div className="mx-auto flex min-h-screen w-full flex-col">
       <Header />
       <Suspense fallback={<Loading />}>
-        <main className="flex h-full w-full flex-1 flex-col">{children}</main>
+        <main className="mx-auto flex h-full w-full flex-1 flex-col">
+          {children}
+        </main>
       </Suspense>
+      <Footer isShow={false} />
     </div>
   )
 }

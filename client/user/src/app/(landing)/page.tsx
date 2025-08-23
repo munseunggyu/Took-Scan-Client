@@ -1,6 +1,5 @@
 'use server'
 
-import { Footer } from '@/components'
 import HowItWorksSection from './_components/HowItWorksSection'
 
 import Link from 'next/link'
@@ -70,8 +69,6 @@ const Landing = async () => {
       <HowItWorksSection />
       <RecordSection />
       <QnASection />
-
-   
 
       {/* 플로팅 버튼을 위한 여백 */}
       <div className="h-20"></div>
