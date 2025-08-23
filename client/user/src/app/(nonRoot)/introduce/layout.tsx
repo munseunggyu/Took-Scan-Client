@@ -15,17 +15,21 @@ export default function IntroduceLayout({
   }, [pathname])
 
   return (
-    <div className="flex w-full flex-col">
-      <div className="sticky top-0 z-30 bg-white px-6 pb-4 pt-8">
-        <p className="title1 text-start">
-          쉽고 편리한
-          <br />
-          툭스캔을 소개해요
-        </p>
+    <div className="flex w-full flex-col bg-[#DBE9FF]">
+      <div className="sticky top-0 z-30 w-full bg-white shadow-sm">
+        <div className="mx-auto w-full max-w-7xl px-6 pb-4 pt-8">
+          <p className="text-start text-[1.5rem] font-bold lg:text-center lg:text-[2rem]">
+            쉽고 편리한
+            <br className="lg:hidden" />
+            툭스캔을 소개해요
+          </p>
+          <IntroduceTabs />
+        </div>
       </div>
-      <IntroduceTabs />
       <main className="flex w-full justify-center">
-        <div className="flex w-full flex-col items-center">{children}</div>
+        <div className="flex w-full max-w-7xl flex-col items-center lg:gap-5">
+          {children}
+        </div>
       </main>
     </div>
   )

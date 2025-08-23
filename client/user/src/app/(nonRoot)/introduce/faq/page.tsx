@@ -57,7 +57,7 @@ const faqData = [
 
 const FaqPage = () => {
   return (
-    <div className="w-full bg-white px-4 py-8">
+    <div className="w-full bg-white px-4 pb-8 lg:px-[3.5rem]">
       <div className="space-y-2">
         <h2 className="h1 text-text-normal">자주 묻는 질문</h2>
         {faqData.map((item, index) => (
