@@ -4,7 +4,6 @@ import {
   PricingSection,
   ReviewSection,
 } from './_components'
-import Link from 'next/link'
 
 const IntroducePage = () => {
   return (

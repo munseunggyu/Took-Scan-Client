@@ -3,7 +3,7 @@
 import { getOrderList } from '@/api/order/apis'
 import { Button, Checkbox } from '@tookscan/components'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { AllowModal } from '../../../../components/Withdraw/AllowModal'
 import { OrderCancelModal } from '../../../../components/Withdraw/OrderCancelModal'
 import { WithdrawNotAllowedModal } from '../../../../components/Withdraw/WithdrawNotAllowedModal'
