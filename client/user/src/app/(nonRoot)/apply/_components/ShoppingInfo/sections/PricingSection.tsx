@@ -21,7 +21,7 @@ export const PricingSection = ({ totalPriceData, onedayScan }: Props) => {
   const couponPrice = totalPriceData?.coupon_price || 0
 
   return (
-    <div className="mt-4 flex flex-col gap-3 bg-white px-8">
+    <div className="mt-4 flex flex-col gap-3 bg-white">
       <p className="h3 text-text-normal">최종 금액</p>
       <Divider />
       <div className="text-text-alternative body2 flex flex-col gap-2">

@@ -93,12 +93,12 @@ const DeliveryFeeTable = () => {
 
 export const PricingSection = () => {
   return (
-    <section className="w-full bg-white">
-      <div className="mx-auto w-full max-w-2xl rounded-lg bg-white p-6 shadow-sm">
-        <div className="mb-6 text-start">
-          <h2 className="h2">
+    <section className="w-full bg-white lg:rounded-xl">
+      <div className="mx-auto w-full max-w-2xl rounded-lg bg-white p-6 shadow-sm lg:p-[2.5rem]">
+        <div className="mb-6 text-start lg:text-center">
+          <h2 className="h2 lg:text-[2rem] lg:font-bold">
             퀄리티는 더 높고
-            <br />
+            <br className="lg:hidden" />
             가격은 더 낮아요
           </h2>
         </div>

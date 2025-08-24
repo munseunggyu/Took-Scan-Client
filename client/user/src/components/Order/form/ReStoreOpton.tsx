@@ -16,7 +16,7 @@ export const ReStoreOpton = ({
   const RESTORE_OPTIONS = restoreOptions(pages)
   return (
     <div className={clsx('space-y-2', value === 'SPRING' && 'mb-8')}>
-      <div className="mb-2">
+      <div className="mb-2 lg:mb-4">
         <label htmlFor="recovery_option" className="text-text-normal h3">
           복원 옵션
         </label>
@@ -33,7 +33,7 @@ export const ReStoreOpton = ({
             <div
               key={option.type}
               className={clsx(
-                'flex h-[128px] w-full cursor-pointer flex-col justify-between rounded-lg border px-3 pb-2 pt-3 transition-all',
+                'flex h-[124px] w-full cursor-pointer flex-col justify-between rounded-lg border px-3 pb-2 pt-3 transition-all lg:flex-row lg:items-center',
                 { 'border-blue-primary bg-blue-secondary': isChecked }
               )}
               onClick={() => onChange(option.type)}

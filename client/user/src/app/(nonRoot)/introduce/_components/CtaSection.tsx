@@ -56,16 +56,18 @@ export const CtaSection = () => {
   }
 
   return (
-    <section className="w-full bg-white">
+    <section className="w-full bg-white lg:rounded-t-xl">
       <div className="mx-auto flex w-full max-w-2xl flex-col items-start rounded-lg p-8 shadow-sm">
-        <div className="mb-8 text-start">
-          <h2 className="h2 text-text-normal">예상금액 확인하기</h2>
-          <p className="caption1 text-text-alternative mt-2">
+        <div className="mb-8 w-full text-start lg:justify-center">
+          <h2 className="h2 text-text-normal lg:text-center lg:text-[2rem] lg:font-bold">
+            예상금액 확인하기
+          </h2>
+          <p className="caption1 text-text-alternative mt-2 lg:text-center">
             책 한권을 PDF로 바꿀 때 얼마가 드는지 계산해드려요!
           </p>
         </div>
 
-        <div className="w-full max-w-md rounded-2xl bg-[#F2F7FF80] p-8">
+        <div className="l w-full rounded-2xl bg-[#F2F7FF80] p-8">
           <div className="flex items-center gap-4">
             <div className="relative flex justify-between">
               <input
@@ -124,7 +126,7 @@ export const CtaSection = () => {
         </div>
 
         <Link href="/apply" className="mt-8 w-full">
-          <button className="btn1 bg-blue-primary w-full rounded-lg p-3 text-white transition-colors hover:bg-blue-600">
+          <button className="btn1 bg-blue-primary w-full rounded-lg p-3 text-white transition-colors hover:bg-blue-600 lg:hidden">
             툭스캔에서 PDF 주문하기
           </button>
         </Link>

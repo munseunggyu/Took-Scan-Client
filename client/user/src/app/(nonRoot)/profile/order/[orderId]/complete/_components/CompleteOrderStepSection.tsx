@@ -27,7 +27,7 @@ export function CompleteOrderStepSection({ orderId }: { orderId: string }) {
 
   return (
     <div className="space-y-2">
-      <ul className="flex list-none justify-between gap-1 p-0">
+      <ul className="flex list-none justify-between gap-1 p-0 lg:gap-3">
         {steps.map((step, index) => (
           <li
             key={index}

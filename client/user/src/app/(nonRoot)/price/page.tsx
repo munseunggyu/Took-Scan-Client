@@ -3,7 +3,7 @@ import { Icon } from '@tookscan/components/ui/Icon/Icon'
 
 const Price = () => {
   return (
-    <div className="bg-blue-primary/20">
+    <div className="bg-blue-primary/20 lg:bg-blue-secondary">
       <Banner type={1} />
       <div className="mb-6 flex flex-col items-center justify-center px-[1rem] md:px-[6rem] md:py-[6.25rem]">
         <div className="flex h-auto w-full max-w-[72rem] flex-col items-start justify-start py-5 text-start">

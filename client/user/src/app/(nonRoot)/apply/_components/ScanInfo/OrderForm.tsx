@@ -29,7 +29,7 @@ export const OrderForm = ({
 
   return (
     <>
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col lg:gap-2">
         <BookNameField
           name={`books.${bookIndex}.name`}
           errors={errors?.books?.[bookIndex]?.name}
@@ -38,13 +38,15 @@ export const OrderForm = ({
           key={bookIndex}
         />
       </div>
-      <BookPageField
-        name={`books.${bookIndex}.pages`}
-        errors={errors?.books?.[bookIndex]?.pages}
-        errorMessage={errors?.books?.[bookIndex]?.pages?.message}
-        suffix={`${formatWon(Number(currentBook?.pages) >= 10000 ? 10000 : Number(currentBook?.pages) || 0, false)}/10,000`}
-        key={bookIndex}
-      />
+      <div className="flex flex-col lg:gap-2">
+        <BookPageField
+          name={`books.${bookIndex}.pages`}
+          errors={errors?.books?.[bookIndex]?.pages}
+          errorMessage={errors?.books?.[bookIndex]?.pages?.message}
+          suffix={`${formatWon(Number(currentBook?.pages) >= 10000 ? 10000 : Number(currentBook?.pages) || 0, false)}/10,000`}
+          key={bookIndex}
+        />
+      </div>
       <div className="">
         <div className="flex flex-col gap-2">
           <ReStoreOpton

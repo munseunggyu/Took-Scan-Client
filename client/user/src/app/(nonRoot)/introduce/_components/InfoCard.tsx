@@ -6,6 +6,7 @@ interface InfoCardProps {
   title: React.ReactNode
   imageUrl?: string | StaticImageData
   imageAlt?: string
+  imageHeight?: string
   listItems?: string[]
   children?: React.ReactNode
 }
@@ -15,12 +16,13 @@ export const InfoCard = ({
   title,
   imageUrl,
   imageAlt,
+  imageHeight,
   listItems,
   children,
 }: InfoCardProps) => {
   return (
     <div className="w-full rounded-xl">
-      <div className="bg-blue-primary flex items-start gap-3 rounded-t-xl px-4 py-3 text-white">
+      <div className="bg-blue-primary flex items-center gap-3 rounded-t-xl px-4 py-3 text-white">
         {step && (
           <span className="text-blue-primary h3 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-white">
             {step}
@@ -35,7 +37,7 @@ export const InfoCard = ({
             <Image
               src={imageUrl}
               alt={imageAlt}
-              className="h-auto w-full"
+              className={`w-full bg-[#DBE9FF] ${imageHeight || 'h-auto lg:max-h-[18.875rem] lg:object-contain'}`}
               priority
             />
           )}

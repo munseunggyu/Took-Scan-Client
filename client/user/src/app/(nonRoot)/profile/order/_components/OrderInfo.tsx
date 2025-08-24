@@ -173,7 +173,7 @@ export function OrderInfo({ order }: OrderInfoProps) {
       <div className="flex flex-col gap-y-2">
         <div className="bg-black-50 rounded-md px-4 py-3">
           <div className="mr-6 flex">
-            <p className="text-text-alternative body2 min-w-[86px]">
+            <p className="text-text-alternative body2 min-w-[86px] lg:min-w-[112px]">
               휴대폰 번호
             </p>
             <span className="text-text-normal body2">
@@ -183,7 +183,7 @@ export function OrderInfo({ order }: OrderInfoProps) {
         </div>
         <div className="bg-black-50 rounded-md px-4 py-3">
           <div className="flex gap-1">
-            <p className="text-text-alternative body2 min-w-[86px]">
+            <p className="text-text-alternative body2 min-w-[86px] lg:min-w-[112px]">
               이메일 주소
             </p>
             <span className="text-text-normal body2">{order.email}</span>
@@ -192,7 +192,7 @@ export function OrderInfo({ order }: OrderInfoProps) {
         {order.address?.address_name && (
           <div className="bg-black-50 rounded-md px-4 py-3">
             <div className="mr-6 flex">
-              <p className="text-text-alternative body2 min-w-[86px]">
+              <p className="text-text-alternative body2 min-w-[86px] lg:min-w-[112px]">
                 책 받을 주소
               </p>
               <div>
@@ -212,7 +212,7 @@ export function OrderInfo({ order }: OrderInfoProps) {
         {order.delivery_request && (
           <div className="bg-black-50 rounded-md px-4 py-3">
             <div className="flex">
-              <p className="text-text-alternative body2 min-w-[86px]">
+              <p className="text-text-alternative body2 min-w-[86px] lg:min-w-[112px]">
                 배송요청사항
               </p>
               <span className="text-text-normal body2">

@@ -21,8 +21,8 @@ export default function OrderComplete() {
 
   const order = data.data
   return (
-    <div className="px-6 pb-8">
-      <div className="space-y-5 pb-4 pt-8">
+    <div className="px-6 pb-8 lg:p-10">
+      <div className="space-y-5 pb-4 pt-8 lg:pt-0">
         <h2 className="title2">
           주문 완료!
           <br />

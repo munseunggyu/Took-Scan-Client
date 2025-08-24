@@ -50,7 +50,7 @@ const OrderHistory = () => {
   return (
     <div className="">
       <OrderListHeader statusCount={statusCount} />
-      <div className="bg-blue-secondary px-6 py-4">
+      <div className="bg-blue-secondary px-6 py-4 lg:p-10">
         <div className="text-text-alternative mb-8 flex justify-between">
           <button
             className="body2 flex items-center gap-1"
@@ -94,7 +94,7 @@ const OrderHistory = () => {
                   </div>
                 ) : orders[idx - 1].order_date.split(' ')[0] ===
                   order.order_date.split(' ')[0] ? null : (
-                  <div className="btn1 text-text-alternative mb-2 mt-8">
+                  <div className="btn1 text-text-normal mb-2 mt-8">
                     {order.order_date.split(' ')[0]}
                   </div>
                 )}
