@@ -21,7 +21,7 @@ export function ActionButtons({
   return (
     <div
       className={clsx(
-        'fixed bottom-0 left-0 flex w-full gap-2 bg-white p-5 lg:hidden',
+        'fixed bottom-0 left-0 flex w-full gap-2 bg-white p-5',
         className
       )}
     >
