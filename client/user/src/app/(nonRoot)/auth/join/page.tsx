@@ -30,8 +30,7 @@ const JoinPage = () => {
       />
       <div className="mx-auto flex w-full max-w-3xl flex-col bg-white px-6 py-8">
         <div className="title2 pb-6">
-          회원가입을 위해
-          <br />
+          회원가입을 위해 <br className="lg:hidden" />
           정보를 입력해 주세요
         </div>
         <JoinForm step={step} handleStep={handleStep} />

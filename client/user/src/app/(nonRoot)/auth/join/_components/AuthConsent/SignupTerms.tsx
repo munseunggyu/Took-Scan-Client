@@ -75,9 +75,10 @@ const SignupTerms = ({ disabled }: Props) => {
 
   return (
     <div className="my-4">
+      <h2 className="h2 text-text-normal mb-2">약관 동의</h2>
       {/* 전체 동의 버튼 */}
       <div className="border-black-100 border-b pb-2">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between rounded-lg bg-[#F2F7FF] p-2">
           <Controller
             name="allTermsAgreed"
             control={control}
@@ -91,9 +92,7 @@ const SignupTerms = ({ disabled }: Props) => {
                   }}
                   disabled={disabled}
                 />
-                <span className="text-text-normal text-sm font-bold">
-                  툭스캔 약관 전체 동의
-                </span>
+                <span className="btn1">전체 동의</span>
               </label>
             )}
           />

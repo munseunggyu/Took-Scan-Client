@@ -68,7 +68,7 @@ export const ConsentItem = ({
                   ></path>
                 </svg>
               </button>
-              <span className="text-text-normal caption1">
+              <span className="text-text-normal body3">
                 {required ? <span>[필수]</span> : <span>[선택]</span>} {title}
               </span>
             </label>
