@@ -106,8 +106,8 @@ const sharedConfig: Config = {
           lineHeight: '1.25rem', // 20px
           fontWeight: '400',
           '@screen lg': {
-            fontSize: '1rem', // 16px
-            lineHeight: '1.375rem', // 22px
+            fontSize: ' 1.125rem', // 18px
+            lineHeight: '1.5rem', // 24px
           },
         },
 
