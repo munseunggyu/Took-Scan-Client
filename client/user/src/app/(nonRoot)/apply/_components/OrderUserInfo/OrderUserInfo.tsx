@@ -2,6 +2,7 @@ import { useUpdateUserDetail } from '@/api/auth'
 import { useUserDetail } from '@/api/auth/queries'
 import { useOrderMutation } from '@/api/order'
 import { RecipientSection } from '@/components'
+import { useDevice } from '@/components/common/DeviceProvider'
 import { BottomActionBar, Button, ConsentLabel } from '@tookscan/components'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
 import { formatPhone } from '@tookscan/utils'
@@ -37,6 +38,7 @@ export function OrderUserInfo({ goToNextStep }: Props) {
     watch,
     formState: { errors },
   } = useFormContext<ApplyFormData>()
+  const { isMobile } = useDevice()
   const { data: userDetail, isLoading } = useUserDetail()
   const { mutateAsync: updateUserDetail } = useUpdateUserDetail()
   const { mutateAsync: orderMutation } = useOrderMutation()
@@ -222,7 +224,7 @@ export function OrderUserInfo({ goToNextStep }: Props) {
   if (isLoading) return
 
   return (
-    <div className="mb-[60px]">
+    <div className="mb-[60px] lg:mb-0">
       <div className="my-2">
         <ConsentLabel
           content="회원정보와 동일"
@@ -268,18 +270,33 @@ export function OrderUserInfo({ goToNextStep }: Props) {
         )}
       </div>
 
-      <BottomActionBar>
-        <div className="px-6 py-5">
+      {isMobile ? (
+        <BottomActionBar>
+          <div className="px-6 py-5">
+            <Button
+              size="md"
+              className="h2 rounded-[0.375rem w-full"
+              onClick={handleNext}
+              disabled={submitDisabled}
+              type="button"
+            >
+              다음
+            </Button>
+          </div>
+        </BottomActionBar>
+      ) : (
+        <div className="max-auto flex justify-center pt-5">
           <Button
             size="md"
-            className="h2 rounded-[0.375rem w-full"
+            className="h2 w-full lg:max-w-[200px]"
             onClick={handleNext}
             disabled={submitDisabled}
+            type="button"
           >
             다음
           </Button>
         </div>
-      </BottomActionBar>
+      )}
     </div>
   )
 }

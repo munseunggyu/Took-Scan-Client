@@ -30,13 +30,13 @@ export const OneDayCard = memo(function OneDayCard({
     <section>
       <div
         className={clsx(
-          'flex h-[136px] flex-col justify-between rounded-[10px] border p-4',
+          'flex h-[136px] flex-col justify-between rounded-[10px] border p-4 lg:h-[166px] lg:p-5',
           checked
             ? 'border-blue-primary bg-blue-secondary'
             : 'border-black-200 bg-white'
         )}
       >
-        <div className="flex h-[52px] items-center justify-between">
+        <div className="flex h-[52px] items-center justify-between lg:h-auto">
           <div>
             <h2 className="h2 text-blue-primary">하루만에 발송</h2>
             <div className="mb-[10px] flex items-center">

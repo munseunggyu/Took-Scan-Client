@@ -332,7 +332,7 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
                     }))}
                     value={field.value}
                     onChange={field.onChange}
-                    placeholder="년"
+                    placeholder="연도 선택"
                   />
                 )
               }}
@@ -345,7 +345,7 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
         type="submit"
         variant="primary"
         size="lg"
-        className="mt-8 w-full"
+        className="mx-auto mt-8 w-full lg:w-[200px]"
         disabled={!isFormValid}
       >
         가입하기

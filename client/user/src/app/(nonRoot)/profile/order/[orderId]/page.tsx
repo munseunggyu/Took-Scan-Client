@@ -120,7 +120,7 @@ export default function OrderDetailPage() {
       <div className="bg-black-100">
         <div className="mx-auto max-w-3xl bg-white">
           <div className="px-6 pt-8">
-            <h1 className="text-text-normal text-2xl font-bold">주문 상세</h1>
+            <h1 className="text-text-normal title2">주문 상세</h1>
           </div>
         </div>
       </div>
@@ -190,19 +190,19 @@ export default function OrderDetailPage() {
         </div>
         {/* 2. 주문 정보 섹션 */}
 
-        <div className="mx-auto mb-4 max-w-3xl bg-white px-6 py-4">
+        <div className="mx-auto mb-4 max-w-3xl bg-white px-6 py-8">
           <OrderInfo order={order} />
         </div>
         {/* 3. 주문 내역 섹션 */}
 
-        <div className="mx-auto mb-4 max-w-3xl bg-white px-6 py-4">
+        <div className="mx-auto mb-4 max-w-3xl bg-white px-6 py-8">
           <OrderItems order={order} />
         </div>
 
         {/* 4. 할인 쿠폰 섹션 */}
 
         {order?.coupon_name && (
-          <div className="mx-auto mb-4 max-w-3xl bg-white px-6 py-4">
+          <div className="mx-auto mb-4 max-w-3xl bg-white px-6 py-8">
             <AppliedCoupon
               name={order?.coupon_name}
               description={order?.coupon_description}

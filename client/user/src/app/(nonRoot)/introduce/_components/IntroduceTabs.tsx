@@ -92,7 +92,7 @@ export const IntroduceTabs = () => {
   }
 
   return (
-    <nav className="sticky top-[64px] z-20 w-full select-none bg-white">
+    <nav className="sticky top-[64px] z-20 w-full select-none bg-white lg:px-[1.5rem]">
       <div
         className="w-full cursor-grab overflow-x-auto overflow-y-hidden border-b-[1px] border-b-gray-200 [-ms-overflow-style:none] [scrollbar-width:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
         ref={scrollRef}
@@ -114,7 +114,7 @@ export const IntroduceTabs = () => {
                 className="relative flex-shrink-0 px-6 py-4 text-center"
               >
                 <span
-                  className={`h2 whitespace-nowrap ${isActive ? 'font-bold text-blue-500' : 'text-gray-400'} `}
+                  className={`h2 lg:btn1 whitespace-nowrap ${isActive ? 'font-bold text-blue-500' : 'text-gray-400'} `}
                 >
                   {tab.name}
                 </span>

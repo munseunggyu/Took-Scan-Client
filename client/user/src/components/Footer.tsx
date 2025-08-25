@@ -1,11 +1,21 @@
 'use client'
 
 import { Icon } from '@tookscan/components'
+import clsx from 'clsx'
 import Link from 'next/link'
 
-export const Footer = () => {
+interface Props {
+  isShow: boolean
+}
+
+export const Footer = ({ isShow }: Props) => {
   return (
-    <footer className="flex w-full bg-white px-6 py-8 lg:px-[96px] lg:py-[32px]">
+    <footer
+      className={clsx(
+        'flex w-full bg-white px-6 py-8 lg:px-[96px] lg:py-[32px]',
+        isShow ? 'block' : 'hidden lg:block'
+      )}
+    >
       {/* 로고와 슬로건 */}
       <div className="flex flex-col items-start">
         {/* 로고 */}

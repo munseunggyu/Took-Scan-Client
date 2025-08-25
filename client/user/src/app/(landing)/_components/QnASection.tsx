@@ -35,15 +35,15 @@ export default function QnASection() {
   }
 
   return (
-    <section className="bg-black-800 w-full px-6 py-14">
-      <div className="mx-auto max-w-md">
+    <section className="bg-black-800 w-full rounded-b-xl px-6 py-14">
+      <div>
         {/* 제목 */}
         <div className="mb-8 text-start">
           <h2 className="text-[1.5rem] font-bold text-white">자주 묻는 질문</h2>
         </div>
 
         {/* FAQ 목록 */}
-        <div className="space-y-0">
+        <div className="flex w-full flex-col space-y-0">
           {faqData.map((item) => (
             <div key={item.id}>
               {/* 질문과 답변 */}

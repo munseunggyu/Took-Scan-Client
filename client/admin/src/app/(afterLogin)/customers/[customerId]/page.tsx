@@ -83,7 +83,7 @@ export default function CustomerDetail() {
   }
 
   return (
-    <div>
+    <div className="mx-auto w-full max-w-7xl">
       <div className="rounded-lg border-gray-200 bg-white p-6 shadow-sm">
         {/* Section 1: 가입 정보 */}
         <div className="mb-8">

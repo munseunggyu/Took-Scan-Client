@@ -6,12 +6,11 @@ import KakaoIcon from '@/assets/images/login/kakaoIcon'
 import NaverIcon from '@/assets/images/login/naverIcon'
 import { additionalTerm } from '@/components/Terms'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Checkbox, Icon } from '@tookscan/components'
+import { Checkbox, Icon, TermsModal } from '@tookscan/components'
 import { ToggleButton } from '@tookscan/components/ui/ToggleButton'
 import { useToast } from '@tookscan/hooks'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { FullScreenModal } from '../order/_components/FullScreenModal'
 
 const getNowString = () => {
   const now = new Date()
@@ -347,18 +346,13 @@ const UserPage = () => {
           </div>
         </div>
       </div>
-      <FullScreenModal
+      <TermsModal
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
         title="약관 상세"
-      >
-        <div className="flex flex-col gap-4 overflow-y-scroll px-4 text-[#504D4D]">
-          <h3 id="modal-title" className="h3 flex items-center py-4">
-            <span className="btn1">{additionalTerm?.title}</span>
-          </h3>
-          <div className="body2 mb-2">{additionalTerm?.content}</div>
-        </div>
-      </FullScreenModal>
+        subtitle={additionalTerm?.title}
+        content={additionalTerm?.content}
+      ></TermsModal>
     </div>
   )
 }
