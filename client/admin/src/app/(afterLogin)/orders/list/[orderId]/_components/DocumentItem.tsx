@@ -9,7 +9,7 @@ import type { OrderStatus, RestoreOption } from '@tookscan/types'
 import { formatWon, RESTORE_OPTIONS } from '@tookscan/utils'
 import clsx from 'clsx'
 import { useEffect, useMemo } from 'react'
-import { useFormContext } from 'react-hook-form'
+import { Controller, useFormContext } from 'react-hook-form'
 import { PdfUploadRow } from '.'
 
 interface Props {
@@ -34,7 +34,7 @@ export const DocumentItem = ({
   setIsManualPdf,
 }: Props) => {
   const { debouncedEstimatePrice, priceData, setPriceData } = useScanPrice()
-  const { register, setValue, watch } = useFormContext()
+  const { control, register, setValue, watch } = useFormContext()
   const documents = watch('documents')
   const document = documents?.[idx]
 
@@ -106,9 +106,20 @@ export const DocumentItem = ({
       <div className="flex flex-1 text-center">
         <div className="flex-1 border border-r p-3">
           {isOrderChangeableStatus ? (
-            <InputField
-              className="px-2"
-              {...register(`documents.${idx}.page_count`)}
+            <Controller
+              control={control}
+              name={`documents.${idx}.page_count`}
+              render={({ field }) => (
+                <InputField
+                  className="px-2"
+                  {...field}
+                  onChange={(e) => {
+                    // page수 변경 시 복원 옵션 가격 초기화
+                    setValue(`documents.${idx}.page_count`, e.target.value)
+                    setValue(`documents.${idx}.recovery_option_price`, null)
+                  }}
+                />
+              )}
             />
           ) : (
             formatWon(documentData.page_count, false)
@@ -140,7 +151,7 @@ export const DocumentItem = ({
                 setValue(`documents.${idx}.recovery_option`, e.target.value)
                 let price = 0
                 if (e.target.value === 'SPRING') {
-                  price = 3000
+                  price = springPrice(document.page_count)
                 }
                 setValue(`documents.${idx}.recovery_option_price`, price)
               }}
@@ -163,7 +174,7 @@ export const DocumentItem = ({
               className="px-2"
               {...register(`documents.${idx}.recovery_option_price`)}
               key={documentData.recovery_option}
-              value={document.recovery_option_price}
+              value={priceData?.documents[0].recovery_price}
               readOnly={documentData.recovery_option !== 'SPRING'}
             />
           ) : (
@@ -250,4 +261,9 @@ export const DocumentItem = ({
       )}
     </div>
   )
+}
+
+const springPrice = (pages?: number) => {
+  if (!pages || pages <= 400) return 3000
+  return 3000 + Math.ceil((pages - 400) / 300) * 3000
 }
