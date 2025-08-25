@@ -150,6 +150,11 @@ export interface OrderSearchType extends SearchType {
   customerId?: string
   name?: string
   isAsInProgress?: boolean
+  // New query parameters supported by admins/orders/overviews
+  isInProgress?: boolean
+  isOneDayScan?: boolean
+  hasRecoveryOption?: boolean
+  customerKey?: string
 }
 export interface OrderOverView {
   order_id: string

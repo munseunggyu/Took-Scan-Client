@@ -146,6 +146,11 @@ export const getOrderOverviews = async ({
   sort,
   direction,
   orderStatus,
+  isInProgress,
+  isOneDayScan,
+  hasRecoveryOption,
+  isAsInProgress,
+  customerKey,
 }: OrderSearchType): Promise<OrderOverViewRes> => {
   const response = await httpInstance.get('admins/orders/overviews', {
     searchParams: {
@@ -158,6 +163,15 @@ export const getOrderOverviews = async ({
       ...(sort && { sort: sort }),
       ...(direction && { direction: direction }),
       ...(orderStatus && { 'order-status': orderStatus }),
+      ...(isInProgress !== undefined && { 'is-in-progress': isInProgress }),
+      ...(isOneDayScan !== undefined && { 'is-one-day-scan': isOneDayScan }),
+      ...(hasRecoveryOption !== undefined && {
+        'has-recovery-option': hasRecoveryOption,
+      }),
+      ...(isAsInProgress !== undefined && {
+        'is-as-in-progress': isAsInProgress,
+      }),
+      ...(customerKey && { 'customer-key': customerKey }),
     },
   })
   return response.json()
