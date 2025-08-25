@@ -119,6 +119,7 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
             onSuccess: (res) => {
               if (res.success) {
                 refetchAuth()
+                window.history.go(-2) // OAuth URL과 join 페이지를 히스토리에서 제거
                 window.location.replace('/join/success')
               }
             },
