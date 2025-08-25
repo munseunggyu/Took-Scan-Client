@@ -63,7 +63,7 @@ const PrecautionsPage = () => {
   const renderContent = () => {
     if (activeTab === 'book') {
       return (
-        <div className="space-y-4">
+        <div className="space-y-4 bg-white">
           <div className="text-start">
             <h2 className="h2 text-blue-primary">
               안전한 스캔을 위해 꼭 지켜주세요.
@@ -266,12 +266,12 @@ const PrecautionsPage = () => {
   }
 
   return (
-    <div className="w-full px-6 py-8">
-      <div className="mb-4 flex justify-start">
+    <div className="w-full bg-white px-6 pb-[2.5rem] lg:px-[2.5rem]">
+      <div className="mb-4 flex justify-start lg:justify-center">
         <div className="flex justify-start gap-3">
           <button
             onClick={() => setActiveTab('book')}
-            className={`btn2 rounded-full px-4 py-2 transition-all duration-300 ${
+            className={`btn2 lg:btn1 l rounded-full px-4 py-2 transition-all duration-300 lg:w-[16.5rem] ${
               activeTab === 'book'
                 ? 'border-blue-primary bg-blue-primary text-white'
                 : 'border-blue-primary text-blue-primary border bg-white'
@@ -281,7 +281,7 @@ const PrecautionsPage = () => {
           </button>
           <button
             onClick={() => setActiveTab('delivery')}
-            className={`btn2 rounded-full px-4 py-2 transition-all duration-300 ${
+            className={`btn2 lg:btn1 rounded-full px-4 py-2 transition-all duration-300 lg:w-[16.5rem] ${
               activeTab === 'delivery'
                 ? 'border-blue-primary bg-blue-primary text-white'
                 : 'border-blue-primary text-blue-primary border bg-white'

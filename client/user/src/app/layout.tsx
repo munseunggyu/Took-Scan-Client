@@ -8,7 +8,9 @@ import { generateMetadata } from '@/utils'
 import { generateViewport } from '@tookscan/utils'
 import VhScript from './_components/VhScript'
 
+import { DeviceProvider } from '@/components/common/DeviceProvider'
 import { IS_PROD } from '@/utils/constants'
+import { getInitialDeviceType } from '@/utils/deviceDetection'
 import '@tookscan/styles/globals.css'
 import '@tookscan/styles/reset.css'
 
@@ -16,6 +18,7 @@ export { generateMetadata, generateViewport }
 
 export default async function RootLayout({ children }: LayoutProps) {
   const isMaintenanceMode = process.env.NEXT_PUBLIC_MAINTENANCE_MODE === 'true'
+  const { isMobile } = await getInitialDeviceType()
 
   if (isMaintenanceMode) {
     return <Maintenance />
@@ -29,11 +32,12 @@ export default async function RootLayout({ children }: LayoutProps) {
         <VhScript />
       </head>
 
-      {/* 추후 삭제 - 임시 배경 색 적용 */}
-      <body className="bg-gray-100">
-        <Providers>
-          <CommonLayout>{children}</CommonLayout>
-        </Providers>
+      <body className="bg-blue-primary/20">
+        <DeviceProvider initialIsMobile={isMobile}>
+          <Providers>
+            <CommonLayout>{children}</CommonLayout>
+          </Providers>
+        </DeviceProvider>
       </body>
     </html>
   )

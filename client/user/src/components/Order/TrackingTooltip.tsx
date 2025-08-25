@@ -12,7 +12,9 @@ export const TrackingTooltip = ({ tooltip, setTooltip }: Props) => {
       isClickable
       tooltipBtn={
         <span className="flex items-center gap-0.5">
-          <span className="relative cursor-pointer">배송비</span>{' '}
+          <span className="text-text-alternative body2 relative cursor-pointer">
+            배송비
+          </span>{' '}
           <Icon
             className="text-text-alternative opacity-[0.5]"
             id="infoCircle"

@@ -335,6 +335,7 @@ const OrderViewsPage = () => {
   }
 
   // 상태별 카운트 계산
+
   const getStatusCounts = (
     restoreData:
       | {
@@ -370,6 +371,7 @@ const OrderViewsPage = () => {
     }
 
     // 데이터가 없으면 0 반환
+
     if (!restoreData?.orders_info) {
       return {
         total: 0,
@@ -380,8 +382,10 @@ const OrderViewsPage = () => {
       }
     }
 
+
     // API에서 받은 overall 카운트 사용 (필터링과 무관한 전체 개수)
     const totalCount = restoreData.orders_info.overall_total_count || 0
+
     const inProgressCount =
       restoreData.orders_info.overall_in_progress_count || 0
     const completedCount = restoreData.orders_info.overall_completed_count || 0
@@ -399,6 +403,7 @@ const OrderViewsPage = () => {
       POST_WAITING: restoreData.orders_info.post_waiting_count || 0,
     }
 
+
     // 완료 상세 카운트 - API 응답값 사용
     const completedDetail: Record<string, number> = {
       FILE_COMPLETED: 0, // API에서 제공하지 않으므로 계산 필요
@@ -409,6 +414,7 @@ const OrderViewsPage = () => {
     // ALL_COMPLETED 주문들을 파일/택배 완료로 분류 (여전히 계산 필요)
     const allCompletedOrders = (restoreData.orders ?? []).filter(
       (order: OrderOverView) => order.order_status === 'ALL_COMPLETED'
+
     )
 
     const fileCompletedCount = allCompletedOrders.filter(

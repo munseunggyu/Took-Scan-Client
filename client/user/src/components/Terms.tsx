@@ -503,7 +503,7 @@ export const PrivacyContent = () => (
 )
 
 export const TermsContent = () => (
-  <div className="flex flex-col gap-4 p-4">
+  <div className="flex flex-col gap-4">
     <p className="body2">
       제1조 (목적) <br /> 본 약관은 툭스캔(이하 "사업자")이 제공하는 비대면 스캔
       서비스(이하 "서비스")의 이용과 관련하여 사업자와 이용자(이하 "고객") 간의

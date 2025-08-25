@@ -34,8 +34,8 @@ export default function NoticeDetail() {
   }
 
   return (
-    <div>
-      <div className="rounded-lg border-gray-200 bg-white p-6 shadow-sm">
+    <div className="mx-auto w-full max-w-7xl">
+      <div className="rounded-md border-gray-200 bg-white p-6 shadow-sm">
         <div className="mb-8">
           <h2 className="text-text-normal mb-4 text-xl font-semibold">
             공지사항 정보

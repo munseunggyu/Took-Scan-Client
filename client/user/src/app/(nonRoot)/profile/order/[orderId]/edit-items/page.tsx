@@ -13,7 +13,7 @@ import { AppliedCoupon } from '@/components'
 import { OneDayCard } from '@/components/Order/form'
 import type { Document, OrderDocuments, RecoveryOption } from '@/types'
 import { couponDiscountMessage } from '@/utils'
-import { Divider } from '@tookscan/components'
+import { Button, Divider } from '@tookscan/components'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
 import { useParams, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -356,9 +356,9 @@ export default function OrderModificationForm() {
       is_one_day_scan: hasOneDayScan,
       address: data.address,
       delivery_request:
-        (data.customDeliveryRequest || data.deliveryRequest === '선택안함'
-          ? ''
-          : data.deliveryRequest) || null,
+        data.customDeliveryRequest ||
+        (data.deliveryRequest === '선택안함' ? '' : data.deliveryRequest) ||
+        null,
     }
 
     updateOrder(updateData, {
@@ -371,7 +371,7 @@ export default function OrderModificationForm() {
   }
 
   return (
-    <div className="bg-black-100 pb-20">
+    <div className="bg-black-100 mb-20">
       <div className="mx-auto max-w-3xl bg-white">
         <div className="px-6 pt-8">
           <h1 className="text-text-normal text-2xl font-bold">
@@ -431,11 +431,30 @@ export default function OrderModificationForm() {
                 }}
               />
             </div>
+            <div className="hidden justify-center gap-2 bg-white pt-5 lg:flex">
+              <Button
+                type="button"
+                className="w-[200px]"
+                variant="secondary"
+                onClick={() => router.push(`/profile/order/${orderId}`)}
+              >
+                취소
+              </Button>
+              <Button
+                type="submit"
+                variant="primary"
+                className="w-[200px]"
+                disabled={!formState.isValid}
+              >
+                수정
+              </Button>
+            </div>
             <ActionButtons
               cancelText="취소"
               confirmText="수정"
               onCancel={() => router.push(`/profile/order/${orderId}`)}
               disabled={!formState.isValid}
+              className="lg:hidden"
             />
           </form>
         </FormProvider>

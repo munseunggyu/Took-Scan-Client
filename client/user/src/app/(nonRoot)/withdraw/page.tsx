@@ -3,8 +3,10 @@
 import { getOrderList } from '@/api/order/apis'
 import { Button, Checkbox, Icon } from '@tookscan/components'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
+import { useDevice } from '@/components/common/DeviceProvider'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { useRouter } from 'next/navigation'
 import { AllowModal } from '../../../components/Withdraw/AllowModal'
 import { OrderCancelModal } from '../../../components/Withdraw/OrderCancelModal'
 import { WithdrawNotAllowedModal } from '../../../components/Withdraw/WithdrawNotAllowedModal'
@@ -25,11 +27,23 @@ export default function WithdrawPage() {
   const [mounted, setMounted] = useState(false)
   const { open: openSheet, close: closeSheet } = useBottomSheet()
   const { showToast } = useToast()
+  const { isMobile } = useDevice()
+  const router = useRouter()
 
   useEffect(() => {
     setMounted(true)
     return () => setMounted(false)
   }, [])
+
+  // PC일 때는 withdraw-pc 페이지로 리다이렉트
+  useEffect(() => {
+    if (mounted && !isMobile) {
+      router.push('/withdraw/withdraw-pc')
+    }
+  }, [mounted, isMobile, router])
+
+  // PC일 때는 아무것도 렌더링하지 않음
+  if (!mounted || !isMobile) return null
 
   const handleReasonChange = (reason: string) => {
     if (selectedReasons.includes(reason)) {
@@ -282,6 +296,5 @@ export default function WithdrawPage() {
     </div>
   )
 
-  if (!mounted) return null
   return createPortal(modalContent, document.body)
 }

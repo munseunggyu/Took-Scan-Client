@@ -8,7 +8,7 @@ interface Props {
 
 export const OrderListHeader = ({ statusCount }: Props) => {
   return (
-    <div className="bg-white px-6 pb-4 pt-8">
+    <div className="bg-white px-6 pb-4 pt-8 lg:p-10 lg:pb-8">
       <h1 className="title2 mb-8">주문 목록</h1>
       <div className="mt-2 p-2.5">
         <OrderStatusCount statusCount={statusCount} />

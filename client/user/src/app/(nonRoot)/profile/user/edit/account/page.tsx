@@ -156,6 +156,11 @@ const PasswordManagement = () => {
           'info'
         )
       }
+
+      // 수정 완료 후 내정보 페이지로 이동
+      setTimeout(() => {
+        router.push('/profile/user')
+      }, 1000)
     } catch (error) {
       setError('current', { message: '비밀번호를 다시 확인해주세요' })
       showToast('계정 정보 변경 중 오류가 발생했습니다.', 'error')
@@ -167,10 +172,15 @@ const PasswordManagement = () => {
   }
 
   return (
-    <div className="flex h-[calc(100vh-64px)] w-full flex-col bg-white">
-      <div className="grow overflow-y-auto">
+    <div className="flex w-full flex-col bg-white">
+      <div className="w-full">
         <div className="flex flex-col gap-8 px-6 pt-8">
           <div className="flex flex-col gap-1">
+            <div className="flex items-center gap-2 text-sm">
+              <p className="text-gray-400">내정보</p>
+              <span className="text-gray-400">&gt;</span>
+              <p className="text-blue-primary">계정 정보 수정</p>
+            </div>
             <h1 className="title1">계정 정보 수정</h1>
             <p className="body1 text-text-alternative">
               저장 버튼을 눌러야 수정 내용이 적용돼요.
@@ -317,47 +327,49 @@ const PasswordManagement = () => {
               </div>
             </div>
           </div>
+          <div className="flex gap-2 pb-8 lg:justify-center">
+            <Button
+              type="button"
+              variant="secondary"
+              size="md"
+              className="min-w-0 flex-[1_1_0%] rounded-[0.375rem] lg:w-[12.5rem] lg:flex-none"
+              onClick={handlePrevPage}
+            >
+              취소
+            </Button>
+            <Button
+              type="button"
+              variant="primary"
+              size="md"
+              className="min-w-0 flex-[2_2_0%] rounded-[0.375rem] lg:w-[12.5rem] lg:flex-none"
+              onClick={handleSubmit(onSubmit)}
+              disabled={
+                // 비밀번호 변경 시 조건 (비밀번호 필드 중 하나라도 입력된 경우)
+                ((current || newPw || confirm) &&
+                  (!isNewPwValid ||
+                    !isConfirmMatch ||
+                    !current ||
+                    !newPw ||
+                    !confirm ||
+                    !!errors.current)) ||
+                // 성별과 출생연도 수정 시 조건 (소셜 로그인이 아닌 경우, 실제 변경사항이 있는 경우에만)
+                (!isSocialLogin &&
+                  (gender !== userDetail?.gender ||
+                    birthYear !== (userDetail?.birth || '')) &&
+                  (!gender || !birthYear))
+              }
+            >
+              저장
+            </Button>
+          </div>
         </div>
       </div>
       <form
-        className="flex w-full shrink-0 items-end justify-end py-5"
+        className="hidden"
         onSubmit={handleSubmit(onSubmit)}
         autoComplete="off"
       >
-        <div className="flex h-[3.375rem] w-full gap-2 px-6">
-          <Button
-            type="button"
-            variant="secondary"
-            size="md"
-            className="min-w-0 flex-[1_1_0%] rounded-[0.375rem]"
-            onClick={handlePrevPage}
-          >
-            취소
-          </Button>
-          <Button
-            type="submit"
-            variant="primary"
-            size="md"
-            className="min-w-0 flex-[2_2_0%] rounded-[0.375rem]"
-            disabled={
-              // 비밀번호 변경 시 조건 (비밀번호 필드 중 하나라도 입력된 경우)
-              ((current || newPw || confirm) &&
-                (!isNewPwValid ||
-                  !isConfirmMatch ||
-                  !current ||
-                  !newPw ||
-                  !confirm ||
-                  !!errors.current)) ||
-              // 성별과 출생연도 수정 시 조건 (소셜 로그인이 아닌 경우, 실제 변경사항이 있는 경우에만)
-              (!isSocialLogin &&
-                (gender !== userDetail?.gender ||
-                  birthYear !== (userDetail?.birth || '')) &&
-                (!gender || !birthYear))
-            }
-          >
-            저장
-          </Button>
-        </div>
+        <button type="submit" />
       </form>
     </div>
   )

@@ -7,7 +7,7 @@ const steps = [
     icon: (
       <Icon
         id="clipboard-check"
-        className="h-[3.5rem] w-[3.5rem] text-gray-400"
+        className="h-[3.5rem] w-[3.5rem] text-gray-400 lg:h-[6.25rem] lg:w-[6.25rem]"
       />
     ),
   },
@@ -17,7 +17,7 @@ const steps = [
     icon: (
       <Icon
         id="book-delivery"
-        className="h-[3.5rem] w-[3.5rem] text-gray-400"
+        className="h-[3.5rem] w-[3.5rem] text-gray-400 lg:h-[6.25rem] lg:w-[6.25rem]"
       />
     ),
   },
@@ -27,7 +27,7 @@ const steps = [
     icon: (
       <Icon
         id="simple-payment"
-        className="h-[3.5rem] w-[3.5rem] text-gray-400"
+        className="h-[3.5rem] w-[3.5rem] text-gray-400 lg:h-[6.25rem] lg:w-[6.25rem]"
       />
     ),
   },
@@ -37,7 +37,7 @@ const steps = [
     icon: (
       <Icon
         id="scan-complete"
-        className="h-[3.5rem] w-[3.5rem] text-gray-400"
+        className="h-[3.5rem] w-[3.5rem] text-gray-400 lg:h-[6.25rem] lg:w-[6.25rem]"
       />
     ),
   },
@@ -46,17 +46,16 @@ const steps = [
 export default function HowItWorksSection() {
   return (
     <section className="flex flex-col items-center bg-white px-6 py-14">
-      <h2 className="mb-3 text-center text-[1.75rem] font-bold text-gray-800">
+      <h2 className="mb-3 text-center text-[1.75rem] font-bold text-gray-800 lg:text-[2.235rem]">
         툭스캔 이용방법
       </h2>
-      <div className="text-black-700 mb-8 text-center text-[1rem]">
+      <div className="text-black-700 lg:h3 mb-8 text-center text-[1rem]">
         카카오 알림톡으로
         <br />전 과정을 안내합니다
       </div>
-
-      <div className="flex w-full max-w-md flex-col gap-6">
+      <div className="flex w-full max-w-md flex-col justify-center gap-6">
         {steps.map((step, i) => (
-          <div key={i} className="flex items-start gap-4">
+          <div key={i} className="flex items-start gap-4 lg:items-center">
             {/* Icon */}
             <div className="flex-shrink-0 pt-1">{step.icon}</div>
 
@@ -70,17 +69,19 @@ export default function HowItWorksSection() {
           </div>
         ))}
       </div>
-
       {/* Bottom note */}
-      <div className="mt-8 w-full max-w-md rounded-lg bg-[#F9F9FA] p-3">
-        <div className="flex items-start gap-2">
+      <div className="mt-8 w-full max-w-md items-center rounded-lg bg-[#F9F9FA] p-3 lg:max-w-fit">
+        <div className="flex items-center gap-2">
           <Icon
             id="alert"
             className="mt-0.5 h-[1.5rem] w-[1.5rem] flex-shrink-0 text-gray-500"
           />
           <div className="text-black-600 caption1">
-            <div>선택한 옵션에 따라 책을 돌려받을 수 있어요.</div>
-            <div>최종 견적은 사무실 도착 후 책정됩니다.</div>
+            <div>
+              선택한 옵션에 따라 책을 돌려받을 수 있어요.
+              <br className="lg:hidden" />
+              최종 견적은 사무실 도착 후 책정됩니다.
+            </div>
           </div>
         </div>
       </div>
