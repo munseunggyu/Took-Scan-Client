@@ -9,7 +9,7 @@ import FastPc from '../_assets/image/fastPc.svg'
 
 export default function Page() {
   return (
-    <div className="bg-white px-6 py-14">
+    <div className="bg-white px-6 py-14 lg:px-10">
       <div className="mb-12 flex flex-col items-center justify-center gap-2">
         <div className="text-blue-primary btn1 flex w-full flex-col items-center justify-center">
           비교할수록 툭스캔

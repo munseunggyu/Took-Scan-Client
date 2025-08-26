@@ -4,8 +4,6 @@ export const SystemIconPc1 = () => {
   return (
     <div className="w-full justify-center">
       <svg
-        width="540"
-        height="301"
         viewBox="0 0 540 301"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
