@@ -29,7 +29,7 @@ const HowToUsePage = () => {
             title="신청서를 작성해요"
             imageUrl={use1}
             imageAlt="신청서 작성"
-            imageHeight="h-[18.875rem]"
+            imageHeight="h-[11.25rem]"
           >
             <div className="body2 space-y-4">
               <p>
@@ -59,6 +59,7 @@ const HowToUsePage = () => {
             }
             imageUrl={use2}
             imageAlt="책 보내기"
+            imageHeight="h-[11.25rem]"
           >
             <div className="body2 flex flex-col">
               <p>
@@ -88,6 +89,7 @@ const HowToUsePage = () => {
             }
             imageUrl={use3}
             imageAlt="결제하기"
+            imageHeight="h-[11.25rem]"
           >
             <div className="body2">
               <p>
@@ -131,6 +133,7 @@ const HowToUsePage = () => {
             }
             imageUrl={use4}
             imageAlt="PDF 받기"
+            imageHeight="h-[11.25rem]"
           >
             <div className="body2">
               <p>

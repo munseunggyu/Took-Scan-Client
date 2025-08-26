@@ -71,7 +71,7 @@ const Landing = async () => {
       <QnASection />
 
       {/* 플로팅 버튼 - 모바일에서만 표시 */}
-      <div className="fixed bottom-6 left-1/2 z-[9998] w-[calc(100%-3rem)] max-w-md -translate-x-1/2 transform lg:hidden">
+      <div className="fixed bottom-6 left-1/2 z-[9998] w-[calc(100%-3rem)] -translate-x-1/2 transform lg:hidden">
         <Link href="/apply" className="block w-full">
           <button className="btn1 bg-blue-primary w-full rounded-lg px-6 py-3 text-white shadow-lg transition-all hover:bg-[#1F45AA] hover:shadow-xl">
             ⚡딱 3분, PDF 스캔하기
