@@ -5,7 +5,6 @@ import clsx from 'clsx'
 import Link from 'next/link'
 import { InstargramIcon } from '@/assets/footerIcon/instargram'
 import { BolgIcon } from '@/assets/footerIcon/blog'
-import Image from 'next/image'
 
 interface Props {
   isShow: boolean
