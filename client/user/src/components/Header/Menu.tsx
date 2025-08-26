@@ -16,6 +16,7 @@ import { KakaoCircle } from '@/assets/login-circle/kakaoCircle'
 import { NaverCircle } from '@/assets/login-circle/naverCircle'
 import { GoogleCircle } from '@/assets/login-circle/googleCircle'
 import { TookscanCircle } from '@/assets/login-circle/tookscanCircle'
+import { TookscanIcon } from '@/assets/login-circle/tookscanIcon'
 
 interface Props {
   menuItems: {
@@ -67,13 +68,7 @@ export function Menu({ menuItems }: Props) {
       <div className="flex items-center justify-between py-2.5">
         <div className="flex items-center gap-2">
           <MenuLink onClick={close} href={isLogin ? '/profile/user' : '#'}>
-            <Image
-              src="/images/avatar/avatar1.png"
-              alt="logo"
-              width={44}
-              height={44}
-              priority
-            />
+            <TookscanIcon />
           </MenuLink>
           <div>
             {isLogin ? (
