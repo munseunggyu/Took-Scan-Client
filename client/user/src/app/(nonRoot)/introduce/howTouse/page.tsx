@@ -17,7 +17,7 @@ const HowToUsePage = () => {
 
   return (
     <div>
-      <div className="w-full rounded-b-xl bg-white px-6 pb-[2.5rem] lg:px-[2.5rem]">
+      <div className="w-full bg-white px-6 pb-[2.5rem] pt-4 lg:rounded-b-xl lg:px-[2.5rem]">
         {/* <div className="text-start">
         <h1 className="h1 text-gray-800">툭스캔 이용방법</h1>
       </div> */}
