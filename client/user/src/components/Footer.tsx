@@ -3,6 +3,8 @@
 import { Icon } from '@tookscan/components'
 import clsx from 'clsx'
 import Link from 'next/link'
+import { InstargramIcon } from '@/assets/footerIcon/instargram'
+import { BolgIcon } from '@/assets/footerIcon/blog'
 
 interface Props {
   isShow: boolean
@@ -12,7 +14,7 @@ export const Footer = ({ isShow }: Props) => {
   return (
     <footer
       className={clsx(
-        'flex w-full bg-white px-6 py-8 lg:px-[96px] lg:py-[32px]',
+        'flex w-full bg-white px-6 py-8 lg:px-[2.5rem] lg:py-[32px]',
         isShow ? 'block' : 'hidden lg:block'
       )}
     >
@@ -27,11 +29,28 @@ export const Footer = ({ isShow }: Props) => {
         </div>
 
         {/* 슬로건 텍스트 */}
-        <div className="mt-4 text-black">
-          <p className="text-[12px] lg:text-[18px]">
-            상쾌한 대학생활을 위한 스캔
-          </p>
-          <p className="text-[12px] lg:text-[18px]">한 방에 툭스캔</p>
+        <div className="mt-4 flex w-full justify-between text-black">
+          <div>
+            <p className="text-[12px] lg:text-[18px]">
+              상쾌한 대학생활을 위한 스캔
+            </p>
+            <p className="text-[12px] lg:text-[18px]">한 방에 툭스캔</p>
+          </div>
+          <div className="flex flex-row gap-4">
+            <div>
+              <Link
+                href="https://www.instagram.com/tookscan?igsh=Z3FtbXQxZWo2MXR6"
+                className="block"
+              >
+                <InstargramIcon />
+              </Link>
+            </div>
+            <div>
+              <Link href="https://blog.naver.com/tookscan" className="block">
+                <BolgIcon />
+              </Link>
+            </div>
+          </div>
         </div>
 
         {/* 공백 */}

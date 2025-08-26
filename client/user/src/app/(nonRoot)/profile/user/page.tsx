@@ -10,6 +10,7 @@ import { Checkbox, Icon, TermsModal } from '@tookscan/components'
 import { ToggleButton } from '@tookscan/components/ui/ToggleButton'
 import { useToast } from '@tookscan/hooks'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 
 const getNowString = () => {
@@ -311,6 +312,11 @@ const UserPage = () => {
             )}
           </div>
         </div>
+        <Link href="/withdraw" className="block">
+          <p className="btn1 hover:text-blue-primary cursor-pointer items-center text-[#ADB3BE] transition-colors">
+            회원탈퇴 &gt;
+          </p>
+        </Link>
       </div>
 
       {/* 이벤트 소식 */}

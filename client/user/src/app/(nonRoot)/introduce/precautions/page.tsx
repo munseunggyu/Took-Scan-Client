@@ -135,7 +135,7 @@ const PrecautionsPage = () => {
               <CopyButton
                 textToCopy={fullAddressToCopy}
                 toastMessage="툭스캔 주소를 복사했어요"
-                className="btn2 text-text-alternative underline hover:text-blue-600"
+                className="btn1 text-text-alternative underline hover:text-blue-600"
               />
             </div>
             <div className="body2 mt-4 space-y-2 rounded-lg bg-white">
@@ -206,58 +206,57 @@ const PrecautionsPage = () => {
             imageAlt="편의점 택배 아이콘"
             listItems={deliveryPrecautions.convenienceStore}
           />
-
-          <div className="flex flex-col items-center gap-1 rounded-md bg-blue-50 p-4">
-            <span className="bg-blue-primary caption2 rounded-md px-2 py-1 text-white">
-              GS25편의점
-            </span>
-            <p className="text-text-normal h3">반값택배</p>
-            <p className="h2 text-text-normal">GS25 청라드림점</p>
-          </div>
-
-          <div className="flex flex-row justify-between">
-            <p className="body2 text-gray-500">
-              책이 준비되면 아래 주소로 보내주세요.
-            </p>
-
-            <Link
-              href="https://www.cvsnet.co.kr/reservation-inquiry/slow/non-member/index.do"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn1 text-text-alternative underline"
-            >
-              택배 예약
-            </Link>
-          </div>
-
-          <div className="body2 mt-4 space-y-2 rounded-lg bg-white">
-            <div className="bg-black-50 flex items-start rounded-lg p-3">
-              <span className="text-text-alternative w-[86px] flex-shrink-0">
-                점포명
+          <div>
+            <div className="flex flex-col items-center rounded-md bg-blue-50 p-4">
+              <span className="bg-blue-primary caption2 rounded-md px-2 py-1 text-white">
+                GS25편의점
               </span>
-              <span className="text-text-normal">GS25 청라드림점</span>
+              <p className="text-text-normal h3">반값택배</p>
+              <p className="h2 text-text-normal">GS25 청라드림점</p>
             </div>
-            <div className="bg-black-50 flex items-start rounded-lg p-3">
-              <span className="text-text-alternative w-[86px] flex-shrink-0">
-                보낸사람
-              </span>
-              <span className="text-text-normal">본인 이름</span>
+            <div className="mt-4 flex flex-row justify-between">
+              <p className="body2 text-gray-500">
+                책이 준비되면 아래 주소로 보내주세요.
+              </p>
+
+              <Link
+                href="https://www.cvsnet.co.kr/reservation-inquiry/slow/non-member/index.do"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn1 text-text-alternative underline"
+              >
+                택배 예약
+              </Link>
             </div>
-            <div className="bg-black-50 flex items-start rounded-lg p-3">
-              <span className="text-text-alternative w-[86px] flex-shrink-0">
-                받는사람
-              </span>
-              <span className="text-text-normal whitespace-pre-line">
-                툭스캔 (본인 이름)
-              </span>
-            </div>
-            <div className="bg-black-50 flex items-start rounded-lg p-3">
-              <span className="text-text-alternative w-[86px] flex-shrink-0">
-                연락처
-              </span>
-              <span className="text-text-normal whitespace-pre-line">
-                010-2177-0130
-              </span>
+            <div className="body2 mt-4 space-y-2 rounded-lg bg-white">
+              <div className="bg-black-50 flex items-start rounded-lg p-3">
+                <span className="text-text-alternative w-[86px] flex-shrink-0">
+                  점포명
+                </span>
+                <span className="text-text-normal">GS25 청라드림점</span>
+              </div>
+              <div className="bg-black-50 flex items-start rounded-lg p-3">
+                <span className="text-text-alternative w-[86px] flex-shrink-0">
+                  보낸사람
+                </span>
+                <span className="text-text-normal">본인 이름</span>
+              </div>
+              <div className="bg-black-50 flex items-start rounded-lg p-3">
+                <span className="text-text-alternative w-[86px] flex-shrink-0">
+                  받는사람
+                </span>
+                <span className="text-text-normal whitespace-pre-line">
+                  툭스캔 (본인 이름)
+                </span>
+              </div>
+              <div className="bg-black-50 flex items-start rounded-lg p-3">
+                <span className="text-text-alternative w-[86px] flex-shrink-0">
+                  연락처
+                </span>
+                <span className="text-text-normal whitespace-pre-line">
+                  010-2177-0130
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -266,7 +265,7 @@ const PrecautionsPage = () => {
   }
 
   return (
-    <div className="w-full bg-white px-6 pb-[2.5rem] lg:px-[2.5rem]">
+    <div className="w-full bg-white px-6 pb-[2.5rem] pt-4 lg:px-[2.5rem]">
       <div className="mb-4 flex justify-start lg:justify-center">
         <div className="flex justify-start gap-3">
           <button

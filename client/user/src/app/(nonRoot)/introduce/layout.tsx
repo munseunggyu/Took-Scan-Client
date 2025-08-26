@@ -16,8 +16,8 @@ export default function IntroduceLayout({
 
   return (
     <div className="flex w-full flex-col bg-[#DBE9FF]">
-      <div className="sticky top-0 z-30 w-full bg-white shadow-sm">
-        <div className="mx-auto w-full max-w-7xl px-6 pb-4 pt-8">
+      <div className="sticky top-0 z-30 w-full bg-white">
+        <div className="mx-auto w-full max-w-7xl px-6 pt-8">
           <p className="text-start text-[1.5rem] font-bold lg:text-center lg:text-[2rem]">
             쉽고 편리한
             <br className="lg:hidden" />

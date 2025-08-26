@@ -13,8 +13,8 @@ import ReviewSection from './_components/ReviewSection'
 
 const Landing = async () => {
   return (
-    <div className="lg:m-[2.5rem]">
-      <section className="relative z-10 flex w-full flex-col items-center justify-center rounded-t-xl bg-gradient-to-b from-[#147AFF] to-[#C8E0FF] px-6 py-10">
+    <div>
+      <section className="relative z-10 flex w-full flex-col items-center justify-center bg-[#B5D5FF] from-[#147AFF] to-[#C8E0FF] px-6 py-10 lg:rounded-t-xl lg:bg-gradient-to-b lg:px-10">
         <div className="flex flex-col items-center justify-center gap-3 lg:px-[5rem]">
           <div className="borderborder-blue-100 inline-block rounded-full bg-white px-2 py-1 lg:px-4 lg:py-2">
             <p className="caption1 lg:btn1 text-blue-primary">
@@ -22,7 +22,7 @@ const Landing = async () => {
             </p>
           </div>
           <div>
-            <p className="text-center text-[1.75rem] font-bold text-white lg:text-[2.235rem]">
+            <p className="text-center text-[1.75rem] font-bold text-black lg:text-[2.235rem] lg:text-white">
               무거운 책을 PDF로 <br /> 간편하게 툭, 스캔
             </p>
           </div>
@@ -70,10 +70,8 @@ const Landing = async () => {
       <RecordSection />
       <QnASection />
 
-      {/* 플로팅 버튼을 위한 여백 */}
-      <div className="h-20 lg:hidden"></div>
       {/* 플로팅 버튼 - 모바일에서만 표시 */}
-      <div className="fixed bottom-6 left-1/2 z-[9998] w-[calc(100%-3rem)] max-w-md -translate-x-1/2 transform lg:hidden">
+      <div className="fixed bottom-6 left-1/2 z-[9998] w-[calc(100%-3rem)] -translate-x-1/2 transform lg:hidden">
         <Link href="/apply" className="block w-full">
           <button className="btn1 bg-blue-primary w-full rounded-lg px-6 py-3 text-white shadow-lg transition-all hover:bg-[#1F45AA] hover:shadow-xl">
             ⚡딱 3분, PDF 스캔하기

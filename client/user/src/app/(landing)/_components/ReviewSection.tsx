@@ -78,8 +78,8 @@ export default function ReviewSection() {
   const [activeTab, setActiveTab] = useState<Tab>('system')
 
   return (
-    <section className="flex w-full justify-center bg-[#B5D5FF] px-6 py-14">
-      <div className="lg:w-full">
+    <section className="flex w-full justify-center bg-[#B5D5FF] py-14">
+      <div className="w-full px-6 lg:w-full lg:px-10">
         <div className="flex flex-col items-center justify-center">
           <div className="mb-3 inline-block px-2">
             <p className="caption1 lg:btn1 text-[#416AD7]">
