@@ -13,8 +13,8 @@ import ReviewSection from './_components/ReviewSection'
 
 const Landing = async () => {
   return (
-    <div className="lg:m-[2.5rem]">
-      <section className="relative z-10 flex w-full flex-col items-center justify-center rounded-t-xl bg-gradient-to-b from-[#147AFF] to-[#C8E0FF] px-6 py-10">
+    <div>
+      <section className="relative z-10 flex w-full flex-col items-center justify-center bg-gradient-to-b from-[#147AFF] to-[#C8E0FF] px-6 py-10 lg:rounded-t-xl">
         <div className="flex flex-col items-center justify-center gap-3 lg:px-[5rem]">
           <div className="borderborder-blue-100 inline-block rounded-full bg-white px-2 py-1 lg:px-4 lg:py-2">
             <p className="caption1 lg:btn1 text-blue-primary">

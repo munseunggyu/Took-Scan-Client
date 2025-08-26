@@ -5,8 +5,7 @@ import Image from 'next/image'
 import Fast from '../_assets/image/fast.svg'
 import TablePc from '../_assets/image/tablePc.svg'
 import LowPricePc from '../_assets/image/low-price-pc.svg'
-
-// import Fast from '../_assets/image/fastPc.svg'
+import FastPc from '../_assets/image/fastPc.svg'
 
 export default function Page() {
   return (
@@ -29,8 +28,8 @@ export default function Page() {
           <Image src={TablePc} alt="table" className="hidden w-full lg:block" />
         </div>
         {/* 모바일에서는 세로 배치, PC에서는 가로 배치 */}
-        <div className="flex flex-col gap-4 lg:flex-row lg:gap-8">
-          <div className="w-full lg:w-1/2">
+        <div className="flex w-full flex-col gap-4 lg:gap-8">
+          <div className="w-full">
             {/* 모바일과 PC에서 다른 가격 이미지 사용 */}
             <Image src={LowPrice} alt="price" className="w-full lg:hidden" />
             <Image
@@ -39,8 +38,9 @@ export default function Page() {
               className="hidden w-full lg:block"
             />
           </div>
-          <div className="w-full lg:w-1/2">
-            <Image src={Fast} alt="fast" className="w-full" />
+          <div className="w-full">
+            <Image src={Fast} alt="fast" className="w-full lg:hidden" />
+            <Image src={FastPc} alt="fast" className="hidden w-full lg:block" />
           </div>
         </div>
       </div>

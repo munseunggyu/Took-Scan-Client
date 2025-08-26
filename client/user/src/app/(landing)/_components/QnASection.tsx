@@ -35,7 +35,7 @@ export default function QnASection() {
   }
 
   return (
-    <section className="bg-black-800 w-full rounded-b-xl px-6 py-14">
+    <section className="bg-black-800 w-full px-6 py-14 lg:rounded-b-xl">
       <div>
         {/* 제목 */}
         <div className="mb-8 text-start">
