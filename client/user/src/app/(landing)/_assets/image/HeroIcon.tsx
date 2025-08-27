@@ -28,7 +28,7 @@ export const HeroIcon = () => {
           d="M162.804 4C198.618 4 227.607 32.8409 227.607 68.3633C227.607 103.886 198.618 132.726 162.804 132.726C126.989 132.725 98.0002 103.885 98 68.3633C98 32.8409 126.989 4.00011 162.804 4Z"
           fill="white"
           stroke="url(#paint2_linear_14584_79573)"
-          stroke-width="8"
+          strokeWidth="8"
         />
         <path
           d="M171.1 26.4634C170.804 26.1667 170.401 26 169.981 26L140.911 26C136.542 26 133 29.5419 133 33.9111L133 102.391C133 106.76 136.542 110.302 140.911 110.302L188.994 110.302C193.363 110.302 196.905 106.76 196.905 102.391L196.905 52.9232C196.905 52.5036 196.738 52.1011 196.441 51.8044L171.1 26.4634Z"
@@ -230,8 +230,8 @@ export const HeroIcon = () => {
             y2="280.528"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="#DBE9FF" />
-            <stop offset="1" stop-color="#B5D5FF" stop-opacity="0" />
+            <stop stopColor="#DBE9FF" />
+            <stop offset="1" stopColor="#B5D5FF" stopOpacity="0" />
           </linearGradient>
           <linearGradient
             id="paint1_linear_14584_79573"
@@ -241,8 +241,8 @@ export const HeroIcon = () => {
             y2="210.824"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="#5592FC" />
-            <stop offset="1" stop-color="#5592FC" stop-opacity="0" />
+            <stop stopColor="#5592FC" />
+            <stop offset="1" stopColor="#5592FC" stopOpacity="0" />
           </linearGradient>
           <linearGradient
             id="paint2_linear_14584_79573"
@@ -252,8 +252,8 @@ export const HeroIcon = () => {
             y2="136.726"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="#1250BB" />
-            <stop offset="1" stop-color="#5592FC" />
+            <stop stopColor="#1250BB" />
+            <stop offset="1" stopColor="#5592FC" />
           </linearGradient>
           <image
             id="image0_14584_79573"
