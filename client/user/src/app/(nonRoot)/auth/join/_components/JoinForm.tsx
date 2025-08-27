@@ -3,7 +3,8 @@
 import { useSignUpDefault, useSignUpOAuth } from '@/api/auth'
 import { AuthConsent, Credentials } from '@/app/(nonRoot)/auth/join/_components'
 import { useAuth, useToast } from '@tookscan/hooks'
-import { useSearchParams } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { useEffect } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { useSignupVerificationFlow } from '../_hooks'
 
@@ -43,6 +44,7 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
   const searchParams = useSearchParams()
   const isEasyLogin = searchParams.get('provider') === 'easy'
   const { refetchAuth } = useAuth()
+  const router = useRouter()
 
   const {
     // state
@@ -160,6 +162,23 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
       },
     })
   }
+
+  // 최초 브라우저 회원가입 시 뒤로가기 에러 방지
+  useEffect(() => {
+    if (!isEasyLogin) return
+    window.history.pushState(null, '', window.location.href)
+
+    const handleBackButton = () => {
+      window.history.pushState(null, '', window.location.href)
+      router.replace('/auth/login')
+    }
+
+    window.addEventListener('popstate', handleBackButton)
+
+    return () => {
+      window.removeEventListener('popstate', handleBackButton)
+    }
+  }, [])
 
   return (
     <FormProvider {...methods}>
