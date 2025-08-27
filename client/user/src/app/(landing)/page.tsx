@@ -14,7 +14,7 @@ import ReviewSection from './_components/ReviewSection'
 const Landing = async () => {
   return (
     <div>
-      <section className="relative z-10 flex w-full flex-col items-center justify-center bg-[#B5D5FF] from-[#147AFF] to-[#C8E0FF] px-6 py-10 lg:rounded-t-xl lg:bg-gradient-to-b lg:px-10">
+      <section className="relative z-10 flex w-full flex-col items-center justify-center bg-gradient-to-b from-[#147AFF] to-[#C8E0FF] px-6 py-10 lg:rounded-t-xl lg:px-10">
         <div className="flex flex-col items-center justify-center gap-3 lg:px-[5rem]">
           <div className="borderborder-blue-100 inline-block rounded-full bg-white px-2 py-1 lg:px-4 lg:py-2">
             <p className="caption1 lg:btn1 text-blue-primary">
@@ -22,7 +22,7 @@ const Landing = async () => {
             </p>
           </div>
           <div>
-            <p className="text-center text-[1.75rem] font-bold text-black lg:text-[2.235rem] lg:text-white">
+            <p className="text-center text-[1.75rem] font-bold text-white lg:text-[2.235rem]">
               무거운 책을 PDF로 <br /> 간편하게 툭, 스캔
             </p>
           </div>
@@ -34,7 +34,7 @@ const Landing = async () => {
         </div>
 
         {/* 모바일에서는 기존 아이콘, PC에서는 새로운 아이콘 */}
-        <div className="lg:hidden">
+        <div className="w-full lg:hidden">
           <HeroIcon />
         </div>
         <div className="mt-10 hidden w-full lg:block">
