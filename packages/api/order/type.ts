@@ -10,7 +10,7 @@ export interface EstimateOrderPriceRequest {
     recovery_option_price?: number
   }[]
   is_one_day_scan: boolean
-  coupon_id?: number
+  coupon_id?: string
   delivery_price?: number
 }
 

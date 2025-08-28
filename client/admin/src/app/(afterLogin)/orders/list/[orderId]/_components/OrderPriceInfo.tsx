@@ -60,6 +60,7 @@ export const OrderPriceInfo = ({
         : deliveryPrice === 0 && !paymentInfo?.coupon_name
           ? 3000
           : deliveryPrice,
+      coupon_id: paymentInfo?.coupon_id,
     })
     if (allDiscard) {
       setIsCustomDeliveryPrice(false)
@@ -225,7 +226,10 @@ export const OrderPriceInfo = ({
             {paymentInfo?.coupon_name ?? '-'}
           </span>
           <span className="flex-1 py-3">
-            {formatWon(paymentInfo?.coupon_discount ?? 0, false)}
+            {formatWon(
+              totalPriceData?.coupon_price ?? paymentInfo?.coupon_discount ?? 0,
+              false
+            )}
           </span>
         </div>
         <div className="flex-1 border-r-0 py-3 text-center">

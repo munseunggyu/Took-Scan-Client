@@ -57,11 +57,12 @@ export const useScanPrice = () => {
       documents,
       is_one_day_scan,
       delivery_price,
+      coupon_id,
     }: EstimateOrderPriceRequest) => {
       const response = await estimateOrderPrice({
         documents,
         is_one_day_scan,
-        coupon_id: undefined,
+        coupon_id,
         delivery_price,
       })
       if (response.data) {
@@ -96,11 +97,12 @@ export const useScanPrice = () => {
   const debouncedTotalEstimatePrice = useMemo(
     () =>
       debounce(
-        ({ documents, is_one_day_scan, delivery_price }) =>
+        ({ documents, is_one_day_scan, delivery_price, coupon_id }) =>
           handleTotalEstimatePrice({
             documents,
             is_one_day_scan,
             delivery_price,
+            coupon_id,
           }),
         300
       ),
