@@ -223,6 +223,7 @@ export interface PaymentInfo {
   coupon_discount: number
   total_price: number
   coupon_name: string | null
+  coupon_id?: string
 }
 
 export interface InitialOrder {
