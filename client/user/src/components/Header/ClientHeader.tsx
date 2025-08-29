@@ -197,7 +197,10 @@ export const ClientHeader = () => {
             >
               서비스 소개
             </Link>
-            <Link className="hover:text-blue-primary text-black" href="/price">
+            <Link
+              className="hover:text-blue-primary text-black"
+              href="introduce/pricing"
+            >
               가격안내
             </Link>
 

@@ -7,6 +7,7 @@ import { useRef, useState, useEffect } from 'react'
 
 const tabs = [
   { path: '/introduce', name: '서비스 소개' },
+  { path: '/introduce/pricing', name: '가격 안내' },
   { path: '/introduce/howTouse', name: '이용 방법' },
   { path: '/introduce/precautions', name: '유의 사항' },
   { path: '/introduce/faq', name: '자주묻는질문' },
@@ -111,7 +112,7 @@ export const IntroduceTabs = () => {
               <Link
                 href={tab.path}
                 key={tab.path}
-                className="relative flex-shrink-0 px-6 py-4 text-center"
+                className="relative flex-shrink-0 px-4 py-4 text-center"
               >
                 <span
                   className={`h2 lg:btn1 whitespace-nowrap ${isActive ? 'font-bold text-blue-500' : 'text-gray-400'} `}
