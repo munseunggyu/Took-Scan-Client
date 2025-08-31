@@ -1,3 +1,4 @@
+/* eslint-disable max-lines */
 // types
 
 import type { Direction, SearchType } from '@/types'
@@ -30,7 +31,13 @@ export type OrderDetailDocumentsRes = Common<{
   }
 }>
 
-export type UploadStatus = 'IN_PROGRESS' | 'COMPLETED' | 'FAILED' | 'PENDING'
+export type UploadStatus =
+  | 'IN_PROGRESS'
+  | 'COMPLETED'
+  | 'FAILED'
+  | 'PENDING'
+  | 'WATERMARKING'
+  | 'UPLOADING' // 클라이언트 측 상태 값
 export interface Pdf {
   name: string
   expired_at: string | null
@@ -307,4 +314,18 @@ export interface PostPaymentInfoPayload {
   total_amount: number
   approved_at: string
   method: string
+}
+export interface PostUploadRes {
+  file_name: string
+  headers: {
+    [key: string]: string
+  }
+  pdf_id: string
+  url: string
+}
+
+export interface GetPdfUploadStatusRes {
+  upload_status: UploadStatus
+  pdf_url_for_admin: string
+  name: string
 }

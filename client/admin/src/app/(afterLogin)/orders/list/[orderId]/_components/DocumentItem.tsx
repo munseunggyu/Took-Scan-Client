@@ -20,8 +20,6 @@ interface Props {
   handleDelete: (index: number) => void
   orderId: string
   totalCount: number
-  isManualPdf: boolean
-  setIsManualPdf: (isManualPdf: boolean) => void
 }
 export const DocumentItem = ({
   document: initialDocument,
@@ -30,8 +28,6 @@ export const DocumentItem = ({
   isOrderChangeableStatus,
   handleDelete,
   totalCount,
-  isManualPdf,
-  setIsManualPdf,
 }: Props) => {
   const { debouncedEstimatePrice, priceData, setPriceData } = useScanPrice()
   const { control, register, setValue, watch } = useFormContext()
@@ -231,11 +227,7 @@ export const DocumentItem = ({
         )}
       </div>
       {isShowPdf && (
-        <PdfUploadRow
-          document={document}
-          isManualPdf={isManualPdf}
-          setIsManualPdf={setIsManualPdf}
-        />
+        <PdfUploadRow documentId={document.id} pdfs={document.pdfs} />
       )}
       {isOrderChangeableStatus && (
         <div

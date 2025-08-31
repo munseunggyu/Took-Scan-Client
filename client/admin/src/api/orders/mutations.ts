@@ -254,21 +254,14 @@ export const useDeleteOrder = () => {
 
 // pdf 수동 업로드
 export const useManualPdf = () => {
-  const queryClient = useQueryClient()
   return useMutation({
     mutationFn: ({
       documentId,
-      files,
+      file_names,
     }: {
       documentId: string
-      files: File[]
-    }) => manualPdf(documentId, files),
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: orderKeys.all,
-        type: 'all',
-      })
-    },
+      file_names: string[]
+    }) => manualPdf(documentId, file_names),
     onError: (err) => {
       console.error(err)
       throw err
