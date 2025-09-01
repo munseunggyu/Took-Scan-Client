@@ -1,10 +1,85 @@
 'use client'
 
+import { useEffect, useRef, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { PricingIcon } from '../_assets/PricingIcon'
 import { Icon } from '@tookscan/components'
 
 export default function PricingPage() {
+  const springRef = useRef<HTMLDivElement | null>(null) // 스프링 제본 표 전체 컨테이너
+  const cardRef = useRef<HTMLDivElement | null>(null) // "스프링 제본" 클릭 트리거 영역(위쪽)
+  const shippingRef = useRef<HTMLDivElement | null>(null) // 반환 택배비 표 전체 컨테이너
+  const shippingCardRef = useRef<HTMLDivElement | null>(null) // "반환 택배비" 클릭 트리거 영역(위쪽)
+  const [highlight, setHighlight] = useState(false)
+  const [shippingHighlight, setShippingHighlight] = useState(false)
+  const pathname = usePathname()
+
+  const handleScrollToSpring = () => {
+    springRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    setHighlight(true)
+    setShippingHighlight(false)
+  }
+
+  const handleScrollToShipping = () => {
+    shippingRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    setShippingHighlight(true)
+    setHighlight(false)
+  }
+
+  // 바깥 클릭으로 하이라이트 해제
+  useEffect(() => {
+    const onDown = (e: MouseEvent) => {
+      const springTableBox = springRef.current
+      const springTriggerBox = cardRef.current
+      const shippingTableBox = shippingRef.current
+      const shippingTriggerBox = shippingCardRef.current
+      const target = e.target as Node
+
+      // 스프링 제본 하이라이트 해제
+      if (
+        highlight &&
+        springTableBox &&
+        !springTableBox.contains(target) &&
+        springTriggerBox &&
+        !springTriggerBox.contains(target)
+      ) {
+        setHighlight(false)
+      }
+
+      // 반환 택배비 하이라이트 해제
+      if (
+        shippingHighlight &&
+        shippingTableBox &&
+        !shippingTableBox.contains(target) &&
+        shippingTriggerBox &&
+        !shippingTriggerBox.contains(target)
+      ) {
+        setShippingHighlight(false)
+      }
+    }
+    document.addEventListener('mousedown', onDown)
+    return () => document.removeEventListener('mousedown', onDown)
+  }, [highlight, shippingHighlight])
+
+  // 라우트 변경 시 해제 (다른 곳으로 이동하면 꺼짐)
+  useEffect(() => {
+    setHighlight(false)
+    setShippingHighlight(false)
+  }, [pathname])
+
+  // ESC 키로 하이라이트 해제
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setHighlight(false)
+        setShippingHighlight(false)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
   return (
     <div className="w-full bg-white px-6 py-8 lg:px-10">
       {/* 메인 헤드라인 */}
@@ -28,20 +103,31 @@ export default function PricingPage() {
               </h2>
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-black-500 body1">스캔</span>
-                  <span className="body1 text-black-700">페이지당 +10원</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-black-500 body1">원데이 스캔</span>
-                  <span className="body1 text-black-700">페이지당 +5원</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-black-500 body1">OCR</span>
-                  <span className="body1 text-black-700">페이지당 +5원</span>
+                  <span className="text-black-500 body1">스캔 (1P)</span>
+                  <span className="body1 text-black-700">10원</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-black-500 body1">재단 (권당)</span>
                   <span className="body1 text-black-700">1,000원</span>
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <div className="text-black-500 body1 flex flex-row items-center gap-1">
+                    OCR (1P)
+                    <div className="btn2 rounded-md bg-[#84B1FF] px-2 text-white">
+                      옵션
+                    </div>
+                  </div>
+                  <span className="body1 text-black-700">5원</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div className="text-black-500 body1 flex flex-row items-center gap-1">
+                    원데이 스캔 (1P)
+                    <div className="btn2 rounded-md bg-[#84B1FF] px-2 text-white">
+                      옵션
+                    </div>
+                  </div>
+                  <span className="body1 text-black-700">5원</span>
                 </div>
               </div>
               <div className="my-5 border-t-2 border-dashed border-gray-200"></div>
@@ -55,13 +141,18 @@ export default function PricingPage() {
                     <span className="text-black-700 body1">0원</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <div className="text-black-500 body1 flex items-center gap-1">
+                    <div
+                      ref={cardRef}
+                      className="text-black-500 body1 flex cursor-pointer select-none items-center gap-1"
+                      onClick={handleScrollToSpring}
+                      title="스프링 제본 비용 안내로 이동"
+                    >
                       스프링 제본{' '}
                       <Icon
                         id="infoCircle"
                         width={16}
                         height={16}
-                        className="text-blck-500 opacity-50"
+                        className="text-black-500 opacity-50"
                       />
                     </div>
                     <div className="flex items-center gap-2">
@@ -69,13 +160,18 @@ export default function PricingPage() {
                     </div>
                   </div>
                   <div className="flex items-center justify-between">
-                    <div className="text-black-500 body1 flex items-center gap-1">
+                    <div
+                      ref={shippingCardRef}
+                      className="text-black-500 body1 flex cursor-pointer select-none items-center gap-1"
+                      onClick={handleScrollToShipping}
+                      title="반환 택배비 안내로 이동"
+                    >
                       반환 택배비{' '}
                       <Icon
                         id="infoCircle"
                         width={16}
                         height={16}
-                        className="text-blck-500 opacity-50"
+                        className="text-black-500 opacity-50"
                       />
                     </div>
                     <div className="flex items-center gap-2">
@@ -122,7 +218,10 @@ export default function PricingPage() {
 
               <h3 className="btn2 text-[#5592FC]">스프링 제본 비용 안내</h3>
             </div>
-            <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
+            <div
+              ref={springRef}
+              className={`relative overflow-hidden rounded-lg border border-gray-200 bg-white transition-all duration-300 ${highlight ? 'border-none shadow-[0_0_0_2px_#5592FC,0_0_0_8px_#DBE9FF]' : ''} `}
+            >
               <table className="w-full">
                 <thead>
                   <tr style={{ backgroundColor: '#B5D5FF' }}>
@@ -199,7 +298,10 @@ export default function PricingPage() {
 
               <h3 className="btn2 text-[#5592FC]">반환 택배비 안내</h3>
             </div>
-            <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
+            <div
+              ref={shippingRef}
+              className={`relative overflow-hidden rounded-lg border border-gray-200 bg-white transition-all duration-300 ${shippingHighlight ? 'border-none shadow-[0_0_0_2px_#5592FC,0_0_0_8px_#DBE9FF]' : ''} `}
+            >
               <table className="w-full">
                 <thead>
                   <tr style={{ backgroundColor: '#B5D5FF' }}>
