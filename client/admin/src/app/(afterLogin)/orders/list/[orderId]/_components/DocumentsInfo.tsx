@@ -6,7 +6,6 @@ import { AdminButton, Icon } from '@tookscan/components'
 import { useModal } from '@tookscan/hooks'
 import type { OrderStatus } from '@tookscan/types'
 import clsx from 'clsx'
-import { useState } from 'react'
 import { DocumentItem, OriginalOrder } from '.'
 
 interface DocumentsInfoProps {
@@ -42,7 +41,6 @@ export const DocumentsInfo = ({
   type = 'detail',
   isShowDocumentTooltip,
 }: DocumentsInfoProps) => {
-  const [isManualPdf, setIsManualPdf] = useState(false)
   const { openModal, closeModal } = useModal()
   const isShowPdf =
     orderStatus !== 'APPLY_COMPLETED' &&
@@ -129,6 +127,10 @@ export const DocumentsInfo = ({
           {isShowPdf && (
             <>
               <div className={clsx(columnStyle, 'w-[200px]')}>PDF 파일</div>
+              <div className={clsx(columnStyle, 'w-[50px] text-center')}>
+                PDF
+                <br /> 업로드
+              </div>
             </>
           )}
           {isOrderChangeableStatus && (
@@ -147,8 +149,6 @@ export const DocumentsInfo = ({
                 totalCount={documentFields.length}
                 orderStatus={orderStatus}
                 handleDelete={onRemoveDocument}
-                isManualPdf={isManualPdf}
-                setIsManualPdf={setIsManualPdf}
               />
             ))}
             {isOrderChangeableStatus && (
