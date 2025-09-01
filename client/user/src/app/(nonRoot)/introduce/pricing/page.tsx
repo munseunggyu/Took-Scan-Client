@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { PricingIcon } from '../_assets/PricingIcon'
+import { PricingMobile } from '../_assets/PricingMobile'
 import { Icon } from '@tookscan/components'
 
 export default function PricingPage() {
@@ -89,12 +90,13 @@ export default function PricingPage() {
         </h1>
 
         {/* 영수증 스타일 컨테이너 */}
-        <div className="mx-auto mb-8 max-w-4xl">
+        <div className="mx-auto mb-8">
           <div className="overflow-hidden rounded-2xl border-[1px] border-gray-200 bg-white">
             {/* 이미지 섹션 - 둥근 상단 테두리 */}
             <div className="bg-gradient-to-b">
               <div className="flex w-full justify-center bg-[#DBE9FF]">
-                <PricingIcon />
+                <PricingIcon className="hidden lg:block" />
+                <PricingMobile className="block lg:hidden" />
               </div>
             </div>
             <div className="px-4 py-6">
@@ -143,7 +145,7 @@ export default function PricingPage() {
                   <div className="flex items-center justify-between">
                     <div
                       ref={cardRef}
-                      className="text-black-500 body1 flex cursor-pointer select-none items-center gap-1"
+                      className="text-black-500 body1 cursorPointer flex select-none items-center gap-1"
                       onClick={handleScrollToSpring}
                       title="스프링 제본 비용 안내로 이동"
                     >
@@ -162,7 +164,7 @@ export default function PricingPage() {
                   <div className="flex items-center justify-between">
                     <div
                       ref={shippingCardRef}
-                      className="text-black-500 body1 flex cursor-pointer select-none items-center gap-1"
+                      className="text-black-500 body1 cursorPointer flex select-none items-center gap-1"
                       onClick={handleScrollToShipping}
                       title="반환 택배비 안내로 이동"
                     >

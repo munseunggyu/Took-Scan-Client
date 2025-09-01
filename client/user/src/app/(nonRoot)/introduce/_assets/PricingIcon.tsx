@@ -1,8 +1,11 @@
 import React from 'react'
+interface PricingIconProps {
+  className?: string
+}
 
-export const PricingIcon = () => {
+export const PricingIcon: React.FC<PricingIconProps> = ({ className }) => {
   return (
-    <div className="flex w-full justify-center">
+    <div className={`flex w-full justify-center ${className || ''}`}>
       <svg
         width="540"
         height="302"
