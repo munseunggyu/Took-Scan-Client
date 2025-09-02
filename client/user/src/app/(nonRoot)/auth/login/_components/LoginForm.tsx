@@ -85,13 +85,14 @@ export const LoginForm = ({
   const router = useRouter()
 
   useEffect(() => {
-    router.replace(lastPath || '/apply')
+    if (!isLogin) return
+    router.replace(lastPath || '/')
   }, [isLogin])
 
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex w-full flex-col gap-4 px-6 pb-8"
+      className="flex w-full flex-col gap-4"
     >
       <h2 className="h2 px-0.5">툭스캔 계정 로그인</h2>
       <div className="space-y-2">

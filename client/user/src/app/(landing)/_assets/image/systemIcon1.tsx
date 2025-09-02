@@ -5,15 +5,11 @@ export const SystemIcon1 = () => {
     <div className="w-full justify-center">
       <svg
         className="w-full"
-        width="327"
-        height="182"
         viewBox="0 0 327 182"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
         <svg
-          width="327"
-          height="182"
           viewBox="0 0 327 182"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"

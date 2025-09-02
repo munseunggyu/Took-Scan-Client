@@ -34,6 +34,7 @@ const StepSheet = ({ step, goToNextStep }: StepSheetProps) => {
           restoreOption: undefined,
           is_ocr_enabled: false,
           isChecked: true,
+          estimated_ocr_price: 0,
         },
       ],
       totalBooks: 0,

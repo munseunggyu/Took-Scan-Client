@@ -8,4 +8,5 @@ export type Books = {
   request?: string
   isChecked: boolean
   is_ocr_enabled: boolean
+  estimated_ocr_price: number
 }

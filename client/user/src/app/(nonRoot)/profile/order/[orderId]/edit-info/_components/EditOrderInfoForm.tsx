@@ -2,8 +2,7 @@
 
 import { useOrderDetail, useUpdateOrderInfo } from '@/api'
 import type { Address } from '@/api/auth'
-import type { OrderStatus } from '@/types'
-import { InputField } from '@tookscan/components'
+import { Button, InputField } from '@tookscan/components'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
 import { DELIVERY_OPTIONS, formatPhone } from '@tookscan/utils'
 import { useRouter } from 'next/navigation'
@@ -96,7 +95,13 @@ export default function EditOrderInfoForm({ orderId }: Props) {
   useEffect(() => {
     if (!order) return
 
-    const invalidOrderStatus: OrderStatus[] = ['ALL_COMPLETED', 'AS', 'CANCEL']
+    const invalidOrderStatus = [
+      'ALL_COMPLETED',
+      'AS',
+      'CANCEL',
+      'RECOVERY_IN_PROGRESS',
+      'POST_WAITING',
+    ]
 
     if (invalidOrderStatus.includes(order.order_status)) {
       return router.back()
@@ -116,9 +121,11 @@ export default function EditOrderInfoForm({ orderId }: Props) {
             email: data.email,
             address: data.address,
             delivery_request:
-              (data.customDeliveryRequest || data.deliveryRequest === '선택안함'
+              data.customDeliveryRequest ||
+              (data.deliveryRequest === '선택안함'
                 ? ''
-                : data.deliveryRequest) || null,
+                : data.deliveryRequest) ||
+              null,
           }
         : { email: data.email }
 
@@ -131,7 +138,7 @@ export default function EditOrderInfoForm({ orderId }: Props) {
   }
 
   return (
-    <div className="bg-black-100 pb-20">
+    <div className="bg-black-100 mb-20">
       <div className="mx-auto max-w-3xl">
         <div className="mb-4 bg-white px-6 pb-8 pt-8">
           <p className="btn1 text-text-normal mb-2">주문 정보</p>
@@ -178,11 +185,30 @@ export default function EditOrderInfoForm({ orderId }: Props) {
               )}
             </div>
           </div>
+          <div className="hidden justify-center gap-2 bg-white pt-5 lg:flex">
+            <Button
+              type="button"
+              className="w-[200px]"
+              variant="secondary"
+              onClick={() => router.push(`/profile/order/${orderId}`)}
+            >
+              취소
+            </Button>
+            <Button
+              type="submit"
+              variant="primary"
+              className="w-[200px]"
+              disabled={!isValid}
+            >
+              수정
+            </Button>
+          </div>
           <ActionButtons
             cancelText="취소"
             confirmText="수정"
             onCancel={() => router.push(`/profile/order/${orderId}`)}
             disabled={!isValid}
+            className="lg:hidden"
           />
         </form>
       </FormProvider>

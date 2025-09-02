@@ -193,9 +193,9 @@ export const updateUserDetail = async (
       json: {
         ...requestBody,
         birth:
-          requestBody.birth && requestBody.birth !== ' - '
-            ? requestBody.birth.split('.')?.join('-')
-            : null,
+          !requestBody?.birth || requestBody?.birth === ' - '
+            ? null
+            : requestBody?.birth,
       },
     })
     .json()

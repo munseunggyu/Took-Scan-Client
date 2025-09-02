@@ -23,13 +23,23 @@ export const ModalSheet = () => {
 
   // 모달이 열릴 때 body의 스크롤을 막기 위한 처리
   useEffect(() => {
+    let scrollY = 0
     if (isOpen) {
-      document.body.style.overflow = 'hidden'
+      scrollY = window.scrollY
+      document.body.style.position = 'fixed'
+      document.body.style.top = `-${scrollY}px`
+      document.body.style.left = '0'
+      document.body.style.right = '0'
+      document.body.style.width = '100%'
     } else {
-      document.body.style.overflow = ''
+      const top = document.body.style.top
+      document.body.removeAttribute('style')
+      if (top) window.scrollTo(0, Math.abs(parseInt(top)))
     }
     return () => {
-      document.body.style.overflow = ''
+      const top = document.body.style.top
+      document.body.removeAttribute('style')
+      if (top) window.scrollTo(0, Math.abs(parseInt(top)))
     }
   }, [isOpen])
 

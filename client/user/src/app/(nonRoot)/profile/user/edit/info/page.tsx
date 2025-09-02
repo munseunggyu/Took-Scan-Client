@@ -149,6 +149,8 @@ const EditInfoPage = () => {
     try {
       await updateUserDetail(requestBody)
       showToast('기본정보를 수정했어요.')
+      // 저장 완료 후 UserPage로 이동
+      router.push('/profile/user')
     } catch (e) {}
   }
 
@@ -160,14 +162,19 @@ const EditInfoPage = () => {
 
   return (
     <FormProvider {...methods}>
-      <div className="flex h-[100vh] w-full flex-col bg-white">
+      <div className="flex w-full flex-col bg-white">
         <form
           onSubmit={methods.handleSubmit(onSubmit)}
-          className="flex grow flex-col"
+          className="flex w-full flex-col"
         >
-          <div className="grow overflow-y-auto">
+          <div className="w-full">
             <div className="flex flex-col gap-8 px-6 pt-8">
               <div className="flex flex-col gap-1">
+                <div className="flex items-center gap-2 text-sm">
+                  <p className="text-gray-400">내정보</p>
+                  <span className="text-gray-400">&gt;</span>
+                  <p className="text-blue-primary">기본 정보 수정</p>
+                </div>
                 <h1 className="title1">기본 정보 수정</h1>
                 <p className="body1 text-text-alternative">
                   저장 버튼을 눌러야 수정 내용이 적용돼요.
@@ -192,28 +199,28 @@ const EditInfoPage = () => {
                     isEditable={false}
                   />
                 </div>
+                <div className="flex gap-2 pb-8 lg:justify-center">
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="md"
+                    className="h-[3.375rem] min-w-0 flex-[1_1_0%] rounded-[0.375rem] lg:w-[12.5rem] lg:flex-none"
+                    onClick={handlePrevPage}
+                  >
+                    닫기
+                  </Button>
+                  <Button
+                    variant="primary"
+                    size="md"
+                    className="h-[3.375rem] min-w-0 flex-[2_2_0%] rounded-[0.375rem] lg:w-[12.5rem] lg:flex-none"
+                    type="submit"
+                    disabled={isButtonDisabled}
+                  >
+                    저장
+                  </Button>
+                </div>
               </div>
             </div>
-          </div>
-          <div className="flex w-full shrink-0 gap-2 px-6 py-5">
-            <Button
-              type="button"
-              variant="secondary"
-              size="md"
-              className="h-[3.375rem] min-w-0 flex-[1_1_0%] rounded-[0.375rem]"
-              onClick={handlePrevPage}
-            >
-              닫기
-            </Button>
-            <Button
-              variant="primary"
-              size="md"
-              className="h-[3.375rem] min-w-0 flex-[2_2_0%] rounded-[0.375rem]"
-              type="submit"
-              disabled={isButtonDisabled}
-            >
-              저장
-            </Button>
           </div>
         </form>
       </div>

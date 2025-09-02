@@ -20,10 +20,10 @@ export const CopyButton = ({
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(textToCopy)
-      showToast(toastMessage, 'success')
+      showToast(toastMessage)
     } catch (err) {
       console.error('Failed to copy: ', err)
-      showToast('클립보드 복사에 실패했어요.', 'error')
+      showToast('클립보드 복사에 실패했어요.')
     }
   }
 

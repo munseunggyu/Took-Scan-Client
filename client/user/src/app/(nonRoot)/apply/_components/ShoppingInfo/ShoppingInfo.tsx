@@ -1,18 +1,23 @@
 'use client'
 
 import { useEstimatedOrderPrice } from '@/api/order/queries'
-import { OneDayScanSection } from '@/app/(nonRoot)/profile/order/[orderId]/edit-items/_components/section/OneDayScanSection'
+import { useDevice } from '@/components/common/DeviceProvider'
+import { OneDayCard } from '@/components/Order/form'
+import type { Coupon } from '@/types'
 import { BottomActionBar, Button, Divider } from '@tookscan/components'
 import { formatWon } from '@tookscan/utils'
+import { useRouter } from 'next/navigation'
 import { useMemo } from 'react'
 import { useFormContext } from 'react-hook-form'
 import type { ApplyFormData } from '../../_types/apply'
+import { initialBook } from '../../_utils/initialBook'
 import { CouponSection, PricingSection, ShoppingCard } from './sections'
 
 const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
   const { watch, setValue } = useFormContext<ApplyFormData>()
+  const { isMobile } = useDevice()
   const onedayScan = watch('is_one_day_scan')
-
+  const router = useRouter()
   const totalBooks = watch('totalBooks')
   const books = watch('books').slice(0, totalBooks)
   const coupon = watch('coupon')
@@ -32,8 +37,22 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
     )
   }
 
-  const handleChangeCoupon = (couponId: string, couponCode: string) => {
-    setValue('coupon', { id: couponId, code: couponCode })
+  const handleChangeCoupon = (coupon: Coupon) => {
+    setValue('coupon', coupon)
+  }
+
+  const handleRemoveBook = (id: string) => {
+    setValue('books', [
+      ...books.filter((book) => book.id !== id),
+      {
+        ...initialBook,
+      },
+    ])
+    setValue('totalBooks', totalBooks - 1)
+
+    if (books.length === 1) {
+      router.replace(`/apply?step=Step1`)
+    }
   }
 
   // 체크된 책만 사용
@@ -65,6 +84,8 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
 
       return {
         ...document,
+        id: book.id,
+        is_ocr_enabled: document?.ocr_price > 0,
       }
     })
   }, [response])
@@ -84,48 +105,64 @@ const ShoppingInfo = ({ goToNextStep }: { goToNextStep: () => void }) => {
     checkedBooks.length === 0 ? zeroPrice : (response?.data ?? zeroPrice)
 
   return (
-    <div className="mb-[48px]">
-      <div className="space-y-4 px-4">
+    <div className="mb-[48px] lg:mb-0">
+      <div className="">
         <ShoppingCard
           allBooks={books}
           toggleBookChecked={handleToggleBookChecked}
           toggleAllBookChecked={handleToggleAllBookChecked}
-          checkedBooks={checkedBooks}
           documentsPriceData={documentsPriceData}
+          onRemoveBook={handleRemoveBook}
         />
-        <OneDayScanSection />
+        <OneDayCard
+          estimated_one_day_scan_price={
+            response?.data?.estimated_one_day_scan_price || 0
+          }
+        />
       </div>
-      <Divider size="md" className="mb-4 mt-8" />
-      <div className="px-6 pt-2">
+      <Divider size="md" className="mx-[-24px] mb-4 mt-8 lg:mx-[-40px]" />
+      <div className="pt-2">
         <CouponSection
-          couponId={coupon?.id}
-          couponCode={coupon?.code}
           handleChangeCoupon={handleChangeCoupon}
-          couponPercentage={response?.data?.coupon_percentage}
-          couponPrice={response?.data?.coupon_price}
-          couponType={response?.data?.coupon_type}
+          coupon={coupon}
         />
       </div>
-      <Divider size="md" className="mb-8 mt-4" />
+      <Divider size="md" className="mx-[-24px] mb-8 mt-4 lg:mx-[-40px]" />
       <div className="mb-8">
         <PricingSection
           onedayScan={onedayScan}
           totalPriceData={response?.data}
         />
       </div>
-      <BottomActionBar>
-        <div className="px-6 py-5">
+      {isMobile ? (
+        <BottomActionBar>
+          <div className="px-6 py-5">
+            <Button
+              size="md"
+              variant="primary"
+              className="w-full"
+              type="button"
+              onClick={goToNextStep}
+              disabled={priceData?.payment_total === 0}
+            >
+              {formatWon(priceData?.payment_total)} 주문하기
+            </Button>
+          </div>
+        </BottomActionBar>
+      ) : (
+        <div className="max-auto flex justify-center pt-5">
           <Button
             size="md"
             variant="primary"
-            className="w-full"
+            type="button"
+            className="w-full lg:max-w-[200px]"
             onClick={goToNextStep}
             disabled={priceData?.payment_total === 0}
           >
             {formatWon(priceData?.payment_total)} 주문하기
           </Button>
         </div>
-      </BottomActionBar>
+      )}
     </div>
   )
 }

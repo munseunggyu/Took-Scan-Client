@@ -12,15 +12,6 @@ export function OrderItems({ order }: OrderItemsProps) {
   const documents = order.documents
   const router = useRouter()
 
-  // 총 문서 수
-  const totalDocuments = documents.length
-
-  // 총 가격
-  const totalPrice = documents.reduce(
-    (sum, doc) => sum + doc.document_price + doc.recovery_price + doc.ocr_price,
-    0
-  )
-
   const onEdit = () => {
     router.push(`/profile/order/${order.id}/edit-items`)
   }
@@ -37,16 +28,6 @@ export function OrderItems({ order }: OrderItemsProps) {
       </div>
 
       <Pagination documents={documents} />
-      <div className="flex items-center justify-end">
-        <span className="body1 text-text-alternative mr-1">{`(${totalDocuments}권)`}</span>
-        <span className="h2 mr-3">
-          총{' '}
-          <span className="h2 text-blue-primary">
-            {totalPrice.toLocaleString()}
-          </span>
-          <span className="h2 text-text-normal">원</span>
-        </span>
-      </div>
     </div>
   )
 }

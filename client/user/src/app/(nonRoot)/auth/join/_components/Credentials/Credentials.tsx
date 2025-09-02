@@ -49,8 +49,6 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
   const confirmPassword = watch('confirmPassword', '')
   const gender = watch('gender', 'MALE')
   const birthYear = watch('birthYear', '')
-  const birthMonth = watch('birthMonth', '')
-  const birthDay = watch('birthDay', '')
 
   const {
     usernameValidation,
@@ -60,9 +58,8 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
     isUsernameValid,
   } = useSignValidation(serialId, password, confirmPassword)
 
-  // 전체 폼 유효성 검사 (성별과 생년월일 포함)
-  const isFormValid =
-    baseFormValid && gender && birthYear && birthMonth && birthDay
+  // 전체 폼 유효성 검사 (성별과 출생연도 포함)
+  const isFormValid = baseFormValid && gender && birthYear
 
   // 아이디 유효성 검사 상태
   const usernameValidations = [
@@ -315,9 +312,9 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
           </div>
         </div>
 
-        {/* 생년월일 선택 */}
+        {/* 출생연도 선택 */}
         <div className="space-y-2 pt-5">
-          <h3 className="h3 text-text-normal">생년월일</h3>
+          <h3 className="h3 text-text-normal">출생연도</h3>
           <div className="flex gap-2">
             <Controller
               name="birthYear"
@@ -335,42 +332,10 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
                     }))}
                     value={field.value}
                     onChange={field.onChange}
-                    placeholder="년"
+                    placeholder="연도 선택"
                   />
                 )
               }}
-            />
-            <Controller
-              name="birthMonth"
-              control={control}
-              rules={{ required: true }}
-              render={({ field }) => (
-                <Dropdown
-                  options={Array.from({ length: 12 }, (_, i) => ({
-                    label: `${i + 1}월`,
-                    value: `${i + 1}`.padStart(2, '0'),
-                  }))}
-                  value={field.value}
-                  onChange={field.onChange}
-                  placeholder="월"
-                />
-              )}
-            />
-            <Controller
-              name="birthDay"
-              control={control}
-              rules={{ required: true }}
-              render={({ field }) => (
-                <Dropdown
-                  options={Array.from({ length: 31 }, (_, i) => ({
-                    label: `${i + 1}일`,
-                    value: `${(i + 1).toString().padStart(2, '0')}`,
-                  }))}
-                  value={field.value}
-                  onChange={field.onChange}
-                  placeholder="일"
-                />
-              )}
             />
           </div>
         </div>
@@ -380,7 +345,7 @@ export const Credentials = ({ onComplete }: CredentialsProps) => {
         type="submit"
         variant="primary"
         size="lg"
-        className="mt-8 w-full"
+        className="mx-auto mt-8 w-full lg:w-[200px]"
         disabled={!isFormValid}
       >
         가입하기

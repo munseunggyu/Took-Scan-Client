@@ -1,7 +1,6 @@
-import { Icon } from '@tookscan/components'
-import { useModal } from '@tookscan/hooks'
+import { Icon, TermsModal } from '@tookscan/components'
 import clsx from 'clsx'
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 
 interface ConsentItemProps {
@@ -21,33 +20,11 @@ export const ConsentItem = ({
   onChange,
   disabled,
 }: ConsentItemProps) => {
-  const { openModal, closeModal, setFullScreen } = useModal()
   const { control } = useFormContext()
+  const [isOpen, setIsOpen] = useState(false)
 
   const openTermModal = () => {
-    setFullScreen(true)
-    openModal(
-      <div role="dialog" aria-labelledby="modal-title">
-        <h3 id="modal-title" className="h3 flex items-center px-5 py-4">
-          <span className="relative top-[1.5px] truncate">약관 상세</span>
-          <button type="button" className="ml-auto" onClick={closeModal}>
-            <Icon
-              id="close"
-              className="text-text-normal"
-              width={20}
-              height={20}
-            />
-          </button>
-        </h3>
-
-        <div className="my-8 flex h-[calc(100vh-118px)] flex-col gap-4 overflow-y-scroll px-4 text-[#504D4D]">
-          <div className="flex flex-col gap-2">
-            <span className="btn1">{title}</span>
-          </div>
-          <div className="body2 flex h-full flex-col gap-4">{content}</div>
-        </div>
-      </div>
-    )
+    setIsOpen(true)
   }
 
   return (
@@ -91,7 +68,7 @@ export const ConsentItem = ({
                   ></path>
                 </svg>
               </button>
-              <span className="text-text-normal caption1">
+              <span className="text-text-normal body3">
                 {required ? <span>[필수]</span> : <span>[선택]</span>} {title}
               </span>
             </label>
@@ -106,6 +83,13 @@ export const ConsentItem = ({
           />
         </button>
       </div>
+      <TermsModal
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        title="약관 상세"
+        subtitle={title}
+        content={content}
+      />
     </div>
   )
 }

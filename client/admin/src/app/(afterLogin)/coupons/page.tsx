@@ -90,9 +90,9 @@ export default function CouponPage() {
   const [isFilterOpen, setIsFilterOpen] = useState(false)
 
   useEffect(() => {
-    if (!couponOverviews?.data.page_info) return
+    if (!couponOverviews?.data?.page_info) return
     setPageInfo(
-      couponOverviews?.data.page_info ?? {
+      couponOverviews?.data?.page_info ?? {
         total_item: 0,
         total_page: 0,
         current_page: 1,
@@ -100,10 +100,10 @@ export default function CouponPage() {
       }
     )
     setCouponStatusCount({
-      ALL: couponOverviews?.data.total_count ?? 0,
-      WAITING: couponOverviews?.data.waiting_count ?? 0,
-      ACTIVE: couponOverviews?.data.active_count ?? 0,
-      INACTIVE: couponOverviews?.data.inactive_count ?? 0,
+      ALL: couponOverviews?.data?.total_count ?? 0,
+      WAITING: couponOverviews?.data?.waiting_count ?? 0,
+      ACTIVE: couponOverviews?.data?.active_count ?? 0,
+      INACTIVE: couponOverviews?.data?.inactive_count ?? 0,
     })
   }, [couponOverviews])
 
@@ -114,7 +114,7 @@ export default function CouponPage() {
   }
 
   const handleNewCoupon = () => {
-    openModal(<CreateCouponModal />)
+    openModal(<CreateCouponModal onClose={closeModal} />)
   }
 
   // 쿠폰 발급
@@ -149,7 +149,7 @@ export default function CouponPage() {
 
   return (
     <FormProvider {...methods}>
-      <div className="flex flex-1 flex-col bg-white p-6">
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col rounded-md bg-white p-6">
         <div className="mb-6">
           <div className="mb-6 flex gap-4">
             {couponStatusOptions.map((option) => (
@@ -230,7 +230,7 @@ export default function CouponPage() {
         ) : (
           <div className="flex-1">
             <DataTable
-              data={couponOverviews?.data.coupons ?? []}
+              data={couponOverviews?.data?.coupons ?? []}
               columns={CouponColumn({
                 handleOpenDetail,
                 handleOpenUsedList,
@@ -244,13 +244,15 @@ export default function CouponPage() {
         <div className="flex w-full items-center justify-between">
           <div></div>
           <Pagination
-            totalPages={pageInfo.total_page}
+            totalPages={pageInfo?.total_page ?? 0}
             currentPage={params.page ?? 1}
             onPageChange={(page: number): void => {
               setValue('page', page)
             }}
           />
-          <AdminButton onClick={handleNewCoupon}>쿠폰 등록</AdminButton>
+          <AdminButton className="mt-4" onClick={handleNewCoupon}>
+            쿠폰 등록
+          </AdminButton>
         </div>
       </div>
     </FormProvider>

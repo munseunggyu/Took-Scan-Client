@@ -9,7 +9,11 @@ import {
   useUpdateOrderHistory,
 } from '@/api'
 import { estimateOrderPrice } from '@/api/order/apis'
+import { AppliedCoupon } from '@/components'
+import { OneDayCard } from '@/components/Order/form'
 import type { Document, OrderDocuments, RecoveryOption } from '@/types'
+import { couponDiscountMessage } from '@/utils'
+import { Button, Divider } from '@tookscan/components'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
 import { useParams, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -24,8 +28,6 @@ import { useFullScreenModal } from '../_hooks/useFullScreenModal'
 import AddItemForm from './_components/form/AddItemForm'
 import type { ShippingInfoFormValues } from './_components/form/ShippingInfoForm'
 import ShippingInfoForm from './_components/form/ShippingInfoForm'
-import { DiscountCouponSection } from './_components/section/DiscountCouponSection'
-import { OneDayScanSection } from './_components/section/OneDayScanSection'
 import { OrderItemsSection } from './_components/section/OrderItemsSection'
 
 interface FormValues {
@@ -120,6 +122,7 @@ export default function OrderModificationForm() {
           delivery_price: 0,
           coupon_price: 0,
           payment_total: 0,
+          estimated_one_day_scan_price: 0,
         }
 
   const { mutate: cancelOrder } = useCancelOrder({
@@ -224,6 +227,8 @@ export default function OrderModificationForm() {
         recovery_option: item.recovery_option,
         recovery_price,
         page_price,
+        estimated_one_day_scan_price: one_day_scan_price,
+        estimated_ocr_price: ocr_price,
       },
     ]
     setValue('documents', updatedDocuments)
@@ -291,6 +296,8 @@ export default function OrderModificationForm() {
       recovery_option: item.recovery_option,
       recovery_price,
       page_price,
+      estimated_one_day_scan_price: one_day_scan_price,
+      estimated_ocr_price: ocr_price,
     }
 
     const updatedDocuments = [...currentDocuments]
@@ -349,9 +356,9 @@ export default function OrderModificationForm() {
       is_one_day_scan: hasOneDayScan,
       address: data.address,
       delivery_request:
-        (data.customDeliveryRequest || data.deliveryRequest === '선택안함'
-          ? ''
-          : data.deliveryRequest) || null,
+        data.customDeliveryRequest ||
+        (data.deliveryRequest === '선택안함' ? '' : data.deliveryRequest) ||
+        null,
     }
 
     updateOrder(updateData, {
@@ -364,7 +371,7 @@ export default function OrderModificationForm() {
   }
 
   return (
-    <div className="bg-black-100 pb-20">
+    <div className="bg-black-100 mb-20">
       <div className="mx-auto max-w-3xl bg-white">
         <div className="px-6 pt-8">
           <h1 className="text-text-normal text-2xl font-bold">
@@ -384,21 +391,70 @@ export default function OrderModificationForm() {
                 onAddItem={openAddItemModal}
                 onEditItem={handleEditItem}
               />
-              <OneDayScanSection />
-              <DiscountCouponSection order={orderData} />
+              <div className="my-6">
+                <OneDayCard
+                  estimated_one_day_scan_price={
+                    estimated?.estimated_one_day_scan_price || 0
+                  }
+                />
+              </div>
+              {orderData.coupon_name && (
+                <Divider size="md" className="bg-black-100 mx-[-24px] my-6" />
+              )}
+              <AppliedCoupon
+                name={orderData.coupon_name}
+                description={orderData.coupon_description}
+                start_date={orderData.coupon_start_date}
+                end_date={orderData.coupon_end_date}
+                discountMessage={couponDiscountMessage(
+                  orderData.coupon_type,
+                  orderData.coupon_price,
+                  orderData.coupon_percentage
+                )}
+                isOrderDetail
+              />
+              {orderData.coupon_name ? (
+                <Divider size="md" className="bg-black-100 mx-[-24px] my-6" />
+              ) : (
+                <div className="mb-8" />
+              )}
               <OrderPayment
                 order={{
                   ...orderData,
-                  ...estimated,
+                  documents_price: estimated?.documents_price || 0,
+                  cutting_price: estimated?.cutting_price || 0,
+                  one_day_scan_price: estimated?.one_day_scan_price || 0,
+                  delivery_price: estimated?.delivery_price || 0,
+                  coupon_price: estimated?.coupon_price || 0,
+                  payment_total: estimated?.payment_total || 0,
                   is_one_day_scan: isOneDayScan,
                 }}
               />
+            </div>
+            <div className="hidden justify-center gap-2 bg-white pt-5 lg:flex">
+              <Button
+                type="button"
+                className="w-[200px]"
+                variant="secondary"
+                onClick={() => router.push(`/profile/order/${orderId}`)}
+              >
+                취소
+              </Button>
+              <Button
+                type="submit"
+                variant="primary"
+                className="w-[200px]"
+                disabled={!formState.isValid}
+              >
+                수정
+              </Button>
             </div>
             <ActionButtons
               cancelText="취소"
               confirmText="수정"
               onCancel={() => router.push(`/profile/order/${orderId}`)}
               disabled={!formState.isValid}
+              className="lg:hidden"
             />
           </form>
         </FormProvider>

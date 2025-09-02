@@ -2,6 +2,7 @@
 
 import { useIsMobile } from '@tookscan/hooks'
 import { useState } from 'react'
+import Link from 'next/link'
 
 import { CopyButton } from '@/components/common/CopyButton'
 import delivery1 from './_assets/images/delivery1.svg'
@@ -62,7 +63,7 @@ const PrecautionsPage = () => {
   const renderContent = () => {
     if (activeTab === 'book') {
       return (
-        <div className="space-y-4">
+        <div className="space-y-4 bg-white">
           <div className="text-start">
             <h2 className="h2 text-blue-primary">
               안전한 스캔을 위해 꼭 지켜주세요.
@@ -134,7 +135,7 @@ const PrecautionsPage = () => {
               <CopyButton
                 textToCopy={fullAddressToCopy}
                 toastMessage="툭스캔 주소를 복사했어요"
-                className="btn2 text-text-alternative underline hover:text-blue-600"
+                className="btn1 text-text-alternative underline hover:text-blue-600"
               />
             </div>
             <div className="body2 mt-4 space-y-2 rounded-lg bg-white">
@@ -205,39 +206,57 @@ const PrecautionsPage = () => {
             imageAlt="편의점 택배 아이콘"
             listItems={deliveryPrecautions.convenienceStore}
           />
-
-          <div className="mt-6 grid grid-cols-2 gap-4">
-            <div className="flex flex-col items-center gap-1 rounded-md bg-blue-50 p-4">
+          <div>
+            <div className="flex flex-col items-center rounded-md bg-blue-50 p-4">
               <span className="bg-blue-primary caption2 rounded-md px-2 py-1 text-white">
                 GS25편의점
               </span>
               <p className="text-text-normal h3">반값택배</p>
               <p className="h2 text-text-normal">GS25 청라드림점</p>
-              <a
-                href="https://m.blog.naver.com/PostView.naver?blogId=tookscan&logNo=223873524949&navType=by"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn2 text-text-alternative inline-flex items-center justify-center hover:text-blue-600"
-              >
-                사용방법 알아보기
-                <Icon id="search" className="ml-1 h-3 w-3" />
-              </a>
             </div>
-            <div className="flex flex-col items-center gap-1 rounded-md bg-blue-50 p-4">
-              <span className="bg-blue-primary caption2 rounded-md px-2 py-1 text-white">
-                CU편의점
-              </span>
-              <p className="text-text-normal h3">알뜰택배</p>
-              <p className="h2 text-text-normal">CU 청라풍경채점</p>
-              <a
-                href="https://m.blog.naver.com/PostView.naver?blogId=tookscan&logNo=223873524949&navType=by"
+            <div className="mt-4 flex flex-row justify-between">
+              <p className="body2 text-gray-500">
+                책이 준비되면 아래 주소로 보내주세요.
+              </p>
+
+              <Link
+                href="https://www.cvsnet.co.kr/reservation-inquiry/slow/non-member/index.do"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn2 inline-flex items-center justify-center text-gray-500 hover:text-blue-600"
+                className="btn1 text-text-alternative underline"
               >
-                사용방법 알아보기
-                <Icon id="search" className="ml-1 h-3 w-3" />
-              </a>
+                택배 예약
+              </Link>
+            </div>
+            <div className="body2 mt-4 space-y-2 rounded-lg bg-white">
+              <div className="bg-black-50 flex items-start rounded-lg p-3">
+                <span className="text-text-alternative w-[86px] flex-shrink-0">
+                  점포명
+                </span>
+                <span className="text-text-normal">GS25 청라드림점</span>
+              </div>
+              <div className="bg-black-50 flex items-start rounded-lg p-3">
+                <span className="text-text-alternative w-[86px] flex-shrink-0">
+                  보낸사람
+                </span>
+                <span className="text-text-normal">본인 이름</span>
+              </div>
+              <div className="bg-black-50 flex items-start rounded-lg p-3">
+                <span className="text-text-alternative w-[86px] flex-shrink-0">
+                  받는사람
+                </span>
+                <span className="text-text-normal whitespace-pre-line">
+                  툭스캔 (본인 이름)
+                </span>
+              </div>
+              <div className="bg-black-50 flex items-start rounded-lg p-3">
+                <span className="text-text-alternative w-[86px] flex-shrink-0">
+                  연락처
+                </span>
+                <span className="text-text-normal whitespace-pre-line">
+                  010-2177-0130
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -246,12 +265,12 @@ const PrecautionsPage = () => {
   }
 
   return (
-    <div className="w-full px-6 py-8">
-      <div className="mb-4 flex justify-start">
+    <div className="w-full bg-white px-6 pb-[2.5rem] pt-4 lg:px-[2.5rem]">
+      <div className="mb-4 flex justify-start lg:justify-center">
         <div className="flex justify-start gap-3">
           <button
             onClick={() => setActiveTab('book')}
-            className={`btn2 rounded-full px-4 py-2 transition-all duration-300 ${
+            className={`btn2 lg:btn1 l rounded-full px-4 py-2 transition-all duration-300 lg:w-[16.5rem] ${
               activeTab === 'book'
                 ? 'border-blue-primary bg-blue-primary text-white'
                 : 'border-blue-primary text-blue-primary border bg-white'
@@ -261,7 +280,7 @@ const PrecautionsPage = () => {
           </button>
           <button
             onClick={() => setActiveTab('delivery')}
-            className={`btn2 rounded-full px-4 py-2 transition-all duration-300 ${
+            className={`btn2 lg:btn1 rounded-full px-4 py-2 transition-all duration-300 lg:w-[16.5rem] ${
               activeTab === 'delivery'
                 ? 'border-blue-primary bg-blue-primary text-white'
                 : 'border-blue-primary text-blue-primary border bg-white'

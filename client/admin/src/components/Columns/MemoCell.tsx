@@ -91,10 +91,11 @@ export const MemoCell = ({
       return { previousOrders, previousBriefs }
     },
     onSuccess: () => {
-      // 성공 시 모든 관련 쿼리 무효화
+      // 윈도우 호환성을 위해 모든 관련 쿼리 무효화
       queryClient.invalidateQueries({ queryKey: ['orders'] })
       queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
       queryClient.invalidateQueries({ queryKey: ['customers'] })
+      queryClient.invalidateQueries({ queryKey: ['statistics'] })
     },
     onError: (error, variables, context) => {
       console.error('Error updating order memo:', error)

@@ -32,8 +32,6 @@ export type SignupFormData = {
   confirmPassword: string
   gender: 'MALE' | 'FEMALE'
   birthYear: string
-  birthMonth: string
-  birthDay: string
 }
 
 interface JoinFormProps {
@@ -89,8 +87,6 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
       confirmPassword: '',
       gender: 'MALE',
       birthYear: '',
-      birthMonth: '',
-      birthDay: '',
     },
   })
 
@@ -123,10 +119,9 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
             onSuccess: (res) => {
               if (res.success) {
                 refetchAuth()
+                window.history.go(-2) // OAuth URL과 join 페이지를 히스토리에서 제거
                 window.location.replace('/join/success')
               }
-
-              showToast(res.error?.message ?? DEFAULT_ERROR_MESSAGE, 'error')
             },
             onError: (error) => {
               showToast(error?.error?.message ?? DEFAULT_ERROR_MESSAGE, 'error')
@@ -142,9 +137,6 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
   const handleStepTwoComplete = () => {
     const formData = methods.getValues()
 
-    // 생년월일을 yyyy-MM-dd 형태로 변환
-    const birthDate = `${formData.birthYear}-${formData.birthMonth}-${formData.birthDay}`
-
     const signUpPayload = {
       name: formData.username,
       serial_id: formData.serialId,
@@ -153,7 +145,7 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
       is_receive_email: formData.emailConsent || false,
       is_receive_sms: formData.smsConsent || false,
       gender: formData.gender as 'MALE' | 'FEMALE',
-      birth: birthDate,
+      birth: formData.birthYear,
     }
 
     signUpMutate(signUpPayload, {
@@ -162,7 +154,6 @@ export const JoinForm = ({ step, handleStep }: JoinFormProps) => {
           refetchAuth()
           window.location.replace('/join/success')
         }
-        showToast(res.error?.message ?? DEFAULT_ERROR_MESSAGE, 'error')
       },
       onError: (error) => {
         showToast(error?.error?.message ?? DEFAULT_ERROR_MESSAGE, 'error')

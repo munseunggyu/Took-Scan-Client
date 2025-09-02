@@ -65,7 +65,9 @@ export function CompleteOrderInfo({ order }: { order: OrderDetail }) {
                 {document.name} / {formatWon(document.page_count, false)}P /{' '}
                 {document.recovery_option === 'SPRING'
                   ? '스프링 제본'
-                  : restoreOptions.get(document.recovery_option)?.label}{' '}
+                  : restoreOptions().find(
+                      (option) => option.type === document.recovery_option
+                    )?.label}{' '}
                 / {document.is_ocr_enabled ? 'OCR 사용' : 'OCR 미사용'}
               </div>
             </li>

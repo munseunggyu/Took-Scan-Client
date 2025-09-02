@@ -70,6 +70,7 @@ export const DocumentsInfo = ({
             className="!text-[14px]"
             variant="secondary"
             size="sm"
+            disabled={!initialOrder}
             onClick={handleOpenOriginalOrder}
           >
             주문 신청서 원본
@@ -126,6 +127,10 @@ export const DocumentsInfo = ({
           {isShowPdf && (
             <>
               <div className={clsx(columnStyle, 'w-[200px]')}>PDF 파일</div>
+              <div className={clsx(columnStyle, 'w-[50px] text-center')}>
+                PDF
+                <br /> 업로드
+              </div>
             </>
           )}
           {isOrderChangeableStatus && (

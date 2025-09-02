@@ -7,7 +7,8 @@ export const AuthHeader = () => {
 
   const isJoinPage = pathname.includes('join')
   const isLoginPage = pathname.includes('auth/login')
-  const isIdFindPage = pathname.includes('id/find')
+  const isIdFindPage = pathname.includes('id')
+  const isIdFoundPage = pathname.includes('id/found')
   const isPwLoginPage = pathname.includes('password/login')
 
   const step = useSearchParams().get('step')
@@ -21,7 +22,7 @@ export const AuthHeader = () => {
     }
 
     if (isIdFindPage) {
-      return step === 'foundId'
+      return isIdFoundPage
         ? {
             firstLine: '아이디를 찾았어요!',
             secondLine: '이제 툭스캔을 시작해봐요',
@@ -65,7 +66,7 @@ export const AuthHeader = () => {
   if (isJoinPage) return null
 
   return (
-    <div className="btn1 mb-8 w-full space-y-2.5 px-6 pb-4 pt-8">
+    <div className="btn1 mb-8 w-full space-y-2.5 px-6 pb-4 pt-8 lg:p-10 lg:pb-0">
       <h1 className="title2">{title}</h1>
     </div>
   )

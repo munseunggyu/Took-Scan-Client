@@ -503,7 +503,7 @@ export const PrivacyContent = () => (
 )
 
 export const TermsContent = () => (
-  <div className="flex flex-col gap-4 p-4">
+  <div className="flex flex-col gap-4">
     <p className="body2">
       제1조 (목적) <br /> 본 약관은 툭스캔(이하 "사업자")이 제공하는 비대면 스캔
       서비스(이하 "서비스")의 이용과 관련하여 사업자와 이용자(이하 "고객") 간의
@@ -941,7 +941,7 @@ export const applyTerms1 = {
         </li>
         <li>
           실제 스캔 작업은 이용자의 요청 및 동의에 따라, 툭스캔이 사전 기준에
-          따라 선정한 제3의 수행자[빠른손]가 이용자의 위임을 받아 대리인의
+          따라 선정한 제3의 수행자[빠른발]가 이용자의 위임을 받아 대리인의
           자격으로 수행합니다. 툭스캔은 해당 수행자가 정해진 절차와 기준에 따라
           운영되도록 관리하며, 스캔 행위 및 그 결과물의 사용에 대한 법적 책임은
           이용자 본인에게 있습니다.

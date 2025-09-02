@@ -68,6 +68,8 @@ export interface OrderDocuments {
   recovery_option: RecoveryOption
   recovery_price: number
   is_ocr_enabled: boolean
+  estimated_one_day_scan_price: number
+  estimated_ocr_price: number
 }
 
 export interface OrderDetail {
@@ -78,6 +80,9 @@ export interface OrderDetail {
   coupon_percentage: null | number
   coupon_price: null | number
   coupon_type: null | CouponType
+  coupon_description: null | string
+  coupon_start_date: null | string
+  coupon_end_date: null | string
   customer_key: string
   cutting_price: number
   delivery_expiration_date: string
@@ -118,4 +123,6 @@ export interface Coupon {
   discount_price: number
   discount_percent: number
   expiration_date: string // ISO 8601 format (yyyy-MM-dd HH:mm)
+  start_date?: string
+  end_date?: string
 }

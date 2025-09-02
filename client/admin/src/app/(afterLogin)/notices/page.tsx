@@ -82,9 +82,9 @@ const NoticeViewsPage = () => {
   const totalCount = data?.data?.page_info?.total_item || 0
 
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col">
       {/* 검색 및 필터 영역 */}
-      <div className="flex flex-col gap-4 rounded-2xl bg-white p-4">
+      <div className="flex flex-col gap-4 rounded-md bg-white p-4">
         {/* 검색 및 기간 필터 */}
         <div className="mb-6">
           <FormProvider {...methods}>
@@ -99,7 +99,6 @@ const NoticeViewsPage = () => {
               searchQuery={searchParams.get('search') || ''}
               startDate={searchParams.get('startDate') || null}
               endDate={searchParams.get('endDate') || null}
-
               onSearch={onSearch}
               onReset={onReset}
             />

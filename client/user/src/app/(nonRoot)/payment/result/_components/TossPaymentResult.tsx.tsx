@@ -115,16 +115,16 @@ export const TossPaymentResult = ({
 
   if (isPending)
     return (
-      <div className="bg-blue-secondary flex h-[calc(100vh-64px)] flex-col" />
+      <div className="bg-blue-secondary flex h-[calc(100vh-64px)] flex-col lg:h-max" />
     )
 
   if (data && data.data.payment_result === false)
     return (
-      <div className="bg-blue-secondary flex h-[calc(100vh-64px)] flex-col items-center justify-between">
-        <div className="px-6 pb-[50px] pt-8">
-          <div className="w-[335px] rounded-b-2xl rounded-t-[4px] bg-white px-5 py-6 text-center shadow-md">
+      <div className="bg-blue-secondary flex h-[calc(100vh-64px)] flex-col items-center justify-between lg:h-max lg:bg-transparent">
+        <div className="w-full px-6 pb-[50px] pt-8">
+          <div className="w-[335px] rounded-b-2xl rounded-t-[4px] bg-white px-5 py-6 text-center shadow-md lg:w-full lg:shadow-none">
             <h1 className="title2 mb-2 text-[#111]">결제 실패</h1>
-            <p className="text-error text-base font-semibold">
+            <p className="text-error body1">
               결제가 정상적으로 처리되지 않았습니다.
             </p>
             <Image
@@ -161,19 +161,19 @@ export const TossPaymentResult = ({
             </div>
           </div>
 
-          <div className="rounded-b-[4px] rounded-t-2xl border-t border-dashed border-t-[#d8d8d8] bg-white py-5 shadow-xl">
+          <div className="rounded-b-[4px] rounded-t-2xl border-t border-dashed border-t-[#d8d8d8] bg-white py-5 shadow-xl lg:rounded-none lg:shadow-none">
             <p className="btn1 text-black-500 text-center">
               일시적인 오류로 인해 결제가 완료되지 않았습니다. <br /> 문제가
               계속될 경우, 툭스캔 고객센터로 문의해 주세요.
             </p>
           </div>
         </div>
-        <div className="w-full px-6 py-5">
+        <div className="flex w-full flex-col justify-center gap-3 px-6 py-5 lg:flex-row-reverse lg:gap-2">
           <Button
             variant="primary"
             size="md"
             onClick={handlePayment}
-            className="mb-3 w-full"
+            className="w-full lg:w-[200px]"
           >
             다시 결제하기
           </Button>
@@ -183,7 +183,7 @@ export const TossPaymentResult = ({
             onClick={() =>
               window.open('https://pf.kakao.com/_uxixexln/chat', '_blank')
             }
-            className="w-full"
+            className="w-full lg:w-[200px]"
           >
             고객센터 문의
           </Button>
@@ -193,11 +193,11 @@ export const TossPaymentResult = ({
 
   if (isSuccess)
     return (
-      <div className="bg-blue-secondary flex h-[calc(100vh-64px)] flex-col items-center justify-between">
-        <div className="px-6 pb-[50px] pt-8">
-          <div className="w-[335px] rounded-b-2xl rounded-t-[4px] bg-white px-5 py-6 text-center shadow-md">
+      <div className="bg-blue-secondary flex h-[calc(100vh-64px)] flex-col items-center justify-between lg:h-max lg:bg-transparent">
+        <div className="px-6 pb-[50px] pt-8 lg:w-full">
+          <div className="w-[335px] rounded-b-2xl rounded-t-[4px] bg-white px-5 py-6 text-center shadow-md lg:w-full lg:shadow-none">
             <h1 className="title2 mb-2 text-[#111]">결제 완료</h1>
-            <p className="text-base font-semibold text-[#5592FC]">
+            <p className="body1 text-[#5592FC]">
               툭스캔의 비대면 스캔 서비스가 시작됩니다!
             </p>
             <Image
@@ -240,18 +240,18 @@ export const TossPaymentResult = ({
             </div>
           </div>
 
-          <div className="rounded-b-[4px] rounded-t-2xl border-t border-dashed border-t-[#d8d8d8] bg-white py-5 shadow-xl">
+          <div className="rounded-b-[4px] rounded-t-2xl border-t border-dashed border-t-[#d8d8d8] bg-white py-5 shadow-xl lg:rounded-none lg:shadow-none">
             <p className="btn1 text-black-500 text-center">
               열심히 스캔해서 배송해드릴게요!
             </p>
           </div>
         </div>
-        <div className="w-full px-6 py-5">
+        <div className="flex w-full flex-col justify-center gap-3 px-6 py-5 lg:flex-row-reverse lg:gap-2">
           <Button
             variant="primary"
             size="md"
             onClick={() => router.replace(`/profile/order/${orderId}`)}
-            className="mb-3 w-full"
+            className="w-full lg:w-[200px]"
           >
             주문 상세 보기
           </Button>
@@ -259,7 +259,7 @@ export const TossPaymentResult = ({
             variant="secondary"
             size="md"
             onClick={() => router.replace('/')}
-            className="w-full"
+            className="w-full lg:w-[200px]"
           >
             홈으로 이동
           </Button>

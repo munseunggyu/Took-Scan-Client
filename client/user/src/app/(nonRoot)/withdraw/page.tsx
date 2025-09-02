@@ -3,8 +3,10 @@
 import { getOrderList } from '@/api/order/apis'
 import { Button, Checkbox, Icon } from '@tookscan/components'
 import { useBottomSheet, useToast } from '@tookscan/hooks'
+import { useDevice } from '@/components/common/DeviceProvider'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { useRouter } from 'next/navigation'
 import { AllowModal } from '../../../components/Withdraw/AllowModal'
 import { OrderCancelModal } from '../../../components/Withdraw/OrderCancelModal'
 import { WithdrawNotAllowedModal } from '../../../components/Withdraw/WithdrawNotAllowedModal'
@@ -25,11 +27,23 @@ export default function WithdrawPage() {
   const [mounted, setMounted] = useState(false)
   const { open: openSheet, close: closeSheet } = useBottomSheet()
   const { showToast } = useToast()
+  const { isMobile } = useDevice()
+  const router = useRouter()
 
   useEffect(() => {
     setMounted(true)
     return () => setMounted(false)
   }, [])
+
+  // PC일 때는 withdraw-pc 페이지로 리다이렉트
+  useEffect(() => {
+    if (mounted && !isMobile) {
+      router.push('/withdraw/withdraw-pc')
+    }
+  }, [mounted, isMobile, router])
+
+  // PC일 때는 아무것도 렌더링하지 않음
+  if (!mounted || !isMobile) return null
 
   const handleReasonChange = (reason: string) => {
     if (selectedReasons.includes(reason)) {
@@ -240,7 +254,7 @@ export default function WithdrawPage() {
               <li>소비자 불만 및 분쟁 처리 기록: 3년 </li>
               <li>결제 및 환불 관련 기록: 5년</li>
               <li>서비스 보안 및 시스템 로그: 3개월 (통신비밀보호법)</li>
-              <li>스캔 파일: 서비스 완료일 기준 7일 이후 자동 삭제</li>
+              <li>스캔 파일: 서비스 완료일 기준 14일 이후 자동 삭제</li>
               <li>
                 워터마크: 툭스캔은 불법 복제 및 유포 방지를 위해 워터마크(식별용
                 코드)가 삽입될 수 있으며,이 정보는 탈퇴 이후에도 추적 목적에
@@ -282,6 +296,5 @@ export default function WithdrawPage() {
     </div>
   )
 
-  if (!mounted) return null
   return createPortal(modalContent, document.body)
 }

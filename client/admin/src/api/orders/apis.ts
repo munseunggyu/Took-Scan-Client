@@ -3,6 +3,7 @@
 import { httpInstance } from '@tookscan/config'
 import type { Common, OrderStatus, PageInfo, ScanStatus } from '@tookscan/types'
 import type {
+  GetPdfUploadStatusRes,
   MappedOrderSummaries,
   OrderBriefsRes,
   OrderDeliveryRes,
@@ -16,6 +17,7 @@ import type {
   PaymentRes,
   PdfResponse,
   PostPaymentInfoPayload,
+  PostUploadRes,
   RealDocument,
   StaticSummaryRes,
 } from '.'
@@ -146,6 +148,11 @@ export const getOrderOverviews = async ({
   sort,
   direction,
   orderStatus,
+  isInProgress,
+  isOneDayScan,
+  hasRecoveryOption,
+  isAsInProgress,
+  customerKey,
 }: OrderSearchType): Promise<OrderOverViewRes> => {
   const response = await httpInstance.get('admins/orders/overviews', {
     searchParams: {
@@ -158,6 +165,15 @@ export const getOrderOverviews = async ({
       ...(sort && { sort: sort }),
       ...(direction && { direction: direction }),
       ...(orderStatus && { 'order-status': orderStatus }),
+      ...(isInProgress !== undefined && { 'is-in-progress': isInProgress }),
+      ...(isOneDayScan !== undefined && { 'is-one-day-scan': isOneDayScan }),
+      ...(hasRecoveryOption !== undefined && {
+        'has-recovery-option': hasRecoveryOption,
+      }),
+      ...(isAsInProgress !== undefined && {
+        'is-as-in-progress': isAsInProgress,
+      }),
+      ...(customerKey && { 'customer-key': customerKey }),
     },
   })
   return response.json()
@@ -242,18 +258,20 @@ export const getPdf = async (documentId: string): Promise<PdfResponse> => {
 }
 
 // 수동 파일 등록
-export const manualPdf = async (documentId: string, files: File[]) => {
-  const formData = new FormData()
-
-  // 여러 파일을 FormData에 추가
-  files.forEach((file) => {
-    formData.append(`files`, file)
-  })
-
+export const manualPdf = async (
+  documentId: string,
+  file_names: string[]
+): Promise<
+  Common<{
+    uploads: PostUploadRes[]
+  }>
+> => {
   const response = await httpInstance.post(
     `admins/documents/${documentId}/pdfs`,
     {
-      body: formData,
+      json: {
+        file_names,
+      },
     }
   )
   if (!response.ok) {
@@ -261,6 +279,80 @@ export const manualPdf = async (documentId: string, files: File[]) => {
     throw error
   }
 
+  return response.json()
+}
+
+// presigned url 요청
+export const putPresignedUrl = async (
+  upload: PostUploadRes,
+  file: File,
+  onProgress?: (progress: number) => void
+) => {
+  try {
+    // Presigned URL에서 제공받은 헤더만 사용 (서버에서 생성한 헤더와 정확히 일치해야 함)
+    const headers: Record<string, string> = {}
+
+    // 서버에서 제공한 헤더들을 그대로 사용
+    Object.entries(upload.headers).forEach(([key, value]) => {
+      headers[key] = value
+    })
+
+    // XMLHttpRequest를 사용하여 업로드 진행률 추적
+    return new Promise<Response>((resolve, reject) => {
+      const xhr = new XMLHttpRequest()
+
+      // 업로드 진행률 이벤트 리스너
+      xhr.upload.addEventListener('progress', (event) => {
+        if (event.lengthComputable) {
+          const progress = Math.round((event.loaded / event.total) * 100)
+          onProgress?.(progress)
+        }
+      })
+
+      // 요청 완료 이벤트 리스너
+      xhr.addEventListener('load', () => {
+        const response = new Response(xhr.response, {
+          status: xhr.status,
+          statusText: xhr.statusText,
+        })
+        resolve(response)
+      })
+
+      // 에러 이벤트 리스너
+      xhr.addEventListener('error', () => {
+        reject(new Error('업로드 실패'))
+      })
+
+      // 요청 설정
+      xhr.open('PUT', upload.url)
+
+      // 헤더 설정
+      Object.entries(headers).forEach(([key, value]) => {
+        xhr.setRequestHeader(key, value)
+      })
+
+      // 업로드 시작
+      xhr.send(file)
+    })
+  } catch (error) {
+    console.error('presigned URL 업로드 실패:', error)
+    throw error
+  }
+}
+
+// 관리자 PDF 업로드 상태 조회
+export const getPdfUploadStatus = async (
+  pdfId: string
+): Promise<Common<GetPdfUploadStatusRes>> => {
+  const response = await httpInstance.get(
+    `admins/orders/documents/pdfs/${pdfId}/upload-status`
+  )
+  return response.json()
+}
+
+// 관리자 PDF 다운로드
+export const downloadPdf = async (documentId: string): Promise<void> => {
+  const response = await httpInstance.get(`admins/documents/${documentId}/pdfs`)
   return response.json()
 }
 
@@ -636,19 +728,11 @@ export const cancelOrders = async (
   }
 }> => {
   const response = await httpInstance.patch('admins/orders/cancel', {
-    json: { order_ids: orderIds.map((id) => parseInt(id, 10)) },
+    json: {
+      orderIds: orderIds,
+    },
   })
-
-  const result = (await response.json()) as {
-    success: boolean
-    data: object
-    error?: {
-      code: number
-      message: string
-    }
-  }
-
-  return result
+  return response.json()
 }
 
 // 주문 상태 변경 - 결제요청 (업체도착 → 결제대기)

@@ -2,6 +2,8 @@ import { Icon, Tag } from '@tookscan/components'
 import type { OrderStatus } from '@tookscan/types'
 import clsx from 'clsx'
 import Link from 'next/link'
+import { useQueryClient } from '@tanstack/react-query'
+import { orderKeys } from '@/api/orders/keys'
 
 interface WorkStatusButtonProps {
   iconId: string
@@ -16,6 +18,8 @@ export const WorkStatusButton = ({
   children,
   status,
 }: WorkStatusButtonProps) => {
+  const queryClient = useQueryClient()
+
   // 특별한 상태들에 대한 URL 생성
   const getHref = () => {
     if (!status) {
@@ -26,20 +30,27 @@ export const WorkStatusButton = ({
       return '/orders/list'
     }
 
-    // if (status === 'ALL_COMPLETED') {
-    //   return '/orders/list?order-status=completed'
-    // }
+    // 모든 상태는 기본 URL로 이동하고, page.tsx에서 자동 필터링
+    return '/orders/list'
+  }
 
-    if (status === 'CANCEL') {
-      return '/orders/list?order-status=completed&completed-tab=CANCEL'
+  const handleClick = () => {
+    // order 도메인 쿼리들 (계층적 무효화)
+    queryClient.invalidateQueries({ queryKey: orderKeys.all })
+    // 다른 도메인 쿼리들 (개별 무효화)
+    queryClient.invalidateQueries({ queryKey: ['customers'] })
+    queryClient.invalidateQueries({ queryKey: ['statistics'] })
+
+    // 상태 정보를 sessionStorage에 저장하여 page.tsx에서 읽을 수 있도록 함
+    if (status) {
+      sessionStorage.setItem('selectedOrderStatus', status)
     }
-
-    return `/orders/list?order-status=${status}`
   }
 
   return (
     <Link
       href={getHref()}
+      onClick={handleClick}
       className="hover:bg-blue-pressed relative flex w-24 flex-col items-center justify-center gap-3 rounded-2xl p-4 transition-colors duration-300"
     >
       <Icon

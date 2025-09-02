@@ -31,7 +31,7 @@ export const FoundUserInfo = () => {
   }, [router])
 
   return (
-    <div className="px-6 py-1">
+    <div className="py-1">
       <div className="h3 mb-4">계정정보</div>
       <div className="space-y-2">
         <div className="bg-black-50 body2 flex gap-2 rounded-md p-3">

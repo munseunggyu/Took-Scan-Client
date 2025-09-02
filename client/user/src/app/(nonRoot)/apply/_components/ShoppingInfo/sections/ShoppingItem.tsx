@@ -1,6 +1,6 @@
 'use client'
 
-import type { OrderDocuments } from '@/types/order'
+import type { EstimateOrderDocumentPrice } from '@tookscan/api/order'
 import { Checkbox, Divider, Icon } from '@tookscan/components'
 import type { Books } from '@tookscan/types'
 import { formatWon, restoreOptions } from '@tookscan/utils'
@@ -9,13 +9,15 @@ import { usePathname, useRouter } from 'next/navigation'
 interface Props {
   book: Books
   toggleBookChecked: (id: string) => void
-  documentsPriceData: OrderDocuments
+  documentsPriceData: EstimateOrderDocumentPrice
+  onRemoveBook: (id: string) => void
 }
 
 export const ShoppingItem = ({
   book,
   toggleBookChecked,
   documentsPriceData,
+  onRemoveBook,
 }: Props) => {
   const router = useRouter()
   const pathName = usePathname()
@@ -46,6 +48,24 @@ export const ShoppingItem = ({
             id="icongraphy"
           />
         </button>
+        <button
+          type="button"
+          onClick={() => onRemoveBook(book.id ?? '')}
+          aria-label="삭제"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            fill="none"
+            viewBox="0 0 16 16"
+          >
+            <path
+              fill="#838A94"
+              d="M11.574 3.574a.6.6 0 0 1 .849.849L8.847 7.998l3.576 3.576.041.046a.6.6 0 0 1-.844.844l-.046-.041-3.576-3.576-3.575 3.576a.6.6 0 1 1-.849-.849L7.15 7.998 3.574 4.423l-.041-.046a.6.6 0 0 1 .844-.844l.046.041L7.998 7.15z"
+            ></path>
+          </svg>
+        </button>
       </div>
       <Divider />
       <ul className="text-text-alternative body2 list-none p-0 [&>li]:flex [&>li]:justify-between">
@@ -55,7 +75,12 @@ export const ShoppingItem = ({
         </li>
         <li>
           <span>
-            복원 옵션: {restoreOptions.get(book.restoreOption ?? '')?.label}
+            복원 옵션:{' '}
+            {
+              restoreOptions().find(
+                (option) => option.type === book.restoreOption
+              )?.label
+            }
           </span>
           <span>+{formatWon(recoveryPrice)}</span>
         </li>

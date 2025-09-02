@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { TookProfile1 } from '../_assets/image/tookprofile'
 import { TookProfile2 } from '../_assets/image/tookprofile2'
 import { TookProfile3 } from '../_assets/image/tookprofile3'
@@ -23,7 +23,7 @@ const testimonials = [
   {
     id: 3,
     name: '이*연',
-    role: ' 직장인, 취미서적 위주',
+    role: '직장인, 취미서적 위주',
     content:
       '사이트에서 주문을 바로 수정할 수 있어 편했어요. \n 원하는 걸 정확히 챙겨주는 느낌이었습니다.',
   },
@@ -110,18 +110,14 @@ export default function RecordSection() {
   }
 
   return (
-    <section className="flex w-full justify-center bg-[#DBE9FF] px-6 py-14">
+    <section className="flex w-full justify-center bg-[#B5D5FF] px-6 py-14">
       <div className="w-full">
         <div className="mb-8 text-center">
-          <h2 className="text-[1.75rem] font-bold">
-            툭스캔,
-            <br />
-            써보니까 어땠나요?
-          </h2>
+          <h2 className="text-[1.75rem] font-bold">툭스캔 후기</h2>
         </div>
 
         <div
-          className="relative mb-8 w-full overflow-hidden rounded-2xl bg-white"
+          className="relative mx-auto mb-8 w-full max-w-[37.5rem] justify-center overflow-hidden rounded-2xl bg-white"
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}

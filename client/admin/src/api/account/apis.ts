@@ -77,9 +77,7 @@ export const putUserDetail = async (
     json: {
       ...userData,
       birth:
-        userData.birth && userData.birth !== ' - '
-          ? userData.birth.split('.')?.join('-')
-          : null,
+        !userData?.birth || userData?.birth === ' - ' ? null : userData?.birth,
     },
   })
   if (!response.ok) {

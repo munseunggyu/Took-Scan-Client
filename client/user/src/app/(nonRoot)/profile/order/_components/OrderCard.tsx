@@ -140,7 +140,7 @@ export const OrderCard = ({ data, customerKey }: OrderCardProps) => {
             amountClass="text-error"
             messageColor="red"
             message={
-              <span className="caption2 text-error self-center">
+              <span className="caption1 text-error self-center">
                 {data.delivery_expiration_date} 까지 책을 꼭 보내주세요!
               </span>
             }
@@ -153,9 +153,12 @@ export const OrderCard = ({ data, customerKey }: OrderCardProps) => {
             amount={data.payment_total}
             amountClass="text-error"
             messageColor="blue"
+            isTwoLine
             message={
-              <span className="caption2 self-center text-[#3550FF]">
-                보내주신 책이 툭스캔 사무실에 잘 도착했어요.
+              <span className="caption1 self-center text-[#3550FF]">
+                <span className="btn2">
+                  보내주신 책이 툭스캔 사무실에 잘 도착했어요.
+                </span>
                 <br />
                 책을 확인하고 견적 금액을 보내드릴 예정이니, 조금만
                 기다려주세요!
@@ -170,7 +173,7 @@ export const OrderCard = ({ data, customerKey }: OrderCardProps) => {
               {formatWon(data.payment_total)} 결제 하기
             </Button>
             <StatusMessage color="red">
-              <span className="caption2 text-error self-center">
+              <span className="caption1 text-error self-center">
                 {data.payment_expiration_date} 까지 꼭 결제해주세요!
               </span>
             </StatusMessage>
@@ -272,7 +275,9 @@ export const OrderCard = ({ data, customerKey }: OrderCardProps) => {
               {document.name} / {formatWon(document.page_count, false)}P /{' '}
               {document.recovery_option === 'SPRING'
                 ? '스프링 제본'
-                : restoreOptions.get(document.recovery_option)?.label}{' '}
+                : restoreOptions().find(
+                    (option) => option.type === document.recovery_option
+                  )?.label}{' '}
               / {document.is_ocr_enabled ? 'OCR 사용' : 'OCR 미사용'}
             </div>
           </li>

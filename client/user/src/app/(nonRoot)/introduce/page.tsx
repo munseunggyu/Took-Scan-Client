@@ -1,18 +1,19 @@
-import {
-  CtaSection,
-  FeatureSection,
-  PricingSection,
-  ReviewSection,
-} from './_components'
+import { CtaSection, FeatureSection, ReviewSection } from './_components'
 
 const IntroducePage = () => {
   return (
     <>
-      <FeatureSection />
+      <div className="w-full">
+        <FeatureSection />
+      </div>
 
-      <PricingSection />
-      <ReviewSection />
-      <CtaSection />
+      <div className="w-full">
+        <ReviewSection />
+      </div>
+
+      <div className="w-full">
+        <CtaSection />
+      </div>
     </>
   )
 }

@@ -1,0 +1,53 @@
+name: Deploy to Vercel
+
+on:
+  release:
+    types: [published]
+    branches: [live]
+
+jobs:
+  deploy-user:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+        with:
+          ref: live
+      - name: Setup Node.js
+        uses: actions/setup-node@v1
+        with:
+          node-version: 22.14.0
+      - name: Install pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 9.15.4
+      - name: Install dependencies
+        run: pnpm install
+      - name: Deploy user to Vercel
+        run: npx vercel --token ${{ secrets.VERCEL_TOKEN }} --prod
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID_USER_PROD }}
+
+  deploy-admin:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+        with:
+          ref: live
+      - name: Setup Node.js
+        uses: actions/setup-node@v1
+        with:
+          node-version: 22.14.0
+      - name: Install pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 9.15.4
+      - name: Install dependencies
+        run: pnpm install
+      - name: Deploy admin to Vercel
+        run: npx vercel --token ${{ secrets.VERCEL_TOKEN }} --prod
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID_ADMIN_PROD }}

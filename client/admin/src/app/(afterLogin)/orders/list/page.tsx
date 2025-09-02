@@ -1,6 +1,7 @@
 'use client'
 import { exportDeliveries, uploadTrackingNumbers } from '@/api/delivery'
 import { cancelOrders } from '@/api/orders/apis'
+import { orderKeys } from '@/api/orders/keys'
 import {
   usePostCompanyArrived,
   usePostRecoveryCompleted,
@@ -75,15 +76,8 @@ const OrderViewsPage = () => {
   const customerName = urlSearchParams.get('name')
   const isAsInProgress = urlSearchParams.get('is_as_in_progress')
 
-  // URL 파라미터가 있으면 검색 파라미터에 추가
-  const finalSearchParams = {
-    ...searchParams,
-    ...(customerId && { customerId }),
-    ...(customerName && { name: customerName }),
-    ...(isAsInProgress && { isAsInProgress: isAsInProgress === 'true' }),
-  }
-
-  const { data, isLoading } = useGetOrderOverviews(finalSearchParams)
+  // finalSearchParams는 상태 선언 이후에 계산해야 함
+  // const finalSearchParams는 아래 상태 선언 이후로 이동
   const { openModal, closeModal } = useModal()
   const queryClient = useQueryClient()
 
@@ -177,9 +171,11 @@ const OrderViewsPage = () => {
       return cancelOrders(orderIds)
     },
     onSuccess: () => {
-      // 주문 목록과 홈 화면 통계 모두 무효화
-      queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
-      queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+      // order 도메인 쿼리들 (계층적 무효화)
+      queryClient.invalidateQueries({ queryKey: orderKeys.all })
+      // 다른 도메인 쿼리들 (개별 무효화)
+      queryClient.invalidateQueries({ queryKey: ['customers'] })
+      queryClient.invalidateQueries({ queryKey: ['statistics'] })
       setSelectedOrders([])
       closeModal()
     },
@@ -192,7 +188,41 @@ const OrderViewsPage = () => {
   const completedTabParam = useSearchParams().get('completed-tab')
 
   useEffect(() => {
-    if (orderStatus) {
+    // sessionStorage에서 WorkStatusButton에서 전달받은 상태 정보 확인
+    const selectedStatus = sessionStorage.getItem('selectedOrderStatus')
+
+    if (selectedStatus) {
+      // sessionStorage에서 상태 정보를 읽어서 자동으로 필터링 적용
+      const status = selectedStatus as OrderStatus
+
+      if (status === 'ALL_COMPLETED') {
+        setOrderStatusFilter('completed')
+        // 작업완료는 완료 탭의 전체로 이동
+        setCompletedTab('')
+      } else if (status === 'CANCEL') {
+        setOrderStatusFilter('completed')
+        // 주문취소는 완료 탭의 주문취소로 이동
+        setCompletedTab('CANCEL')
+      } else if (
+        [
+          'APPLY_COMPLETED',
+          'COMPANY_ARRIVED',
+          'PAYMENT_WAITING',
+          'PAYMENT_COMPLETED',
+          'SCAN_IN_PROGRESS',
+          'SCAN_COMPLETED',
+          'RECOVERY_IN_PROGRESS',
+          'POST_WAITING',
+        ].includes(status)
+      ) {
+        setOrderStatusFilter('inProgress')
+        setInProgressTab(status)
+      }
+
+      // 사용 후 sessionStorage에서 제거
+      sessionStorage.removeItem('selectedOrderStatus')
+    } else if (orderStatus) {
+      // 기존 URL 파라미터 처리 로직
       const newSearchParams: Record<string, string> = {
         orderStatus: orderStatus as OrderStatus,
       }
@@ -213,12 +243,54 @@ const OrderViewsPage = () => {
         setOrderStatusFilter('completed')
         // 주문취소는 완료 탭의 주문취소로 이동
         setCompletedTab('CANCEL')
-      } else {
+      } else if (
+        [
+          'APPLY_COMPLETED',
+          'COMPANY_ARRIVED',
+          'PAYMENT_WAITING',
+          'PAYMENT_COMPLETED',
+          'SCAN_IN_PROGRESS',
+          'SCAN_COMPLETED',
+          'RECOVERY_IN_PROGRESS',
+          'POST_WAITING',
+        ].includes(orderStatus)
+      ) {
         setOrderStatusFilter('inProgress')
         setInProgressTab(orderStatus)
+      } else {
+        // 기타 상태들
+        setOrderStatusFilter('all')
+        setInProgressTab('')
+        setCompletedTab('')
       }
     }
   }, [orderStatus, setSearchParams, completedTabParam])
+
+  // 윈도우 환경에서의 쿼리 무효화를 위한 useEffect (컴포넌트 마운트 시 한 번만)
+  useEffect(() => {
+    // 컴포넌트 마운트 시 초기 쿼리 무효화
+    const invalidateQueries = () => {
+      // order 도메인 쿼리들 (계층적 무효화)
+      queryClient.invalidateQueries({ queryKey: orderKeys.all })
+      // 다른 도메인 쿼리들 (개별 무효화)
+      queryClient.invalidateQueries({ queryKey: ['customers'] })
+      queryClient.invalidateQueries({ queryKey: ['statistics'] })
+    }
+
+    // 윈도우 환경에서도 즉시 반영되도록 설정
+    invalidateQueries()
+
+    // 윈도우 환경에서 포커스 시 쿼리 무효화 (선택사항)
+    const handleFocus = () => {
+      invalidateQueries()
+    }
+
+    window.addEventListener('focus', handleFocus)
+
+    return () => {
+      window.removeEventListener('focus', handleFocus)
+    }
+  }, [queryClient])
 
   const onSearch = (params: {
     searchType: string
@@ -262,69 +334,102 @@ const OrderViewsPage = () => {
     setIsFilterOpen(false)
   }
 
-  const restoreData = data?.data
-
   // 상태별 카운트 계산
-  const getStatusCounts = () => {
-    if (!restoreData?.orders)
+
+  const getStatusCounts = (
+    restoreData:
+      | {
+          orders_info?: {
+            overall_total_count?: number
+            overall_in_progress_count?: number
+            overall_completed_count?: number
+            apply_completed_count?: number
+            company_arrived_count?: number
+            payment_waiting_count?: number
+            payment_completed_count?: number
+            scan_in_progress_count?: number
+            scan_completed_count?: number
+            recovery_in_progress_count?: number
+            post_waiting_count?: number
+            cancel_count?: number
+          }
+          orders?: OrderOverView[]
+        }
+      | undefined,
+    isLoading: boolean,
+    previousCounts: {
+      total: number
+      inProgress: number
+      completed: number
+      inProgressDetail: Record<string, number>
+      completedDetail: Record<string, number>
+    } | null
+  ) => {
+    // 로딩 중이고 이전 데이터가 있으면 이전 데이터 유지 (깜빡임 방지)
+    if (isLoading && previousCounts && !restoreData?.orders_info) {
+      return previousCounts
+    }
+
+    // 데이터가 없으면 0 반환
+
+    if (!restoreData?.orders_info) {
       return {
+        total: 0,
         inProgress: 0,
         completed: 0,
         inProgressDetail: {},
         completedDetail: {},
       }
+    }
 
-    const inProgressStatuses = [
-      'APPLY_COMPLETED',
-      'COMPANY_ARRIVED',
-      'PAYMENT_WAITING',
-      'PAYMENT_COMPLETED',
-      'SCAN_IN_PROGRESS',
-      'SCAN_COMPLETED',
-      'RECOVERY_IN_PROGRESS',
-      'POST_WAITING',
-    ]
 
-    const inProgressCount = restoreData.orders.filter((order) =>
-      inProgressStatuses.includes(order.order_status)
-    ).length
+    // API에서 받은 overall 카운트 사용 (필터링과 무관한 전체 개수)
+    const totalCount = restoreData.orders_info.overall_total_count || 0
 
-    // 완료 상태 세분화 계산
-    const allCompletedOrders = restoreData.orders.filter(
-      (order) => order.order_status === 'ALL_COMPLETED'
+    const inProgressCount =
+      restoreData.orders_info.overall_in_progress_count || 0
+    const completedCount = restoreData.orders_info.overall_completed_count || 0
+
+    // 진행중 상세 카운트 - API 응답값 사용
+    const inProgressDetail: Record<string, number> = {
+      APPLY_COMPLETED: restoreData.orders_info.apply_completed_count || 0,
+      COMPANY_ARRIVED: restoreData.orders_info.company_arrived_count || 0,
+      PAYMENT_WAITING: restoreData.orders_info.payment_waiting_count || 0,
+      PAYMENT_COMPLETED: restoreData.orders_info.payment_completed_count || 0,
+      SCAN_IN_PROGRESS: restoreData.orders_info.scan_in_progress_count || 0,
+      SCAN_COMPLETED: restoreData.orders_info.scan_completed_count || 0,
+      RECOVERY_IN_PROGRESS:
+        restoreData.orders_info.recovery_in_progress_count || 0,
+      POST_WAITING: restoreData.orders_info.post_waiting_count || 0,
+    }
+
+
+    // 완료 상세 카운트 - API 응답값 사용
+    const completedDetail: Record<string, number> = {
+      FILE_COMPLETED: 0, // API에서 제공하지 않으므로 계산 필요
+      DELIVERY_COMPLETED: 0, // API에서 제공하지 않으므로 계산 필요
+      CANCEL: restoreData.orders_info.cancel_count || 0,
+    }
+
+    // ALL_COMPLETED 주문들을 파일/택배 완료로 분류 (여전히 계산 필요)
+    const allCompletedOrders = (restoreData.orders ?? []).filter(
+      (order: OrderOverView) => order.order_status === 'ALL_COMPLETED'
+
     )
 
     const fileCompletedCount = allCompletedOrders.filter(
-      (order) => !order.has_recovery_option
+      (order: OrderOverView) => !order.has_recovery_option
     ).length
 
     const deliveryCompletedCount = allCompletedOrders.filter(
-      (order) => order.has_recovery_option
+      (order: OrderOverView) => order.has_recovery_option
     ).length
 
-    const cancelCount = restoreData.orders.filter(
-      (order) => order.order_status === 'CANCEL'
-    ).length
-
-    const completedCount =
-      fileCompletedCount + deliveryCompletedCount + cancelCount
-
-    // 진행중 상세 카운트
-    const inProgressDetail: Record<string, number> = {}
-    inProgressStatuses.forEach((status) => {
-      inProgressDetail[status] = restoreData.orders.filter(
-        (order) => order.order_status === status
-      ).length
-    })
-
-    // 완료 상세 카운트
-    const completedDetail: Record<string, number> = {
-      FILE_COMPLETED: fileCompletedCount,
-      DELIVERY_COMPLETED: deliveryCompletedCount,
-      CANCEL: cancelCount,
-    }
+    completedDetail.FILE_COMPLETED = fileCompletedCount
+    completedDetail.DELIVERY_COMPLETED = deliveryCompletedCount
 
     return {
+      total: totalCount,
       inProgress: inProgressCount,
       completed: completedCount,
       inProgressDetail,
@@ -332,19 +437,26 @@ const OrderViewsPage = () => {
     }
   }
 
-  const { inProgress, completed, inProgressDetail, completedDetail } =
-    getStatusCounts()
+  // API 응답 데이터로부터 상태별 개수 계산 (data 선언 이후로 이동)
 
   // 필터링된 주문 목록
-  const getFilteredOrders = () => {
+  const getFilteredOrders = (restoreData?: {
+    orders?: OrderOverView[]
+    page_info?: {
+      total_page?: number
+      total_item?: number
+      current_page?: number
+    }
+  }) => {
     if (!restoreData?.orders) return []
 
-    let filteredOrders = restoreData.orders
+    let filteredOrders: OrderOverView[] =
+      restoreData.orders as unknown as OrderOverView[]
 
     // 상태별 필터링 (기존 로직)
     switch (orderStatusFilter) {
       case 'inProgress':
-        filteredOrders = filteredOrders.filter((order) =>
+        filteredOrders = filteredOrders.filter((order: OrderOverView) =>
           [
             'APPLY_COMPLETED',
             'COMPANY_ARRIVED',
@@ -359,31 +471,31 @@ const OrderViewsPage = () => {
         // 진행중 탭이 선택된 경우 해당 상태만 필터링
         if (inProgressTab) {
           filteredOrders = filteredOrders.filter(
-            (order) => order.order_status === inProgressTab
+            (order: OrderOverView) => order.order_status === inProgressTab
           )
         }
         break
       case 'completed':
-        filteredOrders = filteredOrders.filter((order) =>
+        filteredOrders = filteredOrders.filter((order: OrderOverView) =>
           ['ALL_COMPLETED', 'CANCEL'].includes(order.order_status)
         )
         // 완료 탭이 선택된 경우 해당 상태만 필터링
         if (completedTab) {
           if (completedTab === 'FILE_COMPLETED') {
             filteredOrders = filteredOrders.filter(
-              (order) =>
+              (order: OrderOverView) =>
                 order.order_status === 'ALL_COMPLETED' &&
                 !order.has_recovery_option
             )
           } else if (completedTab === 'DELIVERY_COMPLETED') {
             filteredOrders = filteredOrders.filter(
-              (order) =>
+              (order: OrderOverView) =>
                 order.order_status === 'ALL_COMPLETED' &&
                 order.has_recovery_option
             )
           } else if (completedTab === 'CANCEL') {
             filteredOrders = filteredOrders.filter(
-              (order) => order.order_status === 'CANCEL'
+              (order: OrderOverView) => order.order_status === 'CANCEL'
             )
           }
         }
@@ -397,24 +509,24 @@ const OrderViewsPage = () => {
     if (selectedOrderStatus) {
       if (selectedOrderStatus === 'FILE_COMPLETED') {
         filteredOrders = filteredOrders.filter(
-          (order) =>
+          (order: OrderOverView) =>
             order.order_status === 'ALL_COMPLETED' && !order.has_recovery_option
         )
       } else if (selectedOrderStatus === 'DELIVERY_COMPLETED') {
         filteredOrders = filteredOrders.filter(
-          (order) =>
+          (order: OrderOverView) =>
             order.order_status === 'ALL_COMPLETED' && order.has_recovery_option
         )
       } else {
         filteredOrders = filteredOrders.filter(
-          (order) => order.order_status === selectedOrderStatus
+          (order: OrderOverView) => order.order_status === selectedOrderStatus
         )
       }
     }
 
     // 원데이스캔 필터링
     if (oneDayScanFilter !== 'all') {
-      filteredOrders = filteredOrders.filter((order) => {
+      filteredOrders = filteredOrders.filter((order: OrderOverView) => {
         if (oneDayScanFilter === 'true') return order.is_one_day_scan === true
         if (oneDayScanFilter === 'false') return order.is_one_day_scan === false
         return true
@@ -423,7 +535,7 @@ const OrderViewsPage = () => {
 
     // 복원여부 필터링
     if (recoveryFilter !== 'all') {
-      filteredOrders = filteredOrders.filter((order) => {
+      filteredOrders = filteredOrders.filter((order: OrderOverView) => {
         if (recoveryFilter === 'true') return order.has_recovery_option === true
         if (recoveryFilter === 'false')
           return order.has_recovery_option === false
@@ -433,7 +545,7 @@ const OrderViewsPage = () => {
 
     // AS여부 필터링 (UI 필터)
     if (asFilter !== 'all') {
-      filteredOrders = filteredOrders.filter((order) => {
+      filteredOrders = filteredOrders.filter((order: OrderOverView) => {
         if (asFilter === 'true') return order.is_as_in_progress === true
         if (asFilter === 'false') return order.is_as_in_progress === false
         return true
@@ -443,7 +555,7 @@ const OrderViewsPage = () => {
     // URL 파라미터로 받은 AS 진행중 필터링 (홈에서 tools 아이콘 클릭 시)
     if (finalSearchParams.isAsInProgress === true) {
       filteredOrders = filteredOrders.filter(
-        (order) => order.is_as_in_progress === true
+        (order: OrderOverView) => order.is_as_in_progress === true
       )
     }
 
@@ -452,25 +564,25 @@ const OrderViewsPage = () => {
       const query = searchParams.searchQuery.toLowerCase()
       switch (searchParams.searchType) {
         case 'order-number':
-          filteredOrders = filteredOrders.filter((order) =>
+          filteredOrders = filteredOrders.filter((order: OrderOverView) =>
             order.order_number.toLowerCase().includes(query)
           )
           break
         case 'name':
-          filteredOrders = filteredOrders.filter((order) =>
+          filteredOrders = filteredOrders.filter((order: OrderOverView) =>
             order.name.toLowerCase().includes(query)
           )
           break
         case 'document-name':
-          filteredOrders = filteredOrders.filter((order) =>
-            order.documents.documents.some((doc) =>
+          filteredOrders = filteredOrders.filter((order: OrderOverView) =>
+            order.documents.documents.some((doc: { name: string }) =>
               doc.name.toLowerCase().includes(query)
             )
           )
           break
         case 'tracking-number':
           filteredOrders = filteredOrders.filter(
-            (order) =>
+            (order: OrderOverView) =>
               order.tracking_number?.toLowerCase().includes(query) || false
           )
           break
@@ -485,15 +597,16 @@ const OrderViewsPage = () => {
           break
         case 'memo':
           filteredOrders = filteredOrders.filter(
-            (order) => order.memo?.toLowerCase().includes(query) || false
+            (order: OrderOverView) =>
+              order.memo?.toLowerCase().includes(query) || false
           )
           break
         case 'all':
           filteredOrders = filteredOrders.filter(
-            (order) =>
+            (order: OrderOverView) =>
               order.order_number.toLowerCase().includes(query) ||
               order.name.toLowerCase().includes(query) ||
-              order.documents.documents.some((doc) =>
+              order.documents.documents.some((doc: { name: string }) =>
                 doc.name.toLowerCase().includes(query)
               ) ||
               order.tracking_number?.toLowerCase().includes(query) ||
@@ -506,7 +619,7 @@ const OrderViewsPage = () => {
 
     // 날짜 필터링
     if (searchParams.startDate || searchParams.endDate) {
-      filteredOrders = filteredOrders.filter((order) => {
+      filteredOrders = filteredOrders.filter((order: OrderOverView) => {
         const orderDate = new Date(order.order_date)
         const startDate = searchParams.startDate
           ? new Date(searchParams.startDate)
@@ -529,10 +642,63 @@ const OrderViewsPage = () => {
     return filteredOrders
   }
 
-  const restoreOrder: OrderOverView[] = getFilteredOrders()
+  // restoreOrder 계산은 데이터 훅 호출 이후로 이동
+
+  // URL 파라미터 + 상태를 서버 파라미터로 매핑
+  const finalSearchParams = {
+    ...searchParams,
+    // 전체/진행중/완료 상태에 따른 isInProgress 설정
+    ...(orderStatusFilter === 'inProgress'
+      ? { isInProgress: true }
+      : orderStatusFilter === 'completed'
+        ? { isInProgress: false }
+        : {}), // 전체일 때는 isInProgress 속성을 추가하지 않음
+    // 진행중 탭에서 특정 주문상태 선택 시 orderStatus 파라미터 추가
+    ...(orderStatusFilter === 'inProgress' && inProgressTab
+      ? { orderStatus: inProgressTab as OrderStatus }
+      : {}),
+    // 완료 탭에서 특정 주문상태 선택 시 orderStatus 파라미터 추가
+    ...(orderStatusFilter === 'completed' && completedTab
+      ? {
+          orderStatus:
+            completedTab === 'FILE_COMPLETED' ||
+            completedTab === 'DELIVERY_COMPLETED'
+              ? ('ALL_COMPLETED' as OrderStatus)
+              : (completedTab as OrderStatus),
+        }
+      : {}),
+    ...(oneDayScanFilter !== 'all' && {
+      isOneDayScan: oneDayScanFilter === 'true',
+    }),
+    ...(recoveryFilter !== 'all' && {
+      hasRecoveryOption: recoveryFilter === 'true',
+    }),
+    ...(asFilter !== 'all' && { isAsInProgress: asFilter === 'true' }),
+    ...(customerId && { customerId }),
+    ...(customerName && { name: customerName }),
+    ...(isAsInProgress && { isAsInProgress: isAsInProgress === 'true' }),
+  }
+
+  const { data, isLoading } = useGetOrderOverviews(finalSearchParams)
+
+  // 이전 카운트 데이터 저장 (깜빡임 방지용)
+  const [previousCounts, setPreviousCounts] = useState<{
+    total: number
+    inProgress: number
+    completed: number
+    inProgressDetail: Record<string, number>
+    completedDetail: Record<string, number>
+  } | null>(null)
+
+  // API 응답 데이터로부터 상태별 개수 계산
+  const { total, inProgress, completed, inProgressDetail, completedDetail } =
+    getStatusCounts(data?.data, isLoading, previousCounts)
+
+  // 데이터 훅 이후에 계산 (데이터를 명시적으로 전달)
+  const restoreOrder: OrderOverView[] = getFilteredOrders(data?.data)
 
   // 전체 필터링된 결과의 총 개수 (페이지당 보이는 개수와 무관)
-  const totalCount = restoreData?.page_info?.total_item || 0
+  const totalCount = data?.data?.page_info?.total_item ?? 0
 
   useEffect(() => {
     if (!data?.data) return
@@ -541,6 +707,45 @@ const OrderViewsPage = () => {
       total_item: data.data.page_info.total_item,
       current_page: data.data.page_info.current_page,
     })
+
+    // 새로운 데이터가 로드되면 이전 카운트 업데이트
+    if (data.data.orders_info) {
+      setPreviousCounts({
+        total: data.data.orders_info.overall_total_count || 0,
+        inProgress: data.data.orders_info.overall_in_progress_count || 0,
+        completed: data.data.orders_info.overall_completed_count || 0,
+        inProgressDetail: {
+          APPLY_COMPLETED: data.data.orders_info.apply_completed_count || 0,
+          COMPANY_ARRIVED: data.data.orders_info.company_arrived_count || 0,
+          PAYMENT_WAITING: data.data.orders_info.payment_waiting_count || 0,
+          PAYMENT_COMPLETED: data.data.orders_info.payment_completed_count || 0,
+          SCAN_IN_PROGRESS: data.data.orders_info.scan_in_progress_count || 0,
+          SCAN_COMPLETED: data.data.orders_info.scan_completed_count || 0,
+          RECOVERY_IN_PROGRESS:
+            data.data.orders_info.recovery_in_progress_count || 0,
+          POST_WAITING: data.data.orders_info.post_waiting_count || 0,
+        },
+        completedDetail: {
+          FILE_COMPLETED: (() => {
+            const allCompletedOrders = (data.data.orders ?? []).filter(
+              (order: OrderOverView) => order.order_status === 'ALL_COMPLETED'
+            )
+            return allCompletedOrders.filter(
+              (order: OrderOverView) => !order.has_recovery_option
+            ).length
+          })(),
+          DELIVERY_COMPLETED: (() => {
+            const allCompletedOrders = (data.data.orders ?? []).filter(
+              (order: OrderOverView) => order.order_status === 'ALL_COMPLETED'
+            )
+            return allCompletedOrders.filter(
+              (order: OrderOverView) => order.has_recovery_option
+            ).length
+          })(),
+          CANCEL: data.data.orders_info.cancel_count || 0,
+        },
+      })
+    }
   }, [data])
 
   useEffect(() => {
@@ -623,9 +828,14 @@ const OrderViewsPage = () => {
         handleChangeOrderStatus={() => {
           postCompanyArrived(selectedOrders, {
             onSuccess: () => {
-              // 주문 목록과 홈 화면 통계 모두 무효화
-              queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
-              queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+              // 즉시 쿼리 무효화로 최신 데이터 반영
+              queryClient.invalidateQueries({ queryKey: orderKeys.all })
+              queryClient.invalidateQueries({ queryKey: ['customers'] })
+              queryClient.invalidateQueries({ queryKey: ['statistics'] })
+
+              // 윈도우 환경에서도 즉시 반영되도록 강제 리페치
+              queryClient.refetchQueries({ queryKey: orderKeys.all })
+
               setSelectedOrders([])
               closeModal()
             },
@@ -651,9 +861,14 @@ const OrderViewsPage = () => {
         handleChangeOrderStatus={() => {
           postRecoveryCompleted(selectedOrders, {
             onSuccess: () => {
-              // 주문 목록과 홈 화면 통계 모두 무효화
-              queryClient.invalidateQueries({ queryKey: ['orders', 'list'] })
-              queryClient.invalidateQueries({ queryKey: ['orderBriefs'] })
+              // 즉시 쿼리 무효화로 최신 데이터 반영
+              queryClient.invalidateQueries({ queryKey: orderKeys.all })
+              queryClient.invalidateQueries({ queryKey: ['customers'] })
+              queryClient.invalidateQueries({ queryKey: ['statistics'] })
+
+              // 윈도우 환경에서도 즉시 반영되도록 강제 리페치
+              queryClient.refetchQueries({ queryKey: orderKeys.all })
+
               setSelectedOrders([])
               closeModal()
             },
@@ -704,13 +919,11 @@ const OrderViewsPage = () => {
               .then((response) => {
                 // API 응답 확인
                 if (response && response.success) {
-                  // 주문 목록과 홈 화면 통계 모두 무효화
-                  queryClient.invalidateQueries({
-                    queryKey: ['orders', 'list'],
-                  })
-                  queryClient.invalidateQueries({
-                    queryKey: ['orderBriefs'],
-                  })
+                  // order 도메인 쿼리들 (계층적 무효화)
+                  queryClient.invalidateQueries({ queryKey: orderKeys.all })
+                  // 다른 도메인 쿼리들 (개별 무효화)
+                  queryClient.invalidateQueries({ queryKey: ['customers'] })
+                  queryClient.invalidateQueries({ queryKey: ['statistics'] })
                   alert('운송장 번호가 성공적으로 등록되었습니다.')
                 } else {
                   // API에서 에러 응답을 받은 경우
@@ -744,34 +957,9 @@ const OrderViewsPage = () => {
   }
 
   return (
-    <div className="flex flex-1 flex-col">
-      {/* AS 진행중 필터 적용 시 안내 배너 */}
-      {finalSearchParams.isAsInProgress && (
-        <div className="mb-4 rounded-lg border border-blue-200 bg-blue-50 p-4">
-          <div className="flex items-center gap-2">
-            <span className="text-blue-600">🔧</span>
-            <span className="text-sm font-medium text-blue-800">
-              AS 진행중인 주문만 표시됩니다
-            </span>
-            <button
-              onClick={() => {
-                setSearchParams({
-                  page: 1,
-                  size: searchParams.size || 10,
-                  // AS 필터 제거
-                  isAsInProgress: undefined,
-                })
-              }}
-              className="ml-auto text-xs text-blue-600 underline hover:text-blue-800"
-            >
-              필터 해제
-            </button>
-          </div>
-        </div>
-      )}
-
+    <div className="mx-auto flex w-full flex-1 flex-col">
       {/* 주문 상태 필터 및 검색/필터/사이즈 드롭다운 */}
-      <div className="flex flex-col gap-4 rounded-2xl bg-white p-4">
+      <div className="flex flex-col gap-4 rounded-md bg-white p-4">
         <div className="mb-6">
           <div className="flex gap-4">
             <label className="flex cursor-pointer items-center gap-2">
@@ -788,7 +976,7 @@ const OrderViewsPage = () => {
                 }}
                 className="text-blue-primary"
               />
-              <span className="text-sm font-medium">전체 {totalCount}</span>
+              <span className="text-sm font-medium">전체 {total}</span>
             </label>
             <label className="flex cursor-pointer items-center gap-2">
               <input

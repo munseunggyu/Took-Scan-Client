@@ -1,18 +1,17 @@
 'use client'
 import { authKeys, updateUserDetail } from '@/api/auth'
 import { getUserDetail } from '@/api/user'
-import GoogleCircle from '@/assets/images/login/GoogleCircle.svg'
-import KakaoCircle from '@/assets/images/login/KakaoCircle.svg'
-import NaverCircle from '@/assets/images/login/NaverCircle.svg'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Checkbox, Icon } from '@tookscan/components'
-import { ToggleButton } from '@tookscan/components/ui/ToggleButton'
-import { useModal } from '@tookscan/hooks'
-import { useToast } from '@tookscan/hooks'
-import Image from 'next/image'
-import { useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import GoogleIcon from '@/assets/images/login/googleIcon'
+import KakaoIcon from '@/assets/images/login/kakaoIcon'
+import NaverIcon from '@/assets/images/login/naverIcon'
 import { additionalTerm } from '@/components/Terms'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { Checkbox, Icon, TermsModal } from '@tookscan/components'
+import { ToggleButton } from '@tookscan/components/ui/ToggleButton'
+import { useToast } from '@tookscan/hooks'
+import { useRouter } from 'next/navigation'
+import Link from 'next/link'
+import { useEffect, useState } from 'react'
 
 const getNowString = () => {
   const now = new Date()
@@ -29,33 +28,27 @@ const providerInfo: Record<
 > = {
   KAKAO: {
     icon: (
-      <Image
-        src={KakaoCircle}
-        alt="카카오 로그인"
-        className="h-[1rem] w-[1rem]"
-      />
+      <div>
+        <KakaoIcon width={16} height={16} />
+      </div>
     ),
     label: '카카오톡',
     content: '카카오톡으로 로그인했어요',
   },
   GOOGLE: {
     icon: (
-      <Image
-        src={GoogleCircle}
-        alt="구글 로그인"
-        className="h-[1rem] w-[1rem]"
-      />
+      <div>
+        <GoogleIcon width={16} height={16} />
+      </div>
     ),
     label: '구글',
     content: '구글로 로그인했어요',
   },
   NAVER: {
     icon: (
-      <Image
-        src={NaverCircle}
-        alt="네이버 로그인"
-        className="h-[1rem] w-[1rem]"
-      />
+      <div>
+        <NaverIcon width={16} height={16} />
+      </div>
     ),
     label: '네이버',
     content: '네이버로 로그인했어요',
@@ -82,10 +75,11 @@ function InfoRow({
 const UserPage = () => {
   const [emailConsent, setEmailConsent] = useState(false)
   const [smsConsent, setSmsConsent] = useState(false)
+  const [isOpen, setIsOpen] = useState(false)
+
   const router = useRouter()
   const { showToast } = useToast()
   const queryClient = useQueryClient()
-  const { openModal, closeModal, setFullScreen } = useModal()
 
   const { data: userDetail } = useQuery({
     queryKey: ['userDetail'],
@@ -212,38 +206,7 @@ const UserPage = () => {
   const provider = userDetail?.provider ?? 'DEFAULT'
 
   const openAdditionalTermModal = () => {
-    setFullScreen(true)
-    openModal(
-      <div role="dialog" aria-labelledby="modal-title" className="z-[100001]">
-        <h3 id="modal-title" className="h3 flex items-center px-5 py-4">
-          <span className="relative top-[1.5px] truncate">약관 상세</span>
-          <button
-            type="button"
-            className="ml-auto"
-            onClick={() => {
-              closeModal()
-              setFullScreen(false)
-            }}
-          >
-            <Icon
-              id="close"
-              className="text-text-normal"
-              width={20}
-              height={20}
-            />
-          </button>
-        </h3>
-
-        <div className="my-8 flex h-[calc(100vh-118px)] flex-col gap-4 overflow-y-scroll px-4 text-[#504D4D]">
-          <div className="flex flex-col gap-2">
-            <span className="btn1">{additionalTerm.title}</span>
-          </div>
-          <div className="body2 flex h-full flex-col gap-4">
-            {additionalTerm.content}
-          </div>
-        </div>
-      </div>
-    )
+    setIsOpen(true)
   }
 
   return (
@@ -349,6 +312,11 @@ const UserPage = () => {
             )}
           </div>
         </div>
+        <Link href="/withdraw" className="block">
+          <p className="btn1 hover:text-blue-primary cursor-pointer items-center text-[#ADB3BE] transition-colors">
+            회원탈퇴 &gt;
+          </p>
+        </Link>
       </div>
 
       {/* 이벤트 소식 */}
@@ -384,6 +352,13 @@ const UserPage = () => {
           </div>
         </div>
       </div>
+      <TermsModal
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        title="약관 상세"
+        subtitle={additionalTerm?.title}
+        content={additionalTerm?.content}
+      ></TermsModal>
     </div>
   )
 }

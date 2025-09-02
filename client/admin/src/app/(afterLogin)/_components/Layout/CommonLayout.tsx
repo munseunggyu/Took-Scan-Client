@@ -112,6 +112,11 @@ export const CommonLayout = ({ children }: LayoutProps) => {
 
   const breadcrumbs = generateBreadcrumbs()
   const pageTitle = generatePageTitle()
+  const isWide =
+    pathname === '/orders/list' || pathname === '/customers/customersList'
+  const breadcrumbsContainerClass = isWide
+    ? 'mx-auto flex w-full flex-col rounded-lg bg-white p-6 shadow-sm'
+    : 'mx-auto flex w-full max-w-7xl flex-col rounded-lg bg-white p-6 shadow-sm'
 
   return (
     <Suspense fallback={<div>Loading...</div>}>
@@ -120,7 +125,7 @@ export const CommonLayout = ({ children }: LayoutProps) => {
         <main className="flex flex-1 flex-col gap-4 overflow-auto px-12 py-16">
           {/* White Container with Breadcrumb and Page Title - Hide on Home page */}
           {pathname !== '/' && (
-            <div className="rounded-lg bg-white p-6 shadow-sm">
+            <div className={breadcrumbsContainerClass}>
               {/* Breadcrumb */}
               <div className="flex items-center gap-2 text-sm">
                 {breadcrumbs.map((item, index) => (

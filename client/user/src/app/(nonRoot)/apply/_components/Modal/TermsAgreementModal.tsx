@@ -1,12 +1,10 @@
-import { Button, Checkbox, Icon } from '@tookscan/components'
-import { useModal } from '@tookscan/hooks'
-import { useBottomSheet } from '@tookscan/hooks/useBottomSheet'
 import {
   applyTerms1,
   applyTerms2,
   applyTerms3,
   applyTerms4,
 } from '@/components/Terms'
+import { Button, Checkbox, Icon, TermsModal } from '@tookscan/components'
 import { useState } from 'react'
 
 const TERMS = [
@@ -41,11 +39,12 @@ export function TermsAgreementModal({
 }: {
   onComplete?: () => void
 }) {
+  const [isOpen, setIsOpen] = useState(false)
   const [checked, setChecked] = useState<{ [key: string]: boolean }>(
     Object.fromEntries(TERMS.map((t) => [t.id, false]))
   )
-  const { openModal, closeModal, setFullScreen } = useModal()
-  const { open: openSheet, close: closeSheet } = useBottomSheet()
+
+  const [term, setTerm] = useState<(typeof TERMS)[0] | null>(null)
 
   const allChecked = TERMS.every((t) => checked[t.id])
 
@@ -59,60 +58,32 @@ export function TermsAgreementModal({
   }
 
   const openTermModal = (term: (typeof TERMS)[0]) => {
-    // 현재 바텀시트를 닫고 약관 상세 모달 열기
-    closeSheet()
-    setTimeout(() => {
-      setFullScreen(true)
-      openModal(
-        <div role="dialog" aria-labelledby="modal-title" className="z-[100001]">
-          <h3 id="modal-title" className="h3 flex items-center px-5 py-4">
-            <span className="relative top-[1.5px] truncate">약관 상세</span>
-            <button
-              type="button"
-              className="ml-auto"
-              onClick={() => {
-                closeModal()
-                setFullScreen(false)
-                // 약관 상세 모달을 닫은 후 원래 바텀시트를 다시 열기
-                setTimeout(() => {
-                  openSheet(<TermsAgreementModal onComplete={onComplete} />)
-                }, 100)
-              }}
-            >
-              <Icon
-                id="close"
-                className="text-text-normal"
-                width={20}
-                height={20}
-              />
-            </button>
-          </h3>
-
-          <div className="my-8 flex h-[calc(100vh-118px)] flex-col gap-4 overflow-y-scroll px-4 text-[#504D4D]">
-            <div className="flex flex-col gap-2">
-              <span className="btn1">{term.title}</span>
-            </div>
-            <div className="body2 flex h-full flex-col gap-4">
-              {term.content}
-            </div>
-          </div>
-        </div>
-      )
-    }, 100)
+    setTerm(term)
+    setIsOpen(true)
   }
 
   return (
     <div>
       <div className="flex w-full flex-col px-6 py-3">
         <div className="flex w-full flex-col items-start">
-          <div className="flex flex-row items-center gap-2 py-3">
-            <Checkbox checked={allChecked} onChange={handleAllCheck} />
-            <span className="h2">툭스캔 주문 약관 전체 동의</span>
-          </div>
+          <span className="h2 py-3">약관 동의</span>
 
-          <hr className="h-[1px] w-full bg-gray-300 px-8" />
+          <button
+            type="button"
+            onClick={handleAllCheck}
+            className={`w-full rounded-lg p-2 transition-colors duration-200 ${
+              allChecked ? 'bg-blue-50' : 'bg-gray-50'
+            }`}
+          >
+            <div className="flex items-center gap-2">
+              <div onClick={(e) => e.stopPropagation()}>
+                <Checkbox checked={allChecked} onChange={handleAllCheck} />
+              </div>
+              <span className="h3">전체 동의</span>
+            </div>
+          </button>
         </div>
-        <div className="text-blue-primary pt-2">
+        <div className="text-blue-primary pl-2 pt-2">
           {TERMS.map((term) => (
             <div key={term.id} className="flex items-center py-1">
               <Checkbox
@@ -139,6 +110,13 @@ export function TermsAgreementModal({
       >
         주문 완료하기
       </Button>
+      <TermsModal
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        title="약관 상세"
+        subtitle={term?.title}
+        content={term?.content}
+      ></TermsModal>
     </div>
   )
 }

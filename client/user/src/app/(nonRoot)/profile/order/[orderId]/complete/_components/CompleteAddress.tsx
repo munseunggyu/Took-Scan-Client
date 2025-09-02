@@ -8,6 +8,7 @@ interface CompleteAddressProps {
 
 export function CompleteAddress({ order }: CompleteAddressProps) {
   const copy = useCopy()
+  const copyText = `받는이 : 툭스캔(${order.receiver_name})\n연락처 : ${formatPhone(order.phone_number)}\n주소 : (22747) 인천시 서구 청라한울로 96, 321동 101호 툭스캔(${order.receiver_name})`
   return (
     <div className="mt-8 space-y-2 py-1">
       <div className="gap-0.5">
@@ -18,12 +19,7 @@ export function CompleteAddress({ order }: CompleteAddressProps) {
           </span>
           <button
             className="text-text-alternative underline"
-            onClick={() =>
-              copy(
-                `(22776) 인천시 서구 청라한울로96, 321동 101호 툭스캔(${order?.receiver_name || '-'})`,
-                '주소를 복사하였습니다.'
-              )
-            }
+            onClick={() => copy(copyText)}
           >
             주소 복사
           </button>
@@ -51,7 +47,7 @@ export function CompleteAddress({ order }: CompleteAddressProps) {
             책 보낼 주소
           </p>
           <span className="text-text-normal body2">
-            (22776)
+            (22747)
             <br /> 인천시 서구 청라한울로96
             <br /> 321동 101호 툭스캔({order?.receiver_name || '-'})
           </span>

@@ -126,7 +126,7 @@ const CustomersList = () => {
 
   return (
     <FormProvider {...methods}>
-      <div className="flex flex-col gap-4">
+      <div className="mx-auto flex w-full flex-col gap-4">
         <div className="rounded-md bg-white p-6">
           <AdminSearchBar
             options={searchOptions}

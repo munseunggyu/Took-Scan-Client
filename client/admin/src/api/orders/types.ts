@@ -1,3 +1,4 @@
+/* eslint-disable max-lines */
 // types
 
 import type { Direction, SearchType } from '@/types'
@@ -30,12 +31,20 @@ export type OrderDetailDocumentsRes = Common<{
   }
 }>
 
+export type UploadStatus =
+  | 'IN_PROGRESS'
+  | 'COMPLETED'
+  | 'FAILED'
+  | 'PENDING'
+  | 'WATERMARKING'
+  | 'UPLOADING' // 클라이언트 측 상태 값
 export interface Pdf {
   name: string
   expired_at: string | null
   is_expired: boolean
   pdf_url: string
   id: string
+  upload_status: UploadStatus
 }
 
 export type OrderDeliveryRes = Common<{
@@ -148,6 +157,11 @@ export interface OrderSearchType extends SearchType {
   customerId?: string
   name?: string
   isAsInProgress?: boolean
+  // New query parameters supported by admins/orders/overviews
+  isInProgress?: boolean
+  isOneDayScan?: boolean
+  hasRecoveryOption?: boolean
+  customerKey?: string
 }
 export interface OrderOverView {
   order_id: string
@@ -172,6 +186,22 @@ export interface OrderOverView {
   }
 }
 export type OrderOverViewRes = Common<{
+  orders_info: {
+    total_count: number
+    apply_completed_count: number
+    company_arrived_count: number
+    payment_waiting_count: number
+    payment_completed_count: number
+    scan_in_progress_count: number
+    scan_completed_count: number
+    recovery_in_progress_count: number
+    post_waiting_count: number
+    all_completed_count: number
+    cancel_count: number
+    overall_total_count: number
+    overall_in_progress_count: number
+    overall_completed_count: number
+  }
   orders: OrderOverView[]
   page_info: PageInfo
 }>
@@ -200,6 +230,7 @@ export interface PaymentInfo {
   coupon_discount: number
   total_price: number
   coupon_name: string | null
+  coupon_id?: string
 }
 
 export interface InitialOrder {
@@ -283,4 +314,18 @@ export interface PostPaymentInfoPayload {
   total_amount: number
   approved_at: string
   method: string
+}
+export interface PostUploadRes {
+  file_name: string
+  headers: {
+    [key: string]: string
+  }
+  pdf_id: string
+  url: string
+}
+
+export interface GetPdfUploadStatusRes {
+  upload_status: UploadStatus
+  pdf_url_for_admin: string
+  name: string
 }
